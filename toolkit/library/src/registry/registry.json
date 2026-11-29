@@ -3876,8 +3876,8 @@
     "src/components/ScreenprintLandscape.tsx"
    ],
    "status": "Active",
-   "use": "Best use: a place or an idea said as a place (the fells of Dalton's boyhood, the prism, the flower), as the wide establishing shot of an act or the shot that carries a feeling rather than a fact. Limit: max 3 beats per episode, at most 1 per act, 3-8 s each (3 s only on a title card); no data, quotes or numbers drawn inside it; one warm palette, the seven spectrum colours only in the prism scene. Not for: evidence shots, maps, or two screenprints in a row.",
-   "maxBeats": 3,
+   "use": "Best use: a place or an idea said as a place (the fells of Dalton's boyhood, the prism, the flower), as the wide establishing shot of an act or the shot that carries a feeling rather than a fact. Limit: max 6 beats per episode, at most 1 per act, 3-8 s each (3 s only on a title card); no data, quotes or numbers drawn inside it; one warm palette, the seven spectrum colours only in the prism scene. Not for: evidence shots, maps, or two screenprints in a row.",
+   "maxBeats": 6,
    "maxShare": null
   },
   "VIS-064": {
@@ -3889,8 +3889,8 @@
     "src/layers/artPalette.ts"
    ],
    "status": "Active",
-   "use": "Best use: a breath between ideas where the picture carries a feeling and says nothing (an act's opening or closing beat, the quiet after a heavy line, a backdrop behind one keyword chip with soften 0.35-0.5). Limit: max 3 plates per episode, at most 1 per act, 3-6 s each, never two in a row or next to a ScreenprintLandscape beat; nothing drawn inside it; never behind evidence, quotes, maps or numbers; palette only from src/layers/artPalette.ts (the theme's own cream, ink, accent and colour-field family). Used only where it fits the story. Not for: evidence shots, maps, data.",
-   "maxBeats": 3,
+   "use": "Best use: a breath between ideas where the picture carries a feeling and says nothing (an act's opening or closing beat, the quiet after a heavy line, a backdrop behind one keyword chip with soften 0.35-0.5). Limit: max 6 plates per episode, at most 1 per act, 3-6 s each, never two in a row or next to a ScreenprintLandscape beat; nothing drawn inside it; never behind evidence, quotes, maps or numbers; palette only from src/layers/artPalette.ts (the theme's own cream, ink, accent and colour-field family). Used only where it fits the story. Not for: evidence shots, maps, data.",
+   "maxBeats": 6,
    "maxShare": null
   },
   "VIS-065": {
@@ -3957,8 +3957,8 @@
     "src/layers/artPalette.ts"
    ],
    "status": "Active",
-   "use": "Best use: a dark room, a candle, a night experiment where no picture exists (Newton's darkened chamber, Dalton by candlelight) and the drawn room would be too clinical; an act's quiet opening or a chapter break. Limit: max 2 beats per episode, 1 per act, 3-6 s; nothing inside but the scene; tag ILLUSTRATION when it stands for a real room; never evidence of what a room looked like; never two print-style plates in a row.",
-   "maxBeats": 2,
+   "use": "Best use: a dark room, a candle, a night experiment where no picture exists (Newton's darkened chamber, Dalton by candlelight) and the drawn room would be too clinical; an act's quiet opening or a chapter break. Limit: max 6 beats per episode, 1 per act, 3-6 s; nothing inside but the scene; tag ILLUSTRATION when it stands for a real room; never evidence of what a room looked like; never two print-style plates in a row.",
+   "maxBeats": 6,
    "maxShare": null,
    "description": "A linocut: light carved out of the ink block in gouge strokes, one accent flame or beam, a carved table and prism; scenes candle and shutter. Built 29 Nov 2026."
   },
