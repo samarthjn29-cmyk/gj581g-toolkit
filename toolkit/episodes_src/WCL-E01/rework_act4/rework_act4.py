@@ -226,6 +226,17 @@ for c in a["audio"]:
 for c in a["audio"]:
     if c["file"].endswith("glass_clink_wine.wav") and abs(c["atSec"] - 98.35) < 0.05: c["volumeDb"] = -21.0
     if c["file"].endswith("shutter_click.wav") and abs(c["atSec"] - 145.8) < 0.05: c["volumeDb"] = -19.0
+# Gate 3 (Sam, 29 Nov 2026: "The background of the attached two pictures can be improved."): F and Q sat on the bare colour
+# fields. F opens on the LinocutPlate darkened room
+# (VIS-068, its best use: Newton's chamber; 3.0 s, inside its 3-6 s limit) and Q on its riso; both lift off to the textured paper desk
+# (LOK-027 + TEX-009) for the rest of the shot (washed blurs of the letter pages and the dark desk were tried first: grey, or flat)
+SF = "F_common_view"
+DESK = {"kind": "paper", "seed": 41, "tex": {"file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg", "strength": 0.25}}
+B[SF]["ground"] = {"kind": "art", "art": "linocut", "scene": "shutter", "seed": 5, "soften": 0.45, "endSec": 3.0, "under": dict(DESK)}  # the opening image under "At the time"; lifts as the chips land, off the beam
+B[SQ]["ground"]["under"] = dict(DESK, seed=43)
+for sid in (SF, SQ):
+    add(B[sid], "LOK-027"); add(B[sid], "TEX-009")
+add(B[SF], "VIS-068")
 a["audio"].sort(key=lambda c: c["atSec"])
 json.dump(a, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("ok", OUT, len(a["beats"]), "shots;", len(pops), "pops;", len(ticks), "ticks")

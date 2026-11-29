@@ -25,16 +25,16 @@ import { CyanotypePrint, type CyanotypeScene } from "../components/CyanotypePrin
 export type GroundSpec =
   | { kind: "paper"; seed?: number; tone?: "light" | "dark"; tex?: { file: string; strength?: number } } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
   | { kind: "map"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number }
-  | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number } // blurPx/brightness/zoom: default 38 / 0.42 / 1.18
+  | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number; wash?: number } // blurPx/brightness/zoom: default 38 / 0.42 / 1.18; wash 0-1: a light page ground (the theme canvas laid over the blurred page, a soft warm vignette instead of the dark one; act 4 v2 Gate 3, 29 Nov 2026)
   | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number }
   | { kind: "inset"; act: number }
   | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number }
   | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number }
   // the six print-style plates of 29 Nov 2026 (VIS-066..071) that are a scene on their own can also lie behind a keyword shot (soften 0.3-0.5)
-  | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; endSec?: number }
-  | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; endSec?: number }
-  | { kind: "art"; art: "linocut"; scene?: LinocutScene; seed?: number; soften?: number; builtSec?: number; endSec?: number }
-  | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; soften?: number; builtSec?: number; endSec?: number };
+  | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec } // under: the ground the plate lifts off to (Sam, 29 Nov 2026, act 4 v2 Gate 3: the bare colour fields after the lift "can be improved")
+  | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "linocut"; scene?: LinocutScene; seed?: number; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec };
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
 const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071" };
@@ -150,7 +150,14 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               filter: isMap ? "grayscale(0.85) sepia(0.25) contrast(1.1) brightness(0.42)" : `blur(${bl?.blurPx ?? 38}px) saturate(0.85) brightness(${bl?.brightness ?? 0.42})`,
             }}
           />
-          <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 30%, rgba(22,21,20,0.8) 100%)" }} />{/* a darkened picture vignettes to dark on every theme (dimMask is cream on light themes; act 2 v2 Gate 3) */}
+          {bl?.wash ? (
+            <>
+              <AbsoluteFill style={{ background: t.colors.canvas, opacity: bl.wash }} />
+              <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 45%, rgba(90,60,40,0.22) 100%)" }} />
+            </>
+          ) : (
+            <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 30%, rgba(22,21,20,0.8) 100%)" }} />
+          )}{/* a darkened picture vignettes to dark on every theme (dimMask is cream on light themes; act 2 v2 Gate 3); a washed page stays light */}
         </AbsoluteFill>
       );
     }
@@ -201,7 +208,9 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
         default:
           return <AbstractBrushPlate layout={spec.layout} seed={spec.seed ?? 5} startSec={built} soften={spec.soften} />;
       } })();
-      return lift >= 1 ? <>{plate}</> : <AbsoluteFill style={{ opacity: lift }}>{plate}</AbsoluteFill>;
+      const lifted = lift >= 1 ? <>{plate}</> : <AbsoluteFill style={{ opacity: lift }}>{plate}</AbsoluteFill>;
+      const under = "under" in spec ? spec.under : undefined;
+      return under ? <><Ground spec={under} />{lifted}</> : lifted;
     }
     case "inset": {
       const c = chapterColour(spec.act);

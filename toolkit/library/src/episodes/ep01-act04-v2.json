@@ -1493,7 +1493,10 @@
     "MUS-012",
     "TRN-001",
     "SFX-024",
-    "LOK-033"
+    "LOK-033",
+    "LOK-027",
+    "TEX-009",
+    "VIS-068"
    ],
    "props": {
     "panel": {
@@ -1595,6 +1598,22 @@
    "transition": {
     "dir": "down",
     "tone": "paper"
+   },
+   "ground": {
+    "kind": "art",
+    "art": "linocut",
+    "scene": "shutter",
+    "seed": 5,
+    "soften": 0.45,
+    "endSec": 3.0,
+    "under": {
+     "kind": "paper",
+     "seed": 41,
+     "tex": {
+      "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+      "strength": 0.25
+     }
+    }
    }
   },
   {
@@ -3534,7 +3553,9 @@
     "SFX-024",
     "LOK-033",
     "VIS-066",
-    "SFX-026"
+    "SFX-026",
+    "LOK-027",
+    "TEX-009"
    ],
    "props": {
     "panel": {
@@ -3630,7 +3651,15 @@
     "scene": "beam",
     "seed": 7,
     "soften": 0.3,
-    "endSec": 3.8
+    "endSec": 3.8,
+    "under": {
+     "kind": "paper",
+     "seed": 43,
+     "tex": {
+      "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+      "strength": 0.25
+     }
+    }
    },
    "overlay": {
     "chips": [
