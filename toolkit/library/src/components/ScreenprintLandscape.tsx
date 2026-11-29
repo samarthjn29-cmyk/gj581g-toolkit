@@ -39,7 +39,7 @@ let PAL: Record<"paper" | "paperShade" | "ink" | "tomato" | "tomatoDeep" | "rust
   mauve: "#FF9A7A", mauveLight: "#FFD9C2", mauveDeep: "#80291A", ochre: "#F2B48C", ochreDeep: "#C28E70", rose: "#FF9A7A", roseDeep: "#CC7B62", blossom: "#FFC9A8",
 };
 // the sun: orange and yellow together (Sam, 29 Nov 2026: "Can we bring in yellow in the sun? Like a mix of orange and yellow.")
-let SUN = { gold: "#FFA43A", orange: "#FF7A34" };
+let SUN = { gold: "#FFA43A", orange: "#FF7A34", pink: "#F7A3B5", pinkDeep: "#E07A92" };
 const palFrom = (a: ArtPalette): typeof PAL => ({
   paper: a.paper, paperShade: a.paperShade, ink: a.ink, tomato: a.accent, tomatoDeep: a.accentDeep, rust: a.rust,
   mauve: a.coral, mauveLight: a.blush, mauveDeep: a.rust, ochre: a.sand, ochreDeep: a.sandDeep, rose: a.coral, roseDeep: a.coralDeep, blossom: a.peach,
@@ -239,7 +239,7 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
   useAssets(["VIS-063"]);
   const ART = useArtPalette();
   PAL = palFrom(ART);
-  SUN = { gold: ART.sunGold, orange: ART.sunOrange };
+  SUN = { gold: ART.sunGold, orange: ART.sunOrange, pink: ART.flowerPink, pinkDeep: ART.flowerPinkDeep };
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps - startSec;
@@ -337,7 +337,7 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
     flush(L);
     leaf(L, 420, 905, 230, PAL.ochreDeep, 0.3);
     leaf(L, 1540, 965, 200, PAL.ochre, 1.1);
-    bloomHead(L, r, 960, 520, 400, accent === "rose" ? PAL.rose : PAL.tomato, accent === "rose" ? PAL.roseDeep : PAL.tomatoDeep);
+    bloomHead(L, r, 960, 520, 400, SUN.pink, SUN.pinkDeep);
   }
 
   // the prism and its beam sit on top of the landscape

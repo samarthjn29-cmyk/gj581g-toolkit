@@ -62,6 +62,8 @@ export type ArtPalette = {
   blush: string; // colour-field 4, the lightest
   sunGold: string; // the sun's yellow: the accent turned ~32 degrees toward yellow (Sam, 29 Nov 2026: "a mix of orange and yellow")
   sunOrange: string; // halfway between the accent and the gold
+  flowerPink: string; // the geranium's own light pink (Sam, 29 Nov 2026), a story colour: the accent turned toward pink and lightened
+  flowerPinkDeep: string;
   /** every colour above except paper, for the conformance check */
   all: string[];
 };
@@ -95,9 +97,11 @@ export const artPaletteFrom = (theme: Theme): ArtPalette => {
     blush,
     sunGold: shiftHue(accent, 32, 1.12),
     sunOrange: mixHex(accent, shiftHue(accent, 32, 1.12), 0.45),
+    flowerPink: shiftHue(accent, -24, 1.42, 0.9),
+    flowerPinkDeep: shiftHue(accent, -22, 1.18, 0.8),
     all: [],
   };
-  p.all = [p.paper, p.paperShade, p.ink, p.accent, p.accentDeep, p.rust, p.coral, p.coralDeep, p.peach, p.sand, p.sandDeep, p.blush, p.sunGold, p.sunOrange];
+  p.all = [p.paper, p.paperShade, p.ink, p.accent, p.accentDeep, p.rust, p.coral, p.coralDeep, p.peach, p.sand, p.sandDeep, p.blush, p.sunGold, p.sunOrange, p.flowerPink, p.flowerPinkDeep];
   return p;
 };
 
