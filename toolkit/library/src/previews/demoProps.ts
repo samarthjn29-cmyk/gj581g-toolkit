@@ -768,3 +768,36 @@ export const DEMO_ACT2: Record<string, Record<string, unknown>> = {
 
 // The bare catalog composition shows the Kendal fly-in (it has no generic default: it needs a texture and keys).
 DEMO.EarthFlyIn = DEMO_VARIANTS["EarthFlyIn-Kendal"].props as Record<string, unknown>;
+
+// VIS-062 CardCarousel (29 Nov 2026, studied ProCes Motion Design School's 60 s Short; analysis only). Preview content
+// only: registered sources and data colours already used in these previews; the tags are not claims.
+const CAROUSEL_CARDS = [
+  { srcId: "SRC-013", imgSize: [1920, 1280], crop: [330, 0, 1280, 1280] },
+  { color: "#86B5E8", tag: "SKY-BLUE" },
+  { srcId: "SRC-043", imgSize: [1920, 1282], crop: [320, 0, 1282, 1282] },
+  { color: "#C8402F", tag: "RED" },
+  { srcId: "SRC-014", imgSize: [1640, 1640] },
+  { color: "#E79AB9", tag: "PINK" },
+  { srcId: "SRC-062", imgSize: [2560, 1834], crop: [360, 0, 1834, 1834] },
+  { srcId: "SRC-015", imgSize: [952, 952] },
+];
+DEMO.CardCarousel = {
+  cards: CAROUSEL_CARDS,
+  startSec: 0.2,
+  moves: [{ atSec: 2.6, durSec: 1.6, to: 3 }],
+};
+DEMO_VARIANTS["CardCarousel-Set"] = {
+  name: "CardCarousel",
+  sec: 10,
+  props: {
+    cards: CAROUSEL_CARDS,
+    startSec: 0.2,
+    centre: { text: "Preview", atSec: 1.4, untilSec: 8.4 },
+    moves: [
+      { atSec: 2.6, durSec: 1.6, to: 3 },
+      { atSec: 5.2, durSec: 1.2, to: 4 },
+      { atSec: 7.5, durSec: 1.6, turns: 1 },
+    ],
+    exitSec: 9.3,
+  },
+};

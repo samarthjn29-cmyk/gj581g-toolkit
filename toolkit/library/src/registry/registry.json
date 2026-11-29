@@ -3818,6 +3818,18 @@
    "use": "Best use: Newton's dark room and any 'light through a small hole' turn (camera obscura, the eye's pupil): the old shot closes to a bright point and the new opens from it upside-down, turning upright. Limit: max 1 per act, 3 per episode. Not for: unrelated scene changes.",
    "maxBeats": null,
    "maxShare": null
+  },
+  "VIS-062": {
+   "id": "VIS-062",
+   "folder": "1_Visuals",
+   "name": "CardCarousel",
+   "paths": [
+    "src/components/CardCarousel.tsx"
+   ],
+   "status": "Planned",
+   "use": "Best use: one set said as a set (the six dyes, the seven spectrum colours, the people in a story), then one card brought forward while the line names it. Limit: max 2 beats per episode, at most one per act; 4-8 cards, every card a registered source or a data colour; one move 0.9-3.2 s, the ring rests 1.0 s between moves; at most 4 moves a beat. Not for: a sequence in time (TimelineRail), a comparison of two things (SplitComparisonCard), or any thesis line.",
+   "maxBeats": 2,
+   "maxShare": null
   }
  }
 }

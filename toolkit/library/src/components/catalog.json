@@ -286,5 +286,11 @@
     "beatType": 2,
     "energy": "Calm",
     "grid": false
+  },
+  "CardCarousel": {
+    "assetId": "VIS-062",
+    "beatType": 3,
+    "energy": "Peak",
+    "grid": false
   }
 }

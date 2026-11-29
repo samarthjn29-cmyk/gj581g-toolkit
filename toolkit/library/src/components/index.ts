@@ -48,6 +48,7 @@ import { LayerStage } from "./LayerStage";
 import { KeywordPanel } from "./KeywordPanel";
 import { StillsMontage } from "./StillsMontage";
 import { FlashMontage } from "./FlashMontage";
+import { CardCarousel } from "./CardCarousel";
 
 // Beat-sheet name -> component. catalog.json holds each one's registry ID, beat type and energy
 // (rules/beat-routing.md); the gate scripts read the same file. Episodes may only use components listed here.
@@ -109,6 +110,7 @@ const IMPL: Record<keyof typeof catalog, LibraryEntry["Component"]> = {
   KeywordPanel,
   StillsMontage,
   FlashMontage,
+  CardCarousel,
 };
 
 export const COMPONENTS: Record<string, LibraryEntry> = Object.fromEntries(
