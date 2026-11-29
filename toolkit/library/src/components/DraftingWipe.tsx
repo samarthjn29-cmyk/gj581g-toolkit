@@ -28,14 +28,17 @@ export const DraftingWipe: React.FC<{
   const fadeL = sec(0.3, fps);
   const p = interpolate(frame, [a, a + d], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
   const lean = Math.tan((angle * Math.PI) / 180) * 1080; // horizontal offset between top and bottom of the line
-  const span = 1920 + Math.abs(lean) + 80;
+  // both ends of the leaning line start off the left edge and finish off the right edge, so nothing of the line is left
+  // on screen when the wipe is done (Sam, 29 Nov 2026: the old end left the bottom of the line 110 px inside the frame)
+  const span = 1920 + 2 * Math.abs(lean) + 80;
   const x = -Math.abs(lean) - 40 + span * p; // x of the line's top end
   const X = dir === "right" ? x : 1920 - x;
   const top = X, bot = X - (dir === "right" ? lean : -lean);
   // the old shot keeps what is ahead of the line, the new shot what is behind it
   const behind = dir === "right" ? `polygon(-10px -10px, ${top}px -10px, ${bot}px 1090px, -10px 1090px)` : `polygon(${top}px -10px, 1930px -10px, 1930px 1090px, ${bot}px 1090px)`;
   const done = frame >= a + d;
-  const lineO = frame < a ? 0 : done ? interpolate(frame, [a + d + hold, a + d + hold + fadeL], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  const lineO = frame < a || done ? 0 : 1; // the line has left the frame by the last frame of the wipe
+  void hold; void fadeL;
   const nibY = 1080 * p; // the nib travels down the line as it crosses, so the stroke reads as drawn
   const nibX = top + (bot - top) * (nibY / 1080);
   return (

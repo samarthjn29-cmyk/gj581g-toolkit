@@ -134,6 +134,12 @@ a2["props"]["quoteColor"] = "#FFF8EC"  # cream on the dimmed painting
 a2["assets"] = [x for x in a2["assets"] if x != "SRC-044"]
 add(a2, "SRC-065", "LOK-028")
 
+# ---- Sam's Gate 3 notes (29 Nov 2026)
+# the ring that lands on the eye covers the iris: measured on the full-size frame, iris centre (1129, 430), radius ~46
+B[SK]["transition"]["toShape"] = [1081, 382, 96, 96, 48]
+# Dalton's purple band is drawn as "blue much darkened" (p.31, fact-check 8b); the viewer hears "purple", so the band says so
+B[SS]["props"]["overlay"]["spectrum"]["labels"].append({"text": "PURPLE · “BLUE MUCH DARKENED”", "atSec": 24.03, "x": 1245, "y": 714, "size": 22})
+
 # ---- E_dark_room is act 4's first frame (picture pass M4): LOK-009 graphite room, no running head, so the join is one picture
 B["E_dark_room"]["themeId"] = "LOK-009"
 B["E_dark_room"]["props"]["plaster"] = 0

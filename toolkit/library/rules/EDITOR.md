@@ -40,6 +40,12 @@ the colour check (`scripts/colour-check.py`). It steps frame by frame (1/30 s) a
 12. **Moves finish (26 Nov 2026):** at the end of every opening, dive, wipe or reveal, check the last frames' four
     edges for leftovers: a rim arc, a sliver of the old shot, a mask edge. Shapes that open must clear the
     farthest corner, not a fixed radius.
+13. **Marks on their targets (29 Nov 2026, Sam):** every ring, circle, arrow, box or highlight that lands on a thing is
+    checked on a full-size crop of that thing (not a contact sheet): centred within 5 px and covering it, through its
+    whole hold. A line that sweeps across the frame (drafting wipe, light line, ruler) must leave the frame entirely;
+    check the 3 frames after its last move along all four edges.
+14. **Colours against their words (29 Nov 2026, Sam):** a colour that is spoken by name but drawn differently on
+    purpose (Dalton's purple as "blue much darkened") carries a label in the source's words, or it reads as a mistake.
 
 ## Output (`episodes_src/<EP>/gate3_<act>/EDITOR_<clip>.md`)
 A verdict line, then MUST / SHOULD / TASTE with times and exact fixes (seconds, frames, which prop to change). Fixes
