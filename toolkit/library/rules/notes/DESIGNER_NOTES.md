@@ -21,3 +21,5 @@ the rule, whose call.
 - 2026-11-26 (act 2 v2 Gate 3): SwatchRows labels sit inside the zoomed table; with `zoom` set, place them so they land on screen (x = origin + (target - origin) / zoom).
 - 2026-11-26 (act 2 v2 Gate 3): credits hide in ArchivalScanCard `source` strings too (a library name); search every act file for archive and library names when the no-credits rule is applied.
 - 2026-11-26 (act 2, Sam's miss): look at every highlighter box at full size against its words: it starts on the first letter and ends on the last mark of the phrase, never in the word before or after. snap_highlights.py does the first pass.
+- WCL-E01 act 4 v2 Gate 3, 29 Nov 2026: a chip that names one end of a band (violet / red) is centred under that end, measured on the full-size still; a chip under the incoming white beam reads as wrong.
+- WCL-E01 act 4 v2 Gate 3, 29 Nov 2026: a blur ground can show the scan's own dark margin (S1 Hooke, x 1760+ for the whole shot); check the right and bottom 150 px of the still for a straight dark edge and move `focus` / `zoom` off it.

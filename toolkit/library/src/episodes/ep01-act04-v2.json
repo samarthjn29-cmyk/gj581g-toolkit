@@ -217,7 +217,7 @@
    "id": "SFX-028",
    "file": "public/sfx/kit/pixabay/glass_clink_wine.wav",
    "atSec": 98.35,
-   "volumeDb": -26.0
+   "volumeDb": -21.0
   },
   {
    "id": "SFX-022",
@@ -310,7 +310,7 @@
    "id": "SFX-003",
    "file": "public/sfx/kit/mechanical/shutter_click.wav",
    "atSec": 145.8,
-   "volumeDb": -24.0
+   "volumeDb": -19.0
   },
   {
    "id": "SFX-026",
@@ -373,6 +373,12 @@
    "volumeDb": -25.0
   },
   {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 187.47,
+   "volumeDb": -25.0
+  },
+  {
    "id": "SFX-024",
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav",
    "atSec": 189.55,
@@ -386,7 +392,7 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 196.64,
    "volumeDb": -25.0
   },
@@ -398,7 +404,7 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 203.95,
    "volumeDb": -25.0
   },
@@ -410,13 +416,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 210.25,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 209.29,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 212.06,
    "volumeDb": -25.0
   }
@@ -1335,7 +1341,7 @@
        {
         "text": "violet",
         "atSec": 1.72,
-        "x": 200,
+        "x": 420,
         "y": 700,
         "color": "#6B3FA8"
        }
@@ -1349,7 +1355,7 @@
        {
         "text": "red",
         "atSec": 0.54,
-        "x": 1250,
+        "x": 1080,
         "y": 700,
         "color": "#B3261E"
        }
@@ -1680,9 +1686,7 @@
         "y": 690,
         "accent": true
        }
-      ],
-      "untilSec": 6.08,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -1974,9 +1978,7 @@
         "x": 1180,
         "y": 760
        }
-      ],
-      "untilSec": 7.18,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -2317,9 +2319,7 @@
         "x": 760,
         "y": 770
        }
-      ],
-      "untilSec": 13.27,
-      "exitSec": 0.25
+      ]
      }
     ]
    },
@@ -3141,9 +3141,7 @@
         "y": 760,
         "accent": true
        }
-      ],
-      "untilSec": 8.82,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -3551,21 +3549,21 @@
       {
        "text": "create colour",
        "atSec": 1.96,
-       "x": 330,
-       "y": 300,
+       "x": 140,
+       "y": 410,
        "strikeSec": 2.78
       },
       {
        "text": "light bouncing off things",
        "atSec": 4.2,
        "x": 140,
-       "y": 420
+       "y": 520
       },
       {
        "text": "create it",
        "atSec": 5.4,
        "x": 140,
-       "y": 540,
+       "y": 630,
        "strikeSec": 6.0
       },
       {
@@ -3632,7 +3630,7 @@
     "scene": "beam",
     "seed": 7,
     "soften": 0.3,
-    "endSec": 6.2
+    "endSec": 3.8
    },
    "overlay": {
     "chips": [
@@ -3807,6 +3805,19 @@
       ],
       "untilSec": 11.0,
       "exitSec": 0.25
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "the Royal Society",
+        "atSec": 9.57,
+        "x": 900,
+        "y": 900
+       }
+      ],
+      "untilSec": 11.0,
+      "exitSec": 0.25
      }
     ]
    }
@@ -3943,11 +3954,12 @@
      2883
     ],
     "focus": [
-     0.5,
+     0.36,
      0.4
     ],
     "blurPx": 24,
-    "brightness": 0.92
+    "brightness": 0.92,
+    "zoom": 1.34
    }
   },
   {
@@ -4179,7 +4191,7 @@
       "chips": [
        {
         "text": "colour out of the glass",
-        "atSec": 4.81,
+        "atSec": 3.85,
         "x": 900,
         "y": 620
        }

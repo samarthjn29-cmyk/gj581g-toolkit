@@ -19,3 +19,4 @@ Read before every review, with `../REVIEW_SCORECARD.md`.
 - 2026-11-26 (act 2 v2 Gate 3): a chip that names a number leaves before the data under it changes; check chip `untilSec` against the next phase's `atSec`.
 - 2026-11-26 (act 2 v2 Gate 3): on the closed frames of a blink or wipe, check the left and right edges as well as the last frames (IrisBlink left two slits open).
 - 2026-11-26 (act 2 v2 Gate 3): hit-check measures edges over the whole frame, so a chip slam of a sixth of the frame reads 17% and fails by the number; make the object under it change on the same frame (the stockings snap red with the chip).
+- WCL-E01 act 4 v2 Gate 3, 29 Nov 2026: the last chip before a slide or wipe either rides it whole (`until` unset) or finishes its un-wipe at least 0.15 s before the shot ends; check the cut frame and the first frame after it ("the other colours too" at 112.0; "white again" was up only 0.88 s).

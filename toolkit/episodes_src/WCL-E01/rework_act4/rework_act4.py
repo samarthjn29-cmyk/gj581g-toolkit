@@ -93,18 +93,18 @@ chips(S1, 84, [("one thin beam", word("one", 33.5), 140, 760, {})], until=36.7)
 chips(S1, 84, [("bends the light", word("bends", 39.5), 140, 760, {})], until=43.8)
 
 # ---- D2: red / violet slam in, in their own colours; everything in between; the band is five times longer
-chips(S2, 100, [("violet", word("violet", 45.0), 200, 700, {"color": VIOLET})], until=51.6)
-chips(S2, 100, [("red", word("red", 44.9), 1250, 700, {"color": RED})], until=51.6)
+chips(S2, 100, [("violet", word("violet", 45.0), 420, 700, {"color": VIOLET})], until=51.6)
+chips(S2, 100, [("red", word("red", 44.9), 1080, 700, {"color": RED})], until=51.6)
 chips(S2, 72, [("everything in between", word("everything", 47.0), 520, 870, {})], until=51.6)
 chips(S2, 100, [("five times longer", word("five", 58.0), 150, 770, ACC)], until=60.5)
 
 # ---- G: the crucial experiment
-chips(SG, 72, [("crucial experiment", word("crucial", 85.0), 140, 690, ACC)], until=86.4)
+chips(SG, 72, [("crucial experiment", word("crucial", 85.0), 140, 690, ACC)])  # Gate 3 S: rides the cut whole
 
 # ---- I1: only one colour -> just the blue -> second prism
 chips(SI1, 84, [("only one colour", word("only", 91.5), 140, 760, {})], until=94.0)
 chips(SI1, 130, [("blue", word("blue", 94.0), 820, 740, {"color": BLUE})], until=96.2)
-chips(SI1, 72, [("second prism", word("second", 97.0), 1180, 760, {})], until=98.5)
+chips(SI1, 72, [("second prism", word("second", 97.0), 1180, 760, {})])  # Gate 3 S: rides the hard cut whole
 
 # ---- I2: the act's one impact: set-up "something else", then the punch "It doesn't." (130 px, sub + the picture hits)
 t_it = word("doesn't", 104.0)
@@ -112,7 +112,7 @@ chips(SI2, 90, [("something else", word("something", 102.0), 900, 760, {})], unt
 chips(SI2, 140, [("It doesn't.", t_it, 900, 760, ACC)], until=107.3)
 B[SI2]["hitSec"] = round(t_it - B[SI2]["start"], 2)
 chips(SI2, 72, [("its own fixed amount", word("own", 107.0), 760, 770, {})], until=110.0)
-chips(SI2, 72, [("the other colours too", word("other", 110.0), 760, 770, {})], until=112.0)
+chips(SI2, 72, [("the other colours too", word("other", 110.0), 760, 770, {})])  # Gate 3 M1: rides the slide whole
 
 # ---- J: obstinately
 chips(SJ, 88, [("obstinately", word("obstinately", 114.0), 140, 860, ACC)], until=118.4)
@@ -129,7 +129,7 @@ chips(SL, 72, [("mixed together", word("mixed", 126.9), 1000, 820, {})], until=1
 # ---- M: back together -> white again (the room's own WHITE AGAIN label is replaced by the chip)
 B[SM]["props"]["objects"] = [o for o in B[SM]["props"]["objects"] if not (o.get("kind") == "label" and o.get("text") == "WHITE AGAIN")]
 chips(SM, 80, [("back together", word("back", 135.5), 880, 800, {})], until=138.3)
-chips(SM, 120, [("white again", word("white", 139.0), 1000, 760, ACC)], until=140.45)
+chips(SM, 120, [("white again", word("white", 139.0), 1000, 760, ACC)])  # Gate 3 M2: leaves with the room in the N wipe
 
 # ---- N: page on the cream desk (the grey blur ground was the old look); perfectly white
 B[SN]["ground"] = {"kind": "paper"}
@@ -147,16 +147,19 @@ chips(SP, 56, [("refractions", word("refractions", 161.0), 140, 850, {"strikeSec
 B[SP]["overlay"]["chips"][-1]["inkStrike"] = True
 
 # ---- Q: the plain version on a risograph print of the beam (VIS-066, soften 0.5) in place of the dark blur
-B[SQ]["ground"] = {"kind": "art", "art": "riso", "scene": "beam", "seed": 7, "soften": 0.3, "endSec": 6.2}  # 6.2 s into the shot: the plate stays inside its 3-6 s limit; the cream colour fields carry the rest
+B[SQ]["ground"] = {"kind": "art", "art": "riso", "scene": "beam", "seed": 7, "soften": 0.3, "endSec": 3.8}  # 6.2 s into the shot: the plate stays inside its 3-6 s limit; the cream colour fields carry the rest
 B[SQ]["assets"] = [x for x in B[SQ]["assets"] if x not in ("LOK-028", "SRC-058")]
 add(B[SQ], "VIS-066")
 
 # ---- R: February 1672 lands big; the journal
 chips(SR, 100, [("February 1672", word("february", 180.5), 900, 650, ACC)], until=184.0)
 chips(SR, 60, [("Philosophical Transactions", word("philosophical", 184.0), 900, 810, {})], until=188.9)
+chips(SR, 72, [("the Royal Society", word("royal", 186.5), 900, 900, {})], until=188.9)  # Gate 3 S: 4 s with no change
 
 # ---- S1: the Hooke ground comes up to the cream; "not impressed" in the accent
 B[SH]["ground"]["brightness"] = 0.92
+B[SH]["ground"]["zoom"] = 1.34  # Gate 3 M5: the scan's dark right margin (x 1760+) pushed off the frame
+B[SH]["ground"]["focus"] = [0.36, 0.4]
 chips(SH, 90, [("not impressed", word("not", 196.0), 140, 440, ACC)], until=199.4)
 
 # ---- S2: six years
@@ -166,7 +169,7 @@ chips(SA, 110, [("six years", word("six", 203.5), 1110, 830, ACC)], until=205.2)
 # ---- T: the closing question, bigger: two panels
 ov = B[ST]["overlay"]["chips"][0]["chips"]
 B[ST]["overlay"] = {"chips": []}
-chips(ST, 84, [("colour out of the glass", B[ST]["start"] + ov[0]["atSec"], 900, 620, {})])
+chips(ST, 84, [("colour out of the glass", word("colour", 209.0), 900, 620, {})])  # Gate 3 S: on its word
 chips(ST, 110, [("so where is it?", B[ST]["start"] + ov[1]["atSec"], 900, 780, ACC)])
 
 # ---- the band wipes between cream shots are paper, not dark (A leaves the dark room, so keeps its dark band)
@@ -183,9 +186,9 @@ drop_labels(SI2, ("ITS OWN FIXED AMOUNT",))
 qp = B[SQ]["props"]["panel"]["chips"]
 qd = {c["text"]: c for c in qp}
 qd["glass"].update(x=140, y=300)
-c = qd.pop("doesn't create colour"); c.update(text="create colour", x=330, y=300)
-qd["light bouncing off things"].update(x=140, y=420)
-qd["create it"].update(x=140, y=540)
+c = qd.pop("doesn't create colour"); c.update(text="create colour", x=140, y=410)  # Gate 3 M4: off the riso shutter hole
+qd["light bouncing off things"].update(x=140, y=520)
+qd["create it"].update(x=140, y=630)
 fx = qd["fixed"]
 B[SQ]["props"]["panel"]["chips"] = [x for x in qp if x["text"] != "fixed"]
 chips(SQ, 96, [("fixed", B[SQ]["start"] + fx["atSec"], 1430, 640, ACC)])
@@ -218,6 +221,11 @@ for c in a["audio"]:
         if b["start"] <= c["atSec"] < b["end"] and c["id"] in ("SFX-026", "SFX-016"):
             add(b, c["id"])
 
+# Gate 3 sound pass (29 Nov 2026, rule L): the wine-glass clink (98.35) and the shutter click on the TODAY glass (145.8) sat at
+# -31.5 / -29.2 dB under the voice, below the texture band (-24..-16): +5 dB each
+for c in a["audio"]:
+    if c["file"].endswith("glass_clink_wine.wav") and abs(c["atSec"] - 98.35) < 0.05: c["volumeDb"] = -21.0
+    if c["file"].endswith("shutter_click.wav") and abs(c["atSec"] - 145.8) < 0.05: c["volumeDb"] = -19.0
 a["audio"].sort(key=lambda c: c["atSec"])
 json.dump(a, open(OUT, "w"), indent=1, ensure_ascii=False)
 print("ok", OUT, len(a["beats"]), "shots;", len(pops), "pops;", len(ticks), "ticks")
