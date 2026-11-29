@@ -1,0 +1,84 @@
+import { useTheme } from "../themes";
+import type { Theme } from "../themes";
+
+// The one palette every drawn-art component takes its colours from (Sam, 29 Nov 2026: "Whatever art we create the color
+// pallette of the same should match the overall color pallette of the entire video so that things doesn't seem out of
+// alignment"). Used by ScreenprintLandscape (VIS-063) and AbstractBrushPlate (VIS-064), and by any art made later.
+// Nothing here is a free colour: every value is the theme's own canvas, ink, accent or colour-field family, or a mix of
+// those with each other, so a plate on LOK-033 is built from the same cream, ink, tomato and peach family as the cards
+// around it. A theme with no colour fields gets tints of its accent instead. A dark theme uses its paper palette.
+
+type RGB = [number, number, number];
+
+const toRgb = (c: string): RGB => {
+  const s = c.trim();
+  if (s.startsWith("#")) {
+    const h = s.length === 4 ? s.slice(1).split("").map((x) => x + x).join("") : s.slice(1, 7);
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  const m = s.match(/rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/);
+  if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+  return [128, 128, 128];
+};
+
+const toHex = ([r, g, b]: RGB) =>
+  "#" + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("").toUpperCase();
+
+/** mix a toward b by t (0 = a, 1 = b) */
+export const mixHex = (a: string, b: string, t: number) => {
+  const x = toRgb(a);
+  const y = toRgb(b);
+  return toHex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]);
+};
+
+export type ArtPalette = {
+  paper: string; // the ground
+  paperShade: string; // a shade of the ground for worn edges
+  ink: string; // lines, hatching, dry-brush stripes
+  accent: string; // the theme accent: the one hot colour on a plate
+  accentDeep: string; // accent toward ink
+  rust: string; // deep shadow tone: accent well toward ink
+  coral: string; // colour-field 1
+  coralDeep: string;
+  peach: string; // colour-field 2
+  sand: string; // colour-field 3
+  sandDeep: string;
+  blush: string; // colour-field 4, the lightest
+  /** every colour above except paper, for the conformance check */
+  all: string[];
+};
+
+export const artPaletteFrom = (theme: Theme): ArtPalette => {
+  const c = { ...theme.colors, ...(theme.optical.blobs ? {} : theme.paper ?? {}) };
+  const light = (() => {
+    const [r, g, b] = toRgb(theme.colors.canvas);
+    return (r * 299 + g * 587 + b * 114) / 1000 > 128;
+  })();
+  const paper = light ? theme.colors.canvas : theme.paper?.canvas ?? theme.colors.panel;
+  const ink = light ? theme.colors.ink : theme.paper?.ink ?? "#1E1A17";
+  const accent = c.accent.startsWith("#") ? c.accent : toHex(toRgb(c.accent));
+  const blobs = theme.optical.blobs?.colors;
+  const coral = blobs?.[0] ?? mixHex(accent, paper, 0.45);
+  const peach = blobs?.[1] ?? mixHex(accent, paper, 0.72);
+  const sand = blobs?.[2] ?? mixHex(accent, paper, 0.6);
+  const blush = blobs?.[3] ?? mixHex(accent, paper, 0.86);
+  const p: ArtPalette = {
+    paper,
+    paperShade: mixHex(paper, ink, 0.07),
+    ink,
+    accent,
+    accentDeep: mixHex(accent, ink, 0.22),
+    rust: mixHex(accent, ink, 0.5),
+    coral,
+    coralDeep: mixHex(coral, ink, 0.2),
+    peach,
+    sand,
+    sandDeep: mixHex(sand, ink, 0.2),
+    blush,
+    all: [],
+  };
+  p.all = [p.paper, p.paperShade, p.ink, p.accent, p.accentDeep, p.rust, p.coral, p.coralDeep, p.peach, p.sand, p.sandDeep, p.blush];
+  return p;
+};
+
+export const useArtPalette = () => artPaletteFrom(useTheme());

@@ -298,5 +298,11 @@
     "beatType": 3,
     "energy": "Peak",
     "grid": false
+  },
+  "AbstractBrushPlate": {
+    "assetId": "VIS-064",
+    "beatType": 3,
+    "energy": "Calm",
+    "grid": false
   }
 }

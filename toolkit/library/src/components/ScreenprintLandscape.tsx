@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { useAssets } from "../registry";
 import { reveal } from "../motion";
+import { useArtPalette, type ArtPalette } from "../layers/artPalette";
 
 // VIS-063 ScreenprintLandscape (Sam, 29 Nov 2026: "Can you create such look for some of the scenes? I really like this
 // kind of artwork." after sharing a screenprint-style album-art frame; the look was studied for its ingredients only,
@@ -30,22 +31,17 @@ export type ScreenprintLandscapeProps = {
 
 const W = 1920;
 const H = 1080;
-const PAL = {
-  paper: "#F3EAD5",
-  paperShade: "#E6D9BC",
-  ink: "#1C1612",
-  tomato: "#E2553A",
-  tomatoDeep: "#C23F2B",
-  rust: "#9B3B2A",
-  mauve: "#B572A8",
-  mauveLight: "#CFA0C6",
-  mauveDeep: "#8E4F86",
-  ochre: "#E9B142",
-  ochreDeep: "#C98A24",
-  rose: "#E58BA8",
-  roseDeep: "#C95C86",
-  blossom: "#D8A0C8",
+// Colours come from the shared art palette (src/layers/artPalette.ts), which is the theme's own cream, ink, accent and
+// colour-field family, so the plate matches the cards around it. The old key names stay so the drawing code is unchanged;
+// the hue-named keys (mauve, ochre, rose) now map to the theme's family: coral, sand, coral.
+let PAL: Record<"paper" | "paperShade" | "ink" | "tomato" | "tomatoDeep" | "rust" | "mauve" | "mauveLight" | "mauveDeep" | "ochre" | "ochreDeep" | "rose" | "roseDeep" | "blossom", string> = {
+  paper: "#F4ECDD", paperShade: "#E8DCC4", ink: "#1E1A17", tomato: "#FF4F2E", tomatoDeep: "#C73E26", rust: "#80291A",
+  mauve: "#FF9A7A", mauveLight: "#FFD9C2", mauveDeep: "#80291A", ochre: "#F2B48C", ochreDeep: "#C28E70", rose: "#FF9A7A", roseDeep: "#CC7B62", blossom: "#FFC9A8",
 };
+const palFrom = (a: ArtPalette): typeof PAL => ({
+  paper: a.paper, paperShade: a.paperShade, ink: a.ink, tomato: a.accent, tomatoDeep: a.accentDeep, rust: a.rust,
+  mauve: a.coral, mauveLight: a.blush, mauveDeep: a.rust, ochre: a.sand, ochreDeep: a.sandDeep, rose: a.coral, roseDeep: a.coralDeep, blossom: a.peach,
+});
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -238,6 +234,7 @@ function leaf(L: Layers, cx: number, cy: number, rad: number, fill: string, rot:
 
 export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scene, seed = 11, startSec = 0, skyDrift = 6, accent = "tomato" }) => {
   useAssets(["VIS-063"]);
+  PAL = palFrom(useArtPalette());
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps - startSec;
@@ -335,7 +332,7 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
     flush(L);
     leaf(L, 420, 905, 230, PAL.ochreDeep, 0.3);
     leaf(L, 1540, 965, 200, PAL.ochre, 1.1);
-    bloomHead(L, r, 960, 520, 400, accent === "rose" ? PAL.rose : "#E8779B", accent === "rose" ? PAL.roseDeep : "#D9577F");
+    bloomHead(L, r, 960, 520, 400, accent === "rose" ? PAL.rose : PAL.tomato, accent === "rose" ? PAL.roseDeep : PAL.tomatoDeep);
   }
 
   // the prism and its beam sit on top of the landscape

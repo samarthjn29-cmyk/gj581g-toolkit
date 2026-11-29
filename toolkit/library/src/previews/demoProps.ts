@@ -807,3 +807,9 @@ DEMO.ScreenprintLandscape = { scene: "fells", seed: 11 };
 for (const [id, scene] of [["Fells", "fells"], ["Prism", "prism"], ["Bloom", "bloom"]] as const) {
   DEMO_VARIANTS[`ScreenprintLandscape-${id}`] = { name: "ScreenprintLandscape", sec: 6, props: { scene, seed: 11 } };
 }
+
+// VIS-064 AbstractBrushPlate (29 Nov 2026, Sam asked for random abstract art wherever it fits; ingredients only). Preview layouts.
+DEMO.AbstractBrushPlate = { layout: "rise", seed: 5 };
+for (const [id, layout] of [["Rise", "rise"], ["Drift", "drift"], ["Pool", "pool"]] as const) {
+  DEMO_VARIANTS[`AbstractBrushPlate-${id}`] = { name: "AbstractBrushPlate", sec: 6, props: { layout, seed: 5 } };
+}

@@ -3878,6 +3878,19 @@
    "use": "Best use: a place or an idea said as a place (the fells of Dalton's boyhood, the prism, the flower), as the wide establishing shot of an act or the shot that carries a feeling rather than a fact. Limit: max 3 beats per episode, at most 1 per act, 4-8 s each; no data, quotes or numbers drawn inside it; one warm palette, the seven spectrum colours only in the prism scene. Not for: evidence shots, maps, or two screenprints in a row.",
    "maxBeats": 3,
    "maxShare": null
+  },
+  "VIS-064": {
+   "id": "VIS-064",
+   "folder": "1_Visuals",
+   "name": "AbstractBrushPlate",
+   "paths": [
+    "src/components/AbstractBrushPlate.tsx",
+    "src/layers/artPalette.ts"
+   ],
+   "status": "Planned",
+   "use": "Best use: a breath between ideas where the picture carries a feeling and says nothing (an act's opening or closing beat, the quiet after a heavy line, a backdrop behind one keyword chip with soften 0.35-0.5). Limit: max 3 plates per episode, at most 1 per act, 3-6 s each, never two in a row or next to a ScreenprintLandscape beat; nothing drawn inside it; never behind evidence, quotes, maps or numbers; palette only from src/layers/artPalette.ts (the theme's own cream, ink, accent and colour-field family). Used only where it fits the story. Not for: evidence shots, maps, data.",
+   "maxBeats": 3,
+   "maxShare": null
   }
  }
 }
