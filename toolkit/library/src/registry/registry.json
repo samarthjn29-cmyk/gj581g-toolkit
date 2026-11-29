@@ -3866,6 +3866,18 @@
    "use": "Best use: the act's turn (the sentence that flips the question, the crucial experiment, the evidence), full about 14-16 dB under the voice for 8-30 s. Limit: one per act; never over a number or a quote (dip 28 dB under them). Not for: long stretches, explanations or endings.",
    "maxBeats": null,
    "maxShare": null
+  },
+  "VIS-063": {
+   "id": "VIS-063",
+   "folder": "1_Visuals",
+   "name": "ScreenprintLandscape",
+   "paths": [
+    "src/components/ScreenprintLandscape.tsx"
+   ],
+   "status": "Planned",
+   "use": "Best use: a place or an idea said as a place (the fells of Dalton's boyhood, the prism, the flower), as the wide establishing shot of an act or the shot that carries a feeling rather than a fact. Limit: max 3 beats per episode, at most 1 per act, 4-8 s each; no data, quotes or numbers drawn inside it; one warm palette, the seven spectrum colours only in the prism scene. Not for: evidence shots, maps, or two screenprints in a row.",
+   "maxBeats": 3,
+   "maxShare": null
   }
  }
 }

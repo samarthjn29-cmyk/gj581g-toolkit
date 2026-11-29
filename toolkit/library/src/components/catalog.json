@@ -292,5 +292,11 @@
     "beatType": 3,
     "energy": "Peak",
     "grid": false
+  },
+  "ScreenprintLandscape": {
+    "assetId": "VIS-063",
+    "beatType": 3,
+    "energy": "Peak",
+    "grid": false
   }
 }

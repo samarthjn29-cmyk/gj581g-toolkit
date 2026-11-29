@@ -801,3 +801,9 @@ DEMO_VARIANTS["CardCarousel-Set"] = {
     exitSec: 9.3,
   },
 };
+
+// VIS-063 ScreenprintLandscape (29 Nov 2026, Sam liked a screenprint-style album-art look; ingredients only). Preview scenes.
+DEMO.ScreenprintLandscape = { scene: "fells", seed: 11 };
+for (const [id, scene] of [["Fells", "fells"], ["Prism", "prism"], ["Bloom", "bloom"]] as const) {
+  DEMO_VARIANTS[`ScreenprintLandscape-${id}`] = { name: "ScreenprintLandscape", sec: 6, props: { scene, seed: 11 } };
+}
