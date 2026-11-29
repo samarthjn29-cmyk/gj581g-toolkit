@@ -58,3 +58,9 @@ Every frame is built from a small palette that belongs together:
 - Props in a drawn room (boards, screens, tables) are shaded objects with texture, thickness and a contact shadow, never flat panel rectangles; name and credit tags are dark chips, also on the rail (TimelineRail `labelTone: "chip"`; Designer, act 4, 25 Nov 2026).
 - Strike-throughs on keyword chips should be ink, keeping the accent for the one replacement chip (Designer SHOULD, act 4; not yet built).
 - Spectrum rows and divisions sit straight on the ground, no black backing; a dimmed division is the same gradient at lower opacity, never a dark box over it (Designer, act 5, 25 Nov 2026).
+
+## Art styles per video (Sam, 29 Nov 2026)
+"Do not put per act limit. Use the art styles where they can be used and are good for the story but do not mix too many different art styles in a particular video."
+- No per-act cap on any art plate or painting; each keeps its per-episode limit and best use in register K.
+- Each video picks its art set once (at Gate 0 or its first rework): at most 4-5 styles. WCL-E01: screenprint (VIS-063), abstract brush (VIS-064), period paintings, linocut (VIS-068), plus the riso already locked in act 4 (VIS-066). Other plates stay out of this video.
+- Place art only where it serves the line; never two print-style plates in a row; never behind evidence, quotes, maps or numbers.
