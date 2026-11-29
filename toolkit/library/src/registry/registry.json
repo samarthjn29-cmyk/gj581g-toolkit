@@ -3926,7 +3926,7 @@
     "src/components/art/kit.tsx",
     "src/layers/artPalette.ts"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: an idea about light told as a picture (a beam, a sun, a fan of colour) where a photo or the room diagram would only repeat the narration: an act's opening image, a chapter card backdrop, the breath after a key experiment. Limit: max 2 beats per episode, 1 per act, 3-6 s; nothing inside but the scene (a chip on top, soften 0.3-0.5); never behind evidence, quotes, maps or numbers; never two print-style plates (VIS-063..071) in a row. Not for: data, quotes, a real room.",
    "maxBeats": 2,
    "maxShare": null,
