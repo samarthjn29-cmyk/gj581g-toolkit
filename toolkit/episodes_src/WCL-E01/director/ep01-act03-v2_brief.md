@@ -37,7 +37,7 @@ SRC-065 Wright Orrery 1 of 2 beats; VIS-064 1 of 3 per episode (1 per act); VIS-
 24.9, 26.9, 28.5 (the painting, the chapel labels and the page rising); 72.2 and 72.9 (the match); 103.0-103.8 (prism fan into the eye); 132.8-134 (blue chip over p.43); 154-157 (duller / more alike beside the sticker column); 178.5-181 (plate, eyes, chips); 189-190 (the chip against the portrait).
 
 ## A2_title_match (match into the p.28 card)
-Unchanged from `ep01-act03_brief.md`: TRN-015 focus match [408, 908] on "Its title is"; the ground stays the blurred chapel. The painting sinks before this match, so nothing from it carries into the card. Only the theme (cream) and the chip "his own | eyes" colours change.
+Unchanged from `ep01-act03_brief.md`: TRN-015 focus match [408, 908] on "Its title is"; the ground changes (Sam, 29 Nov 2026, "Go with your recommendation"): the Orrery card sinks at 26.4 s, and the same painting (SRC-065) returns as the room behind the p.28 page, dimmed to 0.55 and blurred 16 px, so one picture carries the first minute of the talk. The quote column is set in cream (`quoteColor`) because the ground is dark; the page and the "his own | eyes" chips stay readable. Painting limit in the manifest: 6 beats.
 
 ## E_dark_room (match into the room)
 Unchanged: TRN-015 into act 4's room, which is its own dark ground (ground rule, Sam 25 Nov 2026). Act 4 opens on this exact framing.

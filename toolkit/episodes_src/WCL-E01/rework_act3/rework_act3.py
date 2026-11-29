@@ -115,6 +115,13 @@ sa["props"]["carry"].append({"srcId": "SRC-065", "file": "public/assets/sources/
                               "atSec": round(tp, 2), "enter": "rise", "tilt": 2, "untilSec": 26.4, "exit": "sink",
                               "caption": "PAINTING · WRIGHT OF DERBY · c. 1766 · NOT DALTON'S TALK", "captionSize": 18})
 add(sa, "SRC-065")
+# the same painting, dimmed and lightly blurred, becomes the room behind the p.28 page (Sam, 29 Nov 2026: "Go with your
+# recommendation"): replaces the blurred chapel ground of A2; the card sinks before the focus match, so the room carries on
+a2 = B["A2_title_match"]
+a2["ground"] = {"kind": "blur", "srcId": "SRC-065", "file": "public/assets/sources/wright_orrery_1766.jpg", "size": [2400, 1684], "focus": [0.5, 0.45], "blurPx": 16, "brightness": 0.55, "zoom": 1.12}
+a2["props"]["quoteColor"] = "#FFF8EC"  # cream on the dimmed painting
+a2["assets"] = [x for x in a2["assets"] if x != "SRC-044"]
+add(a2, "SRC-065", "LOK-028")
 
 # ---- sound plan (ENERGY 6; kit files from G: 6_Sounds, checked at Gate 3): pops under chips, ticks under the named colours,
 # the one thump on "a match.", paper under the painting, a swish into the prism. The act's one sub and riser stay in the cue sheet.

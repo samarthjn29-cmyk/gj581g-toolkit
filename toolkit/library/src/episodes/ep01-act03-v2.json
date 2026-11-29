@@ -588,10 +588,10 @@
     "SFX-024",
     "MUS-007",
     "SRC-042",
-    "SRC-044",
     "TRN-001",
     "TXT-024",
-    "LOK-033"
+    "LOK-033",
+    "SRC-065"
    ],
    "props": {
     "srcId": "SRC-042",
@@ -637,7 +637,8 @@
     ],
     "quote": "Extraordinary Facts relating to the Vision of Colours: with Observations",
     "quoteMarks": false,
-    "source": "JOHN DALTON · 1798 · P. 28"
+    "source": "JOHN DALTON · 1798 · P. 28",
+    "quoteColor": "#FFF8EC"
    },
    "beatTimes": [
     [
@@ -668,15 +669,19 @@
    ],
    "ground": {
     "kind": "blur",
-    "srcId": "SRC-044",
+    "srcId": "SRC-065",
+    "file": "public/assets/sources/wright_orrery_1766.jpg",
     "size": [
-     800,
-     564
+     2400,
+     1684
     ],
     "focus": [
-     0.47,
-     0.5
-    ]
+     0.5,
+     0.45
+    ],
+    "blurPx": 16,
+    "brightness": 0.55,
+    "zoom": 1.12
    },
    "overlay": {
     "chips": [

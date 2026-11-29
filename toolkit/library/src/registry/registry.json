@@ -3912,8 +3912,8 @@
     "public/assets/sources/wright_orrery_1766.jpg"
    ],
    "status": "Active",
-   "use": "Best use: the mood of a lecture evening in the 1760s-90s, a talk to a room by lamplight (WCL-E01 act 3, as a lifted card on 'stands up in front of the town's Society and reads out a paper'). Limit: max 2 beats per episode; always tagged PAINTING · WRIGHT OF DERBY · c. 1766 with the line that it is not Dalton's lecture; shows the era, never evidence about Dalton or a Manchester room. Not for: any claim that a Dalton talk looked like this.",
-   "maxBeats": 2,
+   "use": "Best use: the mood of a lecture evening in the 1760s-90s, a talk to a room by lamplight (WCL-E01 act 3, as a lifted card on 'stands up in front of the town's Society and reads out a paper'). Limit: max 6 beats per episode (1 shot as a lifted card, up to 4 beats as a dimmed, lightly blurred ground under a page or chips, never behind data); always tagged PAINTING · WRIGHT OF DERBY · c. 1766 with the line that it is not Dalton's lecture; shows the era, never evidence about Dalton or a Manchester room. Not for: any claim that a Dalton talk looked like this.",
+   "maxBeats": 6,
    "maxShare": null
   }
  }

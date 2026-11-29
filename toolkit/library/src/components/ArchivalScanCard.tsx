@@ -24,6 +24,7 @@ export type ArchivalScanCardProps = {
   callout?: { atSec: number; dim?: number; keep?: Rect[] }; // keep: boxes that stay bright without a highlight (WCL-E01 act 5 B)
   quoteMarks?: boolean; // false for a book title (not a quote)
   notes?: { text: string; atSec: number; untilSec?: number; accent?: boolean }[]; // mono notes under the source tag, on their words
+  quoteColor?: string; // quote text colour when the ground behind the column is dark (WCL-E01 act 3 A2: cream on the dimmed painting)
   quoteAtSec?: number; // the quote column comes in on its spoken word, not with the card (default: with the card)
   strokes?: StrokesSpec; // TEX-008 ScreenStrokes over the held page, kept off the highlighted words
   startSec?: number;
@@ -44,6 +45,7 @@ export const ArchivalScanCard: React.FC<ArchivalScanCardProps> = ({
   notes = [],
   strokes,
   quoteAtSec,
+  quoteColor,
   startSec = 0,
 }) => {
   useAssets(["VIS-001", "MOT-001", "MOT-002", ...(callout ? ["VIS-029"] : []), ...(strokes ? ["TEX-008"] : [])]);
@@ -157,7 +159,7 @@ export const ArchivalScanCard: React.FC<ArchivalScanCardProps> = ({
             fontWeight: 400,
             fontSize: 58,
             lineHeight: 1.2,
-            color: t.colors.ink,
+            color: quoteColor ?? t.colors.ink,
             ...rise(pQuote),
           }}
         >
