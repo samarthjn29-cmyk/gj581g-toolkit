@@ -22,13 +22,14 @@ const allowed = (b: B) => {
   return !(bd && bd.layout === "full"); // a line over a full-frame picture counts as a full-frame picture
 };
 
-export const RunningHead: React.FC<{ text: string; beats: B[]; fromSec?: number }> = ({ text, beats, fromSec = 0 }) => {
+export const RunningHead: React.FC<{ text: string; beats: B[]; fromSec?: number; untilSec?: number }> = ({ text, beats, fromSec = 0, untilSec }) => {
   useAsset("TXT-013");
   const t = useTheme();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const now = frame / fps;
   if (now < fromSec) return null;
+  if (untilSec !== undefined && now >= untilSec) return null;
   // Opacity follows the shots: 1 inside an allowed shot, with 0.3 s ramps at the edges of each allowed run.
   let o = 0;
   let paper = false; // on a paper ground (LOK-027) the head takes the paper palette's secondary, so it reads

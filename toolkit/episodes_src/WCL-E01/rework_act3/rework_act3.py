@@ -66,12 +66,22 @@ SP = "49+50+51"; SC = "C_carry_into_eye"; SQ = "61+62+63+64+65+66"; SK = "67+68"
 
 # ---- BURST A (40-51): "He lists them, one by one" stacks on the page the list is on
 t = word("one", 46.4)
-chips(SL, 80, [("one by one", t, 1150, 760, {})], until=word("check", t, True) + 0.4)
+chips(SL, 80, [("one by one", t, 1150, 760, {})], until=50.7)  # Gate 3 picture pass M1: its exit ends before the frozen-frame dive into B (51.2)
+# p.34 had 5.4 s with no change (picture pass M5): two keyword chips on their spoken words
+chips(SL, 72, [("careful", word("careful", 40.0), 1150, 640, {})], until=43.0)
+chips(SL, 72, [("oddly", word("oddly", 44.0), 1150, 700, ACC)], until=46.3)
+for n in B[SL]["props"]["notes"]:
+    n.pop("accent", None)  # GREEN in small mono accent on cream is 2.8:1 (picture pass S1): ink
 
 # ---- BURST B (51-74): set-up "to him" then the punch "a match." (thump)
 t_him = word("him", 71.5)
-chips(SB, 84, [("to him,", t_him, 1160, 640, {})], until=word("match", t_him, True) + 0.9)
-chips(SB, 130, [("a match.", word("match", t_him), 1160, 760, ACC)], until=word("match", t_him, True) + 0.9)
+chips(SB, 84, [("to him,", t_him, 1160, 640, {})], until=73.95)
+chips(SB, 130, [("a match.", word("match", t_him), 1160, 760, ACC)], until=73.95)  # exits end by 74.4, before the push into the prism (picture pass M2)
+for l in B[SB]["props"]["labels"]:
+    if l.get("untilSec") == 22.62: l["untilSec"] = 22.2
+
+# the picture hits with the thump (Gate 3 hit-check: the chip alone is 17% of the frame): the stage pops 1 -> 1.05 -> 1 on "match"
+B[SB]["props"]["hitSec"] = round(word("match", t_him) - B[SB]["start"], 2)
 
 # ---- the prism world: wash toward the cream ground (the dark prism photo stays a photo, not art; the strips are data)
 w0 = B[SS]["props"]["worlds"][0]
@@ -80,7 +90,8 @@ B[SS]["props"]["overlay"]["spectrum"]["tracks"]["count"]["color"] = "#FFF8EC"  #
 # (the prism shot stays on its dark photo: colour is its subject, and Sam kept the dark Dalton shot dark in act 2; a taste call for Gate 2)
 # the named colours slam in with ticks as the fills land; set-up before the turn
 ticks.extend([round(B[SS]["start"] + x, 2) for x in (20.93, 21.55, 24.03)])
-chips(SS, 72, [("what a scientist", word("what", 100.0), 1130, 170, {}), ("should", word("should", 100.0), 1600, 170, ACC)], until=102.05)
+chips(SS, 72, [("what a scientist", word("what", 100.0), 1130, 170, {}), ("should", word("should", 100.0), 1130, 275, ACC)], until=102.05)  # its own line: it covered "ist" and ran past the safe area (picture pass M3)
+B[SS]["props"]["overlay"]["spectrum"]["tracks"]["count"]["untilSec"] = 25.5  # the cream line leaves before the ground lightens at 100.3 (M6)
 
 # ---- the turn: the prism opens the next shot (TRN-019 PrismSplit, 1 per act)
 B[SD]["transitionIn"] = "prism"
@@ -123,16 +134,44 @@ a2["props"]["quoteColor"] = "#FFF8EC"  # cream on the dimmed painting
 a2["assets"] = [x for x in a2["assets"] if x != "SRC-044"]
 add(a2, "SRC-065", "LOK-028")
 
+# ---- E_dark_room is act 4's first frame (picture pass M4): LOK-009 graphite room, no running head, so the join is one picture
+B["E_dark_room"]["themeId"] = "LOK-009"
+B["E_dark_room"]["props"]["plaster"] = 0
+add(B["E_dark_room"], "LOK-009")
+a["runningHead"]["untilSec"] = B["E_dark_room"]["start"]
+
 # ---- sound plan (ENERGY 6; kit files from G: 6_Sounds, checked at Gate 3): pops under chips, ticks under the named colours,
 # the one thump on "a match.", paper under the painting, a swish into the prism. The act's one sub and riser stay in the cue sheet.
 seen = sorted(set(round(t, 2) for t in pops))
-a["audio"] += [{"id": "SFX-026", "file": f"{K}tactile/soft_pop_v{1 + i % 3}.wav", "atSec": t, "volumeDb": -25.0} for i, t in enumerate(seen)]
+_pv, _last = [], []
+for t in seen:  # a pop file never repeats within the last two pops (sound-pass rule V)
+    v = next(x for x in (1, 2, 3) if x not in _last[-2:])
+    _last.append(v)
+    _pv.append({"id": "SFX-026", "file": f"{K}tactile/soft_pop_v{v}.wav", "atSec": t, "volumeDb": -25.0})
+a["audio"] += _pv
 a["audio"] += [{"id": "SFX-018", "file": f"{K}mechanical/stopwatch_tick_v{1 + i % 2}.wav", "atSec": t, "volumeDb": -27.0} for i, t in enumerate(sorted(set(ticks)))]
 a["audio"] += [
     {"id": "SFX-005", "file": "public/sfx/muted-thump.wav", "atSec": round(word("match", 71.5) - 0.16, 2), "volumeDb": -22.0},  # the file peaks 0.16 s in
     {"id": "SFX-016", "file": K + "tactile/paper_move.wav", "atSec": round(sa["start"] + tp, 2), "volumeDb": -26.0},  # the painting lifts in
     {"id": "SFX-024", "file": K + "whoosh/air_swish_v3.wav", "atSec": round(B[SD]["start"] - 0.05, 2), "volumeDb": -22.0},  # the prism fan
 ]
+# ---- Gate 3 sound-pass fixes (29 Nov 2026, scripts/sound-pass.py): same-file repeats get another variant, quiet textures that
+# the pass says may be lost are raised to the texture band, and the 161.85 swish leads its cut by 0.2 s
+def fix(t, **kw):
+    hit = [c for c in a["audio"] if abs(c["atSec"] - t) < 0.015]
+    assert len(hit) == 1, (t, hit)
+    c = hit[0]
+    if "file" in kw: c["file"] = kw.pop("file")
+    c.update(kw)
+fix(20.77, volumeDb=-24.0)                                    # pencil, was -29.4 dB vs the voice
+fix(29.40, file=K + "tactile/page_turn.wav", volumeDb=-14.0)  # was the same paper_move 4.6 s after the painting's, and -35.6 dB (page_turn is a quiet file: -11 dB vs the voice at 0 dB)
+fix(40.31, volumeDb=-20.0)                                    # pages_move, was -31.6 dB
+fix(95.43, volumeDb=-24.0); fix(96.05, volumeDb=-24.0)
+fix(98.53, file=f"{K}mechanical/stopwatch_tick_v3.wav", volumeDb=-24.0)
+fix(156.25, file=f"{K}tactile/soft_pop_v3.wav")
+fix(180.28, file=f"{K}tactile/soft_pop_v1.wav")
+fix(189.41, file=f"{K}tactile/soft_pop_v2.wav")
+fix(161.85, atSec=161.60)
 a["audio"].sort(key=lambda c: c["atSec"])
 for c in a["audio"]:
     for b in a["beats"]:

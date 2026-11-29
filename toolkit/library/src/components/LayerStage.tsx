@@ -111,6 +111,7 @@ export type LayerStageProps = {
   // CutOnAction moveTo: false
   arrive?: { dir: "down" | "up" | "left" | "right"; px: number; sec?: number; atSec?: number }; // atSec: when the settle starts (a CutOnAction's leadSec)
   captionUntilSec?: number; // the static caption un-wipes from here (MOT-013)
+  hitSec?: number; // the thump / sub lands here: the whole stage pops 1 -> 1.05 -> 1 in 0.1 s up, 0.35 s down (the picture hits with the sound; hit-check)
   startSec?: number;
 };
 
@@ -343,7 +344,7 @@ const MidPlate: React.FC<{ m: NonNullable<LayerStageProps["mid"]>; cam: XY }> = 
   return <Img src={src} style={{ position: "absolute", left: m.at[0] - m.w / 2 + cam[0], top: m.at[1] - h / 2 + cam[1], width: m.w, height: h, maxWidth: "none" }} />;
 };
 
-export const LayerStage: React.FC<LayerStageProps> = ({ worlds, mid, carry = [], camera = {}, caption, captionUntilSec, labels = [], tag, overlay, arrive, startSec = 0 }) => {
+export const LayerStage: React.FC<LayerStageProps> = ({ worlds, mid, carry = [], camera = {}, caption, captionUntilSec, labels = [], tag, overlay, arrive, hitSec, startSec = 0 }) => {
   useAssets([
     "VIS-059",
     "MOT-016",
@@ -373,7 +374,11 @@ export const LayerStage: React.FC<LayerStageProps> = ({ worlds, mid, carry = [],
   const { fps, durationInFrames } = useVideoConfig();
   const prog = Easing.inOut(Easing.sin)(frame / Math.max(1, durationInFrames - 1));
   const pan = (camera.pan ?? -60) * prog;
-  const push = 1 + (camera.push ?? 0.03) * prog;
+  const push0 = 1 + (camera.push ?? 0.03) * prog;
+  const hUp = hitSec !== undefined ? interpolate(frame, [sec(hitSec, fps), sec(hitSec + 0.1, fps)], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
+  const hDown = hitSec !== undefined ? interpolate(frame, [sec(hitSec + 0.1, fps), sec(hitSec + 0.45, fps)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 0;
+  const pop = 1 + 0.05 * hUp * (1 - hDown);
+  const push = push0 * pop;
   const pIn = interpolate(frame, [sec(startSec, fps), sec(startSec + 0.6, fps)], [0, 1], { ...clamp, easing: SLOW_OUT });
   // arrive: every plane starts offset against the movement and settles (out-cubic)
   const pa = arrive ? interpolate(frame, [sec(arrive.atSec ?? 0, fps), sec((arrive.atSec ?? 0) + (arrive.sec ?? 0.45), fps)], [1, 0], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;

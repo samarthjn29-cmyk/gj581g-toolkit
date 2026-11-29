@@ -5,7 +5,7 @@ import { FocusMatchCut } from "../components/FocusMatchCut";
 import { LensSettle } from "../components/LensSettle";
 import { CinematicFinish, type FinishSpec } from "../layers/CinematicFinish";
 import { COMPONENTS } from "../components";
-import { ThemeOverride, ThemeProvider } from "../themes";
+import { ThemeOverride, ThemeProvider, useTheme } from "../themes";
 import { Ground, groundId, type GroundSpec } from "../layers/Ground";
 import { OpticalStack } from "../layers/OpticalStack";
 import { PrismSplit } from "../components/PrismSplit";
@@ -39,6 +39,7 @@ export type Beat = {
   component: string;
   props: Record<string, unknown>;
   assets: string[]; // every registry ID the beat uses, as on the beat sheet
+  themeId?: string; // this shot alone renders in another theme (act 3's last shot is act 4's dark room, LOK-009: the join is one picture)
   transitionIn?: "cut" | "push" | "slide" | "band" | "block" | "flash" | "match" | "lens" | "draft" | "photocard" | "canvas" | "ink" | "morph" | "action" | "static" | "prism" | "pageturn" | "flood" | "dive" | "iris" | "leak" | "sweep" | "tear" | "rgb" | "whip" | "pinhole"; // lens = TRN-017 LensSettle (a cut that settles through a lens)
   // Options for the transition (22 Nov 2026, Sam: "more transitions and transition music"): band = TRN-011
   // PaperBandWipe {dir, tone}; block = TRN-012 ColourBlockWipe {color (data colour), side}; flash = TRN-013 FlashFrame.
@@ -64,7 +65,7 @@ export type Beat = {
 export type Cue = { id: string; atSec: number; volumeDb?: number; fadeInSec?: number; fadeOutSec?: number; endSec?: number; file?: string };
 // finish: LOK-030 CinematicFinish over the whole act. motionBlur: LOK-031 on the moving transitions (slide, push,
 // match) for their first 0.8 s only, 6 samples at a 180-degree shutter (render cost stays inside those frames).
-export type EpisodeProps = { episodeId: string; themeId: string; beats: Beat[]; voice?: Cue; audio?: Cue[]; note?: string; runningHead?: { text: string; fromSec?: number }; finish?: FinishSpec | false; motionBlur?: boolean; previewMode?: boolean };
+export type EpisodeProps = { episodeId: string; themeId: string; beats: Beat[]; voice?: Cue; audio?: Cue[]; note?: string; runningHead?: { text: string; fromSec?: number; untilSec?: number }; finish?: FinishSpec | false; motionBlur?: boolean; previewMode?: boolean };
 
 const MOVING = new Set(["slide", "push", "match", "canvas", "photocard"]);
 const BlurWindow: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames, children }) => {
@@ -112,6 +113,16 @@ const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
     for (const id of need) if (!beat.assets.includes(id)) throw new Error(`${beat.id}: overlay uses ${id}, which is not listed in the beat's assets.`);
   }
   const over = ov ? <ShotOverlay spec={ov} /> : null;
+  if (beat.themeId) {
+    return (
+      <ThemeProvider themeId={beat.themeId}>
+        <ShotCanvas>
+          <C {...props} />
+          {over}
+        </ShotCanvas>
+      </ThemeProvider>
+    );
+  }
   if (!beat.ground) return over ? <><C {...props} />{over}</> : <C {...props} />;
   if (!beat.assets.includes(groundId(beat.ground))) throw new Error(`${beat.id}: ground ${groundId(beat.ground)} is not listed in the beat's assets.`);
   return (
@@ -238,6 +249,12 @@ const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean }> = ({ beats, motio
   );
 };
 
+// A shot in its own theme paints that theme's canvas over the act's moving colour fields (act 3's last shot is act 4's dark room).
+const ShotCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const t = useTheme();
+  return <AbsoluteFill style={{ background: t.colors.canvas }}>{children}</AbsoluteFill>;
+};
+
 export const Episode: React.FC<EpisodeProps> = ({ themeId, beats, voice, audio = [], runningHead, finish, motionBlur, previewMode }) => (
   // previewMode: a test cut for Sam with candidate (Planned) pieces; frames carry BUILD PREVIEW. Never for a delivery.
   <RegistryModeProvider mode={previewMode ? "build" : "render"}>
@@ -250,7 +267,7 @@ export const Episode: React.FC<EpisodeProps> = ({ themeId, beats, voice, audio =
         ) : (
           <Beats beats={beats} motionBlur={motionBlur} />
         )}
-        {runningHead ? <RunningHead text={runningHead.text} fromSec={runningHead.fromSec} beats={beats} /> : null}
+        {runningHead ? <RunningHead text={runningHead.text} fromSec={runningHead.fromSec} untilSec={runningHead.untilSec} beats={beats} /> : null}
         {voice ? <Sound cue={voice} /> : null}
         {audio.map((c) => (
           <Sound key={`${c.id}${c.atSec}`} cue={c} />

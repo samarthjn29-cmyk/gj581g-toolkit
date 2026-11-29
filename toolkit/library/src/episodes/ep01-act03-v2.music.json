@@ -1,0 +1,156 @@
+{
+ "dur": 208.1,
+ "cues": [
+  {
+   "name": "1 the talk",
+   "file": "public/music/singularity_density_and_time.mp3",
+   "from": 19.85,
+   "at": 0.0,
+   "until": 51.2,
+   "fadeIn": 0.03,
+   "fadeOut": 1.93,
+   "lufs": -34,
+   "levels": [
+    [
+     0,
+     -26
+    ],
+    [
+     2.0,
+     -26
+    ],
+    [
+     2.8,
+     -34
+    ],
+    [
+     51.2,
+     -34
+    ]
+   ]
+  },
+  {
+   "name": "2 the match",
+   "file": "public/music/aether_density_and_time.mp3",
+   "from": 20.0,
+   "at": 50.7,
+   "until": 99.8,
+   "fadeIn": 0.5,
+   "fadeOut": 1.41,
+   "lufs": -48
+  },
+  {
+   "name": "3 the turn",
+   "file": "public/music/caverns_density_and_time.mp3",
+   "from": 20.0,
+   "at": 102.1,
+   "until": 127.0,
+   "fadeIn": 0.05,
+   "fadeOut": 1.94,
+   "lufs": -37
+  },
+  {
+   "name": "4 the guess",
+   "file": "public/music/aether_density_and_time.mp3",
+   "from": 89.81,
+   "at": 126.5,
+   "until": 183.4,
+   "fadeIn": 1.5,
+   "fadeOut": 2.17,
+   "lufs": -48
+  },
+  {
+   "name": "5 the wish",
+   "file": "public/music/singularity_density_and_time.mp3",
+   "from": 19.85,
+   "at": 183.6,
+   "until": 208.1,
+   "fadeIn": 0.5,
+   "fadeOut": 0.6,
+   "lufs": -35,
+   "levels": [
+    [
+     183.6,
+     -35
+    ],
+    [
+     206.7,
+     -35
+    ],
+    [
+     207.08,
+     -27
+    ],
+    [
+     208.1,
+     -27
+    ]
+   ]
+  }
+ ],
+ "quiet": [
+  [
+   85.45,
+   88.85,
+   -50,
+   0.3
+  ],
+  [
+   107.7,
+   109.9,
+   -50,
+   0.3
+  ],
+  [
+   129.4,
+   131.9,
+   -50,
+   0.3
+  ],
+  [
+   165.4,
+   171.3,
+   -50,
+   0.4
+  ],
+  [
+   180.95,
+   183.5,
+   -55,
+   0.06
+  ],
+  [
+   192.6,
+   194.6,
+   -50,
+   0.3
+  ]
+ ],
+ "events": [
+  {
+   "name": "riser",
+   "file": "public/sfx/kit/riser_turn_act3_v1.wav",
+   "at": 99.6,
+   "lufs": -30
+  },
+  {
+   "name": "hit SFX-025",
+   "file": "public/sfx/kit/mechanical/sub_impact_v1.wav",
+   "at": 102.1,
+   "lufs": -29
+  }
+ ],
+ "ids": {
+  "cues": [
+   "MUS-016",
+   "MUS-017",
+   "MUS-018",
+   "MUS-017",
+   "MUS-016"
+  ],
+  "events": [
+   "MUS-015",
+   "SFX-025"
+  ]
+ }
+}
