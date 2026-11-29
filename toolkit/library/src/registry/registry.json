@@ -3956,7 +3956,7 @@
     "src/components/art/kit.tsx",
     "src/layers/artPalette.ts"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: a dark room, a candle, a night experiment where no picture exists (Newton's darkened chamber, Dalton by candlelight) and the drawn room would be too clinical; an act's quiet opening or a chapter break. Limit: max 2 beats per episode, 1 per act, 3-6 s; nothing inside but the scene; tag ILLUSTRATION when it stands for a real room; never evidence of what a room looked like; never two print-style plates in a row.",
    "maxBeats": 2,
    "maxShare": null,
