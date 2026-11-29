@@ -3830,6 +3830,42 @@
    "use": "Best use: one set said as a set (the six dyes, the seven spectrum colours, the people in a story), then one card brought forward while the line names it. Limit: max 2 beats per episode, at most one per act; 4-8 cards, every card a registered source or a data colour; one move 0.9-3.2 s, the ring rests 1.0 s between moves; at most 4 moves a beat. Not for: a sequence in time (TimelineRail), a comparison of two things (SplitComparisonCard), or any thesis line.",
    "maxBeats": 2,
    "maxShare": null
+  },
+  "MUS-016": {
+   "id": "MUS-016",
+   "folder": "7_Music",
+   "name": "SingularityCue",
+   "paths": [
+    "public/music/singularity_density_and_time.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: story and wonder (an act's opening story, a quiet human passage) and the act's closing reprise, entering on the turn sentence; may play alone 2-3 s after the last word. Limit: one story cue and one reprise per act, each 20 s or more, about 14-18 dB under the voice. Not for: explanations of numbers or experiments, thesis lines, quotes (dip 28 dB under them).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-017": {
+   "id": "MUS-017",
+   "folder": "7_Music",
+   "name": "AetherCue",
+   "paths": [
+    "public/music/aether_density_and_time.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: evidence and explanation (numbers, experiments, the how and the why), near-silent about 35-40 dB under the voice. Limit: one cue per explanation stretch, 10 s or more; never the loudest cue of an act. Not for: story passages, turns or endings.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-018": {
+   "id": "MUS-018",
+   "folder": "7_Music",
+   "name": "CavernsCue",
+   "paths": [
+    "public/music/caverns_density_and_time.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: the act's turn (the sentence that flips the question, the crucial experiment, the evidence), full about 14-16 dB under the voice for 8-30 s. Limit: one per act; never over a number or a quote (dip 28 dB under them). Not for: long stretches, explanations or endings.",
+   "maxBeats": null,
+   "maxShare": null
   }
  }
 }

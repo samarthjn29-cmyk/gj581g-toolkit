@@ -1,0 +1,134 @@
+{
+ "dur": 215.7,
+ "quiet": [],
+ "events": [],
+ "ids": {
+  "cues": [
+   "MUS-007",
+   "MUS-012",
+   "MUS-013",
+   "MUS-014"
+  ],
+  "events": []
+ },
+ "cues": [
+  {
+   "name": "1 back to Newton",
+   "file": "/home/claude/bed_lib/raw/Singularity.mp3",
+   "from": 20,
+   "at": 0.0,
+   "until": 67.3,
+   "fadeIn": 0.6,
+   "fadeOut": 1.2,
+   "lufs": -34,
+   "levels": [
+    [
+     0,
+     -26
+    ],
+    [
+     2.0,
+     -26
+    ],
+    [
+     2.9,
+     -34
+    ],
+    [
+     67.3,
+     -34
+    ]
+   ]
+  },
+  {
+   "name": "2 the old belief",
+   "file": "/home/claude/bed_lib/raw/AETHER.mp3",
+   "from": 40,
+   "at": 66.5,
+   "until": 78.0,
+   "fadeIn": 0.8,
+   "fadeOut": 0.5,
+   "lufs": -53
+  },
+  {
+   "name": "3 the crucial experiment",
+   "file": "/home/claude/bed_lib/raw/CAVERNS.mp3",
+   "from": 85,
+   "at": 77.4,
+   "until": 88.4,
+   "fadeIn": 0.5,
+   "fadeOut": 0.8,
+   "lufs": -33
+  },
+  {
+   "name": "4 the test and the sorting",
+   "file": "/home/claude/bed_lib/raw/AETHER.mp3",
+   "from": 60,
+   "at": 87.8,
+   "until": 178.2,
+   "fadeIn": 0.8,
+   "fadeOut": 0.6,
+   "lufs": -53
+  },
+  {
+   "name": "5 the letter and the question",
+   "file": "/home/claude/bed_lib/raw/Singularity.mp3",
+   "from": 140,
+   "at": 177.9,
+   "until": 215.7,
+   "fadeIn": 1.0,
+   "fadeOut": 1.0,
+   "lufs": -35,
+   "levels": [
+    [
+     177.9,
+     -35
+    ],
+    [
+     196.8,
+     -35
+    ],
+    [
+     197.2,
+     -39
+    ],
+    [
+     198.9,
+     -39
+    ],
+    [
+     199.4,
+     -35
+    ],
+    [
+     205.8,
+     -35
+    ],
+    [
+     206.0,
+     -38.5
+    ],
+    [
+     207.6,
+     -38.5
+    ],
+    [
+     208.0,
+     -35
+    ],
+    [
+     212.7,
+     -35
+    ],
+    [
+     213.9,
+     -27
+    ],
+    [
+     215.7,
+     -27
+    ]
+   ]
+  }
+ ]
+}

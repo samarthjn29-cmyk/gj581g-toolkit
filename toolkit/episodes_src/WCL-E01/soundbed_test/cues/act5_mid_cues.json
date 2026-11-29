@@ -1,0 +1,159 @@
+{
+ "dur": 166.34,
+ "events": [],
+ "ids": {
+  "cues": [
+   "MUS-007",
+   "MUS-012",
+   "MUS-013",
+   "MUS-014"
+  ],
+  "events": []
+ },
+ "quiet": [
+  [
+   16.04,
+   18.98,
+   -62,
+   0.3
+  ],
+  [
+   26.54,
+   31.76,
+   -62,
+   0.3
+  ],
+  [
+   123.36,
+   126.76,
+   -50,
+   0.2
+  ],
+  [
+   136.85,
+   140.01,
+   -62,
+   0.3
+  ]
+ ],
+ "cues": [
+  {
+   "name": "1 the book",
+   "file": "/home/claude/bed_lib/raw/Singularity.mp3",
+   "from": 20,
+   "at": 0.0,
+   "until": 33.0,
+   "fadeIn": 0.6,
+   "fadeOut": 1.0,
+   "lufs": -34,
+   "levels": [
+    [
+     0,
+     -26
+    ],
+    [
+     1.6,
+     -26
+    ],
+    [
+     2.5,
+     -34
+    ],
+    [
+     33.0,
+     -34
+    ]
+   ]
+  },
+  {
+   "name": "2 rays, things and candles",
+   "file": "/home/claude/bed_lib/raw/AETHER.mp3",
+   "from": 40,
+   "at": 32.16,
+   "until": 100.8,
+   "fadeIn": 0.6,
+   "fadeOut": 0.3,
+   "lufs": -53
+  },
+  {
+   "name": "3 seven colours",
+   "file": "/home/claude/bed_lib/raw/Singularity.mp3",
+   "from": 60,
+   "at": 103.61,
+   "until": 130.79,
+   "fadeIn": 0.6,
+   "fadeOut": 0.6,
+   "lufs": -34
+  },
+  {
+   "name": "4 Dalton's knowledge",
+   "file": "/home/claude/bed_lib/raw/CAVERNS.mp3",
+   "from": 85,
+   "at": 130.49,
+   "until": 141.6,
+   "fadeIn": 0.6,
+   "fadeOut": 0.8,
+   "lufs": -33
+  },
+  {
+   "name": "5 the tinted jelly",
+   "file": "/home/claude/bed_lib/raw/AETHER.mp3",
+   "from": 40,
+   "at": 141.0,
+   "until": 156.6,
+   "fadeIn": 0.6,
+   "fadeOut": 0.5,
+   "lufs": -53
+  },
+  {
+   "name": "6 someone has to open it",
+   "file": "/home/claude/bed_lib/raw/Singularity.mp3",
+   "from": 140,
+   "at": 156.2,
+   "until": 166.34,
+   "fadeIn": 0.8,
+   "fadeOut": 0.03,
+   "lufs": -35,
+   "levels": [
+    [
+     156.2,
+     -35
+    ],
+    [
+     162.2,
+     -35
+    ],
+    [
+     162.6,
+     -38.5
+    ],
+    [
+     163.3,
+     -38.5
+    ],
+    [
+     163.5,
+     -35
+    ],
+    [
+     164.54,
+     -27
+    ],
+    [
+     166.34,
+     -27
+    ]
+   ]
+  }
+ ],
+ "sweeps": [
+  [
+   73.3,
+   0.8
+  ],
+  [
+   144.05,
+   0.7
+  ]
+ ]
+}
