@@ -5,6 +5,10 @@ import { assetFile, useAsset, useAssets, useSourceFile } from "../registry";
 import { chapterColour } from "../themes/chapterKey";
 import { ScreenprintLandscape, type ScreenprintScene } from "../components/ScreenprintLandscape";
 import { AbstractBrushPlate, type AbstractLayout } from "../components/AbstractBrushPlate";
+import { RisoPrint, type RisoScene } from "../components/RisoPrint";
+import { PaperCutCollage, type PaperCutScene } from "../components/PaperCutCollage";
+import { LinocutPlate, type LinocutScene } from "../components/LinocutPlate";
+import { CyanotypePrint, type CyanotypeScene } from "../components/CyanotypePrint";
 
 // The ground a shot sits on (Sam, 23 Nov 2026: "it gets a bit boring when you use only one background for all
 // your frames"; study styles/BACKGROUNDS_STUDY_2026-11-23.md). The rule: no ground for more than 2 shots in a row,
@@ -25,10 +29,16 @@ export type GroundSpec =
   | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number }
   | { kind: "inset"; act: number }
   | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number }
-  | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number };
+  | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number }
+  // the six print-style plates of 29 Nov 2026 (VIS-066..071) that are a scene on their own can also lie behind a keyword shot (soften 0.3-0.5)
+  | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; endSec?: number }
+  | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; endSec?: number }
+  | { kind: "art"; art: "linocut"; scene?: LinocutScene; seed?: number; soften?: number; builtSec?: number; endSec?: number }
+  | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; soften?: number; builtSec?: number; endSec?: number };
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
-export const groundId = (g: GroundSpec) => (g.kind === "art" ? (g.art === "screenprint" ? "VIS-063" : "VIS-064") : GROUND_IDS[g.kind]);
+const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071" };
+export const groundId = (g: GroundSpec) => (g.kind === "art" ? ART_IDS[g.art] : GROUND_IDS[g.kind]);
 
 const Dust: React.FC<{ n: number; color: string; opacity: number; seed: number }> = ({ n, color, opacity, seed }) => {
   const frame = useCurrentFrame();
@@ -56,7 +66,7 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
   useAssets([groundId(spec)]);
   const t = useTheme();
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { durationInFrames, fps } = useVideoConfig();
   const p = durationInFrames > 1 ? frame / (durationInFrames - 1) : 0;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   switch (spec.kind) {
@@ -175,11 +185,23 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
     case "art": {
       // the art arrives already drawn (builtSec seconds into its own reveal), then keeps its slow life (drift, breathing)
       const built = -(spec.builtSec ?? (spec.art === "screenprint" ? 3.2 : 1.2));
-      return spec.art === "screenprint" ? (
-        <ScreenprintLandscape scene={spec.scene} seed={spec.seed ?? 11} startSec={built} soften={spec.soften} veil={spec.veil} bloomX={spec.bloomX} bloomY={spec.bloomY} bloomSize={spec.bloomSize} />
-      ) : (
-        <AbstractBrushPlate layout={spec.layout} seed={spec.seed ?? 5} startSec={built} soften={spec.soften} />
-      );
+      // endSec (print plates, 29 Nov 2026): the plate lifts away over 0.9 s so it stays inside its 3-6 s limit while the shot runs on
+      const lift = "endSec" in spec && spec.endSec !== undefined ? 1 - Math.min(1, Math.max(0, (frame / fps - (spec.endSec - 0.9)) / 0.9)) : 1;
+      const plate = ((): React.ReactNode => { switch (spec.art) {
+        case "screenprint":
+          return <ScreenprintLandscape scene={spec.scene} seed={spec.seed ?? 11} startSec={built} soften={spec.soften} veil={spec.veil} bloomX={spec.bloomX} bloomY={spec.bloomY} bloomSize={spec.bloomSize} />;
+        case "riso":
+          return <RisoPrint scene={spec.scene} seed={spec.seed} startSec={built} soften={spec.soften} />;
+        case "papercut":
+          return <PaperCutCollage scene={spec.scene} startSec={built} soften={spec.soften} />;
+        case "linocut":
+          return <LinocutPlate scene={spec.scene} seed={spec.seed} startSec={built} soften={spec.soften} />;
+        case "cyanotype":
+          return <CyanotypePrint scene={spec.scene} startSec={built} soften={spec.soften} />;
+        default:
+          return <AbstractBrushPlate layout={spec.layout} seed={spec.seed ?? 5} startSec={built} soften={spec.soften} />;
+      } })();
+      return lift >= 1 ? <>{plate}</> : <AbsoluteFill style={{ opacity: lift }}>{plate}</AbsoluteFill>;
     }
     case "inset": {
       const c = chapterColour(spec.act);

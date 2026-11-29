@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Freeze, Img, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Freeze, Img, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import { FocusMatchCut } from "../components/FocusMatchCut";
 import { LensSettle } from "../components/LensSettle";
@@ -50,6 +50,7 @@ export type Beat = {
   // The shot's ground (LOK-027 paper, MAP-011 map, LOK-028 blur, VIS-050 collage, LOK-029 inset); none = the theme
   // canvas (graphite). Its ID must be in `assets`. Rule in scripts/ground-check.mjs.
   ground?: GroundSpec;
+  hitSec?: number; // a thump or sub lands here (seconds from the shot's start): the whole shot pops 1 -> 1.05 -> 1 (0.1 s up, 0.35 s down); for shots with no stage of their own (PerspectiveGrid, KeywordPanel)
   focus?: [number, number]; // key point for a push-through (the last shot's key picture)
   beats?: string[]; // the beat-sheet beats this shot covers (a shot may join beats whose picture carries on)
   // chips, quote chips and stickers over the component (layers/ShotOverlay.tsx); their IDs must be in `assets`
@@ -101,6 +102,15 @@ const Sound: React.FC<{ cue: Cue }> = ({ cue }) => {
 // to the bare canvas because every component faded its base in from 0). The shot's base entrance is moved
 // before its first frame (startSec -1); cued overlays keep their own times. A shot whose act file sets a
 // deliberate startSec (> 0.3 s, e.g. a dark room fading up from a dark shot) keeps it.
+const HitPop: React.FC<{ hitSec?: number; children: React.ReactNode }> = ({ hitSec, children }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (hitSec === undefined) return <>{children}</>;
+  const t = frame / fps - hitSec;
+  const s = t < 0 ? 1 : t < 0.1 ? 1 + 0.05 * Easing.out(Easing.cubic)(t / 0.1) : t < 0.45 ? 1 + 0.05 * (1 - Easing.inOut(Easing.cubic)((t - 0.1) / 0.35)) : 1;
+  return <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: "50% 50%" }}>{children}</AbsoluteFill>;
+};
+
 const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
   const entry = COMPONENTS[beat.component];
   if (!entry) throw new Error(`${beat.id}: ${beat.component} is not a library component.`);
@@ -113,23 +123,31 @@ const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
     for (const id of need) if (!beat.assets.includes(id)) throw new Error(`${beat.id}: overlay uses ${id}, which is not listed in the beat's assets.`);
   }
   const over = ov ? <ShotOverlay spec={ov} /> : null;
+  const hit = (n: React.ReactNode) => (beat.hitSec !== undefined ? <HitPop hitSec={beat.hitSec}>{n}</HitPop> : <>{n}</>);
   if (beat.themeId) {
-    return (
-      <ThemeProvider themeId={beat.themeId}>
-        <ShotCanvas>
-          <C {...props} />
-          {over}
-        </ShotCanvas>
-      </ThemeProvider>
+    // the shot's picture is in its own theme (act 4's drawn dark room, LOK-009); its chips, tags and quotes stay in the act's theme, so one accent runs through the act
+    return hit(
+      <>
+        <ThemeProvider themeId={beat.themeId}>
+          <ShotCanvas>
+            <C {...props} />
+          </ShotCanvas>
+        </ThemeProvider>
+        {over}
+      </>,
     );
   }
-  if (!beat.ground) return over ? <><C {...props} />{over}</> : <C {...props} />;
+  if (!beat.ground) return hit(<><C {...props} />{over}</>);
   if (!beat.assets.includes(groundId(beat.ground))) throw new Error(`${beat.id}: ground ${groundId(beat.ground)} is not listed in the beat's assets.`);
   return (
     <ThemeOverride paper={beat.ground.kind === "paper" && beat.ground.tone !== "dark"}>
       <Ground spec={beat.ground} />
-      <C {...props} />
-      {over}
+      {hit(
+        <>
+          <C {...props} />
+          {over}
+        </>,
+      )}
     </ThemeOverride>
   );
 };
