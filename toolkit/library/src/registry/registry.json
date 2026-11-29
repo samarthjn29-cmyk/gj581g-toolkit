@@ -3891,6 +3891,18 @@
    "use": "Best use: a breath between ideas where the picture carries a feeling and says nothing (an act's opening or closing beat, the quiet after a heavy line, a backdrop behind one keyword chip with soften 0.35-0.5). Limit: max 3 plates per episode, at most 1 per act, 3-6 s each, never two in a row or next to a ScreenprintLandscape beat; nothing drawn inside it; never behind evidence, quotes, maps or numbers; palette only from src/layers/artPalette.ts (the theme's own cream, ink, accent and colour-field family). Used only where it fits the story. Not for: evidence shots, maps, data.",
    "maxBeats": 3,
    "maxShare": null
+  },
+  "VIS-065": {
+   "id": "VIS-065",
+   "folder": "1_Visuals",
+   "name": "ModernistFigure",
+   "paths": [
+    "src/components/ModernistFigure.tsx"
+   ],
+   "status": "Planned",
+   "use": "Best use: a person and an idea at once, said as a picture (Dalton and the flower, Newton and the prism) at an act's opening or turn, or behind a title (side right). Limit: max 3 beats per episode, at most 1 per act, 3-6 s; never a likeness (no face, no name; ILLUSTRATION tag when a real person is meant); nothing drawn inside it; colours only from artPalette, the fan's colours only in the prism scene; never next to a ScreenprintLandscape or AbstractBrushPlate beat.",
+   "maxBeats": 3,
+   "maxShare": null
   }
  }
 }

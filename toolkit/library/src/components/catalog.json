@@ -304,5 +304,11 @@
     "beatType": 3,
     "energy": "Calm",
     "grid": false
+  },
+  "ModernistFigure": {
+    "assetId": "VIS-065",
+    "beatType": 3,
+    "energy": "Peak",
+    "grid": false
   }
 }

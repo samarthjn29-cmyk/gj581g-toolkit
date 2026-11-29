@@ -813,3 +813,9 @@ DEMO.AbstractBrushPlate = { layout: "rise", seed: 5 };
 for (const [id, layout] of [["Rise", "rise"], ["Drift", "drift"], ["Pool", "pool"]] as const) {
   DEMO_VARIANTS[`AbstractBrushPlate-${id}`] = { name: "AbstractBrushPlate", sec: 6, props: { layout, seed: 5 } };
 }
+
+// VIS-065 ModernistFigure (29 Nov 2026, Sam liked a mid-century album-cover look; ingredients only). Preview scenes.
+DEMO.ModernistFigure = { scene: "flower" };
+for (const [id, scene] of [["Flower", "flower"], ["Prism", "prism"]] as const) {
+  DEMO_VARIANTS[`ModernistFigure-${id}`] = { name: "ModernistFigure", sec: 5, props: { scene } };
+}
