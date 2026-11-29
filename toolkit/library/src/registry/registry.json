@@ -4006,6 +4006,18 @@
    "maxBeats": 2,
    "maxShare": null,
    "description": "A tea-toned cyanotype sun print: a brushed sheet that darkens as it plays (the exposure is the move), the things laid on it printing pale and soft; scenes fronds (ferns and a prism) and leaves. Warm browns only. Built 29 Nov 2026."
+  },
+  "SRC-066": {
+   "id": "SRC-066",
+   "folder": "11_Sources",
+   "name": "Rubens_RainbowLandscape_c1636",
+   "paths": [
+    "public/assets/sources/rubens_rainbow_landscape_1636.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: the rainbow as everyone knew it before it was counted (WCL-E01 act 5, a lifted card on 'Newton also gives us the rainbow we learn at school'). Limit: max 4 beats per episode (1 shot as a lifted card, up to 3 beats as a dimmed, lightly blurred ground under chips, never behind data or the spectrum strip); always tagged PAINTING · RUBENS · c. 1636 · BEFORE NEWTON. Not for: any claim about the number or order of a rainbow's colours.",
+   "maxBeats": 4,
+   "maxShare": null
   }
  }
 }

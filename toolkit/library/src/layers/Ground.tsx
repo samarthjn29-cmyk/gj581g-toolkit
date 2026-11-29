@@ -28,13 +28,13 @@ export type GroundSpec =
   | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number; wash?: number } // blurPx/brightness/zoom: default 38 / 0.42 / 1.18; wash 0-1: a light page ground (the theme canvas laid over the blurred page, a soft warm vignette instead of the dark one; act 4 v2 Gate 3, 29 Nov 2026)
   | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number }
   | { kind: "inset"; act: number }
-  | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number }
-  | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number }
+  | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   // the six print-style plates of 29 Nov 2026 (VIS-066..071) that are a scene on their own can also lie behind a keyword shot (soften 0.3-0.5)
-  | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec } // under: the ground the plate lifts off to (Sam, 29 Nov 2026, act 4 v2 Gate 3: the bare colour fields after the lift "can be improved")
-  | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec }
-  | { kind: "art"; art: "linocut"; scene?: LinocutScene; seed?: number; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec }
-  | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; soften?: number; builtSec?: number; endSec?: number; under?: GroundSpec };
+  | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec } // under: the ground the plate lifts off to (Sam, 29 Nov 2026, act 4 v2 Gate 3: the bare colour fields after the lift "can be improved")
+  | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "linocut"; scene?: LinocutScene; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec };
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
 const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071" };
@@ -191,9 +191,12 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
     }
     case "art": {
       // the art arrives already drawn (builtSec seconds into its own reveal), then keeps its slow life (drift, breathing)
-      const built = -(spec.builtSec ?? (spec.art === "screenprint" ? 3.2 : 1.2));
+      const built = ("fromSec" in spec && spec.fromSec !== undefined ? spec.fromSec : 0) - (spec.builtSec ?? (spec.art === "screenprint" ? 3.2 : 1.2));
       // endSec (print plates, 29 Nov 2026): the plate lifts away over 0.9 s so it stays inside its 3-6 s limit while the shot runs on
-      const lift = "endSec" in spec && spec.endSec !== undefined ? 1 - Math.min(1, Math.max(0, (frame / fps - (spec.endSec - 0.9)) / 0.9)) : 1;
+      const lift0 = "endSec" in spec && spec.endSec !== undefined ? 1 - Math.min(1, Math.max(0, (frame / fps - (spec.endSec - 0.9)) / 0.9)) : 1;
+      // fromSec (WCL-E01 act 5 v2, 29 Nov 2026): the plate comes up over 0.6 s mid-shot, on the line it pictures, over `under`
+      const from = "fromSec" in spec && spec.fromSec !== undefined ? Math.min(1, Math.max(0, (frame / fps - spec.fromSec) / 0.6)) : 1;
+      const lift = Math.min(lift0, from);
       const plate = ((): React.ReactNode => { switch (spec.art) {
         case "screenprint":
           return <ScreenprintLandscape scene={spec.scene} seed={spec.seed ?? 11} startSec={built} soften={spec.soften} veil={spec.veil} bloomX={spec.bloomX} bloomY={spec.bloomY} bloomSize={spec.bloomSize} />;
