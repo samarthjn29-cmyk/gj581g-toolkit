@@ -153,9 +153,9 @@ export const AbstractBrushPlate: React.FC<AbstractBrushPlateProps> = ({ layout, 
       { x: 1100, y: 1140, angle: -1.0, len: 640, spread: 0.7, n: 14, w: 15, color: A.accentDeep, opacity: 0.5 },
     ];
     stripes = [
-      { x: -60, y: 90, w: 2100, h: 56, rot: 0.8 },
-      { x: 300, y: 170, w: 1700, h: 90, rot: 0.8 },
-      { x: -60, y: 290, w: 1200, h: 40, rot: 0.8 },
+      { x: -60, y: 170, w: 2100, h: 56, rot: 0.8 },
+      { x: 300, y: 250, w: 1700, h: 90, rot: 0.8 },
+      { x: -60, y: 370, w: 1200, h: 40, rot: 0.8 },
     ];
     partial = { cx: 1700, cy: 560, r: 240, color: A.sand, clip: { x: 1500, y: 360, w: 420, h: 400 } };
     corner = { x: 1580, y: 780, w: 340, h: 300 };

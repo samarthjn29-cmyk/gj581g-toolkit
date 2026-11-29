@@ -3,6 +3,8 @@ import { AbsoluteFill, Img, interpolate, random, useCurrentFrame, useVideoConfig
 import { isLightTheme, useTheme } from "../themes";
 import { assetFile, useAsset, useAssets, useSourceFile } from "../registry";
 import { chapterColour } from "../themes/chapterKey";
+import { ScreenprintLandscape, type ScreenprintScene } from "../components/ScreenprintLandscape";
+import { AbstractBrushPlate, type AbstractLayout } from "../components/AbstractBrushPlate";
 
 // The ground a shot sits on (Sam, 23 Nov 2026: "it gets a bit boring when you use only one background for all
 // your frames"; study styles/BACKGROUNDS_STUDY_2026-11-23.md). The rule: no ground for more than 2 shots in a row,
@@ -14,14 +16,19 @@ import { chapterColour } from "../themes/chapterKey";
 //   blur    LOK-028 BlurPlate: the shot's own photo, enlarged, blurred and darkened behind the sharp card.
 //   collage VIS-050 CollageGround: 3-6 registered sources scattered, turned, blurred and dimmed.
 //   inset   LOK-029 InsetGround: a deeper canvas with the act's chapter colour (LOK-026) as a low glow and slow dust.
+//   art     VIS-063 ScreenprintLandscape or VIS-064 AbstractBrushPlate drawn behind the shot (Sam, 29 Nov 2026: "Update act 1
+//           and act 2 for this new art"); only where the art's own best use fits; soften/veil keep the words readable.
 export type GroundSpec =
   | { kind: "paper"; seed?: number; tone?: "light" | "dark"; tex?: { file: string; strength?: number } } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
   | { kind: "map"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number }
   | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number } // blurPx/brightness/zoom: default 38 / 0.42 / 1.18
   | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number }
-  | { kind: "inset"; act: number };
+  | { kind: "inset"; act: number }
+  | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number }
+  | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number };
 
-export const GROUND_IDS: Record<GroundSpec["kind"], string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
+export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
+export const groundId = (g: GroundSpec) => (g.kind === "art" ? (g.art === "screenprint" ? "VIS-063" : "VIS-064") : GROUND_IDS[g.kind]);
 
 const Dust: React.FC<{ n: number; color: string; opacity: number; seed: number }> = ({ n, color, opacity, seed }) => {
   const frame = useCurrentFrame();
@@ -46,7 +53,7 @@ const cover = (size: readonly [number, number], scale: number, focus: readonly [
 };
 
 export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
-  useAssets([GROUND_IDS[spec.kind]]);
+  useAssets([groundId(spec)]);
   const t = useTheme();
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
@@ -163,6 +170,15 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
           </AbsoluteFill>
           <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, ${t.colors.dimMask} 100%)` }} />
         </AbsoluteFill>
+      );
+    }
+    case "art": {
+      // the art arrives already drawn (builtSec seconds into its own reveal), then keeps its slow life (drift, breathing)
+      const built = -(spec.builtSec ?? (spec.art === "screenprint" ? 3.2 : 1.2));
+      return spec.art === "screenprint" ? (
+        <ScreenprintLandscape scene={spec.scene} seed={spec.seed ?? 11} startSec={built} soften={spec.soften} veil={spec.veil} bloomX={spec.bloomX} bloomY={spec.bloomY} bloomSize={spec.bloomSize} />
+      ) : (
+        <AbstractBrushPlate layout={spec.layout} seed={spec.seed ?? 5} startSec={built} soften={spec.soften} />
       );
     }
     case "inset": {

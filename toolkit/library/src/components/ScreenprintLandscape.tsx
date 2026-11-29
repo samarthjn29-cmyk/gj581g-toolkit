@@ -27,6 +27,15 @@ export type ScreenprintLandscapeProps = {
   skyDrift?: number;
   /** a tint for the sun and the main field: "tomato" (default), "rose" */
   accent?: "tomato" | "rose";
+  /** 0-0.6: a paper veil over the whole plate so words read on it */
+  soften?: number;
+  /** "left": paper veil fading from the left edge to the middle, for a title on the left */
+  veil?: "left" | "none";
+  /** bloom scene: where the flower head sits (default 960) */
+  bloomX?: number;
+  /** bloom scene: flower centre y (default 520) and head size (default 400) */
+  bloomY?: number;
+  bloomSize?: number;
 };
 
 const W = 1920;
@@ -235,7 +244,7 @@ function leaf(L: Layers, cx: number, cy: number, rad: number, fill: string, rot:
   flush(L);
 }
 
-export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scene, seed = 11, startSec = 0, skyDrift = 6, accent = "tomato" }) => {
+export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scene, seed = 11, startSec = 0, skyDrift = 6, accent = "tomato", soften = 0, veil = "none", bloomX = 960, bloomY = 520, bloomSize = 400 }) => {
   useAssets(["VIS-063"]);
   const ART = useArtPalette();
   PAL = palFrom(ART);
@@ -254,7 +263,7 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
   const skyBottom = scene === "bloom" ? 560 : 640;
 
   // sun (printed first so every hill sits in front of it)
-  const sunPos = scene === "prism" ? { x: 300, y: 650, r: 170 } : scene === "bloom" ? { x: 1380, y: 480, r: 210 } : { x: 960, y: 610, r: 300 };
+  const sunPos = scene === "prism" ? { x: 300, y: 650, r: 170 } : scene === "bloom" ? { x: Math.min(1380 + (bloomX - 960), 1770), y: 480, r: 210 } : { x: 960, y: 610, r: 300 };
   const sunL = mk(1000);
   sun(sunL, r, sunPos.x, sunPos.y, sunPos.r, sunFill, sunDeep);
 
@@ -332,12 +341,12 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
   }
   if (scene === "bloom") {
     for (let i = 0; i < 10; i++) pine(L, r, 1500 + i * 36 + r() * 16, nearR(1500 + i * 36) + 8, 70 + r() * 90, PAL.mauveDeep);
-    L.inks.push(<path key={K(L)} d={`M770,1090 C 810,920 910,780 960,650`} stroke={PAL.ink} strokeWidth={12} fill="none" strokeLinecap="round" />);
-    L.inks.push(<path key={K(L)} d={`M770,1090 C 810,920 910,780 960,650`} stroke={PAL.ochre} strokeWidth={5} fill="none" strokeLinecap="round" />);
+    L.inks.push(<path key={K(L)} d={`M${770 + bloomX - 960},1090 C ${810 + bloomX - 960},920 ${910 + bloomX - 960},${780 + bloomY - 520} ${bloomX},${650 + bloomY - 520}`} stroke={PAL.ink} strokeWidth={12} fill="none" strokeLinecap="round" />);
+    L.inks.push(<path key={K(L)} d={`M${770 + bloomX - 960},1090 C ${810 + bloomX - 960},920 ${910 + bloomX - 960},${780 + bloomY - 520} ${bloomX},${650 + bloomY - 520}`} stroke={PAL.ochre} strokeWidth={5} fill="none" strokeLinecap="round" />);
     flush(L);
     leaf(L, 420, 905, 230, PAL.ochreDeep, 0.3);
     leaf(L, 1540, 965, 200, PAL.ochre, 1.1);
-    bloomHead(L, r, 960, 520, 400, SUN.pink, SUN.pinkDeep);
+    bloomHead(L, r, bloomX, bloomY, bloomSize, SUN.pink, SUN.pinkDeep);
   }
 
   // the prism and its beam sit on top of the landscape
@@ -377,6 +386,11 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
             <feTurbulence type="fractalNoise" baseFrequency="0.007 0.02" numOctaves="3" seed={seed + 8} />
             <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.2  0 0 0 0 0.1  0.9 0 0 0 -0.28" />
           </filter>
+          <linearGradient id="sp-veil" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor={PAL.paper} stopOpacity={0.92} />
+            <stop offset="0.42" stopColor={PAL.paper} stopOpacity={0.8} />
+            <stop offset="0.62" stopColor={PAL.paper} stopOpacity={0} />
+          </linearGradient>
           <linearGradient id="sp-sun" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={SUN.gold} />
             <stop offset="0.5" stopColor={SUN.orange} />
@@ -399,6 +413,8 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
           </g>
           <rect width={W} height={H} filter="url(#sp-mottle)" style={{ mixBlendMode: "multiply" }} opacity={0.5} />
           <rect width={W} height={H} filter="url(#sp-speck)" style={{ mixBlendMode: "multiply" }} opacity={0.55} />
+          {soften > 0 ? <rect width={W} height={H} fill={PAL.paper} opacity={Math.min(0.6, soften)} /> : null}
+          {veil === "left" ? <rect width={W} height={H} fill="url(#sp-veil)" /> : null}
         </g>
       </svg>
     </AbsoluteFill>

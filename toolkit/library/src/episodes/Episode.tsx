@@ -6,7 +6,7 @@ import { LensSettle } from "../components/LensSettle";
 import { CinematicFinish, type FinishSpec } from "../layers/CinematicFinish";
 import { COMPONENTS } from "../components";
 import { ThemeOverride, ThemeProvider } from "../themes";
-import { Ground, GROUND_IDS, type GroundSpec } from "../layers/Ground";
+import { Ground, groundId, type GroundSpec } from "../layers/Ground";
 import { OpticalStack } from "../layers/OpticalStack";
 import { PrismSplit } from "../components/PrismSplit";
 import { PageTurn } from "../components/PageTurn";
@@ -113,7 +113,7 @@ const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
   }
   const over = ov ? <ShotOverlay spec={ov} /> : null;
   if (!beat.ground) return over ? <><C {...props} />{over}</> : <C {...props} />;
-  if (!beat.assets.includes(GROUND_IDS[beat.ground.kind])) throw new Error(`${beat.id}: ground ${GROUND_IDS[beat.ground.kind]} is not listed in the beat's assets.`);
+  if (!beat.assets.includes(groundId(beat.ground))) throw new Error(`${beat.id}: ground ${groundId(beat.ground)} is not listed in the beat's assets.`);
   return (
     <ThemeOverride paper={beat.ground.kind === "paper" && beat.ground.tone !== "dark"}>
       <Ground spec={beat.ground} />
