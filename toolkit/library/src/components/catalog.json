@@ -310,5 +310,41 @@
     "beatType": 3,
     "energy": "Peak",
     "grid": false
+  },
+  "RisoPrint": {
+    "assetId": "VIS-066",
+    "beatType": 3,
+    "energy": "Calm",
+    "grid": false
+  },
+  "PaperCutCollage": {
+    "assetId": "VIS-067",
+    "beatType": 3,
+    "energy": "Calm",
+    "grid": false
+  },
+  "LinocutPlate": {
+    "assetId": "VIS-068",
+    "beatType": 3,
+    "energy": "Calm",
+    "grid": false
+  },
+  "SwissPoster": {
+    "assetId": "VIS-069",
+    "beatType": 3,
+    "energy": "Peak",
+    "grid": false
+  },
+  "BotanicalPlate": {
+    "assetId": "VIS-070",
+    "beatType": 3,
+    "energy": "Calm",
+    "grid": false
+  },
+  "CyanotypePrint": {
+    "assetId": "VIS-071",
+    "beatType": 3,
+    "energy": "Calm",
+    "grid": false
   }
 }

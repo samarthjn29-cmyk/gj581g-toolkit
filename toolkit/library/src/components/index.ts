@@ -51,6 +51,12 @@ import { FlashMontage } from "./FlashMontage";
 import { CardCarousel } from "./CardCarousel";
 import { ScreenprintLandscape } from "./ScreenprintLandscape";
 import { AbstractBrushPlate } from "./AbstractBrushPlate";
+import { RisoPrint } from "./RisoPrint";
+import { PaperCutCollage } from "./PaperCutCollage";
+import { LinocutPlate } from "./LinocutPlate";
+import { SwissPoster } from "./SwissPoster";
+import { BotanicalPlate } from "./BotanicalPlate";
+import { CyanotypePrint } from "./CyanotypePrint";
 import { ModernistFigure } from "./ModernistFigure";
 
 // Beat-sheet name -> component. catalog.json holds each one's registry ID, beat type and energy
@@ -117,6 +123,12 @@ const IMPL: Record<keyof typeof catalog, LibraryEntry["Component"]> = {
   ScreenprintLandscape,
   AbstractBrushPlate,
   ModernistFigure,
+  RisoPrint,
+  PaperCutCollage,
+  LinocutPlate,
+  SwissPoster,
+  BotanicalPlate,
+  CyanotypePrint,
 };
 
 export const COMPONENTS: Record<string, LibraryEntry> = Object.fromEntries(

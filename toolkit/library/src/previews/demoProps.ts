@@ -819,3 +819,16 @@ DEMO.ModernistFigure = { scene: "flower" };
 for (const [id, scene] of [["Flower", "flower"], ["Prism", "prism"]] as const) {
   DEMO_VARIANTS[`ModernistFigure-${id}`] = { name: "ModernistFigure", sec: 5, props: { scene } };
 }
+
+// VIS-066..071: six print-style art plates (29 Nov 2026, Sam: "Build all 6 and determine their best use."). Preview scenes.
+DEMO.RisoPrint = { scene: "beam" };
+DEMO.PaperCutCollage = { scene: "eye" };
+DEMO.LinocutPlate = { scene: "candle" };
+DEMO.SwissPoster = { big: "6 \u00d7 1", line: "SIX COLOURS \u00b7 ONE BEAM", italic: "the band is five times longer than it is wide" };
+DEMO.BotanicalPlate = { scene: "geranium", title: "Pelargonium zonale", labels: [{ text: "FIG. 1 \u00b7 BY DAYLIGHT", to: [1060, 320] }, { text: "FIG. 2 \u00b7 LEAF", to: [1180, 790] }] };
+DEMO.CyanotypePrint = { scene: "fronds" };
+DEMO_VARIANTS["RisoPrint-Sun"] = { name: "RisoPrint", sec: 5, props: { scene: "sun" } };
+DEMO_VARIANTS["PaperCutCollage-Hills"] = { name: "PaperCutCollage", sec: 5, props: { scene: "hills" } };
+DEMO_VARIANTS["LinocutPlate-Shutter"] = { name: "LinocutPlate", sec: 5, props: { scene: "shutter" } };
+DEMO_VARIANTS["BotanicalPlate-Leaf"] = { name: "BotanicalPlate", sec: 5, props: { scene: "leaf" } };
+DEMO_VARIANTS["CyanotypePrint-Leaves"] = { name: "CyanotypePrint", sec: 5, props: { scene: "leaves" } };

@@ -3916,6 +3916,96 @@
    "use": "Best use: the mood of a lecture evening in the 1760s-90s, a talk to a room by lamplight (WCL-E01 act 3, as a lifted card on 'stands up in front of the town's Society and reads out a paper'). Limit: max 6 beats per episode (1 shot as a lifted card, up to 4 beats as a dimmed, lightly blurred ground under a page or chips, never behind data); always tagged PAINTING · WRIGHT OF DERBY · c. 1766 with the line that it is not Dalton's lecture; shows the era, never evidence about Dalton or a Manchester room. Not for: any claim that a Dalton talk looked like this.",
    "maxBeats": 6,
    "maxShare": null
+  },
+  "VIS-066": {
+   "id": "VIS-066",
+   "folder": "1_Visuals",
+   "name": "RisoPrint",
+   "paths": [
+    "src/components/RisoPrint.tsx",
+    "src/components/art/kit.tsx",
+    "src/layers/artPalette.ts"
+   ],
+   "status": "Planned",
+   "use": "Best use: an idea about light told as a picture (a beam, a sun, a fan of colour) where a photo or the room diagram would only repeat the narration: an act's opening image, a chapter card backdrop, the breath after a key experiment. Limit: max 2 beats per episode, 1 per act, 3-6 s; nothing inside but the scene (a chip on top, soften 0.3-0.5); never behind evidence, quotes, maps or numbers; never two print-style plates (VIS-063..071) in a row. Not for: data, quotes, a real room.",
+   "maxBeats": 2,
+   "maxShare": null,
+   "description": "A risograph two-drum print (accent + ink halftones printed a few px off each other) on the theme paper; scenes beam (dark wall, shutter hole, beam to a prism, fan) and sun (halftone sun over layered hills). Built 29 Nov 2026 from Sam's pick of the art samples."
+  },
+  "VIS-067": {
+   "id": "VIS-067",
+   "folder": "1_Visuals",
+   "name": "PaperCutCollage",
+   "paths": [
+    "src/components/PaperCutCollage.tsx",
+    "src/components/art/kit.tsx",
+    "src/layers/artPalette.ts"
+   ],
+   "status": "Planned",
+   "use": "Best use: a warm, human picture of an idea about seeing or a place felt rather than mapped ('his own eyes', 'picture it from the inside', a home valley); the hook or turn of an act where the viewer should feel it; a line that adds things one at a time. Limit: max 2 beats per episode, 1 per act, 3-7 s; nothing inside but the scene (chip on top, soften 0.3-0.5); never behind evidence, quotes, maps or numbers; never two print-style plates in a row. Not for: anatomy or any claim about how an eye works.",
+   "maxBeats": 2,
+   "maxShare": null,
+   "description": "Layered cut paper with cast shadows: hills in the colour-field family; scenes eye (an eye of stacked paper rings over the hills) and hills (paper sun). Layers rise one by one. Built 29 Nov 2026."
+  },
+  "VIS-068": {
+   "id": "VIS-068",
+   "folder": "1_Visuals",
+   "name": "LinocutPlate",
+   "paths": [
+    "src/components/LinocutPlate.tsx",
+    "src/components/art/kit.tsx",
+    "src/layers/artPalette.ts"
+   ],
+   "status": "Planned",
+   "use": "Best use: a dark room, a candle, a night experiment where no picture exists (Newton's darkened chamber, Dalton by candlelight) and the drawn room would be too clinical; an act's quiet opening or a chapter break. Limit: max 2 beats per episode, 1 per act, 3-6 s; nothing inside but the scene; tag ILLUSTRATION when it stands for a real room; never evidence of what a room looked like; never two print-style plates in a row.",
+   "maxBeats": 2,
+   "maxShare": null,
+   "description": "A linocut: light carved out of the ink block in gouge strokes, one accent flame or beam, a carved table and prism; scenes candle and shutter. Built 29 Nov 2026."
+  },
+  "VIS-069": {
+   "id": "VIS-069",
+   "folder": "1_Visuals",
+   "name": "SwissPoster",
+   "paths": [
+    "src/components/SwissPoster.tsx",
+    "src/components/art/kit.tsx",
+    "src/layers/artPalette.ts"
+   ],
+   "status": "Planned",
+   "use": "Best use: one number or one short claim said aloud that should land as a poster: a chapter number, '6 x 1', '1666', 'five times longer'; the punch of a set-up-then-punch burst; an episode or act card. The type carries only what the voice says on that beat (fact-checked). Limit: max 3 beats per episode, 1 per act, 2.5-5 s; bars are decoration, never data; never two print-style plates in a row. Not for: charts, comparisons, quotes.",
+   "maxBeats": 3,
+   "maxShare": null,
+   "description": "A Swiss geometric poster: faint column grid, overlapping colour-field discs with one accent disc (multiply), a heavy ink rule, decorative bars, and its own big type (1-14 characters) with a mono line and an italic line. Built 29 Nov 2026."
+  },
+  "VIS-070": {
+   "id": "VIS-070",
+   "folder": "1_Visuals",
+   "name": "BotanicalPlate",
+   "paths": [
+    "src/components/BotanicalPlate.tsx",
+    "src/components/art/kit.tsx",
+    "src/layers/artPalette.ts"
+   ],
+   "status": "Planned",
+   "use": "Best use: the flower or leaf the story is about as a period specimen plate (Dalton's geranium by daylight, the laurel leaf); suits the line that describes or compares the thing. Labels only what is spoken or true. Limit: max 3 beats per episode, 1 per act, 4-8 s; at most 3 labels; never in place of a real photograph when the colour itself is the evidence; never two print-style plates in a row.",
+   "maxBeats": 3,
+   "maxShare": null,
+   "description": "A watercolour-and-ink botanical plate: wet-edged washes, bleeding ink outline, ruled border, up to 3 specimen labels with leader lines; scenes geranium (zonal pelargonium, scalloped zoned leaves, light-pink florets) and leaf. Colours: flowerPink and an olive turned from the palette's sand. Built 29 Nov 2026."
+  },
+  "VIS-071": {
+   "id": "VIS-071",
+   "folder": "1_Visuals",
+   "name": "CyanotypePrint",
+   "paths": [
+    "src/components/CyanotypePrint.tsx",
+    "src/components/art/kit.tsx",
+    "src/layers/artPalette.ts"
+   ],
+   "status": "Planned",
+   "use": "Best use: light acting on a surface, a record made by light (a sun print, 'light leaves a mark', a shadow); an idea about what light does to things, or a quiet backdrop for one keyword about light. Limit: max 2 beats per episode, 1 per act, 3-6 s; nothing on it but the shapes (chip on top, soften 0.3-0.5); tag ILLUSTRATION if it could be taken for a real artefact; never behind evidence, quotes, maps or numbers; never two print-style plates in a row.",
+   "maxBeats": 2,
+   "maxShare": null,
+   "description": "A tea-toned cyanotype sun print: a brushed sheet that darkens as it plays (the exposure is the move), the things laid on it printing pale and soft; scenes fronds (ferns and a prism) and leaves. Warm browns only. Built 29 Nov 2026."
   }
  }
 }
