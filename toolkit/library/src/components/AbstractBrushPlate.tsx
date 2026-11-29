@@ -95,7 +95,6 @@ export const AbstractBrushPlate: React.FC<AbstractBrushPlateProps> = ({ layout, 
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps - startSec;
-  const r = rng(seed * 101 + 7);
   const ease = Easing.out(Easing.cubic);
   const inP = (a: number, b: number) => interpolate(t, [a, b], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
   const breathe = Math.sin(t * 0.9);
@@ -111,7 +110,7 @@ export const AbstractBrushPlate: React.FC<AbstractBrushPlateProps> = ({ layout, 
   if (layout === "rise") {
     field = A.blush;
     discs = [
-      { cx: 760, cy: 470, r: 330, color: A.accent, drift: 6 },
+      { cx: 760, cy: 470, r: 330, color: "url(#ab-sun)", drift: 6 },
       { cx: 1980, cy: 360, r: 300, color: A.sand, drift: -5 },
     ];
     feathers = [
@@ -129,7 +128,7 @@ export const AbstractBrushPlate: React.FC<AbstractBrushPlateProps> = ({ layout, 
     field = A.sand;
     discs = [
       { cx: 1120, cy: -40, r: 420, color: A.coral, drift: 5 },
-      { cx: 1560, cy: 640, r: 150, color: A.accent, drift: -7 },
+      { cx: 1560, cy: 640, r: 150, color: "url(#ab-sun)", drift: -7 },
     ];
     feathers = [
       { x: -40, y: 760, angle: -0.35, len: 1180, spread: 1.0, n: 30, w: 26, color: A.blush, opacity: 0.85 },
@@ -197,6 +196,12 @@ export const AbstractBrushPlate: React.FC<AbstractBrushPlateProps> = ({ layout, 
             <feTurbulence type="fractalNoise" baseFrequency="0.006 0.016" numOctaves="3" seed={seed + 8} />
             <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.3  0 0 0 0 0.2  0.9 0 0 0 -0.3" />
           </filter>
+          {/* sun-like discs: yellow at the heart, orange at the rim (Sam, 29 Nov 2026) */}
+          <radialGradient id="ab-sun" cx="0.42" cy="0.38" r="0.7">
+            <stop offset="0" stopColor={A.sunGold} />
+            <stop offset="0.55" stopColor={A.sunOrange} />
+            <stop offset="1" stopColor={A.accent} />
+          </radialGradient>
           <clipPath id="ab-frame">
             <rect x="0" y="0" width={W} height={H} />
           </clipPath>

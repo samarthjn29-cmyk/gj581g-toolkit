@@ -38,6 +38,8 @@ let PAL: Record<"paper" | "paperShade" | "ink" | "tomato" | "tomatoDeep" | "rust
   paper: "#F4ECDD", paperShade: "#E8DCC4", ink: "#1E1A17", tomato: "#FF4F2E", tomatoDeep: "#C73E26", rust: "#80291A",
   mauve: "#FF9A7A", mauveLight: "#FFD9C2", mauveDeep: "#80291A", ochre: "#F2B48C", ochreDeep: "#C28E70", rose: "#FF9A7A", roseDeep: "#CC7B62", blossom: "#FFC9A8",
 };
+// the sun: orange and yellow together (Sam, 29 Nov 2026: "Can we bring in yellow in the sun? Like a mix of orange and yellow.")
+let SUN = { gold: "#FFA43A", orange: "#FF7A34" };
 const palFrom = (a: ArtPalette): typeof PAL => ({
   paper: a.paper, paperShade: a.paperShade, ink: a.ink, tomato: a.accent, tomatoDeep: a.accentDeep, rust: a.rust,
   mauve: a.coral, mauveLight: a.blush, mauveDeep: a.rust, ochre: a.sand, ochreDeep: a.sandDeep, rose: a.coral, roseDeep: a.coralDeep, blossom: a.peach,
@@ -180,7 +182,8 @@ function sun(L: Layers, r: () => number, cx: number, cy: number, rad: number, fi
   for (let i = 0; i < 26; i++) {
     const a = r() * 6.28;
     const d = Math.sqrt(r()) * rad * 0.9;
-    L.fills.push(<ellipse key={K(L)} cx={cx + Math.cos(a) * d} cy={cy + Math.sin(a) * d} rx={20 + r() * 70} ry={5 + r() * 14} fill={deep} opacity={0.35} />);
+    const tone = i % 3 === 0 ? deep : i % 3 === 1 ? SUN.gold : SUN.orange;
+    L.fills.push(<ellipse key={K(L)} cx={cx + Math.cos(a) * d} cy={cy + Math.sin(a) * d} rx={20 + r() * 70} ry={5 + r() * 14} fill={tone} opacity={i % 3 === 0 ? 0.3 : 0.45} />);
   }
   L.inks.push(<circle key={K(L)} cx={cx} cy={cy} r={rad} fill="none" stroke={PAL.ink} strokeWidth={3} strokeDasharray={`${120 + r() * 80} ${14 + r() * 20}`} />);
   flush(L);
@@ -234,7 +237,9 @@ function leaf(L: Layers, cx: number, cy: number, rad: number, fill: string, rot:
 
 export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scene, seed = 11, startSec = 0, skyDrift = 6, accent = "tomato" }) => {
   useAssets(["VIS-063"]);
-  PAL = palFrom(useArtPalette());
+  const ART = useArtPalette();
+  PAL = palFrom(ART);
+  SUN = { gold: ART.sunGold, orange: ART.sunOrange };
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps - startSec;
@@ -243,7 +248,7 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
   const r = rng(seed * 101 + (scene === "fells" ? 1 : scene === "prism" ? 2 : 3));
   const mk = (key: number): Layers => ({ fills: [], inks: [], key, layers: [], fillIn, inkIn });
   const L = mk(0);
-  const sunFill = accent === "rose" ? PAL.rose : PAL.tomato;
+  const sunFill = accent === "rose" ? PAL.rose : "url(#sp-sun)";
   const sunDeep = accent === "rose" ? PAL.roseDeep : PAL.tomatoDeep;
   const rise = interpolate(t, [0, 3.2], [46, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const skyBottom = scene === "bloom" ? 560 : 640;
@@ -279,7 +284,7 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
     for (let i = 0; i < 9; i++) {
       const y = tarnTop + 14 + i * 24;
       const wdt = (sunPos.r * 1.5 - i * 22) * (0.85 + r() * 0.3);
-      L.fills.push(<rect key={K(L)} x={sunPos.x - wdt / 2 + (r() - 0.5) * 20} y={y} width={wdt} height={12} rx={6} fill={sunFill} opacity={0.75 - i * 0.05} />);
+      L.fills.push(<rect key={K(L)} x={sunPos.x - wdt / 2 + (r() - 0.5) * 20} y={y} width={wdt} height={12} rx={6} fill={accent === "rose" ? sunFill : i % 2 ? SUN.gold : SUN.orange} opacity={0.75 - i * 0.05} />);
     }
   }
   L.inks.push(<path key={K(L)} d={`M-20,${tarnTop} L${W + 20},${tarnTop}`} stroke={PAL.ink} strokeWidth={4.5} />);
@@ -372,6 +377,11 @@ export const ScreenprintLandscape: React.FC<ScreenprintLandscapeProps> = ({ scen
             <feTurbulence type="fractalNoise" baseFrequency="0.007 0.02" numOctaves="3" seed={seed + 8} />
             <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.2  0 0 0 0 0.1  0.9 0 0 0 -0.28" />
           </filter>
+          <linearGradient id="sp-sun" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={SUN.gold} />
+            <stop offset="0.5" stopColor={SUN.orange} />
+            <stop offset="1" stopColor={PAL.tomato} />
+          </linearGradient>
           <clipPath id="sp-beamclip">
             <rect x="0" y="0" width={W} height={scene === "prism" ? 700 : H} />
           </clipPath>

@@ -31,6 +31,22 @@ export const mixHex = (a: string, b: string, t: number) => {
   return toHex([x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t]);
 };
 
+/** turn a colour's hue by deg and set its lightness/saturation scale (stays in the accent's own family when deg is small) */
+export const shiftHue = (c: string, deg: number, lightMul = 1, satMul = 1) => {
+  const [r, g, b] = toRgb(c).map((v) => v / 255) as RGB;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  let h = 0;
+  const l0 = (mx + mn) / 2;
+  const d = mx - mn;
+  const s0 = d === 0 ? 0 : d / (1 - Math.abs(2 * l0 - 1));
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + deg + 360) % 360;
+  const l = Math.min(0.95, l0 * lightMul), s = Math.min(1, s0 * satMul);
+  const C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - C / 2;
+  const [a, bb, cc] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
+  return toHex([(a + m) * 255, (bb + m) * 255, (cc + m) * 255]);
+};
+
 export type ArtPalette = {
   paper: string; // the ground
   paperShade: string; // a shade of the ground for worn edges
@@ -44,6 +60,8 @@ export type ArtPalette = {
   sand: string; // colour-field 3
   sandDeep: string;
   blush: string; // colour-field 4, the lightest
+  sunGold: string; // the sun's yellow: the accent turned ~32 degrees toward yellow (Sam, 29 Nov 2026: "a mix of orange and yellow")
+  sunOrange: string; // halfway between the accent and the gold
   /** every colour above except paper, for the conformance check */
   all: string[];
 };
@@ -75,9 +93,11 @@ export const artPaletteFrom = (theme: Theme): ArtPalette => {
     sand,
     sandDeep: mixHex(sand, ink, 0.2),
     blush,
+    sunGold: shiftHue(accent, 32, 1.12),
+    sunOrange: mixHex(accent, shiftHue(accent, 32, 1.12), 0.45),
     all: [],
   };
-  p.all = [p.paper, p.paperShade, p.ink, p.accent, p.accentDeep, p.rust, p.coral, p.coralDeep, p.peach, p.sand, p.sandDeep, p.blush];
+  p.all = [p.paper, p.paperShade, p.ink, p.accent, p.accentDeep, p.rust, p.coral, p.coralDeep, p.peach, p.sand, p.sandDeep, p.blush, p.sunGold, p.sunOrange];
   return p;
 };
 
