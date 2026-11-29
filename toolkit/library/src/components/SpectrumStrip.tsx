@@ -39,7 +39,7 @@ export type TwoTrack = {
   drawSec?: number;
   lowerAtSec: number;
   fills: { band: "red" | "yellow" | "blue" | "purple"; atSec: number }[];
-  count?: { text: string; atSec: number; x?: number; y?: number; untilSec?: number };
+  count?: { text: string; atSec: number; x?: number; y?: number; untilSec?: number; color?: string }; // color: for a count typed over a dark photo (a cream theme's ink would vanish)
 };
 // the six named colours as physical wavelength colours (layers/spectrum.ts), not theme colours
 const BANDS = [650, 605, 578, 530, 470, 420].map((nm) => wavelengthRGB(nm));
@@ -85,7 +85,7 @@ const TwoTracks: React.FC<{ tr: TwoTrack }> = ({ tr }) => {
         return p > 0 ? <div key={i} style={{ position: "absolute", left: x0 + L.x0 * bw, top: yLow, width: (L.x1 - L.x0) * bw * p, height: h, background: L.bg, filter: L.f, borderRadius: L.x0 === 0 ? "6px 0 0 6px" : L.x1 === 6 ? "0 6px 6px 0" : 0 }} /> : null;
       })}
       {c && pType > 0 && cOut > 0 ? (
-        <div style={{ position: "absolute", left: c.x ?? x0, top: c.y ?? 790, fontFamily: t.fonts.serif, fontStyle: "italic", fontSize: 40, color: t.colors.ink, opacity: cOut, whiteSpace: "nowrap" }}>
+        <div style={{ position: "absolute", left: c.x ?? x0, top: c.y ?? 790, fontFamily: t.fonts.serif, fontStyle: "italic", fontSize: 40, color: c.color ?? t.colors.ink, opacity: cOut, whiteSpace: "nowrap" }}>
           {c.text.slice(0, Math.round(c.text.length * pType))}
         </div>
       ) : null}

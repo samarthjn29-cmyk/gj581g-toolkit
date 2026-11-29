@@ -3903,6 +3903,18 @@
    "use": "Best use: a person and an idea at once, said as a picture (Dalton and the flower, Newton and the prism) at an act's opening or turn, or behind a title (side right). Limit: max 3 beats per episode, at most 1 per act, 3-6 s; never a likeness (no face, no name; ILLUSTRATION tag when a real person is meant); nothing drawn inside it; colours only from artPalette, the fan's colours only in the prism scene; never next to a ScreenprintLandscape or AbstractBrushPlate beat.",
    "maxBeats": 3,
    "maxShare": null
+  },
+  "SRC-065": {
+   "id": "SRC-065",
+   "folder": "11_Sources",
+   "name": "WrightOfDerby_Orrery_c1766",
+   "paths": [
+    "public/assets/sources/wright_orrery_1766.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: the mood of a lecture evening in the 1760s-90s, a talk to a room by lamplight (WCL-E01 act 3, as a lifted card on 'stands up in front of the town's Society and reads out a paper'). Limit: max 2 beats per episode; always tagged PAINTING · WRIGHT OF DERBY · c. 1766 with the line that it is not Dalton's lecture; shows the era, never evidence about Dalton or a Manchester room. Not for: any claim that a Dalton talk looked like this.",
+   "maxBeats": 2,
+   "maxShare": null
   }
  }
 }
