@@ -60,6 +60,7 @@ def chips(sid, size, cs, until=None, tick=False):
     panel = {"size": size, "chips": [{"text": t, "atSec": round(at - b["start"], 2), "x": x, "y": y, **ex} for t, at, x, y, ex in cs]}
     if until is not None:
         panel["untilSec"] = round(until - b["start"], 2)
+        panel["exitSec"] = 0.25  # a quick un-wipe: no word fragment hangs on screen (Designer S7)
     ov.setdefault("chips", []).append(panel)
     (ticks if tick else pops).extend(at for _, at, _, _, _ in cs)
     add(b, "TXT-024")
@@ -70,7 +71,7 @@ ACC = {"accent": True}
 SB = "B_p3075_date"; SC = "C_p3076_chamber"; S1 = "D1_shutter_room"; S2 = "D2_far_wall"; SG = "G_p3078_crucis"
 SI1 = "I1_board_room"; SI2 = "I2_second_prism"; SJ = "J_p3082_obstinately"; SL = "L_sorting_room"; SM = "M_lens"; SN = "N_p3083_white"
 SO = "O_glass_today"; SP = "P_p3081_quote"; SQ = "Q_plain_version"; SR = "R_p3075_masthead"; SH = "S1_hooke"; SA = "S2_p5084_answer"; ST = "T_where_is_it"
-RED, VIOLET = "#D6342C", "#6B3FA8"
+RED, VIOLET = "#B3261E", "#6B3FA8"  # the spectrum's deep red, apart from the accent (Designer S6)
 
 # ---- B: "He's 23." lands big in the accent (the small AGE 23 note is replaced); then the glass prism
 B[SB]["props"]["notes"] = [n for n in B[SB]["props"]["notes"] if n["text"] != "AGE 23"]
@@ -83,12 +84,12 @@ B[SC]["transitionIn"] = "pageturn"
 B[SC]["transition"] = {"durSec": 0.8}
 B[SC]["assets"] = [x for x in B[SC]["assets"] if x != "TRN-004"]
 add(B[SC], "TRN-020")
-chips(SC, 80, [("come from", word("come", 24.5), 1120, 580, {})], until=28.3)
-chips(SC, 80, [("darkens his room", word("darkens", 28.0), 1120, 580, {})], until=31.0)
-chips(SC, 96, [("a small hole", word("small", 30.5), 1120, 700, ACC)], until=32.7)
+chips(SC, 80, [("come from", word("come", 24.5), 1120, 680, {})], until=28.3)
+chips(SC, 72, [("darkens his room", word("darkens", 28.0), 1120, 680, {})], until=31.0)
+chips(SC, 96, [("a small hole", word("small", 30.5), 1120, 800, ACC)], until=32.7)
 
 # ---- D1: one thin beam, bends the light (chips on the dark floor)
-chips(S1, 84, [("one thin beam", word("one", 33.5), 140, 760, {})], until=37.0)
+chips(S1, 84, [("one thin beam", word("one", 33.5), 140, 760, {})], until=36.7)
 chips(S1, 84, [("bends the light", word("bends", 39.5), 140, 760, {})], until=43.8)
 
 # ---- D2: red / violet slam in, in their own colours; everything in between; the band is five times longer
@@ -98,7 +99,7 @@ chips(S2, 72, [("everything in between", word("everything", 47.0), 520, 870, {})
 chips(S2, 100, [("five times longer", word("five", 58.0), 150, 770, ACC)], until=60.5)
 
 # ---- G: the crucial experiment
-chips(SG, 88, [("crucial experiment", word("crucial", 85.0), 110, 690, ACC)], until=86.4)
+chips(SG, 72, [("crucial experiment", word("crucial", 85.0), 140, 690, ACC)], until=86.4)
 
 # ---- I1: only one colour -> just the blue -> second prism
 chips(SI1, 84, [("only one colour", word("only", 91.5), 140, 760, {})], until=94.0)
@@ -107,14 +108,14 @@ chips(SI1, 72, [("second prism", word("second", 97.0), 1180, 760, {})], until=98
 
 # ---- I2: the act's one impact: set-up "something else", then the punch "It doesn't." (130 px, sub + the picture hits)
 t_it = word("doesn't", 104.0)
-chips(SI2, 90, [("something else", word("something", 102.0), 640, 700, {})], until=104.6)
-chips(SI2, 140, [("It doesn't.", t_it, 560, 700, ACC)], until=107.3)
+chips(SI2, 90, [("something else", word("something", 102.0), 900, 760, {})], until=104.6)
+chips(SI2, 140, [("It doesn't.", t_it, 900, 760, ACC)], until=107.3)
 B[SI2]["hitSec"] = round(t_it - B[SI2]["start"], 2)
 chips(SI2, 72, [("its own fixed amount", word("own", 107.0), 760, 770, {})], until=110.0)
 chips(SI2, 72, [("the other colours too", word("other", 110.0), 760, 770, {})], until=112.0)
 
 # ---- J: obstinately
-chips(SJ, 88, [("obstinately", word("obstinately", 114.0), 110, 860, ACC)], until=118.4)
+chips(SJ, 88, [("obstinately", word("obstinately", 114.0), 140, 860, ACC)], until=118.4)
 
 # ---- L: the prism opens it (TRN-019, 1 per act); making -> sorting exist; every kind of ray ... mixed together
 B[SL]["transitionIn"] = "prism"
@@ -134,25 +135,25 @@ chips(SM, 120, [("white again", word("white", 139.0), 1000, 760, ACC)], until=14
 B[SN]["ground"] = {"kind": "paper"}
 B[SN]["assets"] = [x for x in B[SN]["assets"] if x != "LOK-028"]
 add(B[SN], "LOK-027")
-chips(SN, 100, [("perfectly white", word("perfectly", 143.5), 110, 700, ACC)], until=145.45)
+chips(SN, 92, [("perfectly white", word("perfectly", 143.5), 140, 700, ACC)], until=145.45)
 
 # ---- O: the rainbow on the wall; a glass of water
-chips(SO, 96, [("a little rainbow", word("rainbow", 146.0), 110, 150, {})], until=149.3)
-chips(SO, 80, [("a glass of water", word("glass", 149.0), 110, 150, {})], until=151.6)
+chips(SO, 96, [("a little rainbow", word("rainbow", 146.0), 140, 150, {})], until=149.3)
+chips(SO, 80, [("a glass of water", word("glass", 149.0), 140, 150, {})], until=151.6)
 
 # ---- P: the two things colour is NOT derived from, struck in ink as they are named
-chips(SP, 56, [("refractions", word("refractions", 161.0), 110, 850, {"strikeSec": round(word("or", 162.0) - B[SP]["start"], 2)}),
-               ("reflections", word("reflections", 162.0), 450, 850, {"strikeSec": round(word("natural", 163.0) - B[SP]["start"], 2)})], until=164.5)
+chips(SP, 56, [("refractions", word("refractions", 161.0), 140, 850, {"strikeSec": round(word("or", 162.0) - B[SP]["start"], 2)}),
+               ("reflections", word("reflections", 162.0), 470, 850, {"strikeSec": round(word("natural", 163.0) - B[SP]["start"], 2)})], until=164.5)
 B[SP]["overlay"]["chips"][-1]["inkStrike"] = True
 
 # ---- Q: the plain version on a risograph print of the beam (VIS-066, soften 0.5) in place of the dark blur
-B[SQ]["ground"] = {"kind": "art", "art": "riso", "scene": "beam", "seed": 7, "soften": 0.5, "endSec": 6.2}  # 6.2 s into the shot: the plate stays inside its 3-6 s limit; the cream colour fields carry the rest
+B[SQ]["ground"] = {"kind": "art", "art": "riso", "scene": "beam", "seed": 7, "soften": 0.3, "endSec": 6.2}  # 6.2 s into the shot: the plate stays inside its 3-6 s limit; the cream colour fields carry the rest
 B[SQ]["assets"] = [x for x in B[SQ]["assets"] if x not in ("LOK-028", "SRC-058")]
 add(B[SQ], "VIS-066")
 
 # ---- R: February 1672 lands big; the journal
 chips(SR, 100, [("February 1672", word("february", 180.5), 900, 650, ACC)], until=184.0)
-chips(SR, 72, [("Philosophical Transactions", word("philosophical", 184.0), 900, 810, {})], until=188.9)
+chips(SR, 60, [("Philosophical Transactions", word("philosophical", 184.0), 900, 810, {})], until=188.9)
 
 # ---- S1: the Hooke ground comes up to the cream; "not impressed" in the accent
 B[SH]["ground"]["brightness"] = 0.92
@@ -171,6 +172,35 @@ chips(ST, 110, [("so where is it?", B[ST]["start"] + ov[1]["atSec"], 900, 780, A
 # ---- the band wipes between cream shots are paper, not dark (A leaves the dark room, so keeps its dark band)
 for sid in ("F_common_view", "Q_plain_version", "S1_hooke"):
     B[sid]["transition"]["tone"] = "paper"
+
+# ---- Gate 2 Designer + Director frame review (gate2_act4v2/DESIGNER_act4v2.md), 29 Nov 2026
+def drop_labels(sid, texts):
+    B[sid]["props"]["objects"] = [o for o in B[sid]["props"]["objects"] if not (o.get("kind") == "label" and o.get("text") in texts)]
+drop_labels(S2, ("RED", "VIOLET", "EVERYTHING IN BETWEEN"))  # M2: the chips say it
+drop_labels(SI1, ("BLUE",))
+drop_labels(SI2, ("ITS OWN FIXED AMOUNT",))
+# M8-M10, S3: Q chips off the riso prism onto its left wall; "create colour" struck (not "doesn't create colour"); label in the safe area; "fixed" big
+qp = B[SQ]["props"]["panel"]["chips"]
+qd = {c["text"]: c for c in qp}
+qd["glass"].update(x=140, y=300)
+c = qd.pop("doesn't create colour"); c.update(text="create colour", x=330, y=300)
+qd["light bouncing off things"].update(x=140, y=420)
+qd["create it"].update(x=140, y=540)
+fx = qd["fixed"]
+B[SQ]["props"]["panel"]["chips"] = [x for x in qp if x["text"] != "fixed"]
+chips(SQ, 96, [("fixed", B[SQ]["start"] + fx["atSec"], 1430, 640, ACC)])
+B[SQ]["props"]["labels"][0]["y"] = 940
+# M11: one accent in S1 ("not impressed"); "says so" in ink
+for x in B[SH]["props"]["panel"]["chips"]:
+    if x["text"] == "says so": x.pop("accent", None)
+B[SH]["ground"]["blurPx"] = 24  # S5: MINUTE BODIES no longer readable behind the chips
+# M12: "the first half" in ink, over the dark wood, off the rainbow's red tip
+for x in B[SO]["overlay"]["chips"][0]["chips"]:
+    if x["text"] == "the first half": x.pop("accent", None); x.update(x=1240, y=700)
+# S1: no rule floating over an empty quote: C and R quote the page's own highlighted words
+B[SC]["props"]["quote"] = "having darkened my chamber"; B[SC]["props"]["quoteAtSec"] = 4.37
+B[SR]["props"]["quote"] = "from Cambridge, Febr. 6."; B[SR]["props"]["quoteAtSec"] = 2.17
+B[SR]["props"]["notes"] = []  # the dateline note repeated the February 1672 chip
 
 # ---- sound plan (ENERGY 6): a soft pop under every chip; the page turn; the one sub on "It doesn't." goes in the cue sheet (Gate 3)
 seen = sorted(set(round(t, 2) for t in pops))

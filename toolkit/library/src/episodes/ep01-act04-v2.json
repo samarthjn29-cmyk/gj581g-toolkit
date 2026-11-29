@@ -349,6 +349,12 @@
    "volumeDb": -21.0
   },
   {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 174.17,
+   "volumeDb": -25.0
+  },
+  {
    "id": "SFX-024",
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav",
    "atSec": 177.8,
@@ -356,13 +362,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 181.11,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 184.75,
    "volumeDb": -25.0
   },
@@ -380,7 +386,7 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 196.64,
    "volumeDb": -25.0
   },
@@ -392,7 +398,7 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 203.95,
    "volumeDb": -25.0
   },
@@ -404,13 +410,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 210.25,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 212.06,
    "volumeDb": -25.0
   }
@@ -767,7 +773,8 @@
         "accent": true
        }
       ],
-      "untilSec": 8.58
+      "untilSec": 8.58,
+      "exitSec": 0.25
      },
      {
       "size": 76,
@@ -779,7 +786,8 @@
         "y": 700
        }
       ],
-      "untilSec": 11.38
+      "untilSec": 11.38,
+      "exitSec": 0.25
      }
     ]
    }
@@ -856,8 +864,9 @@
       "atSec": 6.06
      }
     ],
-    "quote": "",
-    "quoteMarks": false
+    "quote": "having darkened my chamber",
+    "quoteMarks": false,
+    "quoteAtSec": 4.37
    },
    "beatTimes": [
     [
@@ -892,22 +901,24 @@
         "text": "come from",
         "atSec": 2.47,
         "x": 1120,
-        "y": 580
+        "y": 680
        }
       ],
-      "untilSec": 4.05
+      "untilSec": 4.05,
+      "exitSec": 0.25
      },
      {
-      "size": 80,
+      "size": 72,
       "chips": [
        {
         "text": "darkens his room",
         "atSec": 4.37,
         "x": 1120,
-        "y": 580
+        "y": 680
        }
       ],
-      "untilSec": 6.75
+      "untilSec": 6.75,
+      "exitSec": 0.25
      },
      {
       "size": 96,
@@ -916,11 +927,12 @@
         "text": "a small hole",
         "atSec": 7.02,
         "x": 1120,
-        "y": 700,
+        "y": 800,
         "accent": true
        }
       ],
-      "untilSec": 8.45
+      "untilSec": 8.45,
+      "exitSec": 0.25
      }
     ]
    }
@@ -1076,7 +1088,8 @@
         "y": 760
        }
       ],
-      "untilSec": 3.94
+      "untilSec": 3.64,
+      "exitSec": 0.25
      },
      {
       "size": 84,
@@ -1088,7 +1101,8 @@
         "y": 760
        }
       ],
-      "untilSec": 10.74
+      "untilSec": 10.74,
+      "exitSec": 0.25
      }
     ]
    }
@@ -1157,42 +1171,6 @@
       "dimSec": 7.3,
       "dimTo": 0.45,
       "smooth": true
-     },
-     {
-      "kind": "label",
-      "at": [
-       368,
-       100,
-       400
-      ],
-      "dy": 30,
-      "text": "RED",
-      "atSec": 0.54,
-      "untilSec": 6.84
-     },
-     {
-      "kind": "label",
-      "at": [
-       -532,
-       100,
-       400
-      ],
-      "dy": 30,
-      "text": "VIOLET",
-      "atSec": 1.72,
-      "untilSec": 6.84
-     },
-     {
-      "kind": "label",
-      "at": [
-       -82,
-       100,
-       400
-      ],
-      "dy": 30,
-      "text": "EVERYTHING IN BETWEEN",
-      "atSec": 3.1,
-      "untilSec": 6.84
      },
      {
       "kind": "ring",
@@ -1362,7 +1340,8 @@
         "color": "#6B3FA8"
        }
       ],
-      "untilSec": 6.7
+      "untilSec": 6.7,
+      "exitSec": 0.25
      },
      {
       "size": 100,
@@ -1372,10 +1351,11 @@
         "atSec": 0.54,
         "x": 1250,
         "y": 700,
-        "color": "#D6342C"
+        "color": "#B3261E"
        }
       ],
-      "untilSec": 6.7
+      "untilSec": 6.7,
+      "exitSec": 0.25
      },
      {
       "size": 72,
@@ -1387,7 +1367,8 @@
         "y": 870
        }
       ],
-      "untilSec": 6.7
+      "untilSec": 6.7,
+      "exitSec": 0.25
      },
      {
       "size": 100,
@@ -1400,7 +1381,8 @@
         "accent": true
        }
       ],
-      "untilSec": 15.6
+      "untilSec": 15.6,
+      "exitSec": 0.25
      }
     ]
    }
@@ -1689,17 +1671,18 @@
    "overlay": {
     "chips": [
      {
-      "size": 88,
+      "size": 72,
       "chips": [
        {
         "text": "crucial experiment",
         "atSec": 4.81,
-        "x": 110,
+        "x": 140,
         "y": 690,
         "accent": true
        }
       ],
-      "untilSec": 6.08
+      "untilSec": 6.08,
+      "exitSec": 0.25
      }
     ]
    }
@@ -1917,17 +1900,6 @@
       "color": "#3A6BFF"
      },
      {
-      "kind": "label",
-      "at": [
-       -398,
-       70,
-       1200
-      ],
-      "dy": 0,
-      "text": "BLUE",
-      "atSec": 3.13
-     },
-     {
       "kind": "prism",
       "at": [
        -34,
@@ -1976,7 +1948,8 @@
         "y": 760
        }
       ],
-      "untilSec": 2.68
+      "untilSec": 2.68,
+      "exitSec": 0.25
      },
      {
       "size": 130,
@@ -1989,7 +1962,8 @@
         "color": "#3D6BD6"
        }
       ],
-      "untilSec": 4.88
+      "untilSec": 4.88,
+      "exitSec": 0.25
      },
      {
       "size": 72,
@@ -2001,7 +1975,8 @@
         "y": 760
        }
       ],
-      "untilSec": 7.18
+      "untilSec": 7.18,
+      "exitSec": 0.25
      }
     ]
    }
@@ -2215,18 +2190,6 @@
       "dimTo": 0.35
      },
      {
-      "kind": "label",
-      "at": [
-       -34,
-       106,
-       850
-      ],
-      "dy": 0,
-      "text": "ITS OWN FIXED AMOUNT",
-      "atSec": 9.68,
-      "untilSec": 12.97
-     },
-     {
       "kind": "beam",
       "from": [
        -398,
@@ -2311,11 +2274,12 @@
        {
         "text": "something else",
         "atSec": 4.21,
-        "x": 640,
-        "y": 700
+        "x": 900,
+        "y": 760
        }
       ],
-      "untilSec": 5.87
+      "untilSec": 5.87,
+      "exitSec": 0.25
      },
      {
       "size": 140,
@@ -2323,12 +2287,13 @@
        {
         "text": "It doesn't.",
         "atSec": 6.2,
-        "x": 560,
-        "y": 700,
+        "x": 900,
+        "y": 760,
         "accent": true
        }
       ],
-      "untilSec": 8.57
+      "untilSec": 8.57,
+      "exitSec": 0.25
      },
      {
       "size": 72,
@@ -2340,7 +2305,8 @@
         "y": 770
        }
       ],
-      "untilSec": 11.27
+      "untilSec": 11.27,
+      "exitSec": 0.25
      },
      {
       "size": 72,
@@ -2352,7 +2318,8 @@
         "y": 770
        }
       ],
-      "untilSec": 13.27
+      "untilSec": 13.27,
+      "exitSec": 0.25
      }
     ]
    },
@@ -2479,12 +2446,13 @@
        {
         "text": "obstinately",
         "atSec": 2.92,
-        "x": 110,
+        "x": 140,
         "y": 860,
         "accent": true
        }
       ],
-      "untilSec": 6.21
+      "untilSec": 6.21,
+      "exitSec": 0.25
      }
     ]
    }
@@ -2826,7 +2794,8 @@
         "y": 820
        }
       ],
-      "untilSec": 7.7
+      "untilSec": 7.7,
+      "exitSec": 0.25
      },
      {
       "size": 72,
@@ -2838,7 +2807,8 @@
         "y": 820
        }
       ],
-      "untilSec": 10.1
+      "untilSec": 10.1,
+      "exitSec": 0.25
      }
     ]
    },
@@ -3158,7 +3128,8 @@
         "y": 800
        }
       ],
-      "untilSec": 6.67
+      "untilSec": 6.67,
+      "exitSec": 0.25
      },
      {
       "size": 120,
@@ -3171,7 +3142,8 @@
         "accent": true
        }
       ],
-      "untilSec": 8.82
+      "untilSec": 8.82,
+      "exitSec": 0.25
      }
     ]
    }
@@ -3271,17 +3243,18 @@
    "overlay": {
     "chips": [
      {
-      "size": 100,
+      "size": 92,
       "chips": [
        {
         "text": "perfectly white",
         "atSec": 3.28,
-        "x": 110,
+        "x": 140,
         "y": 700,
         "accent": true
        }
       ],
-      "untilSec": 4.73
+      "untilSec": 4.73,
+      "exitSec": 0.25
      }
     ]
    }
@@ -3362,9 +3335,8 @@
        {
         "text": "the first half",
         "atSec": 6.37,
-        "x": 1300,
-        "y": 180,
-        "accent": true
+        "x": 1240,
+        "y": 700
        }
       ]
      },
@@ -3374,11 +3346,12 @@
        {
         "text": "a little rainbow",
         "atSec": 1.31,
-        "x": 110,
+        "x": 140,
         "y": 150
        }
       ],
-      "untilSec": 3.57
+      "untilSec": 3.57,
+      "exitSec": 0.25
      },
      {
       "size": 80,
@@ -3386,11 +3359,12 @@
        {
         "text": "a glass of water",
         "atSec": 3.89,
-        "x": 110,
+        "x": 140,
         "y": 150
        }
       ],
-      "untilSec": 5.87
+      "untilSec": 5.87,
+      "exitSec": 0.25
      }
     ]
    },
@@ -3520,19 +3494,20 @@
        {
         "text": "refractions",
         "atSec": 7.39,
-        "x": 110,
+        "x": 140,
         "y": 850,
         "strikeSec": 8.07
        },
        {
         "text": "reflections",
         "atSec": 8.39,
-        "x": 450,
+        "x": 470,
         "y": 850,
         "strikeSec": 9.29
        }
       ],
       "untilSec": 10.38,
+      "exitSec": 0.25,
       "inkStrike": true
      }
     ]
@@ -3560,7 +3535,8 @@
     "TRN-001",
     "SFX-024",
     "LOK-033",
-    "VIS-066"
+    "VIS-066",
+    "SFX-026"
    ],
    "props": {
     "panel": {
@@ -3569,26 +3545,26 @@
       {
        "text": "glass",
        "atSec": 1.58,
-       "x": 900,
+       "x": 140,
        "y": 300
       },
       {
-       "text": "doesn't create colour",
+       "text": "create colour",
        "atSec": 1.96,
-       "x": 1090,
+       "x": 330,
        "y": 300,
        "strikeSec": 2.78
       },
       {
        "text": "light bouncing off things",
        "atSec": 4.2,
-       "x": 900,
-       "y": 440
+       "x": 140,
+       "y": 420
       },
       {
        "text": "create it",
        "atSec": 5.4,
-       "x": 900,
+       "x": 140,
        "y": 540,
        "strikeSec": 6.0
       },
@@ -3597,13 +3573,6 @@
        "atSec": 7.85,
        "x": 900,
        "y": 660
-      },
-      {
-       "text": "fixed",
-       "atSec": 9.29,
-       "x": 1430,
-       "y": 660,
-       "accent": true
       },
       {
        "text": "which colour you'll see",
@@ -3619,7 +3588,7 @@
       "text": "NEWTON'S LETTER · 1672 · P. 3081",
       "atSec": 0.62,
       "x": 1800,
-      "y": 980,
+      "y": 940,
       "align": "right",
       "size": 22
      }
@@ -3662,8 +3631,24 @@
     "art": "riso",
     "scene": "beam",
     "seed": 7,
-    "soften": 0.5,
+    "soften": 0.3,
     "endSec": 6.2
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "fixed",
+        "atSec": 9.29,
+        "x": 1430,
+        "y": 640,
+        "accent": true
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -3759,18 +3744,14 @@
       "atSec": 8.73
      }
     ],
-    "quote": "",
+    "quote": "from Cambridge, Febr. 6.",
     "quoteMarks": false,
-    "notes": [
-     {
-      "text": "CAMBRIDGE · FEB 1672",
-      "atSec": 3.21
-     }
-    ],
+    "notes": [],
     "strokes": {
      "mode": "shadow",
      "strength": 0.2
-    }
+    },
+    "quoteAtSec": 2.17
    },
    "beatTimes": [
     [
@@ -3811,10 +3792,11 @@
         "accent": true
        }
       ],
-      "untilSec": 6.1
+      "untilSec": 6.1,
+      "exitSec": 0.25
      },
      {
-      "size": 72,
+      "size": 60,
       "chips": [
        {
         "text": "Philosophical Transactions",
@@ -3823,7 +3805,8 @@
         "y": 810
        }
       ],
-      "untilSec": 11.0
+      "untilSec": 11.0,
+      "exitSec": 0.25
      }
     ]
    }
@@ -3875,8 +3858,7 @@
        "text": "says so",
        "atSec": 8.86,
        "x": 140,
-       "y": 880,
-       "accent": true
+       "y": 880
       }
      ]
     }
@@ -3943,7 +3925,8 @@
         "accent": true
        }
       ],
-      "untilSec": 10.02
+      "untilSec": 10.02,
+      "exitSec": 0.25
      }
     ]
    },
@@ -3963,7 +3946,7 @@
      0.5,
      0.4
     ],
-    "blurPx": 14,
+    "blurPx": 24,
     "brightness": 0.92
    }
   },
@@ -4051,7 +4034,8 @@
         "accent": true
        }
       ],
-      "untilSec": 5.39
+      "untilSec": 5.39,
+      "exitSec": 0.25
      }
     ]
    }

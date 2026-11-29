@@ -15,7 +15,7 @@ import { sec, SLOW_OUT } from "../motion";
 // highlight. TXT-025: a verbatim quote as spoken, word by word, with its source on a mono chip; max 3 an act.
 type XY = readonly [number, number];
 export type KeywordChip = { text: string; atSec: number; x: number; y: number; accent?: boolean; color?: string; strikeSec?: number; dimSec?: number; dimTo?: number }; // color: a story colour for a chip that names it, in place of the accent (STYLE_GUIDE harmony 5, 26 Nov 2026), cream text; dimSec: the chip goes quiet (to dimTo, default 0.35) when the story turns away from it (act 4)
-export type KeywordPanel = { chips: KeywordChip[]; arrows?: { atSec: number; from: XY; to: XY }[]; untilSec?: number; size?: number; inkStrike?: boolean }; // inkStrike: strikes in ink, the accent kept for the replacement chip (Designer, 25 Nov 2026)
+export type KeywordPanel = { chips: KeywordChip[]; arrows?: { atSec: number; from: XY; to: XY }[]; untilSec?: number; size?: number; inkStrike?: boolean; exitSec?: number }; // exitSec: un-wipe length (default 0.5 s; 0.25 in act 4 v2, Designer S7: no word fragments left on screen) // inkStrike: strikes in ink, the accent kept for the replacement chip (Designer, 25 Nov 2026)
 export type QuotePanel = {
   lines: { x: number; y: number; words: { text: string; atSec: number }[] }[];
   source?: { text: string; atSec: number; x: number; y: number; untilSec?: number };
@@ -40,8 +40,8 @@ const useChipLook = () => {
   };
 };
 
-const unwipe = (frame: number, fps: number, untilSec?: number) =>
-  untilSec === undefined ? 1 : interpolate(frame, [sec(untilSec, fps), sec(untilSec + 0.5, fps)], [1, 0], clamp);
+const unwipe = (frame: number, fps: number, untilSec?: number, exitSec = 0.5) =>
+  untilSec === undefined ? 1 : interpolate(frame, [sec(untilSec, fps), sec(untilSec + exitSec, fps)], [1, 0], clamp);
 // MOT-013 for a whole panel: one clip sweeping from the panel's left edge to its right, the words going in reading
 // order, a short fade at the end
 const PanelClip: React.FC<{ out: number; x0: number; x1: number; children: React.ReactNode }> = ({ out, x0, x1, children }) =>
@@ -86,7 +86,7 @@ export const KeywordChips: React.FC<{ panel: KeywordPanel }> = ({ panel }) => {
   const L = useChipLook();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const out = unwipe(frame, fps, panel.untilSec);
+  const out = unwipe(frame, fps, panel.untilSec, panel.exitSec);
   const size = panel.size ?? 76;
   if (panel.chips.filter((c) => c.accent).length > 1) throw new Error("KeywordChips: one accent chip per panel.");
   const x0 = Math.min(...panel.chips.map((c) => c.x)) - 10;

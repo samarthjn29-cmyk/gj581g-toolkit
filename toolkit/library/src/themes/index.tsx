@@ -29,8 +29,10 @@ export const isLightTheme = (t: Theme) => lum(t.colors.canvas) > 0.5;
 export const lightTone = (t: Theme) => (isLightTheme(t) ? t.colors.panel : t.colors.ink);
 export const darkTone = (t: Theme) => (isLightTheme(t) ? t.colors.ink : t.colors.panel);
 
-export const ThemeProvider: React.FC<{ themeId: string; children: React.ReactNode }> = ({ themeId, children }) => {
-  const theme = THEMES[themeId];
+// accent: a shot drawn in another theme keeps the act's one accent (act 4 v2 Designer, 29 Nov 2026: LOK-009's teal tag rule in the cream act)
+export const ThemeProvider: React.FC<{ themeId: string; accent?: string; children: React.ReactNode }> = ({ themeId, accent, children }) => {
+  const base = THEMES[themeId];
+  const theme = base && accent ? ({ ...base, colors: { ...base.colors, accent } } as Theme) : base;
   if (!theme) throw new Error(`Theme ${themeId} has no file in src/themes. Add it there and on the Theme_Library tab.`);
   useAsset(themeId); // the theme itself must be in the master register
   ensureFonts(theme.textStyles, useRegistryMode());

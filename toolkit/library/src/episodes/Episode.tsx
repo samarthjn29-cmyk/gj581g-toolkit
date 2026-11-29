@@ -123,12 +123,13 @@ const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
     for (const id of need) if (!beat.assets.includes(id)) throw new Error(`${beat.id}: overlay uses ${id}, which is not listed in the beat's assets.`);
   }
   const over = ov ? <ShotOverlay spec={ov} /> : null;
+  const actTheme = useTheme();
   const hit = (n: React.ReactNode) => (beat.hitSec !== undefined ? <HitPop hitSec={beat.hitSec}>{n}</HitPop> : <>{n}</>);
   if (beat.themeId) {
     // the shot's picture is in its own theme (act 4's drawn dark room, LOK-009); its chips, tags and quotes stay in the act's theme, so one accent runs through the act
     return hit(
       <>
-        <ThemeProvider themeId={beat.themeId}>
+        <ThemeProvider themeId={beat.themeId} accent={actTheme.colors.accent}>
           <ShotCanvas>
             <C {...props} />
           </ShotCanvas>
