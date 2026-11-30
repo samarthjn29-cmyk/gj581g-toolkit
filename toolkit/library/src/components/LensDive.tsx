@@ -26,8 +26,8 @@ export type LensDiveProps = {
   bracketsAtSec?: number;
   push?: { atSec: number; sec?: number; to?: [number, number]; r?: number }; // stage circle after the push
   inside?: {
-    scraps: { color: string; x: number; y: number; w: number; h: number; rot?: number }[]; // relative to stage centre
-    tint?: { color: string; opacity?: number }; // the "fluid"
+    scraps: { color: string; x: number; y: number; w: number; h: number; rot?: number; atSec?: number }[]; // relative to stage centre; atSec: the scrap lands on its word (act 6)
+    tint?: { color: string; opacity?: number; atSec?: number }; // the "fluid"; atSec: it brushes in over 0.7 s on its word (WCL-E01 act 6: the guess is laid over a clear view)
     clearAtSec?: number; // the tint drains away
   };
   out?: { atSec: number; sec?: number; to: [number, number]; r: number };
@@ -104,7 +104,8 @@ export const LensDive: React.FC<LensDiveProps> = ({
   const insideOp = Math.max(pP, open ? pOpen : 0);
   const pB = bracketsAtSec !== undefined ? reveal(frame, fps, bracketsAtSec, 0.6) : 0;
   const pClear = inside?.clearAtSec !== undefined ? interpolate(frame, [sec(inside.clearAtSec, fps), sec(inside.clearAtSec + 1.0, fps)], [0, 1], ease) : 0;
-  const tintOp = (inside?.tint?.opacity ?? 0.72) * (1 - pClear);
+  const pTint = inside?.tint?.atSec !== undefined ? interpolate(frame, [sec(inside.tint.atSec, fps), sec(inside.tint.atSec + 0.7, fps)], [0, 1], ease) : 1;
+  const tintOp = (inside?.tint?.opacity ?? 0.72) * pTint * (1 - pClear);
   const clip = `ld${uid}`;
   // the scraps scale with the circle, so the dive and the opening read as moving in
   const k = Math.max(0.25, Math.min(open ? 1.15 : 3, cr / stageR));
@@ -131,18 +132,22 @@ export const LensDive: React.FC<LensDiveProps> = ({
         {inside ? (
           <g clipPath={`url(#${clip})`} opacity={insideOp * (1 - pO * 0.7)}>
             <rect x={0} y={0} width={W} height={H} fill={t.colors.panel} />
-            {inside.scraps.map((p, i) => (
+            {inside.scraps.map((p, i) => {
+              const pS = p.atSec !== undefined ? reveal(frame, fps, p.atSec, 0.6) : 1;
+              return (
               <rect
                 key={i}
+                opacity={pS}
                 x={cx + p.x * k - (p.w * k) / 2}
                 y={cy + p.y * k - (p.h * k) / 2}
                 width={p.w * k}
                 height={p.h * k}
                 rx={6 * k}
                 fill={p.color}
-                transform={`rotate(${p.rot ?? 0} ${cx + p.x * k} ${cy + p.y * k})`}
+                transform={`rotate(${(p.rot ?? 0) + (1 - pS) * 6} ${cx + p.x * k} ${cy + p.y * k + (1 - pS) * 30})`}
               />
-            ))}
+              );
+            })}
             {inside.tint ? <rect x={0} y={0} width={W} height={H} fill={inside.tint.color} opacity={tintOp} style={{ mixBlendMode: "multiply" }} /> : null}
             {inside.tint ? <rect x={0} y={0} width={W} height={H} fill={inside.tint.color} opacity={tintOp * 0.35} /> : null}
           </g>

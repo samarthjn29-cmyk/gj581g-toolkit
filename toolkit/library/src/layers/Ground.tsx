@@ -33,7 +33,7 @@ export type GroundSpec =
   // the six print-style plates of 29 Nov 2026 (VIS-066..071) that are a scene on their own can also lie behind a keyword shot (soften 0.3-0.5)
   | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec } // under: the ground the plate lifts off to (Sam, 29 Nov 2026, act 4 v2 Gate 3: the bare colour fields after the lift "can be improved")
   | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
-  | { kind: "art"; art: "linocut"; scene?: LinocutScene; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "linocut"; scene?: LinocutScene; prism?: boolean; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec };
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
@@ -205,7 +205,7 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
         case "papercut":
           return <PaperCutCollage scene={spec.scene} startSec={built} soften={spec.soften} />;
         case "linocut":
-          return <LinocutPlate scene={spec.scene} seed={spec.seed} startSec={built} soften={spec.soften} />;
+          return <LinocutPlate scene={spec.scene} prism={spec.prism} seed={spec.seed} startSec={built} soften={spec.soften} />;
         case "cyanotype":
           return <CyanotypePrint scene={spec.scene} startSec={built} soften={spec.soften} />;
         default:

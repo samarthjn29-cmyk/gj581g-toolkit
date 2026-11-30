@@ -276,6 +276,19 @@ export const EyeDiagram: React.FC<EyeDiagramProps> = ({
           <path d={lensPath} fill={`url(#${id("stipple")})`} stroke={P.ink} strokeWidth={2.2} />
           {/* optic nerve, to the nasal side of the axis */}
           <path d={`M ${nx - 1.4 * mm * Math.sin(nerveA)} ${ny - 1.6 * mm} L ${nx + 4.5 * mm} ${ny + 0.6 * mm} M ${nx + 1.4 * mm * Math.sin(nerveA)} ${ny + 1.6 * mm} L ${nx + 4.2 * mm} ${ny + 3.2 * mm}`} stroke={P.ink} strokeWidth={2.2} fill="none" strokeLinecap="round" />
+          {/* WCL-E01 act 6 (fact-check 2 FIX 9): the open question sits at the optic nerve, behind the eye, never on the
+              retina (Ransome, p.202: the retina 'presented no peculiarity'); rises in on cue and dims on dimAtSec */}
+          {question
+            ? (() => {
+                const pq = reveal(frame, fps, question.atSec, 0.9);
+                const qd = question.dimAtSec !== undefined ? 1 - 0.6 * reveal(frame, fps, question.dimAtSec, 0.9) : 1;
+                return (
+                  <text x={nx + 8.2 * mm} y={ny + 3.6 * mm - (1 - pq) * 30} fontFamily={t.fonts.serif} fontSize={150} fill={P.accent} opacity={pq * qd} textAnchor="middle">
+                    ?
+                  </text>
+                );
+              })()
+            : null}
           {outlines.map((o, i) => {
             const pin = interpolate(frame, [sec(o.atSec, fps), sec(o.atSec + 0.7, fps)], [0, 1], ease);
             const pout = o.untilSec !== undefined ? interpolate(frame, [sec(o.untilSec, fps), sec(o.untilSec + 0.4, fps)], [1, 0], ease) : 1;

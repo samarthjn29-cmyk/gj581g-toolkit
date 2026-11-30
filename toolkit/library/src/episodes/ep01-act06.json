@@ -1,0 +1,3401 @@
+{
+ "finish": {},
+ "motionBlur": true,
+ "episodeId": "WCL-E01-act06",
+ "themeId": "LOK-033",
+ "runningHead": {
+  "text": "6 · THE EYES ARE OPENED",
+  "fromSec": 2.4,
+  "untilSec": 176.23
+ },
+ "note": "Act 6 of WCL-E01 'The Man Who Saw Pink'. Gate 1 approved by Sam 30 Nov 2026. Built by gate2_act6/make_act6.py in the house style (LOK-033). Cues from 06_opened_paced_149wpm_even + 2.4 s slate.",
+ "voice": {
+  "id": "NAR-006",
+  "atSec": 2.4,
+  "tailSec": 2.36,
+  "fadeOutSec": 0.03
+ },
+ "audio": [
+  {
+   "id": "SFX-001",
+   "atSec": 0.02,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 2.32,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 2.4,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 5.02,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 7.66,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 9.35,
+   "volumeDb": -18.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 10.84,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 12.94,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 15.04,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-016",
+   "file": "public/sfx/kit/tactile/paper_move.wav",
+   "atSec": 15.09,
+   "volumeDb": -26.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 17.62,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 19.78,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 21.39,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 23.0,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 24.56,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 25.58,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 26.55,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 31.94,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 35.04,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 37.21,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 39.76,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 41.58,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 42.72,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 44.32,
+   "volumeDb": -14.0,
+   "file": "public/sfx/kit/tactile/page_turn.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 46.22,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 48.76,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 49.78,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 50.6,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 52.5,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 54.1,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 55.69,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 57.02,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 59.56,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 64.1,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 67.47,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 70.68,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 72.28,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 74.55,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 76.42,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 78.02,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 81.04,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 83.82,
+   "volumeDb": -20.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 83.82,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 86.84,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 89.44,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 91.11,
+   "volumeDb": -23.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 92.34,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 97.02,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 97.8,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 102.08,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 104.6,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 106.64,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 114.18,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 115.16,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 116.3,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 119.98,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 121.29,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 122.72,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 123.3,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 124.54,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 126.52,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 128.63,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 131.96,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 132.88,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 133.56,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 135.75,
+   "volumeDb": -14.0,
+   "file": "public/sfx/kit/tactile/page_turn.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 145.11,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 147.58,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 151.1,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 151.94,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 156.56,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 158.34,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 159.76,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 162.59,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 168.18,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 171.7,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 174.98,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 176.15,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 178.78,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 181.08,
+   "volumeDb": -25.0
+  }
+ ],
+ "beats": [
+  {
+   "id": "A0_title",
+   "beats": [
+    "E01-A6-01"
+   ],
+   "start": 0.0,
+   "end": 2.4,
+   "component": "SpectrumStrip",
+   "assets": [
+    "VIS-014",
+    "TXT-009",
+    "MOT-002",
+    "LOK-010",
+    "SFX-001",
+    "SFX-006",
+    "MUS-016",
+    "TRN-015",
+    "TRN-001",
+    "LOK-033",
+    "LOK-029",
+    "SFX-024"
+   ],
+   "props": {
+    "fromNm": 400,
+    "toNm": 700,
+    "ticks": false,
+    "feather": true,
+    "startSec": -1,
+    "titleCue": {
+     "text": "6 · THE EYES ARE OPENED",
+     "atSec": 0.75,
+     "x": 210,
+     "y": 440
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A6-01",
+     0.0,
+     2.4
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    960,
+    518
+   ],
+   "ground": {
+    "kind": "inset",
+    "act": 6
+   },
+   "joinFrom": {
+    "id": "TRN-015",
+    "file": "public/assets/joins/act5_end_166.34.jpg"
+   }
+  },
+  {
+   "id": "A_manchester",
+   "beats": [
+    "E01-A6-02",
+    "E01-A6-03",
+    "E01-A6-04"
+   ],
+   "start": 2.4,
+   "end": 9.43,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "TXT-011",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-006",
+    "SFX-026",
+    "MUS-016",
+    "TEX-009",
+    "SRC-009",
+    "TRN-007",
+    "TRN-001",
+    "SFX-016"
+   ],
+   "props": {
+    "srcId": "SRC-009",
+    "imgSize": [
+     1920,
+     1280
+    ],
+    "crop": [
+     300,
+     0,
+     1260,
+     1200
+    ],
+    "side": "left",
+    "highlights": [],
+    "quote": "",
+    "quoteMarks": false,
+    "source": "PLAN OF MANCHESTER · WILLIAM GREEN · 1794",
+    "sourceSize": 24,
+    "notes": [
+     {
+      "text": "THE TALK · 31 OCT 1794",
+      "atSec": 0.4,
+      "untilSec": 4.2
+     },
+     {
+      "text": "MANCHESTER · JULY 1844",
+      "atSec": 4.92,
+      "accent": true
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A6-02",
+     2.4,
+     4.7
+    ],
+    [
+     "E01-A6-03",
+     4.7,
+     7.13
+    ],
+    [
+     "E01-A6-04",
+     7.13,
+     9.43
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 100,
+      "chips": [
+       {
+        "text": "fifty years",
+        "atSec": 0.0,
+        "x": 1110,
+        "y": 760,
+        "accent": true
+       }
+      ],
+      "untilSec": 2.37,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "someone does.",
+        "atSec": 2.62,
+        "x": 1110,
+        "y": 780
+       }
+      ],
+      "untilSec": 4.62,
+      "exitSec": 0.25
+     },
+     {
+      "size": 120,
+      "chips": [
+       {
+        "text": "1844",
+        "atSec": 5.26,
+        "x": 1110,
+        "y": 740,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.58,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "B_famous",
+   "beats": [
+    "E01-A6-05",
+    "E01-A6-06",
+    "E01-A6-07",
+    "E01-A6-08",
+    "E01-A6-09"
+   ],
+   "start": 9.43,
+   "end": 21.47,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-020",
+    "SFX-026",
+    "MUS-016",
+    "TEX-009",
+    "SRC-004",
+    "VIS-060",
+    "SFX-016",
+    "SRC-031",
+    "TRN-026",
+    "TRN-001"
+   ],
+   "props": {
+    "srcId": "SRC-004",
+    "file": "public/assets/sources/dalton_turner1834.jpg",
+    "imgSize": [
+     996,
+     1230
+    ],
+    "crop": [
+     60,
+     110,
+     880,
+     838
+    ],
+    "side": "left",
+    "highlights": [],
+    "quote": "",
+    "quoteMarks": false,
+    "source": "JOHN DALTON · MEZZOTINT · 1834",
+    "sourceSize": 24
+   },
+   "beatTimes": [
+    [
+     "E01-A6-05",
+     9.43,
+     12.54
+    ],
+    [
+     "E01-A6-06",
+     12.54,
+     14.7
+    ],
+    [
+     "E01-A6-07",
+     14.7,
+     16.73
+    ],
+    [
+     "E01-A6-08",
+     16.73,
+     19.36
+    ],
+    [
+     "E01-A6-09",
+     19.36,
+     21.47
+    ]
+   ],
+   "transitionIn": "tear",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 89,
+      "chips": [
+       {
+        "text": "seventy-seven",
+        "atSec": 1.41,
+        "x": 1110,
+        "y": 640,
+        "accent": true
+       }
+      ],
+      "untilSec": 3.07,
+      "exitSec": 0.25
+     },
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "famous",
+        "atSec": 3.51,
+        "x": 1110,
+        "y": 660
+       }
+      ],
+      "untilSec": 4.61,
+      "exitSec": 0.25
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "the atom",
+        "atSec": 5.61,
+        "x": 1110,
+        "y": 900
+       }
+      ],
+      "untilSec": 7.59,
+      "exitSec": 0.25
+     },
+     {
+      "size": 100,
+      "chips": [
+       {
+        "text": "president",
+        "atSec": 8.19,
+        "x": 1110,
+        "y": 660,
+        "accent": true
+       }
+      ],
+      "untilSec": 9.78,
+      "exitSec": 0.25
+     },
+     {
+      "size": 37,
+      "chips": [
+       {
+        "text": "where he first described his eyes",
+        "atSec": 10.35,
+        "x": 1110,
+        "y": 700
+       }
+      ],
+      "untilSec": 11.59,
+      "exitSec": 0.25
+     }
+    ],
+    "stickers": [
+     {
+      "srcId": "SRC-031",
+      "file": "public/assets/sources/dalton1808_symbols_line.png",
+      "size": [
+       1000,
+       705
+      ],
+      "at": [
+       1450,
+       650
+      ],
+      "w": 520,
+      "atSec": 5.61,
+      "tilt": 2.5,
+      "untilSec": 7.69,
+      "exit": "sink",
+      "tag": {
+       "text": "HIS ATOMS · PLATE 4, 1808"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "C1_evening",
+   "beats": [
+    "E01-A6-10",
+    "E01-A6-11"
+   ],
+   "start": 21.47,
+   "end": 26.63,
+   "component": "KeywordPanel",
+   "assets": [
+    "VIS-068",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-006",
+    "SFX-026",
+    "MUS-017",
+    "TRN-024",
+    "TRN-001",
+    "SFX-020",
+    "SFX-024"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    },
+    "labels": []
+   },
+   "beatTimes": [
+    [
+     "E01-A6-10",
+     21.47,
+     23.88
+    ],
+    [
+     "E01-A6-11",
+     23.88,
+     26.63
+    ]
+   ],
+   "transitionIn": "leak",
+   "ground": {
+    "kind": "art",
+    "art": "linocut",
+    "scene": "candle",
+    "prism": false,
+    "seed": 7,
+    "soften": 0.2
+   },
+   "transition": {
+    "side": "left"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 70,
+      "chips": [
+       {
+        "text": "the twenty-sixth",
+        "atSec": 1.53,
+        "x": 1150,
+        "y": 200,
+        "accent": true
+       }
+      ],
+      "untilSec": 2.57,
+      "exitSec": 0.25
+     },
+     {
+      "size": 66,
+      "chips": [
+       {
+        "text": "one last entry",
+        "atSec": 3.09,
+        "x": 1150,
+        "y": 200
+       },
+       {
+        "text": "his weather diary",
+        "atSec": 4.11,
+        "x": 1150,
+        "y": 320
+       }
+      ],
+      "untilSec": 4.71,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "C2_last_line",
+   "beats": [
+    "E01-A6-12",
+    "E01-A6-13",
+    "E01-A6-14",
+    "E01-A6-15"
+   ],
+   "start": 26.63,
+   "end": 37.29,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "TXT-025",
+    "TXT-011",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-016",
+    "SFX-026",
+    "MUS-017",
+    "TEX-009",
+    "SRC-067",
+    "TRN-007",
+    "TRN-001",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p199.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     40,
+     520,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "W. C. HENRY · 1854 · P. 199",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       589,
+       618,
+       376,
+       58
+      ],
+      "atSec": 0.49
+     },
+     {
+      "box": [
+       1235,
+       672,
+       113,
+       59
+      ],
+      "atSec": 1.21
+     },
+     {
+      "box": [
+       770,
+       1034,
+       574,
+       61
+      ],
+      "atSec": 5.31
+     },
+     {
+      "box": [
+       63,
+       1094,
+       581,
+       61
+      ],
+      "atSec": 5.31
+     },
+     {
+      "box": [
+       769,
+       1094,
+       577,
+       58
+      ],
+      "atSec": 7.91
+     },
+     {
+      "box": [
+       65,
+       1153,
+       414,
+       61
+      ],
+      "atSec": 7.91
+     }
+    ],
+    "callout": {
+     "atSec": 2.57,
+     "dim": 0.55
+    },
+    "quote": "little rain this … day",
+    "quoteAtSec": 0.49,
+    "notes": [
+     {
+      "text": "MANCHESTER · 27 JULY 1844",
+      "atSec": 3.89,
+      "accent": true
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A6-12",
+     26.63,
+     28.71
+    ],
+    [
+     "E01-A6-13",
+     28.71,
+     31.5
+    ],
+    [
+     "E01-A6-14",
+     31.5,
+     34.29
+    ],
+    [
+     "E01-A6-15",
+     34.29,
+     37.29
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 78,
+      "chips": [
+       {
+        "text": "found collapsed",
+        "atSec": 5.31,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 7.95,
+      "exitSec": 0.25
+     },
+     {
+      "size": 42,
+      "chips": [
+       {
+        "text": "before a doctor can get there",
+        "atSec": 8.41,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 10.21,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "D_ransome",
+   "beats": [
+    "E01-A6-16",
+    "E01-A6-17",
+    "E01-A6-18"
+   ],
+   "start": 37.29,
+   "end": 44.4,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "SFX-006",
+    "SFX-026",
+    "MUS-017",
+    "SRC-067",
+    "LOK-028",
+    "SRC-007",
+    "TRN-017",
+    "TRN-001",
+    "VIS-060",
+    "SFX-016"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p199.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     40,
+     1080,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "W. C. HENRY · 1854 · P. 199",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       65,
+       1392,
+       576,
+       58
+      ],
+      "atSec": 1.87
+     },
+     {
+      "box": [
+       764,
+       1333,
+       583,
+       60
+      ],
+      "atSec": 2.47
+     }
+    ],
+    "callout": {
+     "atSec": 0.0,
+     "dim": 0.55
+    },
+    "quote": "Mr. Joseph A. Ransome, Dalton's medical attendant",
+    "quoteAtSec": 1.87
+   },
+   "beatTimes": [
+    [
+     "E01-A6-16",
+     37.29,
+     39.76
+    ],
+    [
+     "E01-A6-17",
+     39.76,
+     42.14
+    ],
+    [
+     "E01-A6-18",
+     42.14,
+     44.4
+    ]
+   ],
+   "transitionIn": "lens",
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p199.jpg",
+    "size": [
+     1600,
+     2804
+    ],
+    "focus": [
+     0.5,
+     0.55
+    ],
+    "blurPx": 30,
+    "brightness": 1.0,
+    "wash": 0.5
+   },
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 83,
+      "chips": [
+       {
+        "text": "Joseph Ransome",
+        "atSec": 2.47,
+        "x": 1110,
+        "y": 800,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.09,
+      "exitSec": 0.25
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "all he can do",
+        "atSec": 4.29,
+        "x": 1110,
+        "y": 820
+       }
+      ],
+      "untilSec": 5.13,
+      "exitSec": 0.25
+     },
+     {
+      "size": 70,
+      "chips": [
+       {
+        "text": "what Dalton asked",
+        "atSec": 5.43,
+        "x": 1110,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.66,
+      "exitSec": 0.25
+     }
+    ],
+    "stickers": [
+     {
+      "srcId": "SRC-007",
+      "file": "public/assets/sources/henry1854_p25_wish_line.png",
+      "size": [
+       1850,
+       170
+      ],
+      "at": [
+       1200,
+       700
+      ],
+      "w": 1160,
+      "atSec": 4.75,
+      "tilt": -1.0,
+      "edge": 10,
+      "untilSec": 43.85,
+      "exit": "sink",
+      "tag": {
+       "text": "W. C. HENRY · 1854 · P. 25"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "E1_next_day",
+   "beats": [
+    "E01-A6-19",
+    "E01-A6-20"
+   ],
+   "start": 44.4,
+   "end": 49.86,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-016",
+    "SFX-026",
+    "MUS-017",
+    "TEX-009",
+    "SRC-067",
+    "TRN-020",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p201.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     30,
+     690,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 201",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       148,
+       1338,
+       1210,
+       60
+      ],
+      "atSec": 0.78
+     }
+    ],
+    "callout": {
+     "atSec": 0.78,
+     "dim": 0.55
+    },
+    "quote": "On the following day, an examination of the head",
+    "quoteAtSec": 0.78
+   },
+   "beatTimes": [
+    [
+     "E01-A6-19",
+     44.4,
+     47.69
+    ],
+    [
+     "E01-A6-20",
+     47.69,
+     49.86
+    ]
+   ],
+   "transitionIn": "pageturn",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "transition": {
+    "durSec": 0.8
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 70,
+      "chips": [
+       {
+        "text": "examines the head",
+        "atSec": 1.82,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 3.58,
+      "exitSec": 0.25
+     },
+     {
+      "size": 51,
+      "chips": [
+       {
+        "text": "the eyes, where they are",
+        "atSec": 4.36,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 5.01,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "E2_in_situ",
+   "beats": [
+    "E01-A6-21",
+    "E01-A6-22"
+   ],
+   "start": 49.86,
+   "end": 55.77,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "SFX-026",
+    "MUS-017",
+    "SRC-067",
+    "TRN-007",
+    "TRN-001",
+    "LOK-028",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     255,
+     500,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       389,
+       507,
+       916,
+       61
+      ],
+      "atSec": 0.5
+     },
+     {
+      "box": [
+       993,
+       867,
+       377,
+       58
+      ],
+      "atSec": 2.64
+     },
+     {
+      "box": [
+       1513,
+       930,
+       48,
+       58
+      ],
+      "atSec": 3.16
+     },
+     {
+      "box": [
+       268,
+       984,
+       237,
+       60
+      ],
+      "atSec": 3.16
+     }
+    ],
+    "callout": {
+     "atSec": 0.5,
+     "dim": 0.55
+    },
+    "quote": "The eyes, in situ, presented no peculiarity",
+    "quoteAtSec": 0.5
+   },
+   "beatTimes": [
+    [
+     "E01-A6-21",
+     49.86,
+     53.3
+    ],
+    [
+     "E01-A6-22",
+     53.3,
+     55.77
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "size": [
+     1600,
+     2804
+    ],
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "blurPx": 30,
+    "brightness": 1.0,
+    "wash": 0.5
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 74,
+      "chips": [
+       {
+        "text": "they look normal",
+        "atSec": 0.74,
+        "x": 1110,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 2.06,
+      "exitSec": 0.25
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "removes them",
+        "atSec": 2.64,
+        "x": 1110,
+        "y": 840
+       }
+      ],
+      "untilSec": 3.62,
+      "exitSec": 0.25
+     },
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "more carefully later",
+        "atSec": 4.24,
+        "x": 1110,
+        "y": 840
+       }
+      ],
+      "untilSec": 5.46,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "F_pellucid",
+   "beats": [
+    "E01-A6-23",
+    "E01-A6-24",
+    "E01-A6-25",
+    "E01-A6-26"
+   ],
+   "start": 55.77,
+   "end": 67.55,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-006",
+    "SFX-026",
+    "MUS-017",
+    "TEX-009",
+    "SRC-067",
+    "TRN-017",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     255,
+     1000,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       752,
+       1043,
+       808,
+       58
+      ],
+      "atSec": 1.25
+     },
+     {
+      "box": [
+       268,
+       1103,
+       821,
+       58
+      ],
+      "atSec": 1.25
+     },
+     {
+      "box": [
+       560,
+       1284,
+       866,
+       60
+      ],
+      "atSec": 5.81
+     }
+    ],
+    "callout": {
+     "atSec": 1.25,
+     "dim": 0.55
+    },
+    "quote": "perfectly pellucid and free from colour",
+    "quoteAtSec": 5.81
+   },
+   "beatTimes": [
+    [
+     "E01-A6-23",
+     55.77,
+     59.01
+    ],
+    [
+     "E01-A6-24",
+     59.01,
+     61.34
+    ],
+    [
+     "E01-A6-25",
+     61.34,
+     64.1
+    ],
+    [
+     "E01-A6-26",
+     64.1,
+     67.55
+    ]
+   ],
+   "transitionIn": "lens",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "the first eye",
+        "atSec": 1.25,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 3.53,
+      "exitSec": 0.25
+     },
+     {
+      "size": 42,
+      "chips": [
+       {
+        "text": "the clear liquid at the front",
+        "atSec": 3.79,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 5.61,
+      "exitSec": 0.25
+     },
+     {
+      "size": 55,
+      "chips": [
+       {
+        "text": "pellucid = see-through",
+        "atSec": 8.33,
+        "x": 1110,
+        "y": 840,
+        "accent": true
+       }
+      ],
+      "untilSec": 11.33,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "F2_jelly",
+   "beats": [
+    "E01-A6-27",
+    "E01-A6-28",
+    "E01-A6-29"
+   ],
+   "start": 67.55,
+   "end": 74.63,
+   "component": "EyeDissection",
+   "assets": [
+    "VIS-022",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-024",
+    "MUS-017",
+    "SFX-026",
+    "TRN-022",
+    "TRN-001"
+   ],
+   "props": {
+    "cutAtSec": 0.2,
+    "openAtSec": 1.57,
+    "jellyTint": {
+     "color": "#3D6BD6",
+     "atSec": 3.55,
+     "clearAtSec": 5.81
+    },
+    "parts": [
+     {
+      "part": "jelly",
+      "text": "VITREOUS HUMOUR",
+      "atSec": 1.87
+     }
+    ],
+    "tag": {
+     "parts": [
+      {
+       "text": "ILLUSTRATION",
+       "atSec": 0.3
+      }
+     ]
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A6-27",
+     67.55,
+     69.86
+    ],
+    [
+     "E01-A6-28",
+     69.86,
+     72.28
+    ],
+    [
+     "E01-A6-29",
+     72.28,
+     74.63
+    ]
+   ],
+   "transitionIn": "dive",
+   "ground": {
+    "kind": "inset",
+    "act": 6
+   },
+   "transition": {
+    "focus": [
+     620,
+     420
+    ],
+    "r0": 40,
+    "durSec": 0.85
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 56,
+      "chips": [
+       {
+        "text": "the one Dalton suspected",
+        "atSec": 3.13,
+        "x": 140,
+        "y": 820
+       }
+      ],
+      "untilSec": 4.53,
+      "exitSec": 0.25
+     },
+     {
+      "size": 54,
+      "chips": [
+       {
+        "text": "also perfectly colourless",
+        "atSec": 4.73,
+        "x": 140,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.63,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "G_lens",
+   "beats": [
+    "E01-A6-30",
+    "E01-A6-31",
+    "E01-A6-32",
+    "E01-A6-33"
+   ],
+   "start": 74.63,
+   "end": 84.93,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-024",
+    "SFX-026",
+    "MUS-017",
+    "TEX-009",
+    "SRC-067",
+    "SFX-005",
+    "TRN-023",
+    "TRN-001"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     255,
+     1000,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       842,
+       1404,
+       718,
+       61
+      ],
+      "atSec": 1.17
+     },
+     {
+      "box": [
+       267,
+       1463,
+       340,
+       58
+      ],
+      "atSec": 1.17
+     },
+     {
+      "box": [
+       630,
+       1463,
+       796,
+       61
+      ],
+      "atSec": 3.39
+     }
+    ],
+    "callout": {
+     "atSec": 1.17,
+     "dim": 0.55
+    },
+    "quote": "slightly amber-coloured, as usual in persons of advanced age",
+    "quoteAtSec": 1.17
+   },
+   "beatTimes": [
+    [
+     "E01-A6-30",
+     74.63,
+     77.44
+    ],
+    [
+     "E01-A6-31",
+     77.44,
+     79.71
+    ],
+    [
+     "E01-A6-32",
+     79.71,
+     82.16
+    ],
+    [
+     "E01-A6-33",
+     82.16,
+     84.93
+    ]
+   ],
+   "transitionIn": "iris",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "hitSec": 9.19,
+   "overlay": {
+    "chips": [
+     {
+      "size": 66,
+      "chips": [
+       {
+        "text": "a little yellowish",
+        "atSec": 1.79,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 3.19,
+      "exitSec": 0.25
+     },
+     {
+      "size": 55,
+      "chips": [
+       {
+        "text": "normal at Dalton's age",
+        "atSec": 3.39,
+        "x": 1110,
+        "y": 860,
+        "accent": true
+       }
+      ],
+      "untilSec": 5.37,
+      "exitSec": 0.25
+     },
+     {
+      "size": 40,
+      "chips": [
+       {
+        "text": "lenses yellow as they get older",
+        "atSec": 6.41,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 8.94,
+      "exitSec": 0.25
+     },
+     {
+      "size": 136,
+      "chips": [
+       {
+        "text": "No blue.",
+        "atSec": 9.19,
+        "x": 1110,
+        "y": 700,
+        "accent": true
+       }
+      ],
+      "untilSec": 9.85,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "I1_second_eye",
+   "beats": [
+    "E01-A6-34",
+    "E01-A6-35"
+   ],
+   "start": 84.93,
+   "end": 91.19,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-026",
+    "MUS-018",
+    "TEX-009",
+    "SRC-067",
+    "TRN-001",
+    "SFX-020"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     255,
+     1547,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       386,
+       1642,
+       369,
+       61
+      ],
+      "atSec": 2.83
+     },
+     {
+      "box": [
+       766,
+       1642,
+       726,
+       61
+      ],
+      "atSec": 3.51
+     }
+    ],
+    "callout": {
+     "atSec": 2.83,
+     "dim": 0.55
+    },
+    "quote": "In the other eye, the posterior part being removed",
+    "quoteAtSec": 2.83
+   },
+   "beatTimes": [
+    [
+     "E01-A6-34",
+     84.93,
+     88.0
+    ],
+    [
+     "E01-A6-35",
+     88.0,
+     91.19
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 66,
+      "chips": [
+       {
+        "text": "something stranger",
+        "atSec": 1.91,
+        "x": 1110,
+        "y": 840,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.15,
+      "exitSec": 0.25
+     },
+     {
+      "size": 66,
+      "chips": [
+       {
+        "text": "cuts away the back",
+        "atSec": 4.51,
+        "x": 1110,
+        "y": 860
+       }
+      ],
+      "untilSec": 5.81,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "I2_window",
+   "beats": [
+    "E01-A6-36",
+    "E01-A6-37",
+    "E01-A6-38",
+    "E01-A6-39",
+    "E01-A6-40",
+    "E01-A6-41",
+    "E01-A6-42",
+    "E01-A6-43",
+    "E01-A6-44",
+    "E01-A6-45",
+    "E01-A6-46",
+    "E01-A6-47"
+   ],
+   "start": 91.19,
+   "end": 121.37,
+   "component": "LensDive",
+   "assets": [
+    "VIS-032",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-020",
+    "SFX-026",
+    "MUS-018",
+    "SRC-004",
+    "TXT-025",
+    "SRC-067",
+    "TRN-006",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "srcId": "SRC-004",
+    "imgSize": [
+     996,
+     1230
+    ],
+    "crop": [
+     24,
+     180,
+     700,
+     394
+    ],
+    "lens": {
+     "x": 415,
+     "y": 369,
+     "r": 21
+    },
+    "bracketsAtSec": 1.33,
+    "push": {
+     "atSec": 3.01,
+     "sec": 1.1,
+     "to": [
+      1260,
+      520
+     ],
+     "r": 330
+    },
+    "inside": {
+     "scraps": [
+      {
+       "color": "#C8402F",
+       "x": -105,
+       "y": 0,
+       "w": 190,
+       "h": 250,
+       "rot": -4,
+       "atSec": 5.83
+      },
+      {
+       "color": "#4E8A3E",
+       "x": 105,
+       "y": 6,
+       "w": 190,
+       "h": 250,
+       "rot": 3,
+       "atSec": 6.61
+      }
+     ],
+     "tint": {
+      "color": "#3D6BD6",
+      "opacity": 0.62,
+      "atSec": 9.37
+     },
+     "clearAtSec": 15.45
+    },
+    "open": {
+     "atSec": 27.63,
+     "sec": 1.4
+    },
+    "labels": [
+     {
+      "text": "IF DALTON WAS RIGHT",
+      "atSec": 9.37,
+      "untilSec": 15.45
+     }
+    ],
+    "tag": {
+     "parts": [
+      {
+       "text": "JOHN DALTON · MEZZOTINT · 1834",
+       "atSec": 0,
+       "untilSec": 3.41
+      },
+      {
+       "text": "ILLUSTRATION",
+       "atSec": 1.33
+      }
+     ]
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A6-36",
+     91.19,
+     93.39
+    ],
+    [
+     "E01-A6-37",
+     93.39,
+     96.04
+    ],
+    [
+     "E01-A6-38",
+     96.04,
+     98.1
+    ],
+    [
+     "E01-A6-39",
+     98.1,
+     101.06
+    ],
+    [
+     "E01-A6-40",
+     101.06,
+     103.4
+    ],
+    [
+     "E01-A6-41",
+     103.4,
+     105.87
+    ],
+    [
+     "E01-A6-42",
+     105.87,
+     108.22
+    ],
+    [
+     "E01-A6-43",
+     108.22,
+     110.41
+    ],
+    [
+     "E01-A6-44",
+     110.41,
+     112.67
+    ],
+    [
+     "E01-A6-45",
+     112.67,
+     115.96
+    ],
+    [
+     "E01-A6-46",
+     115.96,
+     117.99
+    ],
+    [
+     "E01-A6-47",
+     117.99,
+     121.37
+    ]
+   ],
+   "transitionIn": "push",
+   "focus": [
+    700,
+    640
+   ],
+   "hitSec": 15.45,
+   "overlay": {
+    "chips": [
+     {
+      "size": 86,
+      "chips": [
+       {
+        "text": "a little window",
+        "atSec": 1.15,
+        "x": 140,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 2.91,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "scarlet",
+        "atSec": 5.83,
+        "x": 140,
+        "y": 820,
+        "color": "#C8402F"
+       },
+       {
+        "text": "green",
+        "atSec": 6.61,
+        "x": 470,
+        "y": 820,
+        "color": "#4E8A3E"
+       }
+      ],
+      "untilSec": 9.17,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "dull and dark",
+        "atSec": 10.89,
+        "x": 140,
+        "y": 820
+       }
+      ],
+      "untilSec": 13.21,
+      "exitSec": 0.25
+     },
+     {
+      "size": 81,
+      "chips": [
+       {
+        "text": "Make your guess.",
+        "atSec": 13.41,
+        "x": 140,
+        "y": 800,
+        "accent": true
+       }
+      ],
+      "untilSec": 15.3,
+      "exitSec": 0.25
+     },
+     {
+      "size": 114,
+      "chips": [
+       {
+        "text": "It doesn't.",
+        "atSec": 15.45,
+        "x": 140,
+        "y": 780,
+        "accent": true
+       }
+      ],
+      "untilSec": 16.93,
+      "exitSec": 0.25
+     },
+     {
+      "size": 56,
+      "chips": [
+       {
+        "text": "the most literal attempt",
+        "atSec": 22.99,
+        "x": 140,
+        "y": 760
+       },
+       {
+        "text": "in history",
+        "atSec": 23.97,
+        "x": 140,
+        "y": 860
+       }
+      ],
+      "untilSec": 24.96,
+      "exitSec": 0.25
+     },
+     {
+      "size": 50,
+      "chips": [
+       {
+        "text": "through someone else's eyes",
+        "atSec": 25.11,
+        "x": 140,
+        "y": 800
+       }
+      ],
+      "untilSec": 27.09,
+      "exitSec": 0.25
+     },
+     {
+      "size": 63,
+      "chips": [
+       {
+        "text": "just as it always did",
+        "atSec": 28.79,
+        "x": 140,
+        "y": 800,
+        "accent": true
+       }
+      ],
+      "untilSec": 29.73,
+      "exitSec": 0.25
+     }
+    ],
+    "quotes": [
+     {
+      "size": 60,
+      "untilSec": 21.93,
+      "lines": [
+       {
+        "x": 140,
+        "y": 760,
+        "words": [
+         {
+          "text": "“was",
+          "atSec": 19.41
+         },
+         {
+          "text": "as",
+          "atSec": 19.55
+         },
+         {
+          "text": "great",
+          "atSec": 19.89
+         },
+         {
+          "text": "as",
+          "atSec": 19.55
+         },
+         {
+          "text": "ever”",
+          "atSec": 20.51
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "RANSOME · IN HENRY 1854 · P. 202",
+       "atSec": 17.03,
+       "x": 140,
+       "y": 880,
+       "untilSec": 21.93
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "K_wrong",
+   "beats": [
+    "E01-A6-48",
+    "E01-A6-49",
+    "E01-A6-50"
+   ],
+   "start": 121.37,
+   "end": 128.71,
+   "component": "EyeDissection",
+   "assets": [
+    "VIS-022",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-006",
+    "SFX-026",
+    "MUS-017",
+    "TRN-007",
+    "TRN-001"
+   ],
+   "props": {
+    "startSec": 0,
+    "cutAtSec": -2,
+    "openAtSec": -2,
+    "parts": [
+     {
+      "part": "jelly",
+      "text": "CLEAR",
+      "atSec": 6.29
+     }
+    ],
+    "tag": {
+     "parts": [
+      {
+       "text": "ILLUSTRATION",
+       "atSec": 0.3
+      }
+     ]
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A6-48",
+     121.37,
+     124.05
+    ],
+    [
+     "E01-A6-49",
+     124.05,
+     126.52
+    ],
+    [
+     "E01-A6-50",
+     126.52,
+     128.71
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "inset",
+    "act": 6
+   },
+   "hitSec": 1.93,
+   "overlay": {
+    "chips": [
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "Dalton's theory",
+        "atSec": 1.35,
+        "x": 140,
+        "y": 640
+       }
+      ],
+      "untilSec": 2.97,
+      "exitSec": 0.25
+     },
+     {
+      "size": 140,
+      "chips": [
+       {
+        "text": "wrong",
+        "atSec": 1.93,
+        "x": 140,
+        "y": 780,
+        "accent": true
+       }
+      ],
+      "untilSec": 2.97,
+      "exitSec": 0.25
+     },
+     {
+      "size": 69,
+      "chips": [
+       {
+        "text": "Not a little wrong.",
+        "atSec": 3.17,
+        "x": 140,
+        "y": 780
+       }
+      ],
+      "untilSec": 4.95,
+      "exitSec": 0.25
+     },
+     {
+      "size": 63,
+      "chips": [
+       {
+        "text": "the fluids were clear",
+        "atSec": 5.15,
+        "x": 140,
+        "y": 800,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.89,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "N1_brewster",
+   "beats": [
+    "E01-A6-51",
+    "E01-A6-52",
+    "E01-A6-53"
+   ],
+   "start": 128.71,
+   "end": 135.83,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-016",
+    "SFX-026",
+    "MUS-017",
+    "TEX-009",
+    "SRC-067",
+    "TRN-017",
+    "TRN-001",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     255,
+     1547,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       268,
+       2299,
+       643,
+       58
+      ],
+      "atSec": 2.29
+     },
+     {
+      "box": [
+       266,
+       2480,
+       514,
+       60
+      ],
+      "atSec": 4.37
+     }
+    ],
+    "callout": {
+     "atSec": 2.29,
+     "dim": 0.55
+    },
+    "quote": "Sir David Brewster visited me … as he agreed with me",
+    "quoteAtSec": 2.29
+   },
+   "beatTimes": [
+    [
+     "E01-A6-51",
+     128.71,
+     131.0
+    ],
+    [
+     "E01-A6-52",
+     131.0,
+     133.56
+    ],
+    [
+     "E01-A6-53",
+     133.56,
+     135.83
+    ]
+   ],
+   "transitionIn": "lens",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "a Scottish scientist",
+        "atSec": 3.25,
+        "x": 1110,
+        "y": 780
+       },
+       {
+        "text": "who studied light",
+        "atSec": 4.17,
+        "x": 1110,
+        "y": 880
+       }
+      ],
+      "untilSec": 4.65,
+      "exitSec": 0.25
+     },
+     {
+      "size": 100,
+      "chips": [
+       {
+        "text": "They agree.",
+        "atSec": 4.85,
+        "x": 1110,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.67,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "N2_sensorial",
+   "beats": [
+    "E01-A6-54",
+    "E01-A6-55",
+    "E01-A6-56"
+   ],
+   "start": 135.83,
+   "end": 145.19,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-016",
+    "MUS-017",
+    "TEX-009",
+    "SRC-067",
+    "SFX-026",
+    "TRN-020",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p203.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     20,
+     200,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 203",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       54,
+       272,
+       1288,
+       64
+      ],
+      "atSec": 2.45
+     },
+     {
+      "box": [
+       60,
+       331,
+       1222,
+       63
+      ],
+      "atSec": 4.89
+     }
+    ],
+    "callout": {
+     "atSec": 2.45,
+     "dim": 0.55
+    },
+    "quote": "some deficient sensorial or perceptive power, rather than from any peculiarity in the eye itself",
+    "quoteAtSec": 2.45
+   },
+   "beatTimes": [
+    [
+     "E01-A6-54",
+     135.83,
+     139.2
+    ],
+    [
+     "E01-A6-55",
+     139.2,
+     141.92
+    ],
+    [
+     "E01-A6-56",
+     141.92,
+     145.19
+    ]
+   ],
+   "transitionIn": "pageturn",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "transition": {
+    "durSec": 0.8
+   }
+  },
+  {
+   "id": "O_window",
+   "beats": [
+    "E01-A6-57",
+    "E01-A6-58",
+    "E01-A6-59",
+    "E01-A6-60",
+    "E01-A6-61",
+    "E01-A6-62",
+    "E01-A6-63"
+   ],
+   "start": 145.19,
+   "end": 162.67,
+   "component": "EyeDiagram",
+   "assets": [
+    "VIS-019",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-006",
+    "SFX-026",
+    "MUS-017",
+    "TRN-004",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "mode": "plate",
+    "startSec": 0,
+    "card": {
+     "x": 680,
+     "y": 130,
+     "w": 1060,
+     "h": 830,
+     "tilt": 1.0
+    },
+    "captions": [
+     {
+      "text": "THE EYE · SIMPLIFIED",
+      "mono": true,
+      "atSec": -1,
+      "at": [
+       724,
+       176
+      ]
+     },
+     {
+      "text": "Cornea",
+      "atSec": -1,
+      "at": [
+       736,
+       360
+      ],
+      "anchor": [
+       915,
+       470
+      ]
+     },
+     {
+      "text": "Lens",
+      "atSec": -1,
+      "at": [
+       880,
+       912
+      ],
+      "anchor": [
+       1050,
+       650
+      ]
+     },
+     {
+      "text": "Retina",
+      "atSec": -1,
+      "at": [
+       1560,
+       318
+      ],
+      "anchor": [
+       1428,
+       398
+      ]
+     },
+     {
+      "text": "Optic nerve",
+      "atSec": 6.75,
+      "at": [
+       1500,
+       800
+      ],
+      "anchor": [
+       1560,
+       640
+      ],
+      "size": 30
+     }
+    ],
+    "outlines": [
+     {
+      "parts": [
+       "aqueous",
+       "vitreous"
+      ],
+      "atSec": 2.39,
+      "untilSec": 4.41
+     }
+    ],
+    "question": {
+     "atSec": 5.91,
+     "dimAtSec": 16.63
+    },
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 120,
+      "y": 960,
+      "size": 20
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A6-57",
+     145.19,
+     147.58
+    ],
+    [
+     "E01-A6-58",
+     147.58,
+     149.84
+    ],
+    [
+     "E01-A6-59",
+     149.84,
+     151.94
+    ],
+    [
+     "E01-A6-60",
+     151.94,
+     154.49
+    ],
+    [
+     "E01-A6-61",
+     154.49,
+     157.51
+    ],
+    [
+     "E01-A6-62",
+     157.51,
+     160.54
+    ],
+    [
+     "E01-A6-63",
+     160.54,
+     162.67
+    ]
+   ],
+   "transitionIn": "canvas",
+   "ground": {
+    "kind": "inset",
+    "act": 6
+   },
+   "transition": {
+    "dir": "right",
+    "pull": 0.78
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 56,
+      "chips": [
+       {
+        "text": "fine as a window",
+        "atSec": 2.39,
+        "x": 120,
+        "y": 640,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.21,
+      "exitSec": 0.25
+     },
+     {
+      "size": 43,
+      "chips": [
+       {
+        "text": "the part",
+        "atSec": 5.91,
+        "x": 120,
+        "y": 560
+       },
+       {
+        "text": "that does the sensing",
+        "atSec": 6.75,
+        "x": 120,
+        "y": 660
+       }
+      ],
+      "untilSec": 9.75,
+      "exitSec": 0.25
+     },
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "a good one",
+        "atSec": 11.37,
+        "x": 120,
+        "y": 640
+       }
+      ],
+      "untilSec": 12.61,
+      "exitSec": 0.25
+     },
+     {
+      "size": 110,
+      "chips": [
+       {
+        "text": "1844",
+        "atSec": 13.15,
+        "x": 120,
+        "y": 620,
+        "accent": true
+       }
+      ],
+      "untilSec": 14.42,
+      "exitSec": 0.25
+     },
+     {
+      "size": 59,
+      "chips": [
+       {
+        "text": "nobody can look",
+        "atSec": 14.57,
+        "x": 120,
+        "y": 640
+       }
+      ],
+      "untilSec": 17.03,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "P_funeral",
+   "beats": [
+    "E01-A6-64",
+    "E01-A6-65",
+    "E01-A6-66",
+    "E01-A6-67",
+    "E01-A6-68"
+   ],
+   "start": 162.67,
+   "end": 176.23,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "TXT-011",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-016",
+    "MUS-016",
+    "TEX-009",
+    "SRC-067",
+    "SFX-026",
+    "TRN-011",
+    "TRN-001",
+    "SFX-020"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p203.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "crop": [
+     20,
+     560,
+     1320,
+     1257
+    ],
+    "side": "left",
+    "source": "W. C. HENRY · 1854 · P. 203",
+    "sourceSize": 24,
+    "highlights": [
+     {
+      "box": [
+       959,
+       867,
+       383,
+       59
+      ],
+      "atSec": 3.77
+     },
+     {
+      "box": [
+       34,
+       925,
+       745,
+       63
+      ],
+      "atSec": 3.77
+     },
+     {
+      "box": [
+       61,
+       865,
+       853,
+       61
+      ],
+      "atSec": 5.51
+     }
+    ],
+    "callout": {
+     "atSec": 3.77,
+     "dim": 0.55
+    },
+    "quote": "visited by upwards of forty thousand spectators",
+    "quoteAtSec": 5.51,
+    "notes": [
+     {
+      "text": "MANCHESTER · 12 AUGUST 1844",
+      "atSec": 0.95,
+      "accent": true
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A6-64",
+     162.67,
+     164.94
+    ],
+    [
+     "E01-A6-65",
+     164.94,
+     168.36
+    ],
+    [
+     "E01-A6-66",
+     168.36,
+     171.21
+    ],
+    [
+     "E01-A6-67",
+     171.21,
+     174.08
+    ],
+    [
+     "E01-A6-68",
+     174.08,
+     176.23
+    ]
+   ],
+   "transitionIn": "band",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "transition": {
+    "dir": "up",
+    "tone": "paper"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 70,
+      "chips": [
+       {
+        "text": "tens of thousands",
+        "atSec": 5.51,
+        "x": 1110,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.83,
+      "exitSec": 0.25
+     },
+     {
+      "size": 57,
+      "chips": [
+       {
+        "text": "very few of them know",
+        "atSec": 9.03,
+        "x": 1110,
+        "y": 840
+       }
+      ],
+      "untilSec": 12.11,
+      "exitSec": 0.25
+     },
+     {
+      "size": 100,
+      "chips": [
+       {
+        "text": "as he asked",
+        "atSec": 12.31,
+        "x": 1110,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 13.11,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q_waits",
+   "beats": [
+    "E01-A6-69",
+    "E01-A6-70",
+    "E01-A6-71"
+   ],
+   "start": 176.23,
+   "end": 184.4,
+   "component": "KeywordPanel",
+   "assets": [
+    "VIS-064",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-006",
+    "SFX-026",
+    "MUS-016",
+    "TRN-024",
+    "TRN-001"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    },
+    "labels": []
+   },
+   "beatTimes": [
+    [
+     "E01-A6-69",
+     176.23,
+     178.96
+    ],
+    [
+     "E01-A6-70",
+     178.96,
+     181.08
+    ],
+    [
+     "E01-A6-71",
+     181.08,
+     184.4
+    ]
+   ],
+   "transitionIn": "leak",
+   "ground": {
+    "kind": "art",
+    "art": "abstract",
+    "layout": "drift",
+    "seed": 9,
+    "soften": 0.4
+   },
+   "transition": {
+    "side": "right"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "put away",
+        "atSec": 2.55,
+        "x": 1100,
+        "y": 380
+       }
+      ],
+      "untilSec": 3.87,
+      "exitSec": 0.25
+     },
+     {
+      "size": 104,
+      "chips": [
+       {
+        "text": "And it waits.",
+        "atSec": 4.85,
+        "x": 1000,
+        "y": 560,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

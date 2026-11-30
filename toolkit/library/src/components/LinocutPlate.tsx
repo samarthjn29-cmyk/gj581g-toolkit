@@ -13,9 +13,9 @@ import { W, H, rng, useBuild, PaperDefs, Fibre, Veil, checkSoften } from "./art/
 // Limit: max 2 beats per episode, 1 per act, 3-6 s; nothing drawn inside but the scene; never as evidence of what a room
 // looked like (tag ILLUSTRATION when it stands for a real room); never two print-style plates (VIS-063..071) in a row.
 export type LinocutScene = "candle" | "shutter";
-export type LinocutPlateProps = { scene?: LinocutScene; seed?: number; startSec?: number; soften?: number };
+export type LinocutPlateProps = { scene?: LinocutScene; seed?: number; startSec?: number; soften?: number; prism?: boolean }; // prism false: the candle alone on the table (WCL-E01 act 6: Dalton's last evening, no experiment in it)
 
-export const LinocutPlate: React.FC<LinocutPlateProps> = ({ scene = "candle", seed = 11, startSec = 0, soften }) => {
+export const LinocutPlate: React.FC<LinocutPlateProps> = ({ scene = "candle", seed = 11, startSec = 0, soften, prism = true }) => {
   useAssets(["VIS-068"]);
   checkSoften("LinocutPlate", soften);
   const p = useArtPalette();
@@ -67,11 +67,11 @@ export const LinocutPlate: React.FC<LinocutPlateProps> = ({ scene = "candle", se
         )}
         <rect x={0} y={770} width={W} height={H - 770} fill={p.paper} />
         {planks}
-        <g opacity={layer(4, 8)}>
+        {prism ? <g opacity={layer(4, 8)}>
           <polygon points="1180,770 1330,500 1480,770" fill={p.paper} stroke={p.ink} strokeWidth={12} />
           {[0, 1, 2, 3, 4, 5].map((k) => <line key={k} x1={1215 + k * 22} y1={760} x2={1322 + k * 4} y2={530 + k * 30} stroke={p.ink} strokeWidth={5} />)}
-        </g>
-        {fan(1460, 700)}
+        </g> : null}
+        {prism ? fan(1460, 700) : null}
         <Fibre id={id} />
         <Veil soften={soften} color={p.ink} />
       </svg>
