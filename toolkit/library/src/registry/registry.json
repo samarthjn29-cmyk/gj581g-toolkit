@@ -943,7 +943,8 @@
    "folder": "11_Sources",
    "name": "Young1802_p12",
    "paths": [
-    "public/assets/sources/young1802_p12.jpg"
+    "public/assets/sources/young1802_p12.jpg",
+    "public/assets/sources/young1802_p21.jpg"
    ],
    "status": "Active",
    "use": "Best use: Thomas Young's own 1802 page where his idea of a few kinds of colour-sensing parts is quoted (WCL-E01, planted for episode 2). Limit: max 6 beats per episode. Not for: decoration.",
@@ -4095,6 +4096,50 @@
    "status": "Active",
    "use": "Best use: making art and pictures cinematic: a dolly with the ground at its parallax (art reads as a world behind the subject), a rack focus, god rays from a light in the picture, dust in the light, a flare on a reveal, candle flicker. Limit: max 40 beats per episode; one or two effects per shot; never over text that must be read or on data. Not for: chips, pages being read, charts.",
    "maxBeats": 40,
+   "maxShare": null
+  },
+  "NAR-007": {
+   "id": "NAR-007",
+   "folder": "12_Narration",
+   "name": "WCL-E01_Act7_Narration",
+   "paths": [
+    "public/episodes/wcl-e01/07_left_paced_149wpm_even.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E01 act 7 narration. Limit: act 7 only.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-068": {
+   "id": "SRC-068",
+   "folder": "11_Sources",
+   "name": "Young1807_Lectures_v2_p315",
+   "paths": [
+    "public/assets/sources/young1807_v2_p315.jpg"
+   ],
+   "status": "Planned",
+   "use": "Best use: Young 1807 guess. Limit: max 6 beats per episode.",
+   "maxBeats": 6,
+   "maxShare": null
+  },
+  "SRC-069": {
+   "id": "SRC-069",
+   "folder": "11_Sources",
+   "name": "SMG_RemainsOfDaltonsEyes_record",
+   "paths": [],
+   "status": "Planned",
+   "use": "Best use: where the eyes are today. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-070": {
+   "id": "SRC-070",
+   "folder": "11_Sources",
+   "name": "Hunt1995_Science_citation",
+   "paths": [],
+   "status": "Planned",
+   "use": "Best use: the 1995 answer as a citation. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
    "maxShare": null
   }
  }
