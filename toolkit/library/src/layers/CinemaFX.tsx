@@ -65,8 +65,10 @@ export const FXLight: React.FC<{ fx?: CinemaFXSpec }> = ({ fx }) => {
     const col = light(r.color, "rgba(255,236,200,1)");
     const beams = 7;
     els.push(
-      <AbsoluteFill key="rays" style={{ mixBlendMode: "screen", opacity: (r.opacity ?? 0.25) * pin * breathe, filter: "blur(18px)" }}>
-        <svg width={1920} height={1080}>
+      // drawn at quarter size and scaled up: the 18 px blur costs 1/16 as much (a full-frame blur under 12-sample
+      // motion blur took ~15 s a frame on the 2-CPU box, 30 Nov 2026)
+      <AbsoluteFill key="rays" style={{ mixBlendMode: "screen", opacity: (r.opacity ?? 0.25) * pin * breathe }}>
+        <svg width={480} height={270} viewBox="0 0 1920 1080" style={{ position: "absolute", left: 0, top: 0, transform: "scale(4)", transformOrigin: "0 0", filter: "blur(4.5px)" }}>
           {Array.from({ length: beams }, (_, i) => {
             const a = ((r.angle - spread / 2 + (spread * i) / (beams - 1)) * Math.PI) / 180;
             const w = (2 + random(`ray-w-${i}`) * 4) * (Math.PI / 180);
