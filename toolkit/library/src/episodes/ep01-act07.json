@@ -1,0 +1,3891 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E01-act07",
+ "themeId": "LOK-033",
+ "runningHead": {
+  "text": "7 · WHAT WAS LEFT",
+  "fromSec": 10.48,
+  "untilSec": 228.97
+ },
+ "note": "Act 7 of WCL-E01 'The Man Who Saw Pink'. Gate 1 approved by Sam 30 Nov 2026. Built by gate2_act7/make_act7.py (LOK-033). Cues from 07_left_paced_149wpm_even + 2.4 s title.",
+ "voice": {
+  "id": "NAR-007",
+  "atSec": 2.4,
+  "tailSec": 3.0,
+  "fadeOutSec": 0.03
+ },
+ "audio": [
+  {
+   "id": "SFX-024",
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav",
+   "atSec": 0.02,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 2.92,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 4.66,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 8.0,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 9.02,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 10.4,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 13.84,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 17.44,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 18.22,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 20.32,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 21.46,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 22.31,
+   "volumeDb": -18.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 23.04,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 23.36,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 26.86,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 28.0,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 30.01,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 32.7,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 34.3,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 40.32,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 41.6,
+   "volumeDb": -20.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 43.31,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 45.23,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 46.52,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 47.37,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 54.03,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 55.4,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 57.35,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 61.25,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 63.43,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 65.06,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 66.91,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 73.85,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.47,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.53,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.59,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.65,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.71,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.77,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.83,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.89,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 75.95,
+   "volumeDb": -30.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 77.65,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 80.92,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 82.96,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 84.8,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 88.2,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 94.22,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 95.75,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 99.6,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 100.68,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 101.72,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 103.88,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 103.96,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 107.68,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 108.86,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 111.16,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 112.79,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 116.9,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 118.35,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 128.53,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 129.4,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 134.31,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 135.41,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 136.39,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 137.47,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 140.43,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 142.37,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 143.42,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 145.37,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 148.33,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 150.33,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 153.31,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 153.79,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 154.87,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 156.44,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 160.89,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 162.44,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 163.69,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 165.93,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 170.85,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 180.0,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 182.63,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 185.57,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 187.11,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 189.34,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 190.35,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 192.25,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 197.52,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 200.48,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 201.14,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 201.8,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 202.63,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 203.84,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 203.99,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 204.14,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 204.76,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 206.66,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 207.67,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 213.0,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 213.18,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 214.82,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 216.65,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 221.28,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 226.0,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 227.62,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 228.89,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 230.7,
+   "volumeDb": -25.0
+  }
+ ],
+ "beats": [
+  {
+   "id": "A_title_manchester",
+   "beats": [
+    "E01-A7-01",
+    "E01-A7-02",
+    "E01-A7-03",
+    "E01-A7-04"
+   ],
+   "start": 0.0,
+   "end": 10.48,
+   "component": "KeywordPanel",
+   "assets": [
+    "VIS-064",
+    "TXT-009",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "MUS-016",
+    "TXT-024",
+    "SFX-026",
+    "TRN-015",
+    "TRN-001"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    },
+    "labels": [
+     {
+      "text": "7 · WHAT WAS LEFT",
+      "atSec": 0.75,
+      "untilSec": 2.25,
+      "x": 210,
+      "y": 470,
+      "size": 64
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A7-01",
+     0.0,
+     2.4
+    ],
+    [
+     "E01-A7-02",
+     2.4,
+     5.77
+    ],
+    [
+     "E01-A7-03",
+     5.77,
+     8.2
+    ],
+    [
+     "E01-A7-04",
+     8.2,
+     10.48
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    960,
+    540
+   ],
+   "ground": {
+    "kind": "art",
+    "art": "abstract",
+    "layout": "drift",
+    "seed": 9,
+    "soften": 0.4,
+    "builtSec": 30
+   },
+   "joinFrom": {
+    "id": "TRN-015",
+    "file": "public/assets/joins/act6_end_184.36.jpg"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 91,
+      "chips": [
+       {
+        "text": "for a long time",
+        "atSec": 2.92,
+        "x": 1000,
+        "y": 380
+       },
+       {
+        "text": "Manchester",
+        "atSec": 4.66,
+        "x": 1000,
+        "y": 500,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.22,
+      "exitSec": 0.25
+     },
+     {
+      "size": 61,
+      "chips": [
+       {
+        "text": "the same society",
+        "atSec": 8.0,
+        "x": 1000,
+        "y": 420
+       },
+       {
+        "text": "where he read his paper",
+        "atSec": 9.02,
+        "x": 1000,
+        "y": 540
+       }
+      ],
+      "untilSec": 10.03,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "A2_record",
+   "beats": [
+    "E01-A7-05",
+    "E01-A7-06",
+    "E01-A7-07"
+   ],
+   "start": 10.48,
+   "end": 17.52,
+   "component": "CleanUICard",
+   "assets": [
+    "VIS-006",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "TEX-009",
+    "SRC-069",
+    "TRN-012",
+    "TRN-001"
+   ],
+   "props": {
+    "kicker": "SCIENCE MUSEUM GROUP · COLLECTION RECORD",
+    "title": "Remains of John Dalton's eyes",
+    "nodes": [
+     {
+      "label": "Object number",
+      "detail": "Y1997.6.38"
+     },
+     {
+      "label": "Made",
+      "detail": "1844"
+     },
+     {
+      "label": "Collection",
+      "detail": "Manchester Lit & Phil"
+     }
+    ],
+    "firstSec": -6.76,
+    "stepSec": 0.9
+   },
+   "beatTimes": [
+    [
+     "E01-A7-05",
+     10.48,
+     13.41
+    ],
+    [
+     "E01-A7-06",
+     13.41,
+     15.47
+    ],
+    [
+     "E01-A7-07",
+     15.47,
+     17.52
+    ]
+   ],
+   "transitionIn": "block",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "transition": {
+    "color": "#F2B48C",
+    "side": "left"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 81,
+      "chips": [
+       {
+        "text": "listed simply as",
+        "atSec": 3.36,
+        "x": 120,
+        "y": 900
+       }
+      ],
+      "untilSec": 6.59,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "B1_sensing",
+   "beats": [
+    "E01-A7-08",
+    "E01-A7-09"
+   ],
+   "start": 17.52,
+   "end": 22.39,
+   "component": "EyeDiagram",
+   "assets": [
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "TRN-011",
+    "TRN-001",
+    "VIS-019",
+    "MOT-002",
+    "MOT-013",
+    "LOK-029",
+    "SFX-016"
+   ],
+   "props": {
+    "mode": "plate",
+    "startSec": 0,
+    "card": {
+     "x": 680,
+     "y": 130,
+     "w": 1060,
+     "h": 830,
+     "tilt": 1.0
+    },
+    "captions": [
+     {
+      "text": "THE EYE · SIMPLIFIED",
+      "mono": true,
+      "atSec": -1,
+      "at": [
+       724,
+       176
+      ]
+     },
+     {
+      "text": "Lens",
+      "atSec": -1,
+      "at": [
+       880,
+       912
+      ],
+      "anchor": [
+       1050,
+       650
+      ]
+     },
+     {
+      "text": "Retina",
+      "atSec": -1,
+      "at": [
+       1560,
+       318
+      ],
+      "anchor": [
+       1428,
+       398
+      ]
+     },
+     {
+      "text": "Optic nerve",
+      "atSec": 0.4,
+      "at": [
+       1500,
+       800
+      ],
+      "anchor": [
+       1560,
+       640
+      ],
+      "size": 30
+     }
+    ],
+    "outlines": [
+     {
+      "parts": [
+       "aqueous",
+       "vitreous"
+      ],
+      "atSec": 0.3
+     }
+    ],
+    "question": {
+     "atSec": 2.8
+    },
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 120,
+      "y": 960,
+      "size": 20
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A7-08",
+     17.52,
+     20.32
+    ],
+    [
+     "E01-A7-09",
+     20.32,
+     22.39
+    ]
+   ],
+   "transitionIn": "band",
+   "ground": {
+    "kind": "inset",
+    "act": 7
+   },
+   "transition": {
+    "dir": "up",
+    "tone": "paper"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 63,
+      "chips": [
+       {
+        "text": "Ransome's idea",
+        "atSec": 0.7,
+        "x": 120,
+        "y": 560
+       }
+      ],
+      "untilSec": 2.6,
+      "exitSec": 0.25
+     },
+     {
+      "size": 63,
+      "chips": [
+       {
+        "text": "in the sensing",
+        "atSec": 2.8,
+        "x": 120,
+        "y": 560,
+        "accent": true
+       },
+       {
+        "text": "wasn't new",
+        "atSec": 3.94,
+        "x": 120,
+        "y": 680
+       }
+      ],
+      "untilSec": 4.42,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "B2_young",
+   "beats": [
+    "E01-A7-10",
+    "E01-A7-11",
+    "E01-A7-12"
+   ],
+   "start": 22.39,
+   "end": 30.09,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "TXT-025",
+    "TXT-011",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-016",
+    "SFX-026",
+    "MUS-016",
+    "TEX-009",
+    "SRC-068",
+    "TRN-026",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "srcId": "SRC-068",
+    "file": "public/assets/sources/young1807_v2_p315.jpg",
+    "imgSize": [
+     2262,
+     3074
+    ],
+    "crop": [
+     1045,
+     2120,
+     880,
+     900
+    ],
+    "side": "left",
+    "highlights": [
+     {
+      "box": [
+       1072,
+       2165,
+       590,
+       63
+      ],
+      "atSec": 4.47
+     },
+     {
+      "box": [
+       1668,
+       2172,
+       231,
+       58
+      ],
+      "atSec": 4.47
+     },
+     {
+      "box": [
+       1129,
+       2225,
+       194,
+       58
+      ],
+      "atSec": 4.47
+     },
+     {
+      "box": [
+       1147,
+       2602,
+       677,
+       58
+      ],
+      "atSec": 4.95
+     },
+     {
+      "box": [
+       1827,
+       2613,
+       77,
+       58
+      ],
+      "atSec": 4.95
+     },
+     {
+      "box": [
+       1090,
+       2646,
+       813,
+       58
+      ],
+      "atSec": 4.95
+     },
+     {
+      "box": [
+       1090,
+       2692,
+       185,
+       58
+      ],
+      "atSec": 4.95
+     }
+    ],
+    "quote": "much more simple to suppose the absence or paralysis of those fibres of the retina, which are calculated to perceive red",
+    "source": "THOMAS YOUNG · 1807 · VOL. 2 · P. 315"
+   },
+   "beatTimes": [
+    [
+     "E01-A7-10",
+     22.39,
+     25.73
+    ],
+    [
+     "E01-A7-11",
+     25.73,
+     28.0
+    ],
+    [
+     "E01-A7-12",
+     28.0,
+     30.09
+    ]
+   ],
+   "transitionIn": "tear",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 89,
+      "chips": [
+       {
+        "text": "London · 1807",
+        "atSec": 0.97,
+        "x": 1110,
+        "y": 900,
+        "accent": true
+       }
+      ],
+      "untilSec": 3.31,
+      "exitSec": 0.25
+     },
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "Thomas Young",
+        "atSec": 4.47,
+        "x": 1110,
+        "y": 900,
+        "accent": true
+       }
+      ],
+      "untilSec": 5.41,
+      "exitSec": 0.25
+     },
+     {
+      "size": 70,
+      "chips": [
+       {
+        "text": "a different guess",
+        "atSec": 5.61,
+        "x": 1110,
+        "y": 900
+       }
+      ],
+      "untilSec": 7.25,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "C_young_guess",
+   "beats": [
+    "E01-A7-13",
+    "E01-A7-14",
+    "E01-A7-15",
+    "E01-A7-16",
+    "E01-A7-17",
+    "E01-A7-18"
+   ],
+   "start": 30.09,
+   "end": 46.6,
+   "component": "ConeTrio",
+   "assets": [
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "VIS-012",
+    "MOT-002",
+    "MOT-013",
+    "LOK-029",
+    "SFX-005",
+    "TRN-022",
+    "TRN-001"
+   ],
+   "props": {
+    "preset": "normal",
+    "from": [
+     1,
+     1,
+     1
+    ],
+    "levels": [
+     0.06,
+     1,
+     1
+    ],
+    "atSec": 11.51,
+    "caption": "YOUNG'S GUESS · ILLUSTRATION",
+    "startSec": 3.91
+   },
+   "beatTimes": [
+    [
+     "E01-A7-13",
+     30.09,
+     32.26
+    ],
+    [
+     "E01-A7-14",
+     32.26,
+     34.3
+    ],
+    [
+     "E01-A7-15",
+     34.3,
+     37.71
+    ],
+    [
+     "E01-A7-16",
+     37.71,
+     41.1
+    ],
+    [
+     "E01-A7-17",
+     41.1,
+     44.58
+    ],
+    [
+     "E01-A7-18",
+     44.58,
+     46.6
+    ]
+   ],
+   "transitionIn": "dive",
+   "ground": {
+    "kind": "inset",
+    "act": 7
+   },
+   "transition": {
+    "focus": [
+     700,
+     340
+    ],
+    "r0": 40
+   },
+   "hitSec": 11.51,
+   "overlay": {
+    "chips": [
+     {
+      "size": 95,
+      "chips": [
+       {
+        "text": "the back of the eye",
+        "atSec": -7.05,
+        "x": 120,
+        "y": 400
+       },
+       {
+        "text": "a few kinds of sensing parts",
+        "atSec": 2.61,
+        "x": 120,
+        "y": 520
+       }
+      ],
+      "untilSec": 3.91,
+      "exitSec": 0.25
+     },
+     {
+      "size": 140,
+      "chips": [
+       {
+        "text": "Three.",
+        "atSec": 4.21,
+        "x": 120,
+        "y": 860,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.08,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "simply missing",
+        "atSec": 10.23,
+        "x": 120,
+        "y": 880
+       }
+      ],
+      "untilSec": 13.02,
+      "exitSec": 0.25
+     },
+     {
+      "size": 86,
+      "chips": [
+       {
+        "text": "Was Young right?",
+        "atSec": 13.22,
+        "x": 120,
+        "y": 880,
+        "accent": true
+       }
+      ],
+      "untilSec": 14.94,
+      "exitSec": 0.25
+     },
+     {
+      "size": 77,
+      "chips": [
+       {
+        "text": "Hold that thought.",
+        "atSec": 15.14,
+        "x": 120,
+        "y": 880
+       }
+      ],
+      "untilSec": 16.06,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "E1_151_years",
+   "beats": [
+    "E01-A7-19",
+    "E01-A7-20",
+    "E01-A7-21"
+   ],
+   "start": 46.6,
+   "end": 55.48,
+   "component": "TimelineRail",
+   "assets": [
+    "VIS-055",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-018",
+    "TRN-024",
+    "TRN-001"
+   ],
+   "props": {
+    "from": 1830,
+    "to": 2010,
+    "pxPerYear": 10,
+    "labelTone": "chip",
+    "cams": [
+     {
+      "atSec": 0,
+      "year": 1844
+     },
+     {
+      "atSec": 3.5100000000000002,
+      "year": 1995,
+      "sec": 1.6
+     }
+    ],
+    "items": [
+     {
+      "year": 1844,
+      "atSec": 0.5,
+      "text": "RANSOME'S EXAMINATION",
+      "w": 300,
+      "h": 110
+     },
+     {
+      "year": 1995,
+      "atSec": 5.63,
+      "text": "PUBLISHED",
+      "w": 240,
+      "h": 110
+     }
+    ],
+    "yearLabels": [
+     1844,
+     1995
+    ],
+    "accents": [
+     {
+      "year": 1995,
+      "atSec": 5.63
+     }
+    ],
+    "bracket": {
+     "fromYear": 1844,
+     "toYear": 1995,
+     "atSec": 4.91,
+     "text": "151 YEARS"
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A7-19",
+     46.6,
+     49.47
+    ],
+    [
+     "E01-A7-20",
+     49.47,
+     52.89
+    ],
+    [
+     "E01-A7-21",
+     52.89,
+     55.48
+    ]
+   ],
+   "transitionIn": "leak",
+   "transition": {
+    "side": "right"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 120,
+      "chips": [
+       {
+        "text": "151 years",
+        "atSec": 0.77,
+        "x": 140,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 3.61,
+      "exitSec": 0.25
+     },
+     {
+      "size": 54,
+      "chips": [
+       {
+        "text": "what was left of that eye",
+        "atSec": 7.43,
+        "x": 140,
+        "y": 860
+       }
+      ],
+      "untilSec": 8.43,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "E2_answer",
+   "beats": [
+    "E01-A7-22",
+    "E01-A7-23",
+    "E01-A7-24"
+   ],
+   "start": 55.48,
+   "end": 65.14,
+   "component": "CleanUICard",
+   "assets": [
+    "VIS-006",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-027",
+    "SFX-024",
+    "SFX-026",
+    "MUS-018",
+    "TEX-009",
+    "SRC-070",
+    "TRN-013",
+    "TRN-001",
+    "VIS-073"
+   ],
+   "props": {
+    "kicker": "SCIENCE · 17 FEBRUARY 1995",
+    "title": "The chemistry of John Dalton's color blindness",
+    "nodes": [
+     {
+      "label": "Authors",
+      "detail": "Hunt, Dulai, Bowmaker & Mollon"
+     },
+     {
+      "label": "Journal",
+      "detail": "Science 267: 984-988"
+     }
+    ],
+    "firstSec": 0.5,
+    "stepSec": 0.9
+   },
+   "beatTimes": [
+    [
+     "E01-A7-22",
+     55.48,
+     58.86
+    ],
+    [
+     "E01-A7-23",
+     58.86,
+     62.22
+    ],
+    [
+     "E01-A7-24",
+     62.22,
+     65.14
+    ]
+   ],
+   "transitionIn": "flash",
+   "ground": {
+    "kind": "paper",
+    "seed": 41,
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.25
+    }
+   },
+   "fx": {
+    "flare": {
+     "atSec": 5.569999999999999,
+     "y": 470,
+     "sec": 1.6
+    },
+    "dolly": {
+     "to": 1.03,
+     "x": 960,
+     "y": 480
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 75,
+      "chips": [
+       {
+        "text": "a tool Dalton couldn't have imagined",
+        "atSec": 1.87,
+        "x": 120,
+        "y": 880
+       }
+      ],
+      "untilSec": 3.83,
+      "exitSec": 0.25
+     },
+     {
+      "size": 110,
+      "chips": [
+       {
+        "text": "the eye gave an answer",
+        "atSec": 5.77,
+        "x": 120,
+        "y": 880,
+        "accent": true
+       }
+      ],
+      "untilSec": 113.61,
+      "exitSec": 0.25
+     },
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "NEXT EPISODE",
+        "atSec": 7.95,
+        "x": 120,
+        "y": 880
+       }
+      ],
+      "untilSec": 9.21,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "F1_name",
+   "beats": [
+    "E01-A7-25",
+    "E01-A7-26",
+    "E01-A7-27"
+   ],
+   "start": 65.14,
+   "end": 73.93,
+   "component": "DuotoneCollage",
+   "assets": [
+    "VIS-028",
+    "TXT-009",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "SRC-004",
+    "TRN-006",
+    "TRN-001"
+   ],
+   "props": {
+    "pieces": [
+     {
+      "color": "#86B5E8",
+      "x": 1640,
+      "y": 240,
+      "w": 300,
+      "h": 200,
+      "rot": 6,
+      "atSec": -1,
+      "seed": 7
+     },
+     {
+      "srcId": "SRC-004",
+      "file": "public/assets/sources/dalton_turner1834_halftone.png",
+      "imgSize": [
+       760,
+       972
+      ],
+      "x": 1380,
+      "y": 500,
+      "w": 560,
+      "rot": -2.5,
+      "atSec": -1,
+      "caption": "JOHN DALTON · 1834",
+      "captionAt": "top",
+      "seed": 3
+     },
+     {
+      "color": "#E79AB9",
+      "x": 1160,
+      "y": 820,
+      "w": 300,
+      "h": 200,
+      "rot": -4,
+      "atSec": 4.75,
+      "seed": 5
+     }
+    ],
+    "lines": [
+     {
+      "text": "It gave the condition a name",
+      "atSec": 4.85
+     },
+     {
+      "text": "ESPECIALLY IN CONTINENTAL EUROPE",
+      "atSec": 7.65,
+      "style": "mono"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A7-25",
+     65.14,
+     68.28
+    ],
+    [
+     "E01-A7-26",
+     68.28,
+     70.49
+    ],
+    [
+     "E01-A7-27",
+     70.49,
+     73.93
+    ]
+   ],
+   "transitionIn": "push",
+   "focus": [
+    1380,
+    500
+   ],
+   "overlay": {
+    "chips": [
+     {
+      "size": 69,
+      "chips": [
+       {
+        "text": "something else, too",
+        "atSec": 1.77,
+        "x": 140,
+        "y": 300
+       }
+      ],
+      "untilSec": 3.59,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "F2_daltonism",
+   "beats": [
+    "E01-A7-28",
+    "E01-A7-29",
+    "E01-A7-30"
+   ],
+   "start": 73.93,
+   "end": 83.04,
+   "component": "LetterDrop",
+   "assets": [
+    "TXT-023",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-015",
+    "MUS-016",
+    "SFX-026",
+    "TRN-021",
+    "TRN-001",
+    "LOK-029"
+   ],
+   "props": {
+    "word": "DALTONISM",
+    "atSec": 1.54,
+    "gloss": {
+     "text": "FROM JOHN DALTON",
+     "atSec": 2.54
+    },
+    "size": 200
+   },
+   "beatTimes": [
+    [
+     "E01-A7-28",
+     73.93,
+     76.85
+    ],
+    [
+     "E01-A7-29",
+     76.85,
+     80.12
+    ],
+    [
+     "E01-A7-30",
+     80.12,
+     83.04
+    ]
+   ],
+   "transitionIn": "flood",
+   "ground": {
+    "kind": "inset",
+    "act": 7
+   },
+   "transition": {
+    "color": "#86B5E8",
+    "at": [
+     960,
+     540
+    ],
+    "r0": 60
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "daltonisme · French",
+        "atSec": 3.72,
+        "x": 700,
+        "y": 800
+       }
+      ],
+      "untilSec": 8.66,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "daltonismo · Spanish",
+        "atSec": 6.99,
+        "x": 700,
+        "y": 920
+       }
+      ],
+      "untilSec": 8.66,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "G_list",
+   "beats": [
+    "E01-A7-31",
+    "E01-A7-32",
+    "E01-A7-33",
+    "E01-A7-34",
+    "E01-A7-35"
+   ],
+   "start": 83.04,
+   "end": 95.83,
+   "component": "CardCarousel",
+   "assets": [
+    "VIS-062",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "TRN-028",
+    "TRN-001"
+   ],
+   "props": {
+    "cards": [
+     {
+      "color": "#FF9A7A",
+      "tag": "THE DALTON"
+     },
+     {
+      "color": "#E79AB9",
+      "tag": "DALTONISM"
+     },
+     {
+      "color": "#FFC9A8",
+      "tag": ""
+     },
+     {
+      "color": "#F2B48C",
+      "tag": ""
+     },
+     {
+      "color": "#FFD9C2",
+      "tag": ""
+     },
+     {
+      "color": "#86B5E8",
+      "tag": ""
+     }
+    ],
+    "moves": [
+     {
+      "atSec": 7.78,
+      "to": 0,
+      "durSec": 1.2
+     },
+     {
+      "atSec": 10.879999999999999,
+      "to": 1,
+      "durSec": 1.2
+     }
+    ],
+    "startSec": 0.2,
+    "centre": {
+     "text": "named after him",
+     "atSec": 5.16,
+     "untilSec": 7.68
+    },
+    "labels": [
+     {
+      "text": "1 Da · A UNIT OF ATOMIC MASS",
+      "atSec": 9.82,
+      "x": 960,
+      "y": 990,
+      "align": "center",
+      "size": 24
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A7-31",
+     83.04,
+     85.83
+    ],
+    [
+     "E01-A7-32",
+     85.83,
+     88.4
+    ],
+    [
+     "E01-A7-33",
+     88.4,
+     90.89
+    ],
+    [
+     "E01-A7-34",
+     90.89,
+     93.31
+    ],
+    [
+     "E01-A7-35",
+     93.31,
+     95.83
+    ]
+   ],
+   "transitionIn": "whip",
+   "transition": {
+    "dir": "left"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "one thing named after them",
+        "atSec": 1.76,
+        "x": 120,
+        "y": 160
+       }
+      ],
+      "untilSec": 4.18,
+      "exitSec": 0.25
+     },
+     {
+      "size": 110,
+      "chips": [
+       {
+        "text": "a whole list",
+        "atSec": 5.16,
+        "x": 120,
+        "y": 160,
+        "accent": true
+       }
+      ],
+      "untilSec": 7.08,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "the thing he couldn't see",
+        "atSec": 11.18,
+        "x": 120,
+        "y": 160,
+        "accent": true
+       }
+      ],
+      "untilSec": 12.34,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "H_kendal",
+   "beats": [
+    "E01-A7-36",
+    "E01-A7-37",
+    "E01-A7-38"
+   ],
+   "start": 95.83,
+   "end": 103.96,
+   "component": "LayerStage",
+   "assets": [
+    "VIS-059",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "SRC-011",
+    "SRC-013",
+    "TRN-024",
+    "TRN-001",
+    "MOT-016",
+    "VIS-073"
+   ],
+   "props": {
+    "worlds": [
+     {
+      "atSec": 0,
+      "srcId": "SRC-011",
+      "file": "public/assets/sources/candle_lighting_mixkit3458.mp4",
+      "kind": "video",
+      "size": [
+       1080,
+       1920
+      ],
+      "focus": [
+       0.58,
+       0.56
+      ],
+      "zoom": 1.2,
+      "clipStartSec": 1.0,
+      "light": "warm",
+      "lightFrom": "left",
+      "haze": 0.1,
+      "why": "Same place, same time: the candle Dalton looked at the flower by, in Kendal in 1792 (act 1's evening, returned)."
+     }
+    ],
+    "carry": [
+     {
+      "srcId": "SRC-013",
+      "file": "public/assets/sources/geranium_stang_flowerhead_cutout.png",
+      "size": [
+       1185,
+       769
+      ],
+      "at": [
+       1340,
+       640
+      ],
+      "w": 680,
+      "atSec": 3.57,
+      "enter": "rise"
+     }
+    ],
+    "tag": {
+     "at": "low-centre",
+     "toCornerAtSec": 2.6,
+     "untilSec": 7.630000000000001,
+     "parts": [
+      {
+       "text": "KENDAL",
+       "atSec": 1.5299999999999998
+      },
+      {
+       "text": "AUTUMN 1792",
+       "atSec": 1.63
+      }
+     ]
+    },
+    "labels": [
+     {
+      "text": "CANDLE AND FLOWER TODAY",
+      "atSec": 0.8,
+      "x": 1800,
+      "y": 1010,
+      "align": "right",
+      "size": 20
+     }
+    ],
+    "camera": {
+     "pan": -60,
+     "push": 0.03
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A7-36",
+     95.83,
+     98.85
+    ],
+    [
+     "E01-A7-37",
+     98.85,
+     101.17
+    ],
+    [
+     "E01-A7-38",
+     101.17,
+     103.96
+    ]
+   ],
+   "transitionIn": "leak",
+   "focus": [
+    960,
+    560
+   ],
+   "transition": {
+    "side": "left"
+   },
+   "fx": {
+    "rays": {
+     "x": 960,
+     "y": 300,
+     "angle": 90,
+     "spread": 300,
+     "opacity": 0.15,
+     "color": "#FFD9A0",
+     "atSec": 0.4
+    },
+    "dust": {
+     "count": 24,
+     "opacity": 0.38,
+     "color": "#FFD9A0"
+    },
+    "flicker": {
+     "amount": 0.06
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "a pink flower",
+        "atSec": 3.77,
+        "x": 140,
+        "y": 600
+       },
+       {
+        "text": "a candle",
+        "atSec": 4.85,
+        "x": 140,
+        "y": 720
+       }
+      ],
+      "untilSec": 5.31,
+      "exitSec": 0.25
+     },
+     {
+      "size": 106,
+      "chips": [
+       {
+        "text": "two brothers",
+        "atSec": 5.89,
+        "x": 140,
+        "y": 660,
+        "accent": true
+       }
+      ],
+      "untilSec": 7.68,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "I1_newton",
+   "beats": [
+    "E01-A7-39",
+    "E01-A7-40",
+    "E01-A7-41"
+   ],
+   "start": 103.96,
+   "end": 112.87,
+   "component": "FootagePlate",
+   "assets": [
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "MUS-017",
+    "SFX-026",
+    "TRN-002",
+    "TRN-001",
+    "VIS-016",
+    "SRC-013",
+    "MOT-001",
+    "VIS-073"
+   ],
+   "props": {
+    "srcId": "SRC-013",
+    "kind": "image",
+    "size": [
+     1920,
+     1280
+    ],
+    "crop": [
+     380,
+     330,
+     1000,
+     562
+    ],
+    "warmth": [
+     0,
+     0
+    ],
+    "push": 0.03,
+    "labels": [],
+    "tag": {
+     "at": "corner",
+     "parts": [
+      {
+       "text": "PHOTO TODAY",
+       "atSec": 0.5
+      }
+     ]
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A7-39",
+     103.96,
+     107.34
+    ],
+    [
+     "E01-A7-40",
+     107.34,
+     109.77
+    ],
+    [
+     "E01-A7-41",
+     109.77,
+     112.87
+    ]
+   ],
+   "transitionIn": "draft",
+   "transition": {
+    "angle": 12,
+    "dir": "right"
+   },
+   "fx": {
+    "dolly": {
+     "to": 1.05,
+     "x": 1100,
+     "y": 520
+    },
+    "dust": {
+     "count": 16,
+     "opacity": 0.28
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "Newton:",
+        "atSec": 0.0,
+        "x": 140,
+        "y": 300,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.46,
+      "exitSec": 0.25
+     },
+     {
+      "size": 77,
+      "chips": [
+       {
+        "text": "not in the flower",
+        "atSec": 3.72,
+        "x": 140,
+        "y": 600
+       },
+       {
+        "text": "not in the light",
+        "atSec": 4.9,
+        "x": 140,
+        "y": 720
+       }
+      ],
+      "untilSec": 6.26,
+      "exitSec": 0.25
+     },
+     {
+      "size": 63,
+      "chips": [
+       {
+        "text": "in whoever is looking",
+        "atSec": 7.2,
+        "x": 140,
+        "y": 660,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.46,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "I2_two_answers",
+   "beats": [
+    "E01-A7-42",
+    "E01-A7-43"
+   ],
+   "start": 112.87,
+   "end": 118.43,
+   "component": "SwatchRows",
+   "assets": [
+    "VIS-017",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-024",
+    "MUS-017",
+    "SFX-026",
+    "TRN-012",
+    "TRN-001"
+   ],
+   "props": {
+    "columns": [
+     "ONE FLOWER"
+    ],
+    "rows": [
+     {
+      "name": "MOST PEOPLE",
+      "nameAtSec": 0.4,
+      "atSec": 0,
+      "cells": [
+       {
+        "color": "#E79AB9",
+        "name": "PINK",
+        "atSec": 0,
+        "fillSec": 1.79
+       }
+      ]
+     },
+     {
+      "name": "DALTON · BY DAY",
+      "nameAtSec": 4.03,
+      "atSec": 2.47,
+      "cells": [
+       {
+        "color": "#86B5E8",
+        "name": "SKY-BLUE",
+        "atSec": 2.47,
+        "fillSec": 4.03
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "REPORTED COLOURS · DALTON 1798, PP. 29-30",
+      "atSec": 1.2,
+      "x": 960,
+      "y": 940,
+      "align": "center",
+      "size": 22
+     },
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.6,
+      "x": 230,
+      "y": 940,
+      "size": 20
+     }
+    ],
+    "zoom": 1.15
+   },
+   "beatTimes": [
+    [
+     "E01-A7-42",
+     112.87,
+     116.04
+    ],
+    [
+     "E01-A7-43",
+     116.04,
+     118.43
+    ]
+   ],
+   "transitionIn": "block",
+   "ground": {
+    "kind": "inset",
+    "act": 7
+   },
+   "transition": {
+    "color": "#E79AB9",
+    "side": "right"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "different answers",
+        "atSec": 4.03,
+        "x": 120,
+        "y": 96,
+        "accent": true
+       }
+      ],
+      "untilSec": 5.11,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "J_your_red",
+   "beats": [
+    "E01-A7-44",
+    "E01-A7-45",
+    "E01-A7-46",
+    "E01-A7-47"
+   ],
+   "start": 118.43,
+   "end": 128.61,
+   "component": "KineticLine",
+   "assets": [
+    "VIS-020",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "MUS-017",
+    "TRN-025",
+    "TRN-001"
+   ],
+   "props": {
+    "lines": [
+     {
+      "text": "the question this whole series is about",
+      "atSec": 1.51,
+      "untilSec": 4.8100000000000005
+     },
+     {
+      "text": "If Dalton's pink wasn't your pink,",
+      "atSec": 5.83
+     },
+     {
+      "text": "is your red my red?",
+      "atSec": 9.25
+     }
+    ],
+    "align": "centre"
+   },
+   "beatTimes": [
+    [
+     "E01-A7-44",
+     118.43,
+     120.8
+    ],
+    [
+     "E01-A7-45",
+     120.8,
+     122.89
+    ],
+    [
+     "E01-A7-46",
+     122.89,
+     125.62
+    ],
+    [
+     "E01-A7-47",
+     125.62,
+     128.61
+    ]
+   ],
+   "transitionIn": "sweep"
+  },
+  {
+   "id": "K1_diary",
+   "beats": [
+    "E01-A7-48",
+    "E01-A7-49",
+    "E01-A7-50"
+   ],
+   "start": 128.61,
+   "end": 135.49,
+   "component": "TimelineRail",
+   "assets": [
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "LOK-033",
+    "LOK-010",
+    "SFX-026",
+    "MUS-017",
+    "TRN-028",
+    "TRN-001",
+    "VIS-055",
+    "MOT-002",
+    "SFX-024"
+   ],
+   "props": {
+    "from": 1770,
+    "to": 1860,
+    "pxPerYear": 16,
+    "labelTone": "chip",
+    "cams": [
+     {
+      "atSec": 0,
+      "year": 1787
+     },
+     {
+      "atSec": 2.8299999999999996,
+      "year": 1815,
+      "sec": 1.6
+     }
+    ],
+    "items": [
+     {
+      "year": 1787,
+      "atSec": 0.4,
+      "text": "THE DIARY BEGINS",
+      "w": 260,
+      "h": 110
+     },
+     {
+      "year": 1844,
+      "atSec": 3.63,
+      "text": "LAST ENTRY",
+      "w": 220,
+      "h": 110
+     }
+    ],
+    "yearLabels": [
+     1787,
+     1844
+    ],
+    "bracket": {
+     "fromYear": 1787,
+     "toYear": 1844,
+     "atSec": 4.029999999999999,
+     "text": "A WEATHER DIARY · 57 YEARS"
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A7-48",
+     128.61,
+     131.24
+    ],
+    [
+     "E01-A7-49",
+     131.24,
+     133.37
+    ],
+    [
+     "E01-A7-50",
+     133.37,
+     135.49
+    ]
+   ],
+   "transitionIn": "whip",
+   "transition": {
+    "dir": "left"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "the comforting answer",
+        "atSec": 0.79,
+        "x": 140,
+        "y": 820
+       }
+      ],
+      "untilSec": 2.43,
+      "exitSec": 0.25
+     },
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "something real is out there",
+        "atSec": 5.7,
+        "x": 140,
+        "y": 820,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.43,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "K2_instruments",
+   "beats": [
+    "E01-A7-51",
+    "E01-A7-52",
+    "E01-A7-53"
+   ],
+   "start": 135.49,
+   "end": 143.5,
+   "component": "KeywordPanel",
+   "assets": [
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-024",
+    "SFX-026",
+    "MUS-017",
+    "TRN-004",
+    "TRN-001"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    },
+    "labels": []
+   },
+   "beatTimes": [
+    [
+     "E01-A7-51",
+     135.49,
+     137.94
+    ],
+    [
+     "E01-A7-52",
+     137.94,
+     141.01
+    ],
+    [
+     "E01-A7-53",
+     141.01,
+     143.5
+    ]
+   ],
+   "transitionIn": "canvas",
+   "transition": {
+    "dir": "left",
+    "pull": 0.78
+   },
+   "ground": {
+    "kind": "inset",
+    "act": 7
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 100,
+      "chips": [
+       {
+        "text": "each of us measures it",
+        "atSec": 0.9,
+        "x": 420,
+        "y": 400
+       },
+       {
+        "text": "with our own instrument",
+        "atSec": 1.98,
+        "x": 420,
+        "y": 540
+       }
+      ],
+      "untilSec": 55.0,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "most of our instruments agree",
+        "atSec": 4.94,
+        "x": 420,
+        "y": 460
+       }
+      ],
+      "untilSec": 5.48,
+      "exitSec": 0.25
+     },
+     {
+      "size": 140,
+      "chips": [
+       {
+        "text": "the same words",
+        "atSec": 6.88,
+        "x": 420,
+        "y": 460,
+        "accent": true
+       }
+      ],
+      "untilSec": 7.56,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "L1_made_fresh",
+   "beats": [
+    "E01-A7-54",
+    "E01-A7-55",
+    "E01-A7-56",
+    "E01-A7-57",
+    "E01-A7-58"
+   ],
+   "start": 143.5,
+   "end": 156.52,
+   "component": "KeywordPanel",
+   "assets": [
+    "TXT-009",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-017",
+    "TRN-005",
+    "TRN-001",
+    "VIS-063",
+    "VIS-073",
+    "SFX-006"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    },
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.6,
+      "x": 120,
+      "y": 1010,
+      "size": 20
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A7-54",
+     143.5,
+     145.97
+    ],
+    [
+     "E01-A7-55",
+     145.97,
+     149.33
+    ],
+    [
+     "E01-A7-56",
+     149.33,
+     151.38
+    ],
+    [
+     "E01-A7-57",
+     151.38,
+     154.47
+    ],
+    [
+     "E01-A7-58",
+     154.47,
+     156.52
+    ]
+   ],
+   "transitionIn": "ink",
+   "transition": {
+    "at": [
+     1520,
+     760
+    ],
+    "tint": "#E79AB9"
+   },
+   "fx": {
+    "dolly": {
+     "to": 1.04,
+     "x": 1500,
+     "y": 760,
+     "parallax": 0.4
+    },
+    "dust": {
+     "count": 14,
+     "opacity": 0.25
+    }
+   },
+   "ground": {
+    "kind": "art",
+    "art": "screenprint",
+    "scene": "bloom",
+    "seed": 11,
+    "soften": 0.3,
+    "veil": "left",
+    "bloomX": 1500,
+    "bloomY": 760,
+    "bloomSize": 300
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "stranger than that",
+        "atSec": 1.87,
+        "x": 140,
+        "y": 380
+       }
+      ],
+      "untilSec": 4.07,
+      "exitSec": 0.25
+     },
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "no pink out there",
+        "atSec": 4.83,
+        "x": 140,
+        "y": 380
+       },
+       {
+        "text": "only light",
+        "atSec": 6.83,
+        "x": 140,
+        "y": 500,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.33,
+      "exitSec": 0.25
+     },
+     {
+      "size": 70,
+      "chips": [
+       {
+        "text": "made fresh",
+        "atSec": 9.81,
+        "x": 140,
+        "y": 380,
+        "accent": true
+       },
+       {
+        "text": "inside each person who looks",
+        "atSec": 10.29,
+        "x": 140,
+        "y": 500
+       }
+      ],
+      "untilSec": 12.57,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "L2_lean",
+   "beats": [
+    "E01-A7-59",
+    "E01-A7-60"
+   ],
+   "start": 156.52,
+   "end": 162.52,
+   "component": "ArchivalScanCard",
+   "assets": [
+    "VIS-001",
+    "TXT-009",
+    "TXT-010",
+    "TXT-025",
+    "MOT-001",
+    "MOT-003",
+    "LOK-033",
+    "LOK-010",
+    "LOK-028",
+    "SFX-024",
+    "SFX-026",
+    "MUS-017",
+    "SRC-005",
+    "TRN-017",
+    "TRN-001",
+    "TXT-024"
+   ],
+   "props": {
+    "srcId": "SRC-005",
+    "file": "public/assets/sources/newton_opticks1704_p90.jpg",
+    "imgSize": [
+     1600,
+     2321
+    ],
+    "crop": [
+     330,
+     980,
+     1220,
+     1100
+    ],
+    "side": "left",
+    "highlights": [
+     {
+      "box": [
+       482,
+       1315,
+       1022,
+       69
+      ],
+      "atSec": 0.5
+     }
+    ],
+    "quote": "the rays to speak properly are not coloured",
+    "source": "NEWTON · OPTICKS · 1704 · P. 90"
+   },
+   "beatTimes": [
+    [
+     "E01-A7-59",
+     156.52,
+     159.15
+    ],
+    [
+     "E01-A7-60",
+     159.15,
+     162.52
+    ]
+   ],
+   "transitionIn": "lens",
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-005",
+    "file": "public/assets/sources/newton_opticks1704_p90.jpg",
+    "size": [
+     1600,
+     2321
+    ],
+    "focus": [
+     0.5,
+     0.6
+    ],
+    "blurPx": 30,
+    "brightness": 1.0,
+    "wash": 0.5
+   },
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 48,
+      "chips": [
+       {
+        "text": "the instruments can differ",
+        "atSec": 4.37,
+        "x": 1110,
+        "y": 880,
+        "accent": true
+       }
+      ],
+      "untilSec": 5.55,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "M_path",
+   "beats": [
+    "E01-A7-61",
+    "E01-A7-62",
+    "E01-A7-63",
+    "E01-A7-64",
+    "E01-A7-65",
+    "E01-A7-66",
+    "E01-A7-67"
+   ],
+   "start": 162.52,
+   "end": 180.08,
+   "component": "ColourPathMap",
+   "assets": [
+    "VIS-011",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-024",
+    "SFX-026",
+    "MUS-017",
+    "TRN-012",
+    "TRN-001"
+   ],
+   "props": {
+    "lit": [
+     "light",
+     "object"
+    ],
+    "current": "eye",
+    "kicker": "",
+    "caption": "",
+    "startSec": 0
+   },
+   "beatTimes": [
+    [
+     "E01-A7-61",
+     162.52,
+     165.93
+    ],
+    [
+     "E01-A7-62",
+     165.93,
+     168.36
+    ],
+    [
+     "E01-A7-63",
+     168.36,
+     170.39
+    ],
+    [
+     "E01-A7-64",
+     170.39,
+     172.88
+    ],
+    [
+     "E01-A7-65",
+     172.88,
+     175.31
+    ],
+    [
+     "E01-A7-66",
+     175.31,
+     177.77
+    ],
+    [
+     "E01-A7-67",
+     177.77,
+     180.08
+    ]
+   ],
+   "transitionIn": "block",
+   "ground": {
+    "kind": "inset",
+    "act": 7
+   },
+   "transition": {
+    "color": "#FFC9A8",
+    "side": "left"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "we can't settle that yet",
+        "atSec": 1.17,
+        "x": 120,
+        "y": 160
+       }
+      ],
+      "untilSec": 3.21,
+      "exitSec": 0.25
+     },
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "a lot closer",
+        "atSec": 3.41,
+        "x": 120,
+        "y": 160,
+        "accent": true
+       }
+      ],
+      "untilSec": 6.29,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "one stop at a time",
+        "atSec": 8.33,
+        "x": 120,
+        "y": 160
+       }
+      ],
+      "untilSec": 17.11,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "N1_sunlight",
+   "beats": [
+    "E01-A7-68",
+    "E01-A7-69",
+    "E01-A7-70",
+    "E01-A7-71"
+   ],
+   "start": 180.08,
+   "end": 189.42,
+   "component": "PageStage",
+   "assets": [
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-018",
+    "SRC-059",
+    "TRN-019",
+    "TRN-001",
+    "VIS-072",
+    "MOT-002"
+   ],
+   "props": {
+    "srcId": "SRC-059",
+    "file": "public/assets/sources/newton_opticks1704_plate4_part1.jpg",
+    "imgSize": [
+     2423,
+     3071
+    ],
+    "mode": "spotlight",
+    "cols": [
+     300,
+     2300
+    ],
+    "width": 1700,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 1050
+     }
+    ],
+    "spot": {
+     "box": [
+      560,
+      700,
+      1560,
+      640
+     ],
+     "atSec": 4.39
+    },
+    "highlights": [],
+    "source": "ISAAC NEWTON · OPTICKS · 1704 · PLATE IV, FIG. 18"
+   },
+   "beatTimes": [
+    [
+     "E01-A7-68",
+     180.08,
+     182.79
+    ],
+    [
+     "E01-A7-69",
+     182.79,
+     184.87
+    ],
+    [
+     "E01-A7-70",
+     184.87,
+     187.11
+    ],
+    [
+     "E01-A7-71",
+     187.11,
+     189.42
+    ]
+   ],
+   "transitionIn": "prism",
+   "transition": {
+    "y": 540,
+    "splitX": 700
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 61,
+      "chips": [
+       {
+        "text": "something to look at",
+        "atSec": 2.55,
+        "x": 1150,
+        "y": 860
+       }
+      ],
+      "untilSec": 4.39,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "white sunlight",
+        "atSec": 5.49,
+        "x": 1150,
+        "y": 860
+       }
+      ],
+      "untilSec": 6.83,
+      "exitSec": 0.25
+     },
+     {
+      "size": 71,
+      "chips": [
+       {
+        "text": "every kind of ray",
+        "atSec": 7.03,
+        "x": 1150,
+        "y": 860,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.89,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "N2_screen",
+   "beats": [
+    "E01-A7-72",
+    "E01-A7-73",
+    "E01-A7-74",
+    "E01-A7-75",
+    "E01-A7-76"
+   ],
+   "start": 189.42,
+   "end": 202.71,
+   "component": "FootagePlate",
+   "assets": [
+    "VIS-016",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-018",
+    "SRC-017",
+    "TRN-022",
+    "TRN-001",
+    "VIS-073"
+   ],
+   "props": {
+    "srcId": "SRC-017",
+    "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ],
+    "focus": 0.5,
+    "zoom": 1.0,
+    "clipStartSec": 0,
+    "playbackRate": 0.6,
+    "push": 0.03,
+    "labels": [],
+    "tag": {
+     "at": "corner",
+     "parts": [
+      {
+       "text": "A SCREEN, UP CLOSE · TODAY",
+       "atSec": 0.6
+      }
+     ]
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A7-72",
+     189.42,
+     191.56
+    ],
+    [
+     "E01-A7-73",
+     191.56,
+     194.88
+    ],
+    [
+     "E01-A7-74",
+     194.88,
+     197.51
+    ],
+    [
+     "E01-A7-75",
+     197.51,
+     199.83
+    ],
+    [
+     "E01-A7-76",
+     199.83,
+     202.71
+    ]
+   ],
+   "transitionIn": "dive",
+   "focus": [
+    960,
+    540
+   ],
+   "transition": {
+    "focus": [
+     960,
+     540
+    ],
+    "r0": 40
+   },
+   "fx": {
+    "dolly": {
+     "to": 1.08,
+     "x": 960,
+     "y": 540
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 85,
+      "chips": [
+       {
+        "text": "the white on most screens",
+        "atSec": 0.93,
+        "x": 140,
+        "y": 760
+       }
+      ],
+      "untilSec": 1.99,
+      "exitSec": 0.25
+     },
+     {
+      "size": 76,
+      "chips": [
+       {
+        "text": "like the one in front of you",
+        "atSec": 2.83,
+        "x": 140,
+        "y": 760,
+        "accent": true
+       }
+      ],
+      "untilSec": 5.91,
+      "exitSec": 0.25
+     },
+     {
+      "size": 85,
+      "chips": [
+       {
+        "text": "three kinds of tiny light",
+        "atSec": 8.1,
+        "x": 140,
+        "y": 760
+       }
+      ],
+      "untilSec": 10.86,
+      "exitSec": 0.25
+     },
+     {
+      "size": 120,
+      "chips": [
+       {
+        "text": "red",
+        "atSec": 11.06,
+        "x": 140,
+        "y": 520
+       },
+       {
+        "text": "green",
+        "atSec": 11.72,
+        "x": 140,
+        "y": 660
+       },
+       {
+        "text": "blue",
+        "atSec": 12.38,
+        "x": 140,
+        "y": 800
+       }
+      ],
+      "untilSec": 12.84,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "O_three_lights",
+   "beats": [
+    "E01-A7-77",
+    "E01-A7-78"
+   ],
+   "start": 202.71,
+   "end": 207.75,
+   "component": "SpectrumStrip",
+   "assets": [
+    "VIS-014",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-024",
+    "MUS-018",
+    "SFX-026",
+    "TRN-013",
+    "TRN-001"
+   ],
+   "props": {
+    "fromNm": 400,
+    "toNm": 700,
+    "ticks": false,
+    "feather": true,
+    "startSec": 3.35
+   },
+   "beatTimes": [
+    [
+     "E01-A7-77",
+     202.71,
+     205.62
+    ],
+    [
+     "E01-A7-78",
+     205.62,
+     207.75
+    ]
+   ],
+   "transitionIn": "flash",
+   "overlay": {
+    "chips": [
+     {
+      "size": 120,
+      "chips": [
+       {
+        "text": "red",
+        "atSec": 1.13,
+        "x": 265,
+        "y": 300
+       },
+       {
+        "text": "green",
+        "atSec": 1.28,
+        "x": 621,
+        "y": 300
+       },
+       {
+        "text": "blue",
+        "atSec": 1.43,
+        "x": 1113,
+        "y": 300
+       }
+      ],
+      "untilSec": 4.59,
+      "exitSec": 0.25
+     },
+     {
+      "size": 140,
+      "chips": [
+       {
+        "text": "?",
+        "atSec": 2.05,
+        "x": 1525,
+        "y": 300,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.59,
+      "exitSec": 0.25
+     },
+     {
+      "size": 96,
+      "chips": [
+       {
+        "text": "the whole rainbow?",
+        "atSec": 3.95,
+        "x": 140,
+        "y": 860,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.59,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "P1_next_to_you",
+   "beats": [
+    "E01-A7-79",
+    "E01-A7-80",
+    "E01-A7-81"
+   ],
+   "start": 207.75,
+   "end": 216.73,
+   "component": "FootagePlate",
+   "assets": [
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-001",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "TRN-011",
+    "TRN-001",
+    "VIS-016",
+    "SRC-020"
+   ],
+   "props": {
+    "srcId": "SRC-020",
+    "file": "public/assets/sources/blue_sky_mixkit2408.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ],
+    "focus": 0.5,
+    "zoom": 1.05,
+    "clipStartSec": 0,
+    "push": 0.03,
+    "labels": [],
+    "tag": {
+     "at": "corner",
+     "parts": [
+      {
+       "text": "THE SKY · TODAY",
+       "atSec": 4.95
+      }
+     ]
+    }
+   },
+   "beatTimes": [
+    [
+     "E01-A7-79",
+     207.75,
+     210.68
+    ],
+    [
+     "E01-A7-80",
+     210.68,
+     213.77
+    ],
+    [
+     "E01-A7-81",
+     213.77,
+     216.73
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "down",
+    "tone": "paper"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "the person next to you",
+        "atSec": -52.88,
+        "x": 200,
+        "y": 400,
+        "accent": true
+       }
+      ],
+      "untilSec": 5.03,
+      "exitSec": 0.25
+     },
+     {
+      "size": 63,
+      "chips": [
+       {
+        "text": "you both call the sky",
+        "atSec": 5.25,
+        "x": 200,
+        "y": 400
+       },
+       {
+        "text": "blue",
+        "atSec": 5.43,
+        "x": 200,
+        "y": 520
+       }
+      ],
+      "untilSec": 6.03,
+      "exitSec": 0.25
+     },
+     {
+      "size": 63,
+      "chips": [
+       {
+        "text": "almost the same thing",
+        "atSec": 7.07,
+        "x": 200,
+        "y": 460,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.53,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "P2_your_blue",
+   "beats": [
+    "E01-A7-82",
+    "E01-A7-83",
+    "E01-A7-84",
+    "E01-A7-85"
+   ],
+   "start": 216.73,
+   "end": 228.97,
+   "component": "SwatchRows",
+   "assets": [
+    "VIS-017",
+    "TXT-009",
+    "TXT-010",
+    "TXT-024",
+    "MOT-002",
+    "MOT-013",
+    "LOK-033",
+    "LOK-010",
+    "LOK-029",
+    "SFX-024",
+    "MUS-016",
+    "SFX-026",
+    "TRN-004",
+    "TRN-001"
+   ],
+   "props": {
+    "columns": [
+     "THE SKY"
+    ],
+    "rows": [
+     {
+      "name": "YOUR BLUE",
+      "nameAtSec": 0.3,
+      "atSec": 0,
+      "cells": [
+       {
+        "color": "#86B5E8",
+        "name": "BLUE",
+        "atSec": 0,
+        "fillSec": 0.4
+       }
+      ]
+     },
+     {
+      "name": "THEIR BLUE",
+      "nameAtSec": 2.15,
+      "atSec": 1.75,
+      "cells": [
+       {
+        "color": "#7FA9DD",
+        "name": "BLUE",
+        "atSec": 1.75,
+        "fillSec": 2.15
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.6,
+      "x": 230,
+      "y": 940,
+      "size": 20
+     },
+     {
+      "text": "NEXT · THREE NUMBERS",
+      "atSec": 10.89,
+      "x": 960,
+      "y": 940,
+      "align": "center",
+      "size": 24
+     }
+    ],
+    "zoom": 1.15
+   },
+   "beatTimes": [
+    [
+     "E01-A7-82",
+     216.73,
+     220.03
+    ],
+    [
+     "E01-A7-83",
+     220.03,
+     223.42
+    ],
+    [
+     "E01-A7-84",
+     223.42,
+     226.7
+    ],
+    [
+     "E01-A7-85",
+     226.7,
+     228.97
+    ]
+   ],
+   "transitionIn": "canvas",
+   "ground": {
+    "kind": "inset",
+    "act": 7
+   },
+   "transition": {
+    "dir": "right",
+    "pull": 0.78
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "a colour-vision test",
+        "atSec": 4.55,
+        "x": 120,
+        "y": 96
+       }
+      ],
+      "untilSec": 8.57,
+      "exitSec": 0.25
+     },
+     {
+      "size": 77,
+      "chips": [
+       {
+        "text": "whether their blue looks like yours",
+        "atSec": 9.27,
+        "x": 120,
+        "y": 96
+       }
+      ],
+      "untilSec": 10.69,
+      "exitSec": 0.25
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "a harder question",
+        "atSec": 10.89,
+        "x": 120,
+        "y": 96,
+        "accent": true
+       }
+      ],
+      "untilSec": 11.79,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q_live_well",
+   "beats": [
+    "E01-A7-86"
+   ],
+   "start": 228.97,
+   "end": 234.16,
+   "component": "KeywordPanel",
+   "assets": [
+    "VIS-064",
+    "TXT-024",
+    "MOT-002",
+    "LOK-033",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-016",
+    "TRN-011",
+    "TRN-001",
+    "TXT-009"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    },
+    "labels": [
+     {
+      "text": "WHERE COLOUR LIVES · EPISODE 1",
+      "atSec": 2.87,
+      "x": 960,
+      "y": 760,
+      "align": "center",
+      "size": 30
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E01-A7-86",
+     228.97,
+     234.16
+    ]
+   ],
+   "transitionIn": "band",
+   "ground": {
+    "kind": "art",
+    "art": "abstract",
+    "layout": "pool",
+    "seed": 13,
+    "soften": 0.35
+   },
+   "transition": {
+    "dir": "up",
+    "tone": "paper"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 124,
+      "chips": [
+       {
+        "text": "live well.",
+        "atSec": 1.73,
+        "x": 700,
+        "y": 440,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.84,
+      "exitSec": 0.25
+     }
+    ]
+   }
+  }
+ ]
+}

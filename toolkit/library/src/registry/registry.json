@@ -2838,7 +2838,8 @@
    "paths": [
     "src/components/FocusMatchCut.tsx",
     "public/assets/joins/act4_end_215.66.jpg",
-    "public/assets/joins/act5_end_166.34.jpg"
+    "public/assets/joins/act5_end_166.34.jpg",
+    "public/assets/joins/act6_end_184.36.jpg"
    ],
    "status": "Active",
    "use": "Best use: a scene change where the next picture relates to a point in the last one (a word to its page, a map to its town, a face to its portrait). Limit: max 1 in 3 scene changes in an act; never two in a row; 0.5-0.8 s; with its swish (SFX-024) in a pause.",

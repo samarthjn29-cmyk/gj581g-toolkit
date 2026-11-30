@@ -85,3 +85,9 @@ Checked by `scripts/gate2-qa.mjs` (same layout twice in a row and fewer than 4 l
 5. Art and real meet at least twice an act: art dives into the real picture (MacroDive) and real match-cuts back into art (FocusMatchCut at the same point, e.g. the real flame into the linocut flame).
 6. Render cost: art plates ~3 s a frame and moving transitions with motion blur up to ~15 s a frame on the 2-CPU box; an act over a WebGL globe uses `motionBlur: 6` (12 crashed Chrome); split long renders into two frame ranges, each its own 2 h job.
 Reference: sampler_ep2 (G: clips WCL_sampler_ep2_look_v1_1080p.mp4; episodes_src/WCL-E01/sampler_ep2/make_sampler.py).
+
+## Fewer pages, more visuals (Sam, 30 Nov 2026, act 7 Gate 2: "In Episode 1 we had used a lot of text book notes which I feel is way too much. We need to reduce our usage of that and bring in different visuals and ideas to convey our script."; "Act 7 now + rule (Recommended)", "Max 3 page shots/act")
+1. From episode 2, an act shows at most 3 page shots (a scanned page, card, strip or title page; a period drawing or plate counts as a picture, not a page). Pick the strongest proof the line rests on; every other line gets a visual: a drawn diagram, an art plate, an object, a map, a timeline, real footage or a photo.
+2. A quote that matters can live as a quote chip over a visual instead of on its page.
+3. Texture on every frame: grounds carry Texturelabs paper or grunge, art plates move with CinemaFX (dolly with parallax, dust, light) where it helps; bare cream with only chips is a breath of one shot at most.
+4. Page variety (above) still applies to the pages that remain. WCL-E01 act 7 was reworked to 2 text pages (Young 1807, Newton p. 90) and Newton's plate.
