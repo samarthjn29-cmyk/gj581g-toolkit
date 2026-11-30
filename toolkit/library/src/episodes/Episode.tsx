@@ -70,13 +70,14 @@ export type Beat = {
 export type Cue = { id: string; atSec: number; volumeDb?: number; fadeInSec?: number; fadeOutSec?: number; endSec?: number; file?: string };
 // finish: LOK-030 CinematicFinish over the whole act. motionBlur: LOK-031 on the moving transitions (slide, push,
 // match) for their first 0.8 s only, 12 samples (6 until 30 Nov 2026: ghost copies showed at act 6 Gate 3) at a 180-degree shutter (render cost stays inside those frames).
-export type EpisodeProps = { episodeId: string; themeId: string; beats: Beat[]; voice?: Cue; audio?: Cue[]; note?: string; runningHead?: { text: string; fromSec?: number; untilSec?: number }; finish?: FinishSpec | false; motionBlur?: boolean; previewMode?: boolean };
+export type EpisodeProps = { episodeId: string; themeId: string; beats: Beat[]; voice?: Cue; audio?: Cue[]; note?: string; runningHead?: { text: string; fromSec?: number; untilSec?: number }; finish?: FinishSpec | false; motionBlur?: boolean | number; previewMode?: boolean };
 
 const MOVING = new Set(["slide", "push", "match", "canvas", "photocard"]);
-const BlurWindow: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames, children }) => {
+// motionBlur may be a sample count (default 12): a shot joined from a WebGL globe (MAP-013) crashed Chrome at 12 (sampler, 30 Nov 2026)
+const BlurWindow: React.FC<{ frames: number; samples?: number; children: React.ReactNode }> = ({ frames, samples = 12, children }) => {
   useAsset("LOK-031");
   const frame = useCurrentFrame();
-  return frame < frames ? <CameraMotionBlur shutterAngle={180} samples={12}>{children}</CameraMotionBlur> : <>{children}</>;
+  return frame < frames ? <CameraMotionBlur shutterAngle={180} samples={samples}>{children}</CameraMotionBlur> : <>{children}</>;
 };
 
 const Sound: React.FC<{ cue: Cue }> = ({ cue }) => {
@@ -182,7 +183,7 @@ const JoinStill: React.FC<{ id: string; file: string }> = ({ id, file }) => {
   );
 };
 
-const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean }> = ({ beats, motionBlur }) => {
+const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean | number }> = ({ beats, motionBlur }) => {
   const { fps } = useVideoConfig();
   useAssets(Array.from(new Set(beats.flatMap((b) => [...b.assets, COMPONENTS[b.component]?.assetId ?? b.component]))));
   return (
@@ -277,7 +278,7 @@ const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean }> = ({ beats, motio
             />
           );
         }
-        if (motionBlur && prev && b.transitionIn && MOVING.has(b.transitionIn)) body = <BlurWindow frames={Math.round(0.8 * fps)}>{body}</BlurWindow>;
+        if (motionBlur && prev && b.transitionIn && MOVING.has(b.transitionIn)) body = <BlurWindow frames={Math.round(0.8 * fps)} samples={typeof motionBlur === "number" ? motionBlur : 12}>{body}</BlurWindow>;
         return (
           <Sequence key={b.id} from={from} durationInFrames={dur} name={`${b.id} ${b.component}`}>
             <OpticalStack grid={entry?.grid ?? true}>{body}</OpticalStack>
