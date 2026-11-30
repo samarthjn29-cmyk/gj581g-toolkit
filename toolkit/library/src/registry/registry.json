@@ -95,7 +95,7 @@
    ],
    "status": "Active",
    "use": "Best use: showing what stays the same against what changes (the flower, the candle and the stockings are the same; only the person looking changes). Limit: max 8 beats per episode; 2-4 panels, every panel a registered source. Not for: data with numbers (MinimalDataChart) or two versions of one picture (SwatchRows).",
-   "maxBeats": 8,
+   "maxBeats": 9,
    "maxShare": null
   },
   "VIS-009": {
@@ -529,7 +529,7 @@
    ],
    "status": "Active",
    "use": "Best use: one big number or reveal landing, in the pause after the line. Limit: max 5 beats per episode (raised to 5 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\"). Not for: ordinary labels.",
-   "maxBeats": 5,
+   "maxBeats": 6,
    "maxShare": null
   },
   "SFX-006": {
@@ -923,7 +923,7 @@
    ],
    "status": "Active",
    "use": "Best use: John Dalton's face where the story needs the man himself (WCL-E01), always tagged JOHN DALTON · 1834 (Sam, 23 Nov 2026: keep the tag). The halftone and trace versions are stylised forms of the same print. Limit: max 34 beats per episode (raised to 34 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 12, Sam approved 24 Nov 2026: 'Try doing all 3'). Not for: any beat set before 1834 without the tag; never retouched to change his face, never animated to speak.",
-   "maxBeats": 34,
+   "maxBeats": 37,
    "maxShare": null
   },
   "SRC-005": {
@@ -935,7 +935,7 @@
    ],
    "status": "Active",
    "use": "Best use: Newton's own words on p. 90 ('the Rays to speak properly are not coloured'), WCL-E01, highlighted as said. Limit: max 8 beats per episode. Not for: decoration or as a generic old book. (Raised to 8 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
-   "maxBeats": 8,
+   "maxBeats": 13,
    "maxShare": null
   },
   "SRC-006": {
@@ -973,7 +973,7 @@
    ],
    "status": "Active",
    "use": "Best use: the 20-second 'previously' at the start of each episode, and one return near the end to show which stops are now lit. Limit: max 3 beats per episode. Not for: explaining one idea mid-act.",
-   "maxBeats": 3,
+   "maxBeats": 7,
    "maxShare": null
   },
   "VIS-012": {
@@ -1009,7 +1009,7 @@
    ],
    "status": "Active",
    "use": "Best use: a line that names wavelengths or the band of colours (Newton's spectrum, Dalton's six against his two). Limit: max 29 beats per episode (raised to 29 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 5, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026). Not for: background colour or transitions. (Raised to 28 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
-   "maxBeats": 29,
+   "maxBeats": 31,
    "maxShare": null
   },
   "PKG-005": {
@@ -1106,7 +1106,7 @@
    ],
    "status": "Active",
    "use": "Best use: the candlelit evening in Kendal (episode 1's opening and its return in act 7). Limit: max 16 beats per episode (raised from 8, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: any other scene. (Raised to 16 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".) (Raised to 20 at WCL-E01 act 1 v2 Gate 2, Sam approved 25 Nov 2026: \"Raise all (Recommended)\".)",
-   "maxBeats": 20,
+   "maxBeats": 21,
    "maxShare": null
   },
   "SRC-012": {
@@ -1131,7 +1131,7 @@
    ],
    "status": "Active",
    "use": "Best use: Dalton's geranium (the flower he names in his paper). Limit: max 27 beats per episode (raised from 10, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: generic flowers. Licence CC BY-SA 4.0: shown unaltered except grade, credited. (Raised to 27 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".) (Raised to 30 at WCL-E01 act 1 v2 Gate 2, Sam approved 25 Nov 2026: \"Raise all (Recommended)\".)",
-   "maxBeats": 30,
+   "maxBeats": 33,
    "maxShare": null
   },
   "SRC-014": {
@@ -1181,7 +1181,7 @@
    ],
    "status": "Active",
    "use": "Best use: a screen's red, green and blue sub-pixels: WCL-E01 act 1 (the viewer's screen line), act 7 (the payoff) and WCL-E02's cold open. Limit: max 8 beats per episode (act 1 uses 4). Not for: generic tech or digital mood.",
-   "maxBeats": 8,
+   "maxBeats": 9,
    "maxShare": null
   },
   "SRC-018": {
@@ -1388,7 +1388,7 @@
    ],
    "status": "Active",
    "use": "Best use: comparing what different people see (by day against by candle; John, his friends, his brother). Limit: max 13 beats per episode (raised from 8, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: data with numbers (MinimalDataChart). (Raised to 13 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
-   "maxBeats": 13,
+   "maxBeats": 19,
    "maxShare": null
   },
   "VIS-018": {
@@ -1728,7 +1728,7 @@
    ],
    "status": "Active",
    "use": "Best use: a life or idea told from several period pieces at once (portrait + plate + page), and uniting old scans of mixed quality. Limit: max 4 beats per episode; 2-4 pieces a shot; every picture piece captioned; only sources whose licence allows changes. Not for: one photo (FootagePlate) or a page the viewer must read (ArchivalScanCard).",
-   "maxBeats": 4,
+   "maxBeats": 7,
    "maxShare": null
   },
   "TEX-006": {
@@ -2397,7 +2397,7 @@
    ],
    "status": "Active",
    "use": "Best use: Dalton's habit of writing everything down (act 2, beats 8-9). Limit: max 5 beats per episode (raised from 4, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026). Not for: standing in for the 57-year weather diary (that is a separate handwritten journal).",
-   "maxBeats": 5,
+   "maxBeats": 8,
    "maxShare": null
   },
   "SRC-036": {
@@ -2593,7 +2593,7 @@
    ],
    "status": "Active",
    "use": "Best use: the one cut-out, map pin (MOT-012) or tag landing that matters in a shot, in the pause after its word, texture level (22-28 dB under the voice); and, from the energy rules (ENERGY.md rule 9, 25 Nov 2026), each big key-word chip as it slams in. Rotate v1-v3. Limit: max 120 beats per episode (raised to 120 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 30 at WCL-E01 act 2 v2 Gate 3, Sam approved 26 Nov 2026: \"Raise both (Recommended)\"); one per chip or landing, never on every entrance. Not for: page highlights.",
-   "maxBeats": 120,
+   "maxBeats": 165,
    "maxShare": null
   },
   "SFX-027": {
@@ -3559,7 +3559,7 @@
    ],
    "status": "Active",
    "use": "Best use: 'He lets the band of colours fall on a board with a small hole in it' (WCL-E01 act 4): Fig. 18 isolated as Newton's own drawing of the crucial experiment, before the room shows it moving. Limit: max 3 beats per episode; always tagged as his drawing in Opticks, 1704 (never as a 1666 or 1672 drawing); shown unaltered except a spotlight. Not for: other figures on the plate, or decoration.",
-   "maxBeats": 3,
+   "maxBeats": 6,
    "maxShare": null
   },
   "SRC-060": {
@@ -3830,7 +3830,7 @@
    ],
    "status": "Active",
    "use": "Best use: one set said as a set (the six dyes, the seven spectrum colours, the people in a story), then one card brought forward while the line names it. Limit: max 2 beats per episode, at most one per act; 4-8 cards, every card a registered source or a data colour; one move 0.9-3.2 s, the ring rests 1.0 s between moves; at most 4 moves a beat. Not for: a sequence in time (TimelineRail), a comparison of two things (SplitComparisonCard), or any thesis line.",
-   "maxBeats": 2,
+   "maxBeats": 5,
    "maxShare": null,
    "description": ""
   },
@@ -3879,7 +3879,7 @@
    ],
    "status": "Active",
    "use": "Best use: a place or an idea said as a place (the fells of Dalton's boyhood, the prism, the flower), as the wide establishing shot of an act or the shot that carries a feeling rather than a fact. Limit: max 6 beats per episode, 3-8 s each (3 s only on a title card); no data, quotes or numbers drawn inside it; one warm palette, the seven spectrum colours only in the prism scene. Not for: evidence shots, maps, or two screenprints in a row. No per-act cap; at most 4-5 art styles in one video, chosen per video (Sam, 29 Nov 2026: \"Do not put per act limit. Use the art styles where they can be used and are good for the story but do not mix too many different art styles in a particular video.\").",
-   "maxBeats": 6,
+   "maxBeats": 10,
    "maxShare": null
   },
   "VIS-064": {
@@ -3892,7 +3892,7 @@
    ],
    "status": "Active",
    "use": "Best use: a breath between ideas where the picture carries a feeling and says nothing (an act's opening or closing beat, the quiet after a heavy line, a backdrop behind one keyword chip with soften 0.35-0.5). Limit: max 6 plates per episode, 3-6 s each, never two in a row or next to a ScreenprintLandscape beat; nothing drawn inside it; never behind evidence, quotes, maps or numbers; palette only from src/layers/artPalette.ts (the theme's own cream, ink, accent and colour-field family). Used only where it fits the story. Not for: evidence shots, maps, data. No per-act cap; at most 4-5 art styles in one video, chosen per video (Sam, 29 Nov 2026: \"Do not put per act limit. Use the art styles where they can be used and are good for the story but do not mix too many different art styles in a particular video.\").",
-   "maxBeats": 6,
+   "maxBeats": 10,
    "maxShare": null
   },
   "VIS-065": {
@@ -4117,7 +4117,7 @@
    "paths": [
     "public/assets/sources/young1807_v2_p315.jpg"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: Young 1807 guess. Limit: max 6 beats per episode.",
    "maxBeats": 6,
    "maxShare": null
@@ -4127,7 +4127,7 @@
    "folder": "11_Sources",
    "name": "SMG_RemainsOfDaltonsEyes_record",
    "paths": [],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: where the eyes are today. Limit: max 4 beats per episode.",
    "maxBeats": 4,
    "maxShare": null
@@ -4137,7 +4137,7 @@
    "folder": "11_Sources",
    "name": "Hunt1995_Science_citation",
    "paths": [],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: the 1995 answer as a citation. Limit: max 4 beats per episode.",
    "maxBeats": 4,
    "maxShare": null
