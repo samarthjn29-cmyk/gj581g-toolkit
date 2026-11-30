@@ -135,7 +135,7 @@ i = B[SI]
 I_START = round(word("candlelight", 85.0) - 0.1, 2)  # 85.6
 i0 = {"id": "I0_candle_print", "beats": [i["beats"][0]], "start": H_END, "end": I_START, "component": "KeywordPanel",
       "assets": ["TXT-024", "TXT-010", "MOT-002", "TRN-006", "LOK-033", "LOK-010", "VIS-068", "MUS-012", "TRN-001", "SFX-020"],
-      "props": {"panel": {"chips": []}, "labels": [{"text": "ILLUSTRATION · LINOCUT", "atSec": 0.4, "x": 120, "y": 960, "size": 20}]},
+      "props": {"panel": {"chips": []}, "labels": []},  # no tag naming the art style (Sam, 30 Nov 2026: "we don't have to say that an illustration is a Linocut")
       "beatTimes": [[i["beats"][0], H_END, I_START]],
       "transitionIn": "push", "focus": i.get("focus", [560, 430]),
       "ground": {"kind": "art", "art": "linocut", "scene": "candle", "seed": 11, "soften": 0.2}}

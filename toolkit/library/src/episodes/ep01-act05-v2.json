@@ -1782,15 +1782,7 @@
     "panel": {
      "chips": []
     },
-    "labels": [
-     {
-      "text": "ILLUSTRATION · LINOCUT",
-      "atSec": 0.4,
-      "x": 120,
-      "y": 960,
-      "size": 20
-     }
-    ]
+    "labels": []
    },
    "beatTimes": [
     [

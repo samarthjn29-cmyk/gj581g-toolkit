@@ -64,3 +64,6 @@ Every frame is built from a small palette that belongs together:
 - No per-act cap on any art plate or painting; each keeps its per-episode limit and best use in register K.
 - Each video picks its art set once (at Gate 0 or its first rework): at most 4-5 styles. WCL-E01: screenprint (VIS-063), abstract brush (VIS-064), period paintings, linocut (VIS-068), plus the riso already locked in act 4 (VIS-066). Other plates stay out of this video.
 - Place art only where it serves the line; never two print-style plates in a row; never behind evidence, quotes, maps or numbers.
+
+## No tag naming the art style (Sam, 30 Nov 2026)
+"We don't need to give information box about the illustration type in the bottom of the frame. Like we don't have to say that an illustration is a Linocut." Art plates (screenprint, abstract brush, linocut, riso, paper-cut, Swiss poster, botanical, cyanotype) carry no tag that names their style. Tags that say what a picture shows or where it comes from stay: ILLUSTRATION on a drawing that stands for a real thing or room, RAYS DRAWN WITHOUT COLOUR, AFTER NEWTON, NOT MEASURED, TODAY, PAINTING · ARTIST · year, source and page tags.
