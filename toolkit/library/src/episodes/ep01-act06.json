@@ -1510,6 +1510,7 @@
     "TRN-001",
     "VIS-072",
     "MOT-002",
+    "VIS-064",
     "SFX-006"
    ],
    "props": {
@@ -1527,7 +1528,6 @@
       1335,
       552
      ],
-     "field": "#F2B48C",
      "w": 1560,
      "at": [
       960,
@@ -1589,6 +1589,13 @@
     ]
    ],
    "transitionIn": "slide",
+   "ground": {
+    "kind": "art",
+    "art": "abstract",
+    "layout": "pool",
+    "seed": 13,
+    "soften": 0.45
+   },
    "overlay": {
     "chips": [
      {
@@ -3158,6 +3165,7 @@
     "TRN-001",
     "VIS-072",
     "MOT-002",
+    "VIS-063",
     "SFX-020"
    ],
    "props": {
@@ -3175,7 +3183,6 @@
       1330,
       196
      ],
-     "field": "#FF9A7A",
      "w": 1640,
      "at": [
       960,
@@ -3247,6 +3254,13 @@
    "transition": {
     "dir": "up",
     "tone": "paper"
+   },
+   "ground": {
+    "kind": "art",
+    "art": "screenprint",
+    "scene": "fells",
+    "seed": 11,
+    "soften": 0.45
    },
    "overlay": {
     "chips": [

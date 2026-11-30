@@ -27,7 +27,7 @@ export type PageStageProps = {
   width?: number;
   frames?: { atSec: number; y: number }[]; // page y held at screen y 540 from atSec (eased 0.9 s)
   spot?: { box: Rect; atSec: number }; // spotlight: the lit line
-  clip?: { box: Rect; field: string; w?: number; at?: readonly [number, number]; tilt?: number; atSec?: number; seed?: number }; // clip: region torn out
+  clip?: { box: Rect; field?: string; w?: number; at?: readonly [number, number]; tilt?: number; atSec?: number; seed?: number }; // clip: region torn out
   lift?: { box: Rect; atSec: number; w?: number; at?: readonly [number, number] }; // lift: region that lifts off
   book?: { file2: string; pushes?: { page: 0 | 1; atSec: number; y: number; scale?: number }[] }; // book: the right-hand page and the camera pushes (each eases on from the last)
   covers?: { box: Rect; page?: number }[]; // page areas veiled from frame 0 (lines that must never read: fact-check)
@@ -159,7 +159,7 @@ export const PageStage: React.FC<PageStageProps> = (P) => {
     const poly = `polygon(${[...rag("t"), ...rag("b").reverse()].join(", ")})`;
     return (
       <AbsoluteFill style={{ opacity: pIn, background: c.field }}>
-        <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.18) 100%)" }} />
+        {c.field ? <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0.10) 0%, rgba(0,0,0,0.18) 100%)" }} /> : null /* no field: the shot's ground shows through (an art plate, Sam 30 Nov 2026) */}
         <div style={{ position: "absolute", left: at[0] - cw / 2, top: at[1] - ch / 2 + (1 - p) * 50, width: cw, height: ch, transform: `rotate(${((c.tilt ?? -1.2) + (1 - p) * -3).toFixed(2)}deg) scale(${dr})`, opacity: Math.min(1, p * 3), filter: "drop-shadow(0 18px 24px rgba(0,0,0,0.35))" }}>
           <div style={{ position: "absolute", inset: 0, clipPath: poly, overflow: "hidden", background: t.colors.panel }}>
             <Img src={src} style={{ position: "absolute", left: -c.box[0] * ck, top: -c.box[1] * ck, width: imgSize[0] * ck, height: imgSize[1] * ck, maxWidth: "none" }} />

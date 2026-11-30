@@ -186,11 +186,12 @@ chips(e1, 80, [("the eyes, where they are", word("eyes", 48.5), CR, 880, {})], u
 # below the page's first four lines (Mr Bally's phrenology: FIX 6)
 PG202_LOW = [255, 1578, 1320, 1226]
 e2 = shot(B(21, 22), "E2_in_situ", "PageStage", lambda r: dict(HENRY(202), **{
-    "mode": "clip", "clip": {"box": [255, 504, 1335, 552], "field": "#F2B48C", "w": 1560, "at": [960, 450], "tilt": -1.0, "atSec": 0.0},
+    "mode": "clip", "clip": {"box": [255, 504, 1335, 552], "w": 1560, "at": [960, 450], "tilt": -1.0, "atSec": 0.0},
     "highlights": hl(202, "The eyes in situ presented no peculiarity", 0.5) + hl(202, "I removed them", r(word("removes")))
                   + hl(202, "at my leisure", r(word("study"))),
     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"}),
-    "slide", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"])
+    "slide", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002", "VIS-064"],
+    ground={"kind": "art", "art": "abstract", "layout": "pool", "seed": 13, "soften": 0.45})  # art plate as the page's ground (Sam, 30 Nov 2026: "use art types as backgrounds")
 chips(e2, 96, [("they look normal", word("look", 50.0), CR, 900, ACC)], until=word("so", 51.5) - 0.2)
 chips(e2, 72, [("removes them", word("removes"), CR, 900, {})], until=word("study") - 0.2)
 chips(e2, 72, [("more carefully later", word("more", 53.9), CR, 900, {})], until=END(e2))
@@ -313,11 +314,12 @@ chips(o, 64, [("nobody can look", word("nobody"), 120, 640, {})], until=END(o), 
 
 # ---- P: p.203: the funeral lines torn out as a strip on a colour field (PageStage clip)
 p = shot(B(64, 65, 66, 67, 68), "P_funeral", "PageStage", lambda r: dict(HENRY(203), **{
-    "mode": "clip", "clip": {"box": [20, 800, 1330, 196], "field": "#FF9A7A", "w": 1640, "at": [960, 430], "tilt": 1.0, "atSec": 0.0, "seed": 9},
+    "mode": "clip", "clip": {"box": [20, 800, 1330, 196], "w": 1640, "at": [960, 430], "tilt": 1.0, "atSec": 0.0, "seed": 9},
     "highlights": hl(203, "The public funeral", r(word("public", 166.0))) + hl(203, "took place on Monday August 12", r(word("public", 166.0)))
                   + hl(203, "by upwards of forty thousand spectators", r(word("tens"))),
     "source": "W. C. HENRY · 1854 · P. 203"}),
-    "band", drop=("VIS-001", "MOT-001", "MOT-003", "TXT-011", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"], transition={"dir": "up", "tone": "paper"})
+    "band", drop=("VIS-001", "MOT-001", "MOT-003", "TXT-011", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002", "VIS-063"], transition={"dir": "up", "tone": "paper"},
+    ground={"kind": "art", "art": "screenprint", "scene": "fells", "seed": 11, "soften": 0.45})  # art plate as the page's ground (Sam, 30 Nov 2026)
 chips(p, 100, [("tens of thousands", word("tens"), CR, 860, ACC)], until=word("very") - 0.2)
 chips(p, 72, [("very few of them know", word("very"), CR, 880, {})], until=word("as", 174.5) - 0.2)
 chips(p, 100, [("as he asked", word("as", 174.5), CR, 860, ACC)], until=END(p))
