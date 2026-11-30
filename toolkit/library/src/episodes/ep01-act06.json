@@ -42,6 +42,12 @@
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 6.94,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 7.66,
    "volumeDb": -25.0
   },
@@ -53,19 +59,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 10.84,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 12.94,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 15.04,
    "volumeDb": -25.0
   },
@@ -77,14 +83,20 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 17.62,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 19.78,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 20.42,
    "volumeDb": -25.0
   },
   {
@@ -95,19 +107,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 23.0,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 24.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 25.58,
    "volumeDb": -25.0
   },
@@ -119,13 +131,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 31.94,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 35.04,
    "volumeDb": -25.0
   },
@@ -136,19 +148,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 39.76,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 41.58,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 42.72,
    "volumeDb": -25.0
   },
@@ -160,13 +172,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 46.22,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 48.76,
    "volumeDb": -25.0
   },
@@ -178,19 +190,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 50.6,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 52.5,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 54.1,
    "volumeDb": -25.0
   },
@@ -201,19 +213,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 57.02,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 59.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 64.1,
    "volumeDb": -25.0
   },
@@ -225,13 +237,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 70.68,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 72.28,
    "volumeDb": -25.0
   },
@@ -243,19 +255,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 76.42,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 78.02,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 81.04,
    "volumeDb": -25.0
   },
@@ -266,19 +278,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 83.82,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 86.84,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 89.44,
    "volumeDb": -25.0
   },
@@ -290,61 +302,61 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 92.34,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 97.02,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 97.8,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 102.08,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 104.6,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 106.64,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 114.18,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 115.16,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 116.3,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 119.98,
    "volumeDb": -25.0
   },
@@ -356,25 +368,25 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 122.72,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 123.3,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 124.54,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 126.52,
    "volumeDb": -25.0
   },
@@ -385,19 +397,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 131.96,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 132.88,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 133.56,
    "volumeDb": -25.0
   },
@@ -415,37 +427,37 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 147.58,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 151.1,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 151.94,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 156.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 158.34,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 159.76,
    "volumeDb": -25.0
   },
@@ -457,19 +469,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 168.18,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 171.7,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 174.98,
    "volumeDb": -25.0
   },
@@ -481,13 +493,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 178.78,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 181.08,
    "volumeDb": -25.0
   }
@@ -602,13 +614,12 @@
       "text": "THE TALK · 31 OCT 1794",
       "atSec": 0.4,
       "untilSec": 4.2
-     },
-     {
-      "text": "MANCHESTER · JULY 1844",
-      "atSec": 4.92,
-      "accent": true
      }
-    ]
+    ],
+    "callout": {
+     "atSec": 4.34,
+     "dim": 0.9
+    }
    },
    "beatTimes": [
     [
@@ -666,13 +677,26 @@
       "exitSec": 0.25
      },
      {
+      "size": 72,
+      "chips": [
+       {
+        "text": "Manchester, July",
+        "atSec": 4.54,
+        "x": 1110,
+        "y": 560
+       }
+      ],
+      "untilSec": 6.58,
+      "exitSec": 0.25
+     },
+     {
       "size": 120,
       "chips": [
        {
         "text": "1844",
         "atSec": 5.26,
         "x": 1110,
-        "y": 740,
+        "y": 680,
         "accent": true
        }
       ],
@@ -828,13 +852,19 @@
       "exitSec": 0.25
      },
      {
-      "size": 37,
+      "size": 51,
       "chips": [
        {
-        "text": "where he first described his eyes",
+        "text": "where he first described",
         "atSec": 10.35,
         "x": 1110,
-        "y": 700
+        "y": 660
+       },
+       {
+        "text": "his eyes",
+        "atSec": 10.99,
+        "x": 1110,
+        "y": 760
        }
       ],
       "untilSec": 11.59,
@@ -927,7 +957,7 @@
         "text": "the twenty-sixth",
         "atSec": 1.53,
         "x": 1150,
-        "y": 200,
+        "y": 300,
         "accent": true
        }
       ],
@@ -941,13 +971,13 @@
         "text": "one last entry",
         "atSec": 3.09,
         "x": 1150,
-        "y": 200
+        "y": 300
        },
        {
         "text": "his weather diary",
         "atSec": 4.11,
         "x": 1150,
-        "y": 320
+        "y": 420
        }
       ],
       "untilSec": 4.71,
@@ -1062,7 +1092,17 @@
     ],
     "callout": {
      "atSec": 2.57,
-     "dim": 0.55
+     "dim": 0.55,
+     "cover": [
+      {
+       "box": [
+        30,
+        1508,
+        1330,
+        300
+       ]
+      }
+     ]
     },
     "quote": "little rain this … day",
     "quoteAtSec": 0.49,
@@ -1204,7 +1244,17 @@
     ],
     "callout": {
      "atSec": 0.0,
-     "dim": 0.55
+     "dim": 0.55,
+     "cover": [
+      {
+       "box": [
+        30,
+        1508,
+        1330,
+        840
+       ]
+      }
+     ]
     },
     "quote": "Mr. Joseph A. Ransome, Dalton's medical attendant",
     "quoteAtSec": 1.87
@@ -1283,7 +1333,7 @@
         "text": "what Dalton asked",
         "atSec": 5.43,
         "x": 1110,
-        "y": 820,
+        "y": 910,
         "accent": true
        }
       ],
@@ -1300,17 +1350,29 @@
        170
       ],
       "at": [
-       1200,
-       700
+       1230,
+       720
       ],
       "w": 1160,
+      "highlights": [
+       {
+        "box": [
+         598,
+         102,
+         822,
+         54
+        ],
+        "atSec": 5.43
+       }
+      ],
       "atSec": 4.75,
       "tilt": -1.0,
       "edge": 10,
       "untilSec": 43.85,
       "exit": "sink",
       "tag": {
-       "text": "W. C. HENRY · 1854 · P. 25"
+       "text": "W. C. HENRY · 1854 · P. 25",
+       "align": "right"
       }
      }
     ]
@@ -1802,6 +1864,11 @@
       {
        "text": "ILLUSTRATION",
        "atSec": 0.3
+      },
+      {
+       "text": "DALTON'S GUESS · A BLUE VITREOUS",
+       "atSec": 3.55,
+       "untilSec": 5.81
       }
      ]
     }
@@ -2076,9 +2143,9 @@
     ],
     "crop": [
      255,
-     1547,
+     1578,
      1320,
-     1257
+     1226
     ],
     "side": "left",
     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202",
@@ -2496,7 +2563,7 @@
          },
          {
           "text": "as",
-          "atSec": 19.55
+          "atSec": 20.21
          },
          {
           "text": "ever”",
@@ -2682,9 +2749,9 @@
     ],
     "crop": [
      255,
-     1547,
+     1578,
      1320,
-     1257
+     1226
     ],
     "side": "left",
     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202",
@@ -3215,8 +3282,8 @@
      "atSec": 3.77,
      "dim": 0.55
     },
-    "quote": "visited by upwards of forty thousand spectators",
-    "quoteAtSec": 5.51,
+    "quote": "The public funeral took place on Monday, August 12",
+    "quoteAtSec": 3.77,
     "notes": [
      {
       "text": "MANCHESTER · 12 AUGUST 1844",
@@ -3392,7 +3459,9 @@
         "y": 560,
         "accent": true
        }
-      ]
+      ],
+      "untilSec": 7.55,
+      "exitSec": 0.25
      }
     ]
    }

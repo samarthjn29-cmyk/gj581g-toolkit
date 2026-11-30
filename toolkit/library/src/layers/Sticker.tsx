@@ -27,7 +27,8 @@ export type StickerSpec = {
   crop?: readonly [number, number, number, number]; // x, y, w, h in source px: show only this part (a scan's border off)
   states?: { atSec: number; multiply?: string | null; opacity?: number }[];
   moves?: { atSec: number; to: XY; w?: number; sec?: number }[];
-  tag?: { text: string; dy?: number; untilSec?: number }; // '\n' breaks the tag into lines
+  tag?: { text: string; dy?: number; untilSec?: number; align?: "centre" | "right" }; // '\n' breaks the tag into lines; right: under the sticker's right end (off a page card beside it)
+  highlights?: { box: readonly [number, number, number, number]; atSec: number }[]; // source px; the marker wipes in over 0.7 s, as on a page card (WCL-E01 act 6: the p.25 wish strip)
   untilSec?: number; // leaves from here
   exit?: "sink" | "unwipe";
 };
@@ -98,10 +99,15 @@ export const Sticker: React.FC<{ s: StickerSpec }> = ({ s }) => {
         ) : (
           <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", maxWidth: "none", filter: edge > 0 ? `url(#${fid})` : undefined }} />
         )}
+        {(s.highlights ?? []).map((hb, i) => {
+          const ph = interpolate(frame, [sec(hb.atSec, fps), sec(hb.atSec + 0.7, fps)], [0, 1], { ...clamp, easing: SLOW_OUT });
+          if (ph <= 0) return null;
+          return <div key={`h${i}`} style={{ position: "absolute", left: (hb.box[0] - cr[0]) * k - 4, top: (hb.box[1] - cr[1]) * k - 3, width: (hb.box[2] * k + 8) * ph, height: hb.box[3] * k + 6, background: t.colors.accentSoft, mixBlendMode: "multiply", borderRadius: 3 }} />;
+        })}
         {layers.map(({ st, o }, i) => (st.multiply && o > 0 ? <div key={i} style={{ position: "absolute", inset: 0, background: st.multiply, mixBlendMode: "multiply", opacity: o * (st.opacity ?? 0.85), ...mask }} /> : null))}
       </div>
       {s.tag && tagIn > 0 && tagOut > 0 ? (
-        <div style={{ position: "absolute", left: "50%", top: h + (s.tag.dy ?? 26), transform: `translateX(-50%) translateY(${((1 - tagIn) * 8).toFixed(1)}px)`, whiteSpace: "pre", textAlign: "center", lineHeight: 1.35, fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 2, color: t.colors.ink, background: t.colors.chip, padding: "6px 12px", borderRadius: 3, opacity: tagIn * Math.min(1, tagOut * 2.5) }}>
+        <div style={{ position: "absolute", left: s.tag.align === "right" ? undefined : "50%", right: s.tag.align === "right" ? 0 : undefined, top: h + (s.tag.dy ?? 26), transform: `translateX(${s.tag.align === "right" ? "0" : "-50%"}) translateY(${((1 - tagIn) * 8).toFixed(1)}px)`, whiteSpace: "pre", textAlign: "center", lineHeight: 1.35, fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 2, color: t.colors.ink, background: t.colors.chip, padding: "6px 12px", borderRadius: 3, opacity: tagIn * Math.min(1, tagOut * 2.5) }}>
           {s.tag.text}
         </div>
       ) : null}

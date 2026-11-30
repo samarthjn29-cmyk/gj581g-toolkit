@@ -21,7 +21,7 @@ export type ArchivalScanCardProps = {
   side?: "left" | "right";
   // VIS-029 ContrastCallout (studied Chris Moran's short "How to guide your viewer's eye using contrast";
   // analysis only): from atSec the rest of the page dims and only the highlighted lines stay bright.
-  callout?: { atSec: number; dim?: number; keep?: Rect[] }; // keep: boxes that stay bright without a highlight (WCL-E01 act 5 B)
+  callout?: { atSec: number; dim?: number; keep?: Rect[]; cover?: { box: Rect; atSec?: number }[] }; // keep: boxes that stay bright without a highlight (WCL-E01 act 5 B); cover: page areas laid under the full dim mask from atSec (default 0), so lines that must never read (WCL-E01 act 6: the 1837 stroke account) are dim from frame 0
   quoteMarks?: boolean; // false for a book title (not a quote)
   notes?: { text: string; atSec: number; untilSec?: number; accent?: boolean }[]; // mono notes under the source tag, on their words
   quoteColor?: string; // quote text colour when the ground behind the column is dark (WCL-E01 act 3 A2: cream on the dimmed painting)
@@ -146,6 +146,10 @@ export const ArchivalScanCard: React.FC<ArchivalScanCardProps> = ({
                   mask={`url(#co${uid})`}
                   opacity={(callout.dim ?? 0.7) * reveal(frame, fps, callout.atSec, 0.6)}
                 />
+                {(callout.cover ?? []).map((c, i) => {
+                  const r = map(c.box);
+                  return <rect key={`cv${i}`} x={r.left} y={r.top} width={r.width} height={r.height} fill={t.colors.dimMask} opacity={reveal(frame, fps, c.atSec ?? -1, 0.6)} />;
+                })}
               </svg>
             ) : null}
           </CropImage>

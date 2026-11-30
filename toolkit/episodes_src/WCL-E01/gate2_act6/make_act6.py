@@ -110,11 +110,13 @@ a = shot(B(2, 3, 4), "A_manchester", "ArchivalScanCard", lambda r: {
     "srcId": "SRC-009", "imgSize": [1920, 1280], "crop": [300, 0, 1260, 1200], "side": "left", "highlights": [],
     "quote": "", "quoteMarks": False, "source": "PLAN OF MANCHESTER · WILLIAM GREEN · 1794", "sourceSize": 24,
     "notes": [{"text": "THE TALK · 31 OCT 1794", "atSec": 0.4, "untilSec": r(6.6)},  # fact-check 2 FIX 1: the plan carries no 1844 claim
-              {"text": "MANCHESTER · JULY 1844", "atSec": r(word("july")), "accent": True}]},
+             ],
+    "callout": {"atSec": r(word("manchester", 6.5)) - 0.2, "dim": 0.9}},  # FIX 1 (Designer M1): the plan dims before 1844 is said, so no 1844 reads as the plan's
     "slide", ground=DESK, extra=["LOK-027"])
 chips(a, 100, [("fifty years", word("50"), CX, 760, ACC)], until=word("someone") - 0.25)
 chips(a, 80, [("someone does.", word("someone"), CX, 780, {})], until=word("july") - 0.3)
-chips(a, 120, [("1844", word("1844"), CX, 740, ACC)], until=END(a))
+chips(a, 72, [("Manchester, July", word("manchester", 6.5), CX, 560, {})], until=END(a))
+chips(a, 120, [("1844", word("1844"), CX, 680, ACC)], until=END(a))
 
 # ---- B: the famous old man (the Turner mezzotint); his atoms land on 'atom'
 b = shot(B(5, 6, 7, 8, 9), "B_famous", "ArchivalScanCard", lambda r: {
@@ -128,13 +130,13 @@ b["overlay"]["stickers"] = [{"srcId": "SRC-031", "file": SRC + "dalton1808_symbo
                              "tag": {"text": "HIS ATOMS · PLATE 4, 1808"}}]
 chips(b, 72, [("the atom", word("atom"), CX, 900, {})], until=word("he's", 17.0) - 0.2)
 chips(b, 100, [("president", word("president"), CX, 660, ACC)], until=word("he", 19.3) - 0.15)
-chips(b, 60, [("where he first described his eyes", word("described"), CX, 700, {})], until=END(b))
+chips(b, 64, [("where he first described", word("described"), CX, 660, {}), ("his eyes", word("eyes", 20.0), CX, 760, {})], until=END(b))
 
 # ---- C1: the evening of the 26th (no picture exists: the linocut candle, honest as a drawing)
 c1 = shot(B(10, 11), "C1_evening", "KeywordPanel", {"panel": {"chips": []}, "labels": []}, "leak",
           ground={"kind": "art", "art": "linocut", "scene": "candle", "prism": False, "seed": 7, "soften": 0.2}, transition={"side": "left"})
-chips(c1, 100, [("the twenty-sixth", word("26th"), 1150, 200, ACC)], until=word("one") - 0.2)
-chips(c1, 80, [("one last entry", word("last"), 1150, 200, {}), ("his weather diary", word("weather"), 1150, 320, {})], until=END(c1))
+chips(c1, 100, [("the twenty-sixth", word("26th"), 1150, 300, ACC)], until=word("one") - 0.2)
+chips(c1, 80, [("one last entry", word("last"), 1150, 300, {}), ("his weather diary", word("weather"), 1150, 420, {})], until=END(c1))
 
 # ---- C2: Henry p.199: his last word, and his death
 c2 = shot(B(12, 13, 14, 15), "C2_last_line", "ArchivalScanCard", lambda r: dict(HENRY(199), **{
@@ -142,7 +144,7 @@ c2 = shot(B(12, 13, 14, 15), "C2_last_line", "ArchivalScanCard", lambda r: dict(
     "highlights": hl(199, "little rain this", r(word("little"))) + [{"box": [1235, 672, 113, 59], "atSec": r(word("day", 27.5))}]
                   + hl(199, "his housekeeper found him in a state of insensibility", r(word("found")))
                   + hl(199, "before medical attendance could be procured", r(word("before"))),
-    "callout": {"atSec": r(word("early")), "dim": 0.55},  # the 1837 stroke account lower on the page stays dimmed (fact-check 2 FIX 3)
+    "callout": {"atSec": r(word("early")), "dim": 0.55, "cover": [{"box": [30, 1508, 1330, 300]}]},  # the 1837 stroke account lower on the page stays dimmed (fact-check 2 FIX 3)
     "quote": "little rain this … day", "quoteAtSec": r(word("little")),
     "notes": [{"text": "MANCHESTER · 27 JULY 1844", "atSec": r(word("27th")), "accent": True}]}),
     "slide", ground=DESK, extra=["LOK-027"])
@@ -154,15 +156,15 @@ chips(c2, 72, [("before a doctor can get there", word("before"), CX, 860, {})], 
 d = shot(B(16, 17, 18), "D_ransome", "ArchivalScanCard", lambda r: dict(HENRY(199), **{
     "crop": [40, 1080, 1320, 1257], "side": "left", "source": "W. C. HENRY · 1854 · P. 199", "sourceSize": 24,
     "highlights": hl(199, "Daltons medical attendant", r(word("surgeon"))) + hl(199, "Mr Joseph A Ransome", r(word("joseph"))),
-    "callout": {"atSec": 0.0, "dim": 0.55},  # the 1837 stroke lines below stay unreadable (fact-check 2 FIX 3)
+    "callout": {"atSec": 0.0, "dim": 0.55, "cover": [{"box": [30, 1508, 1330, 840]}]},  # the 1837 stroke lines below never read (FIX 3; Designer M2: dim from frame 0)
     "quote": "Mr. Joseph A. Ransome, Dalton's medical attendant", "quoteAtSec": r(word("surgeon"))}),
     "lens", ground=WASH(199, 0.55), drop=("LOK-027", "TEX-009"), extra=["LOK-028", "VIS-060", "SRC-007"], transition={"durSec": 0.7, "blur": 14})  # ground-check: no ground 3 shots running
-chips(d, 100, [("Joseph Ransome", word("joseph"), CX, 800, ACC)], until=word("all") - 0.2)
+chips(d, 84, [("Joseph Ransome", word("joseph"), CX, 800, ACC)], until=word("all") - 0.2)
 chips(d, 72, [("all he can do", word("all"), CX, 820, {})], until=word("what", 42.5) - 0.3)
-d["overlay"]["stickers"] = [{"srcId": "SRC-007", "file": SRC + "henry1854_p25_wish_line.png", "size": [1850, 170], "at": [1200, 700], "w": 1160,
+d["overlay"]["stickers"] = [{"srcId": "SRC-007", "file": SRC + "henry1854_p25_wish_line.png", "size": [1850, 170], "at": [1230, 720], "w": 1160, "highlights": [{"box": [598, 102, 822, 54], "atSec": round(word("what", 42.5) - d["start"], 2)}],
                              "atSec": round(word("now", 42.0) - d["start"] - 0.1, 2), "tilt": -1.0, "edge": 10, "untilSec": round(END(d) - 0.1, 2), "exit": "sink",
-                             "tag": {"text": "W. C. HENRY · 1854 · P. 25"}}]  # the 'pale yellow' line of p.25 is never shown (fact-check 2 FIX 4)
-chips(d, 100, [("what Dalton asked", word("what", 42.5), CX, 820, ACC)], until=END(d))
+                             "tag": {"text": "W. C. HENRY · 1854 · P. 25", "align": "right"}}]  # the 'pale yellow' line of p.25 is never shown (fact-check 2 FIX 4)
+chips(d, 100, [("what Dalton asked", word("what", 42.5), CX, 910, ACC)], until=END(d))
 
 # ---- E1: Henry p.201, Ransome's own account (crop ends above 'The weight of the brain': FIX 5)
 e1 = shot(B(19, 20), "E1_next_day", "ArchivalScanCard", lambda r: dict(HENRY(201), **{
@@ -177,7 +179,7 @@ chips(e1, 80, [("the eyes, where they are", word("eyes", 48.5), CX, 860, {})], u
 # ---- E2: p.202 (every crop starts below the first four lines, Mr Bally's phrenology: FIX 6)
 PG202_TOP = [255, 500, 1320, 1257]
 PG202_MID = [255, 1000, 1320, 1257]
-PG202_LOW = [255, 1547, 1320, 1257]
+PG202_LOW = [255, 1578, 1320, 1226]  # starts on a whole line (Designer S2)
 e2 = shot(B(21, 22), "E2_in_situ", "ArchivalScanCard", lambda r: dict(HENRY(202), **{
     "crop": PG202_TOP, "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202", "sourceSize": 24,
     "highlights": hl(202, "The eyes in situ presented no peculiarity", 0.5)
@@ -207,7 +209,7 @@ f2 = shot(B(27, 28, 29), "F2_jelly", "EyeDissection", lambda r: {
     "cutAtSec": 0.2, "openAtSec": r(word("vitreous") - 0.3),
     "jellyTint": {"color": BLUE, "atSec": r(word("suspected")), "clearAtSec": r(word("colourless"))},
     "parts": [{"part": "jelly", "text": "VITREOUS HUMOUR", "atSec": r(word("vitreous"))}],
-    "tag": {"parts": [{"text": "ILLUSTRATION", "atSec": 0.3}]}},
+    "tag": {"parts": [{"text": "ILLUSTRATION", "atSec": 0.3}, {"text": "DALTON'S GUESS · A BLUE VITREOUS", "atSec": r(word("suspected")), "untilSec": r(word("colourless"))}]}},  # FC #34
     "dive", ground=INSET, extra=["LOK-029"], transition={"focus": [620, 420], "r0": 40, "durSec": 0.85})
 chips(f2, 80, [("the one Dalton suspected", word("one", 70.5), 140, 820, {})], until=word("also", 72.0) - 0.2)
 chips(f2, 96, [("also perfectly colourless", word("also", 72.0), 140, 820, ACC)], until=END(f2))
@@ -256,7 +258,7 @@ chips(i2, 80, [("dull and dark", word("dull"), 140, 820, {})], until=word("make"
 chips(i2, 110, [("Make your guess.", word("make"), 140, 800, ACC)], until=word("doesn't", 106.0) - 0.15)
 chips(i2, 140, [("It doesn't.", word("doesn't", 106.0), 140, 780, ACC)], until=word("difference") - 0.1)
 i2["overlay"]["quotes"] = [{"size": 60, "untilSec": lr(word("it", 113.0) - 0.2), "lines": [
-    {"x": 140, "y": 760, "words": [{"text": t, "atSec": lr(word(w, 110.0))} for t, w in [("“was", "was"), ("as", "as"), ("great", "great"), ("as", "as"), ("ever”", "ever")]]}],
+    {"x": 140, "y": 760, "words": [{"text": t, "atSec": lr(word(w, aft))} for t, w, aft in [("“was", "was", 110.0), ("as", "as", 110.0), ("great", "great", 110.0), ("as", "as", 111.2), ("ever”", "ever", 110.0)]]}],
     "source": {"text": "RANSOME · IN HENRY 1854 · P. 202", "atSec": lr(word("difference")), "x": 140, "y": 880, "untilSec": lr(word("it", 113.0) - 0.2)}}]  # fact-check 2 FIX 8
 chips(i2, 72, [("the most literal attempt", word("literal"), 140, 760, {}), ("in history", word("history"), 140, 860, {})], until=word("through", 116.0) - 0.15)
 chips(i2, 64, [("through someone else's eyes", word("through", 116.0), 140, 800, {})], until=word("and", 118.0) - 0.2)
@@ -317,7 +319,7 @@ p = shot(B(64, 65, 66, 67, 68), "P_funeral", "ArchivalScanCard", lambda r: dict(
     "highlights": hl(203, "The public funeral", r(word("public", 166.0))) + hl(203, "took place on Monday August 12", r(word("public", 166.0)))
                   + hl(203, "by upwards of forty thousand spectators", r(word("tens"))),
     "callout": {"atSec": r(word("public", 166.0)), "dim": 0.55},
-    "quote": "visited by upwards of forty thousand spectators", "quoteAtSec": r(word("tens")),
+    "quote": "The public funeral took place on Monday, August 12", "quoteAtSec": r(word("public", 166.0)),
     "notes": [{"text": "MANCHESTER · 12 AUGUST 1844", "atSec": r(word("couple")), "accent": True}]}),
     "band", ground=DESK, extra=["LOK-027"], transition={"dir": "up", "tone": "paper"})
 chips(p, 100, [("tens of thousands", word("tens"), CX, 820, ACC)], until=word("very") - 0.2)
@@ -328,7 +330,7 @@ chips(p, 100, [("as he asked", word("as", 174.5), CX, 820, ACC)], until=END(p))
 q = shot(B(69, 70, 71), "Q_waits", "KeywordPanel", {"panel": {"chips": []}, "labels": []}, "leak",
          ground={"kind": "art", "art": "abstract", "layout": "drift", "seed": 9, "soften": 0.4}, transition={"side": "right"})
 chips(q, 80, [("put away", word("put"), 1100, 380, {})], until=word("and", 180.0) - 0.2)
-chips(q, 120, [("And it waits.", word("waits"), 1000, 560, ACC)])
+chips(q, 120, [("And it waits.", word("waits"), 1000, 560, ACC)], until=183.78)  # gone before act 7's first frame
 
 # ---- sounds (Gate 3 sets the levels; house levels: hero ~15-17 dB under the voice in a pause, texture 21-29 dB under)
 audio = [{"id": "SFX-001", "atSec": 0.02, "volumeDb": -24.0}]
