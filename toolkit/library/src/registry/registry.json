@@ -4018,6 +4018,35 @@
    "use": "Best use: the rainbow as everyone knew it before it was counted (WCL-E01 act 5, a lifted card on 'Newton also gives us the rainbow we learn at school'). Limit: max 4 beats per episode (1 shot as a lifted card, up to 3 beats as a dimmed, lightly blurred ground under chips, never behind data or the spectrum strip); always tagged PAINTING · RUBENS · c. 1636 · BEFORE NEWTON. Not for: any claim about the number or order of a rainbow's colours.",
    "maxBeats": 4,
    "maxShare": null
+  },
+  "NAR-006": {
+   "id": "NAR-006",
+   "folder": "12_Narration",
+   "name": "WCL-E01_Act6_Narration",
+   "paths": [
+    "public/episodes/wcl-e01/06_opened_paced_149wpm_even.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: act 6 of WCL-E01 only. Limit: this act's narration, once. Not for: any other act, episode, trailer or Short without Sam's say.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-067": {
+   "id": "SRC-067",
+   "folder": "11_Sources",
+   "name": "Henry1854_pp198-203",
+   "paths": [
+    "public/assets/sources/henry1854_p198.jpg",
+    "public/assets/sources/henry1854_p199.jpg",
+    "public/assets/sources/henry1854_p200.jpg",
+    "public/assets/sources/henry1854_p201.jpg",
+    "public/assets/sources/henry1854_p202.jpg",
+    "public/assets/sources/henry1854_p203.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Ransome's own words, highlighted as said (WCL-E01 act 6; act 7 may call back p.202). Limit: max 40 beats per episode; highlights only on words the voice says or paraphrases; the phrenology passage (p.201-202, Mr Bally's 'organ of colour') is never highlighted or shown as an explanation. Not for: any claim the pages do not make.",
+   "maxBeats": 40,
+   "maxShare": null
   }
  }
 }
