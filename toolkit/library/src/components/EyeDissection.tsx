@@ -20,7 +20,7 @@ export type EyeDissectionProps = {
   cutAtSec?: number;
   openAtSec?: number;
   jellyTint?: { color: string; atSec: number; clearAtSec?: number }; // e.g. a blue tint that clears
-  parts?: { part: "coat" | "lining" | "jelly"; text: string; atSec: number }[];
+  parts?: { part: "coat" | "lining" | "jelly"; text: string; atSec: number; onFace?: boolean }[]; // onFace: the label sits under the eye with a leader up to the cut face (WCL-E01 act 6 Gate 3: beside it, it read as the optic nerve)
   words?: {
     text: string;
     atSec: number;
@@ -477,6 +477,18 @@ export const EyeDissection: React.FC<EyeDissectionProps> = ({
             jelly: [cutX + cutRx + 150, cy + 20],
           };
           const [x, y] = pos[p.part];
+          if (p.onFace) {
+            const o = reveal(frame, fps, p.atSec, 0.6);
+            return (
+              <g key={p.part} opacity={o}>
+                <line x1={cutX} y1={cy + cutRy + 40} x2={cutX} y2={cy + 150} stroke={t.colors.ink} strokeWidth={1.5} opacity={0.7} />
+                <circle cx={cutX} cy={cy + 150} r={4} fill={t.colors.ink} />
+                <text x={cutX} y={cy + cutRy + 80} fontFamily={t.fonts.mono} fontSize={28} letterSpacing={3} fill={t.colors.ink} textAnchor="middle">
+                  {p.text}
+                </text>
+              </g>
+            );
+          }
           return (
             <text
               key={p.part}

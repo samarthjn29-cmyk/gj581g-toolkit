@@ -33,8 +33,9 @@ for sh in act["beats"]:
             WIN[(sh["id"], "SRC-067")] = (a0, a1)
 out = []
 for r in rows:
-    bid, s, e = r[0], float(r[2]), float(r[3])
+    bid = r[0]
     sh = shot_of[bid]
+    s, e = next((a_, b_) for x_, a_, b_ in sh["beatTimes"] if x_ == bid)  # Gate 3 moved four cuts
     first = sh["beats"][0] == bid
     A = [x for x in sh["assets"] if (sh["id"], x) not in WIN or (WIN[(sh["id"], x)][0] < e - 0.15 and WIN[(sh["id"], x)][1] > s + 0.15)]
     pick = lambda pre: ", ".join(x for x in A if x.startswith(pre))
@@ -51,6 +52,7 @@ for r in rows:
     if first and sh["id"] in CHANGED:
         note = f"Gate 2 ({sh['id']}): {CHANGED[sh['id']]}. " + note
     nr = list(r)
+    nr[2], nr[3] = f"{s:.2f}", f"{e:.2f}"
     nr[8] = vis
     nr[9] = pick("TXT-")
     nr[10] = pick("MOT-")

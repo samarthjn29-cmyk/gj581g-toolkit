@@ -1,0 +1,152 @@
+{
+ "dur": 184.4,
+ "cues": [
+  {
+   "name": "1 the famous old man",
+   "file": "public/music/singularity_density_and_time.mp3",
+   "from": 20,
+   "at": 0.0,
+   "until": 21.9,
+   "fadeIn": 0.6,
+   "fadeOut": 1.0,
+   "lufs": -34,
+   "levels": [
+    [
+     0,
+     -26
+    ],
+    [
+     2.1,
+     -26
+    ],
+    [
+     2.9,
+     -34
+    ],
+    [
+     21.9,
+     -34
+    ]
+   ]
+  },
+  {
+   "name": "2 his death, the examination",
+   "file": "public/music/aether_density_and_time.mp3",
+   "from": 40,
+   "at": 21.0,
+   "until": 85.3,
+   "fadeIn": 0.6,
+   "fadeOut": 0.4,
+   "lufs": -53
+  },
+  {
+   "name": "3 the window, the guess",
+   "file": "public/music/caverns_density_and_time.mp3",
+   "from": 85,
+   "at": 84.93,
+   "until": 121.6,
+   "fadeIn": 0.6,
+   "fadeOut": 0.8,
+   "lufs": -33,
+   "levels": [
+    [
+     84.93,
+     -33
+    ],
+    [
+     106.3,
+     -33
+    ],
+    [
+     106.5,
+     -40
+    ],
+    [
+     107.4,
+     -40
+    ],
+    [
+     107.7,
+     -33
+    ],
+    [
+     110.4,
+     -33
+    ],
+    [
+     110.6,
+     -40
+    ],
+    [
+     111.9,
+     -40
+    ],
+    [
+     112.2,
+     -33
+    ],
+    [
+     121.6,
+     -33
+    ]
+   ]
+  },
+  {
+   "name": "4 the verdict, Brewster",
+   "file": "public/music/aether_density_and_time.mp3",
+   "from": 120,
+   "at": 121.37,
+   "until": 163.0,
+   "fadeIn": 0.6,
+   "fadeOut": 0.5,
+   "lufs": -53
+  },
+  {
+   "name": "5 the funeral, it waits",
+   "file": "public/music/singularity_density_and_time.mp3",
+   "from": 140,
+   "at": 162.67,
+   "until": 184.4,
+   "fadeIn": 0.8,
+   "fadeOut": 0.03,
+   "lufs": -35,
+   "levels": [
+    [
+     162.67,
+     -35
+    ],
+    [
+     181.5,
+     -35
+    ],
+    [
+     182.3,
+     -27
+    ],
+    [
+     184.4,
+     -27
+    ]
+   ]
+  }
+ ],
+ "quiet": [
+  [
+   138.2,
+   144.1,
+   -62,
+   0.3
+  ]
+ ],
+ "events": [],
+ "ids": {
+  "cues": [
+   "MUS-016",
+   "MUS-017",
+   "MUS-018",
+   "MUS-017",
+   "MUS-016"
+  ],
+  "events": []
+ }
+}

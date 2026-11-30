@@ -20,6 +20,12 @@ LEAD = 2.4
 VOICE_SEC = 179.644  # ffprobe of public/episodes/wcl-e01/06_opened_paced_149wpm_even.mp3 (NAR-006)
 ROWS = {r[0]: r for r in json.load(open(os.path.join(G1, "act6_rows.json")))}
 BEAT = {k: (float(r[2]), float(r[3])) for k, r in ROWS.items()}
+# Gate 3 picture pass (M3, M6): four cuts move later so the last chip of a shot is up at least 1 s (no word moves)
+MOVES = {"E01-A6-09": 21.80, "E01-A6-20": 50.10, "E01-A6-33": 85.45, "E01-A6-68": 176.60}
+for k_, v_ in MOVES.items():
+    nxt_ = f"E01-A6-{int(k_[-2:]) + 1:02d}"
+    BEAT[k_] = (BEAT[k_][0], v_)
+    BEAT[nxt_] = (v_, BEAT[nxt_][1])
 ACT_END = BEAT["E01-A6-71"][1]
 assert len(ROWS) == 71 and abs(ACT_END - 184.40) < 0.01
 WORDS = [(t.strip(".,;?!\"'").lower(), x + LEAD, y + LEAD) for t, x, y in json.load(open(os.path.join(G1, "06_opened_paced_words.json")))]
@@ -111,7 +117,7 @@ a0["assets"] = [x for x in a0["assets"] if x != "LOK-009"]
 a = shot(B(2, 3, 4), "A_manchester", "PageStage", lambda r: {
     "srcId": "SRC-009", "imgSize": [1920, 1280], "mode": "pan", "cols": [200, 1720], "width": 1980,
     "frames": [{"atSec": 0, "y": 560}, {"atSec": r(word("someone")) - 0.4, "y": 660}],
-    "veil": {"atSec": r(word("manchester", 6.5)) - 0.2, "opacity": 0.8},
+    "veil": {"atSec": r(word("manchester", 6.5)) - 0.2, "opacity": 1.0},  # Gate 3 M5: the 1794 plan is gone before 1844 lands (FIX 1)
     "source": "PLAN OF MANCHESTER · WILLIAM GREEN · 1794"},
     "slide", drop=("VIS-001", "MOT-001", "MOT-003", "TXT-011", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"])
 chips(a, 100, [("fifty years", word("50"), CR, 760, ACC)], until=word("someone") - 0.25)
@@ -137,7 +143,7 @@ chips(b, 64, [("where he first described", word("described"), CX, 660, {}), ("hi
 c1 = shot(B(10, 11), "C1_evening", "KeywordPanel", {"panel": {"chips": []}, "labels": []}, "leak",
           ground={"kind": "art", "art": "linocut", "scene": "candle", "prism": False, "seed": 7, "soften": 0.2}, transition={"side": "left"})
 chips(c1, 100, [("the twenty-sixth", word("26th"), 1150, 300, ACC)], until=word("one") - 0.2)
-chips(c1, 80, [("one last entry", word("last"), 1150, 300, {}), ("his weather diary", word("weather"), 1150, 420, {})], until=END(c1))
+chips(c1, 80, [("one last entry", word("last"), 1150, 300, {}), ("his weather diary", word("his", 25.3), 1150, 420, {})], until=END(c1))
 
 # ---- C2: Henry pp.198-199 as an open book on the dark desk (the candlelight carried over); the camera pushes into
 # his last word, then his death; the 1837 stroke account lower on p.199 is veiled from frame 0 (FIX 3)
@@ -148,12 +154,12 @@ c2 = shot(B(12, 13, 14, 15), "C2_last_line", "PageStage", lambda r: {
     "highlights": [dict(h, page=1) for h in hl(199, "little rain this", r(word("little")))] + [{"box": [1235, 672, 113, 59], "atSec": r(word("day", 27.5)), "page": 1}]
                   + [dict(h, page=1) for h in hl(199, "his housekeeper found him in a state of insensibility", r(word("found")))]
                   + [dict(h, page=1) for h in hl(199, "before medical attendance could be procured", r(word("dies")))],
-    "covers": [{"box": [30, 1508, 1330, 1296], "page": 1}],
+    "covers": [{"box": [30, 1508, 1330, 1296], "page": 1}], "coverColor": "#E4D6AC",  # Gate 3 M1: near solid, the page's own tone
     "source": "W. C. HENRY · 1854 · PP. 198-199"},
     "slide", drop=("VIS-001", "MOT-001", "MOT-003", "TXT-025", "TXT-011", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"])
 chips(c2, 100, [("the twenty-seventh", word("27th"), CR, 860, ACC)], until=word("found") - 0.2)
 chips(c2, 80, [("found collapsed", word("found"), CR, 880, {})], until=word("dies") - 0.2)
-chips(c2, 72, [("before a doctor can get there", word("before"), CR, 880, {})], until=END(c2))
+chips(c2, 72, [("before a doctor", word("before"), CR, 800, {}), ("can get there", word("can", 35.5), CR, 900, {})], until=END(c2))
 
 # ---- D: p.199 lower: Ransome's lines lift off the blurred page (PageStage lift); then what Dalton asked: act 3's
 # wish line (p.25) lands below them as a strip (a one-beat D2 page would break the 4 s rule)
@@ -161,14 +167,14 @@ d = shot(B(16, 17, 18), "D_ransome", "PageStage", lambda r: dict(HENRY(199), **{
     "mode": "lift", "cols": [30, 1360], "width": 1500, "frames": [{"atSec": 0, "y": 1420}],
     "lift": {"box": [52, 1324, 1306, 136], "atSec": r(word("surgeon")) - 0.7, "w": 1620, "at": [960, 380]},
     "highlights": hl(199, "Daltons medical attendant", r(word("surgeon"))) + hl(199, "Mr Joseph A Ransome", r(word("joseph"))),
-    "covers": [{"box": [30, 1508, 1330, 840]}],  # the 1837 stroke lines never read (FIX 3)
+    "covers": [{"box": [30, 1508, 1330, 840]}], "coverColor": "#E4D6AC",  # the 1837 stroke lines never read (FIX 3)
     "source": "W. C. HENRY · 1854 · P. 199"}),
     "lens", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002", "VIS-060", "SRC-007"], transition={"durSec": 0.7, "blur": 14})
 chips(d, 84, [("Joseph Ransome", word("joseph"), CR, 880, ACC)], until=word("all") - 0.45)
 chips(d, 72, [("all he can do", word("all"), CR, 880, {})], until=word("what", 42.5) - 0.3)
 d["overlay"]["stickers"] = [{"srcId": "SRC-007", "file": SRC + "henry1854_p25_wish_line.png", "size": [1850, 170], "at": [900, 700], "w": 1300,
                              "highlights": [{"box": [598, 102, 822, 54], "atSec": round(word("what", 42.5) - d["start"], 2)}],
-                             "atSec": round(word("now", 42.0) - d["start"] - 0.1, 2), "tilt": -1.0, "edge": 10, "untilSec": round(END(d) - 0.1, 2), "exit": "sink",
+                             "atSec": round(word("now", 42.0) - d["start"] - 0.1, 2), "tilt": -1.0, "edge": 10, "untilSec": round(END(d) - d["start"] - 0.1, 2), "exit": "sink",  # shot seconds (Gate 3 S3)
                              "tag": {"text": "W. C. HENRY · 1854 · P. 25", "align": "right"}}]  # the 'pale yellow' line of p.25 is never shown (FIX 4)
 chips(d, 100, [("what Dalton asked", word("what", 42.5), CR, 900, ACC)], until=END(d))
 
@@ -186,7 +192,7 @@ chips(e1, 80, [("the eyes, where they are", word("eyes", 48.5), CR, 880, {})], u
 # below the page's first four lines (Mr Bally's phrenology: FIX 6)
 PG202_LOW = [255, 1578, 1320, 1226]
 e2 = shot(B(21, 22), "E2_in_situ", "PageStage", lambda r: dict(HENRY(202), **{
-    "mode": "clip", "clip": {"box": [255, 504, 1335, 552], "w": 1560, "at": [960, 450], "tilt": -1.0, "atSec": 0.0},
+    "mode": "clip", "clip": {"box": [255, 504, 1335, 530], "w": 1560, "at": [960, 450], "tilt": -1.0, "atSec": 0.0},
     "highlights": hl(202, "The eyes in situ presented no peculiarity", 0.5) + hl(202, "I removed them", r(word("removes")))
                   + hl(202, "at my leisure", r(word("study"))),
     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"}),
@@ -204,14 +210,14 @@ f = shot(B(23, 24, 25, 26), "F_pellucid", "PageStage", lambda r: dict(HENRY(202)
     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"}),
     "lens", ground=INSET, drop=("VIS-001", "MOT-001", "MOT-003", "TXT-025", "LOK-027", "TEX-009"), extra=["LOK-029", "VIS-072", "MOT-002"], transition={"durSec": 0.7, "blur": 14})
 chips(f, 72, [("the first eye", word("first", 56.5), CR, 880, {})], until=word("the", 59.4) - 0.2)
-chips(f, 72, [("the clear liquid at the front", word("clear", 59.4), CR, 880, {})], until=word("perfectly") - 0.2)
+chips(f, 72, [("the clear liquid", word("clear", 59.4), CR, 800, {}), ("at the front", word("at", 60.0), CR, 900, {})], until=word("perfectly") - 0.2)
 chips(f, 100, [("pellucid = see-through", word("pellucid", 64.0), CR, 860, ACC)], until=END(f))
 
 # ---- F2: the jelly (EyeDissection, line art only; ILLUSTRATION)
 f2 = shot(B(27, 28, 29), "F2_jelly", "EyeDissection", lambda r: {
     "cutAtSec": 0.2, "openAtSec": r(word("vitreous") - 0.3),
     "jellyTint": {"color": BLUE, "atSec": r(word("suspected")), "clearAtSec": r(word("colourless"))},
-    "parts": [{"part": "jelly", "text": "VITREOUS HUMOUR", "atSec": r(word("vitreous"))}],
+    "parts": [{"part": "jelly", "text": "VITREOUS HUMOUR", "atSec": r(word("vitreous")), "onFace": True}],  # Gate 3 M4: on the jelly, not the nerve
     "tag": {"parts": [{"text": "ILLUSTRATION", "atSec": 0.3}, {"text": "DALTON'S GUESS · A BLUE VITREOUS", "atSec": r(word("suspected")), "untilSec": r(word("colourless"))}]}},  # FC #34
     "dive", ground=INSET, extra=["LOK-029"], transition={"focus": [620, 420], "r0": 40, "durSec": 0.85})
 chips(f2, 80, [("the one Dalton suspected", word("one", 70.5), 140, 820, {})], until=word("also", 72.0) - 0.2)
@@ -227,7 +233,7 @@ g = shot(B(30, 31, 32, 33), "G_lens", "PageStage", lambda r: dict(HENRY(202), **
     "iris", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"], hitSec=lambda r: r(word("no", 83.0)))
 chips(g, 80, [("a little yellowish", word("little", 76.0), CR, 880, {})], until=word("normal", 77.0) - 0.2)
 chips(g, 80, [("normal at Dalton's age", word("normal", 77.0), CR, 880, ACC)], until=word("most", 80.0) - 0.2)
-chips(g, 64, [("lenses yellow as they get older", word("lenses"), CR, 880, {})], until=word("no", 83.0) - 0.25)
+chips(g, 72, [("lenses yellow", word("lenses"), CR, 800, {}), ("as they get older", word("as", 81.5), CR, 900, {})], until=word("no", 83.0) - 0.25)
 chips(g, 160, [("No blue.", word("no", 83.0), CR, 760, ACC)], until=END(g))
 
 # ---- I1: the same page, lower: 'In the other eye ...' lifts off the blurred page (PageStage lift)
@@ -260,17 +266,17 @@ chips(i2, 80, [("scarlet", word("scarlet", 96.5), 140, 820, {"color": SCARLET}),
 chips(i2, 80, [("dull and dark", word("dull"), 140, 820, {})], until=word("make") - 0.2)
 chips(i2, 110, [("Make your guess.", word("make"), 140, 800, ACC)], until=word("doesn't", 106.0) - 0.15)
 chips(i2, 140, [("It doesn't.", word("doesn't", 106.0), 140, 780, ACC)], until=word("difference") - 0.1)
-i2["overlay"]["quotes"] = [{"size": 60, "untilSec": lr(word("it", 113.0) - 0.2), "lines": [
+i2["overlay"]["quotes"] = [{"size": 60, "untilSec": lr(114.0), "lines": [
     {"x": 140, "y": 760, "words": [{"text": t, "atSec": lr(word(w, aft))} for t, w, aft in [("“was", "was", 110.0), ("as", "as", 110.0), ("great", "great", 110.0), ("as", "as", 111.2), ("ever”", "ever", 110.0)]]}],
-    "source": {"text": "RANSOME · IN HENRY 1854 · P. 202", "atSec": lr(word("difference")), "x": 140, "y": 880, "untilSec": lr(word("it", 113.0) - 0.2)}}]  # fact-check 2 FIX 8
+    "source": {"text": "RANSOME · IN HENRY 1854 · P. 202", "atSec": lr(word("difference")), "x": 140, "y": 880, "untilSec": lr(114.0)}}]  # fact-check 2 FIX 8
 chips(i2, 72, [("the most literal attempt", word("literal"), 140, 760, {}), ("in history", word("history"), 140, 860, {})], until=word("through", 116.0) - 0.15)
 chips(i2, 64, [("through someone else's eyes", word("through", 116.0), 140, 800, {})], until=word("and", 118.0) - 0.2)
-chips(i2, 96, [("just as it always did", word("always"), 140, 800, ACC)], until=END(i2))
+chips(i2, 96, [("just as it always did", word("just", 119.0), 140, 800, ACC)], until=END(i2))
 
 # ---- K: the verdict (EyeDissection open, the jelly clear)
 k = shot(B(48, 49, 50), "K_wrong", "EyeDissection", lambda r: {
     "startSec": 0, "cutAtSec": -2, "openAtSec": -2,
-    "parts": [{"part": "jelly", "text": "CLEAR", "atSec": r(word("clear", 127.0))}],
+    "parts": [{"part": "jelly", "text": "CLEAR", "atSec": r(word("clear", 127.0)), "onFace": True}],
     "tag": {"parts": [{"text": "ILLUSTRATION", "atSec": 0.3}]}},
     "slide", ground=INSET, extra=["LOK-029"], hitSec=lambda r: r(word("wrong")))
 chips(k, 80, [("Dalton's theory", word("theory", 122.0), 140, 640, {})], until=word("not", 124.0) - 0.2)
@@ -287,11 +293,13 @@ n1 = shot(B(51, 52, 53, 54, 55, 56), "N_brewster_book", "PageStage", lambda r: d
     "highlights": [dict(h, page=0) for h in hl(202, "Sir David Brewster visited me", r(word("brewster"))) + hl(202, "as he agreed with me", r(word("they", 133.0)))]
                   + [dict(h, page=1) for h in hl(203, "vision arose from some deficient sensorial or perceptive", r(word("some", 138.0)))
                      + hl(203, "power rather than from any peculiarity in the eye itself", r(word("power")))],
-    "covers": [{"box": [255, 262, 1350, 246], "page": 0}],
+    "covers": [{"box": [255, 262, 1350, 246], "page": 0}], "coverColor": "#DFD1A9",  # Gate 3 M2
     "source": "RANSOME · IN W. C. HENRY · 1854 · PP. 202-203"}),
     "lens", ground=DESK, drop=("VIS-001", "MOT-001", "MOT-003", "TXT-025"), extra=["LOK-027", "VIS-072", "MOT-002"], transition={"durSec": 0.7, "blur": 14})
 chips(n1, 72, [("a Scottish scientist", word("scottish"), CR, 800, {}), ("who studied light", word("studied"), CR, 900, {})], until=word("they", 133.0) - 0.2)
 chips(n1, 100, [("They agree.", word("they", 133.0), CR, 880, ACC)], until=word("they", 136.0) - 0.3)
+chips(n1, 80, [("sensorial or perceptive", word("sensorial"), CR, 880, {})], until=word("rather") - 0.2)  # Gate 3 S6
+chips(n1, 80, [("the eye itself", word("the", 143.5), CR, 880, ACC)], until=END(n1))
 
 # ---- O: fine as a window; the open question at the optic nerve (FIX 9)
 PLATE = {"x": 680, "y": 130, "w": 1060, "h": 830, "tilt": 1.0}

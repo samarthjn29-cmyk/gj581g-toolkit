@@ -25,7 +25,13 @@ ROWS = {r[0]: r for r in REG if r}
 _cache = {}
 
 
+_MAN = json.load(open(os.path.join(LIB, "src", "registry", "registry.json")))["assets"]
+
+
 def paths(aid):
+    # the repo manifest first (the dump in scripts/data can be stale: LESSONS, 30 Nov 2026), then the dump
+    if aid in _MAN and _MAN[aid].get("paths"):
+        return [p for p in _MAN[aid]["paths"] if not p.startswith("src/")]
     r = ROWS.get(aid)
     return [p.strip() for p in (r[4] if r and len(r) > 4 else "").split(";") if p.strip()]
 

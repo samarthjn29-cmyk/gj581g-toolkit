@@ -6,7 +6,7 @@
  "runningHead": {
   "text": "6 · THE EYES ARE OPENED",
   "fromSec": 2.4,
-  "untilSec": 176.23
+  "untilSec": 176.6
  },
  "note": "Act 6 of WCL-E01 'The Man Who Saw Pink'. Gate 1 approved by Sam 30 Nov 2026. Built by gate2_act6/make_act6.py in the house style (LOK-033). Cues from 06_opened_paced_149wpm_even + 2.4 s slate.",
  "voice": {
@@ -101,7 +101,7 @@
   },
   {
    "id": "SFX-020",
-   "atSec": 21.39,
+   "atSec": 21.72,
    "volumeDb": -25.0,
    "file": "public/sfx/kit/whoosh/low_whoosh_v3.wav"
   },
@@ -120,7 +120,7 @@
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 25.58,
+   "atSec": 25.4,
    "volumeDb": -25.0
   },
   {
@@ -148,25 +148,31 @@
    "volumeDb": -25.0
   },
   {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 35.76,
+   "volumeDb": -25.0
+  },
+  {
    "id": "SFX-006",
    "atSec": 37.21,
    "volumeDb": -22.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 39.76,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 41.58,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 42.72,
    "volumeDb": -25.0
   },
@@ -178,37 +184,37 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 46.22,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 48.76,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 49.78,
+   "atSec": 50.02,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 50.6,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 52.5,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 54.1,
    "volumeDb": -25.0
   },
@@ -219,19 +225,25 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 57.02,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 59.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 60.08,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 64.1,
    "volumeDb": -25.0
   },
@@ -243,13 +255,13 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 70.68,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 72.28,
    "volumeDb": -25.0
   },
@@ -261,20 +273,26 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 76.42,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 78.02,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 81.04,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 81.68,
    "volumeDb": -25.0
   },
   {
@@ -290,7 +308,7 @@
   },
   {
    "id": "SFX-006",
-   "atSec": 84.85,
+   "atSec": 85.37,
    "volumeDb": -22.0
   },
   {
@@ -368,7 +386,7 @@
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 119.98,
+   "atSec": 119.28,
    "volumeDb": -25.0
   },
   {
@@ -425,6 +443,18 @@
    "volumeDb": -25.0
   },
   {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 139.2,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 143.68,
+   "volumeDb": -25.0
+  },
+  {
    "id": "SFX-024",
    "atSec": 145.11,
    "volumeDb": -22.0,
@@ -432,37 +462,37 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 147.58,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 151.1,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 151.94,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 156.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 158.34,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 159.76,
    "volumeDb": -25.0
   },
@@ -474,37 +504,37 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 168.18,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 171.7,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 174.98,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-020",
-   "atSec": 176.15,
+   "atSec": 176.52,
    "volumeDb": -25.0,
    "file": "public/sfx/kit/whoosh/low_whoosh_v2.wav"
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 178.78,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 181.08,
    "volumeDb": -25.0
   }
@@ -616,7 +646,7 @@
     ],
     "veil": {
      "atSec": 4.34,
-     "opacity": 0.8
+     "opacity": 1.0
     },
     "source": "PLAN OF MANCHESTER · WILLIAM GREEN · 1794"
    },
@@ -707,7 +737,7 @@
     "E01-A6-09"
    ],
    "start": 9.43,
-   "end": 21.47,
+   "end": 21.8,
    "component": "ArchivalScanCard",
    "assets": [
     "VIS-001",
@@ -774,7 +804,7 @@
     [
      "E01-A6-09",
      19.36,
-     21.47
+     21.8
     ]
    ],
    "transitionIn": "tear",
@@ -858,7 +888,7 @@
         "y": 760
        }
       ],
-      "untilSec": 11.59,
+      "untilSec": 11.92,
       "exitSec": 0.25
      }
     ],
@@ -892,7 +922,7 @@
     "E01-A6-10",
     "E01-A6-11"
    ],
-   "start": 21.47,
+   "start": 21.8,
    "end": 26.63,
    "component": "KeywordPanel",
    "assets": [
@@ -918,7 +948,7 @@
    "beatTimes": [
     [
      "E01-A6-10",
-     21.47,
+     21.8,
      23.88
     ],
     [
@@ -946,13 +976,13 @@
       "chips": [
        {
         "text": "the twenty-sixth",
-        "atSec": 1.53,
+        "atSec": 1.2,
         "x": 1150,
         "y": 300,
         "accent": true
        }
       ],
-      "untilSec": 2.57,
+      "untilSec": 2.24,
       "exitSec": 0.25
      },
      {
@@ -960,18 +990,18 @@
       "chips": [
        {
         "text": "one last entry",
-        "atSec": 3.09,
+        "atSec": 2.76,
         "x": 1150,
         "y": 300
        },
        {
         "text": "his weather diary",
-        "atSec": 4.11,
+        "atSec": 3.6,
         "x": 1150,
         "y": 420
        }
       ],
-      "untilSec": 4.71,
+      "untilSec": 4.38,
       "exitSec": 0.25
      }
     ]
@@ -1103,6 +1133,7 @@
       "page": 1
      }
     ],
+    "coverColor": "#E4D6AC",
     "source": "W. C. HENRY · 1854 · PP. 198-199"
    },
    "beatTimes": [
@@ -1158,13 +1189,19 @@
       "exitSec": 0.25
      },
      {
-      "size": 40,
+      "size": 72,
       "chips": [
        {
-        "text": "before a doctor can get there",
+        "text": "before a doctor",
         "atSec": 8.41,
         "x": 1150,
-        "y": 880
+        "y": 800
+       },
+       {
+        "text": "can get there",
+        "atSec": 9.13,
+        "x": 1150,
+        "y": 900
        }
       ],
       "untilSec": 10.21,
@@ -1265,6 +1302,7 @@
       ]
      }
     ],
+    "coverColor": "#E4D6AC",
     "source": "W. C. HENRY · 1854 · P. 199"
    },
    "beatTimes": [
@@ -1360,7 +1398,7 @@
       "atSec": 4.75,
       "tilt": -1.0,
       "edge": 10,
-      "untilSec": 43.85,
+      "untilSec": 6.56,
       "exit": "sink",
       "tag": {
        "text": "W. C. HENRY · 1854 · P. 25",
@@ -1377,7 +1415,7 @@
     "E01-A6-20"
    ],
    "start": 44.4,
-   "end": 49.86,
+   "end": 50.1,
    "component": "PageStage",
    "assets": [
     "TXT-009",
@@ -1442,7 +1480,7 @@
     [
      "E01-A6-20",
      47.69,
-     49.86
+     50.1
     ]
    ],
    "transitionIn": "pageturn",
@@ -1482,7 +1520,7 @@
         "y": 880
        }
       ],
-      "untilSec": 5.01,
+      "untilSec": 5.25,
       "exitSec": 0.25
      }
     ]
@@ -1494,7 +1532,7 @@
     "E01-A6-21",
     "E01-A6-22"
    ],
-   "start": 49.86,
+   "start": 50.1,
    "end": 55.77,
    "component": "PageStage",
    "assets": [
@@ -1526,7 +1564,7 @@
       255,
       504,
       1335,
-      552
+      530
      ],
      "w": 1560,
      "at": [
@@ -1553,7 +1591,7 @@
        377,
        58
       ],
-      "atSec": 2.64
+      "atSec": 2.4
      },
      {
       "box": [
@@ -1562,7 +1600,7 @@
        48,
        58
       ],
-      "atSec": 3.82
+      "atSec": 3.58
      },
      {
       "box": [
@@ -1571,7 +1609,7 @@
        237,
        60
       ],
-      "atSec": 3.82
+      "atSec": 3.58
      }
     ],
     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"
@@ -1579,7 +1617,7 @@
    "beatTimes": [
     [
      "E01-A6-21",
-     49.86,
+     50.1,
      53.3
     ],
     [
@@ -1603,13 +1641,13 @@
       "chips": [
        {
         "text": "they look normal",
-        "atSec": 0.74,
+        "atSec": 0.5,
         "x": 1150,
         "y": 900,
         "accent": true
        }
       ],
-      "untilSec": 2.06,
+      "untilSec": 1.82,
       "exitSec": 0.25
      },
      {
@@ -1617,12 +1655,12 @@
       "chips": [
        {
         "text": "removes them",
-        "atSec": 2.64,
+        "atSec": 2.4,
         "x": 1150,
         "y": 900
        }
       ],
-      "untilSec": 3.62,
+      "untilSec": 3.38,
       "exitSec": 0.25
      },
      {
@@ -1630,12 +1668,12 @@
       "chips": [
        {
         "text": "more carefully later",
-        "atSec": 4.24,
+        "atSec": 4.0,
         "x": 1150,
         "y": 900
        }
       ],
-      "untilSec": 5.46,
+      "untilSec": 5.22,
       "exitSec": 0.25
      }
     ]
@@ -1770,13 +1808,19 @@
       "exitSec": 0.25
      },
      {
-      "size": 40,
+      "size": 70,
       "chips": [
        {
-        "text": "the clear liquid at the front",
+        "text": "the clear liquid",
         "atSec": 3.79,
         "x": 1150,
-        "y": 880
+        "y": 800
+       },
+       {
+        "text": "at the front",
+        "atSec": 4.31,
+        "x": 1150,
+        "y": 900
        }
       ],
       "untilSec": 5.61,
@@ -1837,7 +1881,8 @@
      {
       "part": "jelly",
       "text": "VITREOUS HUMOUR",
-      "atSec": 1.87
+      "atSec": 1.87,
+      "onFace": true
      }
     ],
     "tag": {
@@ -1925,7 +1970,7 @@
     "E01-A6-33"
    ],
    "start": 74.63,
-   "end": 84.93,
+   "end": 85.45,
    "component": "PageStage",
    "assets": [
     "TXT-009",
@@ -2022,7 +2067,7 @@
     [
      "E01-A6-33",
      82.16,
-     84.93
+     85.45
     ]
    ],
    "transitionIn": "iris",
@@ -2057,13 +2102,19 @@
       "exitSec": 0.25
      },
      {
-      "size": 37,
+      "size": 66,
       "chips": [
        {
-        "text": "lenses yellow as they get older",
+        "text": "lenses yellow",
         "atSec": 6.41,
         "x": 1150,
-        "y": 880
+        "y": 800
+       },
+       {
+        "text": "as they get older",
+        "atSec": 7.05,
+        "x": 1150,
+        "y": 900
        }
       ],
       "untilSec": 8.94,
@@ -2080,7 +2131,7 @@
         "accent": true
        }
       ],
-      "untilSec": 9.85,
+      "untilSec": 10.37,
       "exitSec": 0.25
      }
     ]
@@ -2092,7 +2143,7 @@
     "E01-A6-34",
     "E01-A6-35"
    ],
-   "start": 84.93,
+   "start": 85.45,
    "end": 91.19,
    "component": "PageStage",
    "assets": [
@@ -2136,7 +2187,7 @@
       1232,
       74
      ],
-     "atSec": 2.23,
+     "atSec": 1.71,
      "w": 1640,
      "at": [
       960,
@@ -2151,7 +2202,7 @@
        369,
        61
       ],
-      "atSec": 2.83
+      "atSec": 2.31
      },
      {
       "box": [
@@ -2160,7 +2211,7 @@
        726,
        61
       ],
-      "atSec": 4.51
+      "atSec": 3.99
      }
     ],
     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"
@@ -2168,7 +2219,7 @@
    "beatTimes": [
     [
      "E01-A6-34",
-     84.93,
+     85.45,
      88.0
     ],
     [
@@ -2189,13 +2240,13 @@
       "chips": [
        {
         "text": "something stranger",
-        "atSec": 1.91,
+        "atSec": 1.39,
         "x": 1150,
         "y": 860,
         "accent": true
        }
       ],
-      "untilSec": 4.15,
+      "untilSec": 3.63,
       "exitSec": 0.25
      },
      {
@@ -2203,12 +2254,12 @@
       "chips": [
        {
         "text": "cuts away the back",
-        "atSec": 4.51,
+        "atSec": 3.99,
         "x": 1150,
         "y": 880
        }
       ],
-      "untilSec": 5.81,
+      "untilSec": 5.29,
       "exitSec": 0.25
      }
     ]
@@ -2514,7 +2565,7 @@
       "chips": [
        {
         "text": "just as it always did",
-        "atSec": 28.79,
+        "atSec": 28.09,
         "x": 140,
         "y": 800,
         "accent": true
@@ -2527,7 +2578,7 @@
     "quotes": [
      {
       "size": 60,
-      "untilSec": 21.93,
+      "untilSec": 22.81,
       "lines": [
        {
         "x": 140,
@@ -2561,7 +2612,7 @@
        "atSec": 17.03,
        "x": 140,
        "y": 880,
-       "untilSec": 21.93
+       "untilSec": 22.81
       }
      }
     ]
@@ -2601,7 +2652,8 @@
      {
       "part": "jelly",
       "text": "CLEAR",
-      "atSec": 6.29
+      "atSec": 6.29,
+      "onFace": true
      }
     ],
     "tag": {
@@ -2805,6 +2857,7 @@
       "page": 0
      }
     ],
+    "coverColor": "#DFD1A9",
     "source": "RANSOME · IN W. C. HENRY · 1854 · PP. 202-203"
    },
    "beatTimes": [
@@ -2885,6 +2938,33 @@
        }
       ],
       "untilSec": 7.31,
+      "exitSec": 0.25
+     },
+     {
+      "size": 50,
+      "chips": [
+       {
+        "text": "sensorial or perceptive",
+        "atSec": 10.49,
+        "x": 1150,
+        "y": 880
+       }
+      ],
+      "untilSec": 12.43,
+      "exitSec": 0.25
+     },
+     {
+      "size": 79,
+      "chips": [
+       {
+        "text": "the eye itself",
+        "atSec": 14.97,
+        "x": 1150,
+        "y": 880,
+        "accent": true
+       }
+      ],
+      "untilSec": 16.03,
       "exitSec": 0.25
      }
     ]
@@ -3149,7 +3229,7 @@
     "E01-A6-68"
    ],
    "start": 162.67,
-   "end": 176.23,
+   "end": 176.6,
    "component": "PageStage",
    "assets": [
     "TXT-009",
@@ -3247,7 +3327,7 @@
     [
      "E01-A6-68",
      174.08,
-     176.23
+     176.6
     ]
    ],
    "transitionIn": "band",
@@ -3302,7 +3382,7 @@
         "accent": true
        }
       ],
-      "untilSec": 13.11,
+      "untilSec": 13.48,
       "exitSec": 0.25
      }
     ]
@@ -3315,7 +3395,7 @@
     "E01-A6-70",
     "E01-A6-71"
    ],
-   "start": 176.23,
+   "start": 176.6,
    "end": 184.4,
    "component": "KeywordPanel",
    "assets": [
@@ -3339,7 +3419,7 @@
    "beatTimes": [
     [
      "E01-A6-69",
-     176.23,
+     176.6,
      178.96
     ],
     [
@@ -3371,12 +3451,12 @@
       "chips": [
        {
         "text": "put away",
-        "atSec": 2.55,
+        "atSec": 2.18,
         "x": 1100,
         "y": 380
        }
       ],
-      "untilSec": 3.87,
+      "untilSec": 3.5,
       "exitSec": 0.25
      },
      {
@@ -3384,13 +3464,13 @@
       "chips": [
        {
         "text": "And it waits.",
-        "atSec": 4.85,
+        "atSec": 4.48,
         "x": 1000,
         "y": 560,
         "accent": true
        }
       ],
-      "untilSec": 7.55,
+      "untilSec": 7.18,
       "exitSec": 0.25
      }
     ]

@@ -31,6 +31,7 @@ export type PageStageProps = {
   lift?: { box: Rect; atSec: number; w?: number; at?: readonly [number, number] }; // lift: region that lifts off
   book?: { file2: string; pushes?: { page: 0 | 1; atSec: number; y: number; scale?: number }[] }; // book: the right-hand page and the camera pushes (each eases on from the last)
   covers?: { box: Rect; page?: number }[]; // page areas veiled from frame 0 (lines that must never read: fact-check)
+  coverColor?: string; // the page's own paper tone (default the theme panel); the veil is near solid (0.96) with a soft edge (Gate 3: 0.82 cream let the lines read)
   veil?: { atSec: number; opacity?: number }; // the whole page darkens from atSec (pan), e.g. so a later date never reads as the page's own
   dark?: boolean; // the page area on a dark desk (book) or a dark veil (pan)
   source: string;
@@ -81,7 +82,7 @@ export const PageStage: React.FC<PageStageProps> = (P) => {
       <div style={{ position: "absolute", left: ox, top: oy, width: imgSize[0] * k, height: imgSize[1] * k, boxShadow: "0 18px 50px rgba(0,0,0,0.25)" }}>
         <Img src={src} style={{ width: "100%", height: "100%", maxWidth: "none", filter: "contrast(1.04)" }} />
       </div>
-      {(P.covers ?? []).filter((c) => (c.page ?? 0) === 0).map((c, i) => <div key={`c${i}`} style={{ position: "absolute", left: ox + c.box[0] * k, top: oy + c.box[1] * k, width: c.box[2] * k, height: c.box[3] * k, background: t.colors.dimMask }} />)}
+      {(P.covers ?? []).filter((c) => (c.page ?? 0) === 0).map((c, i) => <div key={`c${i}`} style={{ position: "absolute", left: ox + c.box[0] * k, top: oy + c.box[1] * k, width: c.box[2] * k, height: c.box[3] * k, background: P.coverColor ?? t.colors.panel, opacity: 0.96, boxShadow: `0 0 ${16 * k}px ${10 * k}px ${P.coverColor ?? t.colors.panel}` }} />)}
       {!blur ? highlights.filter((h) => (h.page ?? 0) === 0).map((h, i) => <Marker key={i} h={h} k={k} ox={ox} oy={oy} color={mark} />) : null}
     </div>
   );
@@ -196,7 +197,7 @@ export const PageStage: React.FC<PageStageProps> = (P) => {
         {[0, 1].map((i) => (
           <div key={i} style={{ position: "absolute", left: left + i * pw, top, width: pw, height: ph, overflow: "hidden" }}>
             <Img src={i === 0 ? src : src2} style={{ width: "100%", height: "100%", maxWidth: "none" }} />
-            {(P.covers ?? []).filter((c) => (c.page ?? 0) === i).map((c, j) => <div key={`c${j}`} style={{ position: "absolute", left: c.box[0] * bk, top: c.box[1] * bk, width: c.box[2] * bk, height: c.box[3] * bk, background: t.colors.dimMask }} />)}
+            {(P.covers ?? []).filter((c) => (c.page ?? 0) === i).map((c, j) => <div key={`c${j}`} style={{ position: "absolute", left: c.box[0] * bk, top: c.box[1] * bk, width: c.box[2] * bk, height: c.box[3] * bk, background: P.coverColor ?? t.colors.panel, opacity: 0.96, boxShadow: `0 0 ${16 * bk}px ${10 * bk}px ${P.coverColor ?? t.colors.panel}` }} />)}
             {highlights.filter((h) => (h.page ?? 0) === i).map((h, j) => <Marker key={j} h={h} k={bk} ox={0} oy={0} color={mark} />)}
             <div style={{ position: "absolute", inset: 0, background: i === 0 ? "linear-gradient(90deg, rgba(0,0,0,0) 78%, rgba(0,0,0,0.28) 100%)" : "linear-gradient(90deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0) 20%)" }} />
           </div>

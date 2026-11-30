@@ -283,7 +283,7 @@ export const EyeDiagram: React.FC<EyeDiagramProps> = ({
                 const pq = reveal(frame, fps, question.atSec, 0.9);
                 const qd = question.dimAtSec !== undefined ? 1 - 0.6 * reveal(frame, fps, question.dimAtSec, 0.9) : 1;
                 return (
-                  <text x={nx + 8.2 * mm} y={ny + 3.6 * mm - (1 - pq) * 30} fontFamily={t.fonts.serif} fontSize={150} fill={P.accent} opacity={pq * qd} textAnchor="middle">
+                  <text x={nx + 6.6 * mm} y={ny + 3.6 * mm - (1 - pq) * 30} fontFamily={t.fonts.serif} fontSize={150} fill={P.accent} opacity={pq * qd} textAnchor="middle">
                     ?
                   </text>
                 );

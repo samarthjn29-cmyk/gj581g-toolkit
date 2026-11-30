@@ -65,14 +65,14 @@ export type Beat = {
 // same file twice within 10 s).
 export type Cue = { id: string; atSec: number; volumeDb?: number; fadeInSec?: number; fadeOutSec?: number; endSec?: number; file?: string };
 // finish: LOK-030 CinematicFinish over the whole act. motionBlur: LOK-031 on the moving transitions (slide, push,
-// match) for their first 0.8 s only, 6 samples at a 180-degree shutter (render cost stays inside those frames).
+// match) for their first 0.8 s only, 12 samples (6 until 30 Nov 2026: ghost copies showed at act 6 Gate 3) at a 180-degree shutter (render cost stays inside those frames).
 export type EpisodeProps = { episodeId: string; themeId: string; beats: Beat[]; voice?: Cue; audio?: Cue[]; note?: string; runningHead?: { text: string; fromSec?: number; untilSec?: number }; finish?: FinishSpec | false; motionBlur?: boolean; previewMode?: boolean };
 
 const MOVING = new Set(["slide", "push", "match", "canvas", "photocard"]);
 const BlurWindow: React.FC<{ frames: number; children: React.ReactNode }> = ({ frames, children }) => {
   useAsset("LOK-031");
   const frame = useCurrentFrame();
-  return frame < frames ? <CameraMotionBlur shutterAngle={180} samples={6}>{children}</CameraMotionBlur> : <>{children}</>;
+  return frame < frames ? <CameraMotionBlur shutterAngle={180} samples={12}>{children}</CameraMotionBlur> : <>{children}</>;
 };
 
 const Sound: React.FC<{ cue: Cue }> = ({ cue }) => {
