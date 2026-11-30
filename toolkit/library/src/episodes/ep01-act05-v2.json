@@ -169,19 +169,31 @@
    "volumeDb": -21.0
   },
   {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 86.4,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 88.12,
+   "volumeDb": -25.0
+  },
+  {
    "id": "SFX-001",
    "atSec": 94.58,
    "volumeDb": -24.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 96.97,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 101.68,
    "volumeDb": -25.0
   },
@@ -194,12 +206,12 @@
   {
    "id": "SFX-016",
    "file": "public/sfx/kit/tactile/paper_move.wav",
-   "atSec": 105.26,
+   "atSec": 104.26,
    "volumeDb": -26.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 108.69,
    "volumeDb": -25.0
   },
@@ -210,7 +222,7 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 118.94,
    "volumeDb": -25.0
   },
@@ -221,7 +233,7 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 127.92,
    "volumeDb": -25.0
   },
@@ -232,37 +244,37 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 132.1,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 134.09,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 140.84,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 142.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 149.67,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 162.8,
    "volumeDb": -25.0
   }
@@ -921,7 +933,9 @@
         "speed": 680,
         "count": 6
        }
-      ]
+      ],
+      "stroke": "#2B2522",
+      "strokeWidth": 2
      },
      {
       "path": [
@@ -955,7 +969,9 @@
         "count": 6
        }
       ],
-      "seed": 5
+      "seed": 5,
+      "stroke": "#2B2522",
+      "strokeWidth": 2
      }
     ],
     "stickers": [],
@@ -980,7 +996,7 @@
        {
         "text": "many kinds of ray",
         "atSec": 6.37,
-        "x": 1100,
+        "x": 1040,
         "y": 150
        }
       ],
@@ -1184,7 +1200,7 @@
     ],
     "chips": [
      {
-      "size": 84,
+      "size": 72,
       "chips": [
        {
         "text": "a kind of push",
@@ -1514,7 +1530,7 @@
         "y": 900
        }
       ],
-      "untilSec": 8.68,
+      "untilSec": 8.58,
       "exitSec": 0.25
      }
     ]
@@ -1798,13 +1814,13 @@
    "overlay": {
     "chips": [
      {
-      "size": 110,
+      "size": 100,
       "chips": [
        {
         "text": "the candle",
         "atSec": 1.87,
-        "x": 1100,
-        "y": 720,
+        "x": 1200,
+        "y": 180,
         "accent": true
        }
       ],
@@ -1839,7 +1855,9 @@
     "TRN-001",
     "SFX-001",
     "LOK-033",
-    "TRN-022"
+    "TRN-022",
+    "TXT-024",
+    "SFX-026"
    ],
    "props": {
     "worlds": [
@@ -1873,10 +1891,10 @@
        769
       ],
       "at": [
-       1340,
-       400
+       1500,
+       320
       ],
-      "w": 520,
+      "w": 440,
       "atSec": -1
      }
     ],
@@ -1942,13 +1960,7 @@
           700,
           1.0
          ]
-        ],
-        "mark": {
-         "fromNm": 400,
-         "toNm": 470,
-         "text": "FAR LESS BLUE",
-         "atSec": 2.8
-        }
+        ]
        },
        {
         "x": 140,
@@ -2052,6 +2064,30 @@
     ],
     "r0": 40,
     "durSec": 0.85
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "much yellower",
+        "atSec": 0.8,
+        "x": 760,
+        "y": 130
+       },
+       {
+        "text": "far less blue",
+        "atSec": 2.52,
+        "x": 760,
+        "y": 250,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.7,
+      "exitSec": 0.25
+     }
+    ]
    }
   },
   {
@@ -2198,7 +2234,7 @@
         "text": "Dalton's eyes don't.",
         "atSec": 7.0,
         "x": 140,
-        "y": 880,
+        "y": 100,
         "accent": true
        }
       ],
@@ -2347,7 +2383,7 @@
         "text": "into seven",
         "atSec": 5.08,
         "x": 210,
-        "y": 230,
+        "y": 255,
         "accent": true
        }
       ],
@@ -2368,7 +2404,7 @@
        590
       ],
       "w": 1040,
-      "atSec": 1.65,
+      "atSec": 0.65,
       "tilt": 1.5,
       "untilSec": 3.95,
       "exit": "sink",
@@ -2484,12 +2520,12 @@
    "overlay": {
     "chips": [
      {
-      "size": 96,
+      "size": 88,
       "chips": [
        {
         "text": "a musical scale",
         "atSec": 3.89,
-        "x": 1110,
+        "x": 1080,
         "y": 640,
         "accent": true
        }
@@ -2656,7 +2692,7 @@
         "color": "#4B3A9E"
        }
       ],
-      "untilSec": 9.89,
+      "untilSec": 9.74,
       "exitSec": 0.25
      }
     ]
@@ -2814,56 +2850,56 @@
    "overlay": {
     "chips": [
      {
-      "size": 72,
+      "size": 66,
       "chips": [
        {
         "text": "matters for Dalton",
         "atSec": 1.61,
-        "x": 1080,
-        "y": 640
+        "x": 1060,
+        "y": 670
        }
       ],
       "untilSec": 3.11,
       "exitSec": 0.25
      },
      {
-      "size": 72,
+      "size": 66,
       "chips": [
        {
         "text": "he knows this science",
         "atSec": 3.6,
-        "x": 1080,
-        "y": 640
+        "x": 1060,
+        "y": 670
        }
       ],
       "untilSec": 5.36,
       "exitSec": 0.25
      },
      {
-      "size": 72,
+      "size": 66,
       "chips": [
        {
         "text": "on Newton's terms",
         "atSec": 10.35,
-        "x": 1080,
-        "y": 640
+        "x": 1060,
+        "y": 670
        }
       ],
       "untilSec": 11.91,
       "exitSec": 0.25
      },
      {
-      "size": 88,
+      "size": 80,
       "chips": [
        {
         "text": "makes good sense",
         "atSec": 12.07,
-        "x": 1080,
-        "y": 640,
+        "x": 1060,
+        "y": 670,
         "accent": true
        }
       ],
-      "untilSec": 13.41,
+      "untilSec": 13.26,
       "exitSec": 0.25
      }
     ]

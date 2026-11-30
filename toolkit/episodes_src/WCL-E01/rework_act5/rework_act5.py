@@ -107,12 +107,14 @@ add(B[SD], "VIS-063")
 rays = B[SD]["overlay"]["rays"]
 rays[0]["path"] = [[-40, 40], [640, 500]]
 rays[1]["path"] = [[880, 540], [1980, 470]]
-chips(SD, 80, [("many kinds of ray", word("many", 38.0), 1100, 150, {})], until=40.3)
+for r in rays:  # Gate 3 picture pass: white dots vanish on the cream screenprint; an ink edge makes them read
+    r.update(stroke="#2B2522", strokeWidth=2)
+chips(SD, 80, [("many kinds of ray", word("many", 38.0), 1040, 150, {})], until=40.3)
 chips(SD, 110, [("isn't pink", word("isn't", 41.5), 1100, 760, ACC)], until=42.95)
 
 # ---- E: the push and the person
 B[SE]["props"]["labels"] = [l for l in B[SE]["props"]["labels"] if l["text"] != "A KIND OF PUSH"]
-chips(SE, 84, [("a kind of push", word("kind", 44.5), 140, 380, ACC)], until=46.4)
+chips(SE, 72, [("a kind of push", word("kind", 44.5), 140, 380, ACC)], until=46.4)
 chips(SE, 72, [("whoever is looking", word("whoever", 48.0), 140, 380, {})], until=49.95)
 
 # ---- F: opens on the abstract brush rise (VIS-064, 4 s), then lifts onto the paper desk (the Opticks title blur goes)
@@ -123,7 +125,7 @@ B[SF]["transition"]["tone"] = "paper"
 
 # ---- G: sending back
 chips(SG, 96, [("sending back", word("sending", 70.0), 1110, 900, ACC)], until=72.05)
-chips(SG, 72, [("more than others", word("more", 72.0), 1110, 900, {})], until=73.15)
+chips(SG, 72, [("more than others", word("more", 72.0), 1110, 900, {})], until=73.05)
 
 # ---- H ends earlier so the linocut card has its 3 s; I0: the linocut candle (VIS-068) on "That also explains the candle."
 H_END = 82.4
@@ -139,7 +141,7 @@ i0 = {"id": "I0_candle_print", "beats": [i["beats"][0]], "start": H_END, "end": 
       "ground": {"kind": "art", "art": "linocut", "scene": "candle", "seed": 11, "soften": 0.2}}
 a["beats"].insert(a["beats"].index(i), i0)
 B[i0["id"]] = i0
-chips("I0_candle_print", 110, [("the candle", word("the", 84.0), 1100, 720, ACC)], until=I_START - 0.45)
+chips("I0_candle_print", 100, [("the candle", word("the", 84.0), 1200, 180, ACC)], until=I_START - 0.45)
 d = I_START - i["start"]
 i["start"] = I_START
 i["beats"] = i["beats"][1:]  # beat 33 ("That also explains the candle.") is I0's; beat 34 starts on "Candlelight"
@@ -155,8 +157,8 @@ w = p["worlds"][0]
 w["atSec"] = 0
 for k in ("change", "sec"):
     w.pop(k, None)
-p["carry"][0]["at"] = [1340, 400]
-p["carry"][0]["w"] = 520
+p["carry"][0]["at"] = [1500, 320]  # clear of the flame's sway (Gate 3 picture pass)
+p["carry"][0]["w"] = 440
 p["carry"][0].pop("moves", None)
 for l in p["labels"]:
     l["atSec"] = round(max(0.3, l["atSec"] - d), 2)
@@ -164,12 +166,12 @@ for r in p["overlay"]["spectrum"]["rows"]:
     for k in ("atSec", "labelAtSec"):
         if k in r:
             r[k] = round(max(0.3, r[k] - d), 2)
-    if "mark" in r:
-        r["mark"]["atSec"] = round(r["mark"]["atSec"] - d, 2)
+    r.pop("mark", None)  # theme ink is dark on LOK-033: the mark vanished on the candle frame (Gate 3 picture pass); spoken chips below
+chips(SI, 72, [("much yellower", word("much", 86.0), 760, 130, {}), ("far less blue", word("far", 87.5), 760, 250, ACC)], until=90.3)
 
 # ---- J: the turn of the act: most people, then the punch on Dalton
 chips(SJ, 72, [("hardly matters", word("hardly", 96.0), 140, 900, {})], until=99.3)
-chips(SJ, 120, [("Dalton's eyes don't.", word("dalton's", 101.0), 140, 880, ACC)], until=103.15)
+chips(SJ, 120, [("Dalton's eyes don't.", word("dalton's", 101.0), 140, 100, ACC)], until=103.15)
 
 # ---- K: the prism opens the strip (TRN-019, 1 per act); the Rubens rainbow as a lifted card, then the seven divisions
 k = B[SK]
@@ -178,28 +180,28 @@ k["transition"] = {"y": 540, "splitX": 760}
 k["assets"] = [x for x in k["assets"] if x != "TRN-012"]
 add(k, "TRN-019", "SRC-066", "VIS-060", "SFX-016")
 k["props"]["divisions"]["drawAtSec"] = round(word("splits", 107.0) - k["start"], 2)
-t_card = word("rainbow", 105.0) - k["start"] - 0.2
+t_card = word("newton", 103.6) - k["start"]  # on "Newton", so the prism opens onto the painting (Gate 3 picture pass)
 k["overlay"]["stickers"] = [{"srcId": "SRC-066", "file": "public/assets/sources/rubens_rainbow_landscape_1636.jpg", "size": [1361, 770],
                              "at": [1150, 590], "w": 1040, "atSec": round(t_card, 2), "tilt": 1.5, "untilSec": round(word("splits", 107.0) - k["start"] - 0.05, 2), "exit": "sink",
                              "tag": {"text": "PAINTING · RUBENS · c. 1636 · BEFORE NEWTON"}}]
 kc = k["overlay"]["chips"][0]["chips"]
 kc[0].update(y=150)
 kc[:] = [c for c in kc if c["text"] != "into seven"]
-chips(SK, 110, [("into seven", word("into", 108.0), 210, 230, ACC)], until=110.3)
+chips(SK, 110, [("into seven", word("into", 108.0), 210, 255, ACC)], until=110.3)
 
 # ---- L: the musical scale
-chips(SL, 96, [("a musical scale", word("musical", 118.5), 1110, 640, ACC)], until=120.0)
+chips(SL, 88, [("a musical scale", word("musical", 118.5), 1080, 640, ACC)], until=120.0)
 
 # ---- M: the p.92 blur comes up to the cream family; indigo in its own colour
 B[SM]["ground"].update(brightness=1.0, blurPx=22, wash=0.45)
-chips(SM, 84, [("arguing about indigo", word("arguing", 127.0), 210, 640, {"color": INDIGO})], until=130.2)
+chips(SM, 84, [("arguing about indigo", word("arguing", 127.0), 210, 640, {"color": INDIGO})], until=130.05)
 
 # ---- N: the notes become spoken chips
 B[SN]["props"]["notes"] = []
-chips(SN, 72, [("matters for Dalton", word("matters", 131.0), 1080, 640, {})], until=133.6)
-chips(SN, 72, [("he knows this science", word("knows", 133.5), 1080, 640, {})], until=135.85)
-chips(SN, 72, [("on Newton's terms", word("on", 140.5), 1080, 640, {})], until=142.4)
-chips(SN, 88, [("makes good sense", word("makes", 142.0), 1080, 640, ACC)], until=143.9)
+chips(SN, 66, [("matters for Dalton", word("matters", 131.0), 1060, 670, {})], until=133.6)
+chips(SN, 66, [("he knows this science", word("knows", 133.5), 1060, 670, {})], until=135.85)
+chips(SN, 66, [("on Newton's terms", word("on", 140.5), 1060, 670, {})], until=142.4)
+chips(SN, 80, [("makes good sense", word("makes", 142.0), 1060, 670, ACC)], until=143.75)
 
 # ---- O: the tinted jelly
 chips(SO, 72, [("a tinted jelly", word("tinted", 149.0), 120, 640, {})], until=152.4)
