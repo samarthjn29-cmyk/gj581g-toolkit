@@ -37,7 +37,11 @@ export type Theme = {
     readonly gridOpacity: number;
     // Moving colour fields on a light ground (LOK-033..035 candidates, Sam 25 Nov 2026: "an illusion of energy and creativity")
     readonly blobs?: { readonly colors: readonly string[]; readonly opacity: number; readonly size: number; readonly speed: number };
+    // a TEX-009 texture over the whole canvas (episode 2 themes, Sam 30 Nov 2026: "The background should have some kind of texture"), drifting slowly
+    readonly texture?: { readonly file: string; readonly strength: number; readonly blend: "multiply" | "overlay" | "soft-light" | "screen" };
   };
+  // drawn art in this theme (artPalette): its own paper and ink, e.g. a deep-green art mood on a dark theme
+  readonly art?: { readonly paper?: string; readonly ink?: string };
   readonly motion: {
     readonly drift: number; // one slow move per shot: 1.00 -> 1 + drift (calm version: 0.03 at most)
     readonly enterSec: number; // entrances 0.6-0.9 s

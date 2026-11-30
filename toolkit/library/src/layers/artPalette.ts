@@ -74,8 +74,8 @@ export const artPaletteFrom = (theme: Theme): ArtPalette => {
     const [r, g, b] = toRgb(theme.colors.canvas);
     return (r * 299 + g * 587 + b * 114) / 1000 > 128;
   })();
-  const paper = light ? theme.colors.canvas : theme.paper?.canvas ?? theme.colors.panel;
-  const ink = light ? theme.colors.ink : theme.paper?.ink ?? "#1E1A17";
+  const paper = theme.art?.paper ?? (light ? theme.colors.canvas : theme.paper?.canvas ?? theme.colors.panel);
+  const ink = theme.art?.ink ?? (light ? theme.colors.ink : theme.paper?.ink ?? "#1E1A17");
   const accent = c.accent.startsWith("#") ? c.accent : toHex(toRgb(c.accent));
   const blobs = theme.optical.blobs?.colors;
   const coral = blobs?.[0] ?? mixHex(accent, paper, 0.45);

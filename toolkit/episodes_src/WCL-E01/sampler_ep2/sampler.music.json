@@ -1,0 +1,11 @@
+{"dur": 74.25,
+ "cues": [
+  {"name": "rose: the evening", "file": "public/music/wholesome_kevin_macleod.mp3", "from": 0.0, "at": 0.0, "until": 34.3, "fadeIn": 0.03, "fadeOut": 0.8, "lufs": -34,
+   "levels": [[0, -26], [0.55, -26], [1.0, -34], [6.3, -34], [6.7, -30], [8.2, -30], [8.6, -34], [34.3, -34]]},
+  {"name": "forest: the evidence", "file": "public/music/thinking_music_kevin_macleod.mp3", "from": 0.0, "at": 33.7, "until": 49.4, "fadeIn": 0.5, "fadeOut": 0.6, "lufs": -37},
+  {"name": "forest: the question", "file": "public/music/long_note_two_kevin_macleod.mp3", "from": 2.4, "at": 48.9, "until": 68.5, "fadeIn": 0.4, "fadeOut": 0.5, "lufs": -41, "filter": "dynaudnorm=f=3000:g=31",
+   "levels": [[48.9, -41], [66.4, -41], [66.6, -37.5], [68.5, -37.5]]},
+  {"name": "rose: candle again", "file": "public/music/wholesome_kevin_macleod.mp3", "from": 40.0, "at": 68.0, "until": 74.25, "fadeIn": 0.4, "fadeOut": 2.0, "lufs": -32,
+   "levels": [[68.0, -34], [70.75, -34], [71.2, -28], [74.25, -28]]}
+ ],
+ "quiet": [[29.9, 33.0, -50, 0.3]], "events": []}

@@ -29,6 +29,7 @@ import { assetFile, RegistryModeProvider, useAsset, useAssets } from "../registr
 import { sec } from "../motion";
 import { RunningHead } from "../layers/RunningHead";
 import { ShotOverlay, type ShotOverlaySpec } from "../layers/ShotOverlay";
+import { FXCamera, FXLight, useDolly, type CinemaFXSpec } from "../layers/CinemaFX";
 
 // One act of an episode, composed only from library components (src/episodes/epXX-actYY.json).
 // Episodes always render in strict registry mode: every ID in a beat must be Active.
@@ -58,6 +59,9 @@ export type Beat = {
   // act join (WCL-E01 act 5, Director's Builder 1): the first beat's match/slide/push starts from a still of the previous
   // act's real last frame (a registered file of `id`, e.g. TRN-015), so the act boundary carries a designed transition
   joinFrom?: { id: string; file: string };
+  // VIS-073 CinemaFX (Sam, 30 Nov 2026): dolly (the ground follows at its parallax), rack focus, rays, dust, flare, flicker
+  fx?: CinemaFXSpec;
+  groundInTheme?: boolean; // a themeId shot draws its ground too, in its own theme (episode 2 two-theme art grounds); off for the locked acts, where a themeId shot never showed its ground
   note?: string;
 };
 // Sound: every file is a registered asset (the narration take is an SRC row, the sounds SFX rows).
@@ -124,33 +128,49 @@ const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
   }
   const over = ov ? <ShotOverlay spec={ov} /> : null;
   const actTheme = useTheme();
+  const fx = beat.fx;
+  if (fx && !beat.assets.includes("VIS-073")) throw new Error(`${beat.id}: fx uses VIS-073 CinemaFX, which is not listed in the beat's assets.`);
   const hit = (n: React.ReactNode) => (beat.hitSec !== undefined ? <HitPop hitSec={beat.hitSec}>{n}</HitPop> : <>{n}</>);
+  const picture = (
+    <>
+      <FXCamera fx={fx}>
+        <C {...props} />
+      </FXCamera>
+      {fx ? <FXLight fx={fx} /> : null}
+    </>
+  );
+  if (beat.ground && !beat.assets.includes(groundId(beat.ground))) throw new Error(`${beat.id}: ground ${groundId(beat.ground)} is not listed in the beat's assets.`);
+  const grounded = (n: React.ReactNode) =>
+    beat.ground ? (
+      <ThemeOverride paper={beat.ground.kind === "paper" && beat.ground.tone !== "dark"}>
+        <GroundDolly fx={fx}>
+          <Ground spec={beat.ground} />
+        </GroundDolly>
+        {n}
+      </ThemeOverride>
+    ) : (
+      <>{n}</>
+    );
   if (beat.themeId) {
-    // the shot's picture is in its own theme (act 4's drawn dark room, LOK-009); its chips, tags and quotes stay in the act's theme, so one accent runs through the act
+    // the shot's picture is in its own theme (act 4's drawn dark room, LOK-009; from episode 2 the second colour theme);
+    // its chips, tags and quotes stay in the act's theme, so one accent runs through the act
     return hit(
       <>
         <ThemeProvider themeId={beat.themeId} accent={actTheme.colors.accent}>
-          <ShotCanvas>
-            <C {...props} />
-          </ShotCanvas>
+          <ShotCanvas>{beat.groundInTheme ? grounded(picture) : picture}</ShotCanvas>
         </ThemeProvider>
         {over}
       </>,
     );
   }
-  if (!beat.ground) return hit(<><C {...props} />{over}</>);
-  if (!beat.assets.includes(groundId(beat.ground))) throw new Error(`${beat.id}: ground ${groundId(beat.ground)} is not listed in the beat's assets.`);
-  return (
-    <ThemeOverride paper={beat.ground.kind === "paper" && beat.ground.tone !== "dark"}>
-      <Ground spec={beat.ground} />
-      {hit(
-        <>
-          <C {...props} />
-          {over}
-        </>,
-      )}
-    </ThemeOverride>
-  );
+  if (!beat.ground) return hit(<>{picture}{over}</>);
+  return grounded(hit(<>{picture}{over}</>));
+};
+
+// the ground under a dollying shot moves at the dolly's parallax (default 0.35): the art plate reads as a world behind
+const GroundDolly: React.FC<{ fx?: CinemaFXSpec; children: React.ReactNode }> = ({ fx, children }) => {
+  const st = useDolly(fx, fx?.dolly?.parallax ?? 0.35);
+  return st ? <AbsoluteFill style={st}>{children}</AbsoluteFill> : <>{children}</>;
 };
 
 const JoinStill: React.FC<{ id: string; file: string }> = ({ id, file }) => {

@@ -4060,6 +4060,42 @@
    "use": "Best use: a real page read on screen, shown a different way from the shot before it (pan down the page, spotlight one line, a torn clipping on a colour field, the lines lifting off a dim page, an open book), so a run of page shots never repeats one layout (Sam, 30 Nov 2026). Limit: max 40 beats per episode; never the same mode twice in a row; highlights only on spoken or paraphrased words. Not for: pictures that are not pages (FootagePlate, LayerStage).",
    "maxBeats": 40,
    "maxShare": null
+  },
+  "LOK-036": {
+   "id": "LOK-036",
+   "folder": "5_Look_and_Color",
+   "name": "RoseClay",
+   "paths": [
+    "src/themes/twoTone.ts"
+   ],
+   "status": "Active",
+   "use": "Best use: episode 2's story theme (people, pages, places, the past), paired with LOK-037 Forest; dusty rose paper with a paper texture, saffron accent; drawn art takes its warm mood. Limit: the act's base theme; switches to Forest only on story turns (3-6 per act). Not for: the science and inside-the-eye shots (LOK-037).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "LOK-037": {
+   "id": "LOK-037",
+   "folder": "5_Look_and_Color",
+   "name": "Forest",
+   "paths": [
+    "src/themes/twoTone.ts"
+   ],
+   "status": "Active",
+   "use": "Best use: episode 2's science theme (light, the eye, diagrams, the inside view), as a beat themeId over LOK-036; deep forest with a worn grunge texture, saffron accent; drawn art in a misty green mood. Limit: 3-6 switches per act, each on a story turn with a designed transition (colour flood, light leak, match). Not for: pages and evidence (they stay on Rose Clay paper).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "VIS-073": {
+   "id": "VIS-073",
+   "folder": "1_Visuals",
+   "name": "CinemaFX",
+   "paths": [
+    "src/layers/CinemaFX.tsx"
+   ],
+   "status": "Active",
+   "use": "Best use: making art and pictures cinematic: a dolly with the ground at its parallax (art reads as a world behind the subject), a rack focus, god rays from a light in the picture, dust in the light, a flare on a reveal, candle flicker. Limit: max 40 beats per episode; one or two effects per shot; never over text that must be read or on data. Not for: chips, pages being read, charts.",
+   "maxBeats": 40,
+   "maxShare": null
   }
  }
 }

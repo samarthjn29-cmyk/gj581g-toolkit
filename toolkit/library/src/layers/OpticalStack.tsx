@@ -1,7 +1,7 @@
 import React, { useId } from "react";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { useTheme } from "../themes";
-import { useAsset, useRegistryMode } from "../registry";
+import { assetFile, checkAsset, useAsset, useRegistryMode } from "../registry";
 
 // LOK-010 OpticalStack: the five-layer frame every shot sits in, all from the active theme.
 // 1 canvas (+ optional hairline grid and faint corner glows), 2 evidence (children), 3 callouts,
@@ -56,6 +56,14 @@ export const OpticalStack: React.FC<{
               <div key={`b${i}`} style={{ position: "absolute", left: cx - b.size / 2, top: cy - b.size / 2, width: b.size, height: b.size, borderRadius: "50%", background: `radial-gradient(circle, ${c} 0%, transparent 68%)`, opacity: b.opacity, mixBlendMode: "multiply", filter: "blur(30px)" }} />
             );
           })
+        : null}
+      {t.optical.texture
+        ? (() => {
+            const tx = t.optical.texture!;
+            const e = checkAsset("TEX-009", mode);
+            const z = 1.06 + 0.02 * Math.sin(frame / 300);
+            return <Img src={assetFile(e, tx.file)} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, objectFit: "cover", transform: `scale(${z})`, mixBlendMode: tx.blend, opacity: tx.strength, filter: "grayscale(1)" }} />;
+          })()
         : null}
       {t.colors.leaks.map((c, i) => (
         <AbsoluteFill
