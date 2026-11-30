@@ -12,6 +12,22 @@ Act file `library/src/episodes/ep01-act06.json`, written by `gate2_act6/make_act
 - **LensDive gains `inside.tint.atSec` and scrap `atSec`**: the scraps land on "scarlet" / "green" and the blue guess brushes in on "right", so the viewer sees the clear view first and the guess laid over it.
 - **EyeDiagram plate gains `question`** at the optic nerve, not on the retina (FIX 9).
 
+## Page variety (Sam, 30 Nov 2026, on the Gate 2 card: "We need to bring in a lot more variety in our backgrounds ... the background where we are reading the excerpts from the studies can use frequent changes or different types of presentation"; plan "Act 6 now + standing rule")
+The first look sheet had 11 of 19 shots in one layout (page card left, quote column right, cream desk). Each page is now shown its own way by PageStage (VIS-072), never the same way twice in a row, with the ground rotating:
+| Shot | Treatment | Ground |
+|---|---|---|
+| A_manchester | pan: Green's plan full frame, slow glide; veils before "Manchester, July 1844" (FIX 1) | the plan itself |
+| B_famous | the one remaining page card (portrait, quote column with the chips) | cream desk |
+| C2_last_line | book: pp.198-199 open on the dark desk (the candle's dark carried over), the camera pushes to 'little rain this ... day', then to the housekeeper line; the 1837 account veiled (FIX 3) | dark desk |
+| D_ransome | lift: p.199 blurred, Ransome's two lines lift off as a card; the p.25 wish strip lands below with its highlight (FIX 4) | the blurred page |
+| E1_next_day | pan: p.201 full width, gliding to 'On the following day, an examination of the head' (never reaches 'The weight of the brain', FIX 5) | cream desk |
+| E2_in_situ | clip: p.202's opening torn out as a strip on a sand colour field, starting below Bally's four lines (FIX 6) | colour field |
+| F_pellucid | pan: the humours paragraph gliding to 'perfectly pellucid and free from colour' | colour field (inset) |
+| G_lens | spotlight: the page dark except the lens lines, accent brackets; 'No blue.' | dark veil |
+| I1_second_eye | lift: 'In the other eye, the posterior part being removed' lifts off the blurred page | the blurred page |
+| N_brewster_book | book: pp.202-203 on the desk, the camera pushes into Brewster's lines, then across the gutter to 'some deficient sensorial or perceptive power ...' (N1 and N2 are one shot; Bally's lines veiled, FIX 6) | cream desk |
+| P_funeral | clip: the funeral lines of p.203 torn out on a coral colour field | colour field |
+
 ## A0_title
 Focus match (TRN-015) from a still of act 5 v2c's real last frame (the cream eye plate, "open it."), so the join is one picture; the faded spectrum band and the title 6 · THE EYES ARE OPENED rise at 0.75 s on the cream inset ground; Singularity alone. The act's slide into A follows at 2.4 s.
 
@@ -42,7 +58,7 @@ Henry p.199 (SRC-067) crop from 'this his last stroke of the pen' down; highligh
 ## D_ransome
 Same page lower, LensSettle; 'Dalton's medical attendant' on "surgeon", 'Mr. Joseph A. Ransome' on "Joseph"; chip "Joseph Ransome" (accent); then the p.25 wish strip lands on the page (sticker, tag W. C. HENRY · 1854 · P. 25) with "what Dalton asked" (accent). Callout from the start keeps the stroke account dim.
 
-## E1_next_day, E2_in_situ, F_pellucid, G_lens, I1_second_eye, N1_brewster (Ransome's own pages)
+## E1_next_day, E2_in_situ, F_pellucid, G_lens, I1_second_eye, N_brewster_book (Ransome's own pages)
 Every p.202 crop starts below the page's first four lines (Mr Bally's phrenology; FIX 6), every p.201 crop ends above 'The weight of the brain' (FIX 5). Each page: highlight as said, the quote column carries the highlighted words, callout dims the rest, chips low in the column. G ends on the act's first punch "No blue." (160 px accent) with the picture pop and SFX-005.
 
 ## F2_jelly and K_wrong (EyeDissection, ILLUSTRATION)

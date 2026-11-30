@@ -4048,6 +4048,18 @@
    "use": "Best use: Ransome's own words, highlighted as said (WCL-E01 act 6; act 7 may call back p.202). Limit: max 40 beats per episode; highlights only on words the voice says or paraphrases; the phrenology passage (p.201-202, Mr Bally's 'organ of colour') is never highlighted or shown as an explanation. Not for: any claim the pages do not make.",
    "maxBeats": 40,
    "maxShare": null
+  },
+  "VIS-072": {
+   "id": "VIS-072",
+   "folder": "1_Visuals",
+   "name": "PageStage",
+   "paths": [
+    "src/components/PageStage.tsx"
+   ],
+   "status": "Active",
+   "use": "Best use: a real page read on screen, shown a different way from the shot before it (pan down the page, spotlight one line, a torn clipping on a colour field, the lines lifting off a dim page, an open book), so a run of page shots never repeats one layout (Sam, 30 Nov 2026). Limit: max 40 beats per episode; never the same mode twice in a row; highlights only on spoken or paraphrased words. Not for: pictures that are not pages (FootagePlate, LayerStage).",
+   "maxBeats": 40,
+   "maxShare": null
   }
  }
 }

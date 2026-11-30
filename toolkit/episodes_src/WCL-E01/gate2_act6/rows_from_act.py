@@ -8,7 +8,7 @@ LIB = os.path.join(HERE, "..", "..", "..", "library")
 rows = json.load(open(os.path.join(HERE, "..", "gate1_act6", "act6_rows.json")))
 act = json.load(open(os.path.join(LIB, "src", "episodes", "ep01-act06.json")))
 shot_of = {b: s for s in act["beats"] for b in s["beats"]}
-CHANGED = {"D_ransome": "D2 merged in (the wish strip lands on the Ransome page; a one-beat page broke the 4 s rule); ground a washed blur of p.199",
+CHANGED = {"N_brewster_book": "N1 and N2 are one PageStage book shot (pp.202-203)", "A_manchester": "PageStage pan (page variety, Sam 30 Nov)", "D_ransome": "PageStage lift; D2 merged in", "E1_next_day": "PageStage pan; takes beat 20", "E2_in_situ": "PageStage clip on a colour field", "F_pellucid": "PageStage pan", "G_lens": "PageStage spotlight; TRN-023 iris", "I1_second_eye": "PageStage lift; TRN-017", "P_funeral": "PageStage clip; TRN-011 band", "C2_last_line": "PageStage book pp.198-199 on the dark desk","D_ransome": "D2 merged in (the wish strip lands on the Ransome page; a one-beat page broke the 4 s rule); ground a washed blur of p.199",
            "E1_next_day": "takes beat 20 so p.201 stays 5.5 s; TRN-020 page turn from p.199",
            "E2_in_situ": "beats 21-22, TRN-007 slide (never two page turns in a row); ground a washed blur of p.202",
            "I2_window": "I2, J and L are one LensDive shot (no cut on a held stage)",

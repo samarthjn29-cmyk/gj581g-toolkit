@@ -47,6 +47,22 @@ for (const b of units) {
   else if (len < 2 || len > 3.5) warn.push(`${b.id}: ${len.toFixed(2)} s, outside 2.0-3.5 s (OK only if the shot changes inside)`);
   if (!catalog[b.component]) crit.push(`${b.id}: ${b.component} is not a library component`);
 }
+// Page variety (Sam, 30 Nov 2026, WCL-E01 act 6 Gate 2: "We need to bring in a lot more variety in our backgrounds ...
+// the background where we are reading the excerpts from the studies can use frequent changes or different types of
+// presentation"; "Act 6 now + standing rule"): a page is never shown the same way twice in a row, an act with 5+ page
+// shots uses at least 4 page layouts, and no one ground covers more than about a third of the act (ground-check share).
+const PAGE_LAYOUT = (b) =>
+  b.component === "ArchivalScanCard" ? "card" : b.component === "PageStage" ? `page-${b.props?.mode}` : ["PageSpread", "SourcePageStory", "SourceWall", "LedgerCard"].includes(b.component) ? b.component : null;
+{
+  const pages = beats.map((b) => [b, PAGE_LAYOUT(b)]).filter(([, l]) => l);
+  beats.forEach((b, i) => {
+    const p = beats[i - 1];
+    if (p && PAGE_LAYOUT(b) && PAGE_LAYOUT(b) === PAGE_LAYOUT(p)) crit.push(`${p.id}->${b.id}: the same page layout twice in a row (${PAGE_LAYOUT(b)}; page variety rule, Sam 30 Nov 2026)`);
+  });
+  const kinds = new Set(pages.map(([, l]) => l));
+  if (pages.length >= 5 && kinds.size < 4) crit.push(`page variety: ${pages.length} page shots in ${kinds.size} layout(s) (${[...kinds].join(", ")}); use at least 4 (PageStage pan/spotlight/clip/lift/book, ArchivalScanCard, PageSpread)`);
+  checks.push(`Page layouts: ${pages.length} page shots, ${kinds.size} layouts (${[...kinds].join(", ")})`);
+}
 beats.forEach((b, i) => {
   const p = beats[i - 1];
   if (!p) return;

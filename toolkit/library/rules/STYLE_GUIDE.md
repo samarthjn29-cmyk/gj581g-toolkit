@@ -67,3 +67,11 @@ Every frame is built from a small palette that belongs together:
 
 ## No tag naming the art style (Sam, 30 Nov 2026)
 "We don't need to give information box about the illustration type in the bottom of the frame. Like we don't have to say that an illustration is a Linocut." Art plates (screenprint, abstract brush, linocut, riso, paper-cut, Swiss poster, botanical, cyanotype) carry no tag that names their style. Tags that say what a picture shows or where it comes from stay: ILLUSTRATION on a drawing that stands for a real thing or room, RAYS DRAWN WITHOUT COLOUR, AFTER NEWTON, NOT MEASURED, TODAY, PAINTING · ARTIST · year, source and page tags.
+
+## Page variety (Sam, 30 Nov 2026)
+Sam, at WCL-E01 act 6 Gate 2: "We need to bring in a lot more variety in our backgrounds as we are using a similar kind of background everywhere. Specifically the background where we are reading the excerpts from the studies can use frequent changes or different types of presentation." Plan chosen: "Act 6 now + standing rule (Recommended)"; acts 1-5 stay as locked.
+1. A page is never shown the same way twice in a row. The ways: ArchivalScanCard (card + quote column), PageStage VIS-072 `pan` (full width, the camera glides line to line), `spotlight` (page dark but one lit line), `clip` (key lines torn out on a colour field), `lift` (lines lift off a blurred page), `book` (two facing pages open on a desk), PageSpread VIS-045.
+2. An act with 5 or more page shots uses at least 4 of those ways.
+3. The ground under pages rotates: cream desk, dark desk, a colour field from the act's family, the blurred page itself, a dimmed period picture, an art plate; no one ground over about a third of the act (ground-check shares).
+4. Fact-check veils still rule: lines that must never read get PageStage `covers` (or ArchivalScanCard `callout.cover`) from frame 0, checked on the 0.35 s still.
+Checked by `scripts/gate2-qa.mjs` (same layout twice in a row and fewer than 4 layouts are critical).

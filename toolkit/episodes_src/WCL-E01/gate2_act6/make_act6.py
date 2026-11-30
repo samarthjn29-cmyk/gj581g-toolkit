@@ -95,6 +95,7 @@ def hl(page, phrase, at, **kw):
     return [dict({"box": b, "atSec": at}, **kw) for b in box(page, phrase)]
 
 
+CR = 1150  # chips low right over a full-frame page shot
 CX = 1110  # the text column right of a page card (card 900 wide from x 120); chips sit low in it, under the quote
 END = lambda d: d["end"] - 0.45  # a panel un-wipes 0.45 s before the cut (a tag leaves before its object)
 
@@ -105,18 +106,18 @@ a0 = shot(B(1), "A0_title", "SpectrumStrip", {"fromNm": 400, "toNm": 700, "ticks
           extra=["LOK-029"])
 a0["assets"] = [x for x in a0["assets"] if x != "LOK-009"]
 
-# ---- A: Manchester, the town of the 1794 talk; fifty years on
-a = shot(B(2, 3, 4), "A_manchester", "ArchivalScanCard", lambda r: {
-    "srcId": "SRC-009", "imgSize": [1920, 1280], "crop": [300, 0, 1260, 1200], "side": "left", "highlights": [],
-    "quote": "", "quoteMarks": False, "source": "PLAN OF MANCHESTER · WILLIAM GREEN · 1794", "sourceSize": 24,
-    "notes": [{"text": "THE TALK · 31 OCT 1794", "atSec": 0.4, "untilSec": r(6.6)},  # fact-check 2 FIX 1: the plan carries no 1844 claim
-             ],
-    "callout": {"atSec": r(word("manchester", 6.5)) - 0.2, "dim": 0.9}},  # FIX 1 (Designer M1): the plan dims before 1844 is said, so no 1844 reads as the plan's
-    "slide", ground=DESK, extra=["LOK-027"])
-chips(a, 100, [("fifty years", word("50"), CX, 760, ACC)], until=word("someone") - 0.25)
-chips(a, 80, [("someone does.", word("someone"), CX, 780, {})], until=word("july") - 0.3)
-chips(a, 72, [("Manchester, July", word("manchester", 6.5), CX, 560, {})], until=END(a))
-chips(a, 120, [("1844", word("1844"), CX, 680, ACC)], until=END(a))
+# ---- A: Manchester, the town of the 1794 talk, the plan full frame (PageStage pan; Sam 30 Nov: page shots vary);
+# the plan veils before 1844 is said, so no 1844 reads as the plan's (FIX 1)
+a = shot(B(2, 3, 4), "A_manchester", "PageStage", lambda r: {
+    "srcId": "SRC-009", "imgSize": [1920, 1280], "mode": "pan", "cols": [200, 1720], "width": 1980,
+    "frames": [{"atSec": 0, "y": 560}, {"atSec": r(word("someone")) - 0.4, "y": 660}],
+    "veil": {"atSec": r(word("manchester", 6.5)) - 0.2, "opacity": 0.8},
+    "source": "PLAN OF MANCHESTER · WILLIAM GREEN · 1794"},
+    "slide", drop=("VIS-001", "MOT-001", "MOT-003", "TXT-011", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"])
+chips(a, 100, [("fifty years", word("50"), CR, 760, ACC)], until=word("someone") - 0.25)
+chips(a, 80, [("someone does.", word("someone"), CR, 780, {})], until=word("manchester", 6.5) - 0.3)
+chips(a, 72, [("Manchester, July", word("manchester", 6.5), CR, 560, {})], until=END(a))
+chips(a, 120, [("1844", word("1844"), CR, 680, ACC)], until=END(a))
 
 # ---- B: the famous old man (the Turner mezzotint); his atoms land on 'atom'
 b = shot(B(5, 6, 7, 8, 9), "B_famous", "ArchivalScanCard", lambda r: {
@@ -138,71 +139,72 @@ c1 = shot(B(10, 11), "C1_evening", "KeywordPanel", {"panel": {"chips": []}, "lab
 chips(c1, 100, [("the twenty-sixth", word("26th"), 1150, 300, ACC)], until=word("one") - 0.2)
 chips(c1, 80, [("one last entry", word("last"), 1150, 300, {}), ("his weather diary", word("weather"), 1150, 420, {})], until=END(c1))
 
-# ---- C2: Henry p.199: his last word, and his death
-c2 = shot(B(12, 13, 14, 15), "C2_last_line", "ArchivalScanCard", lambda r: dict(HENRY(199), **{
-    "crop": [40, 520, 1320, 1257], "side": "left", "source": "W. C. HENRY · 1854 · P. 199", "sourceSize": 24,
-    "highlights": hl(199, "little rain this", r(word("little"))) + [{"box": [1235, 672, 113, 59], "atSec": r(word("day", 27.5))}]
-                  + hl(199, "his housekeeper found him in a state of insensibility", r(word("found")))
-                  + hl(199, "before medical attendance could be procured", r(word("before"))),
-    "callout": {"atSec": r(word("early")), "dim": 0.55, "cover": [{"box": [30, 1508, 1330, 300]}]},  # the 1837 stroke account lower on the page stays dimmed (fact-check 2 FIX 3)
-    "quote": "little rain this … day", "quoteAtSec": r(word("little")),
-    "notes": [{"text": "MANCHESTER · 27 JULY 1844", "atSec": r(word("27th")), "accent": True}]}),
-    "slide", ground=DESK, extra=["LOK-027"])
-chips(c2, 80, [("found collapsed", word("found"), CX, 860, {})], until=word("dies") - 0.2)
-chips(c2, 72, [("before a doctor can get there", word("before"), CX, 860, {})], until=END(c2))
+# ---- C2: Henry pp.198-199 as an open book on the dark desk (the candlelight carried over); the camera pushes into
+# his last word, then his death; the 1837 stroke account lower on p.199 is veiled from frame 0 (FIX 3)
+c2 = shot(B(12, 13, 14, 15), "C2_last_line", "PageStage", lambda r: {
+    "srcId": "SRC-067", "file": SRC + "henry1854_p198.jpg", "imgSize": [1600, 2804], "mode": "book", "dark": True,
+    "book": {"file2": SRC + "henry1854_p199.jpg", "pushes": [{"page": 1, "atSec": r(word("little")) - 0.7, "y": 680, "scale": 2.3},
+                                                          {"page": 1, "atSec": r(word("found")) - 0.6, "y": 1130, "scale": 2.3}]},
+    "highlights": [dict(h, page=1) for h in hl(199, "little rain this", r(word("little")))] + [{"box": [1235, 672, 113, 59], "atSec": r(word("day", 27.5)), "page": 1}]
+                  + [dict(h, page=1) for h in hl(199, "his housekeeper found him in a state of insensibility", r(word("found")))]
+                  + [dict(h, page=1) for h in hl(199, "before medical attendance could be procured", r(word("dies")))],
+    "covers": [{"box": [30, 1508, 1330, 1296], "page": 1}],
+    "source": "W. C. HENRY · 1854 · PP. 198-199"},
+    "slide", drop=("VIS-001", "MOT-001", "MOT-003", "TXT-025", "TXT-011", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"])
+chips(c2, 100, [("the twenty-seventh", word("27th"), CR, 860, ACC)], until=word("found") - 0.2)
+chips(c2, 80, [("found collapsed", word("found"), CR, 880, {})], until=word("dies") - 0.2)
+chips(c2, 72, [("before a doctor can get there", word("before"), CR, 880, {})], until=END(c2))
 
-# ---- D: the same page, lower: Joseph Ransome (inside the scene: LensSettle); then what Dalton asked: act 3's wish
-# line (p.25) lands on the page as a strip (a single-beat D2 shot would leave E1's page under 4 s, gate2 rule)
-d = shot(B(16, 17, 18), "D_ransome", "ArchivalScanCard", lambda r: dict(HENRY(199), **{
-    "crop": [40, 1080, 1320, 1257], "side": "left", "source": "W. C. HENRY · 1854 · P. 199", "sourceSize": 24,
+# ---- D: p.199 lower: Ransome's lines lift off the blurred page (PageStage lift); then what Dalton asked: act 3's
+# wish line (p.25) lands below them as a strip (a one-beat D2 page would break the 4 s rule)
+d = shot(B(16, 17, 18), "D_ransome", "PageStage", lambda r: dict(HENRY(199), **{
+    "mode": "lift", "cols": [30, 1360], "width": 1500, "frames": [{"atSec": 0, "y": 1420}],
+    "lift": {"box": [52, 1324, 1306, 136], "atSec": r(word("surgeon")) - 0.7, "w": 1620, "at": [960, 380]},
     "highlights": hl(199, "Daltons medical attendant", r(word("surgeon"))) + hl(199, "Mr Joseph A Ransome", r(word("joseph"))),
-    "callout": {"atSec": 0.0, "dim": 0.55, "cover": [{"box": [30, 1508, 1330, 840]}]},  # the 1837 stroke lines below never read (FIX 3; Designer M2: dim from frame 0)
-    "quote": "Mr. Joseph A. Ransome, Dalton's medical attendant", "quoteAtSec": r(word("surgeon"))}),
-    "lens", ground=WASH(199, 0.55), drop=("LOK-027", "TEX-009"), extra=["LOK-028", "VIS-060", "SRC-007"], transition={"durSec": 0.7, "blur": 14})  # ground-check: no ground 3 shots running
-chips(d, 84, [("Joseph Ransome", word("joseph"), CX, 800, ACC)], until=word("all") - 0.2)
-chips(d, 72, [("all he can do", word("all"), CX, 820, {})], until=word("what", 42.5) - 0.3)
-d["overlay"]["stickers"] = [{"srcId": "SRC-007", "file": SRC + "henry1854_p25_wish_line.png", "size": [1850, 170], "at": [1230, 720], "w": 1160, "highlights": [{"box": [598, 102, 822, 54], "atSec": round(word("what", 42.5) - d["start"], 2)}],
+    "covers": [{"box": [30, 1508, 1330, 840]}],  # the 1837 stroke lines never read (FIX 3)
+    "source": "W. C. HENRY · 1854 · P. 199"}),
+    "lens", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002", "VIS-060", "SRC-007"], transition={"durSec": 0.7, "blur": 14})
+chips(d, 84, [("Joseph Ransome", word("joseph"), CR, 880, ACC)], until=word("all") - 0.45)
+chips(d, 72, [("all he can do", word("all"), CR, 880, {})], until=word("what", 42.5) - 0.3)
+d["overlay"]["stickers"] = [{"srcId": "SRC-007", "file": SRC + "henry1854_p25_wish_line.png", "size": [1850, 170], "at": [900, 700], "w": 1300,
+                             "highlights": [{"box": [598, 102, 822, 54], "atSec": round(word("what", 42.5) - d["start"], 2)}],
                              "atSec": round(word("now", 42.0) - d["start"] - 0.1, 2), "tilt": -1.0, "edge": 10, "untilSec": round(END(d) - 0.1, 2), "exit": "sink",
-                             "tag": {"text": "W. C. HENRY · 1854 · P. 25", "align": "right"}}]  # the 'pale yellow' line of p.25 is never shown (fact-check 2 FIX 4)
-chips(d, 100, [("what Dalton asked", word("what", 42.5), CX, 910, ACC)], until=END(d))
+                             "tag": {"text": "W. C. HENRY · 1854 · P. 25", "align": "right"}}]  # the 'pale yellow' line of p.25 is never shown (FIX 4)
+chips(d, 100, [("what Dalton asked", word("what", 42.5), CR, 900, ACC)], until=END(d))
 
-# ---- E1: Henry p.201, Ransome's own account (crop ends above 'The weight of the brain': FIX 5)
-e1 = shot(B(19, 20), "E1_next_day", "ArchivalScanCard", lambda r: dict(HENRY(201), **{
-    "crop": [30, 690, 1320, 1257], "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 201", "sourceSize": 24,
+# ---- E1: Henry p.201, Ransome's own account, full width, the camera gliding down to his line (crop never reaches
+# 'The weight of the brain': FIX 5)
+e1 = shot(B(19, 20), "E1_next_day", "PageStage", lambda r: dict(HENRY(201), **{
+    "mode": "pan", "cols": [30, 1360], "width": 1500, "frames": [{"atSec": 0, "y": 1150}, {"atSec": r(word("next", 44.5)) - 0.5, "y": 1380}],
     "highlights": hl(201, "On the following day an examination of the head", r(word("next", 44.5))),
-    "callout": {"atSec": r(word("next", 44.5)), "dim": 0.55},
-    "quote": "On the following day, an examination of the head", "quoteAtSec": r(word("next", 44.5))}),
-    "pageturn", ground=DESK, extra=["LOK-027"], transition={"durSec": 0.8})
-chips(e1, 80, [("examines the head", word("examines"), CX, 860, {})], until=word("he", 48.0) - 0.2)
-chips(e1, 80, [("the eyes, where they are", word("eyes", 48.5), CX, 860, {})], until=END(e1))
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 201"}),
+    "pageturn", ground=DESK, drop=("VIS-001", "MOT-001", "MOT-003"), extra=["LOK-027", "VIS-072", "MOT-002"], transition={"durSec": 0.8})
+chips(e1, 80, [("examines the head", word("examines"), CR, 880, {})], until=word("he", 48.0) - 0.2)
+chips(e1, 80, [("the eyes, where they are", word("eyes", 48.5), CR, 880, {})], until=END(e1))
 
-# ---- E2: p.202 (every crop starts below the first four lines, Mr Bally's phrenology: FIX 6)
-PG202_TOP = [255, 500, 1320, 1257]
-PG202_MID = [255, 1000, 1320, 1257]
-PG202_LOW = [255, 1578, 1320, 1226]  # starts on a whole line (Designer S2)
-e2 = shot(B(21, 22), "E2_in_situ", "ArchivalScanCard", lambda r: dict(HENRY(202), **{
-    "crop": PG202_TOP, "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202", "sourceSize": 24,
-    "highlights": hl(202, "The eyes in situ presented no peculiarity", 0.5)
-                  + hl(202, "I removed them", r(word("removes")))
+# ---- E2: p.202's opening of the examination torn out as a strip on a colour field (PageStage clip); the strip starts
+# below the page's first four lines (Mr Bally's phrenology: FIX 6)
+PG202_LOW = [255, 1578, 1320, 1226]
+e2 = shot(B(21, 22), "E2_in_situ", "PageStage", lambda r: dict(HENRY(202), **{
+    "mode": "clip", "clip": {"box": [255, 504, 1335, 552], "field": "#F2B48C", "w": 1560, "at": [960, 450], "tilt": -1.0, "atSec": 0.0},
+    "highlights": hl(202, "The eyes in situ presented no peculiarity", 0.5) + hl(202, "I removed them", r(word("removes")))
                   + hl(202, "at my leisure", r(word("study"))),
-    "callout": {"atSec": 0.5, "dim": 0.55},
-    "quote": "The eyes, in situ, presented no peculiarity", "quoteAtSec": 0.5}),
-    "slide", ground=WASH(202, 0.3), drop=("LOK-027", "TEX-009"), extra=["LOK-028"])  # ground-check: a washed blur of the page breaks the desk run; E1 turned the page already: never two page turns in a row (TRN-020)
-chips(e2, 96, [("they look normal", word("look", 50.0), CX, 820, ACC)], until=word("so", 51.5) - 0.2)
-chips(e2, 72, [("removes them", word("removes"), CX, 840, {})], until=word("study") - 0.2)
-chips(e2, 72, [("more carefully later", word("more", 53.9), CX, 840, {})], until=END(e2))
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"}),
+    "slide", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"])
+chips(e2, 96, [("they look normal", word("look", 50.0), CR, 900, ACC)], until=word("so", 51.5) - 0.2)
+chips(e2, 72, [("removes them", word("removes"), CR, 900, {})], until=word("study") - 0.2)
+chips(e2, 72, [("more carefully later", word("more", 53.9), CR, 900, {})], until=END(e2))
 
-# ---- F: the same page, closer: the humours paragraph (inside the scene)
-f = shot(B(23, 24, 25, 26), "F_pellucid", "ArchivalScanCard", lambda r: dict(HENRY(202), **{
-    "crop": PG202_MID, "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202", "sourceSize": 24,
+# ---- F: the humours paragraph, full width on a colour field, the camera gliding to 'perfectly pellucid' (PageStage pan)
+f = shot(B(23, 24, 25, 26), "F_pellucid", "PageStage", lambda r: dict(HENRY(202), **{
+    "mode": "pan", "cols": [255, 1575], "width": 1500, "frames": [{"atSec": 0, "y": 1110}, {"atSec": r(word("perfectly")) - 0.6, "y": 1260}],
     "highlights": hl(202, "I sacrificed one to the determination of the colour of the three humours", r(word("first", 56.5)))
                   + hl(202, "perfectly pellucid and free from colour", r(word("perfectly"))),
-    "callout": {"atSec": r(word("first", 56.5)), "dim": 0.55},
-    "quote": "perfectly pellucid and free from colour", "quoteAtSec": r(word("perfectly"))}),
-    "lens", ground=DESK, extra=["LOK-027"], transition={"durSec": 0.7, "blur": 14}, drop=("TXT-025",))
-chips(f, 72, [("the first eye", word("first", 56.5), CX, 860, {})], until=word("the", 59.4) - 0.2)
-chips(f, 72, [("the clear liquid at the front", word("clear", 59.4), CX, 860, {})], until=word("perfectly") - 0.2)
-chips(f, 100, [("pellucid = see-through", word("pellucid", 64.0), CX, 840, ACC)], until=END(f))
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"}),
+    "lens", ground=INSET, drop=("VIS-001", "MOT-001", "MOT-003", "TXT-025", "LOK-027", "TEX-009"), extra=["LOK-029", "VIS-072", "MOT-002"], transition={"durSec": 0.7, "blur": 14})
+chips(f, 72, [("the first eye", word("first", 56.5), CR, 880, {})], until=word("the", 59.4) - 0.2)
+chips(f, 72, [("the clear liquid at the front", word("clear", 59.4), CR, 880, {})], until=word("perfectly") - 0.2)
+chips(f, 100, [("pellucid = see-through", word("pellucid", 64.0), CR, 860, ACC)], until=END(f))
 
 # ---- F2: the jelly (EyeDissection, line art only; ILLUSTRATION)
 f2 = shot(B(27, 28, 29), "F2_jelly", "EyeDissection", lambda r: {
@@ -214,28 +216,28 @@ f2 = shot(B(27, 28, 29), "F2_jelly", "EyeDissection", lambda r: {
 chips(f2, 80, [("the one Dalton suspected", word("one", 70.5), 140, 820, {})], until=word("also", 72.0) - 0.2)
 chips(f2, 96, [("also perfectly colourless", word("also", 72.0), 140, 820, ACC)], until=END(f2))
 
-# ---- G: out of the eye to p.202's lens line; the act's first punch 'No blue.'
-g = shot(B(30, 31, 32, 33), "G_lens", "ArchivalScanCard", lambda r: dict(HENRY(202), **{
-    "crop": PG202_MID, "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202", "sourceSize": 24,
+# ---- G: out of the eye to p.202's lens line, the page dark but that line (PageStage spotlight); 'No blue.'
+g = shot(B(30, 31, 32, 33), "G_lens", "PageStage", lambda r: dict(HENRY(202), **{
+    "mode": "spotlight", "cols": [255, 1575], "width": 1500, "frames": [{"atSec": 0, "y": 1450}],
+    "spot": {"box": [263, 1398, 1301, 129], "atSec": r(word("lens")) - 0.3},
     "highlights": hl(202, "The crystalline lens was slightly amberColoured", r(word("lens")))
                   + hl(202, "as usual in persons of advanced age", r(word("normal", 77.0))),
-    "callout": {"atSec": r(word("lens")), "dim": 0.55},
-    "quote": "slightly amber-coloured, as usual in persons of advanced age", "quoteAtSec": r(word("lens"))}),
-    "iris", ground=DESK, extra=["LOK-027"], hitSec=lambda r: r(word("no", 83.0)))
-chips(g, 80, [("a little yellowish", word("little", 76.0), CX, 860, {})], until=word("normal", 77.0) - 0.2)
-chips(g, 80, [("normal at Dalton's age", word("normal", 77.0), CX, 860, ACC)], until=word("most", 80.0) - 0.2)
-chips(g, 64, [("lenses yellow as they get older", word("lenses"), CX, 860, {})], until=word("no", 83.0) - 0.25)
-chips(g, 160, [("No blue.", word("no", 83.0), CX, 700, ACC)], until=END(g))
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"}),
+    "iris", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"], hitSec=lambda r: r(word("no", 83.0)))
+chips(g, 80, [("a little yellowish", word("little", 76.0), CR, 880, {})], until=word("normal", 77.0) - 0.2)
+chips(g, 80, [("normal at Dalton's age", word("normal", 77.0), CR, 880, ACC)], until=word("most", 80.0) - 0.2)
+chips(g, 64, [("lenses yellow as they get older", word("lenses"), CR, 880, {})], until=word("no", 83.0) - 0.25)
+chips(g, 160, [("No blue.", word("no", 83.0), CR, 760, ACC)], until=END(g))
 
-# ---- I1: the same page, lower: the second eye
-i1 = shot(B(34, 35), "I1_second_eye", "ArchivalScanCard", lambda r: dict(HENRY(202), **{
-    "crop": PG202_LOW, "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202", "sourceSize": 24,
+# ---- I1: the same page, lower: 'In the other eye ...' lifts off the blurred page (PageStage lift)
+i1 = shot(B(34, 35), "I1_second_eye", "PageStage", lambda r: dict(HENRY(202), **{
+    "mode": "lift", "cols": [255, 1575], "width": 1500, "frames": [{"atSec": 0, "y": 1820}],
+    "lift": {"box": [338, 1634, 1232, 74], "atSec": r(word("second")) - 0.6, "w": 1640, "at": [960, 440]},
     "highlights": hl(202, "In the other eye", r(word("second"))) + hl(202, "the posterior part being removed", r(word("cuts"))),
-    "callout": {"atSec": r(word("second")), "dim": 0.55},
-    "quote": "In the other eye, the posterior part being removed", "quoteAtSec": r(word("second"))}),
-    "cut", ground=DESK, extra=["LOK-027"])
-chips(i1, 96, [("something stranger", word("stranger"), CX, 840, ACC)], until=word("he", 89.0) - 0.2)
-chips(i1, 72, [("cuts away the back", word("cuts"), CX, 860, {})], until=END(i1))
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"}),
+    "lens", drop=("VIS-001", "MOT-001", "MOT-003", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"], transition={"durSec": 0.7, "blur": 14})
+chips(i1, 96, [("something stranger", word("stranger"), CR, 860, ACC)], until=word("he", 89.0) - 0.2)
+chips(i1, 72, [("cuts away the back", word("cuts"), CR, 880, {})], until=END(i1))
 
 # ---- I2 + J + L: the window (LensDive on his 1834 portrait: brackets on his eye, the push, the guess, the open)
 L0 = BEAT["E01-A6-36"][0]
@@ -275,24 +277,20 @@ chips(k, 140, [("wrong", word("wrong"), 140, 780, ACC)], until=word("not", 124.0
 chips(k, 80, [("Not a little wrong.", word("not", 124.0), 140, 780, {})], until=word("fluids", 126.0) - 0.2)
 chips(k, 72, [("the fluids were clear", word("fluids", 126.0), 140, 800, ACC)], until=END(k))
 
-# ---- N1: p.202's last lines: Brewster
-n1 = shot(B(51, 52, 53), "N1_brewster", "ArchivalScanCard", lambda r: dict(HENRY(202), **{
-    "crop": PG202_LOW, "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202", "sourceSize": 24,
-    "highlights": hl(202, "Sir David Brewster visited me", r(word("brewster"))) + hl(202, "as he agreed with me", r(word("they", 133.0))),
-    "callout": {"atSec": r(word("brewster")), "dim": 0.55},
-    "quote": "Sir David Brewster visited me … as he agreed with me", "quoteAtSec": r(word("brewster"))}),
-    "lens", ground=DESK, extra=["LOK-027"], transition={"durSec": 0.7, "blur": 14})
-chips(n1, 72, [("a Scottish scientist", word("scottish"), CX, 780, {}), ("who studied light", word("studied"), CX, 880, {})], until=word("they", 133.0) - 0.2)
-chips(n1, 100, [("They agree.", word("they", 133.0), CX, 820, ACC)], until=END(n1))
-
-# ---- N2: p.203's first lines, highlighted as said (the quote column carries the words)
-n2 = shot(B(54, 55, 56), "N2_sensorial", "ArchivalScanCard", lambda r: dict(HENRY(203), **{
-    "crop": [20, 200, 1320, 1257], "side": "left", "source": "RANSOME · IN W. C. HENRY · 1854 · P. 203", "sourceSize": 24,
-    "highlights": hl(203, "vision arose from some deficient sensorial or perceptive", r(word("some", 138.0)))
-                  + hl(203, "power rather than from any peculiarity in the eye itself", r(word("power"))),
-    "callout": {"atSec": r(word("some", 138.0)), "dim": 0.55},
-    "quote": "some deficient sensorial or perceptive power, rather than from any peculiarity in the eye itself", "quoteAtSec": r(word("some", 138.0))}),
-    "pageturn", ground=DESK, extra=["LOK-027"], transition={"durSec": 0.8}, drop=("TXT-025",))
+# ---- N: pp.202-203 as an open book on the desk: the camera pushes into Brewster's lines, then across the gutter to
+# the verdict on p.203 (one shot, beats 51-56; Bally's lines at the top of p.202 veiled: FIX 6)
+n1 = shot(B(51, 52, 53, 54, 55, 56), "N_brewster_book", "PageStage", lambda r: dict(HENRY(202), **{
+    "mode": "book",
+    "book": {"file2": SRC + "henry1854_p203.jpg", "pushes": [{"page": 0, "atSec": r(word("brewster")) - 0.8, "y": 2390, "scale": 2.1},
+                                                           {"page": 1, "atSec": r(word("some", 138.0)) - 0.9, "y": 330, "scale": 2.1}]},
+    "highlights": [dict(h, page=0) for h in hl(202, "Sir David Brewster visited me", r(word("brewster"))) + hl(202, "as he agreed with me", r(word("they", 133.0)))]
+                  + [dict(h, page=1) for h in hl(203, "vision arose from some deficient sensorial or perceptive", r(word("some", 138.0)))
+                     + hl(203, "power rather than from any peculiarity in the eye itself", r(word("power")))],
+    "covers": [{"box": [255, 262, 1350, 246], "page": 0}],
+    "source": "RANSOME · IN W. C. HENRY · 1854 · PP. 202-203"}),
+    "lens", ground=DESK, drop=("VIS-001", "MOT-001", "MOT-003", "TXT-025"), extra=["LOK-027", "VIS-072", "MOT-002"], transition={"durSec": 0.7, "blur": 14})
+chips(n1, 72, [("a Scottish scientist", word("scottish"), CR, 800, {}), ("who studied light", word("studied"), CR, 900, {})], until=word("they", 133.0) - 0.2)
+chips(n1, 100, [("They agree.", word("they", 133.0), CR, 880, ACC)], until=word("they", 136.0) - 0.3)
 
 # ---- O: fine as a window; the open question at the optic nerve (FIX 9)
 PLATE = {"x": 680, "y": 130, "w": 1060, "h": 830, "tilt": 1.0}
@@ -313,18 +311,16 @@ chips(o, 64, [("a good one", word("good"), 120, 640, {})], until=word("but", 157
 chips(o, 110, [("1844", word("1844", 158.0), 120, 620, ACC)], until=word("nobody") - 0.15, maxw=520)
 chips(o, 64, [("nobody can look", word("nobody"), 120, 640, {})], until=END(o), maxw=520)
 
-# ---- P: p.203, the public funeral
-p = shot(B(64, 65, 66, 67, 68), "P_funeral", "ArchivalScanCard", lambda r: dict(HENRY(203), **{
-    "crop": [20, 560, 1320, 1257], "side": "left", "source": "W. C. HENRY · 1854 · P. 203", "sourceSize": 24,
+# ---- P: p.203: the funeral lines torn out as a strip on a colour field (PageStage clip)
+p = shot(B(64, 65, 66, 67, 68), "P_funeral", "PageStage", lambda r: dict(HENRY(203), **{
+    "mode": "clip", "clip": {"box": [20, 800, 1330, 196], "field": "#FF9A7A", "w": 1640, "at": [960, 430], "tilt": 1.0, "atSec": 0.0, "seed": 9},
     "highlights": hl(203, "The public funeral", r(word("public", 166.0))) + hl(203, "took place on Monday August 12", r(word("public", 166.0)))
                   + hl(203, "by upwards of forty thousand spectators", r(word("tens"))),
-    "callout": {"atSec": r(word("public", 166.0)), "dim": 0.55},
-    "quote": "The public funeral took place on Monday, August 12", "quoteAtSec": r(word("public", 166.0)),
-    "notes": [{"text": "MANCHESTER · 12 AUGUST 1844", "atSec": r(word("couple")), "accent": True}]}),
-    "band", ground=DESK, extra=["LOK-027"], transition={"dir": "up", "tone": "paper"})
-chips(p, 100, [("tens of thousands", word("tens"), CX, 820, ACC)], until=word("very") - 0.2)
-chips(p, 72, [("very few of them know", word("very"), CX, 840, {})], until=word("as", 174.5) - 0.2)
-chips(p, 100, [("as he asked", word("as", 174.5), CX, 820, ACC)], until=END(p))
+    "source": "W. C. HENRY · 1854 · P. 203"}),
+    "band", drop=("VIS-001", "MOT-001", "MOT-003", "TXT-011", "LOK-027", "TEX-009"), extra=["VIS-072", "MOT-002"], transition={"dir": "up", "tone": "paper"})
+chips(p, 100, [("tens of thousands", word("tens"), CR, 860, ACC)], until=word("very") - 0.2)
+chips(p, 72, [("very few of them know", word("very"), CR, 880, {})], until=word("as", 174.5) - 0.2)
+chips(p, 100, [("as he asked", word("as", 174.5), CR, 860, ACC)], until=END(p))
 
 # ---- Q: put away, and it waits (abstract brush drift; the last frame is act 7's first)
 q = shot(B(69, 70, 71), "Q_waits", "KeywordPanel", {"panel": {"chips": []}, "labels": []}, "leak",

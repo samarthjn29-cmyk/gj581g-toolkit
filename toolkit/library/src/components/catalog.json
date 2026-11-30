@@ -346,5 +346,11 @@
     "beatType": 3,
     "energy": "Calm",
     "grid": false
+  },
+  "PageStage": {
+    "assetId": "VIS-072",
+    "beatType": 1,
+    "energy": "Calm",
+    "grid": false
   }
 }
