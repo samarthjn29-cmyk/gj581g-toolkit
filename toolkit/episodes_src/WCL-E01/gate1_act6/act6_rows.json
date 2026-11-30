@@ -45,7 +45,7 @@
   "SRC-009",
   "public/assets/sources/manchester_plan_1794.jpg",
   "",
-  "Calm. A_manchester: TRN-007 slide; ArchivalScanCard on SRC-009 (Manchester plan 1794: the town of act 3's talk), side left, on the cream paper desk (TEX-009). Dateline MANCHESTER · JULY 1844. Chips right of the card at x 1110. Chip 'fifty years' on 'Fifty' (2.40), then 'that talk in Manchester' on 'talk'."
+  "Calm. A_manchester: TRN-007 slide; ArchivalScanCard on SRC-009 (Manchester plan 1794: the town of act 3's talk), side left, on the cream paper desk (TEX-009), tagged MANCHESTER · 31 OCT 1794 (the plan carries no 1844 claim; fact-check 2 FIX 1). The 1844 dateline sits on the bare desk, not on the plan. Chips right of the card at x 1110. Chip 'fifty years' on 'Fifty' (2.40), then 'that talk in Manchester' on 'talk'."
  ],
  [
   "E01-A6-03",
@@ -93,7 +93,7 @@
   "SRC-009",
   "",
   "",
-  "Dateline MANCHESTER · JULY 1844 on 'July'; chip '1844' (120 px, accent) on 'eighteen'."
+  "Dateline MANCHESTER · JULY 1844 on the desk on 'July'; chip '1844' (120 px, accent) on 'eighteen'."
  ],
  [
   "E01-A6-05",
@@ -117,7 +117,7 @@
   "SRC-004",
   "public/assets/sources/dalton_turner1834.jpg",
   "",
-  "Calm. B_famous: TRN-006 push; the Turner mezzotint of Dalton (SRC-004, 1834) as a portrait card, side left; a sticker of his 1808 atomic symbols (SRC-031, VIS-060) lands on 'atom'. Tag MEZZOTINT · 1834. Chips on the spoken words only. Chip 'seventy-seven' (110 px, accent) on 'seventy'."
+  "Calm. B_famous: TRN-006 push; the Turner mezzotint of Dalton (SRC-004, 1834) as a portrait card, side left; a sticker of his 1808 atomic symbols (SRC-031, VIS-060) lands on 'atom'. Tag JOHN DALTON · MEZZOTINT · 1834 (fact-check 2 FIX 2). Chips on the spoken words only. Chip 'seventy-seven' (110 px, accent) on 'seventy'."
  ],
  [
   "E01-A6-06",
@@ -381,7 +381,7 @@
   "SRC-067",
   "public/assets/sources/henry1854_p199.jpg",
   "",
-  "Calm. D_ransome: LensSettle (TRN-017) inside the scene, the same page lower on the line 'My highly valued friend, Mr. Joseph A. Ransome, Dalton's medical attendant'. H5 \"Mr. Joseph A. Ransome\" on 'Joseph'; chip 'a surgeon' on 'surgeon'."
+  "Calm. D_ransome: LensSettle (TRN-017) inside the scene, the same page lower on the line 'My highly valued friend, Mr. Joseph A. Ransome, Dalton's medical attendant'; the callout dim keeps the 1837 stroke account below it unreadable (fact-check 2 FIX 3). H5 \"Mr. Joseph A. Ransome\" on 'Joseph'; chip 'a surgeon' on 'surgeon'."
  ],
  [
   "E01-A6-17",
@@ -429,7 +429,7 @@
   "SRC-007",
   "public/assets/sources/henry1854_p25_wish_line.png",
   "",
-  "Calm. D2_the_wish: TRN-007 slide; act 3's wish-line strip (SRC-007 p.25, 'his strongly expressed wish'), on its own page blurred, washed light; highlight on 'wish'. Callback, so 'what Dalton asked' has its proof on screen. Highlight \"his strongly expressed wish\" on 'asked'; chip 'what Dalton asked' (accent)."
+  "Calm. D2_the_wish: TRN-007 slide; act 3's wish-line strip (SRC-007 p.25, 'his strongly expressed wish'), on its own page blurred (24 px+), washed light and cropped so the 'vitreous humour was of a pale yellow colour' line is never readable (fact-check 2 FIX 4); highlight on 'wish'. Callback, so 'what Dalton asked' has its proof on screen. Highlight \"his strongly expressed wish\" on 'asked'; chip 'what Dalton asked' (accent)."
  ],
  [
   "E01-A6-19",
@@ -453,7 +453,7 @@
   "SRC-067",
   "public/assets/sources/henry1854_p201.jpg",
   "",
-  "Calm. E1_next_day: TRN-020 page turn to Henry p.201 (Ransome's own account), source tag WILLIAM HENRY · 1854 · P. 201. H \"On the following day, an examination of the head\" on 'next'; chip 'the next day'."
+  "Calm. E1_next_day: TRN-020 page turn to Henry p.201 (Ransome's own account), source tag WILLIAM HENRY · 1854 · P. 201; crop ends above 'The weight of the brain' (the Bally / 'organ of colour' passage is never shown; fact-check 2 FIX 5). H \"On the following day, an examination of the head\" on 'next'; chip 'the next day'."
  ],
  [
   "E01-A6-20",
@@ -477,7 +477,7 @@
   "SRC-067",
   "public/assets/sources/henry1854_p202.jpg",
   "",
-  "Calm. E2_in_situ: TRN-020 page turn to p.202, source tag WILLIAM HENRY · 1854 · P. 202. H \"The eyes, in situ, presented no peculiarity\" on 'looks'; chip 'where they are'."
+  "Calm. E2_in_situ: TRN-020 page turn to p.202, source tag WILLIAM HENRY · 1854 · P. 202; every p.202 crop starts below the page's first four lines (Bally's phrenology 'explanation'), or the callout dims them (fact-check 2 FIX 6). H \"The eyes, in situ, presented no peculiarity\" on 'looks'; chip 'where they are'."
  ],
  [
   "E01-A6-21",
@@ -861,7 +861,7 @@
   "SRC-004",
   "public/assets/sources/dalton_turner1834.jpg",
   "",
-  "Peak (the act's one designed flashy move). I2_window: LensDive (VIS-032) on Dalton's 1834 portrait; brackets on his spectacle lens on 'window', the dive into it; inside, a scarlet and a green paper scrap (ILLUSTRATION). Calm push after the dive. Brackets lock on the lens on 'window'; chip 'a little window'."
+  "Peak (the act's one designed flashy move). I2_window: LensDive (VIS-032) on Dalton's 1834 portrait; brackets on his eye (the pupil behind the spectacle glass) on 'window', the dive into it; ILLUSTRATION on screen from here to the end of L (fact-check 2 FIX 7); inside, a scarlet and a green paper scrap (ILLUSTRATION). Calm push after the dive. Brackets lock on his eye on 'window'; chip 'a little window'."
  ],
  [
   "E01-A6-37",
@@ -1029,7 +1029,7 @@
   "SRC-004, SRC-067",
   "",
   "",
-  "Quote chip '\"was as great as ever\"' builds on 'difference'; tag RANSOME · 1844 · HENRY P. 202."
+  "Quote chip '\"was as great as ever\"' builds on 'difference'; tag RANSOME · IN HENRY 1854 · P. 202 (fact-check 2 FIX 8)."
  ],
  [
   "E01-A6-44",
@@ -1365,7 +1365,7 @@
   "",
   "",
   "",
-  "Calm. O_window: TRN-007 slide; EyeDiagram (VIS-019) section: the front (cornea, lens, jelly) glows clear, a question mark settles at the back (the part that does the sensing) and dims on 'check'. Tag ILLUSTRATION. Front glow on 'plain'; chip 'fine as a window' on 'fine'."
+  "Calm. O_window: TRN-007 slide; EyeDiagram (VIS-019) section: the front (cornea, lens, jelly) glows clear, a question mark settles at the optic nerve behind the eye, not on the retina (p.202: the retina 'presented no peculiarity'; fact-check 2 FIX 9), and dims on 'check'. Tag ILLUSTRATION. Front glow on 'plain'; chip 'fine as a window' on 'fine'."
  ],
  [
   "E01-A6-58",
@@ -1413,7 +1413,7 @@
   "",
   "",
   "",
-  "Question mark at the back on 'part'."
+  "Question mark at the optic nerve on 'part'."
  ],
  [
   "E01-A6-60",
