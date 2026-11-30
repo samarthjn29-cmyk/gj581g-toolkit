@@ -10,9 +10,9 @@
     "src/components/ArchivalScanCard.tsx"
    ],
    "status": "Active",
-   "use": "Best use: a real document or quote as proof (a page, a letter, a paper), with the quoted words highlighted. Limit: max 30% of runtime. Not for: a page with nothing highlighted or said about it.",
+   "use": "Best use: a real document or quote as proof (a page, a letter, a paper), with the quoted words highlighted. Limit: max 40% of runtime (raised to 40% at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\"). Not for: a page with nothing highlighted or said about it.",
    "maxBeats": null,
-   "maxShare": 30
+   "maxShare": 40
   },
   "VIS-002": {
    "id": "VIS-002",
@@ -479,8 +479,8 @@
     "public/sfx/soft-whoosh.wav"
    ],
    "status": "Active",
-   "use": "Best use: a light beam or a camera move starting, rising into the next cut, in a pause. Limit: max 6 beats per episode. Not for: under narration words, or every transition.",
-   "maxBeats": 6,
+   "use": "Best use: a light beam or a camera move starting, rising into the next cut, in a pause. Limit: max 7 beats per episode (raised to 7 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\"). Not for: under narration words, or every transition.",
+   "maxBeats": 7,
    "maxShare": null
   },
   "SFX-002": {
@@ -528,8 +528,8 @@
     "public/sfx/muted-thump.wav"
    ],
    "status": "Active",
-   "use": "Best use: one big number or reveal landing, in the pause after the line. Limit: max 4 beats per episode. Not for: ordinary labels.",
-   "maxBeats": 4,
+   "use": "Best use: one big number or reveal landing, in the pause after the line. Limit: max 5 beats per episode (raised to 5 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\"). Not for: ordinary labels.",
+   "maxBeats": 5,
    "maxShare": null
   },
   "SFX-006": {
@@ -540,8 +540,8 @@
     "public/sfx/cardstock-slide.wav"
    ],
    "status": "Active",
-   "use": "Best use: a real page or document arriving on screen, in the pause before its line. Limit: max 10 beats per episode. Not for: text cards or diagrams.",
-   "maxBeats": 10,
+   "use": "Best use: a real page or document arriving on screen, in the pause before its line. Limit: max 18 beats per episode (raised to 18 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\"). Not for: text cards or diagrams.",
+   "maxBeats": 18,
    "maxShare": null
   },
   "SFX-007": {
@@ -858,8 +858,8 @@
     "src/components/PushThrough.tsx"
    ],
    "status": "Active",
-   "use": "Best use: when the next shot grows out of a key picture in the last one (a detail becomes the next scene). Limit: max 14 beats per episode (raised from 8, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026); never two in a row. Not for: ordinary cuts (use TRN-001).",
-   "maxBeats": 14,
+   "use": "Best use: when the next shot grows out of a key picture in the last one (a detail becomes the next scene). Limit: max 18 beats per episode (raised to 18 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 8, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026); never two in a row. Not for: ordinary cuts (use TRN-001).",
+   "maxBeats": 18,
    "maxShare": null
   },
   "LOK-010": {
@@ -922,8 +922,8 @@
     "public/assets/sources/dalton_turner1834_halftone_full.png"
    ],
    "status": "Active",
-   "use": "Best use: John Dalton's face where the story needs the man himself (WCL-E01), always tagged JOHN DALTON · 1834 (Sam, 23 Nov 2026: keep the tag). The halftone and trace versions are stylised forms of the same print. Limit: max 16 beats per episode (raised from 12, Sam approved 24 Nov 2026: 'Try doing all 3'). Not for: any beat set before 1834 without the tag; never retouched to change his face, never animated to speak.",
-   "maxBeats": 16,
+   "use": "Best use: John Dalton's face where the story needs the man himself (WCL-E01), always tagged JOHN DALTON · 1834 (Sam, 23 Nov 2026: keep the tag). The halftone and trace versions are stylised forms of the same print. Limit: max 34 beats per episode (raised to 34 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 12, Sam approved 24 Nov 2026: 'Try doing all 3'). Not for: any beat set before 1834 without the tag; never retouched to change his face, never animated to speak.",
+   "maxBeats": 34,
    "maxShare": null
   },
   "SRC-005": {
@@ -1007,8 +1007,8 @@
     "src/components/SpectrumStrip.tsx"
    ],
    "status": "Active",
-   "use": "Best use: a line that names wavelengths or the band of colours (Newton's spectrum, Dalton's six against his two). Limit: max 28 beats per episode (raised from 5, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026). Not for: background colour or transitions. (Raised to 28 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
-   "maxBeats": 28,
+   "use": "Best use: a line that names wavelengths or the band of colours (Newton's spectrum, Dalton's six against his two). Limit: max 29 beats per episode (raised to 29 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 5, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026). Not for: background colour or transitions. (Raised to 28 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
+   "maxBeats": 29,
    "maxShare": null
   },
   "PKG-005": {
@@ -1410,8 +1410,8 @@
     "src/components/EyeDiagram.tsx"
    ],
    "status": "Active",
-   "use": "Best use: lines about the eye itself (Dalton's tinted-jelly idea, the request, Ransome's examination). Limit: max 32 beats per episode (raised from 10, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026). Not for: lines about light or the brain with no eye in them. (Raised to 32 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
-   "maxBeats": 32,
+   "use": "Best use: lines about the eye itself (Dalton's tinted-jelly idea, the request, Ransome's examination). Limit: max 40 beats per episode (raised to 40 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 10, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026). Not for: lines about light or the brain with no eye in them. (Raised to 32 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
+   "maxBeats": 40,
    "maxShare": null
   },
   "VIS-020": {
@@ -1434,8 +1434,8 @@
     "src/components/DatelineTag.tsx"
    ],
    "status": "Active",
-   "use": "Best use: the first time a new place or date opens a scene. Limit: max 40 beats per episode (raised from 24, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026; from 12 at act 2 Gate 1). Not for: every line with a year in it.",
-   "maxBeats": 40,
+   "use": "Best use: the first time a new place or date opens a scene. Limit: max 60 beats per episode (raised to 60 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 24, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026; from 12 at act 2 Gate 1). Not for: every line with a year in it.",
+   "maxBeats": 60,
    "maxShare": null
   },
   "SFX-013": {
@@ -1531,8 +1531,8 @@
     "src/components/SlideAcross.tsx"
    ],
    "status": "Active",
-   "use": "Best use: moving into or out of a document, or between two documents (a scene change, not within a scene). Limit: max 16 beats per episode (raised from 8, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026); never two in a row. Not for: cuts inside one scene (TRN-001) or a detail growing into the next shot (TRN-006).",
-   "maxBeats": 16,
+   "use": "Best use: moving into or out of a document, or between two documents (a scene change, not within a scene). Limit: max 26 beats per episode (raised to 26 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 8, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026); never two in a row. Not for: cuts inside one scene (TRN-001) or a detail growing into the next shot (TRN-006).",
+   "maxBeats": 26,
    "maxShare": null
   },
   "VIS-023": {
@@ -1700,8 +1700,8 @@
     "public/assets/sources/dalton1808_symbols_line.png"
    ],
    "status": "Active",
-   "use": "Best use: Dalton's atomic theory (1808): beside his portrait, or when atoms are named. Limit: max 4 beats per episode; shown as the plate or its one-ink line mask (changes credited). Not for: decorating unrelated chemistry.",
-   "maxBeats": 4,
+   "use": "Best use: Dalton's atomic theory (1808): beside his portrait, or when atoms are named. Limit: max 5 beats per episode (raised to 5 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\"); shown as the plate or its one-ink line mask (changes credited). Not for: decorating unrelated chemistry.",
+   "maxBeats": 5,
    "maxShare": null
   },
   "LOK-017": {
@@ -2069,8 +2069,8 @@
     "public/sfx/kit/tactile/page_turn.wav"
    ],
    "status": "Active",
-   "use": "Best use: under a whoosh when the thing moving is paper (a collage scrap, a torn note, an archival page sliding), 8-10 dB under the hero; alone, quietly, when a page settles. Rotate the three files. Limit: max 10 beats per episode; never on every collage piece (one per shot). Not for: text cards, diagrams, or a document arriving (SFX-006). (Raised to 12 at WCL-E01 act 1 v2 Gate 2, Sam approved 25 Nov 2026: \"Raise all (Recommended)\".)",
-   "maxBeats": 12,
+   "use": "Best use: under a whoosh when the thing moving is paper (a collage scrap, a torn note, an archival page sliding), 8-10 dB under the hero; alone, quietly, when a page settles. Rotate the three files. Limit: max 18 beats per episode (raised to 18 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") across SFX-016 and SFX-028's paper files (raised from 10 at WCL-E01 act 1 v2 Gate 2, Sam approved 25 Nov 2026: \"Raise all (Recommended)\"); never on every collage piece (one per shot). Not for: text cards, diagrams, or a document arriving (SFX-006).",
+   "maxBeats": 18,
    "maxShare": null
   },
   "SFX-017": {
@@ -2124,8 +2124,8 @@
     "public/sfx/kit/whoosh/low_whoosh_v3.wav"
    ],
    "status": "Active",
-   "use": "Best use: the hero sound of a camera move or something emerging (a push-in, a slide cut, a dive into a lens), starting 0.1-0.2 s before the move; rotate v1/v2/v3. Limit: max 12 beats per episode (raised from 8, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026), one per shot; sits in a pause or 20 dB under the voice. Not for: every cut, text or arrows appearing.",
-   "maxBeats": 12,
+   "use": "Best use: the hero sound of a camera move or something emerging (a push-in, a slide cut, a dive into a lens), starting 0.1-0.2 s before the move; rotate v1/v2/v3. Limit: max 14 beats per episode (raised to 14 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 8, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026), one per shot; sits in a pause or 20 dB under the voice. Not for: every cut, text or arrows appearing.",
+   "maxBeats": 14,
    "maxShare": null
   },
   "SFX-021": {
@@ -2591,8 +2591,8 @@
     "public/sfx/kit/tactile/soft_pop_v3.wav"
    ],
    "status": "Active",
-   "use": "Best use: the one cut-out, map pin (MOT-012) or tag landing that matters in a shot, in the pause after its word, texture level (22-28 dB under the voice); and, from the energy rules (ENERGY.md rule 9, 25 Nov 2026), each big key-word chip as it slams in. Rotate v1-v3. Limit: max 60 beats per episode (raised from 30 at WCL-E01 act 2 v2 Gate 3, Sam approved 26 Nov 2026: \"Raise both (Recommended)\"); one per chip or landing, never on every entrance. Not for: page highlights.",
-   "maxBeats": 60,
+   "use": "Best use: the one cut-out, map pin (MOT-012) or tag landing that matters in a shot, in the pause after its word, texture level (22-28 dB under the voice); and, from the energy rules (ENERGY.md rule 9, 25 Nov 2026), each big key-word chip as it slams in. Rotate v1-v3. Limit: max 120 beats per episode (raised to 120 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 30 at WCL-E01 act 2 v2 Gate 3, Sam approved 26 Nov 2026: \"Raise both (Recommended)\"); one per chip or landing, never on every entrance. Not for: page highlights.",
+   "maxBeats": 120,
    "maxShare": null
   },
   "SFX-027": {
@@ -3611,8 +3611,8 @@
     "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg"
    ],
    "status": "Active",
-   "use": "Best use: the paper world behind and inside things: page and card grounds (placement ground), a paper or card hero (placement object), the dark room's plaster wall in WCL-E01 act 4 (7 room shots). Limit: max 40 beats per episode across the kit; each file at most 12 of them; strength as TEX-007 (inside pieces, low); never over text, lines or numbers (DIRECTOR rule 21), never on archival scans or TODAY photos (rule 25). Not for: one texture over the whole frame (TEX-007 rule).",
-   "maxBeats": 40,
+   "use": "Best use: the paper world behind and inside things: page and card grounds (placement ground), a paper or card hero (placement object), the dark room's plaster wall in WCL-E01 act 4 (7 room shots). Limit: max 80 beats per episode (raised to 80 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") across the kit; each file at most 12 of them; strength as TEX-007 (inside pieces, low); never over text, lines or numbers (DIRECTOR rule 21), never on archival scans or TODAY photos (rule 25). Not for: one texture over the whole frame (TEX-007 rule).",
+   "maxBeats": 80,
    "maxShare": null
   },
   "SRC-063": {
