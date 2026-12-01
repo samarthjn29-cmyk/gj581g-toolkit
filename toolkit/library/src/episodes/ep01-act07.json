@@ -79,7 +79,7 @@
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 21.46,
+   "atSec": 20.78,
    "volumeDb": -25.0
   },
   {
@@ -91,24 +91,18 @@
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 23.04,
-   "volumeDb": -25.0
-  },
-  {
-   "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 23.36,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 26.86,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 28.0,
    "volumeDb": -25.0
   },
@@ -117,6 +111,12 @@
    "atSec": 30.01,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 31.38,
+   "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
@@ -405,13 +405,13 @@
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 140.43,
+   "atSec": 139.81,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 142.37,
+   "atSec": 142.13,
    "volumeDb": -25.0
   },
   {
@@ -451,20 +451,20 @@
    "volumeDb": -25.0
   },
   {
-   "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 154.87,
-   "volumeDb": -25.0
-  },
-  {
    "id": "SFX-006",
    "atSec": 156.44,
    "volumeDb": -22.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 160.89,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 161.53,
    "volumeDb": -25.0
   },
   {
@@ -492,6 +492,36 @@
    "volumeDb": -25.0
   },
   {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 173.75,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 174.75,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 175.83,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 176.91,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 178.61,
+   "volumeDb": -25.0
+  },
+  {
    "id": "SFX-024",
    "atSec": 180.0,
    "volumeDb": -21.0,
@@ -499,19 +529,19 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 182.63,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 185.57,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 187.11,
    "volumeDb": -25.0
   },
@@ -523,37 +553,37 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 190.35,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 192.25,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 197.52,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 200.48,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 201.14,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 201.8,
    "volumeDb": -25.0
   },
@@ -565,32 +595,32 @@
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 203.84,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
    "atSec": 203.99,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
    "atSec": 204.14,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
    "atSec": 204.76,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 206.66,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 206.44,
    "volumeDb": -25.0
   },
   {
@@ -598,6 +628,12 @@
    "atSec": 207.67,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 209.96,
+   "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
@@ -822,7 +858,7 @@
       "detail": "Manchester Lit & Phil"
      }
     ],
-    "firstSec": -6.76,
+    "firstSec": 4.12,
     "stepSec": 0.9
    },
    "beatTimes": [
@@ -963,7 +999,8 @@
        "aqueous",
        "vitreous"
       ],
-      "atSec": 0.3
+      "atSec": 0.3,
+      "untilSec": 2.8
      }
     ],
     "question": {
@@ -1027,13 +1064,11 @@
        },
        {
         "text": "wasn't new",
-        "atSec": 3.94,
+        "atSec": 3.26,
         "x": 120,
         "y": 680
        }
-      ],
-      "untilSec": 4.42,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -1194,26 +1229,19 @@
       "exitSec": 0.25
      },
      {
-      "size": 96,
+      "size": 75,
       "chips": [
        {
         "text": "Thomas Young",
         "atSec": 4.47,
-        "x": 1110,
-        "y": 900,
+        "x": 1040,
+        "y": 780,
         "accent": true
-       }
-      ],
-      "untilSec": 5.41,
-      "exitSec": 0.25
-     },
-     {
-      "size": 70,
-      "chips": [
+       },
        {
         "text": "a different guess",
         "atSec": 5.61,
-        "x": 1110,
+        "x": 1040,
         "y": 900
        }
       ],
@@ -1267,7 +1295,7 @@
     ],
     "atSec": 11.51,
     "caption": "YOUNG'S GUESS · ILLUSTRATION",
-    "startSec": 3.91
+    "startSec": 2.4099999999999997
    },
    "beatTimes": [
     [
@@ -1321,7 +1349,7 @@
       "chips": [
        {
         "text": "the back of the eye",
-        "atSec": -7.05,
+        "atSec": 1.29,
         "x": 120,
         "y": 400
        },
@@ -1503,7 +1531,7 @@
       "exitSec": 0.25
      },
      {
-      "size": 54,
+      "size": 80,
       "chips": [
        {
         "text": "what was left of that eye",
@@ -1627,7 +1655,7 @@
         "accent": true
        }
       ],
-      "untilSec": 113.61,
+      "untilSec": 7.19,
       "exitSec": 0.25
      },
      {
@@ -1921,15 +1949,11 @@
      }
     ],
     "startSec": 0.2,
-    "centre": {
-     "text": "named after him",
-     "atSec": 5.16,
-     "untilSec": 7.68
-    },
     "labels": [
      {
       "text": "1 Da · A UNIT OF ATOMIC MASS",
       "atSec": 9.82,
+      "untilSec": 10.98,
       "x": 960,
       "y": 990,
       "align": "center",
@@ -2004,7 +2028,7 @@
         "text": "the thing he couldn't see",
         "atSec": 11.18,
         "x": 120,
-        "y": 160,
+        "y": 900,
         "accent": true
        }
       ],
@@ -2165,26 +2189,19 @@
         "text": "a pink flower",
         "atSec": 3.77,
         "x": 140,
-        "y": 600
+        "y": 560
        },
        {
         "text": "a candle",
         "atSec": 4.85,
         "x": 140,
-        "y": 720
-       }
-      ],
-      "untilSec": 5.31,
-      "exitSec": 0.25
-     },
-     {
-      "size": 106,
-      "chips": [
+        "y": 680
+       },
        {
         "text": "two brothers",
         "atSec": 5.89,
         "x": 140,
-        "y": 660,
+        "y": 800,
         "accent": true
        }
       ],
@@ -2319,7 +2336,7 @@
       "exitSec": 0.25
      },
      {
-      "size": 63,
+      "size": 110,
       "chips": [
        {
         "text": "in whoever is looking",
@@ -2444,9 +2461,7 @@
         "y": 96,
         "accent": true
        }
-      ],
-      "untilSec": 5.11,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -2625,12 +2640,10 @@
         "text": "something real is out there",
         "atSec": 5.7,
         "x": 140,
-        "y": 820,
+        "y": 900,
         "accent": true
        }
-      ],
-      "untilSec": 6.43,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -2726,7 +2739,7 @@
         "y": 820
        }
       ],
-      "untilSec": 55.0,
+      "untilSec": 4.12,
       "exitSec": 0.25
      },
      {
@@ -2734,12 +2747,12 @@
       "chips": [
        {
         "text": "most of our instruments agree",
-        "atSec": 4.94,
+        "atSec": 4.32,
         "x": 1040,
         "y": 760
        }
       ],
-      "untilSec": 5.48,
+      "untilSec": 6.02,
       "exitSec": 0.25
      },
      {
@@ -2747,14 +2760,12 @@
       "chips": [
        {
         "text": "the same words",
-        "atSec": 6.88,
+        "atSec": 6.64,
         "x": 1040,
         "y": 760,
         "accent": true
        }
-      ],
-      "untilSec": 7.56,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -3007,14 +3018,20 @@
    "overlay": {
     "chips": [
      {
-      "size": 48,
+      "size": 80,
       "chips": [
        {
-        "text": "the instruments can differ",
+        "text": "the instruments",
         "atSec": 4.37,
         "x": 1110,
-        "y": 880,
+        "y": 780,
         "accent": true
+       },
+       {
+        "text": "can differ",
+        "atSec": 5.01,
+        "x": 1110,
+        "y": 900
        }
       ],
       "untilSec": 5.55,
@@ -3150,6 +3167,44 @@
       ],
       "untilSec": 17.11,
       "exitSec": 0.25
+     },
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "light",
+        "atSec": 11.23,
+        "x": 236,
+        "y": 680
+       },
+       {
+        "text": "object",
+        "atSec": 12.23,
+        "x": 526,
+        "y": 680
+       },
+       {
+        "text": "eye",
+        "atSec": 13.31,
+        "x": 884,
+        "y": 680,
+        "accent": true
+       },
+       {
+        "text": "brain",
+        "atSec": 14.39,
+        "x": 1156,
+        "y": 680
+       },
+       {
+        "text": "words",
+        "atSec": 16.09,
+        "x": 1463,
+        "y": 680
+       }
+      ],
+      "untilSec": 17.11,
+      "exitSec": 0.25
      }
     ]
    }
@@ -3241,7 +3296,7 @@
    "overlay": {
     "chips": [
      {
-      "size": 61,
+      "size": 66,
       "chips": [
        {
         "text": "something to look at",
@@ -3322,7 +3377,7 @@
     "focus": 0.5,
     "zoom": 1.0,
     "clipStartSec": 0,
-    "playbackRate": 0.6,
+    "playbackRate": 0.4,
     "push": 0.03,
     "labels": [],
     "tag": {
@@ -3444,9 +3499,7 @@
         "x": 140,
         "y": 800
        }
-      ],
-      "untilSec": 12.84,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -3504,19 +3557,19 @@
        {
         "text": "red",
         "atSec": 1.13,
-        "x": 265,
+        "x": 1285,
         "y": 300
        },
        {
         "text": "green",
         "atSec": 1.28,
-        "x": 621,
+        "x": 660,
         "y": 300
        },
        {
         "text": "blue",
         "atSec": 1.43,
-        "x": 1113,
+        "x": 295,
         "y": 300
        }
       ],
@@ -3529,7 +3582,7 @@
        {
         "text": "?",
         "atSec": 2.05,
-        "x": 1525,
+        "x": 1620,
         "y": 300,
         "accent": true
        }
@@ -3542,14 +3595,12 @@
       "chips": [
        {
         "text": "the whole rainbow?",
-        "atSec": 3.95,
+        "atSec": 3.73,
         "x": 140,
         "y": 860,
         "accent": true
        }
-      ],
-      "untilSec": 4.59,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -3627,11 +3678,11 @@
    "overlay": {
     "chips": [
      {
-      "size": 60,
+      "size": 110,
       "chips": [
        {
         "text": "the person next to you",
-        "atSec": -52.88,
+        "atSec": 2.21,
         "x": 200,
         "y": 400,
         "accent": true
@@ -3656,7 +3707,7 @@
         "y": 520
        }
       ],
-      "untilSec": 6.03,
+      "untilSec": 6.87,
       "exitSec": 0.25
      },
      {
@@ -3823,9 +3874,7 @@
         "y": 96,
         "accent": true
        }
-      ],
-      "untilSec": 11.79,
-      "exitSec": 0.25
+      ]
      }
     ]
    }

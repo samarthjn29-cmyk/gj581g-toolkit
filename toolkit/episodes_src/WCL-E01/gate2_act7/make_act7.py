@@ -81,6 +81,11 @@ def chips(d, size, cs, until=None, maxw=None):
     for t, at, x, y, ex in cs:
         room = maxw or ((1800 - x) if x >= 1000 else 760)
         size = min(size, int(room / (0.53 * len(t) + 0.8)))
+    for t, at, *_ in cs:  # Gate 3 act 7: a word() lookup can land on the same word in another shot
+        assert d["start"] - 0.3 <= at <= d["end"], f"{d['id']}: chip '{t}' at {at} outside the shot"
+    assert sum(1 for *_, ex in cs if ex.get("accent")) <= 1, f"{d['id']}: one accent chip per panel"
+    if until is not None:
+        assert d["start"] < until <= d["end"], f"{d['id']}: until {until} outside the shot"
     panel = {"size": size, "chips": [{"text": t, "atSec": round(at - s, 2), "x": x, "y": y, **ex} for t, at, x, y, ex in cs]}
     if until is not None:
         panel["untilSec"] = round(until - s, 2)
@@ -114,7 +119,7 @@ a2 = shot(B(5, 6, 7), "A2_record", "CleanUICard", lambda r: {
     "kicker": "SCIENCE MUSEUM GROUP · COLLECTION RECORD", "title": "Remains of John Dalton's eyes",
     "nodes": [{"label": "Object number", "detail": "Y1997.6.38"}, {"label": "Made", "detail": "1844"},
               {"label": "Collection", "detail": "Manchester Lit & Phil"}],
-    "firstSec": r(word("remains")) - 0.2, "stepSec": 0.9},
+    "firstSec": r(word("remains", 14.0)) - 0.2, "stepSec": 0.9},
     "block", ground=DESK, transition={"color": "#F2B48C", "side": "left"})
 chips(a2, 96, [("listed simply as", word("simply"), 120, 900, {})], until=END(a2))
 
@@ -126,12 +131,12 @@ CAPS = [{"text": "THE EYE · SIMPLIFIED", "mono": True, "atSec": -1, "at": [724,
         {"text": "Retina", "atSec": -1, "at": [1560, 318], "anchor": [1428, 398]}]
 b1 = shot(B(8, 9), "B1_sensing", "EyeDiagram", lambda r: {
     "mode": "plate", "startSec": 0, "card": PLATE, "captions": CAPS + [{"text": "Optic nerve", "atSec": 0.4, "at": [1500, 800], "anchor": [1560, 640], "size": 30}],
-    "outlines": [{"parts": ["aqueous", "vitreous"], "atSec": 0.3}],
+    "outlines": [{"parts": ["aqueous", "vitreous"], "atSec": 0.3, "untilSec": r(word("sensing"))}],
     "question": {"atSec": r(word("sensing"))},
     "labels": [{"text": "ILLUSTRATION", "atSec": 0.4, "x": 120, "y": 960, "size": 20}]},
     "band", ground=INSET, drop=CARD_IDS + ("TXT-011", "TXT-025", "SRC-067", "VIS-072"), extra=["VIS-019", "MOT-002", "MOT-013", "LOK-029"], transition={"dir": "up", "tone": "paper"})
 chips(b1, 96, [("Ransome's idea", word("ransom's", 17.0), 120, 560, {})], until=word("sensing") - 0.2, maxw=520)
-chips(b1, 96, [("in the sensing", word("sensing"), 120, 560, ACC), ("wasn't new", word("new"), 120, 680, {})], until=END(b1), maxw=520)
+chips(b1, 96, [("in the sensing", word("sensing"), 120, 560, ACC), ("wasn't new", word("wasn't"), 120, 680, {})], maxw=520)
 
 # ---- B2: Young's own 1807 page (SRC-068), the card with his comment
 Y7 = "young1807_v2_p315"
@@ -144,16 +149,15 @@ b2 = shot(B(10, 11, 12), "B2_young", "ArchivalScanCard", lambda r: {
     "source": "THOMAS YOUNG · 1807 · VOL. 2 · P. 315"},
     "tear", ground=DESK)
 chips(b2, 96, [("London · 1807", word("1807"), CX, 900, ACC)], until=word("a", 25.9) - 0.2)
-chips(b2, 96, [("Thomas Young", word("thomas"), CX, 900, ACC)], until=word("different") - 0.2)
-chips(b2, 80, [("a different guess", word("different"), CX, 900, {})], until=END(b2))
+chips(b2, 80, [("Thomas Young", word("thomas"), 1040, 780, ACC), ("a different guess", word("different"), 1040, 900, {})], until=END(b2), maxw=740)
 
 # ---- C: Young's guess: a few kinds, three, the red one missing; hold that thought (one ConeTrio shot, no page)
 c2 = shot(B(13, 14, 15, 16, 17, 18), "C_young_guess", "ConeTrio", lambda r: {
     "preset": "normal", "from": [1, 1, 1], "levels": [0.06, 1, 1], "atSec": r(word("red", 41.0)),
-    "caption": "YOUNG'S GUESS · ILLUSTRATION", "startSec": r(word("three")) - 0.3},
+    "caption": "YOUNG'S GUESS · ILLUSTRATION", "startSec": r(word("few")) - 0.2},
     "dive", ground=INSET, drop=CARD_IDS + ("SRC-006", "VIS-072"), extra=["LOK-029", "MOT-002", "MOT-013"], transition={"focus": [700, 340], "r0": 40},
     hitSec=lambda r: r(word("red", 41.0)))
-chips(c2, 96, [("the back of the eye", word("back"), 120, 400, {}), ("a few kinds of sensing parts", word("few"), 120, 520, {})], until=word("three") - 0.3, maxw=1500)
+chips(c2, 96, [("the back of the eye", word("back", 31.0), 120, 400, {}), ("a few kinds of sensing parts", word("few"), 120, 520, {})], until=word("three") - 0.3, maxw=1500)
 chips(c2, 140, [("Three.", word("three"), 120, 860, ACC)], until=word("and", 37.5) - 0.2, maxw=800)
 chips(c2, 80, [("simply missing", word("missing"), 120, 880, {})], until=word("was", 42.0) - 0.2, maxw=700)
 chips(c2, 96, [("Was Young right?", word("was", 42.0), 120, 880, ACC)], until=word("hold") - 0.2, maxw=800)
@@ -169,7 +173,7 @@ e1 = shot(B(19, 20, 21), "E1_151_years", "TimelineRail", lambda r: {
     "bracket": {"fromYear": 1844, "toYear": 1995, "atSec": r(word("1995")) + 1.0, "text": "151 YEARS"}},
     "leak", transition={"side": "right"})
 chips(e1, 120, [("151 years", word("hundred"), 140, 820, ACC)], until=word("1995") - 0.3)
-chips(e1, 80, [("what was left of that eye", word("left", 54.0)), ][0:0] or [("what was left of that eye", word("left", 54.0), 140, 860, {})], until=END(e1))
+chips(e1, 80, [("what was left of that eye", word("left", 54.0)), ][0:0] or [("what was left of that eye", word("left", 54.0), 140, 860, {})], until=END(e1), maxw=1500)
 
 # ---- E2: the 1995 answer as a citation (SRC-070; FIX 3); the light cracks open on 'answer'
 e2 = shot(B(22, 23, 24), "E2_answer", "CleanUICard", lambda r: {
@@ -179,7 +183,7 @@ e2 = shot(B(22, 23, 24), "E2_answer", "CleanUICard", lambda r: {
     "flash", ground=DESK, extra=["VIS-073"],
     fx=lambda r: {"flare": {"atSec": r(word("answer")) - 0.2, "y": 470, "sec": 1.6}, "dolly": {"to": 1.03, "x": 960, "y": 480}})
 chips(e2, 80, [("a tool Dalton couldn't have imagined", word("imagined") - 0.4, 120, 880, {})], until=word("and", 58.5) - 0.2, maxw=1500)
-chips(e2, 110, [("the eye gave an answer", word("answer"), 120, 880, ACC)], until=word("that's", 63.0) - 0.2, maxw=1500)
+chips(e2, 110, [("the eye gave an answer", word("answer"), 120, 880, ACC)], until=word("that's", 62.5) - 0.2, maxw=1500)
 chips(e2, 96, [("NEXT EPISODE", word("next", 63.0), 120, 880, {})], until=END(e2), maxw=1500)
 
 # ---- F1: his life in two pieces (portrait + the geranium), the name
@@ -207,12 +211,12 @@ g = shot(B(31, 32, 33, 34, 35), "G_list", "CardCarousel", lambda r: {
               {"color": TILE[2], "tag": ""}, {"color": TILE[3], "tag": ""}, {"color": TILE[5], "tag": ""}],
     "moves": [{"atSec": r(word("unit")) - 0.3, "to": 0, "durSec": 1.2},
               {"atSec": r(word("thing", 93.0)) - 0.3, "to": 1, "durSec": 1.2}],
-    "startSec": 0.2, "centre": {"text": "named after him", "atSec": r(word("whole")), "untilSec": r(word("unit")) - 0.4},
-    "labels": [{"text": "1 Da · A UNIT OF ATOMIC MASS", "atSec": r(word("dalton", 92.5)), "x": 960, "y": 990, "align": "center", "size": 24}]},
+    "startSec": 0.2,
+    "labels": [{"text": "1 Da · A UNIT OF ATOMIC MASS", "atSec": r(word("dalton", 92.5)), "untilSec": r(word("thing", 93.0)) - 0.2, "x": 960, "y": 990, "align": "center", "size": 24}]},
     "whip", transition={"dir": "left"})
 chips(g, 72, [("one thing named after them", word("one", 83.5), 120, 160, {})], until=word("dalton", 86.0) - 0.2, maxw=1500)
 chips(g, 110, [("a whole list", word("whole"), 120, 160, ACC)], until=word("among") - 0.2, maxw=1500)
-chips(g, 80, [("the thing he couldn't see", word("thing", 93.0), 120, 160, ACC)], until=END(g), maxw=1500)
+chips(g, 80, [("the thing he couldn't see", word("thing", 93.0), 120, 900, ACC)], until=END(g), maxw=1500)
 
 # ---- H: back to the candle in Kendal (act 1's world, the geranium cut-out)
 h = shot(B(36, 37, 38), "H_kendal", "LayerStage", lambda r: {
@@ -228,8 +232,7 @@ h = shot(B(36, 37, 38), "H_kendal", "LayerStage", lambda r: {
     "leak", focus=[960, 560], transition={"side": "left"}, extra=["MOT-016", "VIS-073"],
     fx={"rays": {"x": 960, "y": 300, "angle": 90, "spread": 300, "opacity": 0.15, "color": "#FFD9A0", "atSec": 0.4},
         "dust": {"count": 24, "opacity": 0.38, "color": "#FFD9A0"}, "flicker": {"amount": 0.06}})  # texture (Sam, 30 Nov 2026: "create more texture and visual elements")
-chips(h, 96, [("a pink flower", word("pink", 99.0), 140, 600, {}), ("a candle", word("candle", 99.5), 140, 720, {})], until=word("and", 101.0) - 0.2)
-chips(h, 110, [("two brothers", word("brothers"), 140, 660, ACC)], until=END(h))
+chips(h, 96, [("a pink flower", word("pink", 99.0), 140, 560, {}), ("a candle", word("candle", 99.5), 140, 680, {}), ("two brothers", word("brothers"), 140, 800, ACC)], until=END(h))
 
 # ---- I1: the geranium itself (the photo), Newton's answer in words: not in the flower, not in the light
 i1 = shot(B(39, 40, 41), "I1_newton", "FootagePlate", lambda r: {
@@ -239,7 +242,7 @@ i1 = shot(B(39, 40, 41), "I1_newton", "FootagePlate", lambda r: {
     fx={"dolly": {"to": 1.05, "x": 1100, "y": 520}, "dust": {"count": 16, "opacity": 0.28}})
 chips(i1, 96, [("Newton:", word("newton", 103.5), 140, 300, ACC)], until=END(i1))
 chips(i1, 96, [("not in the flower", word("flower", 107.0), 140, 600, {}), ("not in the light", word("light", 108.5), 140, 720, {})], until=word("it", 109.5) - 0.2)
-chips(i1, 110, [("in whoever is looking", word("whoever"), 140, 660, ACC)], until=END(i1))
+chips(i1, 110, [("in whoever is looking", word("whoever"), 140, 660, ACC)], until=END(i1), maxw=1400)
 
 # ---- I2: one flower, two answers (act 1's swatches)
 i2 = shot(B(42, 43), "I2_two_answers", "SwatchRows", lambda r: {
@@ -250,7 +253,7 @@ i2 = shot(B(42, 43), "I2_two_answers", "SwatchRows", lambda r: {
     "labels": [{"text": "REPORTED COLOURS · DALTON 1798, PP. 29-30", "atSec": 1.2, "x": 960, "y": 940, "align": "center", "size": 22}, dict(ILL(0.6, 940), x=230)],
     "zoom": 1.15},
     "block", ground=INSET, transition={"color": PINK, "side": "right"})
-chips(i2, 96, [("different answers", word("different", 116.0), 120, 96, ACC)], until=END(i2), maxw=1500)
+chips(i2, 96, [("different answers", word("different", 116.0), 120, 96, ACC)], maxw=1500)
 
 # ---- J: the series question, text alone
 j = shot(B(44, 45, 46, 47), "J_your_red", "KineticLine", lambda r: {
@@ -269,16 +272,16 @@ k1 = shot(B(48, 49, 50), "K1_diary", "TimelineRail", lambda r: {
     "yearLabels": [1787, 1844], "bracket": {"fromYear": 1787, "toYear": 1844, "atSec": r(word("weather")) + 1.0, "text": "A WEATHER DIARY · 57 YEARS"}},
     "whip", drop=CARD_IDS + ("SRC-035", "VIS-072"), extra=["VIS-055", "MOT-002"], transition={"dir": "left"})
 chips(k1, 96, [("the comforting answer", word("comforting"), 140, 820, {})], until=word("like", 131.0) - 0.2, maxw=1500)
-chips(k1, 96, [("something real is out there", word("real"), 140, 820, ACC)], until=END(k1), maxw=1500)
+chips(k1, 96, [("something real is out there", word("real"), 140, 900, ACC)], maxw=1500)
 
 # ---- K2: our own instruments (keywords on the inset glow)
 k2 = shot(B(51, 52, 53), "K2_instruments", "FootagePlate", lambda r: {
     "srcId": "SRC-073", "file": SRC + "weather_station_mixkit11086.mp4", "kind": "video", "size": [1280, 720], "focus": 0.5, "zoom": 1.05,
     "clipStartSec": 0, "push": 0.03, "labels": [], "tag": {"at": "corner", "parts": [{"text": "A WEATHER STATION · TODAY", "atSec": 0.5}]}},
     "canvas", drop=("VIS-002", "SRC-035"), extra=["VIS-016", "SRC-073", "MOT-001"], transition={"dir": "left", "pull": 0.78})  # Gate 2 v4: an instrument that measures the weather (Sam: more video backgrounds)
-chips(k2, 96, [("each of us measures it", word("measures"), 1040, 700, {}), ("with our own instrument", word("instrument"), 1040, 820, {})], until=word("most", 138.0) - 0.2)
-chips(k2, 96, [("most of our instruments agree", word("agree"), 1040, 760, {})], until=word("so", 141.0) - 0.2)
-chips(k2, 120, [("the same words", word("words", 142.0), 1040, 760, ACC)], until=END(k2))
+chips(k2, 96, [("each of us measures it", word("measures"), 1040, 700, {}), ("with our own instrument", word("instrument"), 1040, 820, {})], until=word("of", 139.5) - 0.2)
+chips(k2, 96, [("most of our instruments agree", word("of", 139.5), 1040, 760, {})], until=word("share") - 0.2)
+chips(k2, 120, [("the same words", word("same", 142.0), 1040, 760, ACC)])
 
 # ---- L1: stranger: only light, every pink made fresh (keywords on the softened screenprint bloom)
 l1 = shot(B(54, 55, 56, 57, 58), "L1_made_fresh", "KeywordPanel", {"panel": {"chips": []}, "labels": [ILL(0.6, 1010)]},
@@ -297,7 +300,7 @@ l2 = shot(B(59, 60), "L2_lean", "ArchivalScanCard", lambda r: {
     "quote": "the rays to speak properly are not coloured", "source": "NEWTON · OPTICKS · 1704 · P. 90"},
     "lens", ground={"kind": "blur", "srcId": "SRC-005", "file": SRC + N90 + ".jpg", "size": [1600, 2321], "focus": [0.5, 0.6], "blurPx": 30, "brightness": 1.0, "wash": 0.5},
     transition={"durSec": 0.7, "blur": 14}, drop=("LOK-027", "TEX-009"))
-chips(l2, 96, [("the instruments can differ", word("instruments", 160.0), CX, 880, ACC)], until=END(l2), maxw=700)
+chips(l2, 96, [("the instruments", word("instruments", 160.0), CX, 780, ACC), ("can differ", word("differ", 160.0), CX, 900, {})], until=END(l2), maxw=700)
 
 # ---- M: the road of the series (ColourPathMap: light and object lit, the eye next)
 m = shot(B(61, 62, 63, 64, 65, 66, 67), "M_path", "ColourPathMap", lambda r: {
@@ -306,6 +309,8 @@ m = shot(B(61, 62, 63, 64, 65, 66, 67), "M_path", "ColourPathMap", lambda r: {
 chips(m, 80, [("we can't settle that yet", word("settle"), 120, 160, {})], until=word("closer") - 0.2, maxw=1500)
 chips(m, 96, [("a lot closer", word("closer"), 120, 160, ACC)], until=word("and", 168.0) - 0.2, maxw=1500)
 chips(m, 80, [("one stop at a time", word("stop"), 120, 160, {})], until=END(m), maxw=1500)
+STOPS = [("light", "light", 173.0, 346, {}), ("object", "object", 174.0, 653, {}), ("eye", "eye", 175.0, 960, ACC), ("brain", "brain", 176.0, 1266, {}), ("words", "words", 178.0, 1573, {})]
+chips(m, 64, [(t, word(w, aft), round(cx - 64 * (0.53 * len(t) + 0.8) / 2), 680, ex) for t, w, aft, cx, ex in STOPS], until=END(m), maxw=1500)  # Gate 3: each stop named as it is spoken
 
 # ---- N1: Newton's prism plate (Fig. 18, spotlight)
 PL = "newton_opticks1704_plate4_part1"
@@ -314,29 +319,29 @@ n1 = shot(B(68, 69, 70, 71), "N1_sunlight", "PageStage", lambda r: {
     "frames": [{"atSec": 0, "y": 1050}], "spot": {"box": [560, 700, 1560, 640], "atSec": r(word("newton", 184.0)) - 0.2},
     "highlights": [], "source": "ISAAC NEWTON · OPTICKS · 1704 · PLATE IV, FIG. 18"},
     "prism", drop=CARD_IDS, extra=["VIS-072", "MOT-002"], transition={"y": 540, "splitX": 700})
-chips(n1, 80, [("something to look at", word("look", 182.0)) ][0:0] or [("something to look at", word("look", 182.0), CR, 860, {})], until=word("newton", 184.0) - 0.2, maxw=700)
+chips(n1, 80, [("something to look at", word("look", 182.0)) ][0:0] or [("something to look at", word("look", 182.0), CR, 860, {})], until=word("newton", 184.0) - 0.2, maxw=760)
 chips(n1, 80, [("white sunlight", word("white", 185.0), CR, 860, {})], until=word("every", 187.0) - 0.2, maxw=700)
 chips(n1, 96, [("every kind of ray", word("every", 187.0), CR, 860, ACC)], until=END(n1), maxw=700)
 
 # ---- N2: your screen, up close (act 1's plant paid off)
 n2 = shot(B(72, 73, 74, 75, 76), "N2_screen", "FootagePlate", lambda r: {
     "srcId": "SRC-017", "file": SRC + "rgb_pixels_mixkit258.mp4", "kind": "video", "size": [1920, 1080], "focus": 0.5, "zoom": 1.0,
-    "clipStartSec": 0, "playbackRate": 0.6, "push": 0.03, "labels": [],
+    "clipStartSec": 0, "playbackRate": 0.4, "push": 0.03, "labels": [],
     "tag": {"at": "corner", "parts": [{"text": "A SCREEN, UP CLOSE · TODAY", "atSec": 0.6}]}},
     "dive", focus=[960, 540], transition={"focus": [960, 540], "r0": 40}, extra=["VIS-073"],
     fx={"dolly": {"to": 1.08, "x": 960, "y": 540}})  # the push into the sub-pixels (FootagePlate push is capped at 3%)
 chips(n2, 96, [("the white on most screens", word("white", 190.0), 140, 760, {})], until=word("like", 191.5) - 0.2, maxw=1200)
 chips(n2, 110, [("like the one in front of you", word("front"), 140, 760, ACC)], until=word("look", 194.8) - 0.2, maxw=1200)
 chips(n2, 96, [("three kinds of tiny light", word("three", 197.0), 140, 760, {})], until=word("red", 199.5) - 0.2, maxw=1200)
-chips(n2, 120, [("red", word("red", 199.5), 140, 520, {}), ("green", word("green", 200.0), 140, 660, {}), ("blue", word("blue", 200.5), 140, 800, {})], until=END(n2))
+chips(n2, 120, [("red", word("red", 199.5), 140, 520, {}), ("green", word("green", 200.0), 140, 660, {}), ("blue", word("blue", 200.5), 140, 800, {})])
 
 # ---- O: three lights against the whole rainbow
 o = shot(B(77, 78), "O_three_lights", "SpectrumStrip", lambda r: {
     "fromNm": 400, "toNm": 700, "ticks": False, "feather": True, "startSec": r(word("rainbow", 206.0)) - 0.6},
     "flash")
-chips(o, 120, [("red", word("three", 202.5), 265, 300, {}), ("green", word("three", 202.5) + 0.15, 621, 300, {}), ("blue", word("three", 202.5) + 0.3, 1113, 300, {})], until=END(o))
-chips(o, 140, [("?", word("white", 204.0), 1525, 300, ACC)], until=END(o), maxw=300)
-chips(o, 96, [("the whole rainbow?", word("rainbow", 206.0), 140, 860, ACC)], until=END(o), maxw=1500)
+chips(o, 120, [("red", word("three", 202.5), 1285, 300, {}), ("green", word("three", 202.5) + 0.15, 660, 300, {}), ("blue", word("three", 202.5) + 0.3, 295, 300, {})], until=END(o))
+chips(o, 140, [("?", word("white", 204.0), 1620, 300, ACC)], until=END(o), maxw=300)
+chips(o, 96, [("the whole rainbow?", word("whole", 206.0), 140, 860, ACC)], maxw=1500)
 
 # ---- P1: the person next to you (keywords on the inset ground)
 p1 = shot(B(79, 80, 81), "P1_next_to_you", "FootagePlate", lambda r: {
@@ -344,8 +349,8 @@ p1 = shot(B(79, 80, 81), "P1_next_to_you", "FootagePlate", lambda r: {
     "clipStartSec": 0, "push": 0.03, "labels": [],
     "tag": {"at": "corner", "parts": [{"text": "TODAY", "atSec": 0.5}]}},
     "band", drop=("VIS-008", "MOT-003"), extra=["VIS-016", "SRC-071", "MOT-001"], transition={"dir": "down", "tone": "paper"})  # Gate 2 v4 (Sam: 'why are we not using any other type of video background?'): friends on the grass under one sky
-chips(p1, 110, [("the person next to you", word("person"), 200, 400, ACC)], until=word("you", 211.0) + 0.6)
-chips(p1, 96, [("you both call the sky", word("sky"), 200, 400, {}), ("blue", word("blue", 212.5), 200, 520, {})], until=word("and", 213.8) - 0.2)
+chips(p1, 110, [("the person next to you", word("person", 209.0), 200, 400, ACC)], until=word("you", 211.0) + 0.6, maxw=1500)
+chips(p1, 96, [("you both call the sky", word("sky"), 200, 400, {}), ("blue", word("blue", 212.5), 200, 520, {})], until=word("almost") - 0.2)
 chips(p1, 96, [("almost the same thing", word("almost"), 200, 460, ACC)], until=END(p1))
 
 # ---- P2: your blue, their blue
@@ -359,7 +364,7 @@ p2 = shot(B(82, 83, 84, 85), "P2_your_blue", "SwatchRows", lambda r: {
     "canvas", ground=INSET, transition={"dir": "right", "pull": 0.78})
 chips(p2, 80, [("a colour-vision test", word("test"), 120, 96, {})], until=word("whether", 224.0) - 0.2, maxw=1500)
 chips(p2, 80, [("whether their blue looks like yours", word("blue", 225.0), 120, 96, {})], until=word("harder") - 0.2, maxw=1500)
-chips(p2, 80, [("a harder question", word("harder"), 120, 96, ACC)], until=END(p2), maxw=1500)
+chips(p2, 80, [("a harder question", word("harder"), 120, 96, ACC)], maxw=1500)
 
 # ---- Q: live well (abstract pool, plain end card)
 q = shot(B(86), "Q_live_well", "KeywordPanel", lambda r: {

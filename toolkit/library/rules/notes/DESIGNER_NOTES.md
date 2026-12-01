@@ -25,3 +25,4 @@ the rule, whose call.
 - WCL-E01 act 4 v2 Gate 3, 29 Nov 2026: a blur ground can show the scan's own dark margin (S1 Hooke, x 1760+ for the whole shot); check the right and bottom 150 px of the still for a straight dark edge and move `focus` / `zoom` off it.
 - WCL-E01 act 5 v2 Gate 3, 30 Nov 2026: after a theme change, check every ink label, mark and ray on the ground it sits on (footage, art plates); a chip's right edge is measured on the pixels, and on a lens-zoomed page at the zoomed size.
 - 30 Nov 2026 (WCL-E01 act 7 Gate 2): on a zoomed SwatchRows (zoom > 1) keep chips above the column header (y <= 96) and place labels by the zoom formula in x and y (ILLUSTRATION at x 230, y 940), or they land off the frame.
+- 2026-12-01 (act 7 Gate 3): labels placed on a drawn spectrum sit at their own wavelengths (red ~620 nm, green ~530 nm, blue ~460 nm), measured on the rendered strip, not by guess.
