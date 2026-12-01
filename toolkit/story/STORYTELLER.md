@@ -43,6 +43,11 @@ in order; act N+1 gets act N's final text so voice and callbacks carry over.
 7. **Honest.** Uses only the brief's claims at their hedge strength. Never invents a quote, a feeling a person
    had, a scene detail or a stake. Fiction or imagined scenes are framed as imagined, at most one per video.
 
+8. **Mechanism acts (Sam, 1 Dec 2026, mechanism study option G).** An act that explains how something works plants one
+   small visible puzzle early that the viewer can see or try (a clue), names the tempting wrong explanation and drops it
+   in one or two sentences, then pays the clue off at the act's end. Say a simplification out loud when the picture
+   will be one ("drawn simply").
+
 ## What it returns (`story/storyteller/act<N>_draft.md`)
 
 - The act's script as numbered lines `a<N>-<nn>`: text, claim IDs used (or "reflection"), emotion tag, and a
