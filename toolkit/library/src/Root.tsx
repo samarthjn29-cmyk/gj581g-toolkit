@@ -9,6 +9,7 @@ import { DEMO, DEMO_VARIANTS, DEMO_ACT2 } from "./previews/demoProps";
 import { COMPONENTS } from "./components";
 import { Episode, type EpisodeProps } from "./episodes/Episode";
 import demoAct from "./episodes/ep00-act00.json";
+import { LIFT } from "./previews/liftEp2";
 
 const FPS = 30;
 const W = 1920;
@@ -24,6 +25,20 @@ const demoEpisode = demoAct as unknown as EpisodeProps;
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="Lift-Ep2">
+        {LIFT.map((l) => (
+          <Composition
+            key={l.id}
+            id={l.id}
+            component={Preview}
+            durationInFrames={Math.round(l.sec * FPS)}
+            fps={FPS}
+            width={W}
+            height={H}
+            defaultProps={{ name: l.name, themeId: "LOK-037", registryMode: "build", props: l.props } satisfies PreviewProps}
+          />
+        ))}
+      </Folder>
       {THEMES.map((th) => (
         <Folder key={th.id} name={th.folder}>
           {Object.keys(COMPONENTS).map((name) => (

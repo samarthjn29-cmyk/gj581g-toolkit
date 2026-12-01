@@ -1496,7 +1496,7 @@
     "src/layers/RayParticles.ts"
    ],
    "status": "Active",
-   "use": "Best use: only where light physically travels: through Newton's shutter hole, the prism split, the second prism, a lens bringing rays back together, light entering the eye and reaching the back. Limit: max 24 beats per episode (raised from 6, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026); max 5% of runtime; 40 dots on screen at most. Not for: decoration, data or money flows, or any line with no light in it. (Raised to 24 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".) Follow-one mode (Planned, mechanism study 1 Dec 2026 option B; to build): the flood of rays for about 2 s, then all fade but one, and the camera rides it 3-6 s to where it lands, which is then opened (VIS-075); max 1 per act.",
+   "use": "Best use: only where light physically travels: through Newton's shutter hole, the prism split, the second prism, a lens bringing rays back together, light entering the eye and reaching the back. Limit: max 24 beats per episode (raised from 6, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026); max 5% of runtime; 40 dots on screen at most. Not for: decoration, data or money flows, or any line with no light in it. (Raised to 24 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".) Follow-one mode (Planned, mechanism study 1 Dec 2026 option B; built 1 Dec as src/components/RayFollow.tsx, shown in the look-lift sampler): the flood of rays for about 2 s, then all fade but one, and the camera rides it 3-6 s to where it lands, which is then opened (VIS-075); max 1 per act.",
    "maxBeats": 24,
    "maxShare": 5
   },
@@ -4187,7 +4187,7 @@
     "src/components/MechanismStage.tsx"
    ],
    "status": "Planned",
-   "use": "Best use: a line that explains HOW something works (e.g. why red + green looks yellow): one fixed drawing (eye -> nerve -> brain, or a light path) in the theme's ink, held 30-90 s; only the signal parts take colour (light, firing cones, signal dots, the result swatch beside the cause); replay resets the stage and runs it again with ONE input swapped, named by a chip. Limit: max 1 per act, 3 per episode; at most 2 swaps per replay; the frame never moves during a swap. Not for: story beats, quotes, data charts. (Mechanism study 1 Dec 2026, option A; to build.)",
+   "use": "Best use: a line that explains HOW something works (e.g. why red + green looks yellow): one fixed drawing (eye -> nerve -> brain, or a light path) in the theme's ink, held 30-90 s; only the signal parts take colour (light, firing cones, signal dots, the result swatch beside the cause); replay resets the stage and runs it again with ONE input swapped, named by a chip. Limit: max 1 per act, 3 per episode; at most 2 swaps per replay; the frame never moves during a swap. Not for: story beats, quotes, data charts. (Mechanism study 1 Dec 2026, option A; to build.) Built 1 Dec 2026 (src/components/MechanismStage.tsx), shown in WCL_ep2_look_lift_sampler_v1; Planned until Sam approves.",
    "maxBeats": 30,
    "maxShare": null
   },
@@ -4199,8 +4199,20 @@
     "src/components/CutawayCallout.tsx"
    ],
    "status": "Planned",
-   "use": "Best use: opening a real photo or footage frame at the one spot where the mechanism happens: a magnifier circle or cross-section band on a thin leader line, the real picture softened around it, tagged ILLUSTRATION when drawn. Limit: max 2 per act, 8 per episode, held at least 6 s; never over evidence pages or data. Not for: decoration or a plain zoom (use LensDive VIS-032 / MacroDive TRN-022). (Mechanism study 1 Dec 2026, option C; to build.)",
+   "use": "Best use: opening a real photo or footage frame at the one spot where the mechanism happens: a magnifier circle or cross-section band on a thin leader line, the real picture softened around it, tagged ILLUSTRATION when drawn. Limit: max 2 per act, 8 per episode, held at least 6 s; never over evidence pages or data. Not for: decoration or a plain zoom (use LensDive VIS-032 / MacroDive TRN-022). (Mechanism study 1 Dec 2026, option C; to build.) Built 1 Dec 2026 (src/components/CutawayCallout.tsx), shown in WCL_ep2_look_lift_sampler_v1; Planned until Sam approves.",
    "maxBeats": 16,
+   "maxShare": null
+  },
+  "LOK-038": {
+   "id": "LOK-038",
+   "folder": "5_Look_and_Color",
+   "name": "LiftFinish",
+   "paths": [
+    "../media/lift_finish.sh"
+   ],
+   "status": "Planned",
+   "use": "Best use: the episode-2 finish (colour/effects gap study, 1 Dec 2026): full mode on cream and footage (contrast S-curve with true darks, accent vibrance, soft bloom, edge vignette, grain), soft mode on dark grounds (no contrast curve). Limit: contrast (luma std) at most 0.23, colourfulness at most 55 per frame median; never more than a gentle vignette over a page being read. Built as an ffmpeg grade for the sampler; to move into the Remotion finish (LOK-030) when approved.",
+   "maxBeats": null,
    "maxShare": null
   }
  }

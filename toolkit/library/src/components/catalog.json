@@ -352,5 +352,23 @@
     "beatType": 1,
     "energy": "Calm",
     "grid": false
+  },
+  "MechanismStage": {
+    "assetId": "VIS-074",
+    "beatType": 2,
+    "energy": "Calm",
+    "grid": false
+  },
+  "CutawayCallout": {
+    "assetId": "VIS-075",
+    "beatType": 2,
+    "energy": "Calm",
+    "grid": false
+  },
+  "RayFollow": {
+    "assetId": "VIS-021",
+    "beatType": 2,
+    "energy": "Calm",
+    "grid": false
   }
 }
