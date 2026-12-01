@@ -1957,7 +1957,7 @@
    "paths": [
     "src/components/Photo25D.tsx"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use (objects study, 1 Dec 2026): a real photo held for a long line, given depth from its own registered cut-out (near plane sharp with a contact shadow, far plane slides less and softens); optional isolate - the far plane dims and greys while the subject stays lit (Vox's anatomy-plate move). Limit: one move per shot, travel <= 60 px, 4-8 s, max 4 per episode; only photos whose licence allows changes; never alter a person's look. Not for: scans of documents.",
    "maxBeats": null,
    "maxShare": null
@@ -2324,7 +2324,7 @@
    "paths": [
     "src/components/CutoutRig.tsx"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use (objects study, 1 Dec 2026, rebuilt for real objects): a real thing the line names, made physical - paper edge and thickness, a slight 3D tilt that eases as it lands, a shadow that lifts in the air and tightens on landing, one finish shared by every object in the frame (paper / print / clean), secondary motion (paper flex on landing, a hanging tag that swings and settles), push (an arriving object nudges a resting one aside), marks anchored to the object's own parts (ring, underline, bracket, arrow) that ride with it. Limit: max 3 objects a shot, 4 shots an act; tilt <= 8 deg, flex <= 2 deg; registered cut-outs only, with their source chip; never a real person animated. Not for: documents being read (PageStage), portraits of real people moving.",
    "maxBeats": 4,
    "maxShare": null
@@ -4213,7 +4213,7 @@
     "../media/lift_finish.sh"
    ],
    "status": "Active",
-   "use": "Best use: the episode-2 finish (colour/effects gap study, 1 Dec 2026): full mode on cream and footage (contrast S-curve with true darks, accent vibrance, soft bloom, edge vignette, grain), soft mode on dark grounds (no contrast curve). Limit: contrast (luma std) at most 0.23, colourfulness at most 55 per frame median; never more than a gentle vignette over a page being read. Built as an ffmpeg grade for the sampler; to move into the Remotion finish (LOK-030) when approved.",
+   "use": "Best use: the episode-2 finish (colour/effects gap study, 1 Dec 2026): full mode on cream and footage, warm mode on Rose Clay (Sam, 1 Dec 2026: lighter, less red clipping) (contrast S-curve with true darks, accent vibrance, soft bloom, edge vignette, grain), soft mode on dark grounds (no contrast curve). Limit: contrast (luma std) at most 0.23, colourfulness at most 55 per frame median; never more than a gentle vignette over a page being read. Built as an ffmpeg grade for the sampler; to move into the Remotion finish (LOK-030) when approved.",
    "maxBeats": null,
    "maxShare": null
   },
@@ -4224,7 +4224,7 @@
    "paths": [
     "src/components/ScaleCompare.tsx"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use (objects study, 1 Dec 2026, item 7): a thing shown at its real size beside something everyone knows; the zoom steps down a ladder of known things (2-4 rungs) to the subject, a scale bar rewriting its length, colour only on the subject. Every size is a fact from the claims list and the fact-check. Limit: max 1 per act, 3 per episode, 6-12 s. Not for: anything whose size is not checked.",
    "maxBeats": 6,
    "maxShare": null
