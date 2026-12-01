@@ -1,0 +1,427 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-SAMPLER-E02-FLOW",
+ "themeId": "LOK-036",
+ "note": "E02 flow sampler: layers into layers, no hard cuts (draft VO as subtitles, not fact-checked).",
+ "audio": [],
+ "beats": [
+  {
+   "id": "F1_candle",
+   "start": 0.0,
+   "end": 6.5,
+   "component": "LinocutPlate",
+   "props": {
+    "scene": "candle",
+    "prism": false,
+    "seed": 11
+   },
+   "assets": [
+    "VIS-068",
+    "VIS-073",
+    "TXT-024"
+   ],
+   "fx": {
+    "dolly": {
+     "to": 1.09,
+     "x": 960,
+     "y": 450
+    },
+    "rays": {
+     "x": 960,
+     "y": 430,
+     "angle": 90,
+     "spread": 60,
+     "opacity": 0.22,
+     "color": "#FFD9A0",
+     "atSec": 0.3
+    },
+    "dust": {
+     "count": 26,
+     "opacity": 0.35,
+     "color": "#FFD9A0"
+    },
+    "flicker": {
+     "amount": 0.06
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "KENDAL · 1792",
+        "atSec": 0.6,
+        "x": 150,
+        "y": 150
+       }
+      ],
+      "untilSec": 5.6
+     }
+    ]
+   },
+   "focus": [
+    960,
+    430
+   ]
+  },
+  {
+   "id": "F2_1844",
+   "start": 6.5,
+   "end": 15.5,
+   "component": "CutoutRig",
+   "transitionIn": "dive",
+   "focus": [
+    960,
+    430
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": [
+     {
+      "srcId": "SRC-047",
+      "file": "public/assets/sources/eye_model_wellcome_cutout.png",
+      "size": [
+       1714,
+       1197
+      ],
+      "at": [
+       760,
+       520
+      ],
+      "w": 820,
+      "atSec": 0.5,
+      "from": "bottom",
+      "tilt": 6,
+      "rest": -2,
+      "marks": [
+       {
+        "kind": "ring",
+        "at": [
+         600,
+         420
+        ],
+        "r": 260,
+        "atSec": 4.4,
+        "label": "THE FLUIDS: CLEAR"
+       }
+      ],
+      "chip": "A MODEL OF AN EYE · WELLCOME COLLECTION"
+     },
+     {
+      "srcId": "SRC-046",
+      "file": "public/assets/sources/letter1841_wenden_reverse_cutout.png",
+      "size": [
+       1899,
+       1056
+      ],
+      "at": [
+       1420,
+       330
+      ],
+      "w": 520,
+      "atSec": 1.6,
+      "from": "right",
+      "tilt": 7,
+      "rest": 4,
+      "tag": {
+       "text": "1844",
+       "atSec": 2.4,
+       "side": "right"
+      }
+     }
+    ]
+   },
+   "ground": {
+    "kind": "art",
+    "art": "screenprint",
+    "scene": "fells",
+    "seed": 11,
+    "soften": 0.5
+   },
+   "assets": [
+    "VIS-034",
+    "SRC-047",
+    "SRC-046",
+    "VIS-063",
+    "VIS-073",
+    "TRN-022"
+   ],
+   "fx": {
+    "dolly": {
+     "to": 1.05,
+     "x": 900,
+     "y": 520,
+     "parallax": 0.4
+    },
+    "dust": {
+     "count": 16,
+     "opacity": 0.25
+    }
+   }
+  },
+  {
+   "id": "F3_wait",
+   "start": 15.5,
+   "end": 26.5,
+   "component": "TimelineRail",
+   "transitionIn": "ink",
+   "props": {
+    "from": 1830,
+    "to": 2010,
+    "pxPerYear": 9,
+    "labelTone": "chip",
+    "cams": [
+     {
+      "atSec": 0,
+      "year": 1844
+     },
+     {
+      "atSec": 2.4,
+      "year": 1995,
+      "sec": 2.0
+     }
+    ],
+    "items": [
+     {
+      "year": 1844,
+      "atSec": 0.6,
+      "text": "EYES EXAMINED",
+      "w": 260,
+      "h": 110
+     },
+     {
+      "year": 1995,
+      "atSec": 5.8,
+      "text": "DNA READ",
+      "w": 220,
+      "h": 110
+     }
+    ],
+    "yearLabels": [
+     1844,
+     1995
+    ],
+    "accents": [
+     {
+      "year": 1995,
+      "atSec": 5.8
+     }
+    ],
+    "bracket": {
+     "fromYear": 1844,
+     "toYear": 1995,
+     "atSec": 2.4,
+     "sec": 2.0,
+     "text": "151 YEARS"
+    }
+   },
+   "ground": {
+    "kind": "art",
+    "art": "abstract",
+    "layout": "drift",
+    "seed": 9,
+    "soften": 0.7
+   },
+   "assets": [
+    "VIS-055",
+    "VIS-064",
+    "TRN-005",
+    "VIS-073"
+   ],
+   "transition": {
+    "at": [
+     960,
+     540
+    ]
+   },
+   "fx": {
+    "dust": {
+     "count": 14,
+     "opacity": 0.22
+    }
+   }
+  },
+  {
+   "id": "F4_retina",
+   "start": 26.5,
+   "end": 36.0,
+   "component": "CutawayCallout",
+   "transitionIn": "flood",
+   "themeId": "LOK-037",
+   "transition": {
+    "at": [
+     960,
+     640
+    ],
+    "color": "#F2B233"
+   },
+   "props": {
+    "srcId": "SRC-047",
+    "focus": {
+     "x": 850,
+     "y": 120
+    },
+    "bubble": {
+     "x": 1440,
+     "y": 500,
+     "r": 280
+    },
+    "inside": "retina",
+    "fireAtSec": 4.0,
+    "fire": [
+     1,
+     0.85,
+     0.6
+    ],
+    "label": "THE RETINA, MAGNIFIED",
+    "tag": "EYE MODEL · WELLCOME COLLECTION"
+   },
+   "assets": [
+    "VIS-075",
+    "SRC-047",
+    "TRN-021",
+    "VIS-073",
+    "TXT-024"
+   ],
+   "focus": [
+    1440,
+    500
+   ],
+   "overlay": {
+    "chips": [
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "cones",
+        "atSec": 4.2,
+        "x": 1240,
+        "y": 150,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "F5_cones",
+   "start": 36.0,
+   "end": 45.0,
+   "component": "ConeTrio",
+   "transitionIn": "push",
+   "themeId": "LOK-037",
+   "focus": [
+    1440,
+    500
+   ],
+   "props": {
+    "preset": "normal",
+    "levels": [
+     1,
+     0,
+     1
+    ],
+    "from": [
+     1,
+     1,
+     1
+    ],
+    "atSec": 4.6,
+    "caption": "ILLUSTRATION · SIMPLIFIED"
+   },
+   "assets": [
+    "VIS-012",
+    "TRN-006",
+    "TXT-024"
+   ],
+   "overlay": {
+    "chips": [
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "three kinds",
+        "atSec": 0.8,
+        "x": 150,
+        "y": 160
+       }
+      ],
+      "untilSec": 4.3
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "Dalton:",
+        "atSec": 4.6,
+        "x": 150,
+        "y": 160
+       },
+       {
+        "text": "only two",
+        "atSec": 5.2,
+        "x": 150,
+        "y": 260,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "F6_petal",
+   "start": 45.0,
+   "end": 55.0,
+   "component": "RayFollow",
+   "transitionIn": "leak",
+   "themeId": "LOK-037",
+   "props": {
+    "rideSec": 4,
+    "zoom": 2.4,
+    "targetLabel": "ONE RAY, ONE PETAL",
+    "targetArt": "geranium",
+    "color": "#FFE9B8"
+   },
+   "assets": [
+    "MAP-016",
+    "TRN-024",
+    "VIS-073",
+    "TXT-024"
+   ],
+   "overlay": {
+    "chips": [
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "Young: one missing",
+        "atSec": 1.0,
+        "x": 150,
+        "y": 150
+       },
+       {
+        "text": "right · wrong one",
+        "atSec": 6.2,
+        "x": 150,
+        "y": 240,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   },
+   "fx": {
+    "dust": {
+     "count": 14,
+     "opacity": 0.2,
+     "color": "#FFE9B8"
+    }
+   }
+  }
+ ]
+}
