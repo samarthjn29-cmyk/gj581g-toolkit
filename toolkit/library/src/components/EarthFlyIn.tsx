@@ -1,3 +1,4 @@
+import { ChapterCue, type ChapterCueSpec } from "../layers/ChapterCue";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, Easing, Img, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { useAssets, useSourceFile } from "../registry";
@@ -34,6 +35,7 @@ export type EarthFlyInProps = {
   pins?: EarthPin[];
   map?: EarthMap;
   tag?: { text: string; atSec?: number; untilSec?: number };
+  titleCue?: ChapterCueSpec; // the chapter card over the globe (layers/ChapterCue)
   labels?: LabelSpec[];
 };
 
@@ -106,7 +108,7 @@ const camAt = (keys: EarthKey[], t: number): { c: LonLat; R: number } => {
   return { c: [a.lon + (b.lon - a.lon) * ul, a.lat + (b.lat - a.lat) * ul], R: Math.exp(Math.log(a.radius) + (Math.log(b.radius) - Math.log(a.radius)) * u) };
 };
 
-export const EarthFlyIn: React.FC<EarthFlyInProps> = ({ globe, inset, keys, pins = [], map, tag, labels = [] }) => {
+export const EarthFlyIn: React.FC<EarthFlyInProps> = ({ globe, inset, keys, pins = [], map, tag, labels = [], titleCue }) => {
   useAssets(["MAP-013", globe.srcId, ...(inset ? [inset.srcId] : []), ...(map ? [map.srcId] : [])]);
   const t = useTheme();
   const frame = useCurrentFrame();
@@ -256,6 +258,7 @@ export const EarthFlyIn: React.FC<EarthFlyInProps> = ({ globe, inset, keys, pins
       {labels.map((l) => (
         <Label key={`${l.text}${l.atSec}`} spec={l} />
       ))}
+      {titleCue ? <ChapterCue spec={titleCue} /> : null}
     </AbsoluteFill>
   );
 };

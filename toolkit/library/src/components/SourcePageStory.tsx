@@ -27,7 +27,9 @@ export type SourcePageStoryProps = {
   swatches?: { x: number; y: number; color: string; atSec: number }[]; // margin tabs beside a colour line
   object: { srcId: string; file: string; mask: string; size: readonly [number, number]; bbox: readonly [number, number, number, number]; atSec: number; width?: number };
   states: ObjectState[];
-  wrap?: { atSec: number; openAtSec: number };
+  // parcel: kraft paper and a string, so the closed wrap reads as a present (WCL-E01 fix pass, 1 Dec 2026: the cream
+  // tissue closed over the pair read as an empty white card)
+  wrap?: { atSec: number; openAtSec: number; parcel?: boolean };
   quotes?: PageQuote[];
   tags?: PageTag[];
   tie?: { atSec: number; names: [string, string] };
@@ -162,7 +164,9 @@ export const SourcePageStory: React.FC<SourcePageStoryProps> = ({ page, frames, 
                       height: TIS.h,
                       transformOrigin: side === 0 ? "0% 50%" : "100% 50%",
                       transform: `rotateY(${(side === 0 ? -1 : 1) * 92 * (1 - p)}deg)`,
-                      background: `linear-gradient(${side === 0 ? 90 : 270}deg, ${tissue} 0%, ${sheet} ${60 + 40 * p}%)`,
+                      background: wrap.parcel
+                        ? `linear-gradient(${side === 0 ? 90 : 270}deg, ${kraft} 0%, ${kraft} 70%, rgba(60,40,20,0.18) 100%), ${kraft}`
+                        : `linear-gradient(${side === 0 ? 90 : 270}deg, ${tissue} 0%, ${sheet} ${60 + 40 * p}%)`,
                       boxShadow: `${side === 0 ? 6 : -6}px 0 14px rgba(20,12,6,${0.25 * p})`,
                       opacity: Math.min(1, p * 3),
                     }}
@@ -170,6 +174,13 @@ export const SourcePageStory: React.FC<SourcePageStoryProps> = ({ page, frames, 
                 );
               })
             : null}
+          {wrap?.parcel && Math.min(wrapP, wrapR) > 0.85 ? (
+            <div style={{ position: "absolute", inset: 0, opacity: (Math.min(wrapP, wrapR) - 0.85) / 0.15 }}>
+              <div style={{ position: "absolute", left: TIS.w / 2 - 3, top: 0, width: 6, height: TIS.h, background: t.colors.accent, boxShadow: "0 1px 2px rgba(20,12,6,0.4)" }} />
+              <div style={{ position: "absolute", left: 0, top: TIS.h / 2 - 3, width: TIS.w, height: 6, background: t.colors.accent, boxShadow: "0 1px 2px rgba(20,12,6,0.4)" }} />
+              <div style={{ position: "absolute", left: TIS.w / 2 - 34, top: TIS.h / 2 - 22, width: 68, height: 44, borderRadius: "50%", border: `6px solid ${t.colors.accent}`, boxSizing: "border-box", transform: "rotate(-12deg)" }} />
+            </div>
+          ) : null}
         </div>
 
         {/* kraft tags: who said what */}

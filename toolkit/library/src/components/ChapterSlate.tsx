@@ -3,16 +3,25 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { useTheme } from "../themes";
 import { useAssets } from "../registry";
 import { drift, reveal, rise } from "../motion";
+import { ChapterCue, type ChapterCueSpec } from "../layers/ChapterCue";
 
 // VIS-007 ChapterSlate (beat type 7: chapter or thesis turn, reset).
 // A hairline grid, a drafting line that wipes across and reveals the title, a mono index and a serif title.
-export type ChapterSlateProps = { index: string; title: string; subtitle?: string; startSec?: number };
+// variant "cue" (WCL-E01 fix pass, 1 Dec 2026): the one chapter-card style of the episode (layers/ChapterCue,
+// "N · TITLE" as in acts 4-6) on the act's ground, without the grid, mono index or drafting line.
+export type ChapterSlateProps = { index: string; title: string; subtitle?: string; startSec?: number; variant?: "slate" | "cue"; cue?: Omit<ChapterCueSpec, "text"> };
 
-export const ChapterSlate: React.FC<ChapterSlateProps> = ({ index, title, subtitle, startSec = 0 }) => {
+export const ChapterSlate: React.FC<ChapterSlateProps> = ({ index, title, subtitle, startSec = 0, variant = "slate", cue }) => {
   useAssets(["VIS-007", "MOT-001", "MOT-002"]);
   const t = useTheme();
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  if (variant === "cue")
+    return (
+      <AbsoluteFill style={{ transform: `scale(${drift(frame, durationInFrames, 0.02)})` }}>
+        <ChapterCue spec={{ atSec: startSec + 0.75, ...cue, text: `${Number(index) || index} \u00b7 ${title.toUpperCase()}` }} />
+      </AbsoluteFill>
+    );
   const pWipe = reveal(frame, fps, startSec + 0.15, 0.9);
   const pIdx = reveal(frame, fps, startSec, t.motion.enterSec);
   const pSub = reveal(frame, fps, startSec + 0.9, t.motion.enterSec);

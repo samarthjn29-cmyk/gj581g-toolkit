@@ -38,6 +38,9 @@ export type TwoTrack = {
   drawAtSec: number;
   drawSec?: number;
   lowerAtSec: number;
+  // false: no empty panel waiting under the six colours; Dalton's track exists only where it is filled, so it
+  // arrives with his words (WCL-E01 fix pass, 1 Dec 2026: the blank cream strip read as a missing picture)
+  lowerPanel?: boolean;
   fills: { band: "red" | "yellow" | "blue" | "purple"; atSec: number }[];
   count?: { text: string; atSec: number; x?: number; y?: number; untilSec?: number; color?: string }; // color: for a count typed over a dark photo (a cream theme's ink would vanish)
 };
@@ -78,7 +81,7 @@ const TwoTracks: React.FC<{ tr: TwoTrack }> = ({ tr }) => {
         const f = Math.min(1, Math.max(0, pDraw * 6 - i));
         return f > 0 ? <div key={i} style={{ position: "absolute", left: x0 + i * bw, top: yTop, width: bw * f, height: h, background: col, borderRadius: i === 0 ? "6px 0 0 6px" : i === 5 ? "0 6px 6px 0" : 0 }} /> : null;
       })}
-      {pLow > 0 ? <div style={{ position: "absolute", left: x0, top: yLow, width: bw * 6, height: h, background: t.colors.panel, border: `2px solid ${t.colors.hairline}`, borderRadius: 6, opacity: pLow, boxSizing: "border-box" }} /> : null}
+      {pLow > 0 && tr.lowerPanel !== false ? <div style={{ position: "absolute", left: x0, top: yLow, width: bw * 6, height: h, background: t.colors.panel, border: `2px solid ${t.colors.hairline}`, borderRadius: 6, opacity: pLow, boxSizing: "border-box" }} /> : null}
       {tr.fills.map((fl, i) => {
         const L = LOWER[fl.band];
         const p = interpolate(frame, [sec(fl.atSec, fps), sec(fl.atSec + 0.9, fps)], [0, 1], ease);
