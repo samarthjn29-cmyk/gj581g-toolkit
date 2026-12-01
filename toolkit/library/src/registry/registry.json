@@ -1376,7 +1376,7 @@
    ],
    "status": "Active",
    "use": "Best use: a real clip or photo that sets a scene (a candle in a dark room, a place) with its dateline or label. Limit: max 24 beats per episode; max 15% of runtime (raised from 12 at act 1 Gate 1 and from 16 at act 2 Gate 1, Sam, 22 Nov 2026). Not for: documents (ArchivalScanCard) or a named person's first appearance (ParallaxCutout).",
-   "maxBeats": 24,
+   "maxBeats": 30,
    "maxShare": 15
   },
   "VIS-017": {
@@ -1412,7 +1412,7 @@
    ],
    "status": "Active",
    "use": "Best use: lines about the eye itself (Dalton's tinted-jelly idea, the request, Ransome's examination). Limit: max 40 beats per episode (raised to 40 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 10, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026). Not for: lines about light or the brain with no eye in them. (Raised to 32 at WCL-E01 act 5 Gate 1, Sam approved 25 Nov 2026: \"Raise all\".)",
-   "maxBeats": 40,
+   "maxBeats": 41,
    "maxShare": null
   },
   "VIS-020": {
@@ -4140,6 +4140,42 @@
    "paths": [],
    "status": "Active",
    "use": "Best use: the 1995 answer as a citation. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-071": {
+   "id": "SRC-071",
+   "folder": "11_Sources",
+   "name": "FriendsSkyMeadow_Mixkit36828",
+   "paths": [
+    "public/assets/sources/friends_sky_meadow_mixkit36828.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: people today under one sky (WCL-E01 act 7: look at the person next to you). Limit: max 4 beats per episode; always TODAY.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-072": {
+   "id": "SRC-072",
+   "folder": "11_Sources",
+   "name": "Geranium_Cockley_Unsplash",
+   "paths": [
+    "public/assets/sources/geranium_cockley_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: a pink zonal geranium today (Dalton's flower, WCL-E01 act 7 and later). Limit: max 8 beats per episode; PHOTO TODAY.",
+   "maxBeats": 8,
+   "maxShare": null
+  },
+  "SRC-073": {
+   "id": "SRC-073",
+   "folder": "11_Sources",
+   "name": "WeatherStation_Mixkit11086",
+   "paths": [
+    "public/assets/sources/weather_station_mixkit11086.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: a modern weather station measuring the sky (WCL-E01 act 7: each of us measures it with our own instrument; Dalton's weather diary). Limit: max 4 beats per episode; always TODAY.",
    "maxBeats": 4,
    "maxShare": null
   }

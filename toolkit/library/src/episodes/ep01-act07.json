@@ -2216,22 +2216,23 @@
     "TRN-002",
     "TRN-001",
     "VIS-016",
-    "SRC-013",
+    "SRC-072",
     "MOT-001",
     "VIS-073"
    ],
    "props": {
-    "srcId": "SRC-013",
+    "srcId": "SRC-072",
+    "file": "public/assets/sources/geranium_cockley_unsplash.jpg",
     "kind": "image",
     "size": [
-     1920,
-     1280
+     2600,
+     1733
     ],
     "crop": [
-     380,
-     330,
-     1000,
-     562
+     300,
+     0,
+     2300,
+     1294
     ],
     "warmth": [
      0,
@@ -2643,7 +2644,7 @@
    ],
    "start": 135.49,
    "end": 143.5,
-   "component": "KeywordPanel",
+   "component": "FootagePlate",
    "assets": [
     "TXT-009",
     "TXT-010",
@@ -2657,13 +2658,33 @@
     "SFX-026",
     "MUS-017",
     "TRN-004",
-    "TRN-001"
+    "TRN-001",
+    "VIS-016",
+    "SRC-073",
+    "MOT-001"
    ],
    "props": {
-    "panel": {
-     "chips": []
-    },
-    "labels": []
+    "srcId": "SRC-073",
+    "file": "public/assets/sources/weather_station_mixkit11086.mp4",
+    "kind": "video",
+    "size": [
+     1280,
+     720
+    ],
+    "focus": 0.5,
+    "zoom": 1.05,
+    "clipStartSec": 0,
+    "push": 0.03,
+    "labels": [],
+    "tag": {
+     "at": "corner",
+     "parts": [
+      {
+       "text": "A WEATHER STATION · TODAY",
+       "atSec": 0.5
+      }
+     ]
+    }
    },
    "beatTimes": [
     [
@@ -2687,52 +2708,48 @@
     "dir": "left",
     "pull": 0.78
    },
-   "ground": {
-    "kind": "inset",
-    "act": 7
-   },
    "overlay": {
     "chips": [
      {
-      "size": 100,
+      "size": 58,
       "chips": [
        {
         "text": "each of us measures it",
         "atSec": 0.9,
-        "x": 420,
-        "y": 400
+        "x": 1040,
+        "y": 700
        },
        {
         "text": "with our own instrument",
         "atSec": 1.98,
-        "x": 420,
-        "y": 540
+        "x": 1040,
+        "y": 820
        }
       ],
       "untilSec": 55.0,
       "exitSec": 0.25
      },
      {
-      "size": 80,
+      "size": 47,
       "chips": [
        {
         "text": "most of our instruments agree",
         "atSec": 4.94,
-        "x": 420,
-        "y": 460
+        "x": 1040,
+        "y": 760
        }
       ],
       "untilSec": 5.48,
       "exitSec": 0.25
      },
      {
-      "size": 140,
+      "size": 92,
       "chips": [
        {
         "text": "the same words",
         "atSec": 6.88,
-        "x": 420,
-        "y": 460,
+        "x": 1040,
+        "y": 760,
         "accent": true
        }
       ],
@@ -3560,15 +3577,15 @@
     "TRN-011",
     "TRN-001",
     "VIS-016",
-    "SRC-020"
+    "SRC-071"
    ],
    "props": {
-    "srcId": "SRC-020",
-    "file": "public/assets/sources/blue_sky_mixkit2408.mp4",
+    "srcId": "SRC-071",
+    "file": "public/assets/sources/friends_sky_meadow_mixkit36828.mp4",
     "kind": "video",
     "size": [
-     1920,
-     1080
+     1280,
+     720
     ],
     "focus": 0.5,
     "zoom": 1.05,
@@ -3579,8 +3596,8 @@
      "at": "corner",
      "parts": [
       {
-       "text": "THE SKY · TODAY",
-       "atSec": 4.95
+       "text": "TODAY",
+       "atSec": 0.5
       }
      ]
     }

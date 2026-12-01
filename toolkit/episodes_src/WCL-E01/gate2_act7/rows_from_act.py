@@ -13,15 +13,16 @@ CHANGED = {"A_title_manchester": "A0 and A1 are one shot on act 6's plate (no ju
            "F1_name": "pieces: the 1834 portrait and two colour pieces (a duotone turned the geranium cut-out black)",
            "F2_daltonism": "LetterDrop (TXT-023) is the picture",
            "G_list": "plain colour tiles; one move to '1 Da', one to DALTONISM (the ring rests 1 s between moves)",
-           "I1_newton": "the geranium photo with Newton's answer in chips, CinemaFX dolly and dust (no page; p.90 stays once, in L2)",
+           "I1_newton": "a new geranium photo (SRC-072, Sam asked to change it) with Newton's answer in chips, CinemaFX dolly and dust (no page; p.90 stays once, in L2)",
            "H_kendal": "CinemaFX candle rays, dust and flicker (texture; Sam, 30 Nov 2026)",
            "K1_diary": "TimelineRail: the weather diary 1787 to 1844 (act 2's diary; no page)",
-           "K2_instruments": "keyword shot on the inset glow (MinimalDataChart takes only numbers the narration says)",
+           "K2_instruments": "FootagePlate: a weather station today (Sam: more video backgrounds)",
+           "P1_next_to_you": "FootagePlate: friends on the grass under one sky (Sam: more video backgrounds)",
            "L1_made_fresh": "keyword shot on the softened screenprint bloom with a CinemaFX dolly (no component draws the eye that colours the flower)",
            "L2_lean": "the p.90 card on its washed page",
            "N1_sunlight": "PageStage spotlight on Fig. 18",
            "N2_screen": "CinemaFX dolly 8% into the sub-pixels (FootagePlate push is capped at 3%)",
-           "P1_next_to_you": "FootagePlate: a real blue sky today (SRC-020) over both of you"}
+           "P1_next_to_you": "FootagePlate: friends on the grass under one sky (SRC-071; Sam: more video backgrounds)"}
 out = []
 for r in rows:
     s = shot_of[r[0]]
@@ -34,6 +35,6 @@ for r in rows:
     sfx = ", ".join(dict.fromkeys(c["id"] for c in act["audio"] if t0 - 0.2 <= c["atSec"] < t1 - 0.2 and c["id"].startswith("SFX-")))
     out.append([r[0], r[1], r[2], r[3], None, None, None, r[7], vis, pick("TXT-"), pick("MOT-"),
                 r[11] if r[11] in a or r[11] == "TRN-001" else (next((x for x in a if x.startswith("TRN-") and x != "TRN-001"), "TRN-001") if first else "TRN-001"),
-                pick("LOK-"), sfx, r[14], pick("TEX-"), pick("MAP-"), "", pick("SRC-"), r[19], r[20], note])
+                pick("LOK-"), sfx, r[14], pick("TEX-"), pick("MAP-"), "", pick("SRC-"), "" if s["id"] in ("B1_sensing", "C_young_guess", "I1_newton", "K1_diary", "K2_instruments", "P1_next_to_you") else r[19], r[20], note])
 json.dump(out, open(os.path.join(HERE, "act7_rows_gate2.json"), "w"), indent=1, ensure_ascii=False)
 print(len(out))

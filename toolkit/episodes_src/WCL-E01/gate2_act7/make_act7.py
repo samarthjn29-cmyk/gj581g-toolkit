@@ -233,9 +233,9 @@ chips(h, 110, [("two brothers", word("brothers"), 140, 660, ACC)], until=END(h))
 
 # ---- I1: the geranium itself (the photo), Newton's answer in words: not in the flower, not in the light
 i1 = shot(B(39, 40, 41), "I1_newton", "FootagePlate", lambda r: {
-    "srcId": "SRC-013", "kind": "image", "size": [1920, 1280], "crop": [380, 330, 1000, 562], "warmth": [0, 0], "push": 0.03, "labels": [],
+    "srcId": "SRC-072", "file": SRC + "geranium_cockley_unsplash.jpg", "kind": "image", "size": [2600, 1733], "crop": [300, 0, 2300, 1294], "warmth": [0, 0], "push": 0.03, "labels": [],
     "tag": {"at": "corner", "parts": [{"text": "PHOTO TODAY", "atSec": 0.5}]}},
-    "draft", drop=CARD_IDS + ("TXT-025", "SRC-005", "VIS-072"), extra=["VIS-016", "SRC-013", "MOT-001", "VIS-073"], transition={"angle": 12, "dir": "right"},
+    "draft", drop=CARD_IDS + ("TXT-025", "SRC-005", "VIS-072", "SRC-013"), extra=["VIS-016", "SRC-072", "MOT-001", "VIS-073"], transition={"angle": 12, "dir": "right"},
     fx={"dolly": {"to": 1.05, "x": 1100, "y": 520}, "dust": {"count": 16, "opacity": 0.28}})
 chips(i1, 96, [("Newton:", word("newton", 103.5), 140, 300, ACC)], until=END(i1))
 chips(i1, 96, [("not in the flower", word("flower", 107.0), 140, 600, {}), ("not in the light", word("light", 108.5), 140, 720, {})], until=word("it", 109.5) - 0.2)
@@ -272,11 +272,13 @@ chips(k1, 96, [("the comforting answer", word("comforting"), 140, 820, {})], unt
 chips(k1, 96, [("something real is out there", word("real"), 140, 820, ACC)], until=END(k1), maxw=1500)
 
 # ---- K2: our own instruments (keywords on the inset glow)
-k2 = shot(B(51, 52, 53), "K2_instruments", "KeywordPanel", {"panel": {"chips": []}, "labels": []},
-          "canvas", drop=("VIS-002", "SRC-035"), extra=["LOK-029"], transition={"dir": "left", "pull": 0.78}, ground=INSET)
-chips(k2, 110, [("each of us measures it", word("measures"), 420, 400, {}), ("with our own instrument", word("instrument"), 420, 540, {})], until=word("most", 138.0) - 0.2, maxw=1300)
-chips(k2, 110, [("most of our instruments agree", word("agree"), 420, 460, {})], until=word("so", 141.0) - 0.2, maxw=1300)
-chips(k2, 140, [("the same words", word("words", 142.0), 420, 460, ACC)], until=END(k2), maxw=1300)
+k2 = shot(B(51, 52, 53), "K2_instruments", "FootagePlate", lambda r: {
+    "srcId": "SRC-073", "file": SRC + "weather_station_mixkit11086.mp4", "kind": "video", "size": [1280, 720], "focus": 0.5, "zoom": 1.05,
+    "clipStartSec": 0, "push": 0.03, "labels": [], "tag": {"at": "corner", "parts": [{"text": "A WEATHER STATION · TODAY", "atSec": 0.5}]}},
+    "canvas", drop=("VIS-002", "SRC-035"), extra=["VIS-016", "SRC-073", "MOT-001"], transition={"dir": "left", "pull": 0.78})  # Gate 2 v4: an instrument that measures the weather (Sam: more video backgrounds)
+chips(k2, 96, [("each of us measures it", word("measures"), 1040, 700, {}), ("with our own instrument", word("instrument"), 1040, 820, {})], until=word("most", 138.0) - 0.2)
+chips(k2, 96, [("most of our instruments agree", word("agree"), 1040, 760, {})], until=word("so", 141.0) - 0.2)
+chips(k2, 120, [("the same words", word("words", 142.0), 1040, 760, ACC)], until=END(k2))
 
 # ---- L1: stranger: only light, every pink made fresh (keywords on the softened screenprint bloom)
 l1 = shot(B(54, 55, 56, 57, 58), "L1_made_fresh", "KeywordPanel", {"panel": {"chips": []}, "labels": [ILL(0.6, 1010)]},
@@ -338,10 +340,10 @@ chips(o, 96, [("the whole rainbow?", word("rainbow", 206.0), 140, 860, ACC)], un
 
 # ---- P1: the person next to you (keywords on the inset ground)
 p1 = shot(B(79, 80, 81), "P1_next_to_you", "FootagePlate", lambda r: {
-    "srcId": "SRC-020", "file": SRC + "blue_sky_mixkit2408.mp4", "kind": "video", "size": [1920, 1080], "focus": 0.5, "zoom": 1.05,
+    "srcId": "SRC-071", "file": SRC + "friends_sky_meadow_mixkit36828.mp4", "kind": "video", "size": [1280, 720], "focus": 0.5, "zoom": 1.05,
     "clipStartSec": 0, "push": 0.03, "labels": [],
-    "tag": {"at": "corner", "parts": [{"text": "THE SKY · TODAY", "atSec": r(word("sky")) - 0.3}]}},
-    "band", drop=("VIS-008", "MOT-003"), extra=["VIS-016", "SRC-020", "MOT-001"], transition={"dir": "down", "tone": "paper"})  # Gate 2: one real sky over both of you
+    "tag": {"at": "corner", "parts": [{"text": "TODAY", "atSec": 0.5}]}},
+    "band", drop=("VIS-008", "MOT-003"), extra=["VIS-016", "SRC-071", "MOT-001"], transition={"dir": "down", "tone": "paper"})  # Gate 2 v4 (Sam: 'why are we not using any other type of video background?'): friends on the grass under one sky
 chips(p1, 110, [("the person next to you", word("person"), 200, 400, ACC)], until=word("you", 211.0) + 0.6)
 chips(p1, 96, [("you both call the sky", word("sky"), 200, 400, {}), ("blue", word("blue", 212.5), 200, 520, {})], until=word("and", 213.8) - 0.2)
 chips(p1, 96, [("almost the same thing", word("almost"), 200, 460, ACC)], until=END(p1))

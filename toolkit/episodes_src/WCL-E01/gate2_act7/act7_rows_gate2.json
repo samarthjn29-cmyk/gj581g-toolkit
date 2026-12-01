@@ -187,7 +187,7 @@
   "",
   "",
   "",
-  "public/assets/sources/henry1854_p203.jpg",
+  "",
   "",
   "Calm. B1_sensing: TRN-011 band wipe; act 6's p.203 line (SRC-067), the sensorial sentence highlighted again as a callback: 'some deficient sensorial or perceptive power'. H \"some deficient sensorial or perceptive power\" on 'difference'; chip 'in the sensing' (accent) on 'sensing'. Gate 2: EyeDiagram plate (act 6 callback): the front clear, the question at the sensing part (Sam, 30 Nov 2026: fewer textbook pages)."
  ],
@@ -307,7 +307,7 @@
   "",
   "",
   "",
-  "public/assets/sources/young1802_p21.jpg",
+  "",
   "",
   "Calm. C1_three: TRN-004 canvas pan to Young's 1802 Bakerian lecture p. 21 (SRC-006, new page scan from Wellcome Collection b21037449; fact-check 2 WRONG: p.12 held none of the words). Tag THOMAS YOUNG · 1802 · P. 21. H \"the number limited, for instance, to the three principal colours, red, yellow, and blue\" builds from 'only'; chip 'only a few kinds' on 'few'. Gate 2: C1 and C2 are one ConeTrio shot: the three lights appear on 'Three' (no page; Sam, 30 Nov 2026: fewer textbook pages)."
  ],
@@ -930,10 +930,10 @@
   "",
   "",
   "",
-  "SRC-013",
-  "public/assets/sources/newton_opticks1704_p90.jpg",
+  "SRC-072",
   "",
-  "Calm. I1_newton: TRN-002 drafting wipe onto Opticks 1704 p. 90 (SRC-005), 'the rays to speak properly are not coloured' highlighted on 'never' (lower-case rays as printed; fact-check 2 FIX 4). H \"the rays to speak properly are not coloured\" on 'never'. Gate 2: the geranium photo with Newton's answer in chips, CinemaFX dolly and dust (no page; p.90 stays once, in L2)."
+  "",
+  "Calm. I1_newton: TRN-002 drafting wipe onto Opticks 1704 p. 90 (SRC-005), 'the rays to speak properly are not coloured' highlighted on 'never' (lower-case rays as printed; fact-check 2 FIX 4). H \"the rays to speak properly are not coloured\" on 'never'. Gate 2: a new geranium photo (SRC-072, Sam asked to change it) with Newton's answer in chips, CinemaFX dolly and dust (no page; p.90 stays once, in L2)."
  ],
  [
   "E01-A7-40",
@@ -954,7 +954,7 @@
   "",
   "",
   "",
-  "SRC-013",
+  "SRC-072",
   "",
   "",
   "Chip 'not in the flower, or in the light' on 'flower'."
@@ -978,7 +978,7 @@
   "",
   "",
   "",
-  "SRC-013",
+  "SRC-072",
   "",
   "",
   "Chip 'in whoever is looking' (accent) on 'whoever'."
@@ -1147,7 +1147,7 @@
   "",
   "",
   "",
-  "public/assets/sources/dalton1793_meteorological_title.jpg",
+  "",
   "",
   "Calm. K1_diary: TRN-026 torn paper; Dalton's 1793 Meteorological Observations title page (SRC-035; act 2's weather diary), tag JOHN DALTON · 1793. Chip 'the comforting answer' on 'comforting'. Gate 2: TimelineRail: the weather diary 1787 to 1844 (act 2's diary; no page)."
  ],
@@ -1208,9 +1208,9 @@
   null,
   null,
   "and each of us measures it with our own instrument.",
-  "TXT-024",
+  "VIS-016",
   "TXT-009, TXT-010, TXT-024",
-  "MOT-002, MOT-013",
+  "MOT-002, MOT-013, MOT-001",
   "TRN-004",
   "LOK-033, LOK-010, LOK-029",
   "SFX-024, SFX-026",
@@ -1218,10 +1218,10 @@
   "",
   "",
   "",
+  "SRC-073",
   "",
   "",
-  "",
-  "Calm. K2_instruments: TRN-004 canvas pan; MinimalDataChart (VIS-002) as eight small thermometer bars reading the same, one a little off (ILLUSTRATION, no numbers on screen). Bars rise one by one on 'measures'; chip 'our own instrument' on 'instrument'. Gate 2: keyword shot on the inset glow (MinimalDataChart takes only numbers the narration says)."
+  "Calm. K2_instruments: TRN-004 canvas pan; MinimalDataChart (VIS-002) as eight small thermometer bars reading the same, one a little off (ILLUSTRATION, no numbers on screen). Bars rise one by one on 'measures'; chip 'our own instrument' on 'instrument'. Gate 2: FootagePlate: a weather station today (Sam: more video backgrounds)."
  ],
  [
   "E01-A7-52",
@@ -1232,9 +1232,9 @@
   null,
   null,
   "Most of our instruments agree,",
-  "TXT-024",
+  "VIS-016",
   "TXT-009, TXT-010, TXT-024",
-  "MOT-002, MOT-013",
+  "MOT-002, MOT-013, MOT-001",
   "TRN-001",
   "LOK-033, LOK-010, LOK-029",
   "SFX-026",
@@ -1242,7 +1242,7 @@
   "",
   "",
   "",
-  "",
+  "SRC-073",
   "",
   "",
   "Seven bars level, chip 'most of our instruments agree' on 'agree'; one bar off."
@@ -1256,9 +1256,9 @@
   null,
   null,
   "so we can share the same words.",
-  "TXT-024",
+  "VIS-016",
   "TXT-009, TXT-010, TXT-024",
-  "MOT-002, MOT-013",
+  "MOT-002, MOT-013, MOT-001",
   "TRN-001",
   "LOK-033, LOK-010, LOK-029",
   "SFX-026",
@@ -1266,7 +1266,7 @@
   "",
   "",
   "",
-  "",
+  "SRC-073",
   "",
   "",
   "Chip 'the same words' (accent) on 'words'."
@@ -1890,10 +1890,10 @@
   "",
   "",
   "",
-  "SRC-020",
+  "SRC-071",
   "",
   "",
-  "Calm, personal. P1_next_to_you: TRN-011 band wipe; SplitComparisonCard (VIS-008): one sky (the same), two people (drawn, featureless), YOU and THE PERSON NEXT TO YOU; tag ILLUSTRATION. Labels YOU and THE PERSON NEXT TO YOU on 'person'. Gate 2: FootagePlate: a real blue sky today (SRC-020) over both of you."
+  "Calm, personal. P1_next_to_you: TRN-011 band wipe; SplitComparisonCard (VIS-008): one sky (the same), two people (drawn, featureless), YOU and THE PERSON NEXT TO YOU; tag ILLUSTRATION. Labels YOU and THE PERSON NEXT TO YOU on 'person'. Gate 2: FootagePlate: friends on the grass under one sky (SRC-071; Sam: more video backgrounds)."
  ],
  [
   "E01-A7-80",
@@ -1914,7 +1914,7 @@
   "",
   "",
   "",
-  "SRC-020",
+  "SRC-071",
   "",
   "",
   "One sky above both on 'sky'; chip 'blue' on 'blue'."
@@ -1938,7 +1938,7 @@
   "",
   "",
   "",
-  "SRC-020",
+  "SRC-071",
   "",
   "",
   "Chip 'almost the same thing' on 'almost'."
