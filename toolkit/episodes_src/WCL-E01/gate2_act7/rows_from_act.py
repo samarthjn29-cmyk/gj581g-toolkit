@@ -12,7 +12,7 @@ CHANGED = {"A_title_manchester": "A0 and A1 are one shot on act 6's plate (no ju
            "E2_answer": "CinemaFX flare on 'answer' (the crack of light)",
            "F1_name": "pieces: the 1834 portrait and two colour pieces (a duotone turned the geranium cut-out black)",
            "F2_daltonism": "LetterDrop (TXT-023) is the picture",
-           "G_list": "plain colour tiles; one move to '1 Da', one to DALTONISM (the ring rests 1 s between moves)",
+           "G_list": "Gate 3 (Sam, 1 Dec 2026: the carousel 'just not giving enough information ... colors also feel very dim'): a bright list on the abstract rise plate, NAMED AFTER JOHN DALTON: the dalton (1 Da, weighs atoms) and daltonism as accents on their words, Dalton's law, the lunar crater Dalton, John Dalton Street",
            "I1_newton": "a new geranium photo (SRC-072, Sam asked to change it) with Newton's answer in chips, CinemaFX dolly and dust (no page; p.90 stays once, in L2)",
            "H_kendal": "CinemaFX candle rays, dust and flicker (texture; Sam, 30 Nov 2026)",
            "K1_diary": "TimelineRail: the weather diary 1787 to 1844 (act 2's diary; no page)",

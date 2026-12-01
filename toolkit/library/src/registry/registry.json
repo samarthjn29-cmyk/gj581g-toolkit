@@ -4104,7 +4104,7 @@
    "folder": "12_Narration",
    "name": "WCL-E01_Act7_Narration",
    "paths": [
-    "public/episodes/wcl-e01/07_left_paced_149wpm_even.wav"
+    "public/episodes/wcl-e01/07_left_paced_160wpm_even.wav"
    ],
    "status": "Active",
    "use": "Best use: WCL-E01 act 7 narration. Limit: act 7 only.",

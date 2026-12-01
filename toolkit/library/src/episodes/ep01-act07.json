@@ -5,14 +5,14 @@
  "themeId": "LOK-033",
  "runningHead": {
   "text": "7 · WHAT WAS LEFT",
-  "fromSec": 10.48,
-  "untilSec": 228.97
+  "fromSec": 9.95,
+  "untilSec": 214.06
  },
  "note": "Act 7 of WCL-E01 'The Man Who Saw Pink'. Gate 1 approved by Sam 30 Nov 2026. Built by gate2_act7/make_act7.py (LOK-033). Cues from 07_left_paced_149wpm_even + 2.4 s title.",
  "voice": {
   "id": "NAR-007",
   "atSec": 2.4,
-  "tailSec": 3.0,
+  "tailSec": 2.22,
   "fadeOutSec": 0.03
  },
  "audio": [
@@ -37,656 +37,674 @@
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 8.0,
+   "atSec": 7.65,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 9.02,
+   "atSec": 8.67,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 10.4,
+   "atSec": 9.87,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 13.84,
+   "atSec": 13.14,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 17.44,
+   "atSec": 16.73,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 18.22,
+   "atSec": 17.52,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 20.32,
+   "atSec": 19.62,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 20.78,
+   "atSec": 20.08,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-016",
-   "atSec": 22.31,
+   "atSec": 21.43,
    "volumeDb": -18.0,
    "file": "public/sfx/kit/tactile/paper_move.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 23.36,
+   "atSec": 22.3,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 26.86,
+   "atSec": 25.8,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 28.0,
+   "atSec": 26.94,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 30.01,
+   "atSec": 28.85,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 31.38,
+   "atSec": 30.12,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 32.7,
+   "atSec": 31.44,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 34.3,
+   "atSec": 33.04,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 40.32,
+   "atSec": 38.36,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-005",
-   "atSec": 41.6,
+   "atSec": 39.64,
    "volumeDb": -20.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 43.31,
+   "atSec": 41.14,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 45.23,
+   "atSec": 42.71,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 46.52,
+   "atSec": 43.9,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 47.37,
+   "atSec": 44.65,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 54.03,
+   "atSec": 51.31,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 55.4,
+   "atSec": 52.5,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 57.35,
+   "atSec": 54.27,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 61.25,
+   "atSec": 57.82,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 63.43,
+   "atSec": 59.65,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 65.06,
+   "atSec": 61.18,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 66.91,
+   "atSec": 62.93,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 73.85,
+   "atSec": 69.16,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
   },
   {
    "id": "SFX-015",
-   "atSec": 75.47,
+   "atSec": 70.79,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.53,
+   "atSec": 70.85,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.59,
+   "atSec": 70.91,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.65,
+   "atSec": 70.97,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.71,
+   "atSec": 71.03,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.77,
+   "atSec": 71.09,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.83,
+   "atSec": 71.15,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.89,
+   "atSec": 71.21,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-015",
-   "atSec": 75.95,
+   "atSec": 71.27,
    "volumeDb": -30.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 77.65,
+   "atSec": 72.62,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 80.92,
+   "atSec": 75.52,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 82.96,
+   "atSec": 77.47,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 84.8,
+   "atSec": 79.2,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 88.2,
+   "atSec": 82.55,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 94.22,
+   "atSec": 82.9,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
+   "atSec": 83.25,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
+   "atSec": 86.56,
+   "volumeDb": -25.0
+  },
+  {
+   "id": "SFX-026",
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
+   "atSec": 87.92,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 95.75,
+   "atSec": 89.35,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 99.6,
+   "atSec": 92.75,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 100.68,
+   "atSec": 93.83,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 101.72,
+   "atSec": 94.87,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 103.88,
+   "atSec": 97.03,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 103.96,
+   "atSec": 97.11,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 107.68,
+   "atSec": 100.63,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 108.86,
+   "atSec": 101.81,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 111.16,
+   "atSec": 103.76,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 112.79,
+   "atSec": 105.21,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 116.9,
+   "atSec": 109.14,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 118.35,
+   "atSec": 110.49,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-024",
-   "atSec": 128.53,
+   "atSec": 120.12,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 129.4,
+   "atSec": 120.89,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 134.31,
+   "atSec": 125.44,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 135.41,
+   "atSec": 126.54,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 136.39,
+   "atSec": 127.52,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 137.47,
+   "atSec": 128.6,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 139.81,
+   "atSec": 130.59,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 142.13,
+   "atSec": 132.91,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 143.42,
+   "atSec": 134.1,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 145.37,
+   "atSec": 135.95,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 148.33,
+   "atSec": 138.55,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 150.33,
+   "atSec": 140.55,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 153.31,
+   "atSec": 143.18,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 153.79,
+   "atSec": 143.66,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-006",
-   "atSec": 156.44,
+   "atSec": 146.14,
    "volumeDb": -22.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 160.89,
+   "atSec": 150.41,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 161.53,
+   "atSec": 151.05,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 162.44,
+   "atSec": 151.86,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 163.69,
+   "atSec": 153.01,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 165.93,
+   "atSec": 155.25,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 170.85,
+   "atSec": 159.82,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 173.75,
+   "atSec": 162.37,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 174.75,
+   "atSec": 163.37,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 175.83,
+   "atSec": 164.45,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 176.91,
+   "atSec": 165.53,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 178.61,
+   "atSec": 167.23,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 180.0,
+   "atSec": 168.51,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 182.63,
+   "atSec": 171.05,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 185.57,
+   "atSec": 173.63,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 187.11,
+   "atSec": 175.17,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 189.34,
+   "atSec": 177.23,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 190.35,
+   "atSec": 178.06,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 192.25,
+   "atSec": 179.96,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 197.52,
+   "atSec": 184.87,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 200.48,
+   "atSec": 187.48,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 201.14,
+   "atSec": 188.14,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 201.8,
+   "atSec": 188.8,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 202.63,
+   "atSec": 189.53,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 203.84,
+   "atSec": 190.64,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 203.99,
+   "atSec": 190.79,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 204.14,
+   "atSec": 190.94,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 204.76,
+   "atSec": 191.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 206.44,
+   "atSec": 193.24,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 207.67,
+   "atSec": 194.37,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 209.96,
+   "atSec": 196.56,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 213.0,
+   "atSec": 199.25,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 213.18,
+   "atSec": 199.43,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 214.82,
+   "atSec": 201.07,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 216.65,
+   "atSec": 202.72,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 221.28,
+   "atSec": 206.82,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav",
-   "atSec": 226.0,
+   "atSec": 211.19,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav",
-   "atSec": 227.62,
+   "atSec": 212.81,
    "volumeDb": -25.0
   },
   {
    "id": "SFX-024",
-   "atSec": 228.89,
+   "atSec": 213.98,
    "volumeDb": -21.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav",
-   "atSec": 230.7,
+   "atSec": 215.69,
    "volumeDb": -25.0
   }
  ],
@@ -700,7 +718,7 @@
     "E01-A7-04"
    ],
    "start": 0.0,
-   "end": 10.48,
+   "end": 9.95,
    "component": "KeywordPanel",
    "assets": [
     "VIS-064",
@@ -739,17 +757,17 @@
     [
      "E01-A7-02",
      2.4,
-     5.77
+     5.59
     ],
     [
      "E01-A7-03",
-     5.77,
-     8.2
+     5.59,
+     7.85
     ],
     [
      "E01-A7-04",
-     8.2,
-     10.48
+     7.85,
+     9.95
     ]
    ],
    "transitionIn": "match",
@@ -788,7 +806,7 @@
         "accent": true
        }
       ],
-      "untilSec": 6.22,
+      "untilSec": 5.87,
       "exitSec": 0.25
      },
      {
@@ -796,18 +814,18 @@
       "chips": [
        {
         "text": "the same society",
-        "atSec": 8.0,
+        "atSec": 7.65,
         "x": 1000,
         "y": 420
        },
        {
         "text": "where he read his paper",
-        "atSec": 9.02,
+        "atSec": 8.67,
         "x": 1000,
         "y": 540
        }
       ],
-      "untilSec": 10.03,
+      "untilSec": 9.5,
       "exitSec": 0.25
      }
     ]
@@ -820,8 +838,8 @@
     "E01-A7-06",
     "E01-A7-07"
    ],
-   "start": 10.48,
-   "end": 17.52,
+   "start": 9.95,
+   "end": 16.81,
    "component": "CleanUICard",
    "assets": [
     "VIS-006",
@@ -858,24 +876,24 @@
       "detail": "Manchester Lit & Phil"
      }
     ],
-    "firstSec": 4.12,
+    "firstSec": 3.95,
     "stepSec": 0.9
    },
    "beatTimes": [
     [
      "E01-A7-05",
-     10.48,
-     13.41
+     9.95,
+     12.7
     ],
     [
      "E01-A7-06",
-     13.41,
-     15.47
+     12.7,
+     14.76
     ],
     [
      "E01-A7-07",
-     15.47,
-     17.52
+     14.76,
+     16.81
     ]
    ],
    "transitionIn": "block",
@@ -898,12 +916,12 @@
       "chips": [
        {
         "text": "listed simply as",
-        "atSec": 3.36,
+        "atSec": 3.19,
         "x": 120,
         "y": 900
        }
       ],
-      "untilSec": 6.59,
+      "untilSec": 6.41,
       "exitSec": 0.25
      }
     ]
@@ -915,8 +933,8 @@
     "E01-A7-08",
     "E01-A7-09"
    ],
-   "start": 17.52,
-   "end": 22.39,
+   "start": 16.81,
+   "end": 21.51,
    "component": "EyeDiagram",
    "assets": [
     "TXT-009",
@@ -1000,11 +1018,11 @@
        "vitreous"
       ],
       "atSec": 0.3,
-      "untilSec": 2.8
+      "untilSec": 2.81
      }
     ],
     "question": {
-     "atSec": 2.8
+     "atSec": 2.81
     },
     "labels": [
      {
@@ -1019,13 +1037,13 @@
    "beatTimes": [
     [
      "E01-A7-08",
-     17.52,
-     20.32
+     16.81,
+     19.61
     ],
     [
      "E01-A7-09",
-     20.32,
-     22.39
+     19.61,
+     21.51
     ]
    ],
    "transitionIn": "band",
@@ -1044,12 +1062,12 @@
       "chips": [
        {
         "text": "Ransome's idea",
-        "atSec": 0.7,
+        "atSec": 0.71,
         "x": 120,
         "y": 560
        }
       ],
-      "untilSec": 2.6,
+      "untilSec": 2.61,
       "exitSec": 0.25
      },
      {
@@ -1057,14 +1075,14 @@
       "chips": [
        {
         "text": "in the sensing",
-        "atSec": 2.8,
+        "atSec": 2.81,
         "x": 120,
         "y": 560,
         "accent": true
        },
        {
         "text": "wasn't new",
-        "atSec": 3.26,
+        "atSec": 3.27,
         "x": 120,
         "y": 680
        }
@@ -1080,8 +1098,8 @@
     "E01-A7-11",
     "E01-A7-12"
    ],
-   "start": 22.39,
-   "end": 30.09,
+   "start": 21.51,
+   "end": 28.93,
    "component": "ArchivalScanCard",
    "assets": [
     "VIS-001",
@@ -1126,7 +1144,7 @@
        590,
        63
       ],
-      "atSec": 4.47
+      "atSec": 4.29
      },
      {
       "box": [
@@ -1135,7 +1153,7 @@
        231,
        58
       ],
-      "atSec": 4.47
+      "atSec": 4.29
      },
      {
       "box": [
@@ -1144,7 +1162,7 @@
        194,
        58
       ],
-      "atSec": 4.47
+      "atSec": 4.29
      },
      {
       "box": [
@@ -1153,7 +1171,7 @@
        677,
        58
       ],
-      "atSec": 4.95
+      "atSec": 4.67
      },
      {
       "box": [
@@ -1162,7 +1180,7 @@
        77,
        58
       ],
-      "atSec": 4.95
+      "atSec": 4.67
      },
      {
       "box": [
@@ -1171,7 +1189,7 @@
        813,
        58
       ],
-      "atSec": 4.95
+      "atSec": 4.67
      },
      {
       "box": [
@@ -1180,7 +1198,7 @@
        185,
        58
       ],
-      "atSec": 4.95
+      "atSec": 4.67
      }
     ],
     "quote": "much more simple to suppose the absence or paralysis of those fibres of the retina, which are calculated to perceive red",
@@ -1189,18 +1207,18 @@
    "beatTimes": [
     [
      "E01-A7-10",
-     22.39,
-     25.73
+     21.51,
+     24.67
     ],
     [
      "E01-A7-11",
-     25.73,
-     28.0
+     24.67,
+     26.94
     ],
     [
      "E01-A7-12",
-     28.0,
-     30.09
+     26.94,
+     28.93
     ]
    ],
    "transitionIn": "tear",
@@ -1219,13 +1237,13 @@
       "chips": [
        {
         "text": "London · 1807",
-        "atSec": 0.97,
+        "atSec": 0.79,
         "x": 1110,
         "y": 900,
         "accent": true
        }
       ],
-      "untilSec": 3.31,
+      "untilSec": 3.13,
       "exitSec": 0.25
      },
      {
@@ -1233,19 +1251,19 @@
       "chips": [
        {
         "text": "Thomas Young",
-        "atSec": 4.47,
+        "atSec": 4.29,
         "x": 1040,
         "y": 780,
         "accent": true
        },
        {
         "text": "a different guess",
-        "atSec": 5.61,
+        "atSec": 5.43,
         "x": 1040,
         "y": 900
        }
       ],
-      "untilSec": 7.25,
+      "untilSec": 6.97,
       "exitSec": 0.25
      }
     ]
@@ -1261,8 +1279,8 @@
     "E01-A7-17",
     "E01-A7-18"
    ],
-   "start": 30.09,
-   "end": 46.6,
+   "start": 28.93,
+   "end": 43.98,
    "component": "ConeTrio",
    "assets": [
     "TXT-009",
@@ -1293,40 +1311,40 @@
      1,
      1
     ],
-    "atSec": 11.51,
+    "atSec": 10.71,
     "caption": "YOUNG'S GUESS · ILLUSTRATION",
-    "startSec": 2.4099999999999997
+    "startSec": 2.3099999999999996
    },
    "beatTimes": [
     [
      "E01-A7-13",
-     30.09,
-     32.26
+     28.93,
+     31.0
     ],
     [
      "E01-A7-14",
-     32.26,
-     34.3
+     31.0,
+     33.04
     ],
     [
      "E01-A7-15",
-     34.3,
-     37.71
+     33.04,
+     35.92
     ],
     [
      "E01-A7-16",
-     37.71,
-     41.1
+     35.92,
+     39.13
     ],
     [
      "E01-A7-17",
-     41.1,
-     44.58
+     39.13,
+     42.24
     ],
     [
      "E01-A7-18",
-     44.58,
-     46.6
+     42.24,
+     43.98
     ]
    ],
    "transitionIn": "dive",
@@ -1341,7 +1359,7 @@
     ],
     "r0": 40
    },
-   "hitSec": 11.51,
+   "hitSec": 10.71,
    "overlay": {
     "chips": [
      {
@@ -1349,18 +1367,18 @@
       "chips": [
        {
         "text": "the back of the eye",
-        "atSec": 1.29,
+        "atSec": 1.19,
         "x": 120,
         "y": 400
        },
        {
         "text": "a few kinds of sensing parts",
-        "atSec": 2.61,
+        "atSec": 2.51,
         "x": 120,
         "y": 520
        }
       ],
-      "untilSec": 3.91,
+      "untilSec": 3.81,
       "exitSec": 0.25
      },
      {
@@ -1368,13 +1386,13 @@
       "chips": [
        {
         "text": "Three.",
-        "atSec": 4.21,
+        "atSec": 4.11,
         "x": 120,
         "y": 860,
         "accent": true
        }
       ],
-      "untilSec": 8.08,
+      "untilSec": 7.27,
       "exitSec": 0.25
      },
      {
@@ -1382,12 +1400,12 @@
       "chips": [
        {
         "text": "simply missing",
-        "atSec": 10.23,
+        "atSec": 9.43,
         "x": 120,
         "y": 880
        }
       ],
-      "untilSec": 13.02,
+      "untilSec": 12.01,
       "exitSec": 0.25
      },
      {
@@ -1395,13 +1413,13 @@
       "chips": [
        {
         "text": "Was Young right?",
-        "atSec": 13.22,
+        "atSec": 12.21,
         "x": 120,
         "y": 880,
         "accent": true
        }
       ],
-      "untilSec": 14.94,
+      "untilSec": 13.58,
       "exitSec": 0.25
      },
      {
@@ -1409,12 +1427,12 @@
       "chips": [
        {
         "text": "Hold that thought.",
-        "atSec": 15.14,
+        "atSec": 13.78,
         "x": 120,
         "y": 880
        }
       ],
-      "untilSec": 16.06,
+      "untilSec": 14.6,
       "exitSec": 0.25
      }
     ]
@@ -1427,8 +1445,8 @@
     "E01-A7-20",
     "E01-A7-21"
    ],
-   "start": 46.6,
-   "end": 55.48,
+   "start": 43.98,
+   "end": 52.58,
    "component": "TimelineRail",
    "assets": [
     "VIS-055",
@@ -1455,7 +1473,7 @@
       "year": 1844
      },
      {
-      "atSec": 3.5100000000000002,
+      "atSec": 3.41,
       "year": 1995,
       "sec": 1.6
      }
@@ -1470,7 +1488,7 @@
      },
      {
       "year": 1995,
-      "atSec": 5.63,
+      "atSec": 5.53,
       "text": "PUBLISHED",
       "w": 240,
       "h": 110
@@ -1483,31 +1501,31 @@
     "accents": [
      {
       "year": 1995,
-      "atSec": 5.63
+      "atSec": 5.53
      }
     ],
     "bracket": {
      "fromYear": 1844,
      "toYear": 1995,
-     "atSec": 4.91,
+     "atSec": 4.8100000000000005,
      "text": "151 YEARS"
     }
    },
    "beatTimes": [
     [
      "E01-A7-19",
-     46.6,
-     49.47
+     43.98,
+     46.75
     ],
     [
      "E01-A7-20",
-     49.47,
-     52.89
+     46.75,
+     50.17
     ],
     [
      "E01-A7-21",
-     52.89,
-     55.48
+     50.17,
+     52.58
     ]
    ],
    "transitionIn": "leak",
@@ -1521,13 +1539,13 @@
       "chips": [
        {
         "text": "151 years",
-        "atSec": 0.77,
+        "atSec": 0.67,
         "x": 140,
         "y": 820,
         "accent": true
        }
       ],
-      "untilSec": 3.61,
+      "untilSec": 3.51,
       "exitSec": 0.25
      },
      {
@@ -1535,12 +1553,12 @@
       "chips": [
        {
         "text": "what was left of that eye",
-        "atSec": 7.43,
+        "atSec": 7.33,
         "x": 140,
         "y": 860
        }
       ],
-      "untilSec": 8.43,
+      "untilSec": 8.15,
       "exitSec": 0.25
      }
     ]
@@ -1553,8 +1571,8 @@
     "E01-A7-23",
     "E01-A7-24"
    ],
-   "start": 55.48,
-   "end": 65.14,
+   "start": 52.58,
+   "end": 61.26,
    "component": "CleanUICard",
    "assets": [
     "VIS-006",
@@ -1594,18 +1612,18 @@
    "beatTimes": [
     [
      "E01-A7-22",
-     55.48,
-     58.86
+     52.58,
+     55.61
     ],
     [
      "E01-A7-23",
-     58.86,
-     62.22
+     55.61,
+     58.62
     ],
     [
      "E01-A7-24",
-     62.22,
-     65.14
+     58.62,
+     61.26
     ]
    ],
    "transitionIn": "flash",
@@ -1619,7 +1637,7 @@
    },
    "fx": {
     "flare": {
-     "atSec": 5.569999999999999,
+     "atSec": 5.04,
      "y": 470,
      "sec": 1.6
     },
@@ -1636,12 +1654,12 @@
       "chips": [
        {
         "text": "a tool Dalton couldn't have imagined",
-        "atSec": 1.87,
+        "atSec": 1.69,
         "x": 120,
         "y": 880
        }
       ],
-      "untilSec": 3.83,
+      "untilSec": 3.3,
       "exitSec": 0.25
      },
      {
@@ -1649,13 +1667,13 @@
       "chips": [
        {
         "text": "the eye gave an answer",
-        "atSec": 5.77,
+        "atSec": 5.24,
         "x": 120,
         "y": 880,
         "accent": true
        }
       ],
-      "untilSec": 7.19,
+      "untilSec": 6.31,
       "exitSec": 0.25
      },
      {
@@ -1663,12 +1681,12 @@
       "chips": [
        {
         "text": "NEXT EPISODE",
-        "atSec": 7.95,
+        "atSec": 7.07,
         "x": 120,
         "y": 880
        }
       ],
-      "untilSec": 9.21,
+      "untilSec": 8.23,
       "exitSec": 0.25
      }
     ]
@@ -1681,8 +1699,8 @@
     "E01-A7-26",
     "E01-A7-27"
    ],
-   "start": 65.14,
-   "end": 73.93,
+   "start": 61.26,
+   "end": 69.24,
    "component": "DuotoneCollage",
    "assets": [
     "VIS-028",
@@ -1733,18 +1751,18 @@
       "w": 300,
       "h": 200,
       "rot": -4,
-      "atSec": 4.75,
+      "atSec": 4.3,
       "seed": 5
      }
     ],
     "lines": [
      {
       "text": "It gave the condition a name",
-      "atSec": 4.85
+      "atSec": 4.3999999999999995
      },
      {
       "text": "ESPECIALLY IN CONTINENTAL EUROPE",
-      "atSec": 7.65,
+      "atSec": 6.85,
       "style": "mono"
      }
     ]
@@ -1752,18 +1770,18 @@
    "beatTimes": [
     [
      "E01-A7-25",
-     65.14,
-     68.28
+     61.26,
+     64.12
     ],
     [
      "E01-A7-26",
-     68.28,
-     70.49
+     64.12,
+     66.16
     ],
     [
      "E01-A7-27",
-     70.49,
-     73.93
+     66.16,
+     69.24
     ]
    ],
    "transitionIn": "push",
@@ -1778,12 +1796,12 @@
       "chips": [
        {
         "text": "something else, too",
-        "atSec": 1.77,
+        "atSec": 1.67,
         "x": 140,
         "y": 300
        }
       ],
-      "untilSec": 3.59,
+      "untilSec": 3.14,
       "exitSec": 0.25
      }
     ]
@@ -1796,8 +1814,8 @@
     "E01-A7-29",
     "E01-A7-30"
    ],
-   "start": 73.93,
-   "end": 83.04,
+   "start": 69.24,
+   "end": 77.55,
    "component": "LetterDrop",
    "assets": [
     "TXT-023",
@@ -1815,28 +1833,28 @@
    ],
    "props": {
     "word": "DALTONISM",
-    "atSec": 1.54,
+    "atSec": 1.55,
     "gloss": {
      "text": "FROM JOHN DALTON",
-     "atSec": 2.54
+     "atSec": 2.55
     },
     "size": 200
    },
    "beatTimes": [
     [
      "E01-A7-28",
-     73.93,
-     76.85
+     69.24,
+     71.99
     ],
     [
      "E01-A7-29",
-     76.85,
-     80.12
+     71.99,
+     74.91
     ],
     [
      "E01-A7-30",
-     80.12,
-     83.04
+     74.91,
+     77.55
     ]
    ],
    "transitionIn": "flood",
@@ -1859,12 +1877,12 @@
       "chips": [
        {
         "text": "daltonisme · French",
-        "atSec": 3.72,
+        "atSec": 3.38,
         "x": 700,
         "y": 800
        }
       ],
-      "untilSec": 8.66,
+      "untilSec": 7.86,
       "exitSec": 0.25
      },
      {
@@ -1872,12 +1890,12 @@
       "chips": [
        {
         "text": "daltonismo · Spanish",
-        "atSec": 6.99,
+        "atSec": 6.28,
         "x": 700,
         "y": 920
        }
       ],
-      "untilSec": 8.66,
+      "untilSec": 7.86,
       "exitSec": 0.25
      }
     ]
@@ -1892,11 +1910,10 @@
     "E01-A7-34",
     "E01-A7-35"
    ],
-   "start": 83.04,
-   "end": 95.83,
-   "component": "CardCarousel",
+   "start": 77.55,
+   "end": 89.43,
+   "component": "KeywordPanel",
    "assets": [
-    "VIS-062",
     "TXT-009",
     "TXT-010",
     "TXT-024",
@@ -1907,88 +1924,59 @@
     "SFX-026",
     "MUS-016",
     "TRN-028",
-    "TRN-001"
+    "TRN-001",
+    "VIS-064"
    ],
    "props": {
-    "cards": [
-     {
-      "color": "#FF9A7A",
-      "tag": "THE DALTON"
-     },
-     {
-      "color": "#E79AB9",
-      "tag": "DALTONISM"
-     },
-     {
-      "color": "#FFC9A8",
-      "tag": ""
-     },
-     {
-      "color": "#F2B48C",
-      "tag": ""
-     },
-     {
-      "color": "#FFD9C2",
-      "tag": ""
-     },
-     {
-      "color": "#86B5E8",
-      "tag": ""
-     }
-    ],
-    "moves": [
-     {
-      "atSec": 7.78,
-      "to": 0,
-      "durSec": 1.2
-     },
-     {
-      "atSec": 10.879999999999999,
-      "to": 1,
-      "durSec": 1.2
-     }
-    ],
-    "startSec": 0.2,
+    "panel": {
+     "chips": []
+    },
     "labels": [
      {
-      "text": "1 Da · A UNIT OF ATOMIC MASS",
-      "atSec": 9.82,
-      "untilSec": 10.98,
-      "x": 960,
-      "y": 990,
-      "align": "center",
-      "size": 24
+      "text": "NAMED AFTER JOHN DALTON",
+      "atSec": 4.5,
+      "x": 140,
+      "y": 250,
+      "size": 28
      }
     ]
    },
    "beatTimes": [
     [
      "E01-A7-31",
-     83.04,
-     85.83
+     77.55,
+     80.24
     ],
     [
      "E01-A7-32",
-     85.83,
-     88.4
+     80.24,
+     82.45
     ],
     [
      "E01-A7-33",
-     88.4,
-     90.89
+     82.45,
+     84.59
     ],
     [
      "E01-A7-34",
-     90.89,
-     93.31
+     84.59,
+     87.01
     ],
     [
      "E01-A7-35",
-     93.31,
-     95.83
+     87.01,
+     89.43
     ]
    ],
    "transitionIn": "whip",
+   "ground": {
+    "kind": "art",
+    "art": "abstract",
+    "layout": "rise",
+    "seed": 21,
+    "soften": 0.25,
+    "veil": "left"
+   },
    "transition": {
     "dir": "left"
    },
@@ -1999,41 +1987,60 @@
       "chips": [
        {
         "text": "one thing named after them",
-        "atSec": 1.76,
-        "x": 120,
+        "atSec": 1.65,
+        "x": 140,
         "y": 160
        }
       ],
-      "untilSec": 4.18,
+      "untilSec": 4.4,
       "exitSec": 0.25
      },
      {
-      "size": 110,
+      "size": 75,
       "chips": [
        {
-        "text": "a whole list",
-        "atSec": 5.16,
-        "x": 120,
-        "y": 160,
+        "text": "Dalton's law · gases",
+        "atSec": 5.0,
+        "x": 140,
+        "y": 520
+       },
+       {
+        "text": "Dalton crater · the Moon",
+        "atSec": 5.35,
+        "x": 140,
+        "y": 640
+       },
+       {
+        "text": "John Dalton Street · Manchester",
+        "atSec": 5.7,
+        "x": 140,
+        "y": 760
+       }
+      ]
+     },
+     {
+      "size": 78,
+      "chips": [
+       {
+        "text": "the dalton · 1 Da · weighs atoms",
+        "atSec": 9.01,
+        "x": 140,
+        "y": 340,
         "accent": true
        }
-      ],
-      "untilSec": 7.08,
-      "exitSec": 0.25
+      ]
      },
      {
-      "size": 80,
+      "size": 73,
       "chips": [
        {
-        "text": "the thing he couldn't see",
-        "atSec": 11.18,
-        "x": 120,
+        "text": "daltonism · the thing he couldn't see",
+        "atSec": 10.37,
+        "x": 140,
         "y": 900,
         "accent": true
        }
-      ],
-      "untilSec": 12.34,
-      "exitSec": 0.25
+      ]
      }
     ]
    }
@@ -2045,8 +2052,8 @@
     "E01-A7-37",
     "E01-A7-38"
    ],
-   "start": 95.83,
-   "end": 103.96,
+   "start": 89.43,
+   "end": 97.11,
    "component": "LayerStage",
    "assets": [
     "VIS-059",
@@ -2102,22 +2109,22 @@
        640
       ],
       "w": 680,
-      "atSec": 3.57,
+      "atSec": 3.1199999999999997,
       "enter": "rise"
      }
     ],
     "tag": {
      "at": "low-centre",
      "toCornerAtSec": 2.6,
-     "untilSec": 7.630000000000001,
+     "untilSec": 7.18,
      "parts": [
       {
        "text": "KENDAL",
-       "atSec": 1.5299999999999998
+       "atSec": 1.4299999999999997
       },
       {
        "text": "AUTUMN 1792",
-       "atSec": 1.63
+       "atSec": 1.5299999999999998
       }
      ]
     },
@@ -2139,18 +2146,18 @@
    "beatTimes": [
     [
      "E01-A7-36",
-     95.83,
-     98.85
+     89.43,
+     92.17
     ],
     [
      "E01-A7-37",
-     98.85,
-     101.17
+     92.17,
+     94.32
     ],
     [
      "E01-A7-38",
-     101.17,
-     103.96
+     94.32,
+     97.11
     ]
    ],
    "transitionIn": "leak",
@@ -2187,25 +2194,25 @@
       "chips": [
        {
         "text": "a pink flower",
-        "atSec": 3.77,
+        "atSec": 3.32,
         "x": 140,
         "y": 560
        },
        {
         "text": "a candle",
-        "atSec": 4.85,
+        "atSec": 4.4,
         "x": 140,
         "y": 680
        },
        {
         "text": "two brothers",
-        "atSec": 5.89,
+        "atSec": 5.44,
         "x": 140,
         "y": 800,
         "accent": true
        }
       ],
-      "untilSec": 7.68,
+      "untilSec": 7.23,
       "exitSec": 0.25
      }
     ]
@@ -2218,8 +2225,8 @@
     "E01-A7-40",
     "E01-A7-41"
    ],
-   "start": 103.96,
-   "end": 112.87,
+   "start": 97.11,
+   "end": 105.29,
    "component": "FootagePlate",
    "assets": [
     "TXT-009",
@@ -2270,18 +2277,18 @@
    "beatTimes": [
     [
      "E01-A7-39",
-     103.96,
-     107.34
+     97.11,
+     100.29
     ],
     [
      "E01-A7-40",
-     107.34,
-     109.77
+     100.29,
+     102.54
     ],
     [
      "E01-A7-41",
-     109.77,
-     112.87
+     102.54,
+     105.29
     ]
    ],
    "transitionIn": "draft",
@@ -2313,7 +2320,7 @@
         "accent": true
        }
       ],
-      "untilSec": 8.46,
+      "untilSec": 7.73,
       "exitSec": 0.25
      },
      {
@@ -2321,18 +2328,18 @@
       "chips": [
        {
         "text": "not in the flower",
-        "atSec": 3.72,
+        "atSec": 3.52,
         "x": 140,
         "y": 600
        },
        {
         "text": "not in the light",
-        "atSec": 4.9,
+        "atSec": 4.7,
         "x": 140,
         "y": 720
        }
       ],
-      "untilSec": 6.26,
+      "untilSec": 5.71,
       "exitSec": 0.25
      },
      {
@@ -2340,13 +2347,13 @@
       "chips": [
        {
         "text": "in whoever is looking",
-        "atSec": 7.2,
+        "atSec": 6.65,
         "x": 140,
         "y": 660,
         "accent": true
        }
       ],
-      "untilSec": 8.46,
+      "untilSec": 7.73,
       "exitSec": 0.25
      }
     ]
@@ -2358,8 +2365,8 @@
     "E01-A7-42",
     "E01-A7-43"
    ],
-   "start": 112.87,
-   "end": 118.43,
+   "start": 105.29,
+   "end": 110.57,
    "component": "SwatchRows",
    "assets": [
     "VIS-017",
@@ -2391,20 +2398,20 @@
         "color": "#E79AB9",
         "name": "PINK",
         "atSec": 0,
-        "fillSec": 1.79
+        "fillSec": 1.61
        }
       ]
      },
      {
       "name": "DALTON · BY DAY",
-      "nameAtSec": 4.03,
-      "atSec": 2.47,
+      "nameAtSec": 3.85,
+      "atSec": 2.29,
       "cells": [
        {
         "color": "#86B5E8",
         "name": "SKY-BLUE",
-        "atSec": 2.47,
-        "fillSec": 4.03
+        "atSec": 2.29,
+        "fillSec": 3.85
        }
       ]
      }
@@ -2431,13 +2438,13 @@
    "beatTimes": [
     [
      "E01-A7-42",
-     112.87,
-     116.04
+     105.29,
+     108.28
     ],
     [
      "E01-A7-43",
-     116.04,
-     118.43
+     108.28,
+     110.57
     ]
    ],
    "transitionIn": "block",
@@ -2456,7 +2463,7 @@
       "chips": [
        {
         "text": "different answers",
-        "atSec": 4.03,
+        "atSec": 3.85,
         "x": 120,
         "y": 96,
         "accent": true
@@ -2474,8 +2481,8 @@
     "E01-A7-46",
     "E01-A7-47"
    ],
-   "start": 118.43,
-   "end": 128.61,
+   "start": 110.57,
+   "end": 120.2,
    "component": "KineticLine",
    "assets": [
     "VIS-020",
@@ -2492,16 +2499,16 @@
     "lines": [
      {
       "text": "the question this whole series is about",
-      "atSec": 1.51,
-      "untilSec": 4.8100000000000005
+      "atSec": 1.41,
+      "untilSec": 4.36
      },
      {
       "text": "If Dalton's pink wasn't your pink,",
-      "atSec": 5.83
+      "atSec": 5.38
      },
      {
       "text": "is your red my red?",
-      "atSec": 9.25
+      "atSec": 8.8
      }
     ],
     "align": "centre"
@@ -2509,23 +2516,23 @@
    "beatTimes": [
     [
      "E01-A7-44",
-     118.43,
-     120.8
+     110.57,
+     112.84
     ],
     [
      "E01-A7-45",
-     120.8,
-     122.89
+     112.84,
+     114.75
     ],
     [
      "E01-A7-46",
-     122.89,
-     125.62
+     114.75,
+     117.31
     ],
     [
      "E01-A7-47",
-     125.62,
-     128.61
+     117.31,
+     120.2
     ]
    ],
    "transitionIn": "sweep"
@@ -2537,8 +2544,8 @@
     "E01-A7-49",
     "E01-A7-50"
    ],
-   "start": 128.61,
-   "end": 135.49,
+   "start": 120.2,
+   "end": 126.62,
    "component": "TimelineRail",
    "assets": [
     "TXT-009",
@@ -2565,7 +2572,7 @@
       "year": 1787
      },
      {
-      "atSec": 2.8299999999999996,
+      "atSec": 2.73,
       "year": 1815,
       "sec": 1.6
      }
@@ -2580,7 +2587,7 @@
      },
      {
       "year": 1844,
-      "atSec": 3.63,
+      "atSec": 3.5300000000000002,
       "text": "LAST ENTRY",
       "w": 220,
       "h": 110
@@ -2593,25 +2600,25 @@
     "bracket": {
      "fromYear": 1787,
      "toYear": 1844,
-     "atSec": 4.029999999999999,
+     "atSec": 3.93,
      "text": "A WEATHER DIARY · 57 YEARS"
     }
    },
    "beatTimes": [
     [
      "E01-A7-48",
-     128.61,
-     131.24
+     120.2,
+     122.73
     ],
     [
      "E01-A7-49",
-     131.24,
-     133.37
+     122.73,
+     124.68
     ],
     [
      "E01-A7-50",
-     133.37,
-     135.49
+     124.68,
+     126.62
     ]
    ],
    "transitionIn": "whip",
@@ -2625,12 +2632,12 @@
       "chips": [
        {
         "text": "the comforting answer",
-        "atSec": 0.79,
+        "atSec": 0.69,
         "x": 140,
         "y": 820
        }
       ],
-      "untilSec": 2.43,
+      "untilSec": 2.33,
       "exitSec": 0.25
      },
      {
@@ -2638,7 +2645,7 @@
       "chips": [
        {
         "text": "something real is out there",
-        "atSec": 5.7,
+        "atSec": 5.24,
         "x": 140,
         "y": 900,
         "accent": true
@@ -2655,8 +2662,8 @@
     "E01-A7-52",
     "E01-A7-53"
    ],
-   "start": 135.49,
-   "end": 143.5,
+   "start": 126.62,
+   "end": 134.18,
    "component": "FootagePlate",
    "assets": [
     "TXT-009",
@@ -2702,18 +2709,18 @@
    "beatTimes": [
     [
      "E01-A7-51",
-     135.49,
-     137.94
+     126.62,
+     129.07
     ],
     [
      "E01-A7-52",
-     137.94,
-     141.01
+     129.07,
+     131.79
     ],
     [
      "E01-A7-53",
-     141.01,
-     143.5
+     131.79,
+     134.18
     ]
    ],
    "transitionIn": "canvas",
@@ -2739,7 +2746,7 @@
         "y": 820
        }
       ],
-      "untilSec": 4.12,
+      "untilSec": 3.77,
       "exitSec": 0.25
      },
      {
@@ -2747,12 +2754,12 @@
       "chips": [
        {
         "text": "most of our instruments agree",
-        "atSec": 4.32,
+        "atSec": 3.97,
         "x": 1040,
         "y": 760
        }
       ],
-      "untilSec": 6.02,
+      "untilSec": 5.67,
       "exitSec": 0.25
      },
      {
@@ -2760,7 +2767,7 @@
       "chips": [
        {
         "text": "the same words",
-        "atSec": 6.64,
+        "atSec": 6.29,
         "x": 1040,
         "y": 760,
         "accent": true
@@ -2779,8 +2786,8 @@
     "E01-A7-57",
     "E01-A7-58"
    ],
-   "start": 143.5,
-   "end": 156.52,
+   "start": 134.18,
+   "end": 146.22,
    "component": "KeywordPanel",
    "assets": [
     "TXT-009",
@@ -2814,28 +2821,28 @@
    "beatTimes": [
     [
      "E01-A7-54",
-     143.5,
-     145.97
+     134.18,
+     136.55
     ],
     [
      "E01-A7-55",
-     145.97,
-     149.33
+     136.55,
+     139.56
     ],
     [
      "E01-A7-56",
-     149.33,
-     151.38
+     139.56,
+     141.43
     ],
     [
      "E01-A7-57",
-     151.38,
-     154.47
+     141.43,
+     144.34
     ],
     [
      "E01-A7-58",
-     154.47,
-     156.52
+     144.34,
+     146.22
     ]
    ],
    "transitionIn": "ink",
@@ -2876,12 +2883,12 @@
       "chips": [
        {
         "text": "stranger than that",
-        "atSec": 1.87,
+        "atSec": 1.77,
         "x": 140,
         "y": 380
        }
       ],
-      "untilSec": 4.07,
+      "untilSec": 3.61,
       "exitSec": 0.25
      },
      {
@@ -2889,19 +2896,19 @@
       "chips": [
        {
         "text": "no pink out there",
-        "atSec": 4.83,
+        "atSec": 4.37,
         "x": 140,
         "y": 380
        },
        {
         "text": "only light",
-        "atSec": 6.83,
+        "atSec": 6.37,
         "x": 140,
         "y": 500,
         "accent": true
        }
       ],
-      "untilSec": 8.33,
+      "untilSec": 7.52,
       "exitSec": 0.25
      },
      {
@@ -2909,19 +2916,19 @@
       "chips": [
        {
         "text": "made fresh",
-        "atSec": 9.81,
+        "atSec": 9.0,
         "x": 140,
         "y": 380,
         "accent": true
        },
        {
         "text": "inside each person who looks",
-        "atSec": 10.29,
+        "atSec": 9.48,
         "x": 140,
         "y": 500
        }
       ],
-      "untilSec": 12.57,
+      "untilSec": 11.59,
       "exitSec": 0.25
      }
     ]
@@ -2933,8 +2940,8 @@
     "E01-A7-59",
     "E01-A7-60"
    ],
-   "start": 156.52,
-   "end": 162.52,
+   "start": 146.22,
+   "end": 151.94,
    "component": "ArchivalScanCard",
    "assets": [
     "VIS-001",
@@ -2985,13 +2992,13 @@
    "beatTimes": [
     [
      "E01-A7-59",
-     156.52,
-     159.15
+     146.22,
+     148.67
     ],
     [
      "E01-A7-60",
-     159.15,
-     162.52
+     148.67,
+     151.94
     ]
    ],
    "transitionIn": "lens",
@@ -3022,19 +3029,19 @@
       "chips": [
        {
         "text": "the instruments",
-        "atSec": 4.37,
+        "atSec": 4.19,
         "x": 1110,
         "y": 780,
         "accent": true
        },
        {
         "text": "can differ",
-        "atSec": 5.01,
+        "atSec": 4.83,
         "x": 1110,
         "y": 900
        }
       ],
-      "untilSec": 5.55,
+      "untilSec": 5.27,
       "exitSec": 0.25
      }
     ]
@@ -3051,8 +3058,8 @@
     "E01-A7-66",
     "E01-A7-67"
    ],
-   "start": 162.52,
-   "end": 180.08,
+   "start": 151.94,
+   "end": 168.59,
    "component": "ColourPathMap",
    "assets": [
     "VIS-011",
@@ -3083,38 +3090,38 @@
    "beatTimes": [
     [
      "E01-A7-61",
-     162.52,
-     165.93
+     151.94,
+     155.25
     ],
     [
      "E01-A7-62",
-     165.93,
-     168.36
+     155.25,
+     157.5
     ],
     [
      "E01-A7-63",
-     168.36,
-     170.39
+     157.5,
+     159.36
     ],
     [
      "E01-A7-64",
-     170.39,
-     172.88
+     159.36,
+     161.67
     ],
     [
      "E01-A7-65",
-     172.88,
-     175.31
+     161.67,
+     163.92
     ],
     [
      "E01-A7-66",
-     175.31,
-     177.77
+     163.92,
+     166.38
     ],
     [
      "E01-A7-67",
-     177.77,
-     180.08
+     166.38,
+     168.59
     ]
    ],
    "transitionIn": "block",
@@ -3133,12 +3140,12 @@
       "chips": [
        {
         "text": "we can't settle that yet",
-        "atSec": 1.17,
+        "atSec": 1.07,
         "x": 120,
         "y": 160
        }
       ],
-      "untilSec": 3.21,
+      "untilSec": 3.11,
       "exitSec": 0.25
      },
      {
@@ -3146,13 +3153,13 @@
       "chips": [
        {
         "text": "a lot closer",
-        "atSec": 3.41,
+        "atSec": 3.31,
         "x": 120,
         "y": 160,
         "accent": true
        }
       ],
-      "untilSec": 6.29,
+      "untilSec": 5.84,
       "exitSec": 0.25
      },
      {
@@ -3160,12 +3167,12 @@
       "chips": [
        {
         "text": "one stop at a time",
-        "atSec": 8.33,
+        "atSec": 7.88,
         "x": 120,
         "y": 160
        }
       ],
-      "untilSec": 17.11,
+      "untilSec": 16.2,
       "exitSec": 0.25
      },
      {
@@ -3173,37 +3180,37 @@
       "chips": [
        {
         "text": "light",
-        "atSec": 11.23,
+        "atSec": 10.43,
         "x": 236,
         "y": 680
        },
        {
         "text": "object",
-        "atSec": 12.23,
+        "atSec": 11.43,
         "x": 526,
         "y": 680
        },
        {
         "text": "eye",
-        "atSec": 13.31,
+        "atSec": 12.51,
         "x": 884,
         "y": 680,
         "accent": true
        },
        {
         "text": "brain",
-        "atSec": 14.39,
+        "atSec": 13.59,
         "x": 1156,
         "y": 680
        },
        {
         "text": "words",
-        "atSec": 16.09,
+        "atSec": 15.29,
         "x": 1463,
         "y": 680
        }
       ],
-      "untilSec": 17.11,
+      "untilSec": 16.2,
       "exitSec": 0.25
      }
     ]
@@ -3217,8 +3224,8 @@
     "E01-A7-70",
     "E01-A7-71"
    ],
-   "start": 180.08,
-   "end": 189.42,
+   "start": 168.59,
+   "end": 177.31,
    "component": "PageStage",
    "assets": [
     "TXT-009",
@@ -3261,7 +3268,7 @@
       1560,
       640
      ],
-     "atSec": 4.39
+     "atSec": 3.9399999999999995
     },
     "highlights": [],
     "source": "ISAAC NEWTON · OPTICKS · 1704 · PLATE IV, FIG. 18"
@@ -3269,23 +3276,23 @@
    "beatTimes": [
     [
      "E01-A7-68",
-     180.08,
-     182.79
+     168.59,
+     171.2
     ],
     [
      "E01-A7-69",
-     182.79,
-     184.87
+     171.2,
+     172.93
     ],
     [
      "E01-A7-70",
-     184.87,
-     187.11
+     172.93,
+     175.17
     ],
     [
      "E01-A7-71",
-     187.11,
-     189.42
+     175.17,
+     177.31
     ]
    ],
    "transitionIn": "prism",
@@ -3300,12 +3307,12 @@
       "chips": [
        {
         "text": "something to look at",
-        "atSec": 2.55,
+        "atSec": 2.46,
         "x": 1150,
         "y": 860
        }
       ],
-      "untilSec": 4.39,
+      "untilSec": 3.94,
       "exitSec": 0.25
      },
      {
@@ -3313,12 +3320,12 @@
       "chips": [
        {
         "text": "white sunlight",
-        "atSec": 5.49,
+        "atSec": 5.04,
         "x": 1150,
         "y": 860
        }
       ],
-      "untilSec": 6.83,
+      "untilSec": 6.38,
       "exitSec": 0.25
      },
      {
@@ -3326,13 +3333,13 @@
       "chips": [
        {
         "text": "every kind of ray",
-        "atSec": 7.03,
+        "atSec": 6.58,
         "x": 1150,
         "y": 860,
         "accent": true
        }
       ],
-      "untilSec": 8.89,
+      "untilSec": 8.27,
       "exitSec": 0.25
      }
     ]
@@ -3347,8 +3354,8 @@
     "E01-A7-75",
     "E01-A7-76"
    ],
-   "start": 189.42,
-   "end": 202.71,
+   "start": 177.31,
+   "end": 189.61,
    "component": "FootagePlate",
    "assets": [
     "VIS-016",
@@ -3393,28 +3400,28 @@
    "beatTimes": [
     [
      "E01-A7-72",
-     189.42,
-     191.56
+     177.31,
+     179.27
     ],
     [
      "E01-A7-73",
-     191.56,
-     194.88
+     179.27,
+     182.41
     ],
     [
      "E01-A7-74",
-     194.88,
-     197.51
+     182.41,
+     184.87
     ],
     [
      "E01-A7-75",
-     197.51,
-     199.83
+     184.87,
+     187.01
     ],
     [
      "E01-A7-76",
-     199.83,
-     202.71
+     187.01,
+     189.61
     ]
    ],
    "transitionIn": "dive",
@@ -3443,12 +3450,12 @@
       "chips": [
        {
         "text": "the white on most screens",
-        "atSec": 0.93,
+        "atSec": 0.75,
         "x": 140,
         "y": 760
        }
       ],
-      "untilSec": 1.99,
+      "untilSec": 1.81,
       "exitSec": 0.25
      },
      {
@@ -3456,13 +3463,13 @@
       "chips": [
        {
         "text": "like the one in front of you",
-        "atSec": 2.83,
+        "atSec": 2.65,
         "x": 140,
         "y": 760,
         "accent": true
        }
       ],
-      "untilSec": 5.91,
+      "untilSec": 5.38,
       "exitSec": 0.25
      },
      {
@@ -3470,12 +3477,12 @@
       "chips": [
        {
         "text": "three kinds of tiny light",
-        "atSec": 8.1,
+        "atSec": 7.56,
         "x": 140,
         "y": 760
        }
       ],
-      "untilSec": 10.86,
+      "untilSec": 9.97,
       "exitSec": 0.25
      },
      {
@@ -3483,19 +3490,19 @@
       "chips": [
        {
         "text": "red",
-        "atSec": 11.06,
+        "atSec": 10.17,
         "x": 140,
         "y": 520
        },
        {
         "text": "green",
-        "atSec": 11.72,
+        "atSec": 10.83,
         "x": 140,
         "y": 660
        },
        {
         "text": "blue",
-        "atSec": 12.38,
+        "atSec": 11.49,
         "x": 140,
         "y": 800
        }
@@ -3510,8 +3517,8 @@
     "E01-A7-77",
     "E01-A7-78"
    ],
-   "start": 202.71,
-   "end": 207.75,
+   "start": 189.61,
+   "end": 194.45,
    "component": "SpectrumStrip",
    "assets": [
     "VIS-014",
@@ -3534,18 +3541,18 @@
     "toNm": 700,
     "ticks": false,
     "feather": true,
-    "startSec": 3.35
+    "startSec": 3.25
    },
    "beatTimes": [
     [
      "E01-A7-77",
-     202.71,
-     205.62
+     189.61,
+     192.42
     ],
     [
      "E01-A7-78",
-     205.62,
-     207.75
+     192.42,
+     194.45
     ]
    ],
    "transitionIn": "flash",
@@ -3556,24 +3563,24 @@
       "chips": [
        {
         "text": "red",
-        "atSec": 1.13,
+        "atSec": 1.03,
         "x": 1285,
         "y": 300
        },
        {
         "text": "green",
-        "atSec": 1.28,
+        "atSec": 1.18,
         "x": 660,
         "y": 300
        },
        {
         "text": "blue",
-        "atSec": 1.43,
+        "atSec": 1.33,
         "x": 295,
         "y": 300
        }
       ],
-      "untilSec": 4.59,
+      "untilSec": 4.39,
       "exitSec": 0.25
      },
      {
@@ -3581,13 +3588,13 @@
       "chips": [
        {
         "text": "?",
-        "atSec": 2.05,
+        "atSec": 1.95,
         "x": 1620,
         "y": 300,
         "accent": true
        }
       ],
-      "untilSec": 4.59,
+      "untilSec": 4.39,
       "exitSec": 0.25
      },
      {
@@ -3595,7 +3602,7 @@
       "chips": [
        {
         "text": "the whole rainbow?",
-        "atSec": 3.73,
+        "atSec": 3.63,
         "x": 140,
         "y": 860,
         "accent": true
@@ -3612,8 +3619,8 @@
     "E01-A7-80",
     "E01-A7-81"
    ],
-   "start": 207.75,
-   "end": 216.73,
+   "start": 194.45,
+   "end": 202.8,
    "component": "FootagePlate",
    "assets": [
     "TXT-009",
@@ -3656,18 +3663,18 @@
    "beatTimes": [
     [
      "E01-A7-79",
-     207.75,
-     210.68
+     194.45,
+     197.28
     ],
     [
      "E01-A7-80",
-     210.68,
-     213.77
+     197.28,
+     200.02
     ],
     [
      "E01-A7-81",
-     213.77,
-     216.73
+     200.02,
+     202.8
     ]
    ],
    "transitionIn": "band",
@@ -3682,13 +3689,13 @@
       "chips": [
        {
         "text": "the person next to you",
-        "atSec": 2.21,
+        "atSec": 2.11,
         "x": 200,
         "y": 400,
         "accent": true
        }
       ],
-      "untilSec": 5.03,
+      "untilSec": 4.58,
       "exitSec": 0.25
      },
      {
@@ -3696,18 +3703,18 @@
       "chips": [
        {
         "text": "you both call the sky",
-        "atSec": 5.25,
+        "atSec": 4.8,
         "x": 200,
         "y": 400
        },
        {
         "text": "blue",
-        "atSec": 5.43,
+        "atSec": 4.98,
         "x": 200,
         "y": 520
        }
       ],
-      "untilSec": 6.87,
+      "untilSec": 6.42,
       "exitSec": 0.25
      },
      {
@@ -3715,13 +3722,13 @@
       "chips": [
        {
         "text": "almost the same thing",
-        "atSec": 7.07,
+        "atSec": 6.62,
         "x": 200,
         "y": 460,
         "accent": true
        }
       ],
-      "untilSec": 8.53,
+      "untilSec": 7.9,
       "exitSec": 0.25
      }
     ]
@@ -3735,8 +3742,8 @@
     "E01-A7-84",
     "E01-A7-85"
    ],
-   "start": 216.73,
-   "end": 228.97,
+   "start": 202.8,
+   "end": 214.06,
    "component": "SwatchRows",
    "assets": [
     "VIS-017",
@@ -3774,14 +3781,14 @@
      },
      {
       "name": "THEIR BLUE",
-      "nameAtSec": 2.15,
-      "atSec": 1.75,
+      "nameAtSec": 1.97,
+      "atSec": 1.5699999999999998,
       "cells": [
        {
         "color": "#7FA9DD",
         "name": "BLUE",
-        "atSec": 1.75,
-        "fillSec": 2.15
+        "atSec": 1.5699999999999998,
+        "fillSec": 1.97
        }
       ]
      }
@@ -3796,7 +3803,7 @@
      },
      {
       "text": "NEXT · THREE NUMBERS",
-      "atSec": 10.89,
+      "atSec": 10.01,
       "x": 960,
       "y": 940,
       "align": "center",
@@ -3808,23 +3815,23 @@
    "beatTimes": [
     [
      "E01-A7-82",
-     216.73,
-     220.03
+     202.8,
+     205.75
     ],
     [
      "E01-A7-83",
-     220.03,
-     223.42
+     205.75,
+     208.96
     ],
     [
      "E01-A7-84",
-     223.42,
-     226.7
+     208.96,
+     211.89
     ],
     [
      "E01-A7-85",
-     226.7,
-     228.97
+     211.89,
+     214.06
     ]
    ],
    "transitionIn": "canvas",
@@ -3843,12 +3850,12 @@
       "chips": [
        {
         "text": "a colour-vision test",
-        "atSec": 4.55,
+        "atSec": 4.02,
         "x": 120,
         "y": 96
        }
       ],
-      "untilSec": 8.57,
+      "untilSec": 7.69,
       "exitSec": 0.25
      },
      {
@@ -3856,12 +3863,12 @@
       "chips": [
        {
         "text": "whether their blue looks like yours",
-        "atSec": 9.27,
+        "atSec": 8.39,
         "x": 120,
         "y": 96
        }
       ],
-      "untilSec": 10.69,
+      "untilSec": 9.81,
       "exitSec": 0.25
      },
      {
@@ -3869,7 +3876,7 @@
       "chips": [
        {
         "text": "a harder question",
-        "atSec": 10.89,
+        "atSec": 10.01,
         "x": 120,
         "y": 96,
         "accent": true
@@ -3884,8 +3891,8 @@
    "beats": [
     "E01-A7-86"
    ],
-   "start": 228.97,
-   "end": 234.16,
+   "start": 214.06,
+   "end": 219.15,
    "component": "KeywordPanel",
    "assets": [
     "VIS-064",
@@ -3907,7 +3914,7 @@
     "labels": [
      {
       "text": "WHERE COLOUR LIVES · EPISODE 1",
-      "atSec": 2.87,
+      "atSec": 2.77,
       "x": 960,
       "y": 760,
       "align": "center",
@@ -3918,8 +3925,8 @@
    "beatTimes": [
     [
      "E01-A7-86",
-     228.97,
-     234.16
+     214.06,
+     219.15
     ]
    ],
    "transitionIn": "band",
@@ -3941,13 +3948,13 @@
       "chips": [
        {
         "text": "live well.",
-        "atSec": 1.73,
+        "atSec": 1.63,
         "x": 700,
         "y": 440,
         "accent": true
        }
       ],
-      "untilSec": 4.84,
+      "untilSec": 4.74,
       "exitSec": 0.25
      }
     ]

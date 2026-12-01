@@ -20,15 +20,22 @@ G1 = os.path.join(HERE, "..", "gate1_act7")
 LIB = os.path.join(HERE, "..", "..", "..", "library")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(LIB, "src", "episodes", "ep01-act07.json")
 LEAD = 2.4
-VOICE_SEC = 228.762
+VOICE_SEC = None  # set below from the 160 wpm take
 ROWS = {r[0]: r for r in json.load(open(os.path.join(G1, "act7_rows.json")))}
 BEAT = {k: (float(r[2]), float(r[3])) for k, r in ROWS.items()}
 ACT_END = BEAT["E01-A7-86"][1]
-assert len(ROWS) == 86 and abs(ACT_END - 234.16) < 0.01
-WORDS = [(t.strip(".,;?!\"'").lower(), x + LEAD, y + LEAD) for t, x, y in json.load(open(os.path.join(G1, "07_left_paced_words.json")))]
+assert len(ROWS) == 86 and abs(ACT_END - 219.15) < 0.01
+WORDS = [(t.strip(".,;?!\"'").lower(), x + LEAD, y + LEAD) for t, x, y in json.load(open(os.path.join(G1, "07_left_paced160_words.json")))]
+# Sam, 1 Dec 2026 at Gate 3: "the pauses were a little too long" -> the 160 wpm take; every hand-set `after` below
+# is an act time on the old 149 wpm take and is warped onto the new take (gate1_act7/warp160.py).
+sys.path.insert(0, G1)
+from warp160 import warp  # noqa: E402
+import soundfile as _sf  # noqa: E402
+VOICE_SEC = round(_sf.info(os.path.join(G1, "07_left_paced_160wpm_even.wav")).duration, 3)
 
 
 def word(w, after=0.0, end=False):
+    after = warp(after) if after else 0.0
     for t, x, y in WORDS:
         if t == w and x >= after - 1e-6:
             return round(y if end else x, 2)
@@ -204,19 +211,20 @@ f2 = shot(B(28, 29, 30), "F2_daltonism", "LetterDrop", lambda r: {
 chips(f2, 80, [("daltonisme · French", word("french"), 700, 800, {})], until=END(f2), maxw=1000)
 chips(f2, 80, [("daltonismo · Spanish", word("spanish"), 700, 920, {})], until=END(f2), maxw=1000)
 
-# ---- G: the list (CardCarousel of plain tiles; only the two said are named)
-TILE = ["#FF9A7A", "#FFC9A8", "#F2B48C", "#FFD9C2", "#E79AB9", "#86B5E8"]
-g = shot(B(31, 32, 33, 34, 35), "G_list", "CardCarousel", lambda r: {
-    "cards": [{"color": TILE[0], "tag": "THE DALTON"}, {"color": TILE[4], "tag": "DALTONISM"}, {"color": TILE[1], "tag": ""},
-              {"color": TILE[2], "tag": ""}, {"color": TILE[3], "tag": ""}, {"color": TILE[5], "tag": ""}],
-    "moves": [{"atSec": r(word("unit")) - 0.3, "to": 0, "durSec": 1.2},
-              {"atSec": r(word("thing", 93.0)) - 0.3, "to": 1, "durSec": 1.2}],
-    "startSec": 0.2,
-    "labels": [{"text": "1 Da · A UNIT OF ATOMIC MASS", "atSec": r(word("dalton", 92.5)), "untilSec": r(word("thing", 93.0)) - 0.2, "x": 960, "y": 990, "align": "center", "size": 24}]},
-    "whip", transition={"dir": "left"})
-chips(g, 72, [("one thing named after them", word("one", 83.5), 120, 160, {})], until=word("dalton", 86.0) - 0.2, maxw=1500)
-chips(g, 110, [("a whole list", word("whole"), 120, 160, ACC)], until=word("among") - 0.2, maxw=1500)
-chips(g, 80, [("the thing he couldn't see", word("thing", 93.0), 120, 900, ACC)], until=END(g), maxw=1500)
+# ---- G: the list. Gate 3 (Sam, 1 Dec 2026: "This carousel feels redundant as it's just not giving enough information ...
+# The colors also feel very dim"; "Replace with a real list (Recommended)"): the real things named after him, bright on the
+# abstract 'rise' plate; the two the line names land as accents on their words. Facts: the dalton (Da, the unified atomic
+# mass unit), Dalton's law of partial pressures, the lunar crater Dalton (IAU 1964), John Dalton Street in Manchester.
+g = shot(B(31, 32, 33, 34, 35), "G_list", "KeywordPanel", lambda r: {
+    "panel": {"chips": []},
+    "labels": [{"text": "NAMED AFTER JOHN DALTON", "atSec": r(word("whole")) - 0.2, "x": 140, "y": 250, "size": 28}]},
+    "whip", ground={"kind": "art", "art": "abstract", "layout": "rise", "seed": 21, "soften": 0.25, "veil": "left"},
+    transition={"dir": "left"}, drop=("VIS-062",), extra=["VIS-064", "TXT-009"])
+chips(g, 72, [("one thing named after them", word("one", 83.5), 140, 160, {})], until=word("whole") - 0.3, maxw=1500)
+chips(g, 84, [("Dalton's law · gases", word("list") + 0.1, 140, 520, {}), ("Dalton crater · the Moon", word("list") + 0.45, 140, 640, {}),
+              ("John Dalton Street · Manchester", word("list") + 0.8, 140, 760, {})], maxw=1300)
+chips(g, 96, [("the dalton · 1 Da · weighs atoms", word("dalton", 89.5), 140, 340, ACC)], maxw=1400)
+chips(g, 96, [("daltonism · the thing he couldn't see", word("thing", 93.0), 140, 900, ACC)], maxw=1500)
 
 # ---- H: back to the candle in Kendal (act 1's world, the geranium cut-out)
 h = shot(B(36, 37, 38), "H_kendal", "LayerStage", lambda r: {

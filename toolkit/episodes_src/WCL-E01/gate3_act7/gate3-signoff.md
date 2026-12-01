@@ -1,5 +1,8 @@
 # WCL-E01 act 7: Gate 3 sign-off (1 Dec 2026)
 
+**v3 (after Sam's v2 notes, 1 Dec 2026: "This carousel feels redundant ... The colors also feel very dim"; "In some places it felt like the pauses were a little too long."; picks "Replace with a real list (Recommended)", "Tighter, about 160 wpm (Recommended)"):** WCL-E01_act7_v3_final_720p/_1080p.mp4, 219.15 s, -16.04 LUFS, TP -1.84; NAR-007 now 07_left_paced_160wpm_even (sentence gaps 0.95 s); all act times warped onto it (gate1_act7/warp160.py: beat sheet C:D, generator word() lookups, cue sheet); G_list a KeywordPanel list on the AbstractBrushPlate 'rise' plate (VIS-064, needs its limit raised 10 -> 15). Stillness 1.6 s, hit PASS. The v2 notes below still describe the picture fixes.
+
+
 Clip: out/WCL-E01_act7_v2_final_1080p.mp4 (1920x1080, 30 fps, 234.17 s) + 720p copy; on G: projects\WCL_E01\clips. Captions WCL-E01_act7_en.srt (93 cues, from Sam's word times; Ransome, Kendal, daltonisme/daltonismo, colour spelled to the script). Act file src/episodes/ep01-act07.json from gate2_act7/make_act7.py (Gate 2 approved by Sam 1 Dec: "Approve", look sheet v4).
 
 ## Sound

@@ -1,10 +1,10 @@
-"""English captions for WCL-E01 act 7 from Sam's word times (07_left_paced_words.json, + 2.4 s slate): the heard
+"""English captions for WCL-E01 act 7 from Sam's word times (07_left_paced160_words.json, + 2.4 s slate): the heard
 tokens with the transcriber's spellings fixed to the script (Ransome, Kendal, daltonisme, daltonismo, colour,
 colour-sensing, fifty-one), cues <= 42 characters, split at sentence and clause ends, held 0.4 s, never over the
 next cue.  Usage: make_srt.py OUT.srt"""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-W = json.load(open(os.path.join(HERE, "..", "gate1_act7", "07_left_paced_words.json")))
+W = json.load(open(os.path.join(HERE, "..", "gate1_act7", "07_left_paced160_words.json")))
 FIX = {"Ransom's": "Ransome's", "Deltonisme.": "daltonisme.", "Deltonismo.": "daltonismo.", "Kendall.": "Kendal.",
        "color": "colour", "colors": "colours"}
 toks = []

@@ -8,7 +8,9 @@ Run from library/:  python3 ../episodes_src/WCL-E01/gate3_act7/make_cues.py  -> 
   5 the screen cliffhanger       180.08 - 208.0 MUS-018 (-33), dips under "Red, green, and blue." and the question
   6 next to you, live well       207.75 - 234.16 MUS-016 reprise (-35), alone after "live well." (-27)
 No riser or sub: SFX-025 is at its episode cap."""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gate1_act7"))
+from warp160 import warp  # Sam, 1 Dec 2026: the 160 wpm take; the times below are on the 149 wpm take and are warped
 M = "public/music/"
 S, A, C = M + "singularity_density_and_time.mp3", M + "aether_density_and_time.mp3", M + "caverns_density_and_time.mp3"
 cues = [
@@ -23,8 +25,15 @@ cues = [
     {"name": "6 next to you, live well", "file": S, "from": 140, "at": 207.75, "until": 234.16, "fadeIn": 0.8, "fadeOut": 0.03, "lufs": -35,
      "levels": [[207.75, -35], [231.2, -35], [232.0, -27], [234.16, -27]]},
 ]
-spec = {"dur": 234.16, "cues": cues,
-        "quiet": [[123.3, 128.3, -62, 0.3]],
+for c in cues:
+    c["at"], c["until"] = warp(c["at"]), warp(c["until"])
+    if "levels" in c:
+        c["levels"] = [[warp(t), v] for t, v in c["levels"]]
+END = 219.15
+cues[-1]["until"] = END
+cues[-1]["levels"][-1][0] = END
+spec = {"dur": END, "cues": cues,
+        "quiet": [[warp(123.3), warp(128.3), -62, 0.3]],
         "events": [],
         "ids": {"cues": ["MUS-016", "MUS-018", "MUS-016", "MUS-017", "MUS-018", "MUS-016"], "events": []}}
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "library", "src", "episodes", "ep01-act07.music.json")
