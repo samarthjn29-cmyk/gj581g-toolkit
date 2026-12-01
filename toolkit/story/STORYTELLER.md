@@ -48,6 +48,9 @@ in order; act N+1 gets act N's final text so voice and callbacks carry over.
    in one or two sentences, then pays the clue off at the act's end. Say a simplification out loud when the picture
    will be one ("drawn simply").
 
+9. **Recurring objects (Sam, 1 Dec 2026, objects study).** The brief names 2-3 objects for the episode; the draft brings each
+   back 3-4 times across the acts, each time with a new meaning (a callback, not a repeat).
+
 ## What it returns (`story/storyteller/act<N>_draft.md`)
 
 - The act's script as numbered lines `a<N>-<nn>`: text, claim IDs used (or "reflection"), emotion tag, and a

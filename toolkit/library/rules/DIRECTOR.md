@@ -131,3 +131,14 @@ A fresh agent each time (it has not seen the work being made), given:
 - for the frame review, the stills (as images it reads) and the act file.
 It may propose a new source (a period print, a painting, a map) but it never adds one itself: new sources go through
 the register (row, best use and limit, licence, Drive copy) and the fact-check like any other.
+
+## Objects (objects study, 1 Dec 2026; Sam: "Do 2 to 7 and do the study too"; `styles/OBJECTS_STUDY_2026-12-01.md`)
+Every shot with a real object (cut-out, prop, sticker, photo object) is held to these in the brief and the frame review:
+1. **Physical objects.** Cut-out objects get thickness and depth: CutoutRig VIS-034 (paper edge, tilt that eases on landing, a shadow that lifts in the air and tightens on landing) or Photo25D VIS-031 for a photo's own subject. A flat sticker with no shadow is only for a page collage.
+2. **One finish per frame.** All objects in one frame share one finish (paper, print or clean) and one badge or tag style; a frame never mixes clean photo edges, paper borders and stickers. Real sources keep their own surface (a page stays a page; a newspaper keeps its print).
+3. **Objects act.** Every landing has a small follow-through (flex, a tag that settles a beat late, a shadow that tightens); when a second object arrives beside a resting one, the first makes room (push). No bounce, no overshoot past 2 deg.
+4. **Marks on the object's own parts.** A ring, underline, bracket or arrow lands on the exact part being named and moves with the object; never a free-floating mark near it. One mark at a time, in the act's accent.
+5. **Introduce close, then place.** A key object may enter large and close (filling a third of the frame) and then settle to its place in the arrangement as the camera widens (Johnny Harris, Coups 5:55).
+6. **Isolate by dimming.** To single out one part of a picture, dim and grey the rest and keep the part lit (Photo25D `isolate`, Vox Ozempic 3:13), rather than cutting it out onto a new ground.
+7. **Callbacks.** Each episode picks 2-3 objects at Gate 0 (episode 1's were, in effect, the spectacles, the geranium and the candle). They come back 3-4 times across the acts in the same finish, at the same place in the frame when they return to an arrangement, each time carrying a new meaning; an arrangement left on screen returns in the same positions after a cut-away (Coups 10:26-10:41). Listed in the episode plan as "Recurring objects".
+8. **Real scale.** When size matters, show it beside something known with ScaleCompare VIS-076; every size from the claims list and the fact-check.

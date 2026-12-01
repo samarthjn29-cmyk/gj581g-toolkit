@@ -370,5 +370,23 @@
     "beatType": 2,
     "energy": "Calm",
     "grid": false
+  },
+  "CutoutRig": {
+    "assetId": "VIS-034",
+    "beatType": 2,
+    "energy": "Calm",
+    "grid": false
+  },
+  "Photo25D": {
+    "assetId": "VIS-031",
+    "beatType": 2,
+    "energy": "Calm",
+    "grid": false
+  },
+  "ScaleCompare": {
+    "assetId": "VIS-076",
+    "beatType": 2,
+    "energy": "Calm",
+    "grid": false
   }
 }

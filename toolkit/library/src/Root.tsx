@@ -35,7 +35,7 @@ export const RemotionRoot: React.FC = () => {
             fps={FPS}
             width={W}
             height={H}
-            defaultProps={{ name: l.name, themeId: "LOK-037", registryMode: "build", props: l.props } satisfies PreviewProps}
+            defaultProps={{ name: l.name, themeId: l.themeId ?? "LOK-037", registryMode: "build", props: l.props } satisfies PreviewProps}
           />
         ))}
       </Folder>
