@@ -4,10 +4,10 @@ seem a bit long"). pace_gaps.py adds the same amount to every sentence pause (an
 that were already long in the take became 1.6-2.3 s. This version gives every pause a TARGET length instead:
   commas (, ; :)  lengthened up to a floor of --comma (default 0.32 s; never shortened);
   sentence ends   lengthened up to a common length Ts, solved so the pace lands on --wpm;
-  paragraph ends  lengthened up to --para-len (default 1.3 s; Ts if that is larger).
+  paragraph ends  lengthened up to --para-len (default 1.1 s; Ts if that is larger).
 Silence only, inserted at the quietest 20 ms inside each pause, 8 ms fades; no pause is ever shortened and nothing else
 changes (no stretch, no pitch, no level). Sam's audio is final.
-Usage: pace_even.py IN.mp3|wav WORDS.json OUT.wav OUT_WORDS.json --words N --wpm 149.5 --para "word.|word.|..."
+Usage: pace_even.py IN.mp3|wav WORDS.json OUT.wav OUT_WORDS.json --words N --wpm 160 --para "word.|word.|..."  (defaults 160 wpm, paragraph ends 1.1 s: Sam, 1 Dec 2026, "Pace 160 wpm")
        [--comma 0.32] [--para-len 1.3]"""
 import sys, json, subprocess
 import numpy as np, soundfile as sf
@@ -15,7 +15,7 @@ import numpy as np, soundfile as sf
 a = sys.argv[1:]
 src, wj, out, owj = a[:4]
 opt = lambda k, d: a[a.index(k) + 1] if k in a else d
-N = int(opt("--words", 0)); WPM = float(opt("--wpm", 149.5)); TC = float(opt("--comma", 0.32)); TP = float(opt("--para-len", 1.3))
+N = int(opt("--words", 0)); WPM = float(opt("--wpm", 160.0)); TC = float(opt("--comma", 0.32)); TP = float(opt("--para-len", 1.1))
 PARA = [p for p in opt("--para", "").split("|") if p]
 W = json.load(open(wj))
 if src.endswith(".wav"):

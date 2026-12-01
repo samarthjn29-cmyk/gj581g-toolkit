@@ -3893,7 +3893,7 @@
    ],
    "status": "Active",
    "use": "Best use: a breath between ideas where the picture carries a feeling and says nothing (an act's opening or closing beat, the quiet after a heavy line, a backdrop behind one keyword chip with soften 0.35-0.5). Limit: max 6 plates per episode, 3-6 s each, never two in a row or next to a ScreenprintLandscape beat; nothing drawn inside it; never behind evidence, quotes, maps or numbers; palette only from src/layers/artPalette.ts (the theme's own cream, ink, accent and colour-field family). Used only where it fits the story. Not for: evidence shots, maps, data. No per-act cap; at most 4-5 art styles in one video, chosen per video (Sam, 29 Nov 2026: \"Do not put per act limit. Use the art styles where they can be used and are good for the story but do not mix too many different art styles in a particular video.\").",
-   "maxBeats": 10,
+   "maxBeats": 15,
    "maxShare": null
   },
   "VIS-065": {
