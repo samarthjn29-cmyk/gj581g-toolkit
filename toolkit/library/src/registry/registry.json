@@ -4236,7 +4236,7 @@
    "paths": [
     "src/components/LabBench.tsx"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: re-staging a historical test on a drawn bench with real cut-out objects and glass vessels (Ransome 1844: a blue glass for Dalton's guess, a clear glass for what was found; the 1995 paper strips). Limit: max 3 beats per act, 8 per episode; tinted glass always tagged SIMULATED, every shot tagged RE-STAGED / DRAWN. Not for: anything that was not a real test, a real person or a real eye.",
    "maxBeats": 8,
    "maxShare": null
@@ -4248,7 +4248,7 @@
    "paths": [
     "src/components/EngravingPlate.tsx"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: episode 2's 1844 world as a hand-coloured medical-atlas engraving (the eye in section, the watch-glass, the surgeon's study wall behind the LabBench demonstration), used richly through its act. Limit: max 6 plates an act, 12 an episode; ILLUSTRATION tag on any drawing that stands for a real thing. Not for: a real person's likeness, gore, or behind evidence pages being read.",
    "maxBeats": 12,
    "maxShare": null

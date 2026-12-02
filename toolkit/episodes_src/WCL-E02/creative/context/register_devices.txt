@@ -1,0 +1,265 @@
+LOK-001 DarkArchiveOpticalStack [Active]: Best use: archive-led episodes (old papers, photos, maps). Limit: the episode's theme, chosen at Gate 0; one theme per episode.
+LOK-002 WarmPaperOpticalStack [Planned]: 
+LOK-003 MinimalStageCanvas [Planned]: 
+LOK-004 CategorySwatchCard [Planned]: 
+LOK-005 MattePaperGrainLoop [Planned]: 
+LOK-006 TornPaperTapeOverlays [Planned]: Best use: one label on the hero element of a shot. Limit: max 6 per act; never over a face or a page's text.
+LOK-007 HalftonePhotocopyGrit [Planned]: 
+LOK-008 FilmGrainDustLoop16mm [Planned]: 
+LOK-009 WarmGraphiteLightLab [Active]: Best use: light-and-colour science episodes (the default for Where Colour Lives). Limit: the episode's theme, chosen at Gate 0; one theme per episode.
+LOK-010 OpticalStack [Active]: Best use: the frame layer (grain, grade, vignette) on every beat. This is the one asset meant to be on every frame, because it is the frame itself, not a picture. Limit: none, by design.
+LOK-011 VoidTheme [Planned]: Best use: a whole episode built around one mystery, or a cold open told one lit object at a time. Limit: the episode's theme, chosen at Gate 0; one theme per episode. Not for: episodes carried mostly by documents or data
+LOK-012 MapRoomTheme [Planned]: Best use: an episode about places and journeys (drawn maps, parchment documents). Limit: the episode's theme, chosen at Gate 0; one theme per episode. Not for: lab or light experiments.
+LOK-013 FederalPrintTheme [Planned]: Best use: an episode about print, design, pigments or dyes, carried by printed pages. Limit: the episode's theme, chosen at Gate 0; one theme per episode. Not for: soft, emotional episodes.
+LOK-014 DepthFog [Active]: Best use: dark-room perspective-grid shots where depth carries the meaning (Newton's room, Ransome's look-through). Limit: only inside VIS-015 shots; max 8 beats per episode; fog 0.6 at most. Not for: flat shots, documen
+LOK-015 AnalogueFinish [Active]: Best use: candlelit, archival and memory scenes. Limit: max 15% of runtime; never on diagrams or text-heavy beats. Not for: the whole episode.
+LOK-016 CandleFlicker [Active]: Best use: candlelit scenes (Kendal 1792, the 1844 room). Limit: max 12 beats per episode; only where a flame is on screen or just off it. Not for: daylight or diagrams.
+LOK-017 HalftoneMoire [Active]: Best use: the beat where a colour itself is questioned ('Where is the pink?'), or where printing and screens make colour (later acts). Limit: max 2 beats per episode, at most once per act; moire opacity <= 0.3; never ove
+LOK-018 TopLightSheen [Planned]: Best use: series title, episode and chapter cards. Limit: one sheen per card; light pool <= 15%. Not for: story beats or photos.
+LOK-019 ShadowPass [Planned]: Best use: held period photos and the candlelit room scenes (with LOK-016). Limit: max 6 beats per episode; opacity <= 0.2. Not for: diagrams, text or SRC-013 (shown unaltered).
+LOK-020 DeskDepthOfField [Planned]: Best use: newspaper, map and book pages seen as objects before they are read. Limit: max 6 beats per episode; any text to be read stays inside the sharp band. Not for: pages read in full (ArchivalScanCard).
+LOK-021 RisoPlate [Active]: Best use: the colour series' mixing and printing beats (two inks make a third; why a printed pink is only dots), botanical plates of the geranium. Limit: max 4 beats per episode; 2-3 inks; only sources whose licence allo
+LOK-022 GateWeave [Active]: Best use: held archival stills, period cards and title cards that must stay on screen over 4 s. Limit: weave <= 1.5 px, flicker <= 3 %; never on text the viewer must read closely or on diagrams. Not for: modern footage.
+LOK-023 ScreenMedium [Active]: Best use: the colour series' screen beats (how your phone shows pink with red and blue light; print vs screen side by side with LOK-017 print), and any picture shown on a monitor or phone (the 1995 lab, a website). Limit
+LOK-024 LensFocusPocket [Planned]: Best use: macro shots of paper, type and pages (TXT-018, ArchivalScanCard close-ups). Limit: max 8 shots per episode; heavy to render, so use on stills only. Not for: diagrams that must stay sharp.
+LOK-025 OffsetMarkerStroke [Planned]: Best use: midground figure cutouts in a collage act. Limit: one accent colour per act; never on a scan of a page.
+LOK-026 ChapterColourKey [Active]: Best use: episodes with 3+ acts that return to one diagram (VIS-048). Limit: 3-7 colours, each at least 3:1 on the canvas (all are 5:1+); never used as a data colour; one colour per act for the whole episode.
+LOK-027 PaperDesk [Active]: Best use: documents, pages, typed lines, objects and the BuildUpMap board: anything that is a thing on a desk. Limit: no more than 2 shots in a row (ground rule); not for light, colour-mixing or cone data (they need a da
+LOK-028 BlurPlate [Active]: Best use: a portrait, photo or page card shown on its own (the card's own picture behind it); also the person a line points to, behind a keyword panel, with a lighter blur (blurPx ~14) and a name tag (Sam, 24 Nov 2026: N
+LOK-029 InsetGround [Active]: Best use: held lines, the act's turn, a quote or portrait card that should feel set apart. Limit: max 3 shots per act; the chapter colour only as a glow, never as a data colour.
+LOK-030 CinematicFinish [Active]: Best use: every act of an episode, once, at the Episode level. Limit: the coded strengths are the ceiling (calm version); never stacked with a second finish or with LOK-022 GateWeave on the same shot.
+LOK-031 MotionBlur [Active]: Best use: slides, pushes and match cuts. Limit: transitions only (render cost); never on text-only shots that must read during the move; Episode prop motionBlur.
+LOK-032 MapDepthOfField [Active]: Best use: a TravellingMap tilted back 20-40 degrees, so the far map goes soft and the eye stays on the place. Limit: TravellingMap only; blur <= 8 px; no effect on a flat map.
+LOK-033 StudioCream [Active]: Best use: the series ground in place of graphite, if Sam picks it. Limit: the frame layer (no beat cap, as LOK-009). Not for: shots on paper (LOK-027) or photo grounds.
+LOK-034 CobaltStudio [Planned]: Best use: the series ground in place of graphite, if Sam picks it. Limit: the frame layer (no beat cap, as LOK-009). Not for: shots on paper (LOK-027) or photo grounds.
+LOK-035 SkyLilac [Planned]: Best use: the series ground in place of graphite, if Sam picks it. Limit: the frame layer (no beat cap, as LOK-009). Not for: shots on paper (LOK-027) or photo grounds.
+LOK-036 RoseClay [Active]: Best use: episode 2's story theme (people, pages, places, the past), paired with LOK-037 Forest; dusty rose paper with a paper texture, saffron accent; drawn art takes its warm mood. Limit: the act's base theme; switches
+LOK-037 Forest [Active]: Best use: episode 2's science theme (light, the eye, diagrams, the inside view), as a beat themeId over LOK-036; deep forest with a worn grunge texture, saffron accent; drawn art in a misty green mood. Limit: 3-6 switche
+LOK-038 LiftFinish [Active]: Best use: the episode-2 finish (colour/effects gap study, 1 Dec 2026): full mode on cream and footage, warm mode on Rose Clay (Sam, 1 Dec 2026: lighter, less red clipping) (contrast S-curve with true darks, accent vibran
+MAP-001 SatelliteTerritoryZoom [Planned]: 
+MAP-002 ReliefWatershedFlowMap [Planned]: 
+MAP-003 ArchivalTopoBorderTrace [Planned]: 
+MAP-004 GlobalReliefScaleMap [Planned]: 
+MAP-005 FocusDim [Active]: Best use: maps where one place is spoken about (Manchester 1794, a pin named in the narration). Limit: max 4 beats per episode. Not for: routes between places (MAP-009) or more than one place at a time.
+MAP-006 TerrainTintMap [Planned]: Best use: where a story moves between places (Kendal to Manchester; London). Limit: max 4 beats per episode; base map credited. Not for: a single address.
+MAP-007 SatelliteCutout [Planned]: Best use: places seen from above (Kendal, Manchester, Eaglesfield) when a story moves there. Limit: max 4 beats per episode; imagery credited (public-domain or open licence only). Not for: political borders or contested 
+MAP-008 RadioRings [Active]: Best use: marking 'here' on a map (Eaglesfield, Kendal, Manchester) the first time the place is named. Limit: max 3 ring moments per episode, each held over at most 4 beats. Not for: decoration without a place.
+MAP-009 TiltedRouteDraw [Active]: Best use: a journey or an invasion route (Dalton to Manchester; any move between places). Limit: max 3 per episode. Not for: maps that need exact reading.
+MAP-010 PeriodMapPlate [Active]: Best use: where a real place in the story is first named (Eaglesfield, Kendal, Manchester) and a move between them. Limit: max 8 beats per episode; always a real period map underneath, never a modern map for an old story
+MAP-011 LitMapGround [Active]: Best use: a line that names a place or a journey without needing pins (the place sets the mood), act openings, 'how we got here'. Limit: max 3 shots per act; registered maps only, never presented as a modern map; when pl
+MAP-012 TravellingMap [Active]: Best use: a story that moves between named places (Eaglesfield, Kendal, Manchester). Limit: max 2 per act; moves 1.2-2 s, only between spoken places; registered, dated maps only; place names from the narration or the map
+MAP-013 EarthFlyIn [Active]: Best use: an act or episode opening that lands on a place. Limit: 1 per episode; public-domain imagery only, credited.
+MAP-014 MapRegion [Active]: Best use: a county, a country, a spreading idea or a moving front the narration names. Limit: max 3 regions a shot; draw-on 0.6-1.6 s; shapes traced from the registered map or a registered boundary, never guessed; a movi
+MAP-015 MapOverlaySheet [Active]: Best use: an old map over the modern one (or a document over the place it concerns). Limit: one sheet a shot; registered sources only, with their date; placed by matched landmarks, never stretched to fit.
+MAP-016 LightTrace [Active]: Best use: a river, a current or a journey of light or water named in the line. Limit: one lit route a shot, max 2 per act; registered maps only; the path traced from the map, never guessed.
+MAP-017 MapScrapRoute [Active]: Best use: a journey or a single place said in the line (Kendal -> Manchester, the walk to the Society). Limit: max 3 per episode; period maps only, credited; the route is the reported one, never invented. Not for: exact 
+MOT-001 SpringCameraDrift [Active]: Best use: the one slow move on a still picture or a held shot (calm limit 3%). Limit: one move per shot; never stacked with another camera move. Not for: diagrams that already move.
+MOT-002 SpringEditorialReveal [Active]: Best use: entrances of headlines, labels, charts and underlines. Limit: one entrance per element; no beat cap (it is a motion rule, not a picture).
+MOT-003 SpringSnappyLock [Active]: Best use: brackets, highlights and cards that lock on. Limit: one lock per element; no beat cap.
+MOT-004 MatchCut4FrameCadence [Active]: Best use: only inside HeadlineMatchCut (VIS-003). Limit: follows VIS-003 (max 3 beats per episode).
+MOT-005 VectorTraceConnector [Active]: Best use: a route between two places on a map (Eaglesfield to Kendal) or a link between two named things the line says belong together (John and Jonathan). Limit: max 6 beats per episode; one trace on screen at a time. N
+MOT-006 BlueprintCounterBar [Planned]: 
+MOT-007 SchematicWaveDiagram [Planned]: 
+MOT-008 BoilingInkCallout [Planned]: 
+MOT-009 LineBoil [Active]: Best use: our own line drawings (map pins and rings, routes, connectors, hatched period drawings). Limit: max 16 beats per episode; amplitude <= 2 px. Not for: text, photos, real scans or data charts.
+MOT-010 OnTwos [Planned]: Best use: hand-drawn diagrams and line drawings meant to feel made by hand (with MOT-009). Limit: never on text reveals, camera moves or photos. Not for: data charts that must read precisely.
+MOT-011 ExtremeEase [Active]: Best use: the one crisp move of an act (a reported colour snapping to cherry red, a card locking on a reveal). Limit: max 1 per act. Not for: entrances in general (MOT-002) or camera moves.
+MOT-012 PinDrop [Active]: Best use: the one place a line names (Kendal on 'Kendal'). Limit: on TravellingMap pins only; max 3 drops a shot; on the place's word.
+MOT-013 UnwipeExit [Active]: Best use: every label with an end time (layers/Label untilSec) and every name tag. Limit: 0.4-0.6 s; the tag leaves at least 0.4 s before its object; labels on footage leave before the cut when the shot ends on a held pi
+MOT-014 AccentSettle [Active]: Best use: a place name or a name tag on a picture or footage, the first time it is said. Limit: one at a time; not on the act's one focal accent label (that stays accent).
+MOT-015 RealEntrance [Active]: Best use: every cut-out object entering a shot. Limit: one entrance per object; the action at least at the landing; a landing sound within 0.35 s before to 0.15 s after it lands (gate2-qa rule R).
+MOT-016 ParallaxPlanes [Active]: Best use: every LayerStage shot. Limit: one move per shot; no plane faster than the near plane; the calm limits apply.
+MUS-001 GenreSwitchStingerSuite [Planned]: 
+MUS-002 DynamicMixBreakSwell [Planned]: 
+MUS-003 SyncopatedMontageBed [Planned]: 
+MUS-004 ReflectivePianoPivot [Planned]: 
+MUS-005 SeasonBed [Planned]: Best use: one bed family under narration for the season, chosen with Sam per episode. Limit: drops out under the biggest reveal of each act. Not for: the cold open's first line.
+MUS-006 SeasonSting [Active]: Best use: under the series title card only. Limit: max 1 beat per episode.
+MUS-007 WholesomeBed [Active]: Best use: the bed under the narration of WCL-E01, running through every act (it carries on across acts; it never stops, only dips). Limit: at -33 LUFS before ducking, sidechain-ducked under the voice, dips under the seas
+MUS-008 ActMoodCueSheet [Active]: Best use: planning and rendering every act's music from act 3 on: 3-4 cues entering in pauses on the lines that turn the story, levels by moment (story 19-21 dB under the voice, explanations about 27, quotes and punchlin
+MUS-009 DocPulseBed [Planned]: Best use: analytic or tension acts (the eye examined, the DNA test) under the narration. Limit: Sam picks and hears it under his voice first; at the episode's bed level; one bed per act. Not for: replacing Wholesome wher
+MUS-010 BreakAndImpact [Active]: Best use: the act's peak reveal and the season or episode title. Limit: max 1 per act; the break sits in a pause, never over words. Not for: reflective acts.
+MUS-011 BedFilterSweep [Active]: Best use: a scene change on a wipe when the bed is busy. Limit: max 14 per episode (raised from 4, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: Sam's voice (never filtered).
+MUS-012 ThinkingMusicCue [Active]: Best use: curious, light passages: a list of examples, a first look at the evidence. Limit: one cue of 20 s or more per act at most, entering in a pause on the line that turns the story; story level (19-21 dB under the v
+MUS-013 LongNoteTwoCue [Active]: Best use: the explanation section of an act (a mechanism, a guess, the lesson), held under a whole explanation. Limit: one cue per act; levelled (no swell over the voice); explanation level about 27 dB under the voice; n
+MUS-014 AtRestCue [Active]: Best use: consequence, wishes, death and the act's closing riddle; it may play alone 2-3 s after an act's last word. Limit: one cue per act; 20 s or more. Not for: playful or curious lines.
+MUS-015 TurnRiser [Active]: Best use: the act's one turn, under the line before the turn, ending hard on the hit (SFX-025) in a pause. Limit: max 1 per act, never two acts in a row unless the turn earns it; calm level (about -30 LUFS). Not for: tra
+MUS-016 SingularityCue [Active]: Best use: story and wonder (an act's opening story, a quiet human passage) and the act's closing reprise, entering on the turn sentence; may play alone 2-3 s after the last word. Limit: one story cue and one reprise per 
+MUS-017 AetherCue [Active]: Best use: evidence and explanation (numbers, experiments, the how and the why), near-silent about 35-40 dB under the voice. Limit: one cue per explanation stretch, 10 s or more; never the loudest cue of an act. Not for: 
+MUS-018 CavernsCue [Active]: Best use: the act's turn (the sentence that flips the question, the crucial experiment, the evidence), full about 14-16 dB under the voice for 8-30 s. Limit: one per act; never over a number or a quote (dip 28 dB under t
+PKG-001 SeriesIntroGridBumper [Planned]: 
+PKG-002 InlineNumberedChapter [Planned]: 
+PKG-003 FramedInterviewCard [Planned]: 
+PKG-004 SplitCreditEndScreen [Planned]: 
+PKG-005 SeriesTitleCard [Active]: Best use: once, right after the cold open. Limit: max 1 beat per episode.
+PKG-006 EpisodeCard [Active]: Best use: once, straight after the series title card. Limit: max 1 beat per episode.
+PKG-007 NumberedKeepers [Planned]: Best use: an episode or season ending that gives the viewer rules to keep. Limit: once per episode, 3-5 items. Not for: recaps of facts.
+PKG-008 SeriesThread [Planned]: Best use: act changes, chapter cards and the end card of every Where Colour Lives episode. Limit: the same motif every time, under 2 s on screen each. Not for: inside story beats.
+SFX-001 SoftWhoosh [Active]: Best use: a light beam or a camera move starting, rising into the next cut, in a pause. Limit: max 7 beats per episode (raised to 7 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)"). Not for: under nar
+SFX-002 CameraFocusTick [Planned]: 
+SFX-003 MechanicalShutter [Active]: Best use: a flash from black or white, or a real photograph landing on screen, on the frame it lands. Limit: max 4 beats per episode; one per photo, never per collage piece. Not for: text or diagrams.
+SFX-004 ChalkUnderline [Planned]: 
+SFX-005 MutedThump [Active]: Best use: one big number or reveal landing, in the pause after the line. Limit: max 5 beats per episode (raised to 5 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)"). Not for: ordinary labels.
+SFX-006 CardstockSlide [Active]: Best use: a real page or document arriving on screen, in the pause before its line. Limit: max 18 beats per episode (raised to 18 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)"). Not for: text cards 
+SFX-007 SoftKeyClick [Active]: Best use: a window, button or cursor on a screen scene (LOK-023), a search being typed; rotate files (a click, then a key press: Moran's variety). Limit: max 6 beats per episode. Not for: paper or analog scenes.
+SFX-008 PizzicatoHookBed [Planned]: 
+SFX-009 AccentBellPing [Planned]: 
+SFX-010 JCutRiserSwell [Planned]: 
+SFX-011 InterviewAudioWaveform [Planned]: 
+SFX-012 TypingHighlighterCombo [Planned]: 
+SFX-013 CandleStrike [Active]: Best use: the candle being lit at the episode's very start (and again only if the story returns to that evening). Limit: max 2 beats per episode. Not for: transitions.
+SFX-014 CandleRoomTone [Active]: Best use: under the candlelit Kendal scene only. Limit: max 10 beats per episode; max 10% of runtime. Not for: diagrams or documents. (Raised to 12 at WCL-E01 act 1 v2 Gate 2, Sam approved 25 Nov 2026: "Raise all (Recomm
+SFX-015 CountLockTick [Active]: Best use: the lock of a counter or a key number, on the word, with SFX-005 under it. Limit: max 4 beats per episode, at -16 dB or quieter. Not for: labels, page highlights or transitions.
+SFX-016 PaperFoley [Active]: Best use: under a whoosh when the thing moving is paper (a collage scrap, a torn note, an archival page sliding), 8-10 dB under the hero; alone, quietly, when a page settles. Rotate the three files. Limit: max 18 beats p
+SFX-017 InkLineFoley [Active]: Best use: a line or highlight drawn on paper (a trace drawing on, a marker highlight, an underline), on the draw. Limit: max 6 beats per episode; only the shot's hero line, never every arrow or label. Not for: lines on a
+SFX-018 StopwatchTicks [Active]: Best use: creative texture under a line or chart line moving, a timeline running, or time passing; low, under the hero. Rotate v1-v3. Limit: max 4 beats per episode. Not for: the lock of a number (SFX-015) or a clock tha
+SFX-019 SwitchDial [Active]: Best use: something switching on or opening (a light, a shutter or hole opening, a lens ring opening), and a dial or focus being set. Limit: max 4 beats per episode. Not for: buttons on a screen (SFX-007).
+SFX-020 LowWhoosh [Active]: Best use: the hero sound of a camera move or something emerging (a push-in, a slide cut, a dive into a lens), starting 0.1-0.2 s before the move; rotate v1/v2/v3. Limit: max 14 beats per episode (raised to 14 at WCL-E01 
+SFX-021 AirClothWhoosh [Active]: Best use: a fast line or object sweeping across (air), a window, panel or sheet folding away (cloth). Limit: max 4 beats per episode. Not for: slow calm moves (SFX-020).
+SFX-022 ProjectorAmbience [Active]: Best use: under shots about film, light being projected or archive footage (Newton's beam in a dark room, an old film plate), 24-30 dB under the voice, starting 0.2-0.5 s before the cut (J-cut) and fading out at the scen
+SFX-023 AnalogNoise [Active]: Best use: under old-media scenes (a record, a tape, an old radio or TV, an old room with a lamp) 26-32 dB under the voice, J-cut in. Limit: max 3 scenes per episode, max 10% of runtime. Not for: digital scenes, or on top
+SFX-024 AirSwish [Active]: Best use: a paper band, colour block or panel wiping across (TRN-011/012/013, TRN-007 slide), starting 0.05-0.15 s before the wipe; rotate v1-v3. Limit: max 45 per episode (raised from 8 at act 2 Gate 1, 22 Nov 2026, and
+SFX-025 SubImpact [Active]: Best use: the act's one impact: right after a 0.3-0.6 s music break (MUS-010), or a hard cut into a new idea; in a pause. Limit: max 3 per episode (raised from 2, Sam approved at WCL-E01 act 3 Gate 1, 24 Nov 2026), never
+SFX-026 SoftPop [Active]: Best use: the one cut-out, map pin (MOT-012) or tag landing that matters in a shot, in the pause after its word, texture level (22-28 dB under the voice); and, from the energy rules (ENERGY.md rule 9, 25 Nov 2026), each 
+SFX-027 TypewriterKeys [Active]: Best use: under TXT-021 TypewriterLine: one typing run matched to the line's length at texture level (22-24 dB under the voice), the bell only on a closing line. Limit: with TXT-021 only; one run per typed line.
+SFX-028 PixabayFoleyKit [Active]: Best use: real-material foley the Mixkit kits lack (more paper variety, quill on paper, a wooden shutter for Newton's dark room, a prism or glass clink, quiet room tone), on the hero motion of a shot, in a pause. Limit: 
+TEX-001 GraphPaperDeskFrame [Planned]: Best use: data and diagram acts. Limit: one ground per act; not under period scans (they keep their own paper).
+TEX-002 AnalogScanlineGlitch [Planned]: 
+TEX-003 SketchToVectorTexture [Planned]: 
+TEX-004 ArchivalDeskFlatlay [Planned]: 
+TEX-005 EngravingHatch [Active]: Best use: drawn period objects and scenes (a diary, a room, instruments). Limit: max 10 beats per episode. Not for: modern scenes, photos, real scans or text.
+TEX-006 PrintScreenOverlay [Active]: Best use: held full-frame photos of objects or places (the stockings photo). Limit: max 6 beats per episode; strength <= 0.15. Not for: text, scans of pages, diagrams or faces.
+TEX-007 PaperFibre [Active]: Best use: every paper piece on screen (collage pieces, paper scraps, cards built to look printed). Limit: inside each piece only, low strength (grain <= 0.32, fibre <= 0.22); never over photos shown unaltered, faces in c
+TEX-008 ScreenStrokes [Active]: Best use: under a held document or a monochrome photo for 3+ s ('shadow' on light pages, 'light' on dark photos). Limit: max 3 per act; 0.15-0.4 strength; never over the words being highlighted, never on a colour photo.
+TEX-009 TexturelabsPaperWorldKit [Active]: Best use: the paper world behind and inside things: page and card grounds (placement ground), a paper or card hero (placement object), the dark room's plaster wall in WCL-E01 act 4 (7 room shots). Limit: max 80 beats per
+TRN-001 HardCutEyeTrace [Active]: Best use: the default cut between beats, keeping the focal point within 25% of the screen. Limit: no beat cap (it is the plain cut); use PushThrough or a slate only where they add meaning.
+TRN-002 JCutDraftingWipe [Active]: Best use: from a drawing or diagram into a document, or between two drawings, when the next shot's sound can lead in (a J-cut). Limit: max 4 per episode, never two in a row; 0.7-0.9 s. Not for: real photos of people, or 
+TRN-003 PhotoToCardMatchCut [Active]: Best use: a picture we were inside becoming one piece of a bigger picture (a page onto a board, a photo onto a map, a source into an evidence chain). Limit: max 3 per episode; the new shot must hold a real slot at rect; 
+TRN-004 InfiniteCanvasGrid [Active]: Best use: runs of scenes on one idea inside an act. Limit: scene changes between ideas keep their designed transitions (TRN-006/007/011-013); max 4 per act, never two in a row; pull no deeper than 0.8.
+TRN-005 InkBleedTransition [Active]: Best use: a change that spreads from one point, where the spreading means something (Dalton's blue tint, a stain, a dye, a rumour, a colour taking over). Limit: max 2 per episode, never two in a row; one drop only. Not f
+TRN-006 PushThrough [Active]: Best use: when the next shot grows out of a key picture in the last one (a detail becomes the next scene). Limit: max 18 beats per episode (raised to 18 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)"
+TRN-007 SlideAcross [Active]: Best use: moving into or out of a document, or between two documents (a scene change, not within a scene). Limit: max 26 beats per episode (raised to 26 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)"
+TRN-008 TraceToPicture [Active]: Best use: a person's or object's first appearance, where the drawing becomes the real thing (Dalton's first face). Limit: max 3 per episode; only sources whose licence allows changes. Not for: documents to read, or a pic
+TRN-009 ShapeMorphCut [Active]: Best use: shape-to-shape scene changes. Limit: max 2 per act; the two shapes must be real elements of the two shots.
+TRN-010 CutOnAction [Active]: Best use: scene changes where something moves. Limit: max 3 per act; the movement must be in the old shot (never invented for the cut).
+TRN-011 PaperBandWipe [Active]: Best use: scene changes inside a collage or paper act (one page of the story to the next), on a pause. Limit: max 14 per episode (raised from 6, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026), never two in a row; cal
+TRN-012 ColourBlockWipe [Active]: Best use: a chapter or act turn where a colour carries the meaning (the red Dalton saw, the season sting colour). Limit: max 2 per act (raised from 2 per episode, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not f
+TRN-013 FlashFrame [Active]: Best use: between two type cards or two pages on the same idea (one quote to the next). Limit: max 2 per episode, never at a calm reflective moment. Not for: real photos of people.
+TRN-014 StaticBurst [Active]: Best use: out of a period title card into its first archival picture. Limit: max 2 per episode, never two in a row, never over a real photo of a person's face. Not for: calm reflective moments (use a dissolve).
+TRN-015 FocusMatchCut [Active]: Best use: a scene change where the next picture relates to a point in the last one (a word to its page, a map to its town, a face to its portrait). Limit: max 1 in 3 scene changes in an act; never two in a row; 0.5-0.8 s
+TRN-016 FlashMontage [Active]: Best use: an episode's cold open only. Limit: 1 per episode, max 8 s; real registered sources only; no flashes faster than 0.25 s.
+TRN-017 LensSettle [Active]: Best use: a cut to a real picture (a scan, a portrait, a photo, a page). Limit: at most 1 in 4 scene changes in an act, never two in a row; never onto a text card or chart; blur <= 16 px.
+TRN-018 WorldSwap [Active]: Best use: the same thing in a new light or a new place, on the word that names the change ('in candle-light'). Limit: at most one change every 2.5 s; counts as a scene change for the act's transition limits; max 3 per ac
+TRN-019 PrismSplit [Active]: Best use: an act or chapter turn about light or colour. Limit: max 1 per act, max 4 per episode; never two acts running back to back at their joins. Not for: ordinary scene changes (TRN-007, TRN-011), anything not about 
+TRN-020 PageTurn [Active]: Best use: one page or document card to the next from the SAME source. Limit: max 3 per act, max 12 per episode; never two in a row. Not for: a jump between different sources or to a non-paper shot (TRN-007, TRN-004).
+TRN-021 ColourFlood [Active]: Best use: a change where one data colour carries the meaning into the next shot. Limit: max 2 per act, max 8 per episode; never the theme accent. Not for: shots with no colour on screen to grow from; colour-led act turns
+TRN-022 MacroDive [Active]: Best use: a same-scene change that goes closer or inside, replacing a hard cut within a scene. Limit: max 2 per act, max 10 per episode; at most one in three scene changes of an act. Not for: a change of place or time (T
+TRN-023 IrisBlink [Active]: Best use: into or out of an eye, a look or an examination (WCL-E01 acts 6-7; any episode's eye moments): two lids close on the old shot and open on the new. Limit: max 1 per act, 3 per episode. Not for: shots with no eye
+TRN-024 LightLeak [Active]: Best use: a jump in time, into or out of candlelight, a memory: a warm film light leak burns across and the new shot comes up through it. Limit: max 2 per act, 6 per episode. Not for: data, diagrams or charts.
+TRN-025 SpectrumSweep [Active]: Best use: a turn about light or colour once the prism (TRN-019) is used or does not fit: a band of the visible spectrum sweeps across. Limit: max 1 per act, never in the same act as TRN-019; 4 per episode. Not for: scene
+TRN-026 TornPaper [Active]: Best use: one document, letter, page or map to the next in the paper world: the old shot tears along a ragged edge and the halves pull apart. Limit: max 2 per act, 6 per episode. Not for: footage of today or diagrams.
+TRN-027 RGBSplit [Active]: Best use: screens, pixels and how three lights make every colour (WCL-E01 act 7's payoff, WCL-E02): the shot splits into red, green and blue copies that come back together as the next. Limit: max 1 per act, 3 per episode
+TRN-028 WhipPan [Active]: Best use: inside a burst (ENERGY rule 1), between two shots of the same scene or place: a fast blurred pan. Limit: max 2 per act, never twice in a row; 8 per episode. Not for: calm stretches or across a change of time.
+TRN-029 PinholeProject [Active]: Best use: Newton's dark room and any 'light through a small hole' turn (camera obscura, the eye's pupil): the old shot closes to a bright point and the new opens from it upside-down, turning upright. Limit: max 1 per act
+TXT-001 HeadlineArchivoBold [Active]: Typeface for Archival Desk (LOK-001) headlines and big numbers. Limit: only in episodes using that theme; a typeface, not a picture, so no beat cap.
+TXT-002 EditorialSerifQuote [Active]: Typeface for Archival Desk quotes and titles. Limit: only in episodes using that theme; no beat cap.
+TXT-003 MonoDataCounter [Active]: Typeface for Archival Desk dates, sources and counters. Limit: only in episodes using that theme; no beat cap.
+TXT-004 BodyPlusJakartaUI [Active]: Typeface for Archival Desk body text and UI labels. Limit: only in episodes using that theme; no beat cap.
+TXT-005 CutoutCollageTitle [Planned]: 
+TXT-006 SyncedQuoteBridge [Planned]: 
+TXT-007 ArchivalDateStamp [Planned]: 
+TXT-008 EditorialLowerThird [Planned]: 
+TXT-009 FrauncesLineSerif [Active]: Typeface for Warm Graphite (LOK-009) spoken lines, quotes and titles. Limit: only in episodes using that theme; a typeface, not a picture, so no beat cap.
+TXT-010 JetBrainsMonoLabel [Active]: Typeface for Warm Graphite tags, labels, dates and sources. Limit: only in episodes using that theme; no beat cap.
+TXT-011 DatelineTag [Active]: Best use: the first time a new place or date opens a scene. Limit: max 60 beats per episode (raised to 60 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)") (raised from 24, Sam approved at WCL-E01 act 
+TXT-012 KeywordSlab [Planned]: Best use: the one word the viewer must keep in a beat. Limit: max 12 beats per episode; never two on screen; only in themes with a condensed face (e.g. LOK-013). Not for: full sentences.
+TXT-013 RunningHead [Active]: Best use: acts longer than 2 minutes, so the viewer always knows where they are. Limit: one per act; off during title cards, quotes and full-frame pictures. Not for: short acts.
+TXT-015 FillSweep [Active]: Best use: the one word a line turns on ('pink', 'red', a number), filling in its own data colour on the word. Limit: one fill per line, max 6 per act, 0.6 s. Not for: whole sentences, or colours that are not data.
+TXT-016 InkSpreadType [Active]: Best use: period headline and title cards on paper (KineticLine `ink`), and flat shapes meant to look printed. Limit: serif headline lines only, blur <= 1.6, roughness <= 2 px; never on body text, captions, mono tags or 
+TXT-017 MarkerHighlight [Active]: Best use: the one word a headline line turns on when a fill would be too quiet (a name, a number, 'red'). Limit: one mark per line, max 4 per act; colour from the theme accent or data. Not for: body text or every line.
+TXT-018 MacroPaperType [Planned]: Best use: a quote from a primary source set as typed text (Dalton's own lines from 1794/1798), held 4 s or more. Limit: max 4 per episode. Not for: modern or digital sources.
+TXT-019 LetterDrop [Planned]: Best use: one hero number card per act. Limit: max 2 per act.
+TXT-020 StrikeThrough [Active]: Best use: correcting a misconception said out loud. Limit: max 2 per episode; the correction must be sourced.
+TXT-021 TypewriterLine [Active]: Best use: a closing line or a quoted line from a document; the rows of a LedgerCard. Limit: 1 typed line per act (LedgerCard rows count as that act's one). Not for: serif headlines or long sentences (over about 60 letter
+TXT-022 RuledTitle [Active]: Best use: naming a document, place or case the first time (THE ... MEMO). Limit: max 2 per act; pairs with TXT-021 TypewriterLine, not with KeywordSlab in the same shot.
+TXT-023 LetterDrop [Active]: Best use: a term and where it comes from (Daltonism, from Dalton), or the one word an act turns on. Limit: one word up to 16 letters; max 2 per act; origin and gloss from the fact-checked script.
+TXT-024 KeywordChips [Active]: Best use: the one or two words a story turn hangs on ('in secret', 'washing dishes', 'the dream -> the dishes'), at a turn of the story. Limit: max 1 keyword panel per 15 s of an act and max 8 per act; only words that ar
+TXT-025 QuoteChips [Active]: Best use: the one quote in a shot that must be kept (a person's own words), over the picture of the person or the page it is from. Limit: max 3 per act; verbatim only, from the fact-check; never over a highlighted page t
+VIS-001 ArchivalScanCard [Active]: Best use: a real document or quote as proof (a page, a letter, a paper), with the quoted words highlighted. Limit: max 40% of runtime (raised to 40% at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)"). N
+VIS-002 MinimalDataChart [Active]: Best use: one statistic or contrast that the line says out loud (two or three bars, one hero). Limit: max 6 beats per episode. Not for: numbers the narration doesn't say.
+VIS-003 HeadlineMatchCut [Active]: Best use: showing scale (many headlines or pages saying the same thing). Limit: max 3 beats per episode, at most one per act. Not for: a single source.
+VIS-004 ParallaxCutout [Active]: Best use: the first appearance of a named person or a hero subject. Limit: max 8 beats per episode. Not for: repeating a portrait already shown.
+VIS-005 SpotlightIsolator [Active]: Best use: one small detail inside a crowded picture or page. Limit: max 8 beats per episode. Not for: a picture whose whole frame is the point.
+VIS-006 CleanUICard [Active]: Best use: web pages, specifications or museum records shown as evidence. Limit: max 6 beats per episode. Not for: text the narrator reads in full.
+VIS-007 ChapterSlate [Active]: Best use: the turn into each act (chapter number and title). Limit: max 8 beats per episode. Not for: mid-act headings.
+VIS-008 SplitComparisonCard [Active]: Best use: showing what stays the same against what changes (the flower, the candle and the stockings are the same; only the person looking changes). Limit: max 8 beats per episode; 2-4 panels, every panel a registered so
+VIS-009 BlueprintPhotoPair [Planned]: 
+VIS-010 AnalogMonitorFrame [Planned]: 
+VIS-011 ColourPathMap [Active]: Best use: the 20-second 'previously' at the start of each episode, and one return near the end to show which stops are now lit. Limit: max 3 beats per episode. Not for: explaining one idea mid-act.
+VIS-012 ConeTrio [Active]: Best use: a line that names the three cone types, or one that is missing (Young's guess, Dalton's answer, olo). Limit: max 6 beats per episode. Not for: general colour talk with no cones in it.
+VIS-013 ConeCurveChart [Active]: Best use: where the overlap of the three curves is the point (two lights that look the same, why olo needs a laser). Limit: max 4 beats per episode. Not for: episode 1, before cones are introduced; never as decoration.
+VIS-014 SpectrumStrip [Active]: Best use: a line that names wavelengths or the band of colours (Newton's spectrum, Dalton's six against his two). Limit: max 29 beats per episode (raised to 29 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recomm
+VIS-015 PerspectiveGrid [Active]: Best use: only where 3D space carries the meaning: a light path through a room (Newton's shutter, prism, Experimentum Crucis, lens), a line of sight (Ransome looking through the eye), or places laid out on a tilted map. 
+VIS-016 FootagePlate [Active]: Best use: a real clip or photo that sets a scene (a candle in a dark room, a place) with its dateline or label. Limit: max 24 beats per episode; max 15% of runtime (raised from 12 at act 1 Gate 1 and from 16 at act 2 Gat
+VIS-017 SwatchRows [Active]: Best use: comparing what different people see (by day against by candle; John, his friends, his brother). Limit: max 13 beats per episode (raised from 8, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: data 
+VIS-018 YearCounter [Active]: Best use: one big span of time said out loud (151 years). Limit: max 2 beats per episode. Not for: dates (DatelineTag) or small numbers.
+VIS-019 EyeDiagram [Active]: Best use: lines about the eye itself (Dalton's tinted-jelly idea, the request, Ransome's examination). Limit: max 40 beats per episode (raised to 40 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: "Raise all (Recommended)") (r
+VIS-020 KineticLine [Active]: Best use: a hinge question or one key label the viewer must keep (WHERE IS THE PINK?). Limit: max 12 beats per episode (raised from 6, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: repeating what the narra
+VIS-021 RayParticles [Active]: Best use: only where light physically travels: through Newton's shutter hole, the prism split, the second prism, a lens bringing rays back together, light entering the eye and reaching the back. Limit: max 24 beats per e
+VIS-022 EyeDissection [Active]: Best use: the request to examine Dalton's eyes and the examination itself (acts 1 and 6). Limit: max 8 beats per episode; max 6% of runtime. Not for: how the eye works in general (EyeDiagram section mode), or any shot th
+VIS-023 GlyphMosaic [Planned]: Best use: act numbers and the numbered keepers at an episode's end; one hero word per episode. Limit: max 8 beats per episode. Not for: body text or labels.
+VIS-024 ScaleField [Active]: Best use: one big-number scale reveal (millions of colours, 1 in 12 men). Limit: max 12 beats per episode (raised from 2, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: small numbers (use YearCounter) or de
+VIS-025 PictureToShape [Planned]: Best use: a real image whose shape carries the point. Limit: max 4 beats per episode. Not for: pictures without a shape to show.
+VIS-026 SourceWall [Active]: Best use: the evidence-pile moment (many papers and reports at once). Limit: max 3 beats per episode. Not for: a single source (ArchivalScanCard).
+VIS-027 StillsMontage [Active]: Best use: a long span said out loud (a hundred and fifty-one years), years passing in a life. Limit: max 3 beats per episode; one burst of motion per montage. Not for: comparisons.
+VIS-028 DuotoneCollage [Active]: Best use: a life or idea told from several period pieces at once (portrait + plate + page), and uniting old scans of mixed quality. Limit: max 4 beats per episode; 2-4 pieces a shot; every picture piece captioned; only s
+VIS-029 ContrastCallout [Active]: Best use: page shots where one or two lines are read aloud (Dalton's paper, letters, the 1995 paper). Limit: dim <= 0.75; on the highlighted lines only; max 6 beats per episode. Not for: pages shown only as an object.
+VIS-030 PeriodFrame [Planned]: Best use: footage or photos that come from a specific era (the 1995 DNA study on a CRT; a portrait in its frame). Limit: max 3 per episode; the object matches the year. Not for: our own diagrams.
+VIS-031 Photo25D [Active]: Best use (objects study, 1 Dec 2026): a real photo held for a long line, given depth from its own registered cut-out (near plane sharp with a contact shadow, far plane slides less and softens); optional isolate - the far
+VIS-032 LensDive [Active]: Best use: the moment a person's own eyes (or an instrument's lens) are examined, and its pay-off later in the act (WCL-E01 act 1 beats 29-31 and 37; act 6 when the eyes are opened). Limit: max 2 shots per act, max 4 per 
+VIS-033 CursorElement [Planned]: Best use: anything that lives on a computer: a search, a website, a database (the 1995 study online, a modern colour test). Limit: max 4 shots per episode. Not for: paper scenes.
+VIS-034 CutoutRig [Active]: Best use (objects study, 1 Dec 2026, rebuilt for real objects): a real thing the line names, made physical - paper edge and thickness, a slight 3D tilt that eases as it lands, a shadow that lifts in the air and tightens 
+VIS-035 ReportedColour [Active]: Best use: one object that different people reported as different colours (the stockings: John and Jonathan dark, their mother cherry red). Limit: max 16 beats per episode (raised from 10, Sam approved at WCL-E01 act 2 Ga
+VIS-036 LiveTally [Planned]: Best use: one quantity that grows while the viewer watches (a sourced rate per second). Limit: max 1 per episode; the chip carries its source line. Not for: a fixed number (use MonoDataCounter) or a rate we can't source.
+VIS-037 ShareOut [Planned]: Best use: a total turned into a per-person share, or 1 in N people (1 in 12 men). Limit: max 1 per act. Not for: proportions that aren't per person (use JarFill).
+VIS-038 RescalingChart [Planned]: Best use: growth that speeds up, said out loud ('it's speeding up'). Limit: max 2 per episode; real data with a source line only.
+VIS-039 LedgerCard [Active]: Best use: a few named items from one real document compared (a list in a source). Limit: max 2 per episode; the items must come from the source, not invented.
+VIS-040 RankSwap [Planned]: Best use: a change in ranking over time. Limit: max 1 per episode; real ranked data only.
+VIS-041 JarFill [Planned]: Best use: a then-versus-now share or concentration. Limit: max 2 per episode; the tag says what one dot stands for.
+VIS-042 RiseFromBehind [Planned]: Best use: people tied to a place (a portrait rising behind its town or meeting house). Limit: max 3 per act; real photos only, credited. Not for: invented scenes with real people.
+VIS-043 FootageLayer [Planned]: Best use: a place whose motion matters (the sea, a mill's smoke). Limit: max 2 per act; Mixkit or NASA footage under its licence, never in git.
+VIS-044 ExtrudedRegion [Planned]: Best use: one region named in the narration (England, Cumberland). Limit: max 1 per act. Not for: routes (MAP-009).
+VIS-045 PageSpread [Active]: Best use: a document with several pages the narration names (a memo, a paper's pages). Limit: max 2 per episode; real pages only, credited; at least 4 s on screen before a highlight.
+VIS-046 ChartRebuild [Planned]: Best use: one dense published figure the episode depends on. Limit: max 1 per episode; the rebuilt chart uses only the figure's own data, the threshold said aloud.
+VIS-047 TradeoffSliders [Planned]: Best use: a trade-off the narration states (more of X costs Y). Limit: max 1 per episode; illustrative, labelled ILLUSTRATIVE unless the values are sourced.
+VIS-048 BuildUpMap [Active]: Best use: an episode built from 3-7 named ideas: once at the end of each act (that act's piece lit, the next piece arriving as a question) and as the recap, where the pieces close into one ring. Limit: 1 per episode, at 
+VIS-049 ObjectStory [Active]: Best use: a story about one object passed between people who then disagree about it (bought, wrapped, given, seen differently), such as Dalton's stockings. Limit: 1 per episode, max 16 beats; a real registered photo with
+VIS-050 CollageGround [Active]: Best use: 'the record says', 'as the story tells it', a source's distance in time, recaps. Limit: max 2 shots per act; registered sources from this episode only.
+VIS-051 SourcePageStory [Active]: Best use: an anecdote from a named, registered source about an object people disagreed on (Dalton's stockings, Lonsdale 1874 p. 99). Limit: 1 per episode, max 16 beats; the page and object are registered and captioned; c
+VIS-052 FootageMontage [Active]: Best use: the present-day world of a place or thing between graphics (Kendal today, the Lake District, a candle, a prism, an eye). Limit: max 2 montages per act; counts towards the footage share (VIS-016, 15% of an episo
+VIS-053 EvidenceChain [Active]: Best use: a chain of evidence or of hands (a paper read to a society, an eye kept in a jar, a test 150 years later). Limit: max 2 per act; portraits are real registered photos only; a dashed link is said as uncertain in 
+VIS-054 WhatWeKnow [Active]: Best use: a mystery or case told in steps (what Dalton knew, what the eye showed). Limit: up to 6 lines, one new line per return, max 4 returns an act; every line a fact the narration says in the same words or fewer; a s
+VIS-055 TimelineRail [Active]: Best use: a life or story told in dated steps (born 1766, Kendal 1781, the paper 1794, the eye 1844, the test 1995). Limit: 2-6 items; max 2 per act; pans only on spoken years; real registered pictures, own icons or text
+VIS-056 ArchiveGate [Active]: Best use: a run of real period pictures about one moment (engravings, portraits, plates, pages). Limit: 2-6 slides, 1.5-3 s each (the last may run on); max 2 per act; registered sources only; never presented as film when
+VIS-057 ZoomNest [Active]: Best use: a share inside a share (100 men, 8 colour-blind, 1 like Dalton) or a body inside a body. Limit: 2-4 levels; up to 1,200 units; max 1 per act; counts from the fact-checked script; labelled ILLUSTRATIVE when unit
+VIS-058 ObjectEntrance [Active]: Best use: a real thing arriving at the moment it is named (a paper, spectacles, a pot, a letter, a jar). Limit: 1-4 objects a shot, max 3 shots an act; registered cut-outs only; stand-ins tagged ILLUSTRATION; every landi
+VIS-059 LayerStage [Active]: Best use: one thing seen in different worlds (the geranium by day and by candle); a thing carried from one place to the next (a page from the sky to the map); a weather sky behind the man who recorded it. Limit: 1-4 worl
+VIS-060 StickerCutout [Active]: Best use: a real person or a real thing a line names, made to stand out on a collage panel. Limit: max 12 beats per act; real photos and period portraits only, credited; never animate a face; one sticker entrance at a ti
+VIS-061 ObjectProp [Active]: Best use: a noun the narration says, shown literally (Within Motion's plates for 'washing dishes'). Limit: max 6 beats per act; each object only on the line that names it; period-right, tagged TODAY, or tagged with its o
+VIS-062 CardCarousel [Active]: Best use: one set said as a set (the six dyes, the seven spectrum colours, the people in a story), then one card brought forward while the line names it. Limit: max 2 beats per episode, at most one per act; 4-8 cards, ev
+VIS-063 ScreenprintLandscape [Active]: Best use: a place or an idea said as a place (the fells of Dalton's boyhood, the prism, the flower), as the wide establishing shot of an act or the shot that carries a feeling rather than a fact. Limit: max 6 beats per e
+VIS-064 AbstractBrushPlate [Active]: Best use: a breath between ideas where the picture carries a feeling and says nothing (an act's opening or closing beat, the quiet after a heavy line, a backdrop behind one keyword chip with soften 0.35-0.5). Limit: max 
+VIS-065 ModernistFigure [Planned]: Best use: a person and an idea at once, said as a picture (Dalton and the flower, Newton and the prism) at an act's opening or turn, or behind a title (side right). Limit: max 3 beats per episode, 3-6 s; never a likeness
+VIS-066 RisoPrint [Active]: Best use: an idea about light told as a picture (a beam, a sun, a fan of colour) where a photo or the room diagram would only repeat the narration: an act's opening image, a chapter card backdrop, the breath after a key 
+VIS-067 PaperCutCollage [Planned]: Best use: a warm, human picture of an idea about seeing or a place felt rather than mapped ('his own eyes', 'picture it from the inside', a home valley); the hook or turn of an act where the viewer should feel it; a line
+VIS-068 LinocutPlate [Active]: Best use: a dark room, a candle, a night experiment where no picture exists (Newton's darkened chamber, Dalton by candlelight) and the drawn room would be too clinical; an act's quiet opening or a chapter break. Limit: m
+VIS-069 SwissPoster [Planned]: Best use: one number or one short claim said aloud that should land as a poster: a chapter number, '6 x 1', '1666', 'five times longer'; the punch of a set-up-then-punch burst; an episode or act card. The type carries on
+VIS-070 BotanicalPlate [Planned]: Best use: the flower or leaf the story is about as a period specimen plate (Dalton's geranium by daylight, the laurel leaf); suits the line that describes or compares the thing. Labels only what is spoken or true. Limit:
+VIS-071 CyanotypePrint [Planned]: Best use: light acting on a surface, a record made by light (a sun print, 'light leaves a mark', a shadow); an idea about what light does to things, or a quiet backdrop for one keyword about light. Limit: max 2 beats per
+VIS-072 PageStage [Active]: Best use: a real page read on screen, shown a different way from the shot before it (pan down the page, spotlight one line, a torn clipping on a colour field, the lines lifting off a dim page, an open book), so a run of 
+VIS-073 CinemaFX [Active]: Best use: making art and pictures cinematic: a dolly with the ground at its parallax (art reads as a world behind the subject), a rack focus, god rays from a light in the picture, dust in the light, a flare on a reveal, 
+VIS-074 MechanismStage [Active]: Best use: a line that explains HOW something works (e.g. why red + green looks yellow): one fixed drawing (eye -> nerve -> brain, or a light path) in the theme's ink, held 30-90 s; only the signal parts take colour (ligh
+VIS-075 CutawayCallout [Active]: Best use: opening a real photo or footage frame at the one spot where the mechanism happens: a magnifier circle or cross-section band on a thin leader line, the real picture softened around it, tagged ILLUSTRATION when d
+VIS-076 ScaleCompare [Active]: Best use (objects study, 1 Dec 2026, item 7): a thing shown at its real size beside something everyone knows; the zoom steps down a ladder of known things (2-4 rungs) to the subject, a scale bar rewriting its length, col
+VIS-077 LabBench [Planned]: Best use: re-staging a historical test on a drawn bench with real cut-out objects and glass vessels (Ransome 1844: a blue glass for Dalton's guess, a clear glass for what was found; the 1995 paper strips). Limit: max 3 b
+VIS-078 EngravingPlate [Planned]: Best use: episode 2's 1844 world as a hand-coloured medical-atlas engraving (the eye in section, the watch-glass, the surgeon's study wall behind the LabBench demonstration), used richly through its act. Limit: max 6 pla
