@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T14:09:40.839Z",
+ "generated": "2026-12-02T15:47:44.461Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4456,6 +4456,102 @@
    "status": "Active",
    "use": "Best use: see register. Limit: max 4 beats per episode.",
    "maxBeats": 4,
+   "maxShare": null
+  },
+  "MUS-019": {
+   "id": "MUS-019",
+   "folder": "7_Music",
+   "name": "E02_SeriesTheme_FirstDiscovery",
+   "paths": [
+    "public/music/E02_theme_suno.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: the episode's opening and closing (title, keeper) and one reprise. Limit: max 3 uses per episode; max 10% of runtime. Not for: under dense explanation (busier than the beds).",
+   "maxBeats": null,
+   "maxShare": 10
+  },
+  "MUS-020": {
+   "id": "MUS-020",
+   "folder": "7_Music",
+   "name": "E02_Act1Bed_QuietWonder",
+   "paths": [
+    "public/music/E02_act1_bed_suno.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 1 bed (wonder). Limit: act 1 only, plus one callback in act 7; max 100% of act 1 runtime. Not for: other episodes.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-021": {
+   "id": "MUS-021",
+   "folder": "7_Music",
+   "name": "E02_Act2Bed_UneasySilence",
+   "paths": [
+    "public/music/E02_act2_bed_suno.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 2 bed (quiet unease). Limit: act 2 only. Not for: other episodes.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-022": {
+   "id": "MUS-022",
+   "folder": "7_Music",
+   "name": "E02_Act3Bed_CuriousCircuitry",
+   "paths": [
+    "public/music/E02_act3_bed_suno.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 bed (delight). Limit: act 3 only. Not for: other episodes.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-023": {
+   "id": "MUS-023",
+   "folder": "7_Music",
+   "name": "E02_Act4Bed_RisingWarmPads",
+   "paths": [
+    "public/music/E02_act4_bed_suno.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 4 bed (triumph, the peak 'Not red. Green.'). Limit: act 4 only. Not for: other episodes.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-024": {
+   "id": "MUS-024",
+   "folder": "7_Music",
+   "name": "E02_Act5Bed_WarmFeltLight",
+   "paths": [
+    "public/music/E02_act5_bed_suno.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 5 bed (tenderness). Limit: act 5 only. Not for: other episodes.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-025": {
+   "id": "MUS-025",
+   "folder": "7_Music",
+   "name": "E02_Act6Bed_GlassyReverie",
+   "paths": [
+    "public/music/E02_act6_bed_suno.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 6 bed (vertigo and wonder). Limit: act 6 only. Not for: other episodes.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MUS-026": {
+   "id": "MUS-026",
+   "folder": "7_Music",
+   "name": "E02_Act7Bed_SoftAnalogPads",
+   "paths": [
+    "public/music/E02_act7_bed_suno.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 7 bed (intimacy, ending). Limit: act 7 only. Not for: other episodes.",
+   "maxBeats": null,
    "maxShare": null
   }
  }

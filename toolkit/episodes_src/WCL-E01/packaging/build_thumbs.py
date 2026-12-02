@@ -152,11 +152,7 @@ def build_A():
     d.text((LX, TY + 118), "pink", font=fw, fill=PINK_TXT, anchor="ra")
     d.text((RX, TY), "his", font=fw, fill=SKY, anchor="la")
     d.text((RX, TY + 118), "blue", font=fw, fill=SKY, anchor="la")
-    # honesty label for the reconstruction (small, under the blue word)
-    fs = font("jetbrains-mono-latin-500-normal", 17)
-    d.text((RX + 4, TY + 270), "AS DALTON", font=fs, fill=(190, 205, 222))
-    d.text((RX + 4, TY + 292), "DESCRIBED IT,", font=fs, fill=(190, 205, 222))
-    d.text((RX + 4, TY + 314), "1798", font=fs, fill=(190, 205, 222))
+    # Sam, 2 Dec 2026: removed the "as Dalton described it, 1798" label
     series_marker(img)
     return img
 
