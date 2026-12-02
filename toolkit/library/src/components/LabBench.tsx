@@ -28,7 +28,10 @@ export type BenchGlass = {
   to?: "left" | "right";
   tint?: readonly [number, number, number]; // transmission 0..1; omit for clear
   magnify?: number; // 1.00-1.10, default 1.06
-  label?: { text: string; atSec: number; strikeSec?: number; sub?: string };
+  label?: { text: string; atSec: number; strikeSec?: number; sub?: string; at?: XY; inkStrike?: boolean }; // inkStrike: the strike in ink, not the accent (STYLE_GUIDE)
+  // a thin coloured fluid in the dish (WCL-E02 act 1 Gate 2): the tint at `fluid` strength (about 0.6) with a meniscus
+  // line and a highlight, so the glass reads as a glass of tinted fluid, not as a dark plate
+  fluid?: number; // at: the label's top-left (default [150, 140]); two labels on screen at once need two places (WCL-E02 act 1 R)
 };
 export type LabBenchProps = {
   objects: BenchObject[];
@@ -37,7 +40,9 @@ export type LabBenchProps = {
   tag: string; // honesty tag, always shown: "RE-STAGED · DRAWN", "SIMULATED"
   tagAtSec?: number;
   wall?: "theme" | "ground";
-  style?: "plain" | "engraving"; // engraving: the bench drawn as a hand-coloured engraving (VIS-078 world): laid paper, ochre wash, hatched grain // ground: the wall is left open so the shot's art ground shows behind the bench
+  style?: "plain" | "engraving";
+  // engraved instruments laid on the bench (WCL-E02 act 1 O: the examination's tools): hatched watch-glasses, a scalpel, a case book
+  props?: { kind: "watchglass" | "scalpel" | "casebook"; at: XY; w: number; rot?: number }[]; // engraving: the bench drawn as a hand-coloured engraving (VIS-078 world): laid paper, ochre wash, hatched grain // ground: the wall is left open so the shot's art ground shows behind the bench
   startSec?: number;
 };
 
@@ -47,7 +52,7 @@ const H = 1080;
 
 const mix = (a: string, b: string, t: number) => `color-mix(in srgb, ${a} ${Math.round((1 - t) * 100)}%, ${b})`;
 
-export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], benchTop = 520, tag, tagAtSec = 0.6, wall = "theme", style = "plain" }) => {
+export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], benchTop = 520, tag, tagAtSec = 0.6, wall = "theme", style = "plain", props = [] }) => {
   useAssets(["VIS-077", "MOT-001", "TXT-020", ...(style === "engraving" ? ["TEX-005"] : [])]);
   if (objects.length > 3) throw new Error("LabBench: at most 3 objects in a shot (calm limit).");
   if (glasses.length > 2) throw new Error("LabBench: at most 2 glasses in a shot (calm limit).");
@@ -105,6 +110,7 @@ export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], bench
           return <path key={i} d={`M ${-100} ${y} C ${W * 0.3} ${y - 6}, ${W * 0.7} ${y + 6}, ${W + 100} ${y - 2}`} stroke={t.colors.ink} strokeOpacity={0.06} strokeWidth={2} fill="none" />;
         })}
       </svg>
+      {props.length ? <BenchProps props={props} under={!!under} /> : null}
       {objects.map((o, i) => (
         <BenchItem key={i} o={o} time={time} shadow={t.colors.ink} />
       ))}
@@ -135,7 +141,7 @@ export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], bench
               <AbsoluteFill style={{ transform: `scale(${m})`, transformOrigin: `${p.x}px ${p.y}px` }}>
                 <Scene under />
               </AbsoluteFill>
-              {tint ? <AbsoluteFill style={{ backgroundColor: tint, mixBlendMode: "multiply" }} /> : null}
+              {tint ? <AbsoluteFill style={{ backgroundColor: tint, mixBlendMode: "multiply", opacity: g.fluid ?? 1 }} /> : null}
             </AbsoluteFill>
             {/* the glass itself: rim, a thin edge, a highlight arc */}
             <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
@@ -147,6 +153,14 @@ export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], bench
                 </radialGradient>
               </defs>
               <ellipse cx={p.x} cy={p.y} rx={g.rx} ry={ry} fill={`url(#gl${i})`} />
+              {g.fluid && tint ? (
+                <>
+                  {/* the fluid's surface: a meniscus line just inside the rim, a little darker where it meets the glass */}
+                  <ellipse cx={p.x} cy={p.y + ry * 0.12} rx={g.rx * 0.86} ry={ry * 0.7} fill="none" stroke={tint} strokeOpacity={0.9} strokeWidth={4} />
+                  <ellipse cx={p.x} cy={p.y + ry * 0.12} rx={g.rx * 0.86} ry={ry * 0.7} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={1.5} transform={`translate(0 -3)`} />
+                </>
+              ) : null}
+              <ellipse cx={p.x} cy={p.y} rx={g.rx} ry={ry} fill="none" stroke={PIGMENTS.engraverInk} strokeOpacity={style === "engraving" ? 0.55 : 0} strokeWidth={2} />
               <ellipse cx={p.x} cy={p.y} rx={g.rx} ry={ry} fill="none" stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={3} />
               <ellipse cx={p.x} cy={p.y + 3} rx={g.rx - 4} ry={ry - 3} fill="none" stroke={t.colors.ink} strokeOpacity={0.25} strokeWidth={2} />
               <path d={`M ${p.x - g.rx * 0.72} ${p.y - ry * 0.35} A ${g.rx * 0.8} ${ry * 0.75} 0 0 1 ${p.x - g.rx * 0.05} ${p.y - ry * 0.82}`} stroke="#FFFFFF" strokeOpacity={0.75} strokeWidth={6} strokeLinecap="round" fill="none" />
@@ -158,6 +172,48 @@ export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], bench
       })}
       <HonestyTag text={tag} atSec={tagAtSec} time={time} t={t} />
     </AbsoluteFill>
+  );
+};
+
+const BenchProps: React.FC<{ props: NonNullable<LabBenchProps["props"]>; under: boolean }> = ({ props, under }) => {
+  const ink = PIGMENTS.engraverInk;
+  const id = `bp${under ? "u" : ""}`;
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <defs><HatchDefs prefix={id} angle={-30} color={ink} /></defs>
+      {props.map((p, i) => {
+        const [x, y] = p.at;
+        const w = p.w;
+        const tr = `rotate(${p.rot ?? 0} ${x} ${y})`;
+        if (p.kind === "watchglass")
+          return (
+            <g key={i} transform={tr}>
+              <ellipse cx={x + 10} cy={y + w * 0.16} rx={w / 2} ry={w * 0.1} fill={ink} opacity={0.18} />
+              <ellipse cx={x} cy={y} rx={w / 2} ry={w * 0.2} fill={PIGMENTS.cyanWhite} opacity={0.75} />
+              <path d={`M ${x - w / 2} ${y} Q ${x} ${y + w * 0.32} ${x + w / 2} ${y}`} fill={hatch(0.18, id)} stroke={ink} strokeWidth={2} />
+              <ellipse cx={x} cy={y} rx={w / 2} ry={w * 0.2} fill="none" stroke={ink} strokeWidth={2.6} />
+              <path d={`M ${x - w * 0.3} ${y - w * 0.08} A ${w * 0.35} ${w * 0.12} 0 0 1 ${x + w * 0.05} ${y - w * 0.16}`} fill="none" stroke="#FFFFFF" strokeWidth={3} strokeOpacity={0.9} />
+            </g>
+          );
+        if (p.kind === "scalpel")
+          return (
+            <g key={i} transform={tr}>
+              <path d={`M ${x - w / 2} ${y + 4} L ${x + w * 0.1} ${y + 4} L ${x + w * 0.1} ${y - 6} L ${x - w / 2} ${y - 4} Z`} fill={PIGMENTS.ochre} opacity={0.9} />
+              <path d={`M ${x - w / 2} ${y + 4} L ${x + w * 0.1} ${y + 4} L ${x + w * 0.1} ${y - 6} L ${x - w / 2} ${y - 4} Z`} fill={hatch(0.45, id)} stroke={ink} strokeWidth={1.8} />
+              <path d={`M ${x + w * 0.1} ${y + 4} L ${x + w / 2} ${y + 2} Q ${x + w * 0.42} ${y - 12} ${x + w * 0.1} ${y - 6} Z`} fill={PIGMENTS.cyanWhite} stroke={ink} strokeWidth={1.8} />
+              <ellipse cx={x} cy={y + 10} rx={w / 2} ry={4} fill={ink} opacity={0.15} />
+            </g>
+          );
+        return (
+          <g key={i} transform={tr}>
+            <path d={`M ${x - w / 2} ${y - w * 0.18} L ${x + w / 2} ${y - w * 0.18} L ${x + w / 2 + 20} ${y + w * 0.18} L ${x - w / 2 + 20} ${y + w * 0.18} Z`} fill={PIGMENTS.sepia} opacity={0.85} />
+            <path d={`M ${x - w / 2} ${y - w * 0.18} L ${x + w / 2} ${y - w * 0.18} L ${x + w / 2 + 20} ${y + w * 0.18} L ${x - w / 2 + 20} ${y + w * 0.18} Z`} fill={hatch(0.3, id)} stroke={ink} strokeWidth={2.2} />
+            <path d={`M ${x - w / 2 + 20} ${y + w * 0.18} L ${x + w / 2 + 20} ${y + w * 0.18} L ${x + w / 2 + 20} ${y + w * 0.18 + 14} L ${x - w / 2 + 20} ${y + w * 0.18 + 14} Z`} fill={PIGMENTS.laidPaper} stroke={ink} strokeWidth={1.6} />
+            <rect x={x - w * 0.18} y={y - w * 0.07} width={w * 0.36} height={w * 0.12} fill={PIGMENTS.laidPaper} stroke={ink} strokeWidth={1.2} />
+          </g>
+        );
+      })}
+    </svg>
   );
 };
 
@@ -186,12 +242,12 @@ const GlassLabel: React.FC<{ g: BenchGlass; time: number; t: T }> = ({ g, time, 
   const sp = l.strikeSec === undefined ? 0 : interpolate(time, [l.strikeSec, l.strikeSec + 0.45], [0, 1], { ...clamp, easing: SLOW_OUT });
   const grey = l.strikeSec === undefined ? 0 : interpolate(time, [l.strikeSec + 0.45, l.strikeSec + 0.85], [0, 1], clamp);
   return (
-    <div style={{ position: "absolute", left: 150, top: 140, clipPath: `inset(-20px ${100 - wipe * 100}% -20px -20px)` }}>
+    <div style={{ position: "absolute", left: l.at?.[0] ?? 150, top: l.at?.[1] ?? 140, clipPath: `inset(-20px ${100 - wipe * 100}% -20px -20px)` }}>
       <div style={{ background: t.colors.chip, padding: "16px 26px", borderRadius: 6, display: "inline-block", position: "relative" }}>
         <span style={{ fontFamily: t.fonts.headline, fontWeight: t.fonts.headlineWeight, letterSpacing: t.fonts.headlineTracking, fontSize: 54, color: grey > 0 ? mix(t.colors.ink, t.colors.secondary, grey) : t.colors.ink, lineHeight: 1.05 }}>{l.text}</span>
         {sp > 0 ? (
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", left: 14, right: 14, top: 0, width: "calc(100% - 28px)", height: "100%", overflow: "visible", clipPath: `inset(0 ${100 - sp * 100}% 0 0)` }}>
-            <path d="M -3 58 C 18 54, 30 60, 48 52 S 80 50, 103 44" fill="none" stroke={t.colors.accent} strokeWidth={7} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+            <path d="M -3 58 C 18 54, 30 60, 48 52 S 80 50, 103 44" fill="none" stroke={l.inkStrike ? t.colors.ink : t.colors.accent} strokeWidth={7} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           </svg>
         ) : null}
       </div>

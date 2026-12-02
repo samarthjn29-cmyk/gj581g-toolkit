@@ -17,7 +17,14 @@ export type StudyOptions = {
     strikeSec?: number; // a red-ink strike along one label
     strikeBook?: number; // which (default the last)
     toppleSec?: number; // the books topple left to right
+    // WCL-E02 act 1 Gate 2 (Director/Designer): only one book (strikeBook, default the last) carries the full label; the
+    // others are period-plain (gilt bands, volume numerals I-VI), and small slips with the same words pop in at their tops
+    front?: boolean;
+    slipSec?: number;
   };
+  // an inkpot, a quill and a candlestick on the shelf's free right end (the reading room where the guess was repeated);
+  // with props the last book falls against the inkpot instead of lying flat
+  props?: boolean | "inkpot";
   night?: boolean; // the study at night: an indigo glaze over the plate
   lightBand?: { fromSec: number; toSec: number }; // one band of window light crosses left to right (night)
   fragments?: boolean | { atSec: number }; // the fragments card on the shelf
@@ -71,10 +78,10 @@ const BOOK_XR = (() => {
     return r;
   });
 })();
-const TOPPLED = (() => {
+const toppledFor = (last: number) => {
   const n = BOOKS.length;
   const ang = new Array<number>(n).fill(0);
-  ang[n - 1] = 90;
+  ang[n - 1] = last;
   for (let i = n - 2; i >= 0; i--) {
     const next = bookPoly(BOOK_XR[i + 1], BOOKS[i + 1].w, BOOKS[i + 1].h, ang[i + 1]);
     let a = 0;
@@ -82,7 +89,10 @@ const TOPPLED = (() => {
     ang[i] = a;
   }
   return ang;
-})();
+};
+const TOPPLED = toppledFor(90);
+const TOPPLED_ON_INKPOT = toppledFor(43); // the last book's face rests on the inkpot's top corner [1515, 415]
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
 
 export const StudyArt: React.FC<{ o: StudyOptions }> = ({ o }) => {
   const h = useHatch();
@@ -94,14 +104,19 @@ export const StudyArt: React.FC<{ o: StudyOptions }> = ({ o }) => {
   if (ctx.washes?.framedVitreous) framedWashes.framedVitreous = { color: "prussian", opacity: 0.8, ...ctx.washes.framedVitreous };
   const books = BOOKS.map((bk, i) => ({ ...bk, x: BOOK_XR[i] - bk.w, i }));
   const strikeI = b.strikeBook ?? books.length - 1;
+  const TOP = o.props ? TOPPLED_ON_INKPOT : TOPPLED;
+  let plainN = 0;
   const frag = o.fragments === true ? 1 : o.fragments ? ramp(time, o.fragments.atSec, 0.8) : 0;
   const bookEl = (bk: (typeof books)[number]) => {
-    const label = b.labels?.[bk.i] ?? b.label;
+    const full = !b.front || bk.i === strikeI;
+    const label = full ? b.labels?.[bk.i] ?? b.label : undefined;
+    const numeral = !full ? ROMAN[plainN++] : undefined;
     const lp = b.labelSec === undefined ? lines : ramp(time, b.labelSec + bk.i * 0.18, 0.5);
     const top = SHELF_Y - bk.h;
     // each falls as the one before reaches it; the fall speeds up (no bounce)
     const fall = b.toppleSec === undefined ? 0 : ramp(time, b.toppleSec + bk.i * 0.13, 0.6, Easing.in(Easing.quad));
-    const ang = TOPPLED[bk.i] * fall;
+    const ang = TOP[bk.i] * fall;
+    const slip = b.front && !full && b.slipSec !== undefined ? ramp(time, b.slipSec + bk.i * 0.15, 0.35) : 0;
     const lx = bk.x + bk.w / 2;
     const ly0 = top + 36;
     const ly1 = SHELF_Y - 36;
@@ -140,7 +155,26 @@ export const StudyArt: React.FC<{ o: StudyOptions }> = ({ o }) => {
           </g>
         ) : null}
         {strike > 0 ? (
-          <path d={`M ${lx - 3} ${ly0 - 10} C ${lx + 6} ${ly0 + 80}, ${lx - 7} ${(ly0 + ly1) / 2}, ${lx + 2} ${ly1 + 10}`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - strike} fill="none" stroke={P.vermilion} strokeWidth={7} strokeLinecap="round" opacity={0.92} />
+          <path d={`M ${lx - 3} ${ly0 - 10} C ${lx + 6} ${ly0 + 80}, ${lx - 7} ${(ly0 + ly1) / 2}, ${lx + 2} ${ly1 + 10}`} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - strike} fill="none" stroke={P.vermilion} strokeWidth={6} strokeLinecap="round" opacity={0.95} />
+        ) : null}
+        {numeral ? (
+          <g>
+            {/* period-plain spine: two gilt bands and a volume numeral */}
+            {[top + 60, top + 72, SHELF_Y - 72, SHELF_Y - 60].map((y, k) => (
+              <line key={k} x1={bk.x + 6} y1={y} x2={bk.x + bk.w - 6} y2={y} stroke={P.amber} strokeWidth={k % 2 ? 1.4 : 3} opacity={0.95} />
+            ))}
+            <text x={lx} y={top + bk.h / 2 + 12} textAnchor="middle" fontFamily={serif} fontWeight={600} fontSize={30} fill={P.amber} stroke={P.engraverInk} strokeWidth={0.6}>
+              {numeral}
+            </text>
+          </g>
+        ) : null}
+        {slip > 0 && b.label ? (
+          <g opacity={slip} transform={`translate(0 ${(1 - slip) * 30})`}>
+            <rect x={lx - 13} y={top - 68} width={26} height={84} fill={P.laidPaper} stroke={P.engraverInk} strokeWidth={1.2} />
+            <text x={0} y={0} transform={`translate(${lx - 5} ${top - 63}) rotate(90)`} fontFamily={serif} fontWeight={600} fontSize={11} textLength={74} lengthAdjust="spacingAndGlyphs" fill={P.engraverInk}>
+              {b.label}
+            </text>
+          </g>
         ) : null}
       </g>
     );
@@ -205,6 +239,7 @@ export const StudyArt: React.FC<{ o: StudyOptions }> = ({ o }) => {
         <path key={bx} d={`M ${bx - 14} ${SHELF_Y + 26} h 28 v 18 q -6 40 -28 60 Z`} fill={h(0.6)} stroke={P.engraverInk} strokeWidth={2} />
       ))}
       <rect x={880} y={SHELF_Y + 26} width={860} height={30} fill={h(0.3)} opacity={0.5} />
+      {o.props ? <ShelfProps full={o.props === true} /> : null}
       {books.map(bookEl)}
       {frag > 0 ? (
         <g opacity={frag} transform={`translate(0 ${(1 - frag) * -20})`}>
@@ -213,6 +248,37 @@ export const StudyArt: React.FC<{ o: StudyOptions }> = ({ o }) => {
         </g>
       ) : null}
     </>
+  );
+};
+
+/** an inkpot, a quill lying on the shelf, a candlestick: engraved, washed in ochre and sepia */
+const ShelfProps: React.FC<{ full: boolean }> = ({ full }) => {
+  const h = useHatch();
+  const y = SHELF_Y;
+  return (
+    <g>
+      {/* inkpot (its top corner holds the falling book) */}
+      <Wash part="inkpot" color="sepia" o={0.75} origin={[1540, 440]} reach={60}>
+        <path d={`M 1515 ${y} L 1515 ${y - 30} Q 1515 ${y - 45} 1528 ${y - 45} L 1552 ${y - 45} Q 1565 ${y - 45} 1565 ${y - 30} L 1565 ${y} Z`} />
+      </Wash>
+      <path d={`M 1515 ${y} L 1515 ${y - 30} Q 1515 ${y - 45} 1528 ${y - 45} L 1552 ${y - 45} Q 1565 ${y - 45} 1565 ${y - 30} L 1565 ${y} Z`} fill={h(0.45, "v")} stroke={P.engraverInk} strokeWidth={2.2} />
+      <rect x={1532} y={y - 54} width={16} height={10} fill={h(0.75)} stroke={P.engraverInk} strokeWidth={1.6} />
+      {full ? (
+        <>
+          {/* quill lying on the shelf */}
+          <path d={`M 1582 ${y - 4} C 1620 ${y - 14} 1660 ${y - 22} 1702 ${y - 20} C 1668 ${y - 10} 1624 ${y - 4} 1582 ${y - 4} Z`} fill={P.laidPaper} stroke={P.engraverInk} strokeWidth={1.6} />
+          <path d={`M 1600 ${y - 7} L 1700 ${y - 19}`} stroke={P.engraverInk} strokeWidth={1} />
+          {/* candlestick with a short candle */}
+          <Wash part="candlestick" color="amber" o={0.8} origin={[1720, 420]} reach={90}>
+            <path d={`M 1700 ${y} L 1740 ${y} L 1732 ${y - 10} L 1724 ${y - 12} L 1724 ${y - 70} L 1716 ${y - 70} L 1716 ${y - 12} L 1708 ${y - 10} Z`} />
+          </Wash>
+          <path d={`M 1700 ${y} L 1740 ${y} L 1732 ${y - 10} L 1724 ${y - 12} L 1724 ${y - 70} L 1716 ${y - 70} L 1716 ${y - 12} L 1708 ${y - 10} Z`} fill={h(0.3, "v")} stroke={P.engraverInk} strokeWidth={2} />
+          <rect x={1708} y={y - 76} width={24} height={8} fill={h(0.6)} stroke={P.engraverInk} strokeWidth={1.6} />
+          <rect x={1712} y={y - 140} width={16} height={64} fill={P.laidPaper} stroke={P.engraverInk} strokeWidth={1.6} />
+          <line x1={1720} y1={y - 140} x2={1720} y2={y - 148} stroke={P.engraverInk} strokeWidth={1.6} />
+        </>
+      ) : null}
+    </g>
   );
 };
 
@@ -238,7 +304,7 @@ export const NightGlaze: React.FC<{ o: StudyOptions; id: string; worldW: number;
   );
 };
 
-/** the watch-glass on a table (VIS-078 `glass`) */
+/** the watch-glass on a table (VIS-078 `glass`): rim thickness, a faint glass tint, a curved highlight and a caustic on the cloth */
 export const GlassArt: React.FC = () => {
   const h = useHatch();
   return (
@@ -251,9 +317,16 @@ export const GlassArt: React.FC = () => {
       </Wash>
       <path d="M 220 640 L 1700 640 L 1800 900 L 120 900 Z" fill={h(0.3)} />
       <ellipse cx={1000} cy={700} rx={380} ry={80} fill={h(0.75)} opacity={0.8} />
+      {/* the caustic: light gathered by the curved glass, bright on the cloth inside the shadow */}
+      <ellipse cx={990} cy={696} rx={170} ry={32} fill={P.laidPaper} opacity={0.85} />
+      <ellipse cx={990} cy={696} rx={90} ry={16} fill="#FFFFFF" opacity={0.7} />
       <ellipse cx={960} cy={560} rx={380} ry={160} fill="none" stroke={P.engraverInk} strokeWidth={4} />
+      <ellipse cx={960} cy={566} rx={368} ry={152} fill="none" stroke={P.engraverInk} strokeWidth={1.6} />
       <path d="M 580 560 Q 960 760 1340 560" fill="none" stroke={P.engraverInk} strokeWidth={3} />
+      <path d="M 596 568 Q 960 748 1324 568" fill="none" stroke={P.engraverInk} strokeWidth={1.2} opacity={0.7} />
       <path d="M 660 520 A 330 120 0 0 1 900 430" fill="none" stroke={P.engraverInk} strokeWidth={2} strokeDasharray="10 8" />
+      <path d="M 700 500 A 320 120 0 0 1 980 424" fill="none" stroke="#FFFFFF" strokeWidth={9} strokeLinecap="round" opacity={0.85} />
+      <path d="M 1180 640 A 300 110 0 0 0 1290 590" fill="none" stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" opacity={0.7} />
     </>
   );
 };

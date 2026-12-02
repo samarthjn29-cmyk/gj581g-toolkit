@@ -33,7 +33,7 @@ import { StudyArt, NightGlaze, GlassArt, STUDY_VIEWS, type StudyOptions } from "
 // Limit (register K): never a real person's likeness, never a real eye or specimen drawn as if it were the real one
 // (tag ILLUSTRATION); no gore: diagrams only.
 export type EngravingScene = "eye" | "glass" | "study" | "speck" | "geranium";
-export type EngravingView = "plate" | "speck" | "margin" | "wide" | "shelf";
+export type EngravingView = "plate" | "left" | "speck" | "margin" | "wide" | "shelf";
 /** a hinged flap cut in the plate (in plate px); what lies under it: paper, or the dried-fragments card */
 export type PlateFlap = { at: [number, number, number, number]; hinge?: Hinge; openSec: number; closeSec?: number; under?: "paper" | "fragments" };
 export type EngravingPlateProps = {
@@ -56,10 +56,14 @@ export type EngravingPlateProps = {
   geranium?: GeraniumOptions;
   study?: StudyOptions;
   children?: React.ReactNode; // the underside of flap 1 (speck), in place of speck.card
+  // faint engraved dates in the lower margin, joined by an arrow, shown even before the plate's lines are cut (a blank
+  // plate that already carries its span: WCL-E02 act 1 L1)
+  inscription?: { left: string; right: string; opacity?: number };
 };
 
 type View = { ox: number; oy: number; s: number };
-const PLATE_VIEWS: Record<string, View> = { plate: { ox: 0, oy: 0, s: 1 } };
+// "left": the plate slides to the left half (WCL-E02 act 1 P: the watch-glass plate makes room for the real watch)
+const PLATE_VIEWS: Record<string, View> = { plate: { ox: 0, oy: 0, s: 1 }, left: { ox: 440, oy: 0, s: 1 } };
 const viewsFor = (scene: EngravingScene): Record<string, View> => (scene === "speck" ? SPECK_VIEWS : scene === "study" ? STUDY_VIEWS : PLATE_VIEWS);
 const EYE_FLAP: [number, number, number, number] = [830, 400, 300, 290];
 const CAPTIONS: Partial<Record<EngravingScene, string>> = { eye: "THE EYE IN SECTION, DRAWN SIMPLY", glass: "A WATCH-GLASS" };
@@ -125,6 +129,15 @@ export const EngravingPlate: React.FC<EngravingPlateProps> = (props) => {
           <rect key={i} x={x} y={y} width={w} height={h} fill="none" stroke={P.engraverInk} strokeWidth={1.1} opacity={0.55} />
         ))}
       </g>
+      {props.inscription ? (
+        <g opacity={props.inscription.opacity ?? 0.45}>
+          <text x={330} y={930} textAnchor="middle" fontFamily={theme.fonts.serif} fontWeight={600} fontSize={60} fill={P.engraverInk}>{props.inscription.left}</text>
+          <text x={1590} y={930} textAnchor="middle" fontFamily={theme.fonts.serif} fontWeight={600} fontSize={60} fill={P.engraverInk}>{props.inscription.right}</text>
+          <line x1={470} y1={910} x2={1440} y2={910} stroke={P.engraverInk} strokeWidth={2.2} />
+          <line x1={470} y1={896} x2={470} y2={924} stroke={P.engraverInk} strokeWidth={2.2} />
+          <path d="M 1424 901 L 1440 910 L 1424 919" fill="none" stroke={P.engraverInk} strokeWidth={2.2} />
+        </g>
+      ) : null}
       {capText ? (
         <text x={world.w / 2} y={world.h - 128} textAnchor="middle" fontFamily={theme.fonts.serif} fontSize={30} letterSpacing="0.16em" fill={P.engraverInk} opacity={lines}>
           {capText}

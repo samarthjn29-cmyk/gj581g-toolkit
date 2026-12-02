@@ -15,6 +15,11 @@ export type GeraniumOptions = {
   daySec?: number; // the under-plate's wash bleeds in (default: as the flap opens)
   candleSec?: number; // the candle wash comes over; the petals turn to candleColour
   candleColour?: WashColour; // default PIGMENTS.scarletLake
+  // WCL-E02 act 1 Gate 2 (Director/Designer): an engraved candlestick at the lower left, lit on candleSec (the wash's
+  // source on screen); dayHold: in candle state the under-plate keeps its day colour at this strength (0.7) instead of
+  // turning with the candle, so the day record stays readable
+  candlestick?: readonly [number, number];
+  dayHold?: number;
 };
 
 const HEAD: [number, number] = [700, 380];
@@ -235,6 +240,7 @@ export const GeraniumArt: React.FC<{ o: GeraniumOptions }> = ({ o }) => {
           <path d={leafOutline(L)} fill="none" stroke={P.engraverInk} strokeWidth={2.4} strokeLinejoin="round" />
         </g>
       ))}
+      {o.candlestick ? <Candlestick at={o.candlestick} o={o} /> : null}
       <GeraniumHead petal={petal} part="petals" />
       <Wash part="centres" color="amber" o={0.9} origin={HEAD} reach={200}>
         {FLORETS.map((f, i) => (
@@ -247,19 +253,47 @@ export const GeraniumArt: React.FC<{ o: GeraniumOptions }> = ({ o }) => {
   );
 };
 
+/** an engraved brass candlestick; the flame is lit on candleSec */
+export const Candlestick: React.FC<{ at: readonly [number, number]; o: GeraniumOptions }> = ({ at, o }) => {
+  const h = useHatch();
+  const { time } = usePlate();
+  const lit = o.candleSec === undefined ? 0 : ramp(time, o.candleSec - 0.3, 0.5);
+  const [x, y] = at; // the base's centre
+  const stick = `M ${x - 70} ${y} L ${x + 70} ${y} L ${x + 56} ${y - 16} L ${x + 18} ${y - 24} L ${x + 12} ${y - 130} L ${x + 30} ${y - 140} L ${x - 30} ${y - 140} L ${x - 12} ${y - 130} L ${x - 18} ${y - 24} L ${x - 56} ${y - 16} Z`;
+  return (
+    <g>
+      <ellipse cx={x + 30} cy={y + 6} rx={90} ry={12} fill={h(0.45)} opacity={0.6} />
+      <Wash part="candlestick" color="amber" o={0.85} origin={[x, y - 60]} reach={160}>
+        <path d={stick} />
+      </Wash>
+      <path d={stick} fill={h(0.3, "v")} stroke={P.engraverInk} strokeWidth={2.4} />
+      <rect x={x - 14} y={y - 250} width={28} height={110} fill={P.laidPaper} stroke={P.engraverInk} strokeWidth={2} />
+      <line x1={x} y1={y - 250} x2={x} y2={y - 262} stroke={P.engraverInk} strokeWidth={2} />
+      {lit > 0 ? (
+        <g opacity={lit}>
+          <circle cx={x} cy={y - 285} r={60} fill={P.amber} opacity={0.25} />
+          <path d={`M ${x} ${y - 318} C ${x + 14} ${y - 296}, ${x + 12} ${y - 270}, ${x} ${y - 262} C ${x - 12} ${y - 270}, ${x - 14} ${y - 296}, ${x} ${y - 318} Z`} fill={P.amber} stroke={P.engraverInk} strokeWidth={1.6} />
+          <path d={`M ${x} ${y - 296} C ${x + 5} ${y - 284}, ${x + 4} ${y - 272}, ${x} ${y - 268} C ${x - 4} ${y - 272}, ${x - 5} ${y - 284}, ${x} ${y - 296} Z`} fill={P.laidPaper} />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+
 /** the under-plate in the opening: the head again, washed in the reported colour (it turns with the candle too) */
 export const GeraniumUnder: React.FC<{ o: GeraniumOptions; worldW: number; worldH: number }> = ({ o, worldW, worldH }) => {
   const { time } = usePlate();
   const [x, y] = GERANIUM_FLAP;
   const day = ramp(time, o.daySec ?? (o.flapSec ?? 0) + 0.3, 1.1);
   const candle = o.candleSec === undefined ? 0 : ramp(time, o.candleSec, 1.4);
-  const colour = mixHex(colourOf(o.dayColour ?? "cerulean"), colourOf(o.candleColour ?? "scarletLake"), candle);
+  const colour = o.dayHold !== undefined ? colourOf(o.dayColour ?? "cerulean") : mixHex(colourOf(o.dayColour ?? "cerulean"), colourOf(o.candleColour ?? "scarletLake"), candle);
+  const level = o.dayHold !== undefined ? day * (1 - (1 - o.dayHold) * candle) : day;
   return (
     <svg width={worldW} height={worldH} style={{ position: "absolute", left: -x - 2, top: -y - 2 }}>
       <rect x={0} y={0} width={worldW} height={worldH} fill={P.laidPaper} />
       <path d={STALK} fill="none" stroke={P.engraverInk} strokeWidth={11} />
       <path d={STALK} fill="none" stroke={P.laidPaper} strokeWidth={6.5} />
-      <GeraniumHead petal={colour} part="underPetals" level={day} o={0.95} />
+      <GeraniumHead petal={colour} part="underPetals" level={level} o={0.95} />
     </svg>
   );
 };

@@ -29,6 +29,7 @@ export type KineticLineProps = {
   ink?: boolean; // TXT-016 InkPress on the serif lines (period headline cards)
   backdrop?: { srcId: string; imgSize: readonly [number, number]; crop?: Rect; layout: "full" | "card-right"; dim?: number };
   align?: "centre" | "left";
+  place?: { x: number; y: number; w: number; size?: number }; // a block at a set place (WCL-E02 act 1 U1: the question beside the art, not over it)
   tag?: DatelineTagProps;
   notebook?: NotebookSpec; // TEX-005 hatched notebook on the right (illustrative), lines on the left
   startSec?: number;
@@ -66,7 +67,7 @@ const Backdrop: React.FC<{ b: NonNullable<KineticLineProps["backdrop"]> }> = ({ 
   );
 };
 
-export const KineticLine: React.FC<KineticLineProps> = ({ lines, backdrop, align = "centre", tag, ink, notebook, startSec = 0 }) => {
+export const KineticLine: React.FC<KineticLineProps> = ({ lines, backdrop, align = "centre", tag, ink, notebook, startSec = 0, place }) => {
   useAssets([
     "VIS-020",
     "MOT-002",
@@ -81,7 +82,9 @@ export const KineticLine: React.FC<KineticLineProps> = ({ lines, backdrop, align
   const { fps } = useVideoConfig();
   const beside = backdrop?.layout === "card-right" || !!notebook;
   const left = align === "left" || beside;
-  const boxStyle: React.CSSProperties = beside
+  const boxStyle: React.CSSProperties = place
+    ? { position: "absolute", left: place.x, top: place.y, width: place.w }
+    : beside
     ? { position: "absolute", left: t.safe.x, top: 330, width: 1920 - t.safe.x * 2 - 600 - 120 }
     : { position: "absolute", left: left ? t.safe.x : 160, right: left ? undefined : 160, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: left ? "flex-start" : "center", textAlign: left ? "left" : "center" };
   return (
@@ -102,7 +105,7 @@ export const KineticLine: React.FC<KineticLineProps> = ({ lines, backdrop, align
                 fontFamily: mono ? t.fonts.mono : t.fonts.headline,
                 fontWeight: mono ? 500 : t.fonts.headlineWeight,
                 letterSpacing: mono ? 3 : t.fonts.headlineTracking,
-                fontSize: mono ? 32 : 96,
+                fontSize: mono ? 32 : place?.size ?? 96,
                 lineHeight: mono ? 1.4 : 1.05,
                 color: backdrop ? (mono ? "#D8CFC2" : "#FFF8EC") : mono ? t.colors.secondary : t.colors.ink,
                 marginTop: mono ? 30 : 0,

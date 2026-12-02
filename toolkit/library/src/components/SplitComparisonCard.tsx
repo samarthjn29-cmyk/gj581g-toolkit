@@ -5,12 +5,16 @@ import { useTheme } from "../themes";
 import { exit, lock, reveal, rise, sec, SLOW_OUT } from "../motion";
 import { cropToBox, type Rect } from "../layers/CropImage";
 import { VectorTraceConnector } from "../layers/VectorTraceConnector";
+import { EngravingPlate, type EngravingPlateProps } from "./EngravingPlate";
 
 // VIS-008 SplitComparisonCard: two to four real pictures side by side as equal panels, each with its label; on its
 // word each panel takes a SAME (or other) stamp that locks on (MOT-003). The panels can dim back so names come
 // forward, and an optional MOT-005 thread joins two names. A line of type sits above the panels.
 export type ComparisonPanel = {
-  srcId: string;
+  srcId: string; // a registered source; for a drawn plate panel, "VIS-078"
+  // WCL-E02 act 1 Gate 2 (2 Dec 2026): a panel may hold one of our own drawn plates (VIS-078 EngravingPlate, e.g. the
+  // watch-glass beside the speck) instead of a source picture; it is drawn at 1920 x 1080 and covers the panel
+  plate?: EngravingPlateProps;
   file?: string;
   kind: "image" | "video";
   size: readonly [number, number];
@@ -35,16 +39,28 @@ export type SplitComparisonCardProps = {
   startSec?: number;
 };
 
-const Panel: React.FC<{ p: ComparisonPanel; x: number; w: number; h: number; top: number; dim: number }> = ({ p, x, w, h, top, dim }) => {
-  const t = useTheme();
+const PlatePic: React.FC<{ plate: EngravingPlateProps; w: number; h: number }> = ({ plate, w, h }) => {
+  const s = Math.max(w / 1920, h / 1080);
+  return (
+    <div style={{ position: "absolute", left: (w - 1920 * s) / 2, top: (h - 1080 * s) / 2, width: 1920, height: 1080, transform: `scale(${s})`, transformOrigin: "0 0" }}>
+      <EngravingPlate {...plate} />
+    </div>
+  );
+};
+
+const Panel: React.FC<{ p: ComparisonPanel; x: number; w: number; h: number; top: number; dim: number }> = (props) => {
+  const { p, w, h } = props;
+  if (p.plate) return <PanelFrame {...props} pic={<PlatePic plate={p.plate} w={w} h={h} />} />;
+  return <SourcePanel {...props} />;
+};
+
+const SourcePanel: React.FC<{ p: ComparisonPanel; x: number; w: number; h: number; top: number; dim: number }> = (props) => {
+  const { p, w, h } = props;
   const src = useSourceFile(p.srcId, p.file);
   const msk = p.mask ? useSourceFile(p.srcId, p.mask) : undefined; // eslint-disable-line react-hooks/rules-of-hooks
   const rev = p.pingPong ? useSourceFile(p.srcId, p.pingPong.revFile) : undefined; // eslint-disable-line react-hooks/rules-of-hooks
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const a = reveal(frame, fps, p.atSec, 0.75);
-  const st = p.stamp ? lock(frame, fps, p.stamp.atSec) : 0;
-  const stOut = p.stamp?.untilSec !== undefined ? exit(frame, fps, p.stamp.untilSec, 0.35) : 1; // un-wipes before names arrive (act 2 v2 Gate 3)
   let pic: React.ReactNode;
   if (p.kind === "video") {
     const sc = Math.max(w / p.size[0], h / p.size[1]);
@@ -76,6 +92,16 @@ const Panel: React.FC<{ p: ComparisonPanel; x: number; w: number; h: number; top
       </>
     );
   }
+  return <PanelFrame {...props} pic={pic} />;
+};
+
+const PanelFrame: React.FC<{ p: ComparisonPanel; x: number; w: number; h: number; top: number; dim: number; pic: React.ReactNode }> = ({ p, x, w, h, top, dim, pic }) => {
+  const t = useTheme();
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const a = reveal(frame, fps, p.atSec, 0.75);
+  const st = p.stamp ? lock(frame, fps, p.stamp.atSec) : 0;
+  const stOut = p.stamp?.untilSec !== undefined ? exit(frame, fps, p.stamp.untilSec, 0.35) : 1;
   return (
     <div style={{ position: "absolute", left: x, top, width: w, ...rise(a, 30) }}>
       <div style={{ position: "relative", width: w, height: h, overflow: "hidden", borderRadius: 6, boxShadow: "0 30px 60px rgba(0,0,0,0.45)", filter: `brightness(${(1 - 0.55 * dim).toFixed(3)}) saturate(${(1 - 0.5 * dim).toFixed(3)})` }}>{pic}</div>
@@ -88,7 +114,7 @@ const Panel: React.FC<{ p: ComparisonPanel; x: number; w: number; h: number; top
 };
 
 export const SplitComparisonCard: React.FC<SplitComparisonCardProps> = ({ panels, lines = [], dimAtSec, names = [], thread, startSec = 0 }) => {
-  useAssets(["VIS-008", "MOT-002", "MOT-003", ...(thread ? ["MOT-005"] : [])]);
+  useAssets(["VIS-008", "MOT-002", "MOT-003", ...(thread ? ["MOT-005"] : []), ...(panels.some((p) => p.plate) ? ["VIS-078"] : [])]);
   const t = useTheme();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -113,7 +139,7 @@ export const SplitComparisonCard: React.FC<SplitComparisonCardProps> = ({ panels
         );
       })}
       {panels.map((p, i) => (
-        <Panel key={p.label} p={p} x={t.safe.x + i * (w + gap)} w={w} h={h} top={top} dim={dim} />
+        <Panel key={`${i}${p.label}`} p={p} x={t.safe.x + i * (w + gap)} w={w} h={h} top={top} dim={dim} />
       ))}
       {thread && names.length >= 2 ? <VectorTraceConnector id="names" spec={{ from: [nameXs[0] + 150, nameY], to: [nameXs[1] - 150, nameY], atSec: thread.atSec, drawSec: thread.drawSec ?? 1.0, tone: "ink", width: 4, bend: -0.12, endRing: false }} /> : null}
       {names.map((nm, i) => {

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, interpolateColors, useCurrentFrame, useVideoConfig } from "remotion";
 import { useTheme } from "../themes";
 import { useAssets } from "../registry";
 
@@ -10,21 +10,163 @@ import { useAssets } from "../registry";
 // Sizes are facts: every size on screen comes from the claims list and the fact-check (never estimated in the build).
 // Calm limits (register K): max 1 per act, 3 per episode, 6-12 s, at most 4 rungs on the ladder.
 
-export type Rung = { name: string; sizeUm: number; shape?: "circle" | "rod" | "hair" | "coin" };
+export type Rung = {
+  name: string;
+  sizeUm: number;
+  shape?: "circle" | "rod" | "hair" | "coin" | "speck" | "grain"; // speck: A's hatched speck (engraved blob); grain: an ivory grain (beside only)
+  // layout "beside" only (WCL-E02 act 1 Gate 2, 2 Dec 2026): the thing is set down at atSec; a rod is drawn lying
+  // flat, sizeUm long and widthUm wide (a grain of rice: 6.5 x 2.2 mm); at = its centre; the name sits above or below
+  atSec?: number;
+  widthUm?: number;
+  at?: readonly [number, number];
+  nameAt?: "above" | "below";
+};
 export type ScaleCompareProps = {
   ladder: Rung[]; // from the known thing down to the subject; the last rung is the subject
   stepSec?: number; // time on each rung (default 2.2)
   subjectColor?: string;
   caption?: string;
   startSec?: number;
+  // "nest" (default): the zoom steps down the ladder, the smaller thing inside the bigger one. "beside": one fixed
+  // scale (pxPerMm), the things side by side, each set down on its word: for a pair whose sizes differ by less than
+  // about 20x (the speck beside a grain of rice), where the zoom would lose the known thing off the frame.
+  layout?: "nest" | "beside";
+  pxPerMm?: number; // beside: the drawing's scale (default 130 px a millimetre)
+  subjectTo?: { color: string; atSec: number }; // beside: the subject takes a new colour on its word (0.6 s)
+  tag?: string; // default "TO SCALE · ILLUSTRATION" (fact-check: TO SCALE only when the sizes are drawn true)
+  names?: boolean; // beside: the mono name tags (default on; off when the episode layer sets the spoken words on chips)
+  ruler?: { y: number; x0: number; mm: number }; // beside: an engraved millimetre ruler at the drawing's scale
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const fmt = (um: number) => (um >= 1000 ? `${+(um / 1000).toFixed(um >= 10000 ? 0 : 1)} mm` : um >= 1 ? `${+um.toFixed(um >= 10 ? 0 : 1)} µm` : `${Math.round(um * 1000)} nm`);
 
-export const ScaleCompare: React.FC<ScaleCompareProps> = ({ ladder, stepSec = 2.2, subjectColor, caption, startSec = 0 }) => {
+export const ScaleCompare: React.FC<ScaleCompareProps> = (props) => {
   useAssets(["VIS-076"]);
-  if (ladder.length < 2 || ladder.length > 4) throw new Error("ScaleCompare: 2-4 rungs (calm limit).");
+  if (props.ladder.length < 2 || props.ladder.length > 4) throw new Error("ScaleCompare: 2-4 rungs (calm limit).");
+  return props.layout === "beside" ? <Beside {...props} /> : <Nest {...props} />;
+};
+
+const SPECK_D = (() => {
+  // A's speck outline (same seed as VIS-079's), unit radius
+  let a = 77 >>> 0;
+  const R = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const n = 9, jag = 0.38;
+  const pts: [number, number][] = [];
+  for (let i = 0; i < n; i++) { const an = (i / n) * Math.PI * 2 + R() * 0.3; const rr = 1 - jag / 2 + R() * jag; pts.push([rr * Math.cos(an), rr * Math.sin(an) * 0.82]); }
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    if (i === 0) d += `M ${p1[0]} ${p1[1]} `;
+    d += `C ${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]} `;
+  }
+  return d + "Z";
+})();
+
+// the speck outline placed and scaled in frame px (a scaled group would scale the hatch pattern too)
+const speckAt = (cx: number, cy: number, r: number) => {
+  let k = 0;
+  return SPECK_D.replace(/-?\d+(\.\d+)?(e-?\d+)?/g, (n) => (k++ % 2 === 0 ? (cx + Number(n) * r).toFixed(1) : (cy + Number(n) * r).toFixed(1)));
+};
+
+const Beside: React.FC<ScaleCompareProps> = ({ ladder, subjectColor, caption, subjectTo, pxPerMm = 130, tag = "TO SCALE · ILLUSTRATION", names = true, ruler }) => {
+  const t = useTheme();
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const time = frame / fps;
+  const ink = t.colors.ink;
+  const k = pxPerMm / 1000; // px per um
+  const n = ladder.length;
+  const subj0 = subjectColor ?? t.colors.accent;
+  const sp = subjectTo ? interpolate(time, [subjectTo.atSec, subjectTo.atSec + 0.6], [0, 1], clamp) : 0;
+  const subj = sp > 0 ? interpolateColors(sp, [0, 1], [subj0, subjectTo!.color]) : subj0;
+  const barUm = 1000;
+  return (
+    <AbsoluteFill>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <pattern id="scHatch" width={7} height={7} patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+            <line x1={0} y1={0} x2={0} y2={7} stroke="#24180F" strokeWidth={1.6} strokeOpacity={0.55} />
+          </pattern>
+        </defs>
+        {ruler ? (
+          <g>
+            <rect x={ruler.x0 - 20} y={ruler.y - 10} width={ruler.mm * pxPerMm + 40} height={64} rx={4} fill="#EFE3C8" opacity={0.92} />
+            <rect x={ruler.x0 - 20} y={ruler.y - 10} width={ruler.mm * pxPerMm + 40} height={64} rx={4} fill="url(#scHatch)" opacity={0.25} />
+            <rect x={ruler.x0 - 20} y={ruler.y - 10} width={ruler.mm * pxPerMm + 40} height={64} rx={4} fill="none" stroke="#24180F" strokeWidth={2.4} />
+            {Array.from({ length: ruler.mm * 2 + 1 }, (_, k) => (
+              <line key={k} x1={ruler.x0 + (k * pxPerMm) / 2} y1={ruler.y - 10} x2={ruler.x0 + (k * pxPerMm) / 2} y2={ruler.y - 10 + (k % 2 ? 14 : 26)} stroke="#24180F" strokeWidth={k % 2 ? 1.4 : 2.2} />
+            ))}
+            {Array.from({ length: ruler.mm + 1 }, (_, k) => (
+              <text key={k} x={ruler.x0 + k * pxPerMm} y={ruler.y + 44} textAnchor="middle" fontFamily={t.fonts.serif} fontSize={20} fill="#24180F">{k}</text>
+            ))}
+            <text x={ruler.x0 + ruler.mm * pxPerMm + 12} y={ruler.y + 44} fontFamily={t.fonts.serif} fontSize={18} fill="#24180F" textAnchor="end" dx={0}> </text>
+          </g>
+        ) : null}
+        {ladder.map((r, i) => {
+          const p = interpolate(time, [r.atSec ?? -1, (r.atSec ?? -1) + 0.6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          if (p <= 0) return null;
+          const isSubj = i === n - 1;
+          const [cx, cy0] = r.at ?? [640 + i * 500, 540];
+          const cy = cy0 - (1 - p) * 24; // set down from just above
+          const L = r.sizeUm * k;
+          const Wd = (r.widthUm ?? r.sizeUm) * k;
+          const fill = isSubj ? subj : "none";
+          const sty = { opacity: p, filter: isSubj ? `drop-shadow(0 0 14px ${subj})` : undefined };
+          if (r.shape === "speck")
+            return (
+              <g key={i} style={{ opacity: p }}>
+                <path d={speckAt(cx, cy, L / 2)} fill={subj} style={{ filter: `drop-shadow(0 0 14px ${subj})` }} />
+                <path d={speckAt(cx, cy, L / 2)} fill="url(#scHatch)" />
+                <path d={speckAt(cx, cy, L / 2)} fill="none" stroke="#24180F" strokeWidth={3} />
+              </g>
+            );
+          if (r.shape === "grain")
+            return (
+              <g key={i} style={{ opacity: p }} transform={`rotate(-3 ${cx} ${cy})`}>
+                <ellipse cx={cx + 10} cy={cy + Wd / 2 + 6} rx={L / 2} ry={10} fill="#000000" opacity={0.35} style={{ filter: "blur(6px)" }} />
+                <rect x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} fill="#EFE3C8" />
+                <rect x={cx - L / 2} y={cy} width={L} height={Wd / 2} rx={Wd / 4} fill="url(#scHatch)" opacity={0.9} clipPath="url(#scGrain)" />
+                <clipPath id="scGrain"><rect x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} /></clipPath>
+                <path d={`M ${cx - L * 0.36} ${cy - Wd * 0.22} Q ${cx} ${cy - Wd * 0.34} ${cx + L * 0.36} ${cy - Wd * 0.22}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.7} strokeWidth={6} strokeLinecap="round" />
+                <rect x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} fill="none" stroke="#24180F" strokeWidth={3} />
+              </g>
+            );
+          return (r.shape ?? "circle") === "rod" ? (
+            <rect key={i} x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} fill={fill} fillOpacity={isSubj ? 0.85 : 0} stroke={ink} strokeWidth={4} style={sty} />
+          ) : (
+            <circle key={i} cx={cx} cy={cy} r={L / 2} fill={fill} fillOpacity={isSubj ? 0.9 : 0} stroke={ink} strokeWidth={4} style={sty} />
+          );
+        })}
+      </svg>
+      {(names ? ladder : []).map((r, i) => {
+        const p = interpolate(time, [(r.atSec ?? -1) + 0.2, (r.atSec ?? -1) + 0.8], [0, 1], clamp);
+        if (p <= 0) return null;
+        const [cx, cy] = r.at ?? [640 + i * 500, 540];
+        const half = ((r.shape === "rod" || r.shape === "grain" ? r.widthUm ?? r.sizeUm : r.sizeUm) * k) / 2;
+        const above = r.nameAt === "above";
+        return (
+          <div key={i} style={{ position: "absolute", left: cx, top: above ? cy - half - 40 : cy + half + 40, transform: `translate(-50%, ${above ? "-100%" : "0"})`, opacity: p, fontFamily: t.fonts.mono, fontSize: 28, letterSpacing: 3, color: ink, background: t.colors.chip, padding: "8px 14px", borderRadius: 4, whiteSpace: "nowrap" }}>
+            {r.name}
+          </div>
+        );
+      })}
+      {/* scale bar: 1 mm at the drawing's scale (the ruler, when drawn, does its job) */}
+      {ruler ? (
+        <div style={{ position: "absolute", left: ruler.x0 + ruler.mm * pxPerMm + 36, top: ruler.y + 8, fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 3, color: ink }}>mm</div>
+      ) : (
+        <>
+          <div style={{ position: "absolute", left: 150, top: 930, width: barUm * k, height: 6, background: ink }} />
+          <div style={{ position: "absolute", left: 150, top: 946, fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 3, color: ink }}>{fmt(barUm)}</div>
+        </>
+      )}
+      {caption ? <div style={{ position: "absolute", left: 150, top: 130, fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 5, color: t.colors.secondary }}>{caption}</div> : null}
+      <div style={{ position: "absolute", right: 110, bottom: 64, fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 4, color: t.colors.secondary }}>{tag}</div>
+    </AbsoluteFill>
+  );
+};
+
+const Nest: React.FC<ScaleCompareProps> = ({ ladder, stepSec = 2.2, subjectColor, caption, startSec = 0, tag = "TO SCALE · ILLUSTRATION" }) => {
   const t = useTheme();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -68,7 +210,7 @@ export const ScaleCompare: React.FC<ScaleCompareProps> = ({ ladder, stepSec = 2.
       <div style={{ position: "absolute", left: 150, top: 930, width: barPx, height: 6, background: ink }} />
       <div style={{ position: "absolute", left: 150, top: 946, fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 3, color: ink }}>{fmt(barUm)}</div>
       {caption ? <div style={{ position: "absolute", left: 150, top: 130, fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 5, color: t.colors.secondary }}>{caption}</div> : null}
-      <div style={{ position: "absolute", right: 110, bottom: 64, fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 4, color: t.colors.secondary }}>TO SCALE · ILLUSTRATION</div>
+      <div style={{ position: "absolute", right: 110, bottom: 64, fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 4, color: t.colors.secondary }}>{tag}</div>
     </AbsoluteFill>
   );
 };

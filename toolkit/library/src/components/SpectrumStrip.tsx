@@ -32,6 +32,10 @@ export type SpectrumStripProps = {
   titleCue?: { text: string; atSec: number; x: number; y: number; size?: number };
   rows?: SpectrumRow[];
   divisions?: SpectrumDivisions;
+  // WCL-E02 act 1 Gate 2 (Director/Designer): the spectrum drawn as an object in the act's engraving style: an engraved
+  // prism, a white beam fanning into a hand-coloured pigment strip (PIGMENTS, feathered ends, engraved ticks); on dimSec
+  // the red end drops to a third, and a saffron bracket lands on it at bracketSec
+  engraved?: { prismAt?: readonly [number, number]; dimSec?: number; dimTo?: number; bracketSec?: number };
   // transparent: no canvas of its own (drawn over another component's world, e.g. LayerStage's overlay plane)
 };
 export type TwoTrack = {
@@ -96,7 +100,72 @@ const TwoTracks: React.FC<{ tr: TwoTrack }> = ({ tr }) => {
   );
 };
 
-export const SpectrumStrip: React.FC<SpectrumStripProps> = ({ markers = [], title, caption, fromNm = 380, toNm = 700, startSec = 0, tracks, labels = [], ticks = true, feather = false, reverse = false, titleCue, rows, divisions }) => {
+const PIG_STRIP = ["#0A2F6E", "#1550A8", "#3E7FD0", "#7FB3E6", "#3E9A45", "#2F8F4E", "#E8A93A", "#D9892B", "#E5432B", "#C8352A"];
+const EngravedSpectrum: React.FC<{ e: NonNullable<SpectrumStripProps["engraved"]> }> = ({ e }) => {
+  const t = useTheme();
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const time = frame / fps;
+  const [px, py] = e.prismAt ?? [300, 470];
+  const x0 = 600, x1 = 1720, y0 = 415, h = 110;
+  const ink = "#24180F";
+  const dim = e.dimSec === undefined ? 0 : interpolate(time, [e.dimSec, e.dimSec + 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: SLOW_OUT });
+  const redA = 1 - (1 - (e.dimTo ?? 0.33)) * dim;
+  const br = e.bracketSec === undefined ? 0 : interpolate(time, [e.bracketSec, e.bracketSec + 0.5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: SLOW_OUT });
+  const mask = `linear-gradient(90deg, transparent 0%, #000 6%, #000 76%, rgba(0,0,0,${redA.toFixed(3)}) 86%, rgba(0,0,0,${(redA * 0.85).toFixed(3)}) 96%, transparent 100%)`;
+  const P = [[px - 110, py + 90], [px + 110, py + 90], [px, py - 110]] as const;
+  const exitX = px + 55, exitY = py - 10;
+  const nm = [400, 450, 500, 550, 600, 650, 700];
+  return (
+    <AbsoluteFill>
+      <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <pattern id="spHatch" width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+            <line x1={0} y1={0} x2={0} y2={6} stroke={ink} strokeWidth={1.3} strokeOpacity={0.6} />
+          </pattern>
+          <linearGradient id="spFan" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#FFFDF6" stopOpacity={0.95} />
+            <stop offset="1" stopColor="#FFFDF6" stopOpacity={0.15} />
+          </linearGradient>
+        </defs>
+        {/* the white beam in, the fan out to the strip */}
+        <polygon points={`120,${py - 24} ${px - 50},${py - 18} ${px - 46},${py + 2} 120,${py - 6}`} fill="#FFFDF6" opacity={0.9} />
+        <polygon points={`${exitX},${exitY - 10} ${x0 + 30},${y0} ${x0 + 30},${y0 + h} ${exitX},${exitY + 10}`} fill="url(#spFan)" />
+        {/* the engraved prism: laid paper, one shaded face hatched, ink outline */}
+        <polygon points={P.map((q) => q.join(",")).join(" ")} fill="#F4EAD5" />
+        <polygon points={`${P[1][0]},${P[1][1]} ${P[2][0]},${P[2][1]} ${px + 18},${py + 90}`} fill="url(#spHatch)" />
+        <polygon points={P.map((q) => q.join(",")).join(" ")} fill="none" stroke={ink} strokeWidth={3} strokeLinejoin="round" />
+        <ellipse cx={px + 14} cy={py + 98} rx={130} ry={10} fill={ink} opacity={0.18} />
+        {/* engraved ticks under the strip */}
+        {nm.map((n, i) => {
+          const x = x0 + 40 + ((n - 400) / 300) * (x1 - x0 - 80);
+          return (
+            <g key={n}>
+              <line x1={x} y1={y0 + h + 10} x2={x} y2={y0 + h + 30} stroke={ink} strokeWidth={2} />
+              {i < nm.length - 1 ? <line x1={x + (x1 - x0 - 80) / 12} y1={y0 + h + 10} x2={x + (x1 - x0 - 80) / 12} y2={y0 + h + 20} stroke={ink} strokeWidth={1.2} /> : null}
+            </g>
+          );
+        })}
+        <line x1={x0 + 40} y1={y0 + h + 10} x2={x1 - 40} y2={y0 + h + 10} stroke={ink} strokeWidth={1.6} />
+      </svg>
+      <div style={{ position: "absolute", left: x0, top: y0, width: x1 - x0, height: h, background: `linear-gradient(90deg, ${PIG_STRIP.join(", ")})`, WebkitMaskImage: mask, maskImage: mask }} />
+      {/* the paper shows through the wash, and a faint hatch lies over it, as on a hand-coloured plate */}
+      <div style={{ position: "absolute", left: x0, top: y0, width: x1 - x0, height: h, backgroundImage: "repeating-linear-gradient(125deg, rgba(36,24,15,0.10) 0 1.5px, transparent 1.5px 7px)", WebkitMaskImage: mask, maskImage: mask }} />
+      {nm.map((n) => (
+        <div key={n} style={{ position: "absolute", left: x0 + 40 + ((n - 400) / 300) * (x1 - x0 - 80) - 30, top: y0 + h + 34, width: 60, textAlign: "center", fontFamily: t.fonts.serif, fontSize: 20, color: ink }}>
+          {n}
+        </div>
+      ))}
+      {br > 0 ? (
+        <svg width={1920} height={1080} style={{ position: "absolute", inset: 0, opacity: br }}>
+          <path d={`M ${x1 - 250} ${y0 - 14 - 10 * (1 - br)} v -22 h 230 v 22`} fill="none" stroke={t.colors.accent} strokeWidth={6} strokeLinejoin="round" />
+        </svg>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+export const SpectrumStrip: React.FC<SpectrumStripProps> = ({ markers = [], title, caption, fromNm = 380, toNm = 700, startSec = 0, tracks, labels = [], ticks = true, feather = false, reverse = false, titleCue, rows, divisions, engraved }) => {
   useAssets(["VIS-014", "MOT-001", "MOT-002", "MOT-003"]);
   const t = useTheme();
   const frame = useCurrentFrame();
@@ -111,6 +180,15 @@ export const SpectrumStrip: React.FC<SpectrumStripProps> = ({ markers = [], titl
   const tickList: number[] = [];
   for (let nm = Math.ceil(fromNm / 50) * 50; nm <= toNm; nm += 50) tickList.push(nm);
 
+  if (engraved)
+    return (
+      <AbsoluteFill style={{ transform: `scale(${drift(frame, durationInFrames, 0.02)})` }}>
+        <EngravedSpectrum e={engraved} />
+        {labels.map((l) => (
+          <Label key={`${l.text}${l.atSec}`} spec={l} />
+        ))}
+      </AbsoluteFill>
+    );
   if (rows || divisions)
     return (
       <AbsoluteFill style={{ transform: `scale(${drift(frame, durationInFrames, 0.02)})` }}>

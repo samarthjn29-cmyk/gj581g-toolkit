@@ -13,7 +13,9 @@ import { P, Wash, Engraved, blobPath, clamp, ramp, inOut, useHatch, usePlate, ty
 export const SPECK_WORLD = { w: 3880, h: 1080 };
 export const SPECK_VIEWS = {
   speck: { ox: 0, oy: 0, s: 1 },
-  margin: { ox: 1960, oy: 0, s: 1 },
+  // 2040 (was 1960; WCL-E02 act 1 Gate 2 Director: the pan ends past the tweezers, so no stub at the left edge); the stack
+  // stands at screen ~1220 so the right third is not empty, and SHIFT keeps the card's text inside the 120 px safe area
+  margin: { ox: 2040, oy: 0, s: 1 },
   wide: { ox: 0, oy: -60, s: 0.9 },
 } as const;
 export const SPECK_ROUNDEL = { at: [1500, 330] as const, r: 170 };
@@ -38,6 +40,9 @@ export type SpeckOptions = {
   card?: SpeckCard; // what is on the top copy's underside (or pass children)
   slots?: { riseSec: number; label?: string; breatheSec?: number }; // the card slides left, then the two slots rise
   dates?: { atSec: number; countSec?: number; lockSec: number; from?: number; to?: number };
+  // an engraved hand lens (WCL-E02 act 1 Gate 2 Director: the ~1 mm speck is a dot at phone size): it enters from the
+  // upper right and settles over the speck; inside it the speck drawn at x6, hatched brown tissue in amber
+  lens?: { atSec: number; at?: readonly [number, number]; r?: number };
 };
 
 // ---------- the tweezers ----------
@@ -149,8 +154,8 @@ const Strand: React.FC<{ x: number; y0: number; y1: number; amp: number; period:
 };
 
 // ---------- the copies (a print run) ----------
-export const PILE = { x: 2720, y: 230, w: 480, h: 620 };
-const SHIFT = -240;
+export const PILE = { x: 3260, y: 230, w: 480, h: 620 };
+const SHIFT = -560;
 // depth 0 is the top copy (flap 1); lower copies peek out down and to the left
 const copyAt = (d: number) => ({ dx: -d * 7, dy: d * 6, rot: d === 0 ? 0 : d % 2 ? 0.8 : -0.6 });
 
@@ -265,7 +270,52 @@ export const SpeckArt: React.FC<{ o: SpeckOptions }> = ({ o }) => {
       </g>
       {o.slots ? <Slots s={o.slots} /> : null}
       {o.dates ? <Dates d={o.dates} /> : null}
+      {o.lens ? <Lens l={o.lens} /> : null}
     </>
+  );
+};
+
+const BIG = blobPath(0, 0, 21 * 6, 77, 9, 0.38);
+const Lens: React.FC<{ l: NonNullable<SpeckOptions["lens"]> }> = ({ l }) => {
+  const h = useHatch();
+  const { time, id } = usePlate();
+  const p = ramp(time, l.atSec, 0.9, inOut);
+  if (p <= 0) return null;
+  const [cx0, cy0] = l.at ?? [700, 380];
+  const r = l.r ?? 150;
+  const cx = cx0 + (1 - p) * 900;
+  const cy = cy0 - (1 - p) * 520;
+  const hx = Math.cos(-Math.PI / 4), hy = Math.sin(-Math.PI / 4);
+  const clip = `${id}lens`;
+  const cells = Array.from({ length: 22 }, (_, i) => [((i * 37) % 200) - 100, ((i * 61) % 180) - 90, 6 + (i % 4) * 3] as const);
+  return (
+    <g>
+      {/* shadow on the paper, then the handle, the glass and its rim */}
+      <ellipse cx={cx + 26} cy={cy + 40} rx={r} ry={r * 0.92} fill={h(0.3)} opacity={0.5 * p} />
+      <g transform={`translate(${cx + hx * (r + 8)} ${cy + hy * (r + 8)}) rotate(-45)`}>
+        <rect x={0} y={-17} width={270} height={34} rx={14} fill={P.laidPaper} />
+        <rect x={0} y={-17} width={270} height={34} rx={14} fill={h(0.45, "l")} stroke={P.engraverInk} strokeWidth={2.6} />
+        <rect x={0} y={-12} width={26} height={24} fill={h(0.75)} stroke={P.engraverInk} strokeWidth={1.6} />
+      </g>
+      <clipPath id={clip}>
+        <circle cx={cx} cy={cy} r={r - 6} />
+      </clipPath>
+      <circle cx={cx} cy={cy} r={r} fill={P.laidPaper} />
+      <g clipPath={`url(#${clip})`}>
+        <g transform={`translate(${cx} ${cy})`}>
+          <path d={BIG} fill={P.amber} opacity={0.85} />
+          <path d={BIG} fill={h(0.6)} />
+          {cells.map(([x, y, rr], i) => (
+            <ellipse key={i} cx={x} cy={y} rx={rr} ry={rr * 0.7} fill="none" stroke={P.sepia} strokeWidth={1.4} opacity={0.8} />
+          ))}
+          <path d={BIG} fill="none" stroke={P.engraverInk} strokeWidth={3} />
+        </g>
+        <path d={`M ${cx - r * 0.7} ${cy - r * 0.2} A ${r * 0.8} ${r * 0.8} 0 0 1 ${cx - r * 0.1} ${cy - r * 0.78}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.8} strokeWidth={8} strokeLinecap="round" />
+      </g>
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={P.engraverInk} strokeWidth={10} />
+      <circle cx={cx} cy={cy} r={r - 9} fill="none" stroke={P.engraverInk} strokeWidth={1.4} />
+      <circle cx={cx} cy={cy} r={r + 7} fill="none" stroke={P.engraverInk} strokeWidth={1.2} />
+    </g>
   );
 };
 
@@ -276,14 +326,14 @@ const Slots: React.FC<{ s: NonNullable<SpeckOptions["slots"]> }> = ({ s }) => {
   const breathe = s.breatheSec === undefined ? 0 : Math.sin(Math.PI * ramp(time, s.breatheSec, 0.9, inOut));
   const y = 480;
   const hh = 120;
-  const lw = { x: 3050, w: 250 };
-  const empty = { x: 3340, w: 250 };
+  const lw = { x: 3230, w: 230 };
+  const empty = { x: 3500, w: 230 };
   const sc = 1 + 0.05 * breathe;
   return (
     <g opacity={p} transform={`translate(0 ${(1 - p) * 70})`}>
       {/* the gene's track: a double rule the slots sit on */}
-      <line x1={3000} y1={y + hh / 2 - 8} x2={3650} y2={y + hh / 2 - 8} stroke={P.engraverInk} strokeWidth={2} />
-      <line x1={3000} y1={y + hh / 2 + 8} x2={3650} y2={y + hh / 2 + 8} stroke={P.engraverInk} strokeWidth={2} />
+      <line x1={3190} y1={y + hh / 2 - 8} x2={3760} y2={y + hh / 2 - 8} stroke={P.engraverInk} strokeWidth={2} />
+      <line x1={3190} y1={y + hh / 2 + 8} x2={3760} y2={y + hh / 2 + 8} stroke={P.engraverInk} strokeWidth={2} />
       <rect x={lw.x} y={y} width={lw.w} height={hh} fill={P.laidPaper} />
       <Wash part="slotLW" color="vermilion" o={0.92} origin={[lw.x + lw.w / 2, y + hh / 2]} reach={160}>
         <rect x={lw.x} y={y} width={lw.w} height={hh} rx={6} />

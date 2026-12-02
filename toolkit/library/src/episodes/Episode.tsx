@@ -124,7 +124,7 @@ const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
   const props = built && !(st !== undefined && st > 0.3) ? { ...beat.props, startSec: -1 } : beat.props;
   const ov = beat.overlay;
   if (ov) {
-    const need = [...((ov.chips ?? []).length ? ["TXT-024"] : []), ...((ov.quotes ?? []).length ? ["TXT-025"] : []), ...((ov.stickers ?? []).length ? ["VIS-060"] : []), ...(ov.stickers ?? []).map((x) => x.srcId)];
+    const need = [...((ov.chips ?? []).length ? ["TXT-024"] : []), ...((ov.quotes ?? []).length ? ["TXT-025"] : []), ...((ov.stickers ?? []).length ? ["VIS-060"] : []), ...(ov.stickers ?? []).map((x) => x.srcId), ...((ov.labels ?? []).length ? ["TXT-010"] : []), ...(ov.tag ? ["TXT-011"] : [])];
     for (const id of need) if (!beat.assets.includes(id)) throw new Error(`${beat.id}: overlay uses ${id}, which is not listed in the beat's assets.`);
   }
   const over = ov ? <ShotOverlay spec={ov} /> : null;

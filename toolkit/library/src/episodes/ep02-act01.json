@@ -1,0 +1,3605 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E02-act01",
+ "themeId": "LOK-036",
+ "runningHead": {
+  "text": "1 · THE OPENED EYE",
+  "fromSec": 9.62,
+  "untilSec": 200.6
+ },
+ "lift": {
+  "id": "LOK-038",
+  "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"
+ },
+ "note": "Act 1 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 2 Dec 2026 (NEW-1..5 registered, NEW-6 retired). Built by episodes_src/WCL-E02/gate2_act1/make_act1.py from act1_rows.json + director/ep02-act01_plan.md + the on-screen fact-check. Narration NAR-008 01_fragments_paced160 (198.06 s) + 2.54 s music tail.",
+ "voice": {
+  "id": "NAR-008",
+  "atSec": 0.0,
+  "tailSec": 2.54,
+  "fadeOutSec": 0.03
+ },
+ "music": [
+  {
+   "id": "MUS-016",
+   "at": 0.0,
+   "until": 43.33,
+   "shots": "A-D",
+   "underVoiceDb": "14-18"
+  },
+  {
+   "id": "MUS-017",
+   "at": 43.33,
+   "until": 75.67,
+   "shots": "E-I",
+   "underVoiceDb": "35-40"
+  },
+  {
+   "id": "MUS-018",
+   "at": 75.67,
+   "until": 104.78,
+   "shots": "J-K",
+   "note": "MUS-015 riser 88.35-90.85 into SFX-025 at 90.85; near silent under 'The red one was there'"
+  },
+  {
+   "id": "MUS-017",
+   "at": 104.78,
+   "until": 160.59,
+   "shots": "L-R",
+   "note": "dips under 'what I called red' and 'perfectly pellucid'"
+  },
+  {
+   "id": "MUS-016",
+   "at": 160.59,
+   "until": 200.6,
+   "shots": "S-V",
+   "note": "reprise; alone after 197.64"
+  },
+  {
+   "id": "MUS-011",
+   "at": 99.28,
+   "shots": "J->K block",
+   "note": "bed filter sweep"
+  },
+  {
+   "id": "MUS-011",
+   "at": 190.53,
+   "shots": "U->V band",
+   "note": "bed filter sweep"
+  }
+ ],
+ "audio": [
+  {
+   "id": "SFX-017",
+   "atSec": 0.05,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/pencil_stroke.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 2.32,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 4.3,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 5.26,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 6.26,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 9.47,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 11.2,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 12.76,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 15.5,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 19.98,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 21.94,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 21.96,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 26.9,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 29.33,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 40.53,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 41.85,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-017",
+   "atSec": 43.4,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/marker_stroke.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 46.94,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/pages_move.wav"
+  },
+  {
+   "id": "SFX-003",
+   "atSec": 49.98,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/mechanical/shutter_click.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 50.4,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 50.9,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-017",
+   "atSec": 54.9,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/pencil_stroke.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 56.38,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 64.72,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 65.57,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 72.85,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 74.63,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 75.67,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/tactile/page_turn.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 80.61,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-018",
+   "atSec": 82.83,
+   "volumeDb": -30.0,
+   "file": "public/sfx/kit/mechanical/ticker_run.wav",
+   "endSec": 85.23
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 86.67,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-027",
+   "atSec": 86.83,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/mechanical/typewriter_run_v1.wav",
+   "endSec": 88.23
+  },
+  {
+   "id": "MUS-015",
+   "atSec": 88.35,
+   "volumeDb": -22.0,
+   "fadeInSec": 0.2,
+   "endSec": 90.85
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 89.05,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-025",
+   "atSec": 90.85,
+   "volumeDb": -18.0,
+   "file": "public/sfx/kit/mechanical/sub_impact_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 99.2,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 103.55,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/pixabay/page_turn_book_v1.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 104.78,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/tactile/pages_move.wav"
+  },
+  {
+   "id": "SFX-017",
+   "atSec": 110.09,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/marker_stroke.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 112.15,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 117.01,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 119.4,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 119.79,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 128.0,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/pixabay/glass_clink.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 132.72,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 133.54,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 134.96,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 136.26,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 137.1,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 140.16,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 140.51,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 141.44,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 142.24,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 145.08,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 145.62,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 146.1,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 148.88,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 148.95,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/pixabay/glass_clink_wine.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 150.3,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 150.95,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 156.6,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/pixabay/glass_clink.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 158.73,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 161.97,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 163.71,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 165.71,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 167.21,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 170.7,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 172.22,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 176.34,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 178.69,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 181.25,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/pages_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 188.29,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 190.45,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-018",
+   "atSec": 190.9,
+   "volumeDb": -32.0,
+   "file": "public/sfx/kit/mechanical/ticker_run.wav",
+   "endSec": 193.9
+  }
+ ],
+ "beats": [
+  {
+   "id": "A_speck",
+   "beats": [
+    "E02-A1-01",
+    "E02-A1-02",
+    "E02-A1-03",
+    "E02-A1-04"
+   ],
+   "start": 0.0,
+   "end": 9.62,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-079",
+    "VIS-081",
+    "VIS-073",
+    "TXT-011",
+    "TXT-010",
+    "MOT-001",
+    "MOT-009",
+    "MOT-014",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-017",
+    "SFX-026",
+    "MUS-016",
+    "TEX-005",
+    "TRN-001",
+    "SFX-020"
+   ],
+   "props": {
+    "scene": "speck",
+    "view": "speck",
+    "startSec": -2,
+    "inkOnly": true,
+    "washes": {
+     "tweezers": {
+      "inSec": 2.32
+     },
+     "slide": {
+      "inSec": 2.5
+     },
+     "slideLabel": {
+      "inSec": 2.7
+     },
+     "speck": {
+      "inSec": 7.12
+     }
+    },
+    "speck": {
+     "lens": {
+      "atSec": 7.12,
+      "at": [
+       700,
+       380
+      ],
+      "r": 150
+     }
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-01",
+     0.0,
+     2.9
+    ],
+    [
+     "E02-A1-02",
+     2.9,
+     5.26
+    ],
+    [
+     "E02-A1-03",
+     5.26,
+     7.48
+    ],
+    [
+     "E02-A1-04",
+     7.48,
+     9.62
+    ]
+   ],
+   "transitionIn": "cut",
+   "focus": [
+    640,
+    470
+   ],
+   "fx": {
+    "dust": {
+     "count": 18,
+     "opacity": 0.22,
+     "color": "#7A4526"
+    }
+   },
+   "overlay": {
+    "tag": {
+     "parts": [
+      {
+       "text": "1995",
+       "atSec": 0.0
+      },
+      {
+       "text": "LONDON · CAMBRIDGE",
+       "atSec": 2.32
+      }
+     ],
+     "at": "corner"
+    },
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     },
+     {
+      "text": "DAVID HUNT",
+      "atSec": 4.3,
+      "x": 1800,
+      "y": 830,
+      "align": "right",
+      "size": 26,
+      "settle": true
+     },
+     {
+      "text": "JOHN MOLLON",
+      "atSec": 5.26,
+      "x": 1800,
+      "y": 888,
+      "align": "right",
+      "size": 26,
+      "settle": true
+     },
+     {
+      "text": "PUBLISHED 1995",
+      "atSec": 6.26,
+      "x": 1800,
+      "y": 946,
+      "align": "right",
+      "size": 26
+     }
+    ]
+   }
+  },
+  {
+   "id": "B_scale",
+   "beats": [
+    "E02-A1-05",
+    "E02-A1-06",
+    "E02-A1-07"
+   ],
+   "start": 9.62,
+   "end": 17.56,
+   "component": "ScaleCompare",
+   "assets": [
+    "VIS-076",
+    "TXT-013",
+    "TXT-024",
+    "TXT-009",
+    "TXT-010",
+    "MOT-013",
+    "LOK-037",
+    "LOK-010",
+    "SFX-020",
+    "MUS-016",
+    "SFX-026",
+    "TRN-015",
+    "TRN-001"
+   ],
+   "props": {
+    "layout": "beside",
+    "pxPerMm": 130,
+    "head": true,
+    "ladder": [
+     {
+      "name": "A GRAIN OF RICE",
+      "sizeUm": 6500,
+      "widthUm": 2200,
+      "shape": "grain",
+      "at": [
+       1330,
+       500
+      ],
+      "atSec": 3.14
+     },
+     {
+      "name": "THE SPECK",
+      "sizeUm": 1000,
+      "shape": "speck",
+      "at": [
+       600,
+       470
+      ],
+      "atSec": -1
+     }
+    ],
+    "names": false,
+    "ruler": {
+     "y": 700,
+     "x0": 300,
+     "mm": 10
+    },
+    "subjectColor": "#E8A93A",
+    "subjectTo": {
+     "color": "#E77B86",
+     "atSec": 5.88
+    },
+    "tag": "TO SCALE · ILLUSTRATION"
+   },
+   "beatTimes": [
+    [
+     "E02-A1-05",
+     9.62,
+     11.87
+    ],
+    [
+     "E02-A1-06",
+     11.87,
+     14.64
+    ],
+    [
+     "E02-A1-07",
+     14.64,
+     17.56
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    640,
+    470
+   ],
+   "themeId": "LOK-037",
+   "overlay": {
+    "chips": [
+     {
+      "size": 56,
+      "chips": [
+       {
+        "text": "no bigger than about a millimetre",
+        "atSec": 1.58,
+        "x": 150,
+        "y": 150
+       }
+      ]
+     },
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "a grain of rice",
+        "atSec": 3.14,
+        "x": 1060,
+        "y": 230
+       }
+      ]
+     },
+     {
+      "size": 56,
+      "chips": [
+       {
+        "text": "part of a man's eye",
+        "atSec": 5.88,
+        "x": 240,
+        "y": 570,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "C_margin",
+   "beats": [
+    "E02-A1-08",
+    "E02-A1-09",
+    "E02-A1-10",
+    "E02-A1-11",
+    "E02-A1-12",
+    "E02-A1-13"
+   ],
+   "start": 17.56,
+   "end": 31.85,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-079",
+    "VIS-081",
+    "TXT-024",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "MUS-016",
+    "TEX-005",
+    "SFX-015",
+    "SFX-005",
+    "SFX-016",
+    "SFX-026",
+    "SRC-017",
+    "TRN-021",
+    "TRN-001"
+   ],
+   "props": {
+    "scene": "speck",
+    "view": "wide",
+    "speck": {
+     "dates": {
+      "atSec": 0.5,
+      "countSec": 3.04,
+      "lockSec": 4.38
+     }
+    },
+    "drainSec": 9.08,
+    "roundel": {
+     "srcId": "SRC-017",
+     "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+     "openSec": 11.77
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-08",
+     17.56,
+     20.58
+    ],
+    [
+     "E02-A1-09",
+     20.58,
+     23.36
+    ],
+    [
+     "E02-A1-10",
+     23.36,
+     25.54
+    ],
+    [
+     "E02-A1-11",
+     25.54,
+     27.69
+    ],
+    [
+     "E02-A1-12",
+     27.69,
+     29.69
+    ],
+    [
+     "E02-A1-13",
+     29.69,
+     31.85
+    ]
+   ],
+   "transitionIn": "flood",
+   "transition": {
+    "color": "#E77B86",
+    "at": [
+     640,
+     470
+    ],
+    "r0": 60
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "kept dried, in air",
+        "atSec": 2.42,
+        "x": 120,
+        "y": 130
+       }
+      ],
+      "untilSec": 6.1,
+      "exitSec": 0.3
+     }
+    ],
+    "labels": [
+     {
+      "text": "TODAY · A SCREEN, CLOSE UP",
+      "atSec": 12.04,
+      "x": 1150,
+      "y": 335,
+      "align": "right",
+      "size": 24
+     },
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "D_dalton",
+   "beats": [
+    "E02-A1-14",
+    "E02-A1-15",
+    "E02-A1-16",
+    "E02-A1-17",
+    "E02-A1-18"
+   ],
+   "start": 31.85,
+   "end": 43.33,
+   "component": "CutoutRig",
+   "assets": [
+    "TXT-024",
+    "TXT-009",
+    "TXT-010",
+    "MOT-014",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "LOK-028",
+    "SFX-026",
+    "MUS-016",
+    "SRC-004",
+    "SRC-070",
+    "TRN-009",
+    "TRN-001",
+    "VIS-034"
+   ],
+   "props": {
+    "finish": "paper",
+    "lightFrom": "top-left",
+    "objects": [
+     {
+      "srcId": "SRC-004",
+      "file": "public/assets/sources/dalton_turner1834.jpg",
+      "size": [
+       996,
+       1230
+      ],
+      "at": [
+       620,
+       540
+      ],
+      "w": 540,
+      "atSec": -1,
+      "rest": -1.5,
+      "marks": [
+       {
+        "kind": "ring",
+        "at": [
+         470,
+         385
+        ],
+        "r": 120,
+        "atSec": 5.29
+       }
+      ]
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-14",
+     31.85,
+     34.04
+    ],
+    [
+     "E02-A1-15",
+     34.04,
+     36.58
+    ],
+    [
+     "E02-A1-16",
+     36.58,
+     38.79
+    ],
+    [
+     "E02-A1-17",
+     38.79,
+     41.29
+    ],
+    [
+     "E02-A1-18",
+     41.29,
+     43.33
+    ]
+   ],
+   "transitionIn": "morph",
+   "transition": {
+    "fromShape": [
+     1350,
+     351,
+     340,
+     340,
+     170
+    ],
+    "toShape": [
+     620,
+     540,
+     560,
+     690,
+     6
+    ],
+    "fill": false
+   },
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-004",
+    "file": "public/assets/sources/dalton_turner1834.jpg",
+    "size": [
+     996,
+     1230
+    ],
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "blurPx": 34,
+    "brightness": 0.5
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "JOHN DALTON · 1834",
+      "atSec": 1.04,
+      "x": 620,
+      "y": 916,
+      "align": "center",
+      "size": 26,
+      "settle": true
+     },
+     {
+      "text": "“THE CHEMISTRY OF JOHN DALTON'S",
+      "atSec": 6.48,
+      "x": 1010,
+      "y": 300,
+      "size": 26,
+      "lines": [
+       "COLOR BLINDNESS” · SCIENCE · 1995"
+      ]
+     }
+    ],
+    "chips": [
+     {
+      "size": 69,
+      "chips": [
+       {
+        "text": "a colour your screen",
+        "atSec": 8.68,
+        "x": 1010,
+        "y": 560
+       },
+       {
+        "text": "can't show",
+        "atSec": 10.0,
+        "x": 1010,
+        "y": 670,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "E_blue_guess",
+   "beats": [
+    "E02-A1-19",
+    "E02-A1-20",
+    "E02-A1-21"
+   ],
+   "start": 43.33,
+   "end": 49.98,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-081",
+    "VIS-073",
+    "TXT-010",
+    "MOT-009",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-017",
+    "MUS-017",
+    "TEX-005",
+    "SFX-016",
+    "TRN-005",
+    "TRN-001"
+   ],
+   "props": {
+    "scene": "eye",
+    "caption": false,
+    "inkOnly": true,
+    "washes": {
+     "coats": {
+      "inSec": 0.2,
+      "outSec": 4.67
+     },
+     "lens": {
+      "inSec": 0.3
+     },
+     "vitreous": {
+      "inSec": 3.61,
+      "color": "prussian",
+      "opacity": 0.8
+     }
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-19",
+     43.33,
+     45.7
+    ],
+    [
+     "E02-A1-20",
+     45.7,
+     47.84
+    ],
+    [
+     "E02-A1-21",
+     47.84,
+     49.98
+    ]
+   ],
+   "transitionIn": "ink",
+   "transition": {
+    "at": [
+     600,
+     400
+    ],
+    "tint": "#1550A8"
+   },
+   "fx": {
+    "dolly": {
+     "to": 1.03,
+     "x": 1000,
+     "y": 520
+    }
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "DALTON'S GUESS",
+      "atSec": 0.92,
+      "x": 120,
+      "y": 140,
+      "size": 40
+     },
+     {
+      "text": "ILLUSTRATION · SIMPLIFIED",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "F_young_page",
+   "beats": [
+    "E02-A1-22",
+    "E02-A1-23"
+   ],
+   "start": 49.98,
+   "end": 55.4,
+   "component": "PageStage",
+   "assets": [
+    "VIS-072",
+    "TXT-010",
+    "MOT-014",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "LOK-028",
+    "SFX-003",
+    "SFX-006",
+    "MUS-017",
+    "SRC-068",
+    "TRN-017",
+    "TRN-001",
+    "SFX-026",
+    "SFX-017"
+   ],
+   "props": {
+    "srcId": "SRC-068",
+    "file": "public/assets/sources/young1807_v2_p315.jpg",
+    "imgSize": [
+     2262,
+     3074
+    ],
+    "mode": "lift",
+    "cols": [
+     1040,
+     2000
+    ],
+    "width": 1500,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 2600
+     }
+    ],
+    "lift": {
+     "box": [
+      1040,
+      2509,
+      960,
+      236
+     ],
+     "atSec": 0.3,
+     "w": 1560,
+     "at": [
+      960,
+      470
+     ]
+    },
+    "highlights": [
+     {
+      "box": [
+       1205,
+       2602,
+       263,
+       58
+      ],
+      "atSec": 2.3
+     }
+    ],
+    "source": "YOUNG · 1807 · VOL. 2 · P. 315"
+   },
+   "beatTimes": [
+    [
+     "E02-A1-22",
+     49.98,
+     53.24
+    ],
+    [
+     "E02-A1-23",
+     53.24,
+     55.4
+    ]
+   ],
+   "transitionIn": "lens",
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-068",
+    "file": "public/assets/sources/young1807_v2_p315.jpg",
+    "size": [
+     2262,
+     3074
+    ],
+    "focus": [
+     0.7,
+     0.85
+    ],
+    "blurPx": 30,
+    "brightness": 1.0,
+    "wash": 0.5
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "THOMAS YOUNG",
+      "atSec": 0.92,
+      "x": 210,
+      "y": 720,
+      "size": 30,
+      "settle": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "G_retina",
+   "beats": [
+    "E02-A1-24",
+    "E02-A1-25",
+    "E02-A1-26",
+    "E02-A1-27"
+   ],
+   "start": 55.4,
+   "end": 65.65,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-081",
+    "TXT-025",
+    "TXT-024",
+    "TXT-009",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "MUS-017",
+    "TEX-005",
+    "SFX-026",
+    "TRN-002",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "scene": "eye",
+    "caption": false,
+    "inkOnly": true,
+    "washes": {
+     "lens": {
+      "inSec": -1
+     },
+     "vitreous": {
+      "inSec": -2,
+      "color": "prussian",
+      "opacity": 0.8
+     },
+     "retina": {
+      "inSec": 3.34,
+      "color": "vermilion",
+      "opacity": 0.95
+     }
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-24",
+     55.4,
+     58.32
+    ],
+    [
+     "E02-A1-25",
+     58.32,
+     60.42
+    ],
+    [
+     "E02-A1-26",
+     60.42,
+     63.27
+    ],
+    [
+     "E02-A1-27",
+     63.27,
+     65.65
+    ]
+   ],
+   "transitionIn": "draft",
+   "transition": {
+    "angle": 8,
+    "dir": "right"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "Thomas Young",
+        "atSec": 0.98,
+        "x": 120,
+        "y": 340
+       }
+      ],
+      "untilSec": 3.14,
+      "exitSec": 0.3
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "fair guess",
+        "atSec": 9.32,
+        "x": 120,
+        "y": 340,
+        "accent": true
+       }
+      ]
+     }
+    ],
+    "quotes": [
+     {
+      "lines": [
+       {
+        "x": 120,
+        "y": 150,
+        "words": [
+         {
+          "text": "“…calculated",
+          "atSec": 5.76
+         },
+         {
+          "text": "to",
+          "atSec": 5.88
+         },
+         {
+          "text": "perceive",
+          "atSec": 6.0
+         },
+         {
+          "text": "red”",
+          "atSec": 6.12
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "YOUNG · 1807",
+       "atSec": 6.44,
+       "x": 120,
+       "y": 246
+      },
+      "size": 56
+     }
+    ],
+    "labels": [
+     {
+      "text": "YOUNG'S GUESS · ILLUSTRATION · SIMPLIFIED",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "H_prism",
+   "beats": [
+    "E02-A1-28",
+    "E02-A1-29",
+    "E02-A1-30"
+   ],
+   "start": 65.65,
+   "end": 72.93,
+   "component": "SpectrumStrip",
+   "assets": [
+    "VIS-014",
+    "TXT-025",
+    "TXT-013",
+    "TXT-009",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-024",
+    "MUS-017",
+    "TEX-009",
+    "TRN-019",
+    "TRN-001"
+   ],
+   "props": {
+    "engraved": {
+     "prismAt": [
+      300,
+      470
+     ],
+     "dimSec": 4.86,
+     "dimTo": 0.33,
+     "bracketSec": 5.260000000000001
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-28",
+     65.65,
+     68.79
+    ],
+    [
+     "E02-A1-29",
+     68.79,
+     70.81
+    ],
+    [
+     "E02-A1-30",
+     70.81,
+     72.93
+    ]
+   ],
+   "transitionIn": "prism",
+   "transition": {
+    "y": 540,
+    "splitX": 760
+   },
+   "overlay": {
+    "quotes": [
+     {
+      "lines": [
+       {
+        "x": 160,
+        "y": 680,
+        "words": [
+         {
+          "text": "“little",
+          "atSec": 3.84
+         },
+         {
+          "text": "more",
+          "atSec": 3.94
+         },
+         {
+          "text": "than",
+          "atSec": 4.04
+         },
+         {
+          "text": "a",
+          "atSec": 4.14
+         },
+         {
+          "text": "shade,",
+          "atSec": 4.24
+         },
+         {
+          "text": "or",
+          "atSec": 4.34
+         },
+         {
+          "text": "defect",
+          "atSec": 4.44
+         },
+         {
+          "text": "of",
+          "atSec": 4.54
+         },
+         {
+          "text": "light”",
+          "atSec": 4.64
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "DALTON · 1798 · P. 31",
+       "atSec": 4.94,
+       "x": 160,
+       "y": 776
+      },
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "id": "I_books",
+   "beats": [
+    "E02-A1-31"
+   ],
+   "start": 72.93,
+   "end": 75.67,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-081",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-017",
+    "TEX-005",
+    "TRN-011"
+   ],
+   "props": {
+    "scene": "study",
+    "view": "shelf",
+    "study": {
+     "books": {
+      "label": "YOUNG: NO “RED” FIBRES",
+      "front": true,
+      "labelSec": 0.3,
+      "slipSec": 1.24
+     },
+     "props": true
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-31",
+     72.93,
+     75.67
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "up",
+    "tone": "paper"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "J_speck_speaks",
+   "beats": [
+    "E02-A1-32",
+    "E02-A1-33",
+    "E02-A1-34",
+    "E02-A1-35",
+    "E02-A1-36",
+    "E02-A1-37",
+    "E02-A1-38",
+    "E02-A1-39",
+    "E02-A1-40"
+   ],
+   "start": 75.67,
+   "end": 99.28,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-079",
+    "VIS-081",
+    "VIS-073",
+    "TXT-011",
+    "TXT-024",
+    "TXT-010",
+    "MOT-016",
+    "MOT-013",
+    "LOK-037",
+    "LOK-010",
+    "MUS-018",
+    "TEX-005",
+    "SFX-018",
+    "TXT-022",
+    "TXT-021",
+    "SFX-016",
+    "SFX-027",
+    "MUS-015",
+    "TEX-007",
+    "SRC-070",
+    "SRC-074",
+    "TXT-015",
+    "SFX-025",
+    "TRN-020",
+    "TRN-001",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "scene": "speck",
+    "view": "speck",
+    "panTo": "margin",
+    "panSec": 3.18,
+    "panDur": 2.4,
+    "speck": {
+     "strandSec": 3.93,
+     "copiesSec": 7.16,
+     "copies": 6,
+     "flapSec": 11.0,
+     "card": {
+      "cite": "HUNT ET AL. · SCIENCE · 1995 · P. 985",
+      "quote": "a LW but no MW opsin gene is present",
+      "cover": "but no MW",
+      "slip": "LATER",
+      "underline": "LW",
+      "gloss": "LW = THE LONG-WAVE (“RED”) PIGMENT GENE",
+      "typeSec": 11.16,
+      "underlineSec": 13.06,
+      "glowSec": 15.18
+     },
+     "slots": {
+      "riseSec": 18.44,
+      "label": "LW",
+      "breatheSec": 22.17
+     }
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-32",
+     75.67,
+     78.55
+    ],
+    [
+     "E02-A1-33",
+     78.55,
+     82.01
+    ],
+    [
+     "E02-A1-34",
+     82.01,
+     84.15
+    ],
+    [
+     "E02-A1-35",
+     84.15,
+     86.37
+    ],
+    [
+     "E02-A1-36",
+     86.37,
+     88.57
+    ],
+    [
+     "E02-A1-37",
+     88.57,
+     90.85
+    ],
+    [
+     "E02-A1-38",
+     90.85,
+     93.81
+    ],
+    [
+     "E02-A1-39",
+     93.81,
+     96.33
+    ],
+    [
+     "E02-A1-40",
+     96.33,
+     99.28
+    ]
+   ],
+   "transitionIn": "pageturn",
+   "transition": {
+    "durSec": 0.8,
+    "hinge": "left"
+   },
+   "themeId": "LOK-037",
+   "overlay": {
+    "tag": {
+     "parts": [
+      {
+       "text": "1995",
+       "atSec": 0.3
+      }
+     ],
+     "at": "corner",
+     "untilSec": 2.93
+    },
+    "chips": [
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "the pigment genes",
+        "atSec": 4.94,
+        "x": 480,
+        "y": 110
+       }
+      ],
+      "untilSec": 10.63,
+      "exitSec": 0.3
+     },
+     {
+      "size": 48,
+      "chips": [
+       {
+        "text": "Thomas Young",
+        "atSec": 13.38,
+        "x": 480,
+        "y": 110
+       }
+      ],
+      "untilSec": 14.83,
+      "exitSec": 0.3
+     }
+    ],
+    "labels": [
+     {
+      "text": "QUOTED FROM THE PAPER · PART COVERED",
+      "atSec": 11.16,
+      "x": 760,
+      "y": 900,
+      "size": 22,
+      "untilSec": 18.23
+     },
+     {
+      "text": "QUOTED FROM THE PAPER · PART COVERED",
+      "atSec": 19.43,
+      "x": 200,
+      "y": 900,
+      "size": 22
+     },
+     {
+      "text": "ILLUSTRATION · SIMPLIFIED",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "K_wrong",
+   "beats": [
+    "E02-A1-41",
+    "E02-A1-42"
+   ],
+   "start": 99.28,
+   "end": 104.78,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-081",
+    "TXT-020",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-024",
+    "MUS-018",
+    "MUS-011",
+    "TEX-005",
+    "SFX-028",
+    "TRN-012",
+    "TRN-001"
+   ],
+   "props": {
+    "scene": "study",
+    "view": "shelf",
+    "study": {
+     "books": {
+      "label": "YOUNG: NO “RED” FIBRES",
+      "front": true,
+      "slipSec": -5,
+      "strikeSec": 1.08,
+      "toppleSec": 3.74
+     },
+     "props": true
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-41",
+     99.28,
+     102.61
+    ],
+    [
+     "E02-A1-42",
+     102.61,
+     104.78
+    ]
+   ],
+   "transitionIn": "block",
+   "transition": {
+    "color": "#E5432B",
+    "side": "right"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "L1_question",
+   "beats": [
+    "E02-A1-43",
+    "E02-A1-44"
+   ],
+   "start": 104.78,
+   "end": 109.79,
+   "component": "KineticLine",
+   "assets": [
+    "VIS-020",
+    "TXT-016",
+    "TXT-013",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-016",
+    "MUS-017",
+    "TRN-020",
+    "TRN-001",
+    "VIS-078"
+   ],
+   "props": {
+    "ink": true,
+    "lines": [
+     {
+      "text": "How does it reach 1995?",
+      "atSec": 1.47,
+      "untilSec": 4.26
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-43",
+     104.78,
+     107.78
+    ],
+    [
+     "E02-A1-44",
+     107.78,
+     109.79
+    ]
+   ],
+   "transitionIn": "pageturn",
+   "transition": {
+    "durSec": 0.8,
+    "hinge": "left"
+   },
+   "ground": {
+    "kind": "art",
+    "art": "engraving",
+    "scene": "geranium",
+    "builtSec": -1000,
+    "plate": {
+     "inscription": {
+      "left": "1844",
+      "right": "1995",
+      "opacity": 0.4
+     }
+    }
+   }
+  },
+  {
+   "id": "L2_geranium",
+   "beats": [
+    "E02-A1-45",
+    "E02-A1-46",
+    "E02-A1-47",
+    "E02-A1-48",
+    "E02-A1-49",
+    "E02-A1-50",
+    "E02-A1-51"
+   ],
+   "start": 109.79,
+   "end": 126.04,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-080",
+    "VIS-081",
+    "TXT-024",
+    "TXT-025",
+    "TXT-009",
+    "TXT-010",
+    "MOT-009",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-017",
+    "MUS-017",
+    "TEX-005",
+    "SFX-016",
+    "VIS-073",
+    "TRN-001",
+    "SFX-026"
+   ],
+   "props": {
+    "scene": "geranium",
+    "startSec": 0.31,
+    "inkOnly": true,
+    "washes": {
+     "petals": {
+      "inSec": 2.36
+     },
+     "centres": {
+      "inSec": 2.56
+     },
+     "leaves": {
+      "inSec": 2.56
+     },
+     "zones": {
+      "inSec": 2.86
+     },
+     "stems": {
+      "inSec": 2.66
+     },
+     "buds": {
+      "inSec": 2.7600000000000002
+     }
+    },
+    "geranium": {
+     "flapSec": 7.22,
+     "daySec": 9.6,
+     "dayColour": "#86B5E8",
+     "candleSec": 11.37,
+     "candleColour": "#C8402F",
+     "candlestick": [
+      200,
+      840
+     ]
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-45",
+     109.79,
+     112.35
+    ],
+    [
+     "E02-A1-46",
+     112.35,
+     114.57
+    ],
+    [
+     "E02-A1-47",
+     114.57,
+     116.71
+    ],
+    [
+     "E02-A1-48",
+     116.71,
+     118.83
+    ],
+    [
+     "E02-A1-49",
+     118.83,
+     120.86
+    ],
+    [
+     "E02-A1-50",
+     120.86,
+     123.12
+    ],
+    [
+     "E02-A1-51",
+     123.12,
+     126.04
+    ]
+   ],
+   "transitionIn": "cut",
+   "fx": {
+    "rays": {
+     "x": 200,
+     "y": 530,
+     "angle": -30,
+     "spread": 300,
+     "opacity": 0.15,
+     "color": "#FFD9A0",
+     "atSec": 11.37
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "a pink geranium",
+        "atSec": 2.36,
+        "x": 1100,
+        "y": 200
+       }
+      ],
+      "untilSec": 6.81,
+      "exitSec": 0.3
+     },
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "to him, by day:",
+        "atSec": 9.61,
+        "x": 1200,
+        "y": 700
+       },
+       {
+        "text": "almost sky-blue",
+        "atSec": 10.0,
+        "x": 1200,
+        "y": 800,
+        "color": "#86B5E8"
+       }
+      ],
+      "untilSec": 11.21,
+      "exitSec": 0.3
+     }
+    ],
+    "quotes": [
+     {
+      "lines": [
+       {
+        "x": 1200,
+        "y": 700,
+        "words": [
+         {
+          "text": "“what",
+          "atSec": 13.97
+         },
+         {
+          "text": "I",
+          "atSec": 14.09
+         },
+         {
+          "text": "called",
+          "atSec": 14.21
+         },
+         {
+          "text": "red”",
+          "atSec": 14.33
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "DALTON · 1798",
+       "atSec": 14.65,
+       "x": 1200,
+       "y": 800
+      },
+      "size": 60
+     }
+    ],
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     },
+     {
+      "text": "REPORTED COLOURS",
+      "atSec": 7.21,
+      "x": 1800,
+      "y": 130,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "M_bench_guess",
+   "beats": [
+    "E02-A1-52",
+    "E02-A1-53"
+   ],
+   "start": 126.04,
+   "end": 130.44,
+   "component": "LabBench",
+   "assets": [
+    "VIS-077",
+    "VIS-078",
+    "VIS-081",
+    "TXT-010",
+    "MOT-016",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-028",
+    "MUS-017",
+    "TEX-005",
+    "SRC-013",
+    "SRC-014",
+    "TRN-015",
+    "TRN-001",
+    "VIS-073"
+   ],
+   "props": {
+    "style": "engraving",
+    "wall": "ground",
+    "tag": "RE-STAGED · SIMULATED",
+    "tagAtSec": 0.6,
+    "objects": [
+     {
+      "srcId": "SRC-013",
+      "file": "public/assets/sources/geranium_stang_flowerhead_cutout.png",
+      "size": [
+       1185,
+       769
+      ],
+      "at": [
+       700,
+       620
+      ],
+      "w": 440,
+      "atSec": -1,
+      "rest": -3
+     },
+     {
+      "srcId": "SRC-014",
+      "file": "public/assets/sources/laurel_runicearth_leaf_cutout.png",
+      "size": [
+       800,
+       700
+      ],
+      "at": [
+       1180,
+       640
+      ],
+      "w": 330,
+      "atSec": -1,
+      "rest": 4
+     }
+    ],
+    "glasses": [
+     {
+      "at": [
+       700,
+       650
+      ],
+      "rx": 150,
+      "tint": [
+       0.22,
+       0.42,
+       0.95
+      ],
+      "fluid": 0.6,
+      "inSec": 1.06,
+      "from": "left",
+      "label": {
+       "text": "DALTON'S GUESS: A BLUE FLUID",
+       "atSec": 1.28,
+       "at": [
+        180,
+        800
+       ]
+      }
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-52",
+     126.04,
+     128.22
+    ],
+    [
+     "E02-A1-53",
+     128.22,
+     130.44
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    700,
+    640
+   ],
+   "ground": {
+    "kind": "art",
+    "art": "engraving",
+    "scene": "study",
+    "soften": 0.3,
+    "plate": {
+     "view": "wide"
+    }
+   },
+   "fx": {
+    "rack": {
+     "atSec": 0,
+     "from": 7,
+     "to": 0,
+     "sec": 0.8
+    }
+   }
+  },
+  {
+   "id": "N_request",
+   "beats": [
+    "E02-A1-54",
+    "E02-A1-55"
+   ],
+   "start": 130.44,
+   "end": 135.04,
+   "component": "CutoutRig",
+   "assets": [
+    "TXT-011",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "LOK-028",
+    "MUS-017",
+    "SRC-004",
+    "SFX-026",
+    "TRN-023",
+    "TRN-001",
+    "VIS-034",
+    "TXT-024",
+    "SFX-024"
+   ],
+   "props": {
+    "finish": "paper",
+    "lightFrom": "top-left",
+    "objects": [
+     {
+      "srcId": "SRC-004",
+      "file": "public/assets/sources/dalton_turner1834.jpg",
+      "size": [
+       996,
+       1230
+      ],
+      "at": [
+       620,
+       540
+      ],
+      "w": 540,
+      "atSec": -1,
+      "rest": -1.5,
+      "marks": [
+       {
+        "kind": "ring",
+        "at": [
+         470,
+         385
+        ],
+        "r": 120,
+        "atSec": 1.74
+       }
+      ]
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-54",
+     130.44,
+     132.72
+    ],
+    [
+     "E02-A1-55",
+     132.72,
+     135.04
+    ]
+   ],
+   "transitionIn": "iris",
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-004",
+    "file": "public/assets/sources/dalton_turner1834.jpg",
+    "size": [
+     996,
+     1230
+    ],
+    "focus": [
+     0.5,
+     0.35
+    ],
+    "blurPx": 34,
+    "brightness": 0.5
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "JOHN DALTON · 1834",
+      "atSec": 0.16,
+      "x": 620,
+      "y": 916,
+      "align": "center",
+      "size": 26
+     }
+    ],
+    "tag": {
+     "parts": [
+      {
+       "text": "MANCHESTER · 1844",
+       "atSec": 3.1
+      }
+     ],
+     "at": "corner"
+    },
+    "chips": [
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "examined, after he died",
+        "atSec": 2.28,
+        "x": 1010,
+        "y": 560
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "O_ransome",
+   "beats": [
+    "E02-A1-56",
+    "E02-A1-57"
+   ],
+   "start": 135.04,
+   "end": 139.86,
+   "component": "LabBench",
+   "assets": [
+    "VIS-078",
+    "VIS-077",
+    "VIS-081",
+    "TXT-011",
+    "TXT-010",
+    "MOT-014",
+    "MOT-016",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-024",
+    "SFX-026",
+    "MUS-017",
+    "TEX-005",
+    "TRN-011",
+    "TRN-001",
+    "TXT-024"
+   ],
+   "props": {
+    "style": "engraving",
+    "wall": "ground",
+    "tag": "ILLUSTRATION",
+    "tagAtSec": 0.5,
+    "objects": [],
+    "props": [
+     {
+      "kind": "watchglass",
+      "at": [
+       560,
+       700
+      ],
+      "w": 220
+     },
+     {
+      "kind": "watchglass",
+      "at": [
+       830,
+       730
+      ],
+      "w": 170
+     },
+     {
+      "kind": "scalpel",
+      "at": [
+       1090,
+       700
+      ],
+      "w": 260,
+      "rot": -8
+     },
+     {
+      "kind": "casebook",
+      "at": [
+       1360,
+       690
+      ],
+      "w": 230,
+      "rot": 4
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-56",
+     135.04,
+     137.34
+    ],
+    [
+     "E02-A1-57",
+     137.34,
+     139.86
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "down",
+    "tone": "dark"
+   },
+   "ground": {
+    "kind": "art",
+    "art": "engraving",
+    "scene": "study",
+    "plate": {
+     "view": "wide"
+    }
+   },
+   "overlay": {
+    "tag": {
+     "parts": [
+      {
+       "text": "MANCHESTER · 1844",
+       "atSec": 0.0
+      }
+     ],
+     "at": "corner"
+    },
+    "chips": [
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "his doctor,",
+        "atSec": 1.22,
+        "x": 1180,
+        "y": 800
+       },
+       {
+        "text": "Joseph Ransome",
+        "atSec": 2.06,
+        "x": 1180,
+        "y": 890,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P_watch_glass",
+   "beats": [
+    "E02-A1-58",
+    "E02-A1-59",
+    "E02-A1-60",
+    "E02-A1-61"
+   ],
+   "start": 139.86,
+   "end": 150.38,
+   "component": "ObjectEntrance",
+   "assets": [
+    "VIS-078",
+    "TXT-024",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "MUS-017",
+    "TEX-005",
+    "VIS-058",
+    "SRC-075",
+    "MOT-015",
+    "SFX-026",
+    "SFX-028",
+    "TRN-015",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "objects": [
+     {
+      "srcId": "SRC-075",
+      "file": "public/assets/sources/pocketwatch_roskell1820_met199408_cutout.png",
+      "size": [
+       1007,
+       1371
+      ],
+      "at": [
+       1610,
+       540
+      ],
+      "w": 340,
+      "rot": 4,
+      "atSec": 4.32,
+      "enter": {
+       "kind": "slide",
+       "from": "right",
+       "sec": 0.9
+      },
+      "action": {
+       "kind": "glint",
+       "atSec": 9.02
+      },
+      "label": {
+       "text": "A POCKET WATCH · 1820–21",
+       "atSec": 5.54
+      },
+      "shape": "solid"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-58",
+     139.86,
+     141.94
+    ],
+    [
+     "E02-A1-59",
+     141.94,
+     144.08
+    ],
+    [
+     "E02-A1-60",
+     144.08,
+     147.44
+    ],
+    [
+     "E02-A1-61",
+     147.44,
+     150.38
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    960,
+    560
+   ],
+   "ground": {
+    "kind": "art",
+    "art": "engraving",
+    "scene": "glass",
+    "plate": {
+     "view": "plate",
+     "panTo": "left",
+     "panSec": 4.32,
+     "panDur": 0.9,
+     "washes": {
+      "glass": {
+       "color": "cyanWhite",
+       "opacity": 0.6
+      }
+     }
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "Joseph Ransome",
+        "atSec": 0.3,
+        "x": 120,
+        "y": 150
+       },
+       {
+        "text": "Dalton's doctor",
+        "atSec": 0.65,
+        "x": 120,
+        "y": 250
+       }
+      ],
+      "untilSec": 1.44,
+      "exitSec": 0.3
+     },
+     {
+      "size": 80,
+      "chips": [
+       {
+        "text": "one eye",
+        "atSec": 1.58,
+        "x": 120,
+        "y": 150
+       },
+       {
+        "text": "watch-glasses",
+        "atSec": 2.38,
+        "x": 560,
+        "y": 150,
+        "accent": true
+       }
+      ],
+      "untilSec": 4.14,
+      "exitSec": 0.3
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "small",
+        "atSec": 5.3,
+        "x": 120,
+        "y": 860
+       },
+       {
+        "text": "shallow",
+        "atSec": 5.76,
+        "x": 380,
+        "y": 860
+       },
+       {
+        "text": "curved",
+        "atSec": 6.24,
+        "x": 720,
+        "y": 860
+       }
+      ]
+     },
+     {
+      "size": 56,
+      "chips": [
+       {
+        "text": "the glass over its face",
+        "atSec": 9.02,
+        "x": 1000,
+        "y": 180
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ],
+    "marks": [
+     {
+      "kind": "ring",
+      "atSec": 9.02,
+      "at": [
+       1624,
+       592
+      ],
+      "r": 140
+     },
+     {
+      "kind": "leader",
+      "atSec": 9.34,
+      "at": [
+       1482,
+       592
+      ],
+      "to": [
+       905,
+       560
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q_pellucid",
+   "beats": [
+    "E02-A1-62",
+    "E02-A1-63"
+   ],
+   "start": 150.38,
+   "end": 154.79,
+   "component": "PageStage",
+   "assets": [
+    "VIS-072",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-024",
+    "SFX-006",
+    "MUS-017",
+    "SRC-067",
+    "TRN-007",
+    "TRN-001"
+   ],
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "mode": "spotlight",
+    "cols": [
+     255,
+     1590
+    ],
+    "width": 1500,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 1300
+     }
+    ],
+    "spot": {
+     "box": [
+      267,
+      1284,
+      1159,
+      60
+     ],
+     "atSec": 1.54
+    },
+    "highlights": [
+     {
+      "box": [
+       560,
+       1284,
+       370,
+       60
+      ],
+      "atSec": 1.84
+     }
+    ],
+    "covers": [
+     {
+      "box": [
+       255,
+       255,
+       1340,
+       250
+      ]
+     }
+    ],
+    "coverColor": "#E4D6AC",
+    "source": "HENRY · 1854 · P. 202"
+   },
+   "beatTimes": [
+    [
+     "E02-A1-62",
+     150.38,
+     152.62
+    ],
+    [
+     "E02-A1-63",
+     152.62,
+     154.79
+    ]
+   ],
+   "transitionIn": "slide"
+  },
+  {
+   "id": "R_bench_clear",
+   "beats": [
+    "E02-A1-64",
+    "E02-A1-65"
+   ],
+   "start": 154.79,
+   "end": 160.59,
+   "component": "LabBench",
+   "assets": [
+    "VIS-077",
+    "VIS-078",
+    "VIS-081",
+    "TXT-020",
+    "TXT-010",
+    "MOT-016",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-028",
+    "MUS-017",
+    "SRC-013",
+    "SRC-014",
+    "TRN-002",
+    "TRN-001",
+    "TEX-005",
+    "SFX-026"
+   ],
+   "props": {
+    "style": "engraving",
+    "wall": "ground",
+    "tag": "RE-STAGED · SIMULATED",
+    "tagAtSec": -1,
+    "objects": [
+     {
+      "srcId": "SRC-013",
+      "file": "public/assets/sources/geranium_stang_flowerhead_cutout.png",
+      "size": [
+       1185,
+       769
+      ],
+      "at": [
+       700,
+       620
+      ],
+      "w": 440,
+      "atSec": -1,
+      "rest": -3
+     },
+     {
+      "srcId": "SRC-014",
+      "file": "public/assets/sources/laurel_runicearth_leaf_cutout.png",
+      "size": [
+       800,
+       700
+      ],
+      "at": [
+       1180,
+       640
+      ],
+      "w": 330,
+      "atSec": -1,
+      "rest": 4
+     }
+    ],
+    "glasses": [
+     {
+      "at": [
+       300,
+       680
+      ],
+      "rx": 130,
+      "tint": [
+       0.22,
+       0.42,
+       0.95
+      ],
+      "fluid": 0.6,
+      "inSec": -2,
+      "outSec": 4.81,
+      "to": "left",
+      "label": {
+       "text": "DALTON'S GUESS: A BLUE FLUID",
+       "atSec": -1,
+       "strikeSec": 3.94,
+       "inkStrike": true,
+       "at": [
+        180,
+        800
+       ]
+      }
+     },
+     {
+      "at": [
+       700,
+       650
+      ],
+      "rx": 150,
+      "inSec": 1.04,
+      "from": "right",
+      "label": {
+       "text": "RANSOME, 1844: FLUIDS CLEAR",
+       "atSec": 1.51,
+       "at": [
+        180,
+        900
+       ]
+      }
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-64",
+     154.79,
+     157.83
+    ],
+    [
+     "E02-A1-65",
+     157.83,
+     160.59
+    ]
+   ],
+   "transitionIn": "draft",
+   "transition": {
+    "angle": 8,
+    "dir": "right"
+   },
+   "ground": {
+    "kind": "art",
+    "art": "engraving",
+    "scene": "study",
+    "soften": 0.3,
+    "plate": {
+     "view": "wide",
+     "washes": {
+      "framedVitreous": {
+       "outSec": 3.94
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "S_flap",
+   "beats": [
+    "E02-A1-66",
+    "E02-A1-67",
+    "E02-A1-68",
+    "E02-A1-69"
+   ],
+   "start": 160.59,
+   "end": 170.78,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-081",
+    "VIS-073",
+    "TXT-024",
+    "TXT-010",
+    "MOT-009",
+    "MOT-016",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "MUS-016",
+    "TEX-005",
+    "SFX-016",
+    "SFX-026",
+    "TRN-015",
+    "TRN-001",
+    "SFX-020"
+   ],
+   "props": {
+    "scene": "eye",
+    "caption": false,
+    "washes": {
+     "vitreous": {
+      "off": true
+     },
+     "aqueous": {
+      "off": true
+     },
+     "cornea": {
+      "off": true
+     }
+    },
+    "eye": {
+     "flapSec": 3.12
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-66",
+     160.59,
+     163.71
+    ],
+    [
+     "E02-A1-67",
+     163.71,
+     166.27
+    ],
+    [
+     "E02-A1-68",
+     166.27,
+     168.49
+    ],
+    [
+     "E02-A1-69",
+     168.49,
+     170.78
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    980,
+    545
+   ],
+   "fx": {
+    "dust": {
+     "count": 14,
+     "opacity": 0.2,
+     "color": "#7A4526"
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "Ransome",
+        "atSec": 1.38,
+        "x": 120,
+        "y": 130
+       }
+      ],
+      "untilSec": 2.91,
+      "exitSec": 0.3
+     },
+     {
+      "size": 72,
+      "chips": [
+       {
+        "text": "kept dried, in air",
+        "atSec": 5.12,
+        "x": 120,
+        "y": 130
+       },
+       {
+        "text": "not in any fluid",
+        "atSec": 6.62,
+        "x": 120,
+        "y": 230,
+        "accent": true
+       }
+      ],
+      "untilSec": 8.31,
+      "exitSec": 0.3
+     }
+    ],
+    "labels": [
+     {
+      "text": "THE FRAGMENTS",
+      "atSec": 8.43,
+      "x": 1150,
+      "y": 545,
+      "size": 30
+     },
+     {
+      "text": "ILLUSTRATION · DRAWN",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "T1_speck",
+   "beats": [
+    "E02-A1-70"
+   ],
+   "start": 170.78,
+   "end": 174.02,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-079",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-020",
+    "SFX-026",
+    "MUS-016",
+    "TEX-005",
+    "TRN-022",
+    "TXT-024"
+   ],
+   "props": {
+    "scene": "speck",
+    "view": "speck",
+    "startSec": -2,
+    "speck": {
+     "lens": {
+      "atSec": -2,
+      "at": [
+       700,
+       380
+      ],
+      "r": 150
+     }
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-70",
+     170.78,
+     174.02
+    ]
+   ],
+   "transitionIn": "dive",
+   "transition": {
+    "focus": [
+     980,
+     545
+    ],
+    "r0": 30
+   },
+   "focus": [
+    980,
+    545
+   ],
+   "overlay": {
+    "chips": [
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "the speck",
+        "atSec": 1.44,
+        "x": 150,
+        "y": 780
+       }
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "kind": "leader",
+      "atSec": 1.62,
+      "at": [
+       330,
+       780
+      ],
+      "to": [
+       585,
+       470
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2_two_guesses",
+   "beats": [
+    "E02-A1-71",
+    "E02-A1-72",
+    "E02-A1-73"
+   ],
+   "start": 174.02,
+   "end": 181.25,
+   "component": "SplitComparisonCard",
+   "assets": [
+    "VIS-008",
+    "VIS-078",
+    "VIS-079",
+    "TXT-013",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-026",
+    "MUS-016",
+    "TEX-005",
+    "TRN-001",
+    "TXT-020",
+    "TXT-024"
+   ],
+   "props": {
+    "panels": [
+     {
+      "srcId": "VIS-078",
+      "kind": "image",
+      "size": [
+       1920,
+       1080
+      ],
+      "label": "",
+      "atSec": -1,
+      "plate": {
+       "scene": "glass",
+       "startSec": -2,
+       "washes": {
+        "glass": {
+         "color": "cyanWhite",
+         "opacity": 0.6
+        }
+       }
+      }
+     },
+     {
+      "srcId": "VIS-078",
+      "kind": "image",
+      "size": [
+       1920,
+       1080
+      ],
+      "label": " ",
+      "atSec": -1,
+      "plate": {
+       "scene": "speck",
+       "view": "speck",
+       "startSec": -2
+      }
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-71",
+     174.02,
+     177.0
+    ],
+    [
+     "E02-A1-72",
+     177.0,
+     179.15
+    ],
+    [
+     "E02-A1-73",
+     179.15,
+     181.25
+    ]
+   ],
+   "transitionIn": "cut",
+   "overlay": {
+    "chips": [
+     {
+      "size": 52,
+      "chips": [
+       {
+        "text": "Dalton: a blue fluid",
+        "atSec": 2.32,
+        "x": 180,
+        "y": 180,
+        "strikeSec": 1.88
+       }
+      ],
+      "inkStrike": true
+     },
+     {
+      "size": 52,
+      "chips": [
+       {
+        "text": "Young: no “red” fibres",
+        "atSec": 4.67,
+        "x": 1044,
+        "y": 180,
+        "strikeSec": 4.18
+       }
+      ],
+      "inkStrike": true
+     }
+    ],
+    "labels": [
+     {
+      "text": "THE WATCH-GLASS",
+      "atSec": 0.0,
+      "x": 528,
+      "y": 882,
+      "align": "center",
+      "size": 22
+     },
+     {
+      "text": "THE SPECK",
+      "atSec": 0.0,
+      "x": 1392,
+      "y": 882,
+      "align": "center",
+      "size": 22
+     },
+     {
+      "text": "FELL TO A WATCH-GLASS · 1844",
+      "atSec": 2.32,
+      "x": 528,
+      "y": 936,
+      "align": "center",
+      "size": 24
+     },
+     {
+      "text": "FELL TO DNA FROM A SPECK · 1995",
+      "atSec": 4.67,
+      "x": 1392,
+      "y": 936,
+      "align": "center",
+      "size": 24
+     },
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.38,
+      "x": 120,
+      "y": 84,
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "U1_question",
+   "beats": [
+    "E02-A1-74",
+    "E02-A1-75"
+   ],
+   "start": 181.25,
+   "end": 186.31,
+   "component": "KineticLine",
+   "assets": [
+    "VIS-078",
+    "VIS-080",
+    "VIS-020",
+    "TXT-016",
+    "TXT-013",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "MUS-016",
+    "TEX-005",
+    "TRN-026",
+    "TRN-001",
+    "SFX-016"
+   ],
+   "props": {
+    "ink": true,
+    "place": {
+     "x": 1050,
+     "y": 400,
+     "w": 710,
+     "size": 72
+    },
+    "lines": [
+     {
+      "text": "What was different",
+      "atSec": 2.06,
+      "untilSec": 4.31
+     },
+     {
+      "text": "about his eyes?",
+      "atSec": 3.0,
+      "untilSec": 4.359999999999999
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A1-74",
+     181.25,
+     184.25
+    ],
+    [
+     "E02-A1-75",
+     184.25,
+     186.31
+    ]
+   ],
+   "transitionIn": "tear",
+   "ground": {
+    "kind": "art",
+    "art": "engraving",
+    "scene": "geranium",
+    "soften": 0.4
+   }
+  },
+  {
+   "id": "U2_screen",
+   "beats": [
+    "E02-A1-76",
+    "E02-A1-77"
+   ],
+   "start": 186.31,
+   "end": 190.53,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-080",
+    "VIS-081",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-026",
+    "MUS-016",
+    "TEX-005",
+    "SRC-017",
+    "TRN-001",
+    "SFX-024"
+   ],
+   "props": {
+    "scene": "geranium",
+    "roundel": {
+     "srcId": "SRC-017",
+     "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+     "openSec": 0.3
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-76",
+     186.31,
+     188.53
+    ],
+    [
+     "E02-A1-77",
+     188.53,
+     190.53
+    ]
+   ],
+   "transitionIn": "cut",
+   "overlay": {
+    "labels": [
+     {
+      "text": "TODAY · A SCREEN, CLOSE UP",
+      "atSec": 1.98,
+      "x": 1330,
+      "y": 180,
+      "align": "center",
+      "size": 24
+     },
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  },
+  {
+   "id": "V_shelf",
+   "beats": [
+    "E02-A1-78",
+    "E02-A1-79",
+    "E02-A1-80",
+    "E02-A1-81"
+   ],
+   "start": 190.53,
+   "end": 200.6,
+   "component": "EngravingPlate",
+   "assets": [
+    "VIS-078",
+    "VIS-081",
+    "VIS-073",
+    "TXT-011",
+    "TXT-010",
+    "MOT-013",
+    "LOK-036",
+    "LOK-010",
+    "SFX-018",
+    "MUS-016",
+    "MUS-011",
+    "TEX-005",
+    "TRN-011",
+    "TRN-001"
+   ],
+   "props": {
+    "scene": "study",
+    "view": "shelf",
+    "study": {
+     "night": true,
+     "lightBand": {
+      "fromSec": 0.4,
+      "toSec": 9.07
+     },
+     "fragments": true,
+     "props": "inkpot",
+     "books": {
+      "label": "YOUNG: NO “RED” FIBRES",
+      "front": true,
+      "slipSec": -5,
+      "strikeSec": -5,
+      "toppleSec": -5
+     }
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A1-78",
+     190.53,
+     193.24
+    ],
+    [
+     "E02-A1-79",
+     193.24,
+     195.32
+    ],
+    [
+     "E02-A1-80",
+     195.32,
+     197.64
+    ],
+    [
+     "E02-A1-81",
+     197.64,
+     200.6
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "down",
+    "tone": "dark"
+   },
+   "fx": {
+    "dust": {
+     "count": 12,
+     "opacity": 0.18,
+     "color": "#FFE9B8"
+    }
+   },
+   "overlay": {
+    "tag": {
+     "parts": [
+      {
+       "text": "1844 → 1995",
+       "atSec": 3.97
+      }
+     ],
+     "at": "corner"
+    },
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ]
+   }
+  }
+ ]
+}

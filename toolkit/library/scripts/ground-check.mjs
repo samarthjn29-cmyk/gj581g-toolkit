@@ -17,7 +17,10 @@ let failed = false;
 for (const f of process.argv.slice(2)) {
   const act = JSON.parse(fs.readFileSync(f, "utf8"));
   const shots = act.beats.filter((b) => !TITLES.has(b.component));
-  const rows = shots.map((b) => ({ id: b.id, comp: b.component, g: b.ground ? (b.ground.kind === "paper" && b.ground.tone === "dark" ? "desk" : b.ground.kind) : b.component === "PerspectiveGrid" && b.props?.variant === "room" ? "room" : NATIVE[b.component] ?? "graphite", dur: b.end - b.start }));
+  // EngravingPlate (VIS-078, episode 2) is a full-frame drawn plate, not the theme canvas: each scene is its own picture
+  // (WCL-E02 act 1 Gate 2, 2 Dec 2026: the study wall, the speck, the eye and the geranium are four different grounds)
+  const plate = (b) => (b.component === "EngravingPlate" ? `plate:${b.props?.scene ?? "eye"}` : null);
+  const rows = shots.map((b) => ({ id: b.id, comp: b.component, g: b.ground ? (b.ground.kind === "paper" && b.ground.tone === "dark" ? "desk" : b.ground.kind) : b.component === "PerspectiveGrid" && b.props?.variant === "room" ? "room" : plate(b) ?? NATIVE[b.component] ?? "graphite", dur: b.end - b.start }));
   const total = rows.reduce((s, r) => s + r.dur, 0);
   const share = {};
   for (const r of rows) share[r.g] = (share[r.g] ?? 0) + r.dur;
