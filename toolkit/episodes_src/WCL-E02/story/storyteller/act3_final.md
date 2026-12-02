@@ -34,7 +34,7 @@ a3-31 | We'll come back to that, near the end. But for one spot, at one moment? 
 a3-32 | Look at your screen again. That yellow is almost certainly red and green dots, mixed to land on the right three numbers. | E2-15,E2-18 | return to the real phone zoom, the yellow square over its red and green dots
 a3-33 | [amused] Your phone's been pulling this on you all day. Nicely done, phone. | reflection | the phone shape gives a tiny smug bounce
 a3-34 | [thoughtful] Which brings us back to Dalton. Three kinds of cone, three numbers. | E2-17,E2-18 | the three bars beside Dalton's portrait
-a3-35 | And the speck says one of his three was simply never there. The middle-wave one. | E2-02 | the M bar empties to a dashed outline
+a3-35 | And the speck says one of his three was simply never there. Not the one Young picked. | E2-02,E2-03 | one bar empties to a dashed outline, unlabelled
 a3-36 | If three numbers can fake a rainbow's yellow... what happens to a world built from only two? | reflection | one bar flickers and greys out
 a3-37 | [short pause] And how on earth could anyone be sure of that, from a speck? | E2-19 | the speck under the tweezers, from act 1; hold
 

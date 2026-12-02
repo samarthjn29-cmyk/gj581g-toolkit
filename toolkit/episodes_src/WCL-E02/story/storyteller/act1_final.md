@@ -14,7 +14,7 @@ a1-11 | So what did the speck actually say? | reflection | back to the speck und
 a1-12 | The team copied short stretches of the genes that build the eye's colour pigments. Over and over, until there was enough to read. | E2-19 | one short strand drawn, then copies stacking up like a printing run
 a1-13 | They found the gene for one pigment. The one Young said was missing. | E2-02,E2-19 | flap lifts on Hunt et al. 1995, Science, p.985; underline "a LW but no MW opsin gene is present"
 a1-14 | [long pause] The red one was there. | E2-02,E2-03 | hold on that page; nothing moves
-a1-15 | What was missing was a different one. The so-called green one. Not a trace of it. | E2-02,E2-19 | an empty, dashed outline labelled middle-wave (M), 'so-called green' under it
+a1-15 | So if the red one was there... what was missing? [short pause] We'll get there. | reflection | a second gene slot, empty and unlabelled, a dashed outline
 a1-16 | Young had picked the wrong one. The guess most people had trusted... was wrong. | E2-03 | Young's label crossed through in red ink, the row of books tipping over
 a1-18 | [thoughtful] But hang on. How does a piece of a man's eye even make it to nineteen ninety-five? | E2-07 | page turn to a new engraved plate
 a1-18a | That story starts with a flower. | reflection | hand-coloured geranium plate begins to draw itself

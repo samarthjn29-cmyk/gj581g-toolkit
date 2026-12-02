@@ -13,7 +13,7 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 12,a1-12,narration,"The team copied short stretches of the genes that build the eye's colour pigments. Over and over, until there was enough to read.",,OK,FC3 OK/NO CLAIM,OK,3a67816d4fbf,2026-12-02
 13,a1-13,narration,They found the gene for one pigment. The one Young said was missing.,,OK,FC3 OK/NO CLAIM,FIX,4f686b976490,2026-12-02
 14,a1-14,narration,The red one was there.,,OK,,OK,639051ac7c7b,2026-12-02
-15,a1-15,narration,What was missing was a different one. The so-called green one. Not a trace of it.,,OK,FC3 OK/NO CLAIM,OK,a97bf850434e,2026-12-02
+15,a1-15,narration,So if the red one was there... what was missing? We'll get there.,,NO CLAIM,"NO CLAIM: question only; Sam 2 Dec ""Hold green back"" removes the M reveal from act 1",OK,,2026-12-02
 16,a1-16,narration,Young had picked the wrong one. The guess most people had trusted... was wrong.,,OK,,OK,b71006183906,2026-12-02
 17,a1-18,narration,But hang on. How does a piece of a man's eye even make it to nineteen ninety-five?,,NO CLAIM,,NO CLAIM,4f4246a55fa8,2026-12-02
 18,a1-18a,narration,That story starts with a flower.,,NO CLAIM,,NO CLAIM,a2f422b089cc,2026-12-02
@@ -102,7 +102,7 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 101,a3-32,narration,"Look at your screen again. That yellow is almost certainly red and green dots, mixed to land on the right three numbers.",,OK,,OK,e0bcf323ffac,2026-12-02
 102,a3-33,narration,"Your phone's been pulling this on you all day. Nicely done, phone.",,NO CLAIM,,NO CLAIM,815598b8792e,2026-12-02
 103,a3-34,narration,"Which brings us back to Dalton. Three kinds of cone, three numbers.",,OK,,OK,e75bb5c3fdd1,2026-12-02
-104,a3-35,narration,And the speck says one of his three was simply never there. The middle-wave one.,,OK,,OK,e47dcbc2cc05,2026-12-02
+104,a3-35,narration,And the speck says one of his three was simply never there. Not the one Young picked.,,OK,"OK: scope-reducing reword of the checked line (E2-02/E2-03 restated without naming M), Sam 2 Dec ""Hold green back""",OK,,2026-12-02
 105,a3-36,narration,If three numbers can fake a rainbow's yellow... what happens to a world built from only two?,,NO CLAIM,,NO CLAIM,2273215f2469,2026-12-02
 106,a3-37,narration,"And how on earth could anyone be sure of that, from a speck?",,NO CLAIM,,NO CLAIM,75de94047066,2026-12-02
 107,a4-01,narration,"To answer that, we go back to the speck. And this time, into the room.",,NO CLAIM,,NO CLAIM,9658f211a869,2026-12-02
@@ -187,7 +187,7 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 186,a5-34,narration,"For one second, this is as close as we can get to his flower.",,OK,FC3 OK/NO CLAIM,FIX,9b5c2a70f0b3,2026-12-02
 187,a5-35,narration,And here's the limit. We can compute which colours fold together for him.,,OK,,OK,d113f7e4d412,2026-12-02
 188,a5-36,narration,We can't compute how they felt.,,OK,,OK,be2e18894c02,2026-12-02
-189,a5-37,narration,Whatever you see on your screen right now is yours. Not his. Nobody can be certain of another person's sensations.,,OK,"voice-only reword after FC2 pass 2 item 1 (simulation shows grey, not sky-blue); claim E2-27 unchanged",OK,,2026-12-02
+189,a5-37,narration,Whatever you see on your screen right now is yours. Not his. Nobody can be certain of another person's sensations.,,OK,"voice-only reword after FC2 pass 2 item 1 (simulation shows grey, not sky-blue); claim E2-27 unchanged",OK,3090462e083c,2026-12-02
 190,a5-38,narration,"Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen.",,NO CLAIM,,NO CLAIM,9dab4c9517c3,2026-12-02
 191,a5-39,narration,Losing one number doesn't blank a colour out. It folds colours together.,,OK,,OK,b5f0a3384e08,2026-12-02
 192,a5-40,narration,Now flip it. What if you could get just one kind of cone talking? On its own?,,NO CLAIM,,NO CLAIM,a675bb591286,2026-12-02
