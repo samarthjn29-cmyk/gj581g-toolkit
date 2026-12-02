@@ -1,0 +1,247 @@
+row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
+1,a1-01,narration,"Nineteen ninety-five. A team in London and Cambridge, among them David Hunt and John Mollon, publishes what a speck of dried tissue told them.",,OK,FC3 OK/NO CLAIM,OK,ce67eef29631,2026-12-02
+2,a1-02,narration,It's no bigger than about a millimetre. Smaller than a grain of rice in your kitchen. And it used to be part of a man's eye.,,OK,,OK,0f22eb17dd2c,2026-12-02
+3,a1-03,narration,"What was left of this man's eyes has been kept dried, in air, for about a hundred and fifty years.",,OK,FC3 OK/NO CLAIM,OK,8c84e699ce13,2026-12-02
+4,a1-04,narration,And it's about to prove a very old guess about his eyes wrong. And the key to why is glowing on the screen in front of you.,,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",FIX,0bd1bf3713e5,2026-12-02
+5,a1-05,narration,"The man is John Dalton. For a long time, people thought they knew what was wrong with his eyes. Today, the real answer. And a colour your screen can't even show you.",,OK,FC3 OK/NO CLAIM,OK,a89642235d44,2026-12-02
+6,a1-06,narration,Dalton's own guess? The fluid inside his eyeball was tinted blue. Filtering out the red.,,OK,,OK,e278adb2c4c4,2026-12-02
+7,a1-07,narration,"But the scientist Thomas Young said it was ""much more simple"" to suppose something else.",,OK,FC3 OK/NO CLAIM,OK,b6474c0db698,2026-12-02
+8,a1-08,narration,"Dalton, Young thought, was missing the fibres in the retina, the back of the eye, meant to ""perceive red"".",,OK,FC3 OK/NO CLAIM,OK,8a841fec5019,2026-12-02
+9,a1-09,narration,"And honestly? Fair guess. Dalton himself said the red end of a rainbow from a prism looked like ""little more than a shade, or defect of light.""",,OK,FC3 OK/NO CLAIM,FIX,b17e6f5e04db,2026-12-02
+10,a1-10,narration,Most people since Young went with it.,,OK,,OK,380a7b36cb48,2026-12-02
+11,a1-11,narration,So what did the speck actually say?,,NO CLAIM,,NO CLAIM,4668bc46c31e,2026-12-02
+12,a1-12,narration,"The team copied short stretches of the genes that build the eye's colour pigments. Over and over, until there was enough to read.",,OK,FC3 OK/NO CLAIM,OK,3a67816d4fbf,2026-12-02
+13,a1-13,narration,They found the gene for one pigment. The one Young said was missing.,,OK,FC3 OK/NO CLAIM,FIX,4f686b976490,2026-12-02
+14,a1-14,narration,The red one was there.,,OK,,OK,639051ac7c7b,2026-12-02
+15,a1-15,narration,What was missing was a different one. The so-called green one. Not a trace of it.,,OK,FC3 OK/NO CLAIM,OK,a97bf850434e,2026-12-02
+16,a1-16,narration,Young had picked the wrong one. The guess most people had trusted... was wrong.,,OK,,OK,b71006183906,2026-12-02
+17,a1-18,narration,But hang on. How does a piece of a man's eye even make it to nineteen ninety-five?,,NO CLAIM,,NO CLAIM,4f4246a55fa8,2026-12-02
+18,a1-18a,narration,That story starts with a flower.,,NO CLAIM,,NO CLAIM,a2f422b089cc,2026-12-02
+19,a1-19,narration,A pink geranium. Nothing rare. The kind you've probably walked past this week.,,OK,FC3 OK/NO CLAIM,OK,2bd1286d284c,2026-12-02
+20,a1-20,narration,"By day, to him, it looked almost exactly sky-blue. By candlelight, in his words, it became ""what I called red.""",,OK,,OK,e4d1cf460347,2026-12-02
+21,a1-21,narration,Dalton guessed a blue fluid in his eyes was to blame. And he wanted that tested.,,OK,,OK,082c81bbc7f8,2026-12-02
+22,a1-21a,narration,So he asked for his own eyes to be examined. After he died.,,OK,,OK,3e271a89da7b,2026-12-02
+23,a1-22,narration,"When he died, his doctor, Joseph Ransome, did exactly that.",,OK,,OK,106063137b20,2026-12-02
+24,a1-23,narration,Ransome collected the fluids of one eye into watch-glasses.,,OK,,OK,b763d0d3aea1,2026-12-02
+25,a1-24,narration,"A watch-glass is a small, shallow, curved glass dish. Like the glass over a pocket watch's face.",,OK,,OK,37396fc9f4be,2026-12-02
+26,a1-25,narration,"And the fluids were clear. ""Perfectly pellucid,"" the report says. Basically, see-through. No blue.",,OK,,OK,4e08e3cfa12d,2026-12-02
+27,a1-26,narration,Well. There goes Dalton's guess.,,NO CLAIM,,NO CLAIM,3347c1ac586a,2026-12-02
+28,a1-27,narration,But here's the thing. Ransome didn't throw the eyes away.,,OK,,OK,fca525bdc659,2026-12-02
+29,a1-28,narration,"He kept them dried, in air, not in any fluid. And fragments survived.",,OK,,OK,2fbe604cdf5a,2026-12-02
+30,a1-29,narration,Those are the fragments that speck came from.,,OK,,OK,e2b5a778704a,2026-12-02
+31,a1-30,narration,Two famous guesses. Dalton's fell to a watch-glass. Young's fell to a speck of DNA.,,OK,,OK,6fce866cc23a,2026-12-02
+32,a1-31,narration,Which leaves the real question. What was actually different about his eyes?,,NO CLAIM,,NO CLAIM,04b2a3b5db8d,2026-12-02
+33,a1-32,narration,And why is the answer hiding in the screen you're watching right now?,,NO CLAIM,,NO CLAIM,6157a429e076,2026-12-02
+34,a1-33,narration,The catch? That answer sat in those dried fragments for about a hundred and fifty years. Waiting for a way to read it.,,OK,FC3 OK/NO CLAIM,FIX,1f69ab5261de,2026-12-02
+35,a2-01,narration,Picture those fragments on a shelf. Which raises a question. What would it take to actually read them?,,OK,,OK,85a3a07f34ea,2026-12-02
+36,a2-02,narration,First a Manchester student hall named after Dalton kept them. Then a Manchester science society.,,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",OK,451c99c6b76a,2026-12-02
+37,a2-03,narration,They narrowly survived wartime air raids. Not a sentence you expect to say about an eye.,,OK,,OK,660cfe33b193,2026-12-02
+38,a2-04,narration,"Today they're with the Science Museum Group, in Manchester.",,OK,,OK,5108dab251ac,2026-12-02
+39,a2-05,narration,"But out in the world, colour blindness was turning into a problem.",,OK,FC3 OK/NO CLAIM,OK,c75cbdef9f52,2026-12-02
+40,a2-06,narration,"Edinburgh, eighteen fifty-five. George Wilson publishes what's been called the first book on colour blindness.",,OK,,OK,d67065b58d5e,2026-12-02
+41,a2-07,narration,"And look at the subtitle. ""The danger attending the present system of railway and marine coloured signals.""",,OK,,OK,52ba26d80432,2026-12-02
+42,a2-08,narration,In plain words? Trains and ships were talking in colour. And Wilson's warning was that not everyone heard the same thing.,,OK,,OK,1910fb2375bd,2026-12-02
+43,a2-11,narration,His book even reprinted a letter from James Clerk Maxwell.,,OK,FC3 OK/NO CLAIM,OK,5d0c8cf74d8a,2026-12-02
+44,a2-11b,narration,"Maxwell had a spinning top. Put paper discs of colour on it, spin, and the colours blur into one you can measure.",,OK,FC3 OK/NO CLAIM,,fc745281653a,2026-12-02
+45,a2-11a,narration,Clever. But a top can measure what you see. It can't open up an eye.,,NO CLAIM,,NO CLAIM,212ab8fb7aba,2026-12-02
+46,a2-12,narration,"A few years later, Maxwell wrote to his old friend, the physicist P. G. Tait, about one of his students.",,OK,,OK,ce05889c3d93,2026-12-02
+47,a2-13,narration,"""I have got a good specimen of colour blindness in my class. I experimented on him yesterday.""",,OK,,OK,4c6a79dbdf1c,2026-12-02
+48,a2-14,narration,"""He is absent today I hope not in fear of the top.""",,OK,,OK,0d140fff2d23,2026-12-02
+49,a2-15,narration,But then it stopped being funny.,,OK,FC3 OK/NO CLAIM,NO CLAIM,9ca4874cc71a,2026-12-02
+50,a2-16,narration,"Sweden. A November night, near a place called Lagerlunda.",,OK,,OK,23ea76ed3599,2026-12-02
+51,a2-17,narration,Two express trains collide head-on. Nine people are killed.,,OK,,OK,24447cffd106,2026-12-02
+52,a2-18,narration,"Frithiof Holmgren, a physiologist, blamed colour blindness. In the driver, or the man who oiled his engine.",,OK,FC3 OK/NO CLAIM,OK,5ded36622c85,2026-12-02
+53,a2-19,narration,Both had died. So neither was ever tested.,,OK,,OK,26930431aba7,2026-12-02
+54,a2-20,narration,"Testing of railway staff followed anyway. Holmgren's own test, with coloured wool.",,OK,,OK,cb939e492091,2026-12-02
+55,a2-21,narration,"A much later look said the crash ""cannot be attributed to color blindness alone.""",,OK,,OK,87dc9ceece71,2026-12-02
+56,a2-23,narration,"Either way, colour blindness wasn't a curiosity anymore. People believed it could cost lives.",,OK,,OK,3835e7237525,2026-12-02
+57,a2-09,narration,Think of the last time you stopped at a red light without thinking... You trusted a colour. Every train driver reading those signal lamps did the same.,,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",NO CLAIM,349e5cee1a04,2026-12-02
+58,a2-22,narration,"And in Manchester, what was left of Dalton's eyes was still sitting there. Nobody could read it yet.",,OK,,OK,cad91a221b93,2026-12-02
+59,a2-24,narration,Nineteen eighty-six. Jeremy Nathans and colleagues find the genes for the eye's three colour pigments.,,OK,,OK,a1257a8bc0d8,2026-12-02
+60,a2-25,narration,"The long-wave and middle-wave ones, so-called red and green, sit side by side on the X chromosome. Three pigments. Hold that number.",,OK,FC3 OK/NO CLAIM,OK,2692e85bd6df,2026-12-02
+61,a2-26,narration,Changes in that pair cause red-green colour blindness.,,OK,,OK,1220c7b6ba50,2026-12-02
+62,a2-27,narration,"Now, at last, there was a way in. But to test what, exactly?",,NO CLAIM,,NO CLAIM,d02a2f12a64c,2026-12-02
+63,a2-28,narration,The old answer most people had trusted. Thomas Young's.,,OK,,OK,a9d69fd24cc1,2026-12-02
+64,a2-29,narration,"To be fair, he was careful. He noted Dalton's blue fluid ""has not been observed by anatomists.""",,OK,,OK,6749d1f9f5a2,2026-12-02
+65,a2-31,narration,Here's the part that gets me.,,NO CLAIM,,NO CLAIM,73aa9c84eb02,2026-12-02
+66,a2-32,narration,Young's big idea was that each spot of your eye has just three kinds of light-sensitive particle. He's the man who made that idea famous.,,OK,,OK,2bec035d9985,2026-12-02
+67,a2-33,narration,And that idea is exactly what you need to read Dalton's fragments.,,OK,,OK,ff6748a10897,2026-12-02
+68,a2-34,narration,Which means the man whose idea unlocks the fragments... is the man those fragments would prove wrong.,,OK,FC3 OK/NO CLAIM,OK,876116f84963,2026-12-02
+69,a2-35,narration,"First, then, we need Young's idea. And it starts on the screen in front of you.",,NO CLAIM,,NO CLAIM,f96305f6e28e,2026-12-02
+70,a3-01,narration,"Thomas Young had a problem. And the strange part is, you can check his answer right now. Right where you're sitting.",,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",NO CLAIM,c1b0bb632ae8,2026-12-02
+71,a3-02,narration,Find something yellow on your screen. A banana emoji. A sticky-note icon. A warning sign. Anything.,,OK,FC3 OK/NO CLAIM,NO CLAIM,e093fae6bec3,2026-12-02
+72,a3-03,narration,"Yellow, right? Keep that yellow in mind. It's about to get strange.",,NO CLAIM,,NO CLAIM,2ce18aaa7b16,2026-12-02
+73,a3-04,narration,Here's what Young was up against.,,NO CLAIM,,NO CLAIM,bcba8502238c,2026-12-02
+74,a3-05,narration,There are countless colours out there. Every shade of every flower.,,NO CLAIM,,NO CLAIM,4f533e56bcc0,2026-12-02
+75,a3-06,narration,So how does one tiny spot in your eye tell them all apart?,,NO CLAIM,,NO CLAIM,12f64a74b9dc,2026-12-02
+76,a3-07,narration,"The obvious answer? A detector for every colour. One for yellow, one for orange, one for that exact teal.",,NO CLAIM,,NO CLAIM,40df4cf8ee29,2026-12-02
+77,a3-08,narration,That's a lot of detectors. For one spot.,,NO CLAIM,,NO CLAIM,c09442e1901b,2026-12-02
+78,a3-09,narration,"Young went the other way. A small number of kinds of sensitive particle, at each point of the retina. Just three.",,OK,,OK,b93363f885fb,2026-12-02
+79,a3-10,narration,"At first he picked red, yellow and blue. Later, red, green and violet. He changed his mind. Scientists do that.",,OK,FC3 OK/NO CLAIM,OK,1731e69302b6,2026-12-02
+80,a3-11,narration,Three? For everything? Sounds like a cheat. So don't take his word for it. Check it.,,NO CLAIM,,NO CLAIM,0cd1e7983991,2026-12-02
+81,a3-12,narration,Remember the yellow on your screen? This is where it pays off.,,OK,FC3 OK/NO CLAIM,NO CLAIM,920e303afa57,2026-12-02
+82,a3-13,narration,"Now imagine getting closer than your eyes allow. Under a strong magnifier, it looks something like this.",,OK,FC3 OK/NO CLAIM,FIX,1408d1bdb0aa,2026-12-02
+83,a3-14,narration,Your phone screen almost certainly has tiny dots in just three colours. Red. Green. Blue.,,OK,,OK,dfdbc32d1a3c,2026-12-02
+84,a3-15,narration,Not one of them is yellow.,,OK,,OK,b7c1ea35d4f6,2026-12-02
+85,a3-16,narration,Then where's the yellow coming from? It's red light plus green light. That's it.,,OK,,OK,2ef8ef4e1f18,2026-12-02
+86,a3-17,narration,"And get this. To a typical eye, the right mix of red and green light can look identical. Identical to the pure yellow of a rainbow.",,OK,,OK,00dbe77db048,2026-12-02
+87,a3-18,narration,"Side by side, most people couldn't tell which is which.",,OK,,OK,15601c35921a,2026-12-02
+88,a3-19,narration,"Maxwell, the spinning-top man, pointed out the one difference. A prism can split the mix. Your eye can't.",,OK,,OK,5cab8f5b3460,2026-12-02
+89,a3-20,narration,Your eye isn't reading the light like a label. It's doing something cheaper. And cleverer.,,NO CLAIM,,NO CLAIM,2c708c31b4bf,2026-12-02
+90,a3-21,narration,Today we know what Young's three are. Three kinds of light-sensitive cell in the back of your eye. They're called cones.,,OK,,OK,9905d8624319,2026-12-02
+91,a3-22,narration,"Each is named by the light it responds to most. Light comes in waves, longer and shorter, right across the rainbow. So: long-wave, middle-wave and short-wave cones. L, M and S.",,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",OK,762c29aebe44,2026-12-02
+92,a3-23,narration,"And each one answers a broad band of light, overlapping its neighbours. Not one colour each.",,OK,,OK,0faaf9d1ac41,2026-12-02
+93,a3-24,narration,"The nicknames, red, green and blue? Just that. Nicknames.",,OK,,OK,4a22add6bb19,2026-12-02
+94,a3-25,narration,"Stay with me, because this is the whole trick.",,NO CLAIM,,NO CLAIM,83adb4c54f1c,2026-12-02
+95,a3-26,narration,Whatever light lands on one spot of your retina gets boiled down to three numbers.,,OK,,OK,c556cbea6f68,2026-12-02
+96,a3-27,narration,How strongly that light excites your L cones. Your M cones. Your S cones.,,OK,,OK,9e475129a285,2026-12-02
+97,a3-28,narration,"Two lights that give the same three numbers look identical, side by side.",,OK,,OK,0cf267ab3cf7,2026-12-02
+98,a3-29,narration,"That's the trick your screen plays. Different light, mixed just right, same three numbers. Your eye can't tell.",,OK,,OK,6d86a2a38ac8,2026-12-02
+99,a3-30,narration,"Now, one honest footnote. What you see also depends on what's around it. And on what you just looked at.",,OK,,OK,ebea435cd907,2026-12-02
+100,a3-31,narration,"We'll come back to that, near the end. But for one spot, at one moment? Three numbers.",,OK,,OK,b845dca7e14b,2026-12-02
+101,a3-32,narration,"Look at your screen again. That yellow is almost certainly red and green dots, mixed to land on the right three numbers.",,OK,,OK,e0bcf323ffac,2026-12-02
+102,a3-33,narration,"Your phone's been pulling this on you all day. Nicely done, phone.",,NO CLAIM,,NO CLAIM,815598b8792e,2026-12-02
+103,a3-34,narration,"Which brings us back to Dalton. Three kinds of cone, three numbers.",,OK,,OK,e75bb5c3fdd1,2026-12-02
+104,a3-35,narration,And the speck says one of his three was simply never there. The middle-wave one.,,OK,,OK,e47dcbc2cc05,2026-12-02
+105,a3-36,narration,If three numbers can fake a rainbow's yellow... what happens to a world built from only two?,,NO CLAIM,,NO CLAIM,2273215f2469,2026-12-02
+106,a3-37,narration,"And how on earth could anyone be sure of that, from a speck?",,NO CLAIM,,NO CLAIM,75de94047066,2026-12-02
+107,a4-01,narration,"To answer that, we go back to the speck. And this time, into the room.",,NO CLAIM,,NO CLAIM,9658f211a869,2026-12-02
+108,a4-02,narration,"London, the Institute of Ophthalmology. David Hunt, Kanwaljit Dulai and James Bowmaker.",,OK,,OK,7e47358f39d8,2026-12-02
+109,a4-03,narration,"And from Cambridge, John Mollon. A small team, with a very old question.",,OK,,OK,1928d66ef60b,2026-12-02
+110,a4-05,narration,"What they've got are dried specks, taken from what they judged to be the retina. The back of the eye, where the cones live.",,OK,,OK,9095c20628b1,2026-12-02
+111,a4-06,narration,"Here's the catch. A speck of old, dried tissue like that holds only a tiny amount of DNA.",,OK,FC3 OK/NO CLAIM,FIX,5fb1c7751d0d,2026-12-02
+112,a4-07,narration,So they pick short stretches of the colour-pigment genes. And they copy them. Then they copy the copies.,,OK,FC3 OK/NO CLAIM,FIX,f54461ee5c9a,2026-12-02
+113,a4-08,narration,Millions of times over.,,OK,,OK,be8693e0f435,2026-12-02
+114,a4-09,narration,"Basically, a photocopier for one line of a very, very long book.",,NO CLAIM,,NO CLAIM,83b1ee450795,2026-12-02
+115,a4-10,narration,If you're a sceptic... and you should be... here's your question.,,NO CLAIM,,NO CLAIM,0d62358c8999,2026-12-02
+116,a4-11,narration,How do you know that DNA is Dalton's? And not from someone who handled it?,,NO CLAIM,,NO CLAIM,077d6f77e8a0,2026-12-02
+117,a4-12,narration,Fair question. They took samples from inside the eye. Sterile gloves. A fresh room.,,OK,,OK,1e38b915e894,2026-12-02
+118,a4-13,narration,"And each copying run used a different piece. Same result, every time.",,OK,,OK,cd91840edf78,2026-12-02
+119,a4-13a,narration,Careful people. Which is what you want when your evidence is the size of a crumb.,,NO CLAIM,,NO CLAIM,4111a8fbbcb9,2026-12-02
+120,a4-14,narration,But the best answer is sneakier. It's about what they didn't find.,,NO CLAIM,,NO CLAIM,8afbbcbac78f,2026-12-02
+121,a4-15,narration,Think about it. Stray DNA tends to add things. It can make a gene show up that shouldn't be there.,,OK,,OK,089bfe5fc5f0,2026-12-02
+122,a4-16,narration,It can't easily make one vanish. An absence is hard to fake.,,OK,,OK,93f39ebbc3aa,2026-12-02
+123,a4-16b,narration,"And the long-wave gene, right next door, copied fine. So the DNA was readable.",,OK,FC3 OK/NO CLAIM,,c377f85e74c1,2026-12-02
+124,a4-16a,narration,Which is a weird thing to be glad about. Evidence by nothing.,,NO CLAIM,,NO CLAIM,d1508e2fe314,2026-12-02
+125,a4-17,narration,"So what did the speck actually show? Now that you know about three numbers, you can see it for yourself.",,OK,FC3 OK/NO CLAIM,NO CLAIM,d9d2552d1fb8,2026-12-02
+126,a4-18,narration,The long-wave and middle-wave genes sit side by side on the X chromosome. Think of it as a pop-up page.,,OK,FC3 OK/NO CLAIM,OK,a33bb886d331,2026-12-02
+127,a4-19,narration,"On a typical page, open the book, and both rise. L. Then M.",,OK,,OK,ca4b686d2ea1,2026-12-02
+128,a4-20,narration,Dalton's page. L rises.,,OK,,OK,7cebd00bed84,2026-12-02
+129,a4-21,narration,And next to it... nothing. No middle-wave gene.,,OK,,OK,216023cb33f4,2026-12-02
+130,a4-22,narration,"Remember the question? A world built from only two numbers? That was Dalton's world. Every spot of his retina gave him two, not three.",,OK,,OK,2be716a379fa,2026-12-02
+131,a4-23,narration,Young thought the long-wave one was gone. The so-called red one.,,OK,,OK,eed2ba90872e,2026-12-02
+132,a4-24,narration,Not red. Green.,,OK,,OK,e52b76b6352b,2026-12-02
+133,a4-26,narration,That's called being a deuteranope. No middle-wave pigment at all.,,OK,,OK,d51010c8b6dd,2026-12-02
+134,a4-27,narration,"If you caught the last episode, we left a question hanging there: hold that thought. Was Thomas Young right about Dalton?",,OK,FC3 OK/NO CLAIM,OK,8f33d0da16f8,2026-12-02
+135,a4-28,narration,Here's the answer. He was right about three. And wrong about which one.,,OK,,OK,eda23b2c2694,2026-12-02
+136,a4-28a,narration,"And it took his own idea, three kinds of cone, to show it.",,OK,,OK,c15eb1fe0fb6,2026-12-02
+137,a4-29,narration,"A fair miss, mind you. Dalton's own words had pointed him at red.",,OK,,OK,0f46e4152ee9,2026-12-02
+138,a4-29a,narration,Turns out someone with no middle-wave cone sees that end of the rainbow as dim too. Young had a real clue. It just pointed the wrong way.,,OK,FC3 OK/NO CLAIM,,2e14d25c4f45,2026-12-02
+139,a4-30,narration,"Even so, Hunt's team went back to Dalton's own descriptions. They fit this answer at least as well as the old one.",,OK,,OK,7d6f3b36db4d,2026-12-02
+140,a4-31,narration,A long tradition. Contradicted by a gene that wasn't there.,,OK,,OK,ce553f2ee892,2026-12-02
+141,a4-32,narration,"And you? At the back of your eyes right now are L, M and S cones. Probably.",,OK,,OK,8211ee9fac4e,2026-12-02
+142,a4-33,narration,And the genes for your L and M sit on your X chromosome too.,,OK,,OK,59baeaa17d84,2026-12-02
+143,a4-34,narration,Here's why that matters. Men have one X. Women have two.,,OK,,OK,ecd84c0cd7ba,2026-12-02
+144,a4-36,narration,And that's a big part of why red-green colour blindness is far more common in men.,,OK,,OK,52779efead9b,2026-12-02
+145,a4-37,narration,"About eight men in every hundred, of European descent. In women, it's far rarer.",,OK,,OK,f95952b617d1,2026-12-02
+146,a4-38,narration,"Dalton's exact kind, with no middle-wave pigment at all, is rarer still.",,OK,,OK,164af60d765c,2026-12-02
+147,a4-39,narration,So say your family is of European descent. Think of a dozen men you know. Odds are better than even that one of them sees some colours differently from most people.,,OK,,OK,cc6a6d0eb086,2026-12-02
+148,a4-40,narration,Maybe he's never mentioned it. Maybe he doesn't even know. Maybe it's you.,,NO CLAIM,,NO CLAIM,37ecb873eae5,2026-12-02
+149,a4-41,narration,But that still leaves Dalton's flower.,,OK,,OK,349bb7596238,2026-12-02
+150,a4-42,narration,Missing one cone is one thing. But a pink geranium looking sky-blue by day?,,OK,,OK,d605c779dec7,2026-12-02
+151,a4-43,narration,How does losing the so-called green one turn a pink flower blue?,,NO CLAIM,,NO CLAIM,044f31093257,2026-12-02
+152,a5-01,narration,Dalton had a problem of his own. He kept mixing up colours that most people around him never mixed up. And one book tried to give colours proper names.,,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",OVERSTATED,4f715b488044,2026-12-02
+153,a5-02,narration,It's called Werner's Nomenclature of Colours. It came out years after Dalton first wrote about his eyes.,,OK,FC3 OK/NO CLAIM,OK,576249ca6cad,2026-12-02
+154,a5-03,narration,Page after page of little swatches. Each one named. Each one matched to things in nature. Animals. Plants. Minerals.,,OK,FC3 OK/NO CLAIM,FIX,212e0f8957f2,2026-12-02
+155,a5-04,narration,"Darwin carried a copy on the Beagle. Colour, sorted. Very tidy.",,OK,,OK,fb50a0cc3a08,2026-12-02
+156,a5-05,narration,Now put Dalton next to that row.,,NO CLAIM,,NO CLAIM,4464fa5e1c7f,2026-12-02
+157,a5-06,narration,He once wrote that the face of a laurel leaf was a good match for a stick of red sealing-wax.,,OK,,OK,f69be7dc6344,2026-12-02
+158,a5-07,narration,"A leaf. And sealing-wax. Green and red, to you. To him... a good match.",,OK,,OK,7d084353071e,2026-12-02
+159,a5-08,narration,"He kept testing himself, too. The Science Museum Group holds a little booklet of coloured silk threads he used.",,OK,FC3 OK/NO CLAIM,OVERSTATED,08b85eb83da5,2026-12-02
+160,a5-10,narration,He used it to check his own colour vision. It records what he saw by daylight. And again by candlelight.,,OK,FC3 OK/NO CLAIM,FIX,720b55822402,2026-12-02
+161,a5-11,narration,"A grown man, quizzing his own eyes with thread.",,NO CLAIM,,NO CLAIM,198abcdfbbab,2026-12-02
+162,a5-12,narration,"And then there's the geranium. By day, almost exactly sky-blue. By candlelight, ""what I called red.""",,OK,,OK,ed070c7de9af,2026-12-02
+163,a5-13,narration,So how does a missing middle-wave cone do that?,,NO CLAIM,,NO CLAIM,6bc81ec01296,2026-12-02
+164,a5-14,narration,"The tempting answer is a filter. Take the green light out, leave everything else the same.",,NO CLAIM,,NO CLAIM,bed4e8982feb,2026-12-02
+165,a5-15,narration,He already tried a filter idea once. The blue fluid. That went well.,,OK,,OK,c1009262a07e,2026-12-02
+166,a5-16,narration,But nothing is filtering out the green. He just never had the middle number. So colours that differ for you land on the same answer for him.,,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",OK,752792415b36,2026-12-02
+167,a5-17,narration,Think back to the three numbers. Dalton's eyes only ever gave him two.,,OK,,OK,6065cbcc321a,2026-12-02
+168,a5-18,narration,"With only two, lots of colours that look different to you land on the same pair. They fold onto one simpler scale.",,OK,,OK,70c5b83e33cb,2026-12-02
+169,a5-19,narration,"Drawn simply, it's a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.",,OK,,OK,e491f0e5a51d,2026-12-02
+170,a5-20,narration,"In daylight, a pink flower like his lands on the blue side of that grey.",,OK,FC3 OK/NO CLAIM,FIX,d775f85d584c,2026-12-02
+171,a5-20a,narration,Bluish. A little washed out. But blue.,,OK,FC3 OK/NO CLAIM,FIX,4fdfdf2b53f6,2026-12-02
+172,a5-21,narration,Now light a candle. Candlelight has far less blue in it than daylight.,,OK,,OK,24e06cf5179a,2026-12-02
+173,a5-22,narration,That missing blue nudges the same flower across the grey point. Onto the red side.,,OK,,OK,125558048686,2026-12-02
+174,a5-23,narration,"The flower doesn't change. The light does. And with only two numbers, that's enough to tip it over.",,OK,,OK,3601cd1243a0,2026-12-02
+175,a5-24,narration,Here's a version on your screen. Simulated. A computer's best guess at which colours fold together.,,OK,,OK,7bde77cea30e,2026-12-02
+176,a5-25,narration,"First, the real geranium in daylight. The pink you'd see.",,OK,,OK,ddaca0335108,2026-12-02
+177,a5-26,narration,"Now the same photo, computed for an eye with no middle-wave cone.",,OK,,OK,6a82c856a289,2026-12-02
+178,a5-27,narration,It drains toward a washed-out grey.,,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",WRONG,b3b47829d86c,2026-12-02
+179,a5-27a,narration,"Notice the computer doesn't land on sky-blue. It shows which colours he'd mix up, not what he'd call them.",,OK,FC3 OK/NO CLAIM,,0434c4b4b3ce,2026-12-02
+180,a5-28,narration,Now the candle. And it shifts again... to the colours he'd confuse with red.,,OK,,OK,186854d6b1ea,2026-12-02
+181,a5-29,narration,And this isn't only a computer talking. Hunt's team showed the same kind of flower to a modern deuteranope.,,OK,,OK,ccf1734a63cd,2026-12-02
+182,a5-30,narration,"By day, in that person's words, like the sky. A little washed out. By candlelight, red.",,OK,,OK,f03c14fc377d,2026-12-02
+183,a5-31,narration,Just what Dalton described.,,OK,,OK,1c1c6569b089,2026-12-02
+184,a5-32,narration,Look at it one more time. Daylight. Then candle.,,NO CLAIM,,NO CLAIM,0dbb26909363,2026-12-02
+185,a5-33,narration,"A pink geranium, the kind he looked at by candlelight, all those years ago.",,OK,FC3 OK/NO CLAIM,OK,faa77c9d2d92,2026-12-02
+186,a5-34,narration,"For one second, this is as close as we can get to his flower.",,OK,FC3 OK/NO CLAIM,FIX,9b5c2a70f0b3,2026-12-02
+187,a5-35,narration,And here's the limit. We can compute which colours fold together for him.,,OK,,OK,d113f7e4d412,2026-12-02
+188,a5-36,narration,We can't compute how they felt.,,OK,,OK,be2e18894c02,2026-12-02
+189,a5-37,narration,Whatever you see on your screen right now is yours. Not his. Nobody can be certain of another person's sensations.,,OK,"voice-only reword after FC2 pass 2 item 1 (simulation shows grey, not sky-blue); claim E2-27 unchanged",OK,,2026-12-02
+190,a5-38,narration,"Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen.",,NO CLAIM,,NO CLAIM,9dab4c9517c3,2026-12-02
+191,a5-39,narration,Losing one number doesn't blank a colour out. It folds colours together.,,OK,,OK,b5f0a3384e08,2026-12-02
+192,a5-40,narration,Now flip it. What if you could get just one kind of cone talking? On its own?,,NO CLAIM,,NO CLAIM,a675bb591286,2026-12-02
+193,a5-41,narration,What colour would that even be?,,NO CLAIM,,NO CLAIM,1bcf1bcba7fa,2026-12-02
+194,a6-01,narration,Somebody actually tried it.,,OK,,OK,524c79badc99,2026-12-02
+195,a6-02,narration,A team at UC Berkeley and the University of Washington mapped single cones in a tiny patch of retina.,,OK,,OK,a91669b1fea6,2026-12-02
+196,a6-03,narration,"Then they aimed tiny laser doses at the M cones, to set them off as nearly alone as they could.",,OK,,OK,b7d6fdc80cd4,2026-12-02
+197,a6-04,narration,Why lasers?,,NO CLAIM,,NO CLAIM,6fa91ff53c28,2026-12-02
+198,a6-05,narration,"Because no natural light can do it. M sits between L and S, and overlaps both.",,OK,,OK,85f8129fd449,2026-12-02
+199,a6-06,narration,Light that sets off M sets off a neighbour too. M never gets to talk alone.,,OK,,OK,2d6acc76873a,2026-12-02
+200,a6-07,narration,"Five people looked into that laser. Two of them were the lead scientists, looking at their own experiment. Imagine being them.",,OK,FC3 OK/NO CLAIM,OK,c3f822f47982,2026-12-02
+201,a6-08,narration,"They described a blue-green ""of unprecedented saturation.""",,OK,,OK,337c659d3fe2,2026-12-02
+202,a6-09,narration,That's scientist for... wow.,,NO CLAIM,,NO CLAIM,9b4abd6c6833,2026-12-02
+203,a6-10,narration,"They named it olo. Zero, one, zero. The three numbers they were aiming for: no L, full M, no S.",,OK,,OK,1eee79e6dd4b,2026-12-02
+204,a6-11,narration,But the aim wasn't perfect. The team confirmed only a partial success.,,OK,,OK,edeb1816c603,2026-12-02
+205,a6-12,narration,"And at least one outside vision scientist, John Barbur, disputes calling it a new colour.",,OK,,OK,61ec4aa1a60c,2026-12-02
+206,a6-13,narration,"And you? Think of those red, green and blue dots on your screen.",,OK,,OK,aadc12088513,2026-12-02
+207,a6-14,narration,None of them can set off M alone.,,OK,,OK,732f003c352a,2026-12-02
+208,a6-15,narration,Your screen can't make it.,,OK,,OK,a1235d2245c8,2026-12-02
+209,a6-16,narration,"Any olo you see here is a stand-in. Roorda, from the team, says the version on a screen ""absolutely pales by comparison.""",,OK,,OK,6bcbe365517e,2026-12-02
+210,a6-17,narration,We'll come back to olo later in the season.,,NO CLAIM,,NO CLAIM,8acb9be0c98a,2026-12-02
+211,a6-18,narration,But think about what they changed. Not the kind of light. Just which cones got it.,,OK,,OK,682c23afba68,2026-12-02
+212,a6-19,narration,"Dalton once thought the answer was sitting in the fluid of his eyes. In that watch-glass, it wasn't. And it isn't in the light either.",,OK,,OK,8842f56ba9fc,2026-12-02
+213,a6-20,narration,"It's made from the numbers your cones send on. Three, for most of you.",,OK,"FC3 replacement applied verbatim (a5-27: picture note fixed, spoken line unchanged) 2 Dec 2026",OK,9f83f77d412f,2026-12-02
+214,a6-21,narration,And your own eyes can make a colour that isn't in the light reaching you. No laser needed.,,OK,FC3 OK/NO CLAIM,FIX,56aea11efce1,2026-12-02
+215,a7-01,narration,One last question. If the colour wasn't in his eye's fluid... and it isn't in the light... where is it? Let the watch-glass help.,,OK,FC3 OK/NO CLAIM,NO CLAIM,eefce8df8c30,2026-12-02
+216,a7-02,narration,It held the fluid from one of Dalton's eyes. Perfectly clear.,,OK,,OK,6f8923191bb5,2026-12-02
+217,a7-03,narration,Slide it over every picture in this story. The speck. The shelf. The phone. The pop-up page. The flower. The colour we couldn't show.,,NO CLAIM,,NO CLAIM,4c10d8ea15bd,2026-12-02
+218,a7-04,narration,Nothing changes colour.,,OK,,OK,9dc37899230a,2026-12-02
+219,a7-06,narration,"To be fair, Ransome did find one thing tinted. The lens had yellowed, as you'd expect at Dalton's age. Yellow. Not blue.",,OK,FC3 OK/NO CLAIM,OK,a8b577b1a9f6,2026-12-02
+220,a7-08,narration,"Newton had put the whole idea in one line, long before any of this.",,OK,,OK,3274be8f64b6,2026-12-02
+221,a7-09,narration,"""For the Rays to speak properly are not coloured."" In plain words? The colour isn't sitting in the light itself.",,OK,FC3 OK/NO CLAIM,OK,27d5b4a2b0cd,2026-12-02
+222,a7-10,narration,Look at what each clue gave us.,,NO CLAIM,,NO CLAIM,a70d81c81116,2026-12-02
+223,a7-11,narration,"Dried fragments that outlived the man, and the air raids. Proof that something could still be read.",,OK,,OK,c11f98e4799b,2026-12-02
+224,a7-12,narration,A screen with no yellow dot. Proof that three numbers can fake a colour.,,OK,,OK,87addd8eb9d9,2026-12-02
+225,a7-12a,narration,A page where one gene never rose. Proof of which number Dalton lost.,,OK,,OK,e718bb14c262,2026-12-02
+226,a7-13,narration,"A flower that changed with the candle, not the petal. A sign of how two numbers fold a world together.",,OK,FC3 OK/NO CLAIM,OVERSTATED,49bed3798710,2026-12-02
+227,a7-13a,narration,"And a colour we couldn't show you. Strong evidence that cone signals, not the light, set what you see.",,OK,FC3 OK/NO CLAIM,OVERSTATED,2393fde7451a,2026-12-02
+228,a7-16,narration,Which moves the question this whole series is about. Is your red the same as my red?,,OK,FC3 OK/NO CLAIM,NO CLAIM,94259cf30b74,2026-12-02
+229,a7-17,narration,We still can't say. Not really.,,OK,,OK,4cc89889e83a,2026-12-02
+230,a7-17a,narration,Nobody can climb inside your head and check. Not even with a speck of DNA.,,OK,,OK,da5bb04018ea,2026-12-02
+231,a7-18,narration,"But we know where it starts. For most of you, red starts as three numbers in your eye. Dalton's started as two.",,OK,FC3 OK/NO CLAIM,FIX,bfc78da1c692,2026-12-02
+232,a7-18a,narration,"Two numbers. And a whole world of colour, folded to fit them.",,OK,,OK,dec05a40f775,2026-12-02
+233,a7-19a,narration,Earlier I promised you one footnote. What you see also depends on what you just looked at.,,OK,,OK,0d4f3a18b081,2026-12-02
+234,a7-20,narration,"Want proof? Try this. Right now, on this screen.",,NO CLAIM,,NO CLAIM,e834240a7a98,2026-12-02
+235,a7-21,narration,A coloured patch is about to appear. Stare at the small dot in its middle. About thirty seconds.,,OK,,OK,f5c209f3ed43,2026-12-02
+236,a7-22,narration,"Don't look away. When it turns white, keep your eyes on the dot.",,OK,,OK,ebb4e312775b,2026-12-02
+237,a7-23,narration,Go on. Really. I'll wait. I've got nowhere to be.,,NO CLAIM,,NO CLAIM,2652743bc413,2026-12-02
+238,a7-24,narration,White. Keep looking.,,NO CLAIM,,NO CLAIM,f5d8e5824c03,2026-12-02
+239,a7-25,narration,"See it? A faint patch, in the opposite colour. Most people will.",,OK,,OK,0aed7f0b30ba,2026-12-02
+240,a7-26,narration,Your screen is showing plain white. That colour isn't in the light reaching you.,,OK,,OK,477eafa8a3c3,2026-12-02
+241,a7-27,narration,It's made by your own tired cones and visual system.,,OK,,OK,03427e741a5b,2026-12-02
+242,a7-28,narration,That colour was made by you.,,OK,,OK,ca2314ec5a06,2026-12-02
+243,a7-28a,narration,Not the screen. Not the light. You.,,OK,,OK,8dd4bf058756,2026-12-02
+244,a7-29,narration,"Ransome searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",,OK,FC3 OK/NO CLAIM,FIX,2f4a51720f76,2026-12-02
+245,a7-30,narration,And if your own visual system can paint a colour that isn't in the light... what else is it painting?,,OK,,OK,1dfdc9e11324,2026-12-02
+246,a7-32,narration,And don't forget to live well.,,NO CLAIM,,NO CLAIM,93b813a65e8f,2026-12-02

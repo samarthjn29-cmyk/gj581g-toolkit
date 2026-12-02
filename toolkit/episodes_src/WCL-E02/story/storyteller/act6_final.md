@@ -6,7 +6,7 @@ a6-03 | Then they aimed tiny laser doses at the M cones, to set them off as near
 a6-04 | Why lasers? | reflection | the beam pauses
 a6-05 | Because no natural light can do it. M sits between L and S, and overlaps both. | E2-30,E2-17 | the three overlapping curves from act 3; M's curve sits under both neighbours
 a6-06 | Light that sets off M sets off a neighbour too. [deadpan] M never gets to talk alone. | E2-30 | a normal beam lights M and L together
-a6-07 | Five people looked into that laser. Two of them were the lead scientists, looking at their own experiment. | E2-29 | five simple figures; two of them marked as the scientists
+a6-07 | Five people looked into that laser. Two of them were the lead scientists, looking at their own experiment. [short pause] Imagine being them. | E2-29 | five simple figures; two of them marked as the scientists
 a6-08 | They described a blue-green "of unprecedented saturation." | E2-29 | the quote on screen
 a6-09 | [deadpan] That's scientist for... wow. | reflection | the quote holds
 a6-10 | They named it olo. Zero, one, zero. The three numbers they were aiming for: no L, full M, no S. | E2-29 | three bars from act 3 marked AIM: 0 · 1 · 0
@@ -19,8 +19,8 @@ a6-16 | [long pause] Any olo you see here is a stand-in. Roorda, from the team, 
 a6-17 | We'll come back to olo later in the season. | reflection | the hatched frame folds away
 a6-18 | [thoughtful] But think about what they changed. Not the kind of light. Just which cones got it. | E2-28,E2-30 | the beam and the mosaic, side by side
 a6-19 | Dalton once thought the answer was sitting in the fluid of his eyes. In that watch-glass, it wasn't. And it isn't in the light either. | E2-06,E2-37 | Ransome's watch-glass returns, clear, beside the beam
-a6-20 | It's made from what your cones report. | reflection | the three bars, lit by the cones
-a6-21 | [short pause] And your own cones can make a colour that isn't in the light reaching you. No laser needed. | E2-33 | a coloured patch appears, then a white one
+a6-20 | It's made from the numbers your cones send on. Three, for most of you. | reflection | the three bars, lit by the cones
+a6-21 | [short pause] And your own eyes can make a colour that isn't in the light reaching you. No laser needed. | E2-33 | a coloured patch appears, then a white one
 
 ## Applied (Story Editor notes, REVISE)
 - MUST a6-18: no longer says nothing happened to the light; only that they changed which cones got it, not the kind of light.

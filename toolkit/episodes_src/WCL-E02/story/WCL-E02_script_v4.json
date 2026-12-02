@@ -1,0 +1,2854 @@
+{
+ "title": "What Was Really Wrong With Dalton's Eyes",
+ "episode": "WCL-E02",
+ "motif": "three numbers",
+ "acts": {
+  "1": "The answer in the fragments",
+  "2": "The shelf that waits",
+  "3": "Three numbers",
+  "4": "The page that pops up",
+  "5": "What Dalton saw",
+  "6": "The colour we can't show you",
+  "7": "It was never in the glass"
+ },
+ "lines": [
+  {
+   "id": "a1-01",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Nineteen ninety-five. A team in London and Cambridge, among them David Hunt and John Mollon, publishes what a speck of dried tissue told them.",
+   "say": "Nineteen ninety-five. A team in London and Cambridge, among them David Hunt and John Mollon, publishes what a speck of dried tissue told them.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-01,E2-19",
+   "pic": "engraving world: tweezers over a tiny brown speck, washes bleeding in; 'published 1995' small on screen"
+  },
+  {
+   "id": "a1-02",
+   "scene": 1,
+   "who": "narrator",
+   "text": "It's no bigger than about a millimetre. Smaller than a grain of rice in your kitchen. And it used to be part of a man's eye.",
+   "say": "It's no bigger than about a millimetre. Smaller than a grain of rice in your kitchen. And it used to be part of a man's eye.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "speck beside a grain of rice and a millimetre scale bar"
+  },
+  {
+   "id": "a1-03",
+   "scene": 1,
+   "who": "narrator",
+   "text": "What was left of this man's eyes has been kept dried, in air, for about a hundred and fifty years.",
+   "say": "What was left of this man's eyes has been kept dried, in air, for about a hundred and fifty years.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-05,E2-07",
+   "pic": "\"1844 to 1995\" / \"151\" on screen; dates engraved in a margin"
+  },
+  {
+   "id": "a1-04",
+   "scene": 1,
+   "who": "narrator",
+   "text": "And it's about to prove a very old guess about his eyes wrong. And the key to why is glowing on the screen in front of you.",
+   "say": "[short pause] And it's about to prove a very old guess about his eyes wrong. [short pause] And the key to why is glowing on the screen in front of you.",
+   "tags": [
+    "short pause",
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-02,E2-03,E2-15",
+   "pic": "wash drains out of the engraving, leaving bare line work"
+  },
+  {
+   "id": "a1-05",
+   "scene": 1,
+   "who": "narrator",
+   "text": "The man is John Dalton. For a long time, people thought they knew what was wrong with his eyes. Today, the real answer. And a colour your screen can't even show you.",
+   "say": "The man is John Dalton. For a long time, people thought they knew what was wrong with his eyes. Today, the real answer. And a colour your screen can't even show you.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-01,E2-03,E2-31",
+   "pic": "engraved portrait of Dalton; title of the 1995 paper fades in under it"
+  },
+  {
+   "id": "a1-06",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Dalton's own guess? The fluid inside his eyeball was tinted blue. Filtering out the red.",
+   "say": "Dalton's own guess? The fluid inside his eyeball was tinted blue. Filtering out the red.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-37",
+   "pic": "engraved eye cross-section, a blue wash floods the eyeball"
+  },
+  {
+   "id": "a1-07",
+   "scene": 1,
+   "who": "narrator",
+   "text": "But the scientist Thomas Young said it was \"much more simple\" to suppose something else.",
+   "say": "But the scientist Thomas Young said it was \"much more simple\" to suppose something else.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-04",
+   "pic": "real page of Young's 1807 note, the full quote shown on screen, \"much more simple\" highlighted"
+  },
+  {
+   "id": "a1-08",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Dalton, Young thought, was missing the fibres in the retina, the back of the eye, meant to \"perceive red\".",
+   "say": "Dalton, Young thought, was missing the fibres in the retina, the back of the eye, meant to \"perceive red\".",
+   "tags": [],
+   "tag": "",
+   "src": "E2-03,E2-04",
+   "pic": "Young's quote engraved; the retina shaded at the back of an engraved eye"
+  },
+  {
+   "id": "a1-09",
+   "scene": 1,
+   "who": "narrator",
+   "text": "And honestly? Fair guess. Dalton himself said the red end of a rainbow from a prism looked like \"little more than a shade, or defect of light.\"",
+   "say": "And honestly? Fair guess. Dalton himself said the red end of a rainbow from a prism looked like \"little more than a shade, or defect of light.\"",
+   "tags": [],
+   "tag": "",
+   "src": "E2-35",
+   "pic": "Dalton's 1798 phrase on screen in period type"
+  },
+  {
+   "id": "a1-10",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Most people since Young went with it.",
+   "say": "Most people since Young went with it.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-03",
+   "pic": "the same label repeated across a row of engraved books"
+  },
+  {
+   "id": "a1-11",
+   "scene": 1,
+   "who": "narrator",
+   "text": "So what did the speck actually say?",
+   "say": "So what did the speck actually say?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "back to the speck under the tweezers"
+  },
+  {
+   "id": "a1-12",
+   "scene": 1,
+   "who": "narrator",
+   "text": "The team copied short stretches of the genes that build the eye's colour pigments. Over and over, until there was enough to read.",
+   "say": "The team copied short stretches of the genes that build the eye's colour pigments. Over and over, until there was enough to read.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "one short strand drawn, then copies stacking up like a printing run"
+  },
+  {
+   "id": "a1-13",
+   "scene": 1,
+   "who": "narrator",
+   "text": "They found the gene for one pigment. The one Young said was missing.",
+   "say": "They found the gene for one pigment. The one Young said was missing.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-02,E2-19",
+   "pic": "flap lifts on Hunt et al. 1995, Science, p.985; underline \"a LW but no MW opsin gene is present\""
+  },
+  {
+   "id": "a1-14",
+   "scene": 1,
+   "who": "narrator",
+   "text": "The red one was there.",
+   "say": "[long pause] The red one was there.",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "E2-02,E2-03",
+   "pic": "hold on that page; nothing moves"
+  },
+  {
+   "id": "a1-15",
+   "scene": 1,
+   "who": "narrator",
+   "text": "What was missing was a different one. The so-called green one. Not a trace of it.",
+   "say": "What was missing was a different one. The so-called green one. Not a trace of it.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-02,E2-19",
+   "pic": "an empty, dashed outline labelled middle-wave (M), 'so-called green' under it"
+  },
+  {
+   "id": "a1-16",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Young had picked the wrong one. The guess most people had trusted... was wrong.",
+   "say": "Young had picked the wrong one. The guess most people had trusted... was wrong.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-03",
+   "pic": "Young's label crossed through in red ink, the row of books tipping over"
+  },
+  {
+   "id": "a1-18",
+   "scene": 1,
+   "who": "narrator",
+   "text": "But hang on. How does a piece of a man's eye even make it to nineteen ninety-five?",
+   "say": "[thoughtful] But hang on. How does a piece of a man's eye even make it to nineteen ninety-five?",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-07",
+   "pic": "page turn to a new engraved plate"
+  },
+  {
+   "id": "a1-18a",
+   "scene": 1,
+   "who": "narrator",
+   "text": "That story starts with a flower.",
+   "say": "That story starts with a flower.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "hand-coloured geranium plate begins to draw itself"
+  },
+  {
+   "id": "a1-19",
+   "scene": 1,
+   "who": "narrator",
+   "text": "A pink geranium. Nothing rare. The kind you've probably walked past this week.",
+   "say": "A pink geranium. Nothing rare. The kind you've probably walked past this week.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "hand-coloured geranium plate"
+  },
+  {
+   "id": "a1-20",
+   "scene": 1,
+   "who": "narrator",
+   "text": "By day, to him, it looked almost exactly sky-blue. By candlelight, in his words, it became \"what I called red.\"",
+   "say": "By day, to him, it looked almost exactly sky-blue. By candlelight, in his words, it became \"what I called red.\"",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "second flap lifts: the same plate, daylight wash then candle wash"
+  },
+  {
+   "id": "a1-21",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Dalton guessed a blue fluid in his eyes was to blame. And he wanted that tested.",
+   "say": "Dalton guessed a blue fluid in his eyes was to blame. And he wanted that tested.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-37",
+   "pic": "engraved eye again, blue wash back for a moment"
+  },
+  {
+   "id": "a1-21a",
+   "scene": 1,
+   "who": "narrator",
+   "text": "So he asked for his own eyes to be examined. After he died.",
+   "say": "[short pause] So he asked for his own eyes to be examined. After he died.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-37",
+   "pic": "Dalton's portrait, held; a candle beside it"
+  },
+  {
+   "id": "a1-22",
+   "scene": 1,
+   "who": "narrator",
+   "text": "When he died, his doctor, Joseph Ransome, did exactly that.",
+   "say": "When he died, his doctor, Joseph Ransome, did exactly that.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06",
+   "pic": "engraved figure of a doctor at a table; name on screen"
+  },
+  {
+   "id": "a1-23",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Ransome collected the fluids of one eye into watch-glasses.",
+   "say": "Ransome collected the fluids of one eye into watch-glasses.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06",
+   "pic": "first view of the watch-glass, hero object, drawn large"
+  },
+  {
+   "id": "a1-24",
+   "scene": 1,
+   "who": "narrator",
+   "text": "A watch-glass is a small, shallow, curved glass dish. Like the glass over a pocket watch's face.",
+   "say": "A watch-glass is a small, shallow, curved glass dish. Like the glass over a pocket watch's face.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06",
+   "pic": "a pocket watch, its glass lifting off and settling as the dish"
+  },
+  {
+   "id": "a1-25",
+   "scene": 1,
+   "who": "narrator",
+   "text": "And the fluids were clear. \"Perfectly pellucid,\" the report says. Basically, see-through. No blue.",
+   "say": "And the fluids were clear. \"Perfectly pellucid,\" the report says. Basically, see-through. No blue.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06",
+   "pic": "Henry 1854 p.202 shown, \"perfectly pellucid\" underlined; watch-glass stays colourless"
+  },
+  {
+   "id": "a1-26",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Well. There goes Dalton's guess.",
+   "say": "[deadpan] Well. There goes Dalton's guess.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "E2-06",
+   "pic": "blue wash drains from the engraved eye"
+  },
+  {
+   "id": "a1-27",
+   "scene": 1,
+   "who": "narrator",
+   "text": "But here's the thing. Ransome didn't throw the eyes away.",
+   "say": "But here's the thing. Ransome didn't throw the eyes away.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-07",
+   "pic": "third flap begins to lift"
+  },
+  {
+   "id": "a1-28",
+   "scene": 1,
+   "who": "narrator",
+   "text": "He kept them dried, in air, not in any fluid. And fragments survived.",
+   "say": "He kept them dried, in air, not in any fluid. And fragments survived.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-07",
+   "pic": "third flap open: \"The preserved eye fragments of John Dalton, photographed in 1982\""
+  },
+  {
+   "id": "a1-29",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Those are the fragments that speck came from.",
+   "say": "Those are the fragments that speck came from.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-07,E2-19",
+   "pic": "match cut from the 1982 photo back to the speck under the tweezers"
+  },
+  {
+   "id": "a1-30",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Two famous guesses. Dalton's fell to a watch-glass. Young's fell to a speck of DNA.",
+   "say": "[thoughtful] Two famous guesses. Dalton's fell to a watch-glass. Young's fell to a speck of DNA.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-03,E2-06",
+   "pic": "Dalton's and Young's guesses side by side, both crossed through"
+  },
+  {
+   "id": "a1-31",
+   "scene": 1,
+   "who": "narrator",
+   "text": "Which leaves the real question. What was actually different about his eyes?",
+   "say": "Which leaves the real question. What was actually different about his eyes?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the geranium plate, waiting"
+  },
+  {
+   "id": "a1-32",
+   "scene": 1,
+   "who": "narrator",
+   "text": "And why is the answer hiding in the screen you're watching right now?",
+   "say": "And why is the answer hiding in the screen you're watching right now?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "brief glimpse of a phone screen inside an engraved frame, no zoom yet"
+  },
+  {
+   "id": "a1-33",
+   "scene": 1,
+   "who": "narrator",
+   "text": "The catch? That answer sat in those dried fragments for about a hundred and fifty years. Waiting for a way to read it.",
+   "say": "[short pause] The catch? That answer sat in those dried fragments for about a hundred and fifty years. Waiting for a way to read it.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-05,E2-07",
+   "pic": "the fragments on a dark shelf (ILLUSTRATION tag), time passing in the light across them"
+  },
+  {
+   "id": "a2-01",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Picture those fragments on a shelf. Which raises a question. What would it take to actually read them?",
+   "say": "[thoughtful] Picture those fragments on a shelf. Which raises a question. What would it take to actually read them?",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-07",
+   "pic": "cyanotype world: drawn shelf, the fragments small and dark on it; tag ILLUSTRATION; light drifts across, time passing",
+   "bridge": true
+  },
+  {
+   "id": "a2-02",
+   "scene": 2,
+   "who": "narrator",
+   "text": "First a Manchester student hall named after Dalton kept them. Then a Manchester science society.",
+   "say": "First a Manchester student hall named after Dalton kept them. Then a Manchester science society.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-08",
+   "pic": "Dalton Hall, then the Manchester Literary and Philosophical Society, stencilled on the shelf edge"
+  },
+  {
+   "id": "a2-03",
+   "scene": 2,
+   "who": "narrator",
+   "text": "They narrowly survived wartime air raids. Not a sentence you expect to say about an eye.",
+   "say": "They narrowly survived wartime air raids. [deadpan] Not a sentence you expect to say about an eye.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "E2-08",
+   "pic": "a window opens: searchlights over rooftops (ILLUSTRATION tag visible), the shelf holds"
+  },
+  {
+   "id": "a2-04",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Today they're with the Science Museum Group, in Manchester.",
+   "say": "Today they're with the Science Museum Group, in Manchester.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-08",
+   "pic": "real SMG object record Y1997.6.38, \"Remains of John Dalton's eyes\""
+  },
+  {
+   "id": "a2-05",
+   "scene": 2,
+   "who": "narrator",
+   "text": "But out in the world, colour blindness was turning into a problem.",
+   "say": "But out in the world, colour blindness was turning into a problem.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "windows begin to open around the shelf"
+  },
+  {
+   "id": "a2-06",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Edinburgh, eighteen fifty-five. George Wilson publishes what's been called the first book on colour blindness.",
+   "say": "Edinburgh, eighteen fifty-five. George Wilson publishes what's been called the first book on colour blindness.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-09",
+   "pic": "window opens: \"1855, Edinburgh\"; real Wilson 1855 title page"
+  },
+  {
+   "id": "a2-07",
+   "scene": 2,
+   "who": "narrator",
+   "text": "And look at the subtitle. \"The danger attending the present system of railway and marine coloured signals.\"",
+   "say": "And look at the subtitle. \"The danger attending the present system of railway and marine coloured signals.\"",
+   "tags": [],
+   "tag": "",
+   "src": "E2-09",
+   "pic": "that subtitle line underlined on the real title page"
+  },
+  {
+   "id": "a2-08",
+   "scene": 2,
+   "who": "narrator",
+   "text": "In plain words? Trains and ships were talking in colour. And Wilson's warning was that not everyone heard the same thing.",
+   "say": "In plain words? Trains and ships were talking in colour. And Wilson's warning was that not everyone heard the same thing.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-09",
+   "pic": "cyanotype train lamp and ship lamp, both blinking"
+  },
+  {
+   "id": "a2-11",
+   "scene": 2,
+   "who": "narrator",
+   "text": "His book even reprinted a letter from James Clerk Maxwell.",
+   "say": "His book even reprinted a letter from James Clerk Maxwell.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-09",
+   "pic": "a folded letter slides out of the book; Maxwell's name on screen"
+  },
+  {
+   "id": "a2-11b",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Maxwell had a spinning top. Put paper discs of colour on it, spin, and the colours blur into one you can measure.",
+   "say": "Maxwell had a spinning top. Put paper discs of colour on it, spin, and the colours blur into one you can measure.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-10",
+   "pic": "window '1855'; discs click on, the top spins, sectors blend into one flat tone; rim divisions visible"
+  },
+  {
+   "id": "a2-11a",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Clever. But a top can measure what you see. It can't open up an eye.",
+   "say": "Clever. But a top can measure what you see. It can't open up an eye.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the top slows; the shelf stays dark behind it"
+  },
+  {
+   "id": "a2-12",
+   "scene": 2,
+   "who": "narrator",
+   "text": "A few years later, Maxwell wrote to his old friend, the physicist P. G. Tait, about one of his students.",
+   "say": "A few years later, Maxwell wrote to his old friend, the physicist P. G. Tait, about one of his students.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-11",
+   "pic": "window: \"1859\"; letter to P. G. Tait"
+  },
+  {
+   "id": "a2-13",
+   "scene": 2,
+   "who": "narrator",
+   "text": "\"I have got a good specimen of colour blindness in my class. I experimented on him yesterday.\"",
+   "say": "\"I have got a good specimen of colour blindness in my class. I experimented on him yesterday.\"",
+   "tags": [],
+   "tag": "",
+   "src": "E2-11",
+   "pic": "the letter's lines appear in handwriting"
+  },
+  {
+   "id": "a2-14",
+   "scene": 2,
+   "who": "narrator",
+   "text": "\"He is absent today I hope not in fear of the top.\"",
+   "say": "[short pause] [deadpan] \"He is absent today I hope not in fear of the top.\"",
+   "tags": [
+    "short pause",
+    "deadpan"
+   ],
+   "tag": "",
+   "src": "E2-11",
+   "pic": "an empty classroom seat; the top still spinning on the desk; handwriting exactly as E2-11"
+  },
+  {
+   "id": "a2-15",
+   "scene": 2,
+   "who": "narrator",
+   "text": "But then it stopped being funny.",
+   "say": "[short pause] But then it stopped being funny.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the windows go dark except one"
+  },
+  {
+   "id": "a2-16",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Sweden. A November night, near a place called Lagerlunda.",
+   "say": "Sweden. A November night, near a place called Lagerlunda.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-12",
+   "pic": "window: \"1875, Lagerlunda\"; a dark line of track"
+  },
+  {
+   "id": "a2-17",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Two express trains collide head-on. Nine people are killed.",
+   "say": "Two express trains collide head-on. Nine people are killed.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-12",
+   "pic": "two lamps meet; cut to black; \"9\" small on screen"
+  },
+  {
+   "id": "a2-18",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Frithiof Holmgren, a physiologist, blamed colour blindness. In the driver, or the man who oiled his engine.",
+   "say": "Frithiof Holmgren, a physiologist, blamed colour blindness. In the driver, or the man who oiled his engine.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-12",
+   "pic": "Holmgren's name on screen; two figure outlines, faceless"
+  },
+  {
+   "id": "a2-19",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Both had died. So neither was ever tested.",
+   "say": "Both had died. So neither was ever tested.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-12",
+   "pic": "the two outlines fade"
+  },
+  {
+   "id": "a2-20",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Testing of railway staff followed anyway. Holmgren's own test, with coloured wool.",
+   "say": "Testing of railway staff followed anyway. Holmgren's own test, with coloured wool.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-12",
+   "pic": "cyanotype skeins of wool laid out in a row"
+  },
+  {
+   "id": "a2-21",
+   "scene": 2,
+   "who": "narrator",
+   "text": "A much later look said the crash \"cannot be attributed to color blindness alone.\"",
+   "say": "[knowing] A much later look said the crash \"cannot be attributed to color blindness alone.\"",
+   "tags": [
+    "knowing"
+   ],
+   "tag": "[knowing]",
+   "src": "E2-12",
+   "pic": "2012 re-examination quote on screen, \"alone\" underlined"
+  },
+  {
+   "id": "a2-23",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Either way, colour blindness wasn't a curiosity anymore. People believed it could cost lives.",
+   "say": "Either way, colour blindness wasn't a curiosity anymore. People believed it could cost lives.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-12",
+   "pic": "wool skeins and signal lamps line up under the shelf"
+  },
+  {
+   "id": "a2-09",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Think of the last time you stopped at a red light without thinking... You trusted a colour. Every train driver reading those signal lamps did the same.",
+   "say": "Think of the last time you stopped at a red light without thinking... You trusted a colour. Every train driver reading those signal lamps did the same.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a modern traffic light in the same cyanotype blue, its red lamp glowing"
+  },
+  {
+   "id": "a2-22",
+   "scene": 2,
+   "who": "narrator",
+   "text": "And in Manchester, what was left of Dalton's eyes was still sitting there. Nobody could read it yet.",
+   "say": "And in Manchester, what was left of Dalton's eyes was still sitting there. Nobody could read it yet.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-07,E2-08",
+   "pic": "back to the shelf; slow push in on the fragments"
+  },
+  {
+   "id": "a2-24",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Nineteen eighty-six. Jeremy Nathans and colleagues find the genes for the eye's three colour pigments.",
+   "say": "Nineteen eighty-six. Jeremy Nathans and colleagues find the genes for the eye's three colour pigments.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-13",
+   "pic": "window: \"1986\"; Nathans' name; three gene shapes drawn"
+  },
+  {
+   "id": "a2-25",
+   "scene": 2,
+   "who": "narrator",
+   "text": "The long-wave and middle-wave ones, so-called red and green, sit side by side on the X chromosome. Three pigments. Hold that number.",
+   "say": "The long-wave and middle-wave ones, so-called red and green, sit side by side on the X chromosome. Three pigments. Hold that number.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-13",
+   "pic": "a cyanotype chromosome, two neighbouring bands labelled L and M, nicknames under them; the short-wave (S) gene drifts off to \"chromosome 7\""
+  },
+  {
+   "id": "a2-26",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Changes in that pair cause red-green colour blindness.",
+   "say": "Changes in that pair cause red-green colour blindness.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-13",
+   "pic": "the two bands glow, the rest dims"
+  },
+  {
+   "id": "a2-27",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Now, at last, there was a way in. But to test what, exactly?",
+   "say": "[short pause] Now, at last, there was a way in. But to test what, exactly?",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the shelf window and the chromosome window side by side"
+  },
+  {
+   "id": "a2-28",
+   "scene": 2,
+   "who": "narrator",
+   "text": "The old answer most people had trusted. Thomas Young's.",
+   "say": "The old answer most people had trusted. Thomas Young's.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-03,E2-04",
+   "pic": "the row of books from act 1, redrawn in cyanotype, Young's name on the first spine"
+  },
+  {
+   "id": "a2-29",
+   "scene": 2,
+   "who": "narrator",
+   "text": "To be fair, he was careful. He noted Dalton's blue fluid \"has not been observed by anatomists.\"",
+   "say": "To be fair, he was careful. He noted Dalton's blue fluid \"has not been observed by anatomists.\"",
+   "tags": [],
+   "tag": "",
+   "src": "E2-04",
+   "pic": "real 1807 note, that line underlined"
+  },
+  {
+   "id": "a2-31",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Here's the part that gets me.",
+   "say": "Here's the part that gets me.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "everything stills"
+  },
+  {
+   "id": "a2-32",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Young's big idea was that each spot of your eye has just three kinds of light-sensitive particle. He's the man who made that idea famous.",
+   "say": "Young's big idea was that each spot of your eye has just three kinds of light-sensitive particle. He's the man who made that idea famous.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-14",
+   "pic": "three small shapes drawn on one point of a retina, Young's name above"
+  },
+  {
+   "id": "a2-33",
+   "scene": 2,
+   "who": "narrator",
+   "text": "And that idea is exactly what you need to read Dalton's fragments.",
+   "say": "And that idea is exactly what you need to read Dalton's fragments.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the three shapes slide over to the shelf, beside the fragments"
+  },
+  {
+   "id": "a2-34",
+   "scene": 2,
+   "who": "narrator",
+   "text": "Which means the man whose idea unlocks the fragments... is the man those fragments would prove wrong.",
+   "say": "[long pause] Which means the man whose idea unlocks the fragments... is the man those fragments would prove wrong.",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "E2-03,E2-14",
+   "pic": "one shape lights up; a line from it to Young's crossed-out label; hold"
+  },
+  {
+   "id": "a2-35",
+   "scene": 2,
+   "who": "narrator",
+   "text": "First, then, we need Young's idea. And it starts on the screen in front of you.",
+   "say": "First, then, we need Young's idea. And it starts on the screen in front of you.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the shelf shrinks into a phone screen frame; no zoom yet"
+  },
+  {
+   "id": "a3-01",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Thomas Young had a problem. And the strange part is, you can check his answer right now. Right where you're sitting.",
+   "say": "[thoughtful] Thomas Young had a problem. And the strange part is, you can check his answer right now. Right where you're sitting.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-14",
+   "pic": "the shelf-to-phone frame from act 2 snaps flat into the Swiss poster world: a bold phone shape on a plain ground",
+   "bridge": true
+  },
+  {
+   "id": "a3-02",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Find something yellow on your screen. A banana emoji. A sticky-note icon. A warning sign. Anything.",
+   "say": "Find something yellow on your screen. A banana emoji. A sticky-note icon. A warning sign. Anything.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a solid yellow square drops into the phone shape, Byrne-style"
+  },
+  {
+   "id": "a3-03",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Yellow, right? Keep that yellow in mind. It's about to get strange.",
+   "say": "Yellow, right? Keep that yellow in mind. It's about to get strange.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the yellow square sits alone, a small \"?\" beside it"
+  },
+  {
+   "id": "a3-04",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Here's what Young was up against.",
+   "say": "Here's what Young was up against.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "real page from Young's Lectures; Young's name"
+  },
+  {
+   "id": "a3-05",
+   "scene": 3,
+   "who": "narrator",
+   "text": "There are countless colours out there. Every shade of every flower.",
+   "say": "There are countless colours out there. Every shade of every flower.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a fan of hundreds of swatches spreading across the poster"
+  },
+  {
+   "id": "a3-06",
+   "scene": 3,
+   "who": "narrator",
+   "text": "So how does one tiny spot in your eye tell them all apart?",
+   "say": "So how does one tiny spot in your eye tell them all apart?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "one dot on a drawn retina, the swatch fan pointing at it"
+  },
+  {
+   "id": "a3-07",
+   "scene": 3,
+   "who": "narrator",
+   "text": "The obvious answer? A detector for every colour. One for yellow, one for orange, one for that exact teal.",
+   "say": "The obvious answer? A detector for every colour. One for yellow, one for orange, one for that exact teal.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "tiny detector shapes, one per swatch, crowding onto the dot; tag WRONG IDEA"
+  },
+  {
+   "id": "a3-08",
+   "scene": 3,
+   "who": "narrator",
+   "text": "That's a lot of detectors. For one spot.",
+   "say": "[deadpan] That's a lot of detectors. For one spot.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "reflection",
+   "pic": "the detectors pile up until the dot is buried"
+  },
+  {
+   "id": "a3-09",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Young went the other way. A small number of kinds of sensitive particle, at each point of the retina. Just three.",
+   "say": "Young went the other way. A small number of kinds of sensitive particle, at each point of the retina. Just three.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-14",
+   "pic": "the pile collapses; the Lectures page returns, the passage underlined"
+  },
+  {
+   "id": "a3-10",
+   "scene": 3,
+   "who": "narrator",
+   "text": "At first he picked red, yellow and blue. Later, red, green and violet. He changed his mind. Scientists do that.",
+   "say": "At first he picked red, yellow and blue. Later, red, green and violet. [deadpan] He changed his mind. Scientists do that.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "E2-14",
+   "pic": "three Byrne shapes on the dot; their colours swap once, from the first set to the second"
+  },
+  {
+   "id": "a3-11",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Three? For everything? Sounds like a cheat. So don't take his word for it. Check it.",
+   "say": "Three? For everything? [short pause] Sounds like a cheat. So don't take his word for it. Check it.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the three shapes against the whole swatch fan; then back to the phone"
+  },
+  {
+   "id": "a3-12",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Remember the yellow on your screen? This is where it pays off.",
+   "say": "Remember the yellow on your screen? This is where it pays off.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "back to the phone shape"
+  },
+  {
+   "id": "a3-13",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Now imagine getting closer than your eyes allow. Under a strong magnifier, it looks something like this.",
+   "say": "Now imagine getting closer than your eyes allow. Under a strong magnifier, it looks something like this.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-15",
+   "pic": "slow push into the yellow square; tag DRAWN SIMPLY unless a real phone macro photo is used"
+  },
+  {
+   "id": "a3-14",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Your phone screen almost certainly has tiny dots in just three colours. Red. Green. Blue.",
+   "say": "Your phone screen almost certainly has tiny dots in just three colours. Red. Green. Blue.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-15",
+   "pic": "sub-pixel zoom: the yellow breaks into a grid of red, green and blue dots"
+  },
+  {
+   "id": "a3-15",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Not one of them is yellow.",
+   "say": "[long pause] Not one of them is yellow.",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "E2-15",
+   "pic": "hold on the dot grid; nothing moves; the yellow square outline empty"
+  },
+  {
+   "id": "a3-16",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Then where's the yellow coming from? It's red light plus green light. That's it.",
+   "say": "Then where's the yellow coming from? It's red light plus green light. That's it.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-15",
+   "pic": "red and green dots lit, blue dots dark; pull back and they melt into yellow"
+  },
+  {
+   "id": "a3-17",
+   "scene": 3,
+   "who": "narrator",
+   "text": "And get this. To a typical eye, the right mix of red and green light can look identical. Identical to the pure yellow of a rainbow.",
+   "say": "And get this. To a typical eye, the right mix of red and green light can look identical. Identical to the pure yellow of a rainbow.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-16",
+   "pic": "two yellow squares side by side: \"red + green\" and \"rainbow yellow\"; no visible seam"
+  },
+  {
+   "id": "a3-18",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Side by side, most people couldn't tell which is which.",
+   "say": "Side by side, most people couldn't tell which is which.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-16",
+   "pic": "the two squares swap places; still identical"
+  },
+  {
+   "id": "a3-19",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Maxwell, the spinning-top man, pointed out the one difference. A prism can split the mix. Your eye can't.",
+   "say": "Maxwell, the spinning-top man, pointed out the one difference. A prism can split the mix. Your eye can't.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-16",
+   "pic": "the act 2 top spins past as a cameo; a prism splits one square into red and green, the other stays a single yellow line"
+  },
+  {
+   "id": "a3-20",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Your eye isn't reading the light like a label. It's doing something cheaper. And cleverer.",
+   "say": "Your eye isn't reading the light like a label. It's doing something cheaper. And cleverer.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a luggage-tag \"YELLOW\" label tears off the light beam"
+  },
+  {
+   "id": "a3-21",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Today we know what Young's three are. Three kinds of light-sensitive cell in the back of your eye. They're called cones.",
+   "say": "Today we know what Young's three are. Three kinds of light-sensitive cell in the back of your eye. They're called cones.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-17",
+   "pic": "three cone shapes drawn in Byrne's bold geometry; word \"cone\" lands once"
+  },
+  {
+   "id": "a3-22",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Each is named by the light it responds to most. Light comes in waves, longer and shorter, right across the rainbow. So: long-wave, middle-wave and short-wave cones. L, M and S.",
+   "say": "Each is named by the light it responds to most. Light comes in waves, longer and shorter, right across the rainbow. So: long-wave, middle-wave and short-wave cones. L, M and S.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-17",
+   "pic": "three curves rise over a wavelength strip, labelled L, M, S"
+  },
+  {
+   "id": "a3-23",
+   "scene": 3,
+   "who": "narrator",
+   "text": "And each one answers a broad band of light, overlapping its neighbours. Not one colour each.",
+   "say": "And each one answers a broad band of light, overlapping its neighbours. Not one colour each.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-17",
+   "pic": "the three curves widen and overlap, shaded where they share"
+  },
+  {
+   "id": "a3-24",
+   "scene": 3,
+   "who": "narrator",
+   "text": "The nicknames, red, green and blue? Just that. Nicknames.",
+   "say": "The nicknames, red, green and blue? Just that. Nicknames.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-17",
+   "pic": "small \"so-called red / green / blue\" tags under L, M, S"
+  },
+  {
+   "id": "a3-25",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Stay with me, because this is the whole trick.",
+   "say": "Stay with me, because this is the whole trick.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "everything clears except the three cones"
+  },
+  {
+   "id": "a3-26",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Whatever light lands on one spot of your retina gets boiled down to three numbers.",
+   "say": "Whatever light lands on one spot of your retina gets boiled down to three numbers.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18",
+   "pic": "a beam hits one dot; three bars grow beside it; on screen \"drawn simply\""
+  },
+  {
+   "id": "a3-27",
+   "scene": 3,
+   "who": "narrator",
+   "text": "How strongly that light excites your L cones. Your M cones. Your S cones.",
+   "say": "How strongly that light excites your L cones. Your M cones. Your S cones.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18",
+   "pic": "each bar lights in turn"
+  },
+  {
+   "id": "a3-28",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Two lights that give the same three numbers look identical, side by side.",
+   "say": "Two lights that give the same three numbers look identical, side by side.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18",
+   "pic": "two beams, two sets of bars, the bars match exactly"
+  },
+  {
+   "id": "a3-29",
+   "scene": 3,
+   "who": "narrator",
+   "text": "That's the trick your screen plays. Different light, mixed just right, same three numbers. Your eye can't tell.",
+   "say": "That's the trick your screen plays. Different light, mixed just right, same three numbers. [short pause] Your eye can't tell.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-16,E2-18",
+   "pic": "the rainbow-yellow and red-plus-green squares, each with matching bars beneath; label THE RIGHT MIX"
+  },
+  {
+   "id": "a3-30",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Now, one honest footnote. What you see also depends on what's around it. And on what you just looked at.",
+   "say": "Now, one honest footnote. What you see also depends on what's around it. And on what you just looked at.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18",
+   "pic": "a grey square shifts tone on two different backgrounds; a faint afterimage ghost, unexplained"
+  },
+  {
+   "id": "a3-31",
+   "scene": 3,
+   "who": "narrator",
+   "text": "We'll come back to that, near the end. But for one spot, at one moment? Three numbers.",
+   "say": "We'll come back to that, near the end. But for one spot, at one moment? Three numbers.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18",
+   "pic": "back to the three bars"
+  },
+  {
+   "id": "a3-32",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Look at your screen again. That yellow is almost certainly red and green dots, mixed to land on the right three numbers.",
+   "say": "Look at your screen again. That yellow is almost certainly red and green dots, mixed to land on the right three numbers.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-15,E2-18",
+   "pic": "return to the real phone zoom, the yellow square over its red and green dots"
+  },
+  {
+   "id": "a3-33",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Your phone's been pulling this on you all day. Nicely done, phone.",
+   "say": "[amused] Your phone's been pulling this on you all day. Nicely done, phone.",
+   "tags": [
+    "amused"
+   ],
+   "tag": "[amused]",
+   "src": "reflection",
+   "pic": "the phone shape gives a tiny smug bounce"
+  },
+  {
+   "id": "a3-34",
+   "scene": 3,
+   "who": "narrator",
+   "text": "Which brings us back to Dalton. Three kinds of cone, three numbers.",
+   "say": "[thoughtful] Which brings us back to Dalton. Three kinds of cone, three numbers.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-17,E2-18",
+   "pic": "the three bars beside Dalton's portrait"
+  },
+  {
+   "id": "a3-35",
+   "scene": 3,
+   "who": "narrator",
+   "text": "And the speck says one of his three was simply never there. The middle-wave one.",
+   "say": "And the speck says one of his three was simply never there. The middle-wave one.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-02",
+   "pic": "the M bar empties to a dashed outline"
+  },
+  {
+   "id": "a3-36",
+   "scene": 3,
+   "who": "narrator",
+   "text": "If three numbers can fake a rainbow's yellow... what happens to a world built from only two?",
+   "say": "If three numbers can fake a rainbow's yellow... what happens to a world built from only two?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "one bar flickers and greys out"
+  },
+  {
+   "id": "a3-37",
+   "scene": 3,
+   "who": "narrator",
+   "text": "And how on earth could anyone be sure of that, from a speck?",
+   "say": "[short pause] And how on earth could anyone be sure of that, from a speck?",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "the speck under the tweezers, from act 1; hold"
+  },
+  {
+   "id": "a4-01",
+   "scene": 4,
+   "who": "narrator",
+   "text": "To answer that, we go back to the speck. And this time, into the room.",
+   "say": "[thoughtful] To answer that, we go back to the speck. And this time, into the room.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-19",
+   "pic": "paper-cut world opens: a cut-paper lab bench folds up off the page; the tiny speck under cut-paper tweezers",
+   "bridge": true
+  },
+  {
+   "id": "a4-02",
+   "scene": 4,
+   "who": "narrator",
+   "text": "London, the Institute of Ophthalmology. David Hunt, Kanwaljit Dulai and James Bowmaker.",
+   "say": "London, the Institute of Ophthalmology. David Hunt, Kanwaljit Dulai and James Bowmaker.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-01",
+   "pic": "three paper-cut name tags pop up one by one over a cut-paper London skyline"
+  },
+  {
+   "id": "a4-03",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And from Cambridge, John Mollon. A small team, with a very old question.",
+   "say": "And from Cambridge, John Mollon. A small team, with a very old question.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-01",
+   "pic": "a fourth tag slides in from a Cambridge silhouette; the four tags line up"
+  },
+  {
+   "id": "a4-05",
+   "scene": 4,
+   "who": "narrator",
+   "text": "What they've got are dried specks, taken from what they judged to be the retina. The back of the eye, where the cones live.",
+   "say": "What they've got are dried specks, taken from what they judged to be the retina. The back of the eye, where the cones live.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19,E2-17",
+   "pic": "a cut-paper eye in section, a small flap marked \"retina\" lifting"
+  },
+  {
+   "id": "a4-06",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Here's the catch. A speck of old, dried tissue like that holds only a tiny amount of DNA.",
+   "say": "Here's the catch. A speck of old, dried tissue like that holds only a tiny amount of DNA.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "one thin paper strand, too faint to read, a magnifier over it showing blur"
+  },
+  {
+   "id": "a4-07",
+   "scene": 4,
+   "who": "narrator",
+   "text": "So they pick short stretches of the colour-pigment genes. And they copy them. Then they copy the copies.",
+   "say": "So they pick short stretches of the colour-pigment genes. And they copy them. Then they copy the copies.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "one short paper strip duplicates, then the copies duplicate; \"PCR\" small on screen"
+  },
+  {
+   "id": "a4-08",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Millions of times over.",
+   "say": "Millions of times over.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "strips stacking into a tall printed pile"
+  },
+  {
+   "id": "a4-09",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Basically, a photocopier for one line of a very, very long book.",
+   "say": "Basically, a photocopier for one line of a very, very long book.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a cut-paper photocopier spitting out the same single line; drawn simply tag"
+  },
+  {
+   "id": "a4-10",
+   "scene": 4,
+   "who": "narrator",
+   "text": "If you're a sceptic... and you should be... here's your question.",
+   "say": "If you're a sceptic... and you should be... here's your question.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the pile stops; a big paper question mark folds up"
+  },
+  {
+   "id": "a4-11",
+   "scene": 4,
+   "who": "narrator",
+   "text": "How do you know that DNA is Dalton's? And not from someone who handled it?",
+   "say": "How do you know that DNA is Dalton's? And not from someone who handled it?",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "a paper hand reaching toward the speck, freezing mid-air"
+  },
+  {
+   "id": "a4-12",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Fair question. They took samples from inside the eye. Sterile gloves. A fresh room.",
+   "say": "Fair question. They took samples from inside the eye. Sterile gloves. A fresh room.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "three small cut-paper icons pop up in turn: eye interior, gloves, a clean empty room"
+  },
+  {
+   "id": "a4-13",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And each copying run used a different piece. Same result, every time.",
+   "say": "And each copying run used a different piece. Same result, every time.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "several specks in a row, each with its own small pile; every pile ends in the same mark"
+  },
+  {
+   "id": "a4-13a",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Careful people. Which is what you want when your evidence is the size of a crumb.",
+   "say": "[deadpan] Careful people. Which is what you want when your evidence is the size of a crumb.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "reflection",
+   "pic": "the speck next to a paper crumb; no difference"
+  },
+  {
+   "id": "a4-14",
+   "scene": 4,
+   "who": "narrator",
+   "text": "But the best answer is sneakier. It's about what they didn't find.",
+   "say": "But the best answer is sneakier. It's about what they didn't find.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "the piles fold flat; one empty space left on the bench"
+  },
+  {
+   "id": "a4-15",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Think about it. Stray DNA tends to add things. It can make a gene show up that shouldn't be there.",
+   "say": "Think about it. Stray DNA tends to add things. It can make a gene show up that shouldn't be there.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "a stray paper scrap drifting in and landing on the pile"
+  },
+  {
+   "id": "a4-16",
+   "scene": 4,
+   "who": "narrator",
+   "text": "It can't easily make one vanish. An absence is hard to fake.",
+   "say": "It can't easily make one vanish. [short pause] An absence is hard to fake.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "the scrap blows away; the empty space stays empty"
+  },
+  {
+   "id": "a4-16b",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And the long-wave gene, right next door, copied fine. So the DNA was readable.",
+   "say": "And the long-wave gene, right next door, copied fine. So the DNA was readable.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-19",
+   "pic": "the L band lit on the pop-up page, M slot empty"
+  },
+  {
+   "id": "a4-16a",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Which is a weird thing to be glad about. Evidence by nothing.",
+   "say": "[deadpan] Which is a weird thing to be glad about. Evidence by nothing.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "reflection",
+   "pic": "the empty space on the bench gets a small paper frame around it"
+  },
+  {
+   "id": "a4-17",
+   "scene": 4,
+   "who": "narrator",
+   "text": "So what did the speck actually show? Now that you know about three numbers, you can see it for yourself.",
+   "say": "So what did the speck actually show? Now that you know about three numbers, you can see it for yourself.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18",
+   "pic": "the three bars from act 3, cut in paper, standing on the bench"
+  },
+  {
+   "id": "a4-18",
+   "scene": 4,
+   "who": "narrator",
+   "text": "The long-wave and middle-wave genes sit side by side on the X chromosome. Think of it as a pop-up page.",
+   "say": "The long-wave and middle-wave genes sit side by side on the X chromosome. Think of it as a pop-up page.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-13,E2-20",
+   "pic": "a book opens: a paper chromosome lies flat across the spread, two neighbouring bands labelled L and M"
+  },
+  {
+   "id": "a4-19",
+   "scene": 4,
+   "who": "narrator",
+   "text": "On a typical page, open the book, and both rise. L. Then M.",
+   "say": "On a typical page, open the book, and both rise. L. Then M.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-13",
+   "pic": "the typical page: L pops up, then M pops up beside it"
+  },
+  {
+   "id": "a4-20",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Dalton's page. L rises.",
+   "say": "Dalton's page. [short pause] L rises.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-02,E2-19",
+   "pic": "page turn; L folds up off Dalton's spread"
+  },
+  {
+   "id": "a4-21",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And next to it... nothing. No middle-wave gene.",
+   "say": "[short pause] And next to it... nothing. No middle-wave gene.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-02,E2-19",
+   "pic": "the M slot stays flat, a dashed cut-line where it should be; hold; Hunt et al. 1995, Science 267, p.984 slides in at the edge"
+  },
+  {
+   "id": "a4-22",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Remember the question? A world built from only two numbers? That was Dalton's world. Every spot of his retina gave him two, not three.",
+   "say": "Remember the question? A world built from only two numbers? [short pause] That was Dalton's world. Every spot of his retina gave him two, not three.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-02,E2-18",
+   "pic": "the paper bars: L and S stand, M lies flat; \"drawn simply\""
+  },
+  {
+   "id": "a4-23",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Young thought the long-wave one was gone. The so-called red one.",
+   "say": "Young thought the long-wave one was gone. The so-called red one.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-03",
+   "pic": "Young's crossed-through label from act 1 drifts over the L band, which is standing tall"
+  },
+  {
+   "id": "a4-24",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Not red. Green.",
+   "say": "[long pause] Not red. Green.",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "E2-02,E2-03",
+   "pic": "the label slides off L and onto the empty M slot; everything else still; the real Science p.984 abstract fills the frame"
+  },
+  {
+   "id": "a4-26",
+   "scene": 4,
+   "who": "narrator",
+   "text": "That's called being a deuteranope. No middle-wave pigment at all.",
+   "say": "That's called being a deuteranope. No middle-wave pigment at all.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-02,E2-21",
+   "pic": "the word \"deuteranope\" pops up once in paper type"
+  },
+  {
+   "id": "a4-27",
+   "scene": 4,
+   "who": "narrator",
+   "text": "If you caught the last episode, we left a question hanging there: hold that thought. Was Thomas Young right about Dalton?",
+   "say": "If you caught the last episode, we left a question hanging there: hold that thought. Was Thomas Young right about Dalton?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "E01 callback card: \"Was Young right? Hold that thought.\" in its own style, folding into this page"
+  },
+  {
+   "id": "a4-28",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Here's the answer. He was right about three. And wrong about which one.",
+   "say": "Here's the answer. He was right about three. And wrong about which one.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-03,E2-14",
+   "pic": "three paper shapes on one retina dot; one is lifted off and turned to show the wrong label"
+  },
+  {
+   "id": "a4-28a",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And it took his own idea, three kinds of cone, to show it.",
+   "say": "And it took his own idea, three kinds of cone, to show it.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-03,E2-14",
+   "pic": "the three shapes slide over to the empty M slot, completing the act 2 plant"
+  },
+  {
+   "id": "a4-29",
+   "scene": 4,
+   "who": "narrator",
+   "text": "A fair miss, mind you. Dalton's own words had pointed him at red.",
+   "say": "A fair miss, mind you. Dalton's own words had pointed him at red.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-35",
+   "pic": "Dalton's \"shade, or defect of light\" phrase from act 1, cut in paper"
+  },
+  {
+   "id": "a4-29a",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Turns out someone with no middle-wave cone sees that end of the rainbow as dim too. Young had a real clue. It just pointed the wrong way.",
+   "say": "Turns out someone with no middle-wave cone sees that end of the rainbow as dim too. Young had a real clue. It just pointed the wrong way.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-35",
+   "pic": "a prism spectrum, the red end dimmed (DRAWN SIMPLY)"
+  },
+  {
+   "id": "a4-30",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Even so, Hunt's team went back to Dalton's own descriptions. They fit this answer at least as well as the old one.",
+   "say": "Even so, Hunt's team went back to Dalton's own descriptions. They fit this answer at least as well as the old one.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-22",
+   "pic": "two paper scales, the new diagnosis sitting level with or above the old one"
+  },
+  {
+   "id": "a4-31",
+   "scene": 4,
+   "who": "narrator",
+   "text": "A long tradition. Contradicted by a gene that wasn't there.",
+   "say": "[exhales] A long tradition. Contradicted by a gene that wasn't there.",
+   "tags": [
+    "exhales"
+   ],
+   "tag": "[exhales]",
+   "src": "E2-03,E2-02",
+   "pic": "the row of books from acts 1 and 2, now paper, folding shut; the empty M slot in front"
+  },
+  {
+   "id": "a4-32",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And you? At the back of your eyes right now are L, M and S cones. Probably.",
+   "say": "And you? At the back of your eyes right now are L, M and S cones. Probably.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-17",
+   "pic": "the viewer's own eye in paper-cut, three cone shapes inside"
+  },
+  {
+   "id": "a4-33",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And the genes for your L and M sit on your X chromosome too.",
+   "say": "And the genes for your L and M sit on your X chromosome too.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-20",
+   "pic": "the pop-up chromosome returns, now labelled \"yours\""
+  },
+  {
+   "id": "a4-34",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Here's why that matters. Men have one X. Women have two.",
+   "say": "Here's why that matters. Men have one X. Women have two.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-20",
+   "pic": "one paper X beside two paper Xs"
+  },
+  {
+   "id": "a4-36",
+   "scene": 4,
+   "who": "narrator",
+   "text": "And that's a big part of why red-green colour blindness is far more common in men.",
+   "say": "And that's a big part of why red-green colour blindness is far more common in men.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-20",
+   "pic": "the two-X figure stays steady"
+  },
+  {
+   "id": "a4-37",
+   "scene": 4,
+   "who": "narrator",
+   "text": "About eight men in every hundred, of European descent. In women, it's far rarer.",
+   "say": "About eight men in every hundred, of European descent. In women, it's far rarer.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-20",
+   "pic": "grid of a hundred paper men, eight lifted; \"8% of men, 0.4% of women, of European descent\" on screen"
+  },
+  {
+   "id": "a4-38",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Dalton's exact kind, with no middle-wave pigment at all, is rarer still.",
+   "say": "Dalton's exact kind, with no middle-wave pigment at all, is rarer still.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-21",
+   "pic": "most of the eight fold back down; a smaller number stays up; \"about 1 in 100 men, of European descent\" on screen"
+  },
+  {
+   "id": "a4-39",
+   "scene": 4,
+   "who": "narrator",
+   "text": "So say your family is of European descent. Think of a dozen men you know. Odds are better than even that one of them sees some colours differently from most people.",
+   "say": "[thoughtful] So say your family is of European descent. Think of a dozen men you know. Odds are better than even that one of them sees some colours differently from most people.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-20",
+   "pic": "a paper crowd of everyday figures, one quietly tinted differently"
+  },
+  {
+   "id": "a4-40",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Maybe he's never mentioned it. Maybe he doesn't even know. Maybe it's you.",
+   "say": "Maybe he's never mentioned it. [short pause] Maybe he doesn't even know. Maybe it's you.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the crowd turns; the frame lands on an empty paper figure, the viewer's place"
+  },
+  {
+   "id": "a4-41",
+   "scene": 4,
+   "who": "narrator",
+   "text": "But that still leaves Dalton's flower.",
+   "say": "But that still leaves Dalton's flower.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "the paper page turns; a cut-paper geranium begins to rise"
+  },
+  {
+   "id": "a4-42",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Missing one cone is one thing. But a pink geranium looking sky-blue by day?",
+   "say": "Missing one cone is one thing. But a pink geranium looking sky-blue by day?",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "the geranium in daylight wash, a sky-blue swatch held beside it"
+  },
+  {
+   "id": "a4-43",
+   "scene": 4,
+   "who": "narrator",
+   "text": "How does losing the so-called green one turn a pink flower blue?",
+   "say": "[short pause] How does losing the so-called green one turn a pink flower blue?",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the M slot and the geranium side by side; hold"
+  },
+  {
+   "id": "a5-01",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Dalton had a problem of his own. He kept mixing up colours that most people around him never mixed up. And one book tried to give colours proper names.",
+   "say": "Dalton had a problem of his own. He kept mixing up colours that most people around him never mixed up. And one book tried to give colours proper names.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-23,E2-25",
+   "pic": "botanical-plate world opens; the paper geranium from act 4 settles flat into a plate; a book's spine slides in beside it",
+   "bridge": true
+  },
+  {
+   "id": "a5-02",
+   "scene": 5,
+   "who": "narrator",
+   "text": "It's called Werner's Nomenclature of Colours. It came out years after Dalton first wrote about his eyes.",
+   "say": "It's called Werner's Nomenclature of Colours. It came out years after Dalton first wrote about his eyes.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-25",
+   "pic": "real Werner title page, 1821 edition; \"1814 / 1821\" small on screen"
+  },
+  {
+   "id": "a5-03",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Page after page of little swatches. Each one named. Each one matched to things in nature. Animals. Plants. Minerals.",
+   "say": "Page after page of little swatches. Each one named. Each one matched to things in nature. Animals. Plants. Minerals.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-25",
+   "pic": "real Werner page; a swatch row lights up one swatch at a time, its animal, plant and mineral notes underlined"
+  },
+  {
+   "id": "a5-04",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Darwin carried a copy on the Beagle. Colour, sorted. Very tidy.",
+   "say": "Darwin carried a copy on the Beagle. [deadpan] Colour, sorted. Very tidy.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "E2-25",
+   "pic": "a small engraved ship sails across the page margin; the swatch row snaps into a neat line"
+  },
+  {
+   "id": "a5-05",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Now put Dalton next to that row.",
+   "say": "Now put Dalton next to that row.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "Dalton's portrait slides in at the end of the swatch row"
+  },
+  {
+   "id": "a5-06",
+   "scene": 5,
+   "who": "narrator",
+   "text": "He once wrote that the face of a laurel leaf was a good match for a stick of red sealing-wax.",
+   "say": "He once wrote that the face of a laurel leaf was a good match for a stick of red sealing-wax.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-23",
+   "pic": "Dalton 1798 text on screen, that line underlined; \"1798\" small in the margin"
+  },
+  {
+   "id": "a5-07",
+   "scene": 5,
+   "who": "narrator",
+   "text": "A leaf. And sealing-wax. Green and red, to you. To him... a good match.",
+   "say": "A leaf. And sealing-wax. Green and red, to you. To him... a good match.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-23",
+   "pic": "the leaf and a drawn wax stick on Werner's row (DRAWN tag)"
+  },
+  {
+   "id": "a5-08",
+   "scene": 5,
+   "who": "narrator",
+   "text": "He kept testing himself, too. The Science Museum Group holds a little booklet of coloured silk threads he used.",
+   "say": "[short pause] He kept testing himself, too. The Science Museum Group holds a little booklet of coloured silk threads he used.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-24",
+   "pic": "real SMG booklet photo; no date on screen; a separate beat, not linked to the wax stick"
+  },
+  {
+   "id": "a5-10",
+   "scene": 5,
+   "who": "narrator",
+   "text": "He used it to check his own colour vision. It records what he saw by daylight. And again by candlelight.",
+   "say": "He used it to check his own colour vision. It records what he saw by daylight. And again by candlelight.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-24",
+   "pic": "the booklet's threads, a daylight wash over them, then a warm candle wash"
+  },
+  {
+   "id": "a5-11",
+   "scene": 5,
+   "who": "narrator",
+   "text": "A grown man, quizzing his own eyes with thread.",
+   "say": "[short pause] A grown man, quizzing his own eyes with thread.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "close on a single thread; hold"
+  },
+  {
+   "id": "a5-12",
+   "scene": 5,
+   "who": "narrator",
+   "text": "And then there's the geranium. By day, almost exactly sky-blue. By candlelight, \"what I called red.\"",
+   "say": "And then there's the geranium. By day, almost exactly sky-blue. By candlelight, \"what I called red.\"",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "the geranium plate, daylight wash then candle wash, his words in period type"
+  },
+  {
+   "id": "a5-13",
+   "scene": 5,
+   "who": "narrator",
+   "text": "So how does a missing middle-wave cone do that?",
+   "say": "So how does a missing middle-wave cone do that?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the geranium plate with a small \"?\" beside it"
+  },
+  {
+   "id": "a5-14",
+   "scene": 5,
+   "who": "narrator",
+   "text": "The tempting answer is a filter. Take the green light out, leave everything else the same.",
+   "say": "The tempting answer is a filter. Take the green light out, leave everything else the same.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a green pane slides over the plate; tag WRONG IDEA"
+  },
+  {
+   "id": "a5-15",
+   "scene": 5,
+   "who": "narrator",
+   "text": "He already tried a filter idea once. The blue fluid. That went well.",
+   "say": "[deadpan] He already tried a filter idea once. The blue fluid. That went well.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "E2-06",
+   "pic": "the green pane turns into the act 1 blue wash, then drains; a watch-glass, colourless, in the corner"
+  },
+  {
+   "id": "a5-16",
+   "scene": 5,
+   "who": "narrator",
+   "text": "But nothing is filtering out the green. He just never had the middle number. So colours that differ for you land on the same answer for him.",
+   "say": "But nothing is filtering out the green. He just never had the middle number. So colours that differ for you land on the same answer for him.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-36",
+   "pic": "the swatch row folds like a paper fan, pairs of swatches landing on top of each other"
+  },
+  {
+   "id": "a5-17",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Think back to the three numbers. Dalton's eyes only ever gave him two.",
+   "say": "Think back to the three numbers. Dalton's eyes only ever gave him two.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-02,E2-18",
+   "pic": "the three bars from act 3, drawn botanically; M empties to a dashed outline"
+  },
+  {
+   "id": "a5-18",
+   "scene": 5,
+   "who": "narrator",
+   "text": "With only two, lots of colours that look different to you land on the same pair. They fold onto one simpler scale.",
+   "say": "With only two, lots of colours that look different to you land on the same pair. They fold onto one simpler scale.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18,E2-36",
+   "pic": "many swatches funnel down onto a single line; \"drawn simply\" on screen"
+  },
+  {
+   "id": "a5-19",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Drawn simply, it's a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.",
+   "say": "Drawn simply, it's a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-36",
+   "pic": "a simple scale, ends labelled HIS 'BLUE' / HIS 'RED', grey point centred; tag DRAWN SIMPLY"
+  },
+  {
+   "id": "a5-20",
+   "scene": 5,
+   "who": "narrator",
+   "text": "In daylight, a pink flower like his lands on the blue side of that grey.",
+   "say": "In daylight, a pink flower like his lands on the blue side of that grey.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-36",
+   "pic": "a pink petal-dot settles just left of grey, on the blue side"
+  },
+  {
+   "id": "a5-20a",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Bluish. A little washed out. But blue.",
+   "say": "Bluish. A little washed out. But blue.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-36",
+   "pic": "close on the gap between the petal-dot and grey"
+  },
+  {
+   "id": "a5-21",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Now light a candle. Candlelight has far less blue in it than daylight.",
+   "say": "Now light a candle. Candlelight has far less blue in it than daylight.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "a candle flame drawn on the plate; the daylight wash yellows"
+  },
+  {
+   "id": "a5-22",
+   "scene": 5,
+   "who": "narrator",
+   "text": "That missing blue nudges the same flower across the grey point. Onto the red side.",
+   "say": "That missing blue nudges the same flower across the grey point. Onto the red side.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-36",
+   "pic": "the petal-dot slides across grey and stops on the red side"
+  },
+  {
+   "id": "a5-23",
+   "scene": 5,
+   "who": "narrator",
+   "text": "The flower doesn't change. The light does. And with only two numbers, that's enough to tip it over.",
+   "say": "The flower doesn't change. The light does. And with only two numbers, that's enough to tip it over.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-36",
+   "pic": "split plate: the petal itself untouched, only the light wash shifting"
+  },
+  {
+   "id": "a5-24",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Here's a version on your screen. Simulated. A computer's best guess at which colours fold together.",
+   "say": "Here's a version on your screen. Simulated. A computer's best guess at which colours fold together.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-27",
+   "pic": "SIMULATED label stays on screen for the whole demonstration, including the peak frame"
+  },
+  {
+   "id": "a5-25",
+   "scene": 5,
+   "who": "narrator",
+   "text": "First, the real geranium in daylight. The pink you'd see.",
+   "say": "First, the real geranium in daylight. The pink you'd see.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "real geranium photo, daylight, unaltered"
+  },
+  {
+   "id": "a5-26",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Now the same photo, computed for an eye with no middle-wave cone.",
+   "say": "Now the same photo, computed for an eye with no middle-wave cone.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-27",
+   "pic": "the photo re-renders as the deuteranope simulation; SIMULATED label visible"
+  },
+  {
+   "id": "a5-27",
+   "scene": 5,
+   "who": "narrator",
+   "text": "It drains toward a washed-out grey.",
+   "say": "[short pause] It drains toward a washed-out grey.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-27",
+   "pic": "the pink settles into a washed-out grey, exactly as the deuteranope render outputs it; hold; SIMULATED"
+  },
+  {
+   "id": "a5-27a",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Notice the computer doesn't land on sky-blue. It shows which colours he'd mix up, not what he'd call them.",
+   "say": "Notice the computer doesn't land on sky-blue. It shows which colours he'd mix up, not what he'd call them.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-27",
+   "pic": "the simulated frame held, label SIMULATED · WHICH COLOURS MERGE"
+  },
+  {
+   "id": "a5-28",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Now the candle. And it shifts again... to the colours he'd confuse with red.",
+   "say": "Now the candle. [short pause] And it shifts again... to the colours he'd confuse with red.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-26,E2-27,E2-36",
+   "pic": "SIMULATED, candlelit version; the word RED appears only as Dalton's quoted word, not as a label on the pixels"
+  },
+  {
+   "id": "a5-29",
+   "scene": 5,
+   "who": "narrator",
+   "text": "And this isn't only a computer talking. Hunt's team showed the same kind of flower to a modern deuteranope.",
+   "say": "And this isn't only a computer talking. Hunt's team showed the same kind of flower to a modern deuteranope.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "a separate card for the 1995 passage; the simulation is not shown beside it"
+  },
+  {
+   "id": "a5-30",
+   "scene": 5,
+   "who": "narrator",
+   "text": "By day, in that person's words, like the sky. A little washed out. By candlelight, red.",
+   "say": "By day, in that person's words, like the sky. A little washed out. By candlelight, red.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "the 1995 passage alone, the person's words highlighted; no simulation on this card"
+  },
+  {
+   "id": "a5-31",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Just what Dalton described.",
+   "say": "Just what Dalton described.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "Dalton's \"what I called red\" line laid beside it"
+  },
+  {
+   "id": "a5-32",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Look at it one more time. Daylight. Then candle.",
+   "say": "Look at it one more time. Daylight. [short pause] Then candle.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the simulated geranium, slowly relit once more; no text but SIMULATED"
+  },
+  {
+   "id": "a5-33",
+   "scene": 5,
+   "who": "narrator",
+   "text": "A pink geranium, the kind he looked at by candlelight, all those years ago.",
+   "say": "A pink geranium, the kind he looked at by candlelight, all those years ago.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a faint engraved Kendal window behind the photo, from episode 1"
+  },
+  {
+   "id": "a5-34",
+   "scene": 5,
+   "who": "narrator",
+   "text": "For one second, this is as close as we can get to his flower.",
+   "say": "[long pause] For one second, this is as close as we can get to his flower.",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the relit geranium alone, SIMULATED label still visible"
+  },
+  {
+   "id": "a5-35",
+   "scene": 5,
+   "who": "narrator",
+   "text": "And here's the limit. We can compute which colours fold together for him.",
+   "say": "[exhales] And here's the limit. We can compute which colours fold together for him.",
+   "tags": [
+    "exhales"
+   ],
+   "tag": "[exhales]",
+   "src": "E2-27",
+   "pic": "the frame pulls back; the SIMULATED label grows larger"
+  },
+  {
+   "id": "a5-36",
+   "scene": 5,
+   "who": "narrator",
+   "text": "We can't compute how they felt.",
+   "say": "We can't compute how they felt.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-27",
+   "pic": "the photo stays; the label stays"
+  },
+  {
+   "id": "a5-37",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Whatever you see on your screen right now is yours. Not his. Nobody can be certain of another person's sensations.",
+   "say": "Whatever you see on your screen right now is yours. Not his. Nobody can be certain of another person's sensations.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-27",
+   "pic": "the phone-screen frame from act 3 closes around the simulated flower"
+  },
+  {
+   "id": "a5-38",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen.",
+   "say": "[thoughtful] Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "reflection",
+   "pic": "the real daylight geranium photo returns, unaltered"
+  },
+  {
+   "id": "a5-39",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Losing one number doesn't blank a colour out. It folds colours together.",
+   "say": "Losing one number doesn't blank a colour out. It folds colours together.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18,E2-36",
+   "pic": "the two bars again, the swatch fan folded onto its line"
+  },
+  {
+   "id": "a5-40",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Now flip it. What if you could get just one kind of cone talking? On its own?",
+   "say": "Now flip it. What if you could get just one kind of cone talking? On its own?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the bars swap: L and S drop flat, only M stands, glowing"
+  },
+  {
+   "id": "a5-41",
+   "scene": 5,
+   "who": "narrator",
+   "text": "What colour would that even be?",
+   "say": "[short pause] What colour would that even be?",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "reflection",
+   "pic": "hold on the single lit bar; the plate begins to fade to a plain poster ground"
+  },
+  {
+   "id": "a6-01",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Somebody actually tried it.",
+   "say": "[thoughtful] Somebody actually tried it.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-28",
+   "pic": "Swiss poster wall returns; a bold \"2025\" block slides in",
+   "bridge": true
+  },
+  {
+   "id": "a6-02",
+   "scene": 6,
+   "who": "narrator",
+   "text": "A team at UC Berkeley and the University of Washington mapped single cones in a tiny patch of retina.",
+   "say": "A team at UC Berkeley and the University of Washington mapped single cones in a tiny patch of retina.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-28",
+   "pic": "Fong et al. 2025, Science Advances title on screen; a cone mosaic, each dot tagged L, M or S"
+  },
+  {
+   "id": "a6-03",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Then they aimed tiny laser doses at the M cones, to set them off as nearly alone as they could.",
+   "say": "Then they aimed tiny laser doses at the M cones, to set them off as nearly alone as they could.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-28",
+   "pic": "a fine beam hops from M dot to M dot; ConeTrio with only M lit"
+  },
+  {
+   "id": "a6-04",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Why lasers?",
+   "say": "Why lasers?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the beam pauses"
+  },
+  {
+   "id": "a6-05",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Because no natural light can do it. M sits between L and S, and overlaps both.",
+   "say": "Because no natural light can do it. M sits between L and S, and overlaps both.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-30,E2-17",
+   "pic": "the three overlapping curves from act 3; M's curve sits under both neighbours"
+  },
+  {
+   "id": "a6-06",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Light that sets off M sets off a neighbour too. M never gets to talk alone.",
+   "say": "Light that sets off M sets off a neighbour too. [deadpan] M never gets to talk alone.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "E2-30",
+   "pic": "a normal beam lights M and L together"
+  },
+  {
+   "id": "a6-07",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Five people looked into that laser. Two of them were the lead scientists, looking at their own experiment. Imagine being them.",
+   "say": "Five people looked into that laser. Two of them were the lead scientists, looking at their own experiment. [short pause] Imagine being them.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-29",
+   "pic": "five simple figures; two of them marked as the scientists"
+  },
+  {
+   "id": "a6-08",
+   "scene": 6,
+   "who": "narrator",
+   "text": "They described a blue-green \"of unprecedented saturation.\"",
+   "say": "They described a blue-green \"of unprecedented saturation.\"",
+   "tags": [],
+   "tag": "",
+   "src": "E2-29",
+   "pic": "the quote on screen"
+  },
+  {
+   "id": "a6-09",
+   "scene": 6,
+   "who": "narrator",
+   "text": "That's scientist for... wow.",
+   "say": "[deadpan] That's scientist for... wow.",
+   "tags": [
+    "deadpan"
+   ],
+   "tag": "[deadpan]",
+   "src": "reflection",
+   "pic": "the quote holds"
+  },
+  {
+   "id": "a6-10",
+   "scene": 6,
+   "who": "narrator",
+   "text": "They named it olo. Zero, one, zero. The three numbers they were aiming for: no L, full M, no S.",
+   "say": "They named it olo. Zero, one, zero. The three numbers they were aiming for: no L, full M, no S.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-29",
+   "pic": "three bars from act 3 marked AIM: 0 · 1 · 0"
+  },
+  {
+   "id": "a6-11",
+   "scene": 6,
+   "who": "narrator",
+   "text": "But the aim wasn't perfect. The team confirmed only a partial success.",
+   "say": "[matter-of-fact] But the aim wasn't perfect. The team confirmed only a partial success.",
+   "tags": [
+    "matter-of-fact"
+   ],
+   "tag": "[matter-of-fact]",
+   "src": "E2-28",
+   "pic": "the bars wobble off their targets; label PARTIAL"
+  },
+  {
+   "id": "a6-12",
+   "scene": 6,
+   "who": "narrator",
+   "text": "And at least one outside vision scientist, John Barbur, disputes calling it a new colour.",
+   "say": "And at least one outside vision scientist, John Barbur, disputes calling it a new colour.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-31",
+   "pic": "Barbur's name on screen, small"
+  },
+  {
+   "id": "a6-13",
+   "scene": 6,
+   "who": "narrator",
+   "text": "And you? Think of those red, green and blue dots on your screen.",
+   "say": "And you? Think of those red, green and blue dots on your screen.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-15",
+   "pic": "phone shape with its sub-pixel grid"
+  },
+  {
+   "id": "a6-14",
+   "scene": 6,
+   "who": "narrator",
+   "text": "None of them can set off M alone.",
+   "say": "None of them can set off M alone.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-30",
+   "pic": "each dot lights two cones at once"
+  },
+  {
+   "id": "a6-15",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Your screen can't make it.",
+   "say": "[long pause] Your screen can't make it.",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "E2-31",
+   "pic": "the swatch frame hatches over; held in silence"
+  },
+  {
+   "id": "a6-16",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Any olo you see here is a stand-in. Roorda, from the team, says the version on a screen \"absolutely pales by comparison.\"",
+   "say": "[long pause] Any olo you see here is a stand-in. Roorda, from the team, says the version on a screen \"absolutely pales by comparison.\"",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "E2-31",
+   "pic": "a teal stand-in swatch labelled STAND-IN"
+  },
+  {
+   "id": "a6-17",
+   "scene": 6,
+   "who": "narrator",
+   "text": "We'll come back to olo later in the season.",
+   "say": "We'll come back to olo later in the season.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the hatched frame folds away"
+  },
+  {
+   "id": "a6-18",
+   "scene": 6,
+   "who": "narrator",
+   "text": "But think about what they changed. Not the kind of light. Just which cones got it.",
+   "say": "[thoughtful] But think about what they changed. Not the kind of light. Just which cones got it.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-28,E2-30",
+   "pic": "the beam and the mosaic, side by side"
+  },
+  {
+   "id": "a6-19",
+   "scene": 6,
+   "who": "narrator",
+   "text": "Dalton once thought the answer was sitting in the fluid of his eyes. In that watch-glass, it wasn't. And it isn't in the light either.",
+   "say": "Dalton once thought the answer was sitting in the fluid of his eyes. In that watch-glass, it wasn't. And it isn't in the light either.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06,E2-37",
+   "pic": "Ransome's watch-glass returns, clear, beside the beam"
+  },
+  {
+   "id": "a6-20",
+   "scene": 6,
+   "who": "narrator",
+   "text": "It's made from the numbers your cones send on. Three, for most of you.",
+   "say": "It's made from the numbers your cones send on. Three, for most of you.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the three bars, lit by the cones"
+  },
+  {
+   "id": "a6-21",
+   "scene": 6,
+   "who": "narrator",
+   "text": "And your own eyes can make a colour that isn't in the light reaching you. No laser needed.",
+   "say": "[short pause] And your own eyes can make a colour that isn't in the light reaching you. No laser needed.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "a coloured patch appears, then a white one"
+  },
+  {
+   "id": "a7-01",
+   "scene": 7,
+   "who": "narrator",
+   "text": "One last question. If the colour wasn't in his eye's fluid... and it isn't in the light... where is it? Let the watch-glass help.",
+   "say": "[thoughtful] One last question. If the colour wasn't in his eye's fluid... and it isn't in the light... where is it? Let the watch-glass help.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-06,E2-30",
+   "pic": "Ransome's watch-glass, engraved, centre frame",
+   "bridge": true
+  },
+  {
+   "id": "a7-02",
+   "scene": 7,
+   "who": "narrator",
+   "text": "It held the fluid from one of Dalton's eyes. Perfectly clear.",
+   "say": "It held the fluid from one of Dalton's eyes. Perfectly clear.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06",
+   "pic": "the glass, colourless, catching the light"
+  },
+  {
+   "id": "a7-03",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Slide it over every picture in this story. The speck. The shelf. The phone. The pop-up page. The flower. The colour we couldn't show.",
+   "say": "Slide it over every picture in this story. The speck. The shelf. The phone. The pop-up page. The flower. The colour we couldn't show.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the glass slides over one picture from each act, olo's hatched frame last"
+  },
+  {
+   "id": "a7-04",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Nothing changes colour.",
+   "say": "[short pause] Nothing changes colour.",
+   "tags": [
+    "short pause"
+   ],
+   "tag": "",
+   "src": "E2-06",
+   "pic": "each picture unchanged under the glass"
+  },
+  {
+   "id": "a7-06",
+   "scene": 7,
+   "who": "narrator",
+   "text": "To be fair, Ransome did find one thing tinted. The lens had yellowed, as you'd expect at Dalton's age. Yellow. Not blue.",
+   "say": "To be fair, Ransome did find one thing tinted. The lens had yellowed, as you'd expect at Dalton's age. Yellow. Not blue.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06",
+   "pic": "a small yellowed lens beside the glass"
+  },
+  {
+   "id": "a7-08",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Newton had put the whole idea in one line, long before any of this.",
+   "say": "Newton had put the whole idea in one line, long before any of this.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-32",
+   "pic": "Opticks 1704 page"
+  },
+  {
+   "id": "a7-09",
+   "scene": 7,
+   "who": "narrator",
+   "text": "\"For the Rays to speak properly are not coloured.\" In plain words? The colour isn't sitting in the light itself.",
+   "say": "[thoughtful] \"For the Rays to speak properly are not coloured.\" In plain words? The colour isn't sitting in the light itself.",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-32",
+   "pic": "that line underlined"
+  },
+  {
+   "id": "a7-10",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Look at what each clue gave us.",
+   "say": "Look at what each clue gave us.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the act pictures laid out in a row, like a case board"
+  },
+  {
+   "id": "a7-11",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Dried fragments that outlived the man, and the air raids. Proof that something could still be read.",
+   "say": "Dried fragments that outlived the man, and the air raids. Proof that something could still be read.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-07,E2-08",
+   "pic": "the 1982 fragment photo"
+  },
+  {
+   "id": "a7-12",
+   "scene": 7,
+   "who": "narrator",
+   "text": "A screen with no yellow dot. Proof that three numbers can fake a colour.",
+   "say": "A screen with no yellow dot. Proof that three numbers can fake a colour.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-15,E2-18",
+   "pic": "the sub-pixel zoom"
+  },
+  {
+   "id": "a7-12a",
+   "scene": 7,
+   "who": "narrator",
+   "text": "A page where one gene never rose. Proof of which number Dalton lost.",
+   "say": "A page where one gene never rose. Proof of which number Dalton lost.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-02",
+   "pic": "the pop-up page, M slot empty"
+  },
+  {
+   "id": "a7-13",
+   "scene": 7,
+   "who": "narrator",
+   "text": "A flower that changed with the candle, not the petal. A sign of how two numbers fold a world together.",
+   "say": "A flower that changed with the candle, not the petal. A sign of how two numbers fold a world together.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26,E2-36",
+   "pic": "the geranium, daylight then candle (SIMULATED)"
+  },
+  {
+   "id": "a7-13a",
+   "scene": 7,
+   "who": "narrator",
+   "text": "And a colour we couldn't show you. Strong evidence that cone signals, not the light, set what you see.",
+   "say": "And a colour we couldn't show you. Strong evidence that cone signals, not the light, set what you see.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-28,E2-30,E2-31",
+   "pic": "olo's hatched frame"
+  },
+  {
+   "id": "a7-16",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Which moves the question this whole series is about. Is your red the same as my red?",
+   "say": "Which moves the question this whole series is about. Is your red the same as my red?",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "two red swatches side by side, \"YOURS\" / \"MINE\""
+  },
+  {
+   "id": "a7-17",
+   "scene": 7,
+   "who": "narrator",
+   "text": "We still can't say. Not really.",
+   "say": "[knowing] We still can't say. Not really.",
+   "tags": [
+    "knowing"
+   ],
+   "tag": "[knowing]",
+   "src": "E2-27",
+   "pic": "the swatches hold"
+  },
+  {
+   "id": "a7-17a",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Nobody can climb inside your head and check. Not even with a speck of DNA.",
+   "say": "Nobody can climb inside your head and check. Not even with a speck of DNA.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-27,E2-19",
+   "pic": "the speck returns, small"
+  },
+  {
+   "id": "a7-18",
+   "scene": 7,
+   "who": "narrator",
+   "text": "But we know where it starts. For most of you, red starts as three numbers in your eye. Dalton's started as two.",
+   "say": "But we know where it starts. For most of you, red starts as three numbers in your eye. Dalton's started as two.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18,E2-02",
+   "pic": "three bars beside two bars"
+  },
+  {
+   "id": "a7-18a",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Two numbers. And a whole world of colour, folded to fit them.",
+   "say": "Two numbers. And a whole world of colour, folded to fit them.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-36",
+   "pic": "the two bars fold the swatch fan"
+  },
+  {
+   "id": "a7-19a",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Earlier I promised you one footnote. What you see also depends on what you just looked at.",
+   "say": "Earlier I promised you one footnote. What you see also depends on what you just looked at.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-18",
+   "pic": "act 3's footnote card returns"
+  },
+  {
+   "id": "a7-20",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Want proof? Try this. Right now, on this screen.",
+   "say": "Want proof? Try this. Right now, on this screen.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the frame clears"
+  },
+  {
+   "id": "a7-21",
+   "scene": 7,
+   "who": "narrator",
+   "text": "A coloured patch is about to appear. Stare at the small dot in its middle. About thirty seconds.",
+   "say": "A coloured patch is about to appear. Stare at the small dot in its middle. About thirty seconds.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "a saturated coloured patch with a small dot (cone-chord sound under)"
+  },
+  {
+   "id": "a7-22",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Don't look away. When it turns white, keep your eyes on the dot.",
+   "say": "Don't look away. When it turns white, keep your eyes on the dot.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "the patch, held"
+  },
+  {
+   "id": "a7-23",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Go on. Really. I'll wait. I've got nowhere to be.",
+   "say": "Go on. Really. I'll wait. I've got nowhere to be.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the patch holds about thirty seconds in silence; a thin timer ring"
+  },
+  {
+   "id": "a7-24",
+   "scene": 7,
+   "who": "narrator",
+   "text": "White. Keep looking.",
+   "say": "[whispers] White. Keep looking.",
+   "tags": [
+    "whispers"
+   ],
+   "tag": "[whispers]",
+   "src": "E2-33",
+   "pic": "the patch switches to plain white"
+  },
+  {
+   "id": "a7-25",
+   "scene": 7,
+   "who": "narrator",
+   "text": "See it? A faint patch, in the opposite colour. Most people will.",
+   "say": "See it? A faint patch, in the opposite colour. Most people will.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "plain white held"
+  },
+  {
+   "id": "a7-26",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Your screen is showing plain white. That colour isn't in the light reaching you.",
+   "say": "Your screen is showing plain white. That colour isn't in the light reaching you.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "the watch-glass slides over the white; nothing on it"
+  },
+  {
+   "id": "a7-27",
+   "scene": 7,
+   "who": "narrator",
+   "text": "It's made by your own tired cones and visual system.",
+   "say": "It's made by your own tired cones and visual system.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "the white, held"
+  },
+  {
+   "id": "a7-28",
+   "scene": 7,
+   "who": "narrator",
+   "text": "That colour was made by you.",
+   "say": "[long pause] That colour was made by you.",
+   "tags": [
+    "long pause"
+   ],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "white frame, nothing else"
+  },
+  {
+   "id": "a7-28a",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Not the screen. Not the light. You.",
+   "say": "Not the screen. Not the light. You.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-33",
+   "pic": "the glass lifts away"
+  },
+  {
+   "id": "a7-29",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Ransome searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",
+   "say": "Ransome searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-06,E2-33",
+   "pic": "the watch-glass beside the white frame"
+  },
+  {
+   "id": "a7-30",
+   "scene": 7,
+   "who": "narrator",
+   "text": "And if your own visual system can paint a colour that isn't in the light... what else is it painting?",
+   "say": "[thoughtful] And if your own visual system can paint a colour that isn't in the light... what else is it painting?",
+   "tags": [
+    "thoughtful"
+   ],
+   "tag": "[thoughtful]",
+   "src": "E2-33",
+   "pic": "the white frame, very slow push in"
+  },
+  {
+   "id": "a7-32",
+   "scene": 7,
+   "who": "narrator",
+   "text": "And don't forget to live well.",
+   "say": "And don't forget to live well.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "channel logo wink (with the wink sound)"
+  }
+ ]
+}
