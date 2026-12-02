@@ -26,7 +26,7 @@ Gate 2 changes from the plan (components only, every one a registered piece; see
 Component additions for this act (library, 2 Dec 2026): ShotOverlay `labels` (TXT-010) and `tag` (TXT-011);
 ScaleCompare layout "beside" + `tag`; LabBench glass label `at`; SplitComparisonCard `plate` panels; EngravingPlate view
 "left" for single plates.
-Music beds (MUS-016/017/018, MUS-011 sweeps) are listed per shot and in `music` (Gate 3 mixes them: mix-act-bed.py);
+Music bed (MUS-020 Quiet Wonder, MUS-011 sweeps) are listed per shot and in `music` (Gate 3 mixes them: mix-act-bed.py);
 SFX cues are in `audio` with their registered files (Drive-only on this box: staged at Gate 3).
 Gate 2 v2 (2 Dec 2026): rebuilt to the Director's re-plan director/ep02-act01_plan_v2.md (real sources first, Forest for
 1995/today/idea shots, 32 shots A-V; the v1 generator is make_act1_v1.py). Its section 7 is the list of generator changes;
@@ -685,11 +685,8 @@ for x in shots:  # sound IDs stay only on a shot that has a cue of them (the she
     x["assets"] = [y for y in x["assets"] if not y.startswith("SFX-") or y in have]
 
 # ---- music map (plan section 2), mixed at Gate 3 by scripts/mix-act-bed.py (files Drive-only on this box)
-music = [{"id": "MUS-016", "at": 0.0, "until": 43.33, "shots": "A-D", "underVoiceDb": "14-18"},
-         {"id": "MUS-017", "at": 43.33, "until": 75.67, "shots": "E-I", "underVoiceDb": "35-40"},
-         {"id": "MUS-018", "at": 75.67, "until": 104.78, "shots": "J-K", "note": "MUS-015 riser 88.35-90.85 into SFX-025 at 90.85; near silent under 'The red one was there'"},
-         {"id": "MUS-017", "at": 104.78, "until": 160.59, "shots": "L-R", "note": "dips under 'what I called red' and 'perfectly pellucid'"},
-         {"id": "MUS-016", "at": 160.59, "until": ACT_END, "shots": "S-V", "note": "reprise; alone after 197.64"},
+music = [{"id": "MUS-020", "at": 0.0, "until": ACT_END, "shots": "A-V", "underVoiceDb": "pocket",
+          "note": "Sam 2 Dec 2026 picked sampler D: Suno 'Quiet Wonder' for the whole act; dips under 'The red one was there', 'what I called red' and 'perfectly pellucid'; alone after the last word"},
          {"id": "MUS-011", "at": 99.28, "shots": "J->K block", "note": "bed filter sweep"},
          {"id": "MUS-011", "at": 190.53, "shots": "U->V band", "note": "bed filter sweep"}]
 

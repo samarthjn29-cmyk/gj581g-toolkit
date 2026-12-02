@@ -21,39 +21,12 @@
  },
  "music": [
   {
-   "id": "MUS-016",
+   "id": "MUS-020",
    "at": 0.0,
-   "until": 43.33,
-   "shots": "A-D",
-   "underVoiceDb": "14-18"
-  },
-  {
-   "id": "MUS-017",
-   "at": 43.33,
-   "until": 75.67,
-   "shots": "E-I",
-   "underVoiceDb": "35-40"
-  },
-  {
-   "id": "MUS-018",
-   "at": 75.67,
-   "until": 104.78,
-   "shots": "J-K",
-   "note": "MUS-015 riser 88.35-90.85 into SFX-025 at 90.85; near silent under 'The red one was there'"
-  },
-  {
-   "id": "MUS-017",
-   "at": 104.78,
-   "until": 160.59,
-   "shots": "L-R",
-   "note": "dips under 'what I called red' and 'perfectly pellucid'"
-  },
-  {
-   "id": "MUS-016",
-   "at": 160.59,
    "until": 200.6,
-   "shots": "S-V",
-   "note": "reprise; alone after 197.64"
+   "shots": "A-V",
+   "underVoiceDb": "pocket",
+   "note": "Sam 2 Dec 2026 picked sampler D: Suno 'Quiet Wonder' for the whole act; dips under 'The red one was there', 'what I called red' and 'perfectly pellucid'; alone after the last word"
   },
   {
    "id": "MUS-011",
