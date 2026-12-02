@@ -15,6 +15,7 @@ Each review agent starts cold and re-reads files and frames, so they run only wh
   `gate3_<act>/PICTURE_<clip>.md`), plus the **Sound** checks. The independent reviewer runs only when that agent
   is not run (it covers the same defects).
 - **Script (from episode 2, Sam 29 Nov 2026):** one **Storyteller** run per act (writes the draft, `toolkit/story/STORYTELLER.md`) and one **Story Editor** run per draft (cold critique, `toolkit/story/STORY_EDITOR.md`); a second Story Editor run only after a REWRITE, never after line fixes. Both on Opus. Sam's script notes are scored to these two roles.
+- **Creative Director (from 2 Dec 2026, Sam: "Set it up (Recommended)"):** one idea-pack run at Gate 0 of every episode plus a separate judge run, and a weekly outward sweep (scheduled task, Mondays); rules in `rules/CREATIVE_DIRECTOR.md`, log in `rules/notes/CREATIVE_IDEAS.md`. Opus.
 - **First-Time Viewer:** only on the joined episode before upload, not per act.
 - **No re-check agents after small fixes:** Claude checks each fixed item on stills or measurements and lists it in
   the report's "Applied" section. A fresh agent re-checks only after a redo of a whole shot or more.
