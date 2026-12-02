@@ -34,7 +34,7 @@ import { LightPool, PaleSource, type GroundSource } from "../layers/PaleSource";
 // Limit (register K): never a real person's likeness, never a real eye or specimen drawn as if it were the real one
 // (tag ILLUSTRATION); no gore: diagrams only.
 export type EngravingScene = "eye" | "glass" | "study" | "speck" | "geranium";
-export type EngravingView = "plate" | "left" | "speck" | "margin" | "wide" | "shelf";
+export type EngravingView = "plate" | "left" | "right" | "speck" | "margin" | "wide" | "shelf";
 /** a hinged flap cut in the plate (in plate px); what lies under it: paper, or the dried-fragments card */
 export type PlateFlap = { at: [number, number, number, number]; hinge?: Hinge; openSec: number; closeSec?: number; under?: "paper" | "fragments" };
 export type EngravingPlateProps = {
@@ -69,7 +69,9 @@ export type EngravingPlateProps = {
 
 type View = { ox: number; oy: number; s: number };
 // "left": the plate slides to the left half (WCL-E02 act 1 P: the watch-glass plate makes room for the real watch)
-const PLATE_VIEWS: Record<string, View> = { plate: { ox: 0, oy: 0, s: 1 }, left: { ox: 440, oy: 0, s: 1 } };
+// "right": the plate, at 0.75, takes the right half beside a real photo (six-channel study option P, Howtown HT1 0:09:
+// the real thing left, the drawing right, one part lit per beat; WCL-E02 act 1 L2b)
+const PLATE_VIEWS: Record<string, View> = { plate: { ox: 0, oy: 0, s: 1 }, left: { ox: 440, oy: 0, s: 1 }, right: { ox: -1237, oy: -180, s: 0.75 } };
 const viewsFor = (scene: EngravingScene): Record<string, View> => (scene === "speck" ? SPECK_VIEWS : scene === "study" ? STUDY_VIEWS : PLATE_VIEWS);
 const EYE_FLAP: [number, number, number, number] = [830, 400, 300, 290];
 const CAPTIONS: Partial<Record<EngravingScene, string>> = { eye: "THE EYE IN SECTION, DRAWN SIMPLY", glass: "A WATCH-GLASS" };

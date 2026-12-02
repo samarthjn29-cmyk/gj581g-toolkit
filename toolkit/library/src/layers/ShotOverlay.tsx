@@ -26,7 +26,10 @@ import { DatelineTag, type DatelineTagProps } from "../components/DatelineTag";
 // at -> to wipes on in the accent highlighter and, with `dim` [x, y, w, h], the rest of that page area dims to about 60%
 // (one phrase per page); "callout" is a red-ringed dot on a real photo or print with a leader to a mono pill at `to`
 // (`text`), drawn in 0.5 s, one per shot.
-export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout"; atSec: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; dim?: readonly [number, number, number, number]; text?: string };
+// six-channel study option Q (Howtown HT2 1:15, Sam 2 Dec 2026): "path" is one thin line drawing of the idea laid across a
+// real page (an SVG path `d` in frame px, `width` default 3), drawn on in 0.7 s in the pen colour; the page stays
+// readable under it (no fill), and the spoken phrase is lifted off the page onto a chip with a "leader" back to it.
+export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout" | "path"; atSec: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; dim?: readonly [number, number, number, number]; text?: string; d?: string; width?: number };
 
 const jit = (seed: number) => {
   let a = seed >>> 0;
@@ -63,6 +66,11 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
         const p = Math.min(1, Math.max(0, (frame / fps - m.atSec) / 0.45));
         if (p <= 0) return null;
         const e = 1 - Math.pow(1 - p, 3);
+        if (m.kind === "path") {
+          const pp = Math.min(1, Math.max(0, (frame / fps - m.atSec) / 0.7));
+          const L = 6000;
+          return <path key={i} d={m.d ?? ""} fill="none" stroke={t.colors.pen ?? t.colors.accent} strokeWidth={m.width ?? 3} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} pathLength={L} strokeDasharray={L} strokeDashoffset={L * (1 - (1 - Math.pow(1 - pp, 3)))} />;
+        }
         if (m.kind === "lit") {
           const to = m.to ?? [m.at[0] + 200, m.at[1] + 40];
           const [x0, y0, x1, y1] = [m.at[0] - 6, m.at[1] - 4, to[0] + 6, to[1] + 4];

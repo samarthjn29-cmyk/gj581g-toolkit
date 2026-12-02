@@ -87,7 +87,8 @@ export const PageStage: React.FC<PageStageProps> = (P) => {
     </div>
   );
   const tagPos = P.sourceAt ?? "low-left";
-  const tag = (
+  // an empty `source` draws no tag: the shot carries a plate-data caption instead (six-channel study option N)
+  const tag = !source ? null : (
     <div style={{ position: "absolute", left: tagPos === "low-right" ? undefined : 120, right: tagPos === "low-right" ? 120 : undefined, top: tagPos === "top-left" ? 84 : 960, fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 2.5, color: ink, background: t.colors.chip, padding: "6px 12px", borderRadius: 3, opacity: reveal(frame, fps, startSec + 0.4, 0.6) }}>
       {source}
     </div>

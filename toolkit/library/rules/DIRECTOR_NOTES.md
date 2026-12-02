@@ -45,3 +45,8 @@ Format: `- YYYY-MM-DD | shot | note | decision`
   4. **Plates are paper too:** laid-paper stain under the lines, light and edge fall-off above them; the ink stays crisp.
   5. **Era:** period (1844) composites may take the film finish (grain, dust, gate); modern grounds take card texture and light only; TODAY footage and archival scans get nothing added (`clean: true`, no act grain).
   6. Ground-check rules stand (no ground 3 shots running, 4+ grounds, graphite ≤40%), plus each kind's per-act limit. The plan counts source beats a ground adds against each source's cap.
+
+## Six-channel rework (WCL-E02 act 1 v5, 2 Dec 2026; Sam: the six channels as the guiding light, rules changed as the studies need)
+- 2026-12-02 | E02 act 1 R2→S | The intended identical frame across the R2/S cut (S opens in R2's end state, then its flap lifts) is a continuation, not a clone. | Waiver recorded in the act file (`continuation` on S_flap, with the reason); gate2-qa prints it as a waiver.
+- 2026-12-02 | E02 act 1 L2b | Real beside drawn (option P): the plate at 0.75 on the right half (`view: "right"`) leaves the candle clear of the seam only at ox -1237; the tags move to the bottom corners so the quote owns the top. | Check the seam and the plate's lit part on the still before calling P done.
+- 2026-12-02 | E02 act 1 T1, U1 | Serif labels in a photo's own space (option O) read on mid-tone areas only with their soft shadow; dark ink on the lab dish, light ink on the leaves. | Measure on the still; move the label, never add a chip back.

@@ -51,8 +51,13 @@ for (const b of units) {
 // the background where we are reading the excerpts from the studies can use frequent changes or different types of
 // presentation"; "Act 6 now + standing rule"): a page is never shown the same way twice in a row, an act with 5+ page
 // shots uses at least 4 page layouts, and no one ground covers more than about a third of the act (ground-check share).
+// Six-channel rule change (Sam, 2 Dec 2026, Gate 2 verdict: "Change the rules to allow for changes required as per the
+// channel study"): pages shown as pieces of a wall, a timeline or a comparison panel (SourceWall, TimelineRail,
+// SplitComparisonCard, ObjectEntrance cards) are pictures in an arrangement, not pages being read, so they leave the
+// page-variety count and the 3-pages-an-act cap; read pages (a page the camera reads) stay capped at 3 an act.
 const PAGE_LAYOUT = (b) =>
-  b.component === "ArchivalScanCard" ? "card" : b.component === "PageStage" ? `page-${b.props?.mode}` : ["PageSpread", "SourcePageStory", "SourceWall", "LedgerCard"].includes(b.component) ? b.component : null;
+  b.component === "ArchivalScanCard" ? "card" : b.component === "PageStage" ? `page-${b.props?.mode}` : ["PageSpread", "SourcePageStory", "LedgerCard"].includes(b.component) ? b.component : null;
+const MAX_READ_PAGES = 3; // STYLE_GUIDE "Fewer pages, more visuals" (30 Nov 2026), restated by the six-channel rules
 {
   const pages = beats.map((b) => [b, PAGE_LAYOUT(b)]).filter(([, l]) => l);
   beats.forEach((b, i) => {
@@ -61,7 +66,8 @@ const PAGE_LAYOUT = (b) =>
   });
   const kinds = new Set(pages.map(([, l]) => l));
   if (pages.length >= 5 && kinds.size < 4) crit.push(`page variety: ${pages.length} page shots in ${kinds.size} layout(s) (${[...kinds].join(", ")}); use at least 4 (PageStage pan/spotlight/clip/lift/book, ArchivalScanCard, PageSpread)`);
-  checks.push(`Page layouts: ${pages.length} page shots, ${kinds.size} layouts (${[...kinds].join(", ")})`);
+  checks.push(`Page layouts: ${pages.length} read-page shots, ${kinds.size} layouts (${[...kinds].join(", ")}); cap ${MAX_READ_PAGES} an act`);
+  if (pages.length > MAX_READ_PAGES) crit.push(`${pages.length} read-page shots (max ${MAX_READ_PAGES} an act; a page as a wall, rail or panel piece does not count)`);
 }
 beats.forEach((b, i) => {
   const p = beats[i - 1];
@@ -69,6 +75,9 @@ beats.forEach((b, i) => {
   if (catalog[p.component]?.energy === "Peak" && catalog[b.component]?.energy === "Peak") crit.push(`${p.id}->${b.id}: peak after peak (needs a calm beat between)`);
   if (p.component === b.component) {
     const key = (x) => JSON.stringify([x.props?.srcId ?? x.props?.bg, x.props?.backdrop, x.props?.file, x.props?.crop, x.props?.mode, x.props?.lines, x.props?.worlds?.map((w) => w.srcId), x.props?.depth, x.props?.vanishY, x.ground?.kind, x.ground?.srcId, x.props?.zoom?.scale]); // act 5: a panel on a different ground, or an eye plate framed closer, is a different picture // LayerStage: its worlds; PerspectiveGrid: its camera (a wide room and a close wall are different pictures)
+    // a recorded continuation (one picture across two shot letters, e.g. WCL-E02 act 1 R2 -> S) is waived, with its reason
+    const waived = b.continuation?.of === p.id && String(b.continuation?.why ?? "").trim().length >= 20;
+    if (key(p) === key(b) && waived) { checks.push(`Clone waiver: ${p.id}->${b.id} (${b.continuation.why})`); return; }
     const same = key(p) === key(b);
     (same ? crit : warn).push(`${p.id}->${b.id}: back-to-back ${b.component}${same ? " on the same picture (clone)" : ""}`);
   }
@@ -102,6 +111,16 @@ for (const b of beats.filter((x) => x.component === "ObjectEntrance")) {
     if (!heard) crit.push(`${b.id}: ${o.srcId} lands at ${land.toFixed(2)} s with no sound (rule R: a cue within -0.35/+0.15 s)`);
   }
   if ((b.props?.objects ?? []).length > 4) crit.push(`${b.id}: more than 4 objects in one ObjectEntrance`);
+}
+// Footage share (six-channel rule change, Sam 2 Dec 2026; was 15% of an episode in VIS-016/VIS-052's register limits):
+// real present-day footage and photos (FootagePlate, FootageMontage) may fill up to 30% of an act, so the real-first
+// shots the six channels lean on fit, while the act still keeps most of its time for sources, objects and diagrams.
+const MAX_FOOTAGE = 0.3;
+{
+  const actLen = beats[beats.length - 1].end - beats[0].start;
+  const foot = beats.filter((b) => ["FootagePlate", "FootageMontage"].includes(b.component)).reduce((a, b) => a + b.end - b.start, 0);
+  checks.push(`Footage share: ${foot.toFixed(1)} s of ${actLen.toFixed(1)} s (${((100 * foot) / actLen).toFixed(0)}%; cap ${MAX_FOOTAGE * 100}%)`);
+  if (foot / actLen > MAX_FOOTAGE) crit.push(`footage ${((100 * foot) / actLen).toFixed(0)}% of the act (max ${MAX_FOOTAGE * 100}%: VIS-016/VIS-052)`);
 }
 const entranceShots = beats.filter((b) => b.component === "ObjectEntrance").length;
 if (entranceShots > 3) crit.push(`${entranceShots} ObjectEntrance shots in one act (VIS-058: max 3)`);

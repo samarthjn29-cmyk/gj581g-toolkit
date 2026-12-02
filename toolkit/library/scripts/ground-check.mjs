@@ -5,7 +5,9 @@
 // else the theme canvas ("graphite"). Title cards are left out. FAIL when:
 //   - one ground holds for more than 2 shots in a row ("photo" is exempt: each footage or photo shot is its own picture);
 //   - an act of 8+ shots uses fewer than 4 grounds;
-//   - graphite covers more than 40% of the act's runtime.
+//   - graphite covers more than 40% of the act's runtime;
+//   - more than 5 blur grounds (LOK-028) in an act (raised from 3 by the six-channel rule change, Sam 2 Dec 2026: study
+//     option B puts each real print on a rounded card over its own blur; the no-3-in-a-row rule above still holds).
 import fs from "node:fs";
 
 const NATIVE = {
@@ -33,6 +35,8 @@ for (const f of process.argv.slice(2)) {
   const kinds = Object.keys(share);
   if (rows.length >= 8 && kinds.length < 4) problems.push(`only ${kinds.length} grounds (${kinds.join(", ")}); 4+ needed`);
   const gShare = (share.graphite ?? 0) / total;
+  const blurs = rows.filter((r) => r.g === "blur").length;
+  if (blurs > 5) problems.push(`${blurs} blur grounds (LOK-028: max 5 an act)`);
   if (gShare > 0.4) problems.push(`graphite ${(gShare * 100).toFixed(0)}% of the act (max 40%)`);
   console.log(`\n${f}: ${rows.length} shots, ${total.toFixed(1)} s`);
   for (const [k, v] of Object.entries(share).sort((a, b) => b[1] - a[1])) console.log(`  ${k.padEnd(9)} ${v.toFixed(1).padStart(6)} s  ${((v / total) * 100).toFixed(0).padStart(3)}%`);

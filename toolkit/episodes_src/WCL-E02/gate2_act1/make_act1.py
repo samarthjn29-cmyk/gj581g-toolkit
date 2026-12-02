@@ -35,6 +35,12 @@ Grounds v3 (director/ep02-act01_grounds_v3.md): Vox/JH grounds; component props 
 tex theme, collage dim/tex, EngravingPlate underlay/paper, Beat clean.
 v4 (director/ep02-act01_drawn_v4.md): drawn frames 38% -> 13%; I/K SourceWall, L1/V TimelineRail, M/R1 ObjectEntrance on
 lit cards, N runs over O, T2 real Henry panel, U1 the real geranium.
+v5 (director/ep02-act01_sixchannel_v5.md; Sam's Gate 2 verdict, 2 Dec 2026: the six channels as the guiding light):
+Phil Edwards / Howtown options N (plate data beside D's print and F's page), O (serif labels set in the picture's own
+space: T1, U1), P (L2b: the real geranium left, the drawn reported colours right, one part lit per beat), Q (M: the
+phrase lifted to its chip on a leader, one thin eye drawn across p. 43); B extended to G (the plate over its own blur);
+R2 -> S recorded as a continuation (gate2-qa waiver). Component props: Label plain/ink/face/rule, ShotOverlay mark
+"path", EngravingPlate view "right", PageStage empty source.
 Run from library/: python3 ../episodes_src/WCL-E02/gate2_act1/make_act1.py [OUT.json]"""
 import json, os, re, sys
 
@@ -299,7 +305,9 @@ d = shot(B(14, 15, 16, 17, 18), "D_dalton", "CutoutRig", lambda r: {
     transition={"fromShape": [960, 540, 1920, 1080, 0], "toShape": [620, 540, 560, 690, 6], "fill": False},
     ground={"kind": "blur", "srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "focus": [0.5, 0.35], "blurPx": 34, "brightness": 0.5})
 STAMP(d, 1834, 372, 232)
-labels(d, ("JOHN DALTON · 1834", 32.89, 620, 916, {"align": "center", "size": 26, "settle": True}),
+PLATE = lambda d, lines, at, x, y, ink, size=22: labels(d, (lines[0], at, x, y, {"size": size, "lines": lines[1:], "plain": True, "rule": True, "ink": ink}))  # N: the plate-data caption (PE3 11:04), from the register only
+PLATE(d, ["JOHN DALTON · 1834", "MEZZOTINT", "AFTER JAMES LONSDALE"], 32.89, 352, 898, "#F3E9DC")  # v5 N: replaces the centred name chip
+labels(d,
        ("“THE CHEMISTRY OF JOHN DALTON'S", 38.33, 1010, 300, {"size": 26, "lines": ["COLOR BLINDNESS” · SCIENCE · 1995"]}))
 chips(d, 72, [("a colour your screen", 40.53, 1010, 560, {}), ("can't show", word("show", 41.0), 1010, 670, {"accent": True})])
 
@@ -334,20 +342,21 @@ f = shot(B(22, 23), "F_young_page", "PageStage", lambda r: {
     "cols": [1040, 2000], "width": 1500, "frames": [{"atSec": 0, "y": 2600}],
     "lift": {"box": [1040, 2509, 960, 236], "atSec": 0.3, "w": 1560, "at": [960, 470]},
     "highlights": [{"box": [1205, 2602, 263, 58], "atSec": r(52.28)}],
-    "source": "YOUNG · 1807 · VOL. 2 · P. 315"},
+    "source": ""},  # v5 N: the plate-data caption below carries it
     "draft", transition={"angle": 8, "dir": "right"},
     ground={"kind": "blur", "srcId": "SRC-068", "file": SRC + Y7 + ".jpg", "size": [2262, 3074], "focus": [0.7, 0.85], "blurPx": 30, "brightness": 1.0, "wash": 0.5})
 labels(f, ("THOMAS YOUNG", 50.90, 210, 720, {"size": 30, "settle": True}))
+PLATE(f, ["YOUNG · 1807", "LECTURES · VOL. 2", "P. 315"], 50.3, 212, 820, "#2A1F14", size=24)
 cue("SFX-017", 49.50, -24.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
 cue("SFX-006", 50.40, -24.0)
 cue("SFX-026", 50.90, -25.0)
 
 # ================================================================ G · RETINA (55.40-65.65): the real plate, the back of the eye
 g = shot(B(24, 25, 26, 27), "G_retina", "CutoutRig",
-         lambda r: {"finish": "paper", "lightFrom": "top-left",
+         lambda r: {"finish": "paper", "lightFrom": "top-left", "round": 18,  # v5 B: the plate at its own shape on a rounded card over its own blur
                     "objects": [dict(HOOPER, atSec=-1, rest=-1, chip="A DIAGRAM OF THE HUMAN EYE · 1803",
                                      )]},  # Designer v3: the bracket becomes a red-pen loop on the retina (overlay, below)
-         "slide", ground=OFFWHITE_CARD({"at": [560, 420], "size": 900, "strength": 0.2}), drop=ALL(24, 25, 26, 27), extra=KEEP + ["VIS-034", "SRC-076"])
+         "slide", ground={"kind": "blur", "srcId": "SRC-076", "file": HOOPER["file"], "size": [2338, 3050], "focus": [0.5, 0.45], "blurPx": 34, "brightness": 0.5}, drop=ALL(24, 25, 26, 27), extra=KEEP + ["VIS-034", "SRC-076"])
 chips(g, 64, [("Thomas Young", 56.38, 1000, 160, {})], until=58.5)
 quote(g, "“…calculated to perceive red”", 61.16, 1000, 330, "YOUNG · 1807", size=50)  # x 1080 / 56 px overflowed the right edge (Gate 2 v2 still)
 chips(g, 72, [("fair guess", 64.72, 1000, 700, {"accent": True})])
@@ -443,17 +452,22 @@ cue("SFX-026", 109.79, -25.0)
 
 # ---- L2b · BY DAY, BY CANDLE (116.71-126.04): the drawn flower, the reported colours
 l2b = shot(B(48, 49, 50, 51), "L2b_geranium", "EngravingPlate", lambda r: {
-    "scene": "geranium", "startSec": -1, "inkOnly": True,
+    "scene": "geranium", "startSec": -1, "inkOnly": True, "view": "right",  # v5 P: the drawing takes the right half
     "underlay": {"srcId": "SRC-029", "file": P30, "size": [1920, 2934], "focus": [0.5, 0.5], "zoom": 1.1, "opacity": 0.08, "inSec": r(123.76) - 0.3}, "paper": PLATE_PAPER,
     "washes": {"petals": {"inSec": -1}, "centres": {"inSec": -1}, "leaves": {"inSec": -1},
                "zones": {"inSec": -1}, "stems": {"inSec": -1}, "buds": {"inSec": -1}},
     "geranium": {"flapSec": r(117.01), "daySec": r(119.79) - 0.4, "dayColour": SKY, "candleSec": r(121.16), "candleColour": RED, "candlestick": [200, 840]}},  # dayHold left off: the opening IS the flower head, so a held sky-blue would show the flower blue by candlelight (Dalton 1798: red)
-    "flood", transition={"color": PIG["rose"], "at": GER_HEAD, "r0": 60}, drop=("LOK-016",),
+    "flood", transition={"color": PIG["rose"], "at": [467, 498], "r0": 60}, drop=("LOK-016",), extra=["SRC-072", "VIS-060"],
     fx=lambda r: {"rays": {"x": 200, "y": 530, "angle": -30, "spread": 300, "opacity": 0.15, "color": "#FFD9A0", "atSec": r(121.16)}})
-chips(l2b, 64, [("to him, by day:", 119.40, 1200, 700, {}), ("almost sky-blue", 119.79, 1200, 800, {"color": SKY})], until=121.0)
-quote(l2b, "“what I called red”", 123.76, 1200, 700, "DALTON · 1798", size=60)
-honesty(l2b, "ILLUSTRATION")
-labels(l2b, ("REPORTED COLOURS", 117.0, 1800, 130, {"align": "right", "size": 22}))
+# v5 P (Howtown HT1 0:09-0:24): the real flower holds the left half all through; one part lit per beat: b48 the pen loop on
+# the real flower head ("it"), b49 the drawn petals turn sky-blue, b50 the candle is lit, b51 the red
+ov(l2b)["stickers"] = [{"srcId": "SRC-072", "file": SRC + "geranium_cockley_unsplash.jpg", "size": [2600, 1733], "crop": [500, 0, 1540, 1733], "at": [480, 540], "w": 960,
+                        "atSec": -1.2, "tilt": 0, "fromTilt": 0, "edge": 0}]
+PEN(l2b, "ring", [467, 470], 117.0, r=250, ry=215)
+chips(l2b, 64, [("to him, by day:", 119.40, 1000, 130, {}), ("almost sky-blue", 119.79, 1000, 230, {"color": SKY})], until=121.0)
+quote(l2b, "“what I called red”", 123.76, 1000, 130, "DALTON · 1798", size=60)
+honesty(l2b, "ILLUSTRATION · REPORTED COLOURS", y=960)  # v5: bottom right, mirroring PHOTO TODAY (the quote owns the top)
+labels(l2b, ("PHOTO TODAY", 116.9, 120, 960, {"size": 22}))
 cue("SFX-016", 117.01, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
 
 # ================================================================ M · THE GUESS, TO BE TESTED (126.04-130.44): his page, Henry's line (v4: ObjectEntrance)
@@ -469,6 +483,10 @@ m = shot(B(52, 53), "M_guess_tested", "ObjectEntrance", lambda r: {"startSec": -
     drop=ALL(52, 53), extra=["VIS-058", "SRC-007", "SRC-003"])
 chips(m, 72, [("Dalton's guess:", word("blue", 126.04), 1150, 380, {}), ("a blue fluid", word("fluid", 126.04), 1150, 490, {"accent": True})])
 LIT(m, [258, 572], [404, 598], 127.40, dim=[150, 240, 900, 840])  # F: the page dims, one phrase lit: "fication of blue" on his own p. 43
+# v5 Q (Howtown HT2 1:15): the phrase lifted to its chip on a leader, and one thin eye drawn across the page under it
+ov(m)["marks"].append({"kind": "leader", "at": [410, 585], "to": [1138, 545], "atSec": round(word("fluid", 126.04) - m["start"], 2)})
+ov(m)["marks"].append({"kind": "path", "width": 3, "atSec": round(word("eyes", 126.04) - m["start"], 2),
+                       "d": "M 450 720 A 110 110 0 1 1 670 720 A 110 110 0 1 1 450 720 M 482 688 A 18 34 0 1 0 482 752 A 18 34 0 1 0 482 688 M 668 730 L 735 742"})
 ov(m)["stickers"] = [{"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "crop": DALTON_FACE, "at": [1240, 190], "w": 150, "atSec": round(126.34 - m["start"], 2),
                       "badge": True, "edge": 0, "tag": {"text": "JOHN DALTON · 1834", "dy": 18}}]  # G: the portrait badge on "Dalton"
 need(m, "SRC-004", "VIS-060")
@@ -557,7 +575,8 @@ cue("SFX-016", 158.73, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
 s_ = shot(B(66, 67, 68, 69), "S_flap", "EngravingPlate", lambda r: {
     "scene": "eye", "caption": False, "washes": {"vitreous": {"off": True}, "aqueous": {"off": True}, "cornea": {"off": True}}, "eye": {"flapSec": r(163.71)},
     "underlay": {"srcId": "SRC-067", "file": P202, "size": [1600, 2804], "crop": [0, 520, 1600, 2284], "focus": [0.5, 0.5], "zoom": 1.1, "opacity": 0.10, "inSec": r(161.97)}, "paper": {**PLATE_PAPER, **PLATE_LIGHT([940, 520])}},
-    "cut", extra=["MOT-016"], fx={"dust": {"count": 14, "opacity": 0.2, "color": "#7A4526"}})
+    "cut", extra=["MOT-016"], fx={"dust": {"count": 14, "opacity": 0.2, "color": "#7A4526"}},
+    continuation={"of": "R2_drain", "why": "one picture across two shot letters: S opens in R2's end state on a plain cut, then the flap lifts (Director waiver, DIRECTOR_NOTES 2 Dec 2026)"})
 chips(s_, 72, [("Ransome", 161.97, 120, 130, {})], until=163.5)
 chips(s_, 72, [("kept dried, in air", 165.71, 120, 130, {}), ("not in any fluid", 167.21, 120, 230, {"accent": True})], until=168.9)
 labels(s_, ("THE FRAGMENTS", 169.02, 1150, 545, {"size": 30}))
@@ -568,7 +587,8 @@ cue("SFX-016", 163.71, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
 t1 = shot(B(70), "T1_speck", "FootagePlate",
           {"srcId": "SRC-080", "file": TWEEZERS, "kind": "image", "size": [2560, 1668], "crop": [0, 114, 2560, 1440], "push": 0.02, "startSec": -1},
           "match", focus=[900, 580], drop=ALL(70), themeId=FOREST, extra=KEEP + ["VIS-016", "SRC-080"])
-chips(t1, 64, [("the speck", 172.22, 150, 780, {})])
+labels(t1, ("the speck", 172.22, 1120, 455, {"size": 54, "plain": True, "face": "serif", "ink": "#1B2630"}))  # v5 O: set in the dish's own empty space, no chip
+cue("SFX-026", 172.22, -25.0)
 PEN(t1, "ring", [800, 480], 172.50, r=230, ry=130)  # Designer v3: the red-pen loop on the specks, A's callback
 honesty(t1, LAB)
 
@@ -591,7 +611,10 @@ u1 = shot(B(74, 75), "U1_question", "FootagePlate",
           {"srcId": "SRC-072", "file": SRC + "geranium_cockley_unsplash.jpg", "kind": "image", "size": [2600, 1733], "crop": [0, 0, 2600, 1462], "push": 0.02, "warmth": [0, 0], "startSec": -1},
           "band", transition={"dir": "down", "tone": "dark"}, drop=ALL(74, 75), themeId=FOREST, clean=True, extra=KEEP + ["VIS-016", "SRC-072"])
 honesty(u1, "PHOTO TODAY")
-chips(u1, 72, [("What was different", 183.31, 1100, 700, {}), ("about his eyes?", 184.25, 1100, 800, {"accent": True})])
+labels(u1, ("What was different", 183.31, 120, 850, {"size": 50, "plain": True, "face": "serif", "ink": "#FBF3EC"}),
+       ("about his eyes?", 184.25, 120, 918, {"size": 50, "plain": True, "face": "serif", "ink": "#F2B233"}))  # v5 O: the question in the leaves' empty space (no chips); the key half in the saffron accent
+cue("SFX-026", 183.31, -25.0)
+cue("SFX-026", 184.25, -25.0)
 cue("SFX-016", 181.25, -24.0, file="public/sfx/kit/tactile/pages_move.wav")
 
 # ================================================================ U2 · THE SCREEN AGAIN (186.31-190.53): the live sub-pixels (Forest; bookends C3)

@@ -1379,11 +1379,16 @@
      {
       "text": "JOHN DALTON · 1834",
       "atSec": 1.04,
-      "x": 620,
-      "y": 916,
-      "align": "center",
-      "size": 26,
-      "settle": true
+      "x": 352,
+      "y": 898,
+      "size": 22,
+      "lines": [
+       "MEZZOTINT",
+       "AFTER JAMES LONSDALE"
+      ],
+      "plain": true,
+      "rule": true,
+      "ink": "#F3E9DC"
      },
      {
       "text": "“THE CHEMISTRY OF JOHN DALTON'S",
@@ -1714,7 +1719,7 @@
       "atSec": 2.3
      }
     ],
-    "source": "YOUNG · 1807 · VOL. 2 · P. 315"
+    "source": ""
    },
    "beatTimes": [
     [
@@ -1758,6 +1763,20 @@
       "y": 720,
       "size": 30,
       "settle": true
+     },
+     {
+      "text": "YOUNG · 1807",
+      "atSec": 0.32,
+      "x": 212,
+      "y": 820,
+      "size": 24,
+      "lines": [
+       "LECTURES · VOL. 2",
+       "P. 315"
+      ],
+      "plain": true,
+      "rule": true,
+      "ink": "#2A1F14"
      }
     ]
    }
@@ -1780,7 +1799,7 @@
     "MOT-013",
     "VIS-034",
     "SRC-076",
-    "LOK-027",
+    "LOK-028",
     "TXT-024",
     "TXT-025",
     "TXT-010",
@@ -1790,6 +1809,7 @@
    "props": {
     "finish": "paper",
     "lightFrom": "top-left",
+    "round": 18,
     "objects": [
      {
       "srcId": "SRC-076",
@@ -1833,19 +1853,19 @@
    ],
    "transitionIn": "slide",
    "ground": {
-    "kind": "paper",
-    "tone": "dark",
-    "stock": "offwhite",
-    "light": {
-     "at": [
-      560,
-      420
-     ],
-     "size": 900,
-     "strength": 0.2
-    },
-    "falloff": "rgba(58,50,42,0.30)",
-    "grain": 0.04
+    "kind": "blur",
+    "srcId": "SRC-076",
+    "file": "public/assets/sources/eye_section_kirtland_hooper1803_wellcome.jpg",
+    "size": [
+     2338,
+     3050
+    ],
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "blurPx": 34,
+    "brightness": 0.5
    },
    "overlay": {
     "chips": [
@@ -2884,6 +2904,8 @@
     "VIS-073",
     "TRN-021",
     "TRN-001",
+    "SRC-072",
+    "VIS-060",
     "SRC-029",
     "SFX-026"
    ],
@@ -2891,6 +2913,7 @@
     "scene": "geranium",
     "startSec": -1,
     "inkOnly": true,
+    "view": "right",
     "underlay": {
      "srcId": "SRC-029",
      "file": "public/assets/sources/dalton1798_p30.jpg",
@@ -2968,8 +2991,8 @@
    "transition": {
     "color": "#E77B86",
     "at": [
-     720,
-     558
+     467,
+     498
     ],
     "r0": 60
    },
@@ -2985,6 +3008,44 @@
     }
    },
    "overlay": {
+    "stickers": [
+     {
+      "srcId": "SRC-072",
+      "file": "public/assets/sources/geranium_cockley_unsplash.jpg",
+      "size": [
+       2600,
+       1733
+      ],
+      "crop": [
+       500,
+       0,
+       1540,
+       1733
+      ],
+      "at": [
+       480,
+       540
+      ],
+      "w": 960,
+      "atSec": -1.2,
+      "tilt": 0,
+      "fromTilt": 0,
+      "edge": 0
+     }
+    ],
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       467,
+       470
+      ],
+      "atSec": 0.29,
+      "pen": true,
+      "r": 250,
+      "ry": 215
+     }
+    ],
     "chips": [
      {
       "size": 64,
@@ -2992,14 +3053,14 @@
        {
         "text": "to him, by day:",
         "atSec": 2.69,
-        "x": 1200,
-        "y": 700
+        "x": 1000,
+        "y": 130
        },
        {
         "text": "almost sky-blue",
         "atSec": 3.08,
-        "x": 1200,
-        "y": 800,
+        "x": 1000,
+        "y": 230,
         "color": "#86B5E8"
        }
       ],
@@ -3011,8 +3072,8 @@
      {
       "lines": [
        {
-        "x": 1200,
-        "y": 700,
+        "x": 1000,
+        "y": 130,
         "words": [
          {
           "text": "“what",
@@ -3036,27 +3097,26 @@
       "source": {
        "text": "DALTON · 1798",
        "atSec": 7.73,
-       "x": 1200,
-       "y": 800
+       "x": 1000,
+       "y": 230
       },
       "size": 60
      }
     ],
     "labels": [
      {
-      "text": "ILLUSTRATION",
+      "text": "ILLUSTRATION · REPORTED COLOURS",
       "atSec": 0.4,
       "x": 1800,
-      "y": 84,
+      "y": 960,
       "align": "right",
       "size": 22
      },
      {
-      "text": "REPORTED COLOURS",
-      "atSec": 0.29,
-      "x": 1800,
-      "y": 130,
-      "align": "right",
+      "text": "PHOTO TODAY",
+      "atSec": 0.19,
+      "x": 120,
+      "y": 960,
       "size": 22
      }
     ]
@@ -3208,6 +3268,24 @@
        900,
        840
       ]
+     },
+     {
+      "kind": "leader",
+      "at": [
+       410,
+       585
+      ],
+      "to": [
+       1138,
+       545
+      ],
+      "atSec": 1.28
+     },
+     {
+      "kind": "path",
+      "width": 3,
+      "atSec": 1.98,
+      "d": "M 450 720 A 110 110 0 1 1 670 720 A 110 110 0 1 1 450 720 M 482 688 A 18 34 0 1 0 482 752 A 18 34 0 1 0 482 688 M 668 730 L 735 742"
      }
     ],
     "stickers": [
@@ -4138,6 +4216,10 @@
      "color": "#7A4526"
     }
    },
+   "continuation": {
+    "of": "R2_drain",
+    "why": "one picture across two shot letters: S opens in R2's end state on a plain cut, then the flap lifts (Director waiver, DIRECTOR_NOTES 2 Dec 2026)"
+   },
    "overlay": {
     "chips": [
      {
@@ -4208,7 +4290,6 @@
     "VIS-016",
     "SRC-080",
     "LOK-037",
-    "TXT-024",
     "TXT-010",
     "SFX-026"
    ],
@@ -4243,17 +4324,24 @@
    ],
    "themeId": "LOK-037",
    "overlay": {
-    "chips": [
+    "labels": [
      {
-      "size": 64,
-      "chips": [
-       {
-        "text": "the speck",
-        "atSec": 1.44,
-        "x": 150,
-        "y": 780
-       }
-      ]
+      "text": "the speck",
+      "atSec": 1.44,
+      "x": 1120,
+      "y": 455,
+      "size": 54,
+      "plain": true,
+      "face": "serif",
+      "ink": "#1B2630"
+     },
+     {
+      "text": "TODAY · NOT THE 1995 LAB",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
      }
     ],
     "marks": [
@@ -4267,16 +4355,6 @@
       "pen": true,
       "r": 230,
       "ry": 130
-     }
-    ],
-    "labels": [
-     {
-      "text": "TODAY · NOT THE 1995 LAB",
-      "atSec": 0.4,
-      "x": 1800,
-      "y": 84,
-      "align": "right",
-      "size": 22
      }
     ]
    },
@@ -4486,7 +4564,6 @@
     "SRC-072",
     "LOK-037",
     "TXT-010",
-    "TXT-024",
     "SFX-016",
     "SFX-026",
     "SFX-024"
@@ -4540,26 +4617,26 @@
       "y": 84,
       "align": "right",
       "size": 22
-     }
-    ],
-    "chips": [
+     },
      {
-      "size": 67,
-      "chips": [
-       {
-        "text": "What was different",
-        "atSec": 2.06,
-        "x": 1100,
-        "y": 700
-       },
-       {
-        "text": "about his eyes?",
-        "atSec": 3.0,
-        "x": 1100,
-        "y": 800,
-        "accent": true
-       }
-      ]
+      "text": "What was different",
+      "atSec": 2.06,
+      "x": 120,
+      "y": 850,
+      "size": 50,
+      "plain": true,
+      "face": "serif",
+      "ink": "#FBF3EC"
+     },
+     {
+      "text": "about his eyes?",
+      "atSec": 3.0,
+      "x": 120,
+      "y": 918,
+      "size": 50,
+      "plain": true,
+      "face": "serif",
+      "ink": "#F2B233"
      }
     ]
    }

@@ -569,3 +569,56 @@ and the Gate 2 v2 frame review (`library/qa/WCL-E02-act01/gate2_director_v2.md`)
 - **Eye out:** the empty vitreous, centre right; S's flap opens there.
 - **Sound:** SFX-016 paper_move at 158.73.
 - **Texture:** object (the drawn plate; the chip and strike crisp).
+
+# v4/v5 briefs (drawn v4 + six-channel v5, 2 Dec 2026: `ep02-act01_drawn_v4.md`, `ep02-act01_sixchannel_v5.md`)
+Shots rebuilt as ObjectEntrance in v4 had no brief heading (gate2-qa rule D); they are written here, with the v5
+six-channel changes. Texture placement per rules 20-26; Channel per rule 27.
+
+## M_guess_tested · M · THE GUESS, TO BE TESTED · 126.04-130.44
+| Field | |
+|---|---|
+| Line | "Dalton guessed a blue fluid in his eyes was to blame, and he wanted that tested." (126.34-130.18) |
+| Subject | Dalton's own p. 43, the phrase "fication of blue". |
+| World and why | A dark desk under a pool of light (same time: his own page on a period desk). |
+| Entry | p. 43 set down from the left (the story's past), lands on the left third at 127.04; Henry's wish line set down from the bottom on "wanted" (129.72). |
+| Path and landing | Page left third; the badge (G) top right on "Dalton"; chips in the right column. |
+| Action | F: the page dims, the phrase lit (127.40); Q: the lit phrase lifts on a leader to `a blue fluid`; one thin pen eye drawn across the page on "eyes". |
+| Exit | Hard cut into N's iris. Eye out: the right column, where N's print tag sits. |
+| Sound | paper_move on each landing (within -0.35/+0.15 s). |
+| Texture | object (the page), flat ink on top. |
+| Channel | Howtown HT2 1:15 (phrase lifted, drawing across the page), Search Party lit phrase and portrait badge. |
+
+## R1_clear · R · CLEAR · 154.79-157.83
+| Field | |
+|---|---|
+| Line | "Basically, see-through. No blue." (155.3-157.03) |
+| Subject | The real watch-glass (SRC-079), framed print. |
+| World and why | A dark desk with Henry 1854 p. 202 pale under it (the account that says the fluids were clear). |
+| Entry | Set down from the right on "see-through" (155.83), lands on the left third. |
+| Action | The guess chip struck in ink, `Ransome, 1844: fluids clear` on the accent (PolyMatter strike list). |
+| Exit | Dive into R2's drawn eye. |
+| Sound | glass clink at the landing. |
+| Texture | object on a ground. |
+| Channel | PolyMatter C/D (held build, strike); Phil Edwards real object on a calm stage. |
+
+## V_wait · V · THE WAIT · 190.53-200.60
+| Field | |
+|---|---|
+| Line | "That answer sat in those dried fragments for about a hundred and fifty years. Waiting for a way to read it." (190.83-198.00) |
+| Subject | The act's real items arriving one a beat, 1834 -> today, left to right (forward in time). |
+| World and why | The Forest card: the 1995 question's ground (L1 called back). |
+| Entry | Each card set down from the bottom on its beat (190.60, 193.24, 195.32, 197.46); the lab photo last at the right. |
+| Path and landing | One row across the upper two thirds; the strike list held at the right below. |
+| Action | A: each period card's year stamp in as it lands (three stamps, one per real item: rule change 2 Dec 2026); `about 150 years` on the accent. |
+| Exit | The act's end (music alone after 197.64). |
+| Sound | paper_handle on each landing; the ticker under the wait. |
+| Texture | ensemble (the cards share one white edge). |
+| Channel | PolyMatter held layout with builds (C), Search Party year stamps (A), Phil Edwards wall of prints (PE3 12:48). |
+
+## v5 changes to earlier briefs
+- **D_dalton:** N plate data beside the print (JOHN DALTON · 1834 / MEZZOTINT / AFTER JAMES LONSDALE, register SRC-004), replacing the centred name chip. Channel: Phil Edwards PE3 plate data, Search Party stamp + card over blur.
+- **F_young_page:** N plate data (YOUNG · 1807 / LECTURES · VOL. 2 / P. 315) replaces the page's source chip.
+- **G_retina:** B, the plate on a rounded card over its own blur (was an off-white card).
+- **L2b_geranium:** P, the real geranium photo holds the left half, the drawn plate the right (`view: "right"`); beat 48 the pen loop on the real flower head, 49 the drawn petals sky-blue, 50 the candle, 51 red. Entry: the rose flood from the photo's flower head [467, 498] (L2a's flower). Tags: PHOTO TODAY bottom left, ILLUSTRATION · REPORTED COLOURS bottom right. Channel: Howtown HT1 0:09-0:24.
+- **T1_speck:** O, `the speck` in serif in the dish's empty space beside the red-pen loop, no chip.
+- **U1_question:** O, the question in serif in the leaves' empty space at the lower left, no chips.

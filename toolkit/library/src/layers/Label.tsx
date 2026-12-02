@@ -22,6 +22,14 @@ export type LabelSpec = {
   // fromCh/toCh: character range underlined (default the whole label); 0.35 s draw; leaves with the label
   underline?: { atSec: number; fromCh?: number; toCh?: number };
   lines?: string[]; // a two-line tag: lines after the first sit under it in the same chip
+  // six-channel study (Phil Edwards / Howtown, Sam 2 Dec 2026, options N and O): `plain` sets the label straight into the
+  // picture's own empty space with no chip (Howtown's in-scene names, PE3's plate data); `ink` is its colour there (a
+  // soft shadow keeps 4.5:1 on a photo); `face: "serif"` sets it in the theme serif, italic, as said (O); `rule` adds a thin
+  // accent rule at its left edge (N, the plate-data caption beside a real print). Never textured (DIRECTOR rule 21).
+  plain?: boolean;
+  ink?: string;
+  face?: "mono" | "serif";
+  rule?: boolean;
 };
 
 export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
@@ -54,6 +62,10 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
   const pu = ul ? interpolate(frame, [sec(ul.atSec, fps), sec(ul.atSec + 0.35, fps)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: SLOW_OUT }) : 0;
   const n = spec.text.length;
   const fs = spec.size ?? 32;
+  const serif = spec.face === "serif";
+  const plainInk = spec.ink ?? t.colors.ink;
+  const hx = plainInk.replace("#", "");
+  const light = !!spec.plain && hx.length >= 6 && (parseInt(hx.slice(0, 2), 16) * 0.3 + parseInt(hx.slice(2, 4), 16) * 0.59 + parseInt(hx.slice(4, 6), 16) * 0.11) > 140;
   return (
     <div
       style={{
@@ -69,16 +81,20 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
               : "0% 0%",
         opacity: r.opacity * Math.min(1, out * 2.5),
         clipPath: out < 1 ? `inset(-4px -4px -4px ${((1 - out) * 100).toFixed(1)}%)` : undefined,
-        fontFamily: t.fonts.mono,
+        fontFamily: serif ? t.fonts.serif : t.fonts.mono,
+        fontStyle: serif ? "italic" : undefined,
         fontSize: spec.size ?? 32,
-        letterSpacing: 2,
-        color: spec.settle
+        letterSpacing: serif ? 0 : 2,
+        lineHeight: spec.plain ? 1.35 : undefined,
+        color: spec.plain ? plainInk : spec.settle
           ? interpolateColors(frame, [sec(spec.atSec + 0.5, fps), sec(spec.atSec + 1.1, fps)], [t.colors.accent, t.colors.ink])
           : spec.accent
             ? t.colors.accent
             : t.colors.ink,
-        background: t.colors.chip,
-        padding: "8px 14px",
+        background: spec.plain ? undefined : t.colors.chip,
+        textShadow: spec.plain ? (light ? "0 1px 3px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.45)" : "0 0 10px rgba(255,250,240,0.55)") : undefined,
+        borderLeft: spec.rule ? `3px solid ${t.colors.pen ?? t.colors.accent}` : undefined,
+        padding: spec.plain ? (spec.rule ? "2px 0 2px 16px" : 0) : "8px 14px",
         borderRadius: 4,
         whiteSpace: "nowrap",
       }}

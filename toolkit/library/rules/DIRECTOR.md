@@ -142,3 +142,11 @@ Every shot with a real object (cut-out, prop, sticker, photo object) is held to 
 6. **Isolate by dimming.** To single out one part of a picture, dim and grey the rest and keep the part lit (Photo25D `isolate`, Vox Ozempic 3:13), rather than cutting it out onto a new ground.
 7. **Callbacks.** Each episode picks 2-3 objects at Gate 0 (episode 1's were, in effect, the spectacles, the geranium and the candle). They come back 3-4 times across the acts in the same finish, at the same place in the frame when they return to an arrangement, each time carrying a new meaning; an arrangement left on screen returns in the same positions after a cut-away (Coups 10:26-10:41). Listed in the episode plan as "Recurring objects".
 8. **Real scale.** When size matters, show it beside something known with ScaleCompare VIS-076; every size from the claims list and the fact-check.
+
+## The six channels (Sam, 2 Dec 2026: "Consider the visuals of these channels as your guiding light which you shall follow always")
+Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown are the reference for every shot (STYLE_GUIDE "The six channels as the guiding light", with the element list and the changed caps).
+27. **Each shot names its channel element** in the brief (a `Channel` line: e.g. "Search Party year stamp + PolyMatter held build") and in the act's six-channel table; a shot with only series habits (typewriter paper chips on a plain card, a centred chip column) is a note.
+28. **Labels belong to the picture.** A name, place or question sits in the picture's own empty space (option O) or beside a print as plate data (option N) when that reads better than a chip; it never covers a face, page text or the subject.
+29. **Real beside drawn.** A drawing that must stay drawn is shown beside its real counterpart where one exists (option P), one part lit per beat.
+30. **Pages are evidence, drawn on lightly.** A phrase may leave its page for a chip on a leader, with one thin line drawing of the idea across the page (option Q); type never sits on the page's own lines.
+Caps raised for these (footage 30%, read pages 3, a stamp per item, blur grounds 5, continuations waived with a reason) are in STYLE_GUIDE; the checks stay in gate2-qa and ground-check.

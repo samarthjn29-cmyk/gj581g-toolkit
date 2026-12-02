@@ -87,7 +87,7 @@ Checked by `scripts/gate2-qa.mjs` (same layout twice in a row and fewer than 4 l
 Reference: sampler_ep2 (G: clips WCL_sampler_ep2_look_v1_1080p.mp4; episodes_src/WCL-E01/sampler_ep2/make_sampler.py).
 
 ## Fewer pages, more visuals (Sam, 30 Nov 2026, act 7 Gate 2: "In Episode 1 we had used a lot of text book notes which I feel is way too much. We need to reduce our usage of that and bring in different visuals and ideas to convey our script."; "Act 7 now + rule (Recommended)", "Max 3 page shots/act")
-1. From episode 2, an act shows at most 3 page shots (a scanned page, card, strip or title page; a period drawing or plate counts as a picture, not a page). Pick the strongest proof the line rests on; every other line gets a visual: a drawn diagram, an art plate, an object, a map, a timeline, real footage or a photo.
+1. From episode 2, an act shows at most 3 page shots (a scanned page, card, strip or title page; a period drawing or plate counts as a picture, not a page). **Amended 2 Dec 2026 (six-channel rule change, below):** the cap counts read pages only (a page the camera reads: PageStage, ArchivalScanCard, PageSpread, SourcePageStory, LedgerCard); a page shown as a piece of a wall, timeline or comparison panel (SourceWall, TimelineRail, SplitComparisonCard, ObjectEntrance cards) is a picture in an arrangement and does not count. gate2-qa enforces the 3. Pick the strongest proof the line rests on; every other line gets a visual: a drawn diagram, an art plate, an object, a map, a timeline, real footage or a photo.
 2. A quote that matters can live as a quote chip over a visual instead of on its page.
 3. Texture on every frame: grounds carry Texturelabs paper or grunge, art plates move with CinemaFX (dolly with parallax, dust, light) where it helps; bare cream with only chips is a breath of one shot at most.
 4. Page variety (above) still applies to the pages that remain. WCL-E01 act 7 was reworked to 2 text pages (Young 1807, Newton p. 90) and Newton's plate.
@@ -127,3 +127,24 @@ Measured targets (median frame, `toolkit/study/frame_metrics.py` on the act's 72
 5. Anything that opens, folds or lifts (a flap, a cover, a slip) shows a finished back: paper texture, hatching, an ink edge, a fold shadow, opaque; never a flat panel with the drawing ghosting through.
 6. Everyday objects drawn for scale (a rice grain, a glass, a dish) take their real silhouette and asymmetry (tapered ends, rim highlight, meniscus); a symmetric capsule or a glowing ring reads as a default shape.
 7. One tag tone per frame: over footage and photos every mono tag is on the dark chip.
+
+## The six channels as the guiding light (Sam, 2 Dec 2026, WCL-E02 act 1 Gate 2)
+"Redo the look sheet by also incorporating the elements from Phil Edwards and Howtown videos. Basically we need to make sure that our video has the same visuals from these 6 channels. Consider the visuals of these channels as your guiding light which you shall follow always and create the look sheet which resembles the elements from these channels." / "Change the rules to allow for changes required as per the channel study."
+The six: Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards, Howtown (`styles/VOX_*`, `styles/JOHNNY_HARRIS_*`, `styles/POLYMATTER_SEARCHPARTY_VISUAL_STUDY_2026-12-02.md`, `styles/PHILEDWARDS_HOWTOWN_VISUAL_STUDY_2026-12-02.md`). Every shot names the channel element it uses (the act's six-channel table, `director/<act>_sixchannel_*.md`); where a series habit and a channel element disagree, the channel element wins unless it breaks honesty (real sources first, honest tags, no on-screen credits, text never textured, only Active assets).
+Elements in use (Sam approved A B C D F G J on 2 Dec 2026 and N O P Q the same day):
+- **A year stamp** `/1834` top-left inside each real period item, in on its first beat, held. **One per real item**, not one per shot (a held arrangement of three period cards carries three, each in with its card).
+- **B archival at its own shape** on a rounded card over its own blur (LOK-028), or pillarboxed; never cropped to fill 16:9.
+- **C/D one held layout with builds**, strikes in ink, a list that slides.
+- **F one phrase lit** on a real page (the rest dims about 40%). **J** a red-ringed dot, leader and pill on a real photo or print, one per shot.
+- **G** the portrait badge (round, accent ring, mono name chip); no invented portraits.
+- **N plate data** (Phil Edwards PE3): 2-4 short lines of light mono caps beside a hero print or page, no chip, a thin pen-red rule at the left (Label `plain` + `rule`), taken from the register only (what it is, year, medium or edition, page); a label, not a credit (a likeness's maker is allowed, archives and licences are not). Once or twice an act.
+- **O labels set in the picture's own space** (Howtown): small Fraunces italic (the theme serif; no new face), no chip, in the photo's empty area (sky, wall, leaves, a dish's rim), never over a face or page text, one per beat, 4.5:1 with its soft shadow (Label `plain` + `face: "serif"`). Used where it reads better than a chip; keyword chips stay for story turns.
+- **P real beside drawn** (Howtown HT1): a 50/50 split, the real thing left and the drawing right (EngravingPlate `view: "right"` + a full-height photo sticker), one part lit per beat, the drawn half keeps its ILLUSTRATION tag; once an act.
+- **Q a thin drawing across a real page** (Howtown HT2): the spoken phrase lit in place and lifted to its chip on a leader, plus one thin pen line drawing of the idea (ShotOverlay mark `path`, 3 px, 0.7 s); the page is never covered by type.
+Caps changed for these elements (each still checked):
+1. **Footage share:** present-day footage and photos (VIS-016 FootagePlate + VIS-052 FootageMontage) up to **30%** of an act and of an episode (was 15% of an episode; act 1 sits at 27%). gate2-qa and beatsheet-check (register K) enforce it.
+2. **Read pages:** max 3 an act, walls, rails and panels not counted (above). gate2-qa enforces it.
+3. **Year stamps:** one per real item (was one per shot).
+4. **Blur grounds (LOK-028):** max **5** an act, never 3 in a row (was 3). ground-check enforces both.
+5. **SRC-072** (the geranium photo): max 10 beats an episode (was 8), for P.
+6. **Continuations:** one picture split across two shot letters on a plain cut (WCL-E02 act 1 R2 -> S) is recorded on the second shot as `continuation: {of, why}`; gate2-qa logs the waiver instead of the clone failure. Never a dummy prop to dodge the check.
