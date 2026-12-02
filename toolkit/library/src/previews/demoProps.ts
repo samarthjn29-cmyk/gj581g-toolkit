@@ -832,3 +832,75 @@ DEMO_VARIANTS["PaperCutCollage-Hills"] = { name: "PaperCutCollage", sec: 5, prop
 DEMO_VARIANTS["LinocutPlate-Shutter"] = { name: "LinocutPlate", sec: 5, props: { scene: "shutter" } };
 DEMO_VARIANTS["BotanicalPlate-Leaf"] = { name: "BotanicalPlate", sec: 5, props: { scene: "leaf" } };
 DEMO_VARIANTS["CyanotypePrint-Leaves"] = { name: "CyanotypePrint", sec: 5, props: { scene: "leaves" } };
+
+// VIS-078 EngravingPlate v2 (2 Dec 2026): VIS-079 speck, VIS-080 geranium, VIS-081 washes / flaps / roundel / study.
+// Times are on the preview's own clock; the act file passes the plan's cue times relative to each shot.
+const HUNT_CARD = {
+  cite: "HUNT ET AL. · SCIENCE · 1995 · P. 985",
+  quote: "a LW but no MW opsin gene is present",
+  cover: "but no MW",
+  slip: "LATER",
+  typeSec: 6.9,
+  underline: "LW",
+  underlineSec: 7.9,
+  glowSec: 9.3,
+  gloss: "LW = THE LONG-WAVE (“RED”) PIGMENT GENE",
+};
+DEMO_VARIANTS["EngravingPlate-Eye"] = { name: "EngravingPlate", sec: 5, props: { scene: "eye" } };
+DEMO_VARIANTS["EngravingPlate-EyeWashes"] = {
+  name: "EngravingPlate",
+  sec: 5,
+  props: { scene: "eye", startSec: -1, inkOnly: true, washes: { vitreous: { inSec: 0.6, color: "prussian", opacity: 0.8 }, coats: { inSec: 1.9 }, retina: { inSec: 3.1, color: "vermilion", opacity: 0.95 } } },
+};
+DEMO_VARIANTS["EngravingPlate-EyeFlap"] = {
+  name: "EngravingPlate",
+  sec: 4,
+  props: { scene: "eye", startSec: -2, washes: { vitreous: { color: "prussian", opacity: 0.8, outSec: 0.2 } }, eye: { flapSec: 1.4 } },
+};
+DEMO_VARIANTS["EngravingPlate-SpeckA"] = {
+  name: "EngravingPlate",
+  sec: 5,
+  props: { scene: "speck", startSec: -1, washes: { tweezers: { inSec: 0.8 }, speck: { inSec: 2.2 } } },
+};
+DEMO_VARIANTS["EngravingPlate-SpeckC"] = {
+  name: "EngravingPlate",
+  sec: 8,
+  props: { scene: "speck", view: "wide", startSec: -2, speck: { dates: { atSec: 0.3, countSec: 0.8, lockSec: 2.6 } }, drainSec: 4.0, roundel: { srcId: "SRC-017", openSec: 5.2 } },
+};
+DEMO_VARIANTS["EngravingPlate-SpeckJ"] = {
+  name: "EngravingPlate",
+  sec: 13.5,
+  props: {
+    scene: "speck",
+    startSec: -2,
+    panTo: "margin",
+    panSec: 0.4,
+    speck: { strandSec: 1.4, copiesSec: 3.2, copies: 6, flapSec: 6.0, card: HUNT_CARD, slots: { riseSec: 10.2, label: "LW", breatheSec: 12.2 } },
+  },
+};
+DEMO_VARIANTS["EngravingPlate-Geranium"] = {
+  name: "EngravingPlate",
+  sec: 9,
+  props: { scene: "geranium", startSec: -1, washes: { petals: { inSec: 0.6 }, leaves: { inSec: 0.8 } }, geranium: { flapSec: 3.0, daySec: 3.9, candleSec: 6.4 } },
+};
+DEMO_VARIANTS["EngravingPlate-GeraniumRoundel"] = {
+  name: "EngravingPlate",
+  sec: 4,
+  props: { scene: "geranium", startSec: -2, roundel: { srcId: "SRC-017", openSec: 0.8 } },
+};
+DEMO_VARIANTS["EngravingPlate-StudyBooks"] = {
+  name: "EngravingPlate",
+  sec: 6,
+  props: { scene: "study", view: "shelf", startSec: -2, study: { books: { label: "YOUNG: NO “RED” FIBRES", labelSec: 0.4, strikeSec: 3.0, toppleSec: 4.3 } } },
+};
+DEMO_VARIANTS["EngravingPlate-StudyNight"] = {
+  name: "EngravingPlate",
+  sec: 6,
+  props: { scene: "study", view: "shelf", startSec: -2, study: { night: true, lightBand: { fromSec: 0.3, toSec: 5.7 }, fragments: true, books: { label: "YOUNG: NO “RED” FIBRES" } } },
+};
+DEMO_VARIANTS["EngravingPlate-StudyWide"] = {
+  name: "EngravingPlate",
+  sec: 4,
+  props: { scene: "study", startSec: -2, washes: { framedVitreous: { outSec: 2.2 } }, study: { fragments: true } },
+};
+DEMO_VARIANTS["EngravingPlate-Glass"] = { name: "EngravingPlate", sec: 4, props: { scene: "glass", startSec: -2 } };

@@ -1,154 +1,210 @@
 import React, { useId } from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { useAssets } from "../registry";
-import { PIGMENTS } from "../layers/artPalette";
-import { HatchDefs, hatch } from "../layers/EngravingHatch";
+import { useTheme } from "../themes";
+import { HatchDefs } from "../layers/EngravingHatch";
 import { W, H, useBuild, PaperDefs, Fibre, Veil, checkSoften } from "./art/kit";
+import { P, PlateContext, WashDefs, Flap, Roundel, clamp, inOut, type PlateCtx, type WashMap, type FlapRender, type Hinge, type RoundelSpec } from "./engraving/core";
+import { EyeArt, FragmentsCard } from "./engraving/eye";
+import { SpeckArt, SpeckCardView, speckFlap, SPECK_WORLD, SPECK_VIEWS, SPECK_ROUNDEL, PILE, type SpeckOptions } from "./engraving/speck";
+import { GeraniumArt, GeraniumUnder, CandleGlaze, geraniumFlap, GERANIUM_ROUNDEL, type GeraniumOptions } from "./engraving/geranium";
+import { StudyArt, NightGlaze, GlassArt, STUDY_VIEWS, type StudyOptions } from "./engraving/study";
 
 // VIS-078 EngravingPlate (Sam, 2 Dec 2026: "Go with the hand coloured engraving."). The 1840s medical-atlas print:
 // black steel-engraved line (TEX-005 hatching, tone by line weight and a crossing set in the darks) on laid paper, coloured
 // by hand with transparent watercolour washes in true pigments (vermilion, Prussian blue, sap green, amber, rose): the
 // ink shows through the colour, the wash edges bloom a little past the lines, as on a real hand-coloured plate.
-// It is episode 2's home style for 1844 (Ransome was a surgeon; the Lit & Phil's world was engraved atlases), used as a
-// world (Sam, 2 Dec 2026: one style richly through the act, vivid colour): an opening plate, the study wall behind the
-// demonstration bench (VIS-077), a closing plate. Scenes:
-//   "eye"   Fig. 1, the eye in section, drawn simply (ILLUSTRATION · SIMPLIFIED), its parts labelled in engraved caps;
-//   "glass" Fig. 2, a watch-glass on a table;
-//   "study" a surgeon's study wall: a window of Prussian sky, a shelf with two coloured jars, the Fig. 1 plate framed.
+// Episode 2's home style for 1844, used as a world (Sam, 2 Dec 2026: one style richly through the act, vivid colour).
+// Scenes:
+//   "eye"      the eye in section, drawn simply, its parts labelled in engraved caps; flap 3 (top hinge) lifts to a
+//              card of dried fragments. The coats and RETINA are arcs round the back only (fact-check row 19).
+//   "glass"    a watch-glass on a table;
+//   "study"    the surgeon's study wall: a window, the framed eye plate, a shelf of labelled books (no jars), a small
+//              card of dried fragments; books topple on cue; a night state with one band of window light;
+//   "speck"    (VIS-079) tweezers holding a ~1 mm speck; a margin with the DNA strand, the print run, flap 1 (its
+//              underside a card), the gene slots LW and an unlabelled dashed slot; the 1844 / 1995 count (151 YEARS);
+//   "geranium" (VIS-080) a hand-coloured zonal geranium; flap 2 lifts to an under-plate in a reported colour; a
+//              candle wash turns the petals a reported red.
+// Options (VIS-081): washes timed per part (bleed in at inSec, drain at outSec; drainSec drains them all), inkOnly
+// (only the cued parts take colour), up to 3 hinged flaps, an engraved roundel holding a registered clip or still,
+// camera views with one slow pan. All times are seconds on the shot's clock. No figure numbers anywhere (fact-check
+// ruling 6): captions are off by default and never numbered. Honesty tags are the episode layer's, not the plate's.
 // Build: the lines draw in left to right, then the washes bloom (the hand-colouring is the move).
-// Limit (register K): max 6 plates an act, 12 an episode; never a real person's likeness, never a real eye or specimen
-// drawn as if it were the real one (tag ILLUSTRATION); no gore: diagrams only.
-export type EngravingScene = "eye" | "glass" | "study";
-export type EngravingPlateProps = { scene?: EngravingScene; startSec?: number; soften?: number; caption?: boolean };
+// Limit (register K): never a real person's likeness, never a real eye or specimen drawn as if it were the real one
+// (tag ILLUSTRATION); no gore: diagrams only.
+export type EngravingScene = "eye" | "glass" | "study" | "speck" | "geranium";
+export type EngravingView = "plate" | "speck" | "margin" | "wide" | "shelf";
+/** a hinged flap cut in the plate (in plate px); what lies under it: paper, or the dried-fragments card */
+export type PlateFlap = { at: [number, number, number, number]; hinge?: Hinge; openSec: number; closeSec?: number; under?: "paper" | "fragments" };
+export type EngravingPlateProps = {
+  scene?: EngravingScene;
+  startSec?: number;
+  soften?: number;
+  caption?: boolean | string; // off by default; true gives the scene's plain caption (no figure number)
+  labels?: boolean; // the eye's engraved part labels (default on)
+  washes?: WashMap; // per part: { inSec, outSec, color, opacity, off }
+  inkOnly?: boolean;
+  drainSec?: number;
+  view?: EngravingView;
+  panTo?: EngravingView;
+  panSec?: number;
+  panDur?: number; // default 2.4 s
+  flaps?: PlateFlap[];
+  roundel?: RoundelSpec;
+  eye?: { flapSec?: number; flapCloseSec?: number }; // flap 3
+  speck?: SpeckOptions;
+  geranium?: GeraniumOptions;
+  study?: StudyOptions;
+  children?: React.ReactNode; // the underside of flap 1 (speck), in place of speck.card
+};
 
-const P = PIGMENTS;
+type View = { ox: number; oy: number; s: number };
+const PLATE_VIEWS: Record<string, View> = { plate: { ox: 0, oy: 0, s: 1 } };
+const viewsFor = (scene: EngravingScene): Record<string, View> => (scene === "speck" ? SPECK_VIEWS : scene === "study" ? STUDY_VIEWS : PLATE_VIEWS);
+const EYE_FLAP: [number, number, number, number] = [830, 400, 300, 290];
+const CAPTIONS: Partial<Record<EngravingScene, string>> = { eye: "THE EYE IN SECTION, DRAWN SIMPLY", glass: "A WATCH-GLASS" };
 
-export const EngravingPlate: React.FC<EngravingPlateProps> = ({ scene = "eye", startSec = 0, soften, caption = true }) => {
-  useAssets(["VIS-078", "TEX-005"]);
+export const EngravingPlate: React.FC<EngravingPlateProps> = (props) => {
+  const { scene = "eye", startSec = 0, soften, caption = false, labels = true, washes, inkOnly = false, drainSec } = props;
+  const usesOptions = !!(washes || inkOnly || drainSec !== undefined || props.flaps?.length || props.roundel || props.eye?.flapSec !== undefined || props.study || props.panTo);
+  useAssets(["VIS-078", "TEX-005", ...(scene === "speck" ? ["VIS-079"] : scene === "geranium" ? ["VIS-080"] : []), ...(usesOptions ? ["VIS-081"] : [])]);
   checkSoften("EngravingPlate", soften);
+  const theme = useTheme();
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const time = frame / fps;
   const { t, life } = useBuild(startSec, 1.6);
-  const lines = Math.min(1, Math.max(0, t / 1.1)); // line work draws in
-  const wash = Math.min(1, Math.max(0, (t - 0.7) / 1.2)); // then the hand colour
-  const h = (tone: number) => hatch(tone, `${id}h`);
-  const Wash: React.FC<{ d?: string; children?: React.ReactNode; color: string; o?: number }> = ({ d, children, color, o = 0.78 }) => (
-    <g style={{ mixBlendMode: "multiply" }} opacity={o * wash} filter={`url(#${id}wash)`} fill={color}>
-      {d ? <path d={d} /> : children}
-    </g>
+  const lines = Math.min(1, Math.max(0, t / 1.1));
+  const wash = Math.min(1, Math.max(0, (t - 0.7) / 1.2));
+  const world = scene === "speck" ? SPECK_WORLD : { w: W, h: H };
+  const ctx: PlateCtx = { id, time, lines, wash, washes, inkOnly, drainSec, worldW: world.w, worldH: world.h, serif: theme.fonts.serif, mono: theme.fonts.mono };
+
+  // camera: a view, and at most one slow pan to another (calm: one move a shot)
+  const views = viewsFor(scene);
+  const v0 = views[props.view ?? (scene === "speck" ? "speck" : scene === "study" ? "wide" : "plate")];
+  if (!v0) throw new Error(`EngravingPlate: view "${props.view}" is not one of ${Object.keys(views).join(", ")} for "${scene}".`);
+  const v1 = props.panTo ? views[props.panTo] : undefined;
+  if (props.panTo && !v1) throw new Error(`EngravingPlate: panTo "${props.panTo}" is not one of ${Object.keys(views).join(", ")} for "${scene}".`);
+  const k = v1 && props.panSec !== undefined ? interpolate(time, [props.panSec, props.panSec + (props.panDur ?? 2.4)], [0, 1], { ...clamp, easing: inOut }) : 0;
+  const cam = v1 ? { ox: v0.ox + (v1.ox - v0.ox) * k, oy: v0.oy + (v1.oy - v0.oy) * k, s: v0.s + (v1.s - v0.s) * k } : v0;
+
+  // flaps: the scene's own (1 speck, 2 geranium, 3 eye) and any general ones, at most 3 in a shot
+  const generic = props.flaps ?? [];
+  const cuts: [number, number, number, number][] = generic.map((f) => f.at);
+  if (scene === "eye" && props.eye?.flapSec !== undefined) cuts.push(EYE_FLAP);
+  if (scene === "geranium" && props.geranium?.flapSec !== undefined) cuts.push([462, 188, 480, 400]);
+
+  const sceneArt = (() => {
+    switch (scene) {
+      case "eye":
+        return <EyeArt labels={labels} />;
+      case "glass":
+        return <GlassArt />;
+      case "study":
+        return <StudyArt o={props.study ?? {}} />;
+      case "speck":
+        return <SpeckArt o={props.speck ?? {}} />;
+      case "geranium":
+        return <GeraniumArt o={props.geranium ?? {}} />;
+    }
+  })();
+  const capText = caption === true ? CAPTIONS[scene] : typeof caption === "string" ? caption : undefined;
+  if (capText && /\bFIG\b/i.test(capText)) throw new Error("EngravingPlate: no figure numbers on the plates (fact-check ruling 6).");
+  const art = (
+    <>
+      {/* plate mark: the pressed rectangle and a double rule */}
+      <rect x={70} y={50} width={world.w - 140} height={world.h - 100} fill="none" stroke={P.engraverInk} strokeOpacity={0.18} strokeWidth={10} />
+      <g opacity={lines}>
+        <rect x={110} y={88} width={world.w - 220} height={world.h - 176} fill="none" stroke={P.engraverInk} strokeWidth={2.2} />
+        <rect x={120} y={98} width={world.w - 240} height={world.h - 196} fill="none" stroke={P.engraverInk} strokeWidth={0.9} />
+      </g>
+      <g clipPath={`url(#${id}draw)`}>
+        {sceneArt}
+        {cuts.map(([x, y, w, h], i) => (
+          <rect key={i} x={x} y={y} width={w} height={h} fill="none" stroke={P.engraverInk} strokeWidth={1.1} opacity={0.55} />
+        ))}
+      </g>
+      {capText ? (
+        <text x={world.w / 2} y={world.h - 128} textAnchor="middle" fontFamily={theme.fonts.serif} fontSize={30} letterSpacing="0.16em" fill={P.engraverInk} opacity={lines}>
+          {capText}
+        </text>
+      ) : null}
+    </>
   );
-  const label = (x: number, y: number, tx: number, ty: number, text: string, anchor: "start" | "end" = "start") => (
-    <g opacity={lines}>
-      <line x1={x} y1={y} x2={tx} y2={ty} stroke={P.engraverInk} strokeWidth={1.6} />
-      <circle cx={x} cy={y} r={3.5} fill={P.engraverInk} />
-      <text x={tx + (anchor === "start" ? 10 : -10)} y={ty + 9} textAnchor={anchor} fontFamily="Georgia, 'Times New Roman', serif" fontSize={30} letterSpacing="0.12em" fill={P.engraverInk}>
-        {text}
-      </text>
-    </g>
-  );
+
+  const flaps: FlapRender[] = generic.map((f) => ({
+    at: f.at,
+    hinge: f.hinge ?? "top",
+    openSec: f.openSec,
+    closeSec: f.closeSec,
+    front: art,
+    under: <UnderCard kind={f.under ?? "paper"} at={f.at} world={world} />,
+  }));
+  if (scene === "eye" && props.eye?.flapSec !== undefined)
+    flaps.push({ at: EYE_FLAP, hinge: "top", openSec: props.eye.flapSec, closeSec: props.eye.flapCloseSec, front: art, under: <UnderCard kind="fragments" at={EYE_FLAP} world={world} /> });
+  if (scene === "speck") {
+    const o = props.speck ?? {};
+    const back = props.children ?? (o.card ? <SpeckCardView c={o.card} time={time} w={PILE.w} h={PILE.h} /> : null);
+    const f1 = speckFlap(o, time, back);
+    if (f1) flaps.push(f1);
+  }
+  if (scene === "geranium") {
+    const o = props.geranium ?? {};
+    const f2 = geraniumFlap(o, art, <GeraniumUnder o={o} worldW={world.w} worldH={world.h} />);
+    if (f2) flaps.push(f2);
+  }
+  if (flaps.length > 3) throw new Error(`EngravingPlate: ${flaps.length} flaps; at most 3 in a shot.`);
+
+  const rd = props.roundel;
+  const rdDefault = scene === "speck" ? SPECK_ROUNDEL : GERANIUM_ROUNDEL;
 
   return (
     <AbsoluteFill style={{ background: P.laidPaper, overflow: "hidden" }}>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ transform: `scale(${life})` }}>
-        <defs>
-          <PaperDefs id={id} ink={P.engraverInk} />
-          <HatchDefs prefix={`${id}h`} angle={-35} color={P.engraverInk} />
-          <HatchDefs prefix={`${id}v`} angle={90} color={P.engraverInk} />
-          <filter id={`${id}wash`} x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves={3} seed={4} result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale={14} />
-            <feGaussianBlur stdDeviation={1.4} />
-          </filter>
-          <clipPath id={`${id}draw`}>
-            <rect x={0} y={0} width={W * lines} height={H} />
-          </clipPath>
-          <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={P.prussian} />
-            <stop offset="1" stopColor={P.prussianLight} />
-          </linearGradient>
-        </defs>
-        {/* plate mark: the pressed rectangle and a double rule */}
-        <rect x={70} y={50} width={W - 140} height={H - 100} fill="none" stroke={P.engraverInk} strokeOpacity={0.18} strokeWidth={10} />
-        <rect x={110} y={88} width={W - 220} height={H - 176} fill="none" stroke={P.engraverInk} strokeWidth={2.2} opacity={lines} />
-        <rect x={120} y={98} width={W - 240} height={H - 196} fill="none" stroke={P.engraverInk} strokeWidth={0.9} opacity={lines} />
-
-        {scene === "eye" ? (
-          <>
-            <Wash color={P.parchmentWash} o={0.75}><circle cx={980} cy={520} r={300} /></Wash>
-            <Wash color={P.vermilion} o={0.85}><path fillRule="evenodd" d="M 680 520 A 300 300 0 1 0 1280 520 A 300 300 0 1 0 680 520 Z M 712 520 A 268 268 0 1 1 1248 520 A 268 268 0 1 1 712 520 Z" /></Wash>
-            <Wash color={P.rose} o={0.8}><path fillRule="evenodd" d="M 712 520 A 268 268 0 1 0 1248 520 A 268 268 0 1 0 712 520 Z M 730 520 A 250 250 0 1 1 1230 520 A 250 250 0 1 1 730 520 Z" /></Wash>
-            <Wash color={P.amber} o={0.95}><ellipse cx={770} cy={520} rx={62} ry={128} /></Wash>
-            <Wash color={P.prussianLight} o={0.45}><path d="M 700 360 Q 610 520 700 680 L 730 650 Q 680 520 730 390 Z" /></Wash>
-            <Wash color={P.vermilion} o={0.9}><rect x={1270} y={490} width={250} height={60} rx={20} /></Wash>
-            <g clipPath={`url(#${id}draw)`}>
-              {/* the outer coats, hatched by tone */}
-              <path fillRule="evenodd" d="M 680 520 A 300 300 0 1 0 1280 520 A 300 300 0 1 0 680 520 Z M 712 520 A 268 268 0 1 1 1248 520 A 268 268 0 1 1 712 520 Z" fill={h(0.6)} />
-              <circle cx={980} cy={520} r={300} fill="none" stroke={P.engraverInk} strokeWidth={4} />
-              <circle cx={980} cy={520} r={268} fill="none" stroke={P.engraverInk} strokeWidth={2} />
-              <circle cx={980} cy={520} r={250} fill="none" stroke={P.engraverInk} strokeWidth={1.2} />
-              {/* cornea bulge and the aqueous chamber */}
-              <path d="M 720 330 Q 600 520 720 710" fill="none" stroke={P.engraverInk} strokeWidth={4} />
-              {/* iris and lens */}
-              <path d="M 735 390 L 760 450 M 735 650 L 760 590" stroke={P.engraverInk} strokeWidth={10} strokeLinecap="round" />
-              <ellipse cx={770} cy={520} rx={62} ry={128} fill={h(0.15)} stroke={P.engraverInk} strokeWidth={3} />
-              {/* optic nerve */}
-              <rect x={1270} y={490} width={250} height={60} rx={20} fill={h(0.45)} stroke={P.engraverInk} strokeWidth={3} />
-              {/* vessels on the retina, as atlases drew them */}
-              <path d="M 1240 520 C 1170 470 1120 410 1080 360 M 1240 520 C 1180 580 1130 640 1090 690" stroke={P.engraverInk} strokeWidth={2} fill="none" />
-            </g>
-            {label(668, 520, 300, 520, "AQUEOUS", "end")}
-            {label(790, 620, 520, 820, "CRYSTALLINE LENS", "end")}
-            {label(1020, 450, 1420, 250, "VITREOUS")}
-            {label(1178, 686, 1420, 800, "RETINA")}
-            {caption ? (
-              <text x={W / 2} y={H - 128} textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize={30} letterSpacing="0.16em" fill={P.engraverInk} opacity={lines}>
-                FIG. 1. THE EYE IN SECTION, DRAWN SIMPLY
-              </text>
-            ) : null}
-          </>
-        ) : scene === "glass" ? (
-          <>
-            <Wash color={P.ochre} o={0.6}><path d="M 220 640 L 1700 640 L 1820 900 L 100 900 Z" /></Wash>
-            <Wash color={P.prussianLight} o={0.25}><ellipse cx={960} cy={560} rx={360} ry={150} /></Wash>
-            <g clipPath={`url(#${id}draw)`}>
-              <path d="M 220 640 L 1700 640 L 1820 900 L 100 900 Z" fill={h(0.3)} />
-              <ellipse cx={1000} cy={700} rx={380} ry={80} fill={h(0.75)} opacity={0.8} />
-              <ellipse cx={960} cy={560} rx={380} ry={160} fill="none" stroke={P.engraverInk} strokeWidth={4} />
-              <path d="M 580 560 Q 960 760 1340 560" fill="none" stroke={P.engraverInk} strokeWidth={3} />
-              <path d="M 660 520 A 330 120 0 0 1 900 430" fill="none" stroke={P.engraverInk} strokeWidth={2} strokeDasharray="10 8" />
-            </g>
-            {caption ? (
-              <text x={W / 2} y={H - 128} textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize={30} letterSpacing="0.16em" fill={P.engraverInk} opacity={lines}>
-                FIG. 2. A WATCH-GLASS
-              </text>
-            ) : null}
-          </>
-        ) : (
-          <>
-            {/* the study wall: window (Prussian sky), panelling, a shelf with two jars, the Fig. 1 plate framed */}
-            <Wash color={P.parchmentWash} o={0.5}><rect x={120} y={98} width={W - 240} height={H - 196} /></Wash>
-            <Wash color={P.prussian} o={0.85}><rect x={230} y={170} width={360} height={430} /></Wash>
-            <Wash color={P.ochre} o={0.7}><path d="M 210 150 h 400 v 470 h -400 Z M 230 170 v 430 h 360 v -430 Z" /></Wash>
-            <Wash color={P.vermilion} o={0.75}><rect x={1270} y={330} width={70} height={110} rx={12} /></Wash>
-            <Wash color={P.sapGreen} o={0.75}><rect x={1380} y={310} width={80} height={130} rx={12} /></Wash>
-            <Wash color={P.ochre} o={0.6}><rect x={1200} y={440} width={380} height={24} /></Wash>
-            <Wash color={P.amber} o={0.55}><rect x={760} y={180} width={360} height={300} /></Wash>
-            <g clipPath={`url(#${id}draw)`}>
-              <rect x={120} y={98} width={W - 240} height={H - 196} fill={hatch(0.15, `${id}v`)} />
-              <rect x={210} y={150} width={400} height={470} fill="none" stroke={P.engraverInk} strokeWidth={6} />
-              <line x1={410} y1={150} x2={410} y2={620} stroke={P.engraverInk} strokeWidth={4} />
-              <line x1={210} y1={385} x2={610} y2={385} stroke={P.engraverInk} strokeWidth={4} />
-              <rect x={760} y={180} width={360} height={300} fill="none" stroke={P.engraverInk} strokeWidth={8} />
-              <circle cx={940} cy={330} r={95} fill={h(0.3)} stroke={P.engraverInk} strokeWidth={3} />
-              <ellipse cx={880} cy={330} rx={22} ry={44} fill="none" stroke={P.engraverInk} strokeWidth={2} />
-              <rect x={1200} y={440} width={380} height={24} fill={h(0.6)} />
-              <rect x={1270} y={330} width={70} height={110} rx={12} fill={h(0.3)} stroke={P.engraverInk} strokeWidth={3} />
-              <rect x={1380} y={310} width={80} height={130} rx={12} fill={h(0.3)} stroke={P.engraverInk} strokeWidth={3} />
-            </g>
-          </>
-        )}
-        <Fibre id={id} />
-        <Veil soften={soften} color={P.laidPaper} />
-      </svg>
+      <PlateContext.Provider value={ctx}>
+        <AbsoluteFill style={{ transform: `scale(${life})` }}>
+          <div style={{ position: "absolute", left: 0, top: 0, width: world.w, height: world.h, transformOrigin: "0 0", transform: `scale(${cam.s}) translate(${-cam.ox}px, ${-cam.oy}px)` }}>
+            <svg width={world.w} height={world.h} viewBox={`0 0 ${world.w} ${world.h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+              <defs>
+                <HatchDefs prefix={`${id}h`} angle={-35} color={P.engraverInk} />
+                <HatchDefs prefix={`${id}v`} angle={90} color={P.engraverInk} />
+                <HatchDefs prefix={`${id}l`} angle={13} color={P.engraverInk} />
+                <HatchDefs prefix={`${id}x`} angle={0} color={P.engraverInk} />
+                <WashDefs id={id} />
+                <clipPath id={`${id}draw`}>
+                  <rect x={-50} y={-50} width={(world.w + 100) * lines} height={world.h + 100} />
+                </clipPath>
+              </defs>
+              {art}
+            </svg>
+            {flaps.map((f, i) => (
+              <Flap key={i} f={f} time={time} worldW={world.w} worldH={world.h} />
+            ))}
+            {rd ? <Roundel s={rd} at={rd.at ?? rdDefault.at} r={rd.r ?? rdDefault.r} time={time} fps={fps} /> : null}
+            {scene === "geranium" ? <CandleGlaze o={props.geranium ?? {}} id={id} worldW={world.w} worldH={world.h} /> : null}
+            {scene === "study" ? <NightGlaze o={props.study ?? {}} id={id} worldW={world.w} worldH={world.h} /> : null}
+          </div>
+        </AbsoluteFill>
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+          <defs>
+            <PaperDefs id={`${id}p`} ink={P.engraverInk} />
+          </defs>
+          <Fibre id={`${id}p`} />
+          <Veil soften={soften} color={P.laidPaper} />
+        </svg>
+      </PlateContext.Provider>
     </AbsoluteFill>
+  );
+};
+
+/** what lies in a flap's opening: plain paper, or the dried fragments drawn on a paper card */
+const UnderCard: React.FC<{ kind: "paper" | "fragments"; at: readonly [number, number, number, number]; world: { w: number; h: number } }> = ({ kind, at, world }) => {
+  const [x, y, w, h] = at;
+  return (
+    <svg width={world.w} height={world.h} style={{ position: "absolute", left: -x - 2, top: -y - 2 }}>
+      <rect x={0} y={0} width={world.w} height={world.h} fill={P.laidPaper} />
+      <rect x={x} y={y} width={w} height={h} fill={P.engraverInk} opacity={0.06} />
+      {kind === "fragments" ? <FragmentsCard x={x + w * 0.12} y={y + h * 0.14} w={w * 0.76} h={h * 0.72} rot={-2.5} seed={21} /> : null}
+    </svg>
   );
 };

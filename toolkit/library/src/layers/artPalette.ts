@@ -127,4 +127,11 @@ export const PIGMENTS = {
   amber: "#E8A93A",
   rose: "#E77B86",
   parchmentWash: "#F2D9A8",
+  // VIS-079..081 (2 Dec 2026): the speck, geranium and study scenes and the reported colours' defaults
+  paynesGrey: "#5E7690", // the steel of the tweezers (a blue-grey wash)
+  sepia: "#7A4526", // the dried speck and the fragments
+  madder: "#D9536E", // the zonal geranium's pink (rose madder)
+  cerulean: "#7FB3E6", // default reported day colour of the geranium (sky-blue): a data colour, normally passed as a prop
+  scarletLake: "#C8352A", // default reported candle colour (red): a data colour, normally passed as a prop
+  nightGlaze: "#1B2B4A", // the study at night: a deep indigo glaze over the plate
 } as const;

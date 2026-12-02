@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T09:03:35.337Z",
+ "generated": "2026-12-02T09:41:30.747Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4241,8 +4241,11 @@
    "id": "VIS-079",
    "folder": "1_Visuals",
    "name": "EngravingPlate_SpeckScene",
-   "paths": [],
-   "status": "Planned",
+   "paths": [
+    "src/components/EngravingPlate.tsx",
+    "src/components/engraving/speck.tsx"
+   ],
+   "status": "Active",
    "use": "Limit: max 25 beats per episode.",
    "maxBeats": 25,
    "maxShare": null
@@ -4251,8 +4254,11 @@
    "id": "VIS-080",
    "folder": "1_Visuals",
    "name": "EngravingPlate_GeraniumScene",
-   "paths": [],
-   "status": "Planned",
+   "paths": [
+    "src/components/EngravingPlate.tsx",
+    "src/components/engraving/geranium.tsx"
+   ],
+   "status": "Active",
    "use": "Limit: max 12 beats per episode.",
    "maxBeats": 12,
    "maxShare": null
@@ -4261,8 +4267,13 @@
    "id": "VIS-081",
    "folder": "1_Visuals",
    "name": "EngravingPlate_WashesFlapsStudy",
-   "paths": [],
-   "status": "Planned",
+   "paths": [
+    "src/components/EngravingPlate.tsx",
+    "src/components/engraving/core.tsx",
+    "src/components/engraving/eye.tsx",
+    "src/components/engraving/study.tsx"
+   ],
+   "status": "Active",
    "use": "Limit: max 55 beats per episode.",
    "maxBeats": 55,
    "maxShare": null
@@ -4280,11 +4291,26 @@
   "SRC-075": {
    "id": "SRC-075",
    "folder": "11_Sources",
-   "name": "PocketWatch_period_TBD",
-   "paths": [],
-   "status": "Planned",
+   "name": "PocketWatch_Roskell1820_Met199408",
+   "paths": [
+    "public/assets/sources/pocketwatch_roskell1820_met199408_cutout.png",
+    "public/assets/sources/pocketwatch_roskell1820_met199408.jpg"
+   ],
+   "status": "Active",
    "use": "Limit: max 2 beats per episode.",
    "maxBeats": 2,
+   "maxShare": null
+  },
+  "NAR-008": {
+   "id": "NAR-008",
+   "folder": "12_Narration",
+   "name": "WCL-E02_Act1_Narration",
+   "paths": [
+    "public/episodes/wcl-e02/01_fragments_paced160.mp3"
+   ],
+   "status": "Active",
+   "use": "Limit: act 1 only.",
+   "maxBeats": null,
    "maxShare": null
   }
  }

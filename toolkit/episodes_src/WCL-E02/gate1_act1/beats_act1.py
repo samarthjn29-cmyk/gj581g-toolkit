@@ -216,7 +216,7 @@ for r in rows:
     if r[0] == "E02-A1-19":
         r[21] += " FC2: the retina wash is an arc round the back of the eye only, never a ring in front of the lens. No FIG. numbers on any plate (captions off)."
     if r[0] == "E02-A1-60":
-        r[21] = r[21].replace("label `A POCKET WATCH · c. [record date]`.", "label `A POCKET WATCH · c. YYYY` (FC2: year from the museum record; PD/CC0, made 1844 or earlier; never 'Ransome's').")
+        r[21] = r[21].replace("label `A POCKET WATCH · c. [record date]`.", "label `A POCKET WATCH · 1820–21` (SRC-075, the Met 199408, Robert Roskell, Liverpool, public domain; never 'Ransome's').")
 
 # Sam, 2 Dec 2026, Gate 1: new assets approved and registered (NEW-1..5 -> IDs); NEW-6 (Monocle Egg) dropped.
 IDMAP = {"NEW-1": "VIS-079", "NEW-2": "VIS-080", "NEW-3": "VIS-081", "NEW-4": "SRC-074", "NEW-5": "SRC-075"}

@@ -9,7 +9,7 @@ import { RisoPrint, type RisoScene } from "../components/RisoPrint";
 import { PaperCutCollage, type PaperCutScene } from "../components/PaperCutCollage";
 import { LinocutPlate, type LinocutScene } from "../components/LinocutPlate";
 import { CyanotypePrint, type CyanotypeScene } from "../components/CyanotypePrint";
-import { EngravingPlate, type EngravingScene } from "../components/EngravingPlate";
+import { EngravingPlate, type EngravingScene, type EngravingPlateProps } from "../components/EngravingPlate";
 
 // The ground a shot sits on (Sam, 23 Nov 2026: "it gets a bit boring when you use only one background for all
 // your frames"; study styles/BACKGROUNDS_STUDY_2026-11-23.md). The rule: no ground for more than 2 shots in a row,
@@ -35,7 +35,7 @@ export type GroundSpec =
   | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec } // under: the ground the plate lifts off to (Sam, 29 Nov 2026, act 4 v2 Gate 3: the bare colour fields after the lift "can be improved")
   | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "linocut"; scene?: LinocutScene; prism?: boolean; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
-  | { kind: "art"; art: "engraving"; scene?: EngravingScene; caption?: boolean; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "engraving"; scene?: EngravingScene; caption?: boolean | string; plate?: Omit<EngravingPlateProps, "scene" | "caption" | "startSec" | "soften">; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; tone?: "tea" | "prussian"; frame?: "sheet" | "full"; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec };
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
@@ -209,7 +209,7 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
         case "linocut":
           return <LinocutPlate scene={spec.scene} prism={spec.prism} seed={spec.seed} startSec={built} soften={spec.soften} />;
         case "engraving":
-          return <EngravingPlate scene={spec.scene} caption={spec.caption} startSec={built} soften={spec.soften} />;
+          return <EngravingPlate {...spec.plate} scene={spec.scene} caption={spec.caption} startSec={built} soften={spec.soften} />;
         case "cyanotype":
           return <CyanotypePrint scene={spec.scene} tone={spec.tone} frame={spec.frame} startSec={built} soften={spec.soften} />;
         default:
