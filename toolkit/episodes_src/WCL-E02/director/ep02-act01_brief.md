@@ -14,7 +14,7 @@ only LW is shown, "but no MW" stays under the LATER slip, and the second gene sl
 Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed on the wall in M, O, R), the geranium
 (L2, M, R, U1, U2), the watch-glass (P, T2).
 
-## A_speck · A · SPECK · 0.00-9.62
+## A_speck · A · SPECK · 0.00-9.62 (v1; superseded by the v2 briefs at the end)
 - **Line:** "Nineteen ninety-five. A team in London and Cambridge, among them David Hunt and John Mollon, publishes what a speck of dried tissue told them."
 - **Subject:** the ~1 mm speck held in the tweezers, [640, 470].
 - **World and why:** the speck's own plate (VIS-078 `speck`, VIS-079): same thing, same idea. The plate is the 1844 world the speck comes from; nothing behind it but laid paper and the glass slide it is held over.
@@ -42,7 +42,7 @@ Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed o
 - **Sound:** SFX-020 starts 0.15 s before the match; SFX-026 on the rice.
 - **Texture:** ground (the theme's textured canvas; the shapes flat ink).
 
-## C_margin · C · MARGIN · 17.56-31.85
+## C_margin · C · MARGIN · 17.56-31.85 (v1; superseded by the v2 briefs at the end)
 - **Line:** "What was left of this man's eyes has been kept dried, in air, for about a hundred and fifty years, and it's about to prove a very old guess about his eyes wrong. And the key to why is glowing on the screen in front of you."
 - **Subject:** the count, then the drain, then the roundel.
 - **World and why:** the speck's plate across time (view `wide`): the margin carries 1844 and 1995, the change itself.
@@ -70,7 +70,7 @@ Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed o
 - **Sound:** SFX-026 on the chips.
 - **Texture:** object (the print).
 
-## E_blue_guess · E · BLUE GUESS · 43.33-49.98
+## E_blue_guess · E · BLUE GUESS · 43.33-49.98 (v1; superseded by the v2 briefs at the end)
 - **Line:** "Dalton's own guess? The fluid inside his eyeball was tinted blue, filtering out the red."
 - **Subject:** the vitreous, [1000, 520].
 - **World and why:** the eye itself (VIS-078 `eye`, caption off, no figure number): the guess drawn where it was meant to be.
@@ -140,7 +140,7 @@ Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed o
 - **Sound:** SFX-024 on the band, SFX-026 on the last label.
 - **Texture:** ensemble (one spine-label badge).
 
-## J_speck_speaks · J · THE SPECK SPEAKS · 75.67-99.28
+## J_speck_speaks · J · THE SPECK SPEAKS · 75.67-99.28 (v1; superseded by the v2 briefs at the end)
 - **Line:** "So what did the speck actually say? The team copied short stretches of the genes that build the eye's colour pigments, over and over, until there was enough to read. They found the gene for one pigment, the one Young said was missing. The red one was there. So if the red one was there, what was missing? We'll get there."
 - **Subject:** the speck -> the strand -> `LW` -> the dashed slot [1450, 560].
 - **World and why:** the speck's own plate (the evidence sits in its margin); the science theme (Forest) on the card.
@@ -182,7 +182,7 @@ Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed o
 - **Sound:** SFX-016 on the turn.
 - **Texture:** ground (laid paper).
 
-## L2_geranium · L · NEW PLATE (the flower by day and by candle) · 109.79-126.04
+## L2_geranium · L · NEW PLATE (the flower by day and by candle) · 109.79-126.04 (v1; superseded by the v2 briefs at the end)
 - **Line:** "That story starts with a flower, a pink geranium, nothing rare, the kind you've probably walked past this week. By day, to him, it looked almost exactly sky-blue. By candlelight, in his words, it became "what I called red.""
 - **Subject:** the flower, [700, 480].
 - **World and why:** the flower's plate (VIS-080, drawn freehand); the candle wash is the change itself.
@@ -238,7 +238,7 @@ Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed o
 - **Sound:** SFX-024 on the band, SFX-026 on the name.
 - **Texture:** ensemble.
 
-## P_watch_glass · P · WATCH-GLASS · 139.86-150.38
+## P_watch_glass · P · WATCH-GLASS · 139.86-150.38 (v1; superseded by the v2 briefs at the end)
 - **Line:** "Ransome collected the fluids of one eye into watch-glasses. A watch-glass is a small, shallow, curved glass dish, like the glass over a pocket watch's face."
 - **Subject:** the dish, then the watch's glass.
 - **World and why:** the watch-glass plate (VIS-078 `glass`, caption off, the glass left clear): the hero object as the 1844 atlas would draw it; then a real watch beside it, the thing the name comes from.
@@ -266,7 +266,7 @@ Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed o
 - **Sound:** SFX-024, SFX-006.
 - **Texture:** ground (the page).
 
-## R_bench_clear · R · BENCH: CLEAR · 154.79-160.59
+## R_bench_clear · R · BENCH: CLEAR · 154.79-160.59 (v1; superseded by the v2 briefs at the end)
 - **Line:** "Basically, see-through, no blue. Well, there goes Dalton's guess."
 - **Subject:** the clear glass over the flower.
 - **World and why:** the same bench and study as M (callback); the framed eye's blue drains on the line.
@@ -363,3 +363,209 @@ Recurring objects: the speck (A, C, J, T1, T2), the eye plate (E, G, S; framed o
 - **Eye out:** the card.
 - **Sound:** one low SFX-018 run under the light; MUS-016 alone after 197.64.
 - **Texture:** object.
+
+---
+
+# v2 briefs (re-plan v2, 2 Dec 2026: `ep02-act01_plan_v2.md`)
+
+Sam's standing rule (2 Dec 2026): real sources first; 1995 and today in a modern look (lab footage, photographs, clean
+ink on the Forest stage); 1844 and earlier in a period look (plates, pages, prints on paper or a desk); honest tags.
+These headings use the v2 shot ids in `make_act1.py`. Where a v1 heading above shares a letter, the v2 brief below
+wins. B, D, F, G, H, I, K, L1, M, N, O, Q, S, T1, T2, U1, U2 and V keep their headings above, with the v2 plan's changes
+and the Gate 2 v2 frame review (`library/qa/WCL-E02-act01/gate2_director_v2.md`) on top.
+
+## A_lab · A · LAB · 0.00-9.62
+- **Line:** "Nineteen ninety-five. A team in London and Cambridge, among them David Hunt and John Mollon, publishes what a speck of dried tissue told them."
+- **Subject:** a lab at work, then the tweezers' tip over the dish (clip 4).
+- **World and why:** today's lab footage (SRC-083 microscope, SRC-085 drops, SRC-081 pipette, SRC-080 tweezers): the same idea (a team at work on tissue); the modern look for 1995.
+- **Period honesty:** every clip `TODAY · NOT THE 1995 LAB`; names sit over hands or no people, never over a stock face; nothing is ringed as if it were the speck.
+- **Entry:** none; the act opens on footage, cuts on beat starts (2.90, 5.26, 7.48).
+- **Path and landing:** names stack low right (1800, NAME_Y), the dateline top left; the eye ends on the tweezers' tip, about [1074, 360].
+- **Scale:** none (montage holds).
+- **Action:** dateline 0.00 + `LONDON · CAMBRIDGE` 2.32; `DAVID HUNT` 4.30, `JOHN MOLLON` 5.26, `PUBLISHED 1995` 6.26; chip `a speck of dried tissue` 7.48.
+- **Exit:** TRN-015 match out of the tip into B (cut on the idea "the speck", not on position; see the v2 review).
+- **Eye out:** the tip, [1074, 360]; B's speck lands at [640, 560] (23% / 18% of the frame: inside rule 10).
+- **Sound:** SFX-026 on the dateline add and each name; SFX-020 starts 0.15 s before the match.
+- **Texture:** object (real footage keeps its own surface, rule 25; only grain and vignette).
+
+## C1_years · C · YEARS · 17.56-23.36
+- **Line:** "What was left of this man's eyes has been kept dried, in air, for about a hundred and fifty years,"
+- **Subject:** the count, 0 -> 151 YEARS.
+- **World and why:** the Forest stage: an idea about time, told in today's clean look.
+- **Period honesty:** `1844 → 1995` on screen before and during the lock (fact-check item 3).
+- **Entry:** TRN-021 rose ColourFlood from B's speck [640, 560].
+- **Path and landing:** the number centre (symmetric on purpose: a single figure), the dates label at [960, 800] under it; chip `kept dried, in air` 19.98 top left.
+- **Scale:** none.
+- **Action:** count from 20.86, locks 21.94 on "a hundred and fifty".
+- **Exit:** a slide to C2.
+- **Eye out:** centre; C2's chip enters top left.
+- **Sound:** SFX-015 + SFX-005 on the lock.
+- **Texture:** ground (Forest canvas; the number crisp ink).
+
+## C2_old_guess · C · OLD GUESS · 23.36-27.69
+- **Line:** "and it's about to prove a very old guess about his eyes wrong."
+- **Subject:** the chip `a very old guess`, struck on "wrong".
+- **World and why:** today's lab clip (SRC-083, from 8 s): the test is happening now; the same idea as the line.
+- **Period honesty:** `TODAY · NOT THE 1995 LAB`.
+- **Entry:** a slide from C1.
+- **Path and landing:** chip at [120, 130], 72 px, on the clip's dark upper left, off the worker's face.
+- **Scale:** push 0.02.
+- **Action:** ink strike 26.64 on "wrong".
+- **Exit:** TRN-027 RGBSplit into C3 (the act's one effect).
+- **Eye out:** the chip, top left; C3 is a full-frame texture, so any point lands.
+- **Sound:** SFX-026 on the chip; SFX-020 low whoosh at 27.62.
+- **Texture:** object (real footage, nothing added).
+
+## C3_screen · C · SCREEN · 27.69-31.85
+- **Line:** "And the key to why is glowing on the screen in front of you."
+- **Subject:** the real sub-pixels (SRC-087).
+- **World and why:** the thing itself: a screen, close up, today. No grade: the colour is the evidence.
+- **Period honesty:** `TODAY · A SCREEN, CLOSE UP` 29.97 on "screen".
+- **Entry:** TRN-027 RGBSplit (the one effect).
+- **Path and landing:** full frame; push 0.03.
+- **Scale:** the slow push only.
+- **Action:** the tag on "screen".
+- **Exit:** TRN-009 morph: the full frame shrinks into D's portrait card [620, 540].
+- **Eye out:** centre to the left third, where D's card lands.
+- **Sound:** SFX-020 at 27.62 (with the split).
+- **Texture:** object (present-day footage gets nothing, rule 25).
+
+## E1_real_eye · E · THE REAL EYE · 43.33-45.70
+- **Line:** "Dalton's own guess? The fluid inside his eyeball ..."
+- **Subject:** the vitreous of the real 1803 Hooper plate (SRC-076).
+- **World and why:** the plate itself, on the act's Rose Clay paper (the period look): the same thing the line names.
+- **Period honesty:** `A DIAGRAM OF THE HUMAN EYE · 1803` (low right) and `COLOURS AS PRINTED · 1803` (top right): the plate's blue-grey is the printer's, not Dalton's.
+- **Entry:** a slide from D.
+- **Path and landing:** PageStage spotlight, plate centred (a single object reveal, symmetric on purpose); label `DALTON'S GUESS` 44.25 at [120, 140] on the paper, clear of the plate.
+- **Scale:** none.
+- **Action:** the spot lights the vitreous on 45.22 and dims the rest (objects rule 6), never covering the plate's "Vitreous Humour".
+- **Exit:** TRN-015 match at the vitreous into E2.
+- **Eye out:** the vitreous, about [990, 570]; E2's drawn vitreous sits about [1080, 430] (within 25%).
+- **Sound:** SFX-024 at 43.25; SFX-026 on the spot.
+- **Texture:** object (the real plate keeps its own surface).
+
+## E2_blue_guess · E · BLUE GUESS (simulation) · 45.70-49.98
+- **Line:** "... was tinted blue, filtering out the red."
+- **Subject:** the drawn vitreous turning prussian blue on "blue" 46.94.
+- **World and why:** the drawn eye plate (VIS-078 `eye`, ink only): no real picture can show a tinted humour; it is the guess itself.
+- **Period honesty:** `SIMULATED · ILLUSTRATION · SIMPLIFIED`; the only blue-fluid simulation in the act.
+- **Entry:** TRN-015 match from E1's vitreous (focus at the drawn vitreous): the drawing lands where the real one was.
+- **Path and landing:** the eye centre right on the plate; `DALTON'S GUESS` held at [120, 140] from E1.
+- **Scale:** CinemaFX dolly to 1.03 at [1000, 520] (we go into the fluid).
+- **Action:** coats out at 48.00 so the blue reads alone; vitreous wash in at 46.94.
+- **Exit:** TRN-002 drafting wipe into F's page.
+- **Eye out:** the vitreous, centre right; F's lifted line lands centre.
+- **Sound:** SFX-016 (soft, wet) on the wash 46.94; SFX-017 J-cut at 49.5 into F.
+- **Texture:** object (one drawn hero on the plate's laid paper; labels crisp).
+
+## J1_lab · J · THE LAB READS IT · 75.67-86.37
+- **Line:** "So what did the speck actually say? The team copied short stretches of the genes that build the eye's colour pigments, over and over, until there was enough to read."
+- **Subject:** copying DNA in a real lab: tweezers (callback), tubes, pipette, the robot's tip rack, the microscope.
+- **World and why:** today's lab footage (SRC-080, SRC-084, SRC-081, SRC-082, SRC-083): the same idea (copying, reading), the modern look for 1995.
+- **Period honesty:** every clip `TODAY · NOT THE 1995 LAB`; no names; nothing ringed as the speck.
+- **Entry:** TRN-015 match from I's front label [1400, 560] to the tweezers' tip (Rose to Forest), the speck callback in A's framing.
+- **Path and landing:** five clips on word starts (75.67, 78.55, 80.61, 82.83, 84.59); dateline `1995` 75.97-78.5 top left; chips at [120, 130], one at a time.
+- **Scale:** none.
+- **Action:** chips `the pigment genes` 80.61, `over and over` 82.83, `enough to read` 84.87.
+- **Exit:** a hard cut on "They found" into J2 (the card whole on its cut frame).
+- **Eye out:** top left chip; J2's card sits on the left.
+- **Sound:** SFX-026 on each chip; SFX-018 low under clip 4 (copies), 82.83, -30 dB; no sound on the match.
+- **Texture:** object (real footage, nothing added).
+
+## J2_what_we_know · J · WHAT THE SPECK SAID · 86.37-99.28
+- **Line:** "They found the gene for one pigment, the one Young said was missing. The red one was there. So if the red one was there, what was missing? We'll get there."
+- **Subject:** the WhatWeKnow card, then the paper's own words beside it.
+- **World and why:** the clean Forest stage: 1995's finding in the modern look (Johnny Harris's running list beside the source).
+- **Period honesty:** quote `"a LW … opsin gene is present"` with `HUNT ET AL. · SCIENCE · 1995 · P. 985` and `QUOTED FROM THE PAPER · WORDS LEFT OUT`; the missing pigment is never named.
+- **Entry:** a cut; `startSec -1` (card whole on the cut frame).
+- **Path and landing:** card on the left third; quote column at x 920 (y 330 quote, 520/570 labels); all quote parts leave by 93.6; `what was` / `missing?` at [920, 420] / [920, 520].
+- **Scale:** none.
+- **Action:** lines on the words 86.83 / 88.73 / 91.79; ticks 90.85 (the hit) and 92.59.
+- **Exit:** TRN-012 vermilion colour block into K (Forest to Rose).
+- **Eye out:** the accent chip `missing?`, right of centre; K's struck book is right of centre.
+- **Sound:** SFX-027 under the quote 86.83; MUS-015 from 88.35; SFX-025 on 90.85; near silence under "The red one was there."
+- **Texture:** ground (Forest canvas; the card a flat panel; all text crisp).
+
+## L2a_real_flower · L · THE REAL FLOWER · 109.79-116.71
+- **Line:** "That story starts with a flower, a pink geranium, nothing rare, the kind you've probably walked past this week."
+- **Subject:** a real pink zonal geranium (SRC-072), today.
+- **World and why:** the photo is the flower itself, now: "this week" is today.
+- **Period honesty:** `PHOTO TODAY`.
+- **Entry:** TRN-017 LensSettle (0.7 s, blur 14) out of L1's question.
+- **Path and landing:** crop [0, 0, 2600, 1462] so the flower head holds the left two-thirds; chips at [120, 130], one at a time (112.15, 113.27, 114.89).
+- **Scale:** push 0.03.
+- **Action:** the three chips, each leaving before the next.
+- **Exit:** a pink ColourFlood from the flower head into L2b (where the drawn flower lands, [700, 480]).
+- **Eye out:** the flower head, left-centre.
+- **Sound:** SFX-026 at 109.79 and on each chip.
+- **Texture:** object (real photo, nothing added).
+
+## L2b_geranium · L · BY DAY, BY CANDLE · 116.71-126.04
+- **Line:** "By day, to him, it looked almost exactly sky-blue. By candlelight, in his words, it became "what I called red.""
+- **Subject:** the drawn flower and its reported colours.
+- **World and why:** the drawn geranium plate (VIS-078 `geranium`) with the candle: the change itself (day, then candle), as in WCL-E01's geranium.
+- **Period honesty:** `ILLUSTRATION` + `REPORTED COLOURS`; quote `"what I called red"` with `DALTON · 1798`.
+- **Entry:** the pink flood from L2a; all washes `inSec -1` (pink on the cut).
+- **Path and landing:** flower at [700, 480], candlestick [200, 840]; the flap at 117.01 shows the day/candle panel.
+- **Scale:** none.
+- **Action:** day colour SKY 119.39 with chips 119.40 / 119.79; candle colour RED 121.16 with rays; quote 123.76.
+- **Exit:** TRN-015 match into M's real flower cut-out [700, 640].
+- **Eye out:** the flower, [700, 480].
+- **Sound:** SFX-016 on the flap; SFX-026 on the day chips.
+- **Texture:** object (the drawn plate; the colours are data colours, never the accent).
+
+## P1_fluids · P · THE FLUIDS · 139.86-144.08
+- **Line:** "Ransome collected the fluids of one eye into watch-glasses."
+- **Subject:** the vitreous of the real 1803 plate, ringed.
+- **World and why:** the plate (SRC-076) in G's exact place [620, 540] (callback), on its own full sheet blurred (same thing, same time).
+- **Period honesty:** `COLOURS AS PRINTED · 1803`.
+- **Entry:** a slide from O.
+- **Path and landing:** plate on the left third; chips `the fluids of one eye` 140.94 at [1080, 300], `watch-glasses` 142.24 (accent) at [1080, 420].
+- **Scale:** none.
+- **Action:** ring round the vitreous at 140.94 (plate px [1237, 1700], r 640), outside its lettering.
+- **Exit:** TRN-015 match from the ring centre (screen about [620, 585]) into P2's glass.
+- **Eye out:** the ring, [620, 585].
+- **Sound:** SFX-024 at 139.78; SFX-026 on each chip.
+- **Texture:** object (real plate keeps its surface; ground is its own sheet, blurred).
+
+## P2_watch_glass · P · WHAT A WATCH-GLASS IS · 144.08-150.38
+- **Line:** "A watch-glass is a small, shallow, curved glass dish, like the glass over a pocket watch's face."
+- **Subject:** the real watch-glasses (SRC-079), then the pocket watch's crystal (SRC-075).
+- **World and why:** the photo is the object itself, today; the 1820-21 watch is the object the name comes from.
+- **Period honesty:** `A WATCH-GLASS · TODAY`; watch tag `A POCKET WATCH · 1820–21`.
+- **Entry:** TRN-015 match from P1's ring, focus [620, 585]: the glasses fill the frame where the fluids were.
+- **Path and landing:** chips `small` / `shallow` / `curved` low left (y 880; 145.16 / 145.62 / 146.10); the watch pops in on the right third [1500, 560], w 360, at 147.72; chip `the glass over its face` 148.88 at [1000, 150].
+- **Scale:** push 0.02.
+- **Action:** ring on the watch crystal [1515, 615] r 145 at 148.88.
+- **Exit:** a slide to Q's page.
+- **Eye out:** the watch, right third; Q's lit line is centre-left.
+- **Sound:** SFX-026 on the chips and the watch landing (148.0); SFX-028 glass clink 148.95.
+- **Texture:** object (real photo, one sticker object; text crisp).
+
+## R1_bench_clear · R · BENCH: CLEAR · 154.79-157.83
+- **Line:** "Basically, see-through, no blue."
+- **Subject:** the clear watch-glass set over the geranium.
+- **World and why:** the same bench and study as M (callback): the test's place.
+- **Period honesty:** `RE-STAGED · SIMULATED`; label `RANSOME, 1844: FLUIDS CLEAR` (the fluids, not the whole eye).
+- **Entry:** TRN-002 drafting wipe from Q.
+- **Path and landing:** the blue glass rests left [300, 680] with its label (no strike); the clear glass comes from the right (the finding's side) to [700, 650] over the flower at 155.83.
+- **Scale:** none.
+- **Action:** the clear label 156.3 (see the review: SHOULD come earlier so it reads whole for over 1 s).
+- **Exit:** TRN-022 MacroDive into the framed eye on the wall [940, 330].
+- **Eye out:** the framed eye, [940, 330].
+- **Sound:** SFX-028 glass at 156.60.
+- **Texture:** ensemble (real cut-outs on the drawn bench, one finish).
+
+## R2_drain · R · THERE GOES THE GUESS · 157.83-160.59
+- **Line:** "Well, there goes Dalton's guess."
+- **Subject:** the drawn vitreous losing its blue.
+- **World and why:** the drawn eye plate in E2's state (blue vitreous, coats off): the change itself, the guess draining away.
+- **Period honesty:** `SIMULATED · ILLUSTRATION` for the shot (the blue is a simulation); S carries `ILLUSTRATION · DRAWN`.
+- **Entry:** TRN-022 dive from R1's framed eye [940, 330].
+- **Path and landing:** chip `Dalton's guess` at [120, 130] 157.9.
+- **Scale:** none.
+- **Action:** the blue drains on "there goes" 158.73; the chip takes an ink strike on the same word.
+- **Exit:** a plain cut onto S's identical first frame (one continuous picture split at the R/S letter boundary).
+- **Eye out:** the empty vitreous, centre right; S's flap opens there.
+- **Sound:** SFX-016 paper_move at 158.73.
+- **Texture:** object (the drawn plate; the chip and strike crisp).

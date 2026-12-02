@@ -9,6 +9,7 @@ import { EyeArt, FragmentsCard } from "./engraving/eye";
 import { SpeckArt, SpeckCardView, speckFlap, SPECK_WORLD, SPECK_VIEWS, SPECK_ROUNDEL, PILE, type SpeckOptions } from "./engraving/speck";
 import { GeraniumArt, GeraniumUnder, CandleGlaze, geraniumFlap, GERANIUM_ROUNDEL, type GeraniumOptions } from "./engraving/geranium";
 import { StudyArt, NightGlaze, GlassArt, STUDY_VIEWS, type StudyOptions } from "./engraving/study";
+import { LightPool, PaleSource, type GroundSource } from "../layers/PaleSource";
 
 // VIS-078 EngravingPlate (Sam, 2 Dec 2026: "Go with the hand coloured engraving."). The 1840s medical-atlas print:
 // black steel-engraved line (TEX-005 hatching, tone by line weight and a crossing set in the darks) on laid paper, coloured
@@ -59,6 +60,11 @@ export type EngravingPlateProps = {
   // faint engraved dates in the lower margin, joined by an arrow, shown even before the plate's lines are cut (a blank
   // plate that already carries its span: WCL-E02 act 1 L1)
   inscription?: { left: string; right: string; opacity?: number };
+  // grounds v3 (WCL-E02 act 1, 2 Dec 2026, director/ep02-act01_grounds_v3.md 3.3): the subject's own page laid pale
+  // under the art (multiply, 0.06-0.14), and the paper itself: a low mottle `stain` (0-0.2, under the art), a warm
+  // `light` pool and a warm `edge` fall-off (0-0.45), both above the art as light, never as texture on the ink
+  underlay?: GroundSource;
+  paper?: { stain?: number; light?: { at: readonly [number, number]; size?: number; strength?: number }; edge?: number };
 };
 
 type View = { ox: number; oy: number; s: number };
@@ -155,7 +161,7 @@ export const EngravingPlate: React.FC<EngravingPlateProps> = (props) => {
     under: <UnderCard kind={f.under ?? "paper"} at={f.at} world={world} />,
   }));
   if (scene === "eye" && props.eye?.flapSec !== undefined)
-    flaps.push({ at: EYE_FLAP, hinge: "top", openSec: props.eye.flapSec, closeSec: props.eye.flapCloseSec, front: art, under: <UnderCard kind="fragments" at={EYE_FLAP} world={world} /> });
+    flaps.push({ at: EYE_FLAP, hinge: "top", openSec: props.eye.flapSec, closeSec: props.eye.flapCloseSec, front: art, finish: true, under: <UnderCard kind="fragments" at={EYE_FLAP} world={world} /> });
   if (scene === "speck") {
     const o = props.speck ?? {};
     const back = props.children ?? (o.card ? <SpeckCardView c={o.card} time={time} w={PILE.w} h={PILE.h} /> : null);
@@ -169,13 +175,31 @@ export const EngravingPlate: React.FC<EngravingPlateProps> = (props) => {
   }
   if (flaps.length > 3) throw new Error(`EngravingPlate: ${flaps.length} flaps; at most 3 in a shot.`);
 
+  const pp = props.paper;
+  if (pp?.stain !== undefined && (pp.stain < 0 || pp.stain > 0.2)) throw new Error(`EngravingPlate: paper stain ${pp.stain} is outside 0-0.2.`);
+  if (pp?.edge !== undefined && (pp.edge < 0 || pp.edge > 0.45)) throw new Error(`EngravingPlate: paper edge ${pp.edge} is outside 0-0.45.`);
   const rd = props.roundel;
   const rdDefault = scene === "speck" ? SPECK_ROUNDEL : GERANIUM_ROUNDEL;
 
   return (
     <AbsoluteFill style={{ background: P.laidPaper, overflow: "hidden" }}>
       <PlateContext.Provider value={ctx}>
+        {/* the paper under the art (rule 21: fibre and stain never over the ink) */}
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+          <defs>
+            <PaperDefs id={`${id}p`} ink={P.engraverInk} />
+            {pp?.stain ? (
+              <filter id={`${id}stain`}>
+                <feTurbulence type="fractalNoise" baseFrequency={0.006} numOctaves={3} seed={9} />
+                <feColorMatrix values={`0 0 0 0 0.42  0 0 0 0 0.3  0 0 0 0 0.2  0 0 0 ${(pp.stain * 4).toFixed(3)} ${(-pp.stain * 1.2).toFixed(3)}`} />
+              </filter>
+            ) : null}
+          </defs>
+          {pp?.stain ? <rect width={W} height={H} filter={`url(#${id}stain)`} style={{ mixBlendMode: "multiply" }} /> : null}
+          <Fibre id={`${id}p`} />
+        </svg>
         <AbsoluteFill style={{ transform: `scale(${life})` }}>
+          {props.underlay ? <PaleSource s={props.underlay} range={[0.06, 0.14]} blend="multiply" who="EngravingPlate underlay" /> : null}
           <div style={{ position: "absolute", left: 0, top: 0, width: world.w, height: world.h, transformOrigin: "0 0", transform: `scale(${cam.s}) translate(${-cam.ox}px, ${-cam.oy}px)` }}>
             <svg width={world.w} height={world.h} viewBox={`0 0 ${world.w} ${world.h}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
               <defs>
@@ -198,11 +222,9 @@ export const EngravingPlate: React.FC<EngravingPlateProps> = (props) => {
             {scene === "study" ? <NightGlaze o={props.study ?? {}} id={id} worldW={world.w} worldH={world.h} /> : null}
           </div>
         </AbsoluteFill>
+        {pp?.light ? <LightPool at={pp.light.at} size={pp.light.size ?? 1000} strength={pp.light.strength ?? 0.15} who="EngravingPlate paper" /> : null}
+        {pp?.edge ? <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(74,46,42,0) 52%, rgba(74,46,42,${pp.edge}) 100%)`, pointerEvents: "none" }} /> : null}
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
-          <defs>
-            <PaperDefs id={`${id}p`} ink={P.engraverInk} />
-          </defs>
-          <Fibre id={`${id}p`} />
           <Veil soften={soften} color={P.laidPaper} />
         </svg>
       </PlateContext.Provider>

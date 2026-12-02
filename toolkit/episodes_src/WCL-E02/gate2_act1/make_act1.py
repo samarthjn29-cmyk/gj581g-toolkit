@@ -28,6 +28,13 @@ ScaleCompare layout "beside" + `tag`; LabBench glass label `at`; SplitComparison
 "left" for single plates.
 Music beds (MUS-016/017/018, MUS-011 sweeps) are listed per shot and in `music` (Gate 3 mixes them: mix-act-bed.py);
 SFX cues are in `audio` with their registered files (Drive-only on this box: staged at Gate 3).
+Gate 2 v2 (2 Dec 2026): rebuilt to the Director's re-plan director/ep02-act01_plan_v2.md (real sources first, Forest for
+1995/today/idea shots, 32 shots A-V; the v1 generator is make_act1_v1.py). Its section 7 is the list of generator changes;
+the v1 "Gate 2 changes from the plan" list above is kept for history. Component addition: WhatWeKnow `newPerReturn`.
+Grounds v3 (director/ep02-act01_grounds_v3.md): Vox/JH grounds; component props Ground paper source/light/falloff/grain/
+tex theme, collage dim/tex, EngravingPlate underlay/paper, Beat clean.
+v4 (director/ep02-act01_drawn_v4.md): drawn frames 38% -> 13%; I/K SourceWall, L1/V TimelineRail, M/R1 ObjectEntrance on
+lit cards, N runs over O, T2 real Henry panel, U1 the real geranium.
 Run from library/: python3 ../episodes_src/WCL-E02/gate2_act1/make_act1.py [OUT.json]"""
 import json, os, re, sys
 
@@ -64,9 +71,33 @@ def ids(beats):
 
 TRN = {"match": "TRN-015", "flood": "TRN-021", "morph": "TRN-009", "ink": "TRN-005", "lens": "TRN-017", "draft": "TRN-002",
        "prism": "TRN-019", "band": "TRN-011", "pageturn": "TRN-020", "block": "TRN-012", "iris": "TRN-023", "slide": "TRN-007",
-       "dive": "TRN-022", "tear": "TRN-026", "cut": "TRN-001"}
+       "dive": "TRN-022", "tear": "TRN-026", "cut": "TRN-001", "rgb": "TRN-027"}
 B = lambda *n: [f"E02-A1-{k:02d}" for k in n]
 SRC = "public/assets/sources/"
+# grounds v3 §4.1
+TEX = "public/assets/textures/texturelabs/"
+P43 = SRC + "dalton1798_p43.jpg"
+P30 = SRC + "dalton1798_p30.jpg"
+P202 = SRC + "henry1854_p202.jpg"
+# v4 §4.1
+Y1802 = SRC + "young1802_p12.jpg"
+WISH = SRC + "henry1854_p25_wish_line.png"
+WG_PHOTO = SRC + "watchglass_lab_nested_navpreet_ccbysa.jpg"  # R1: the whole SRC-079 photo as a framed print (the registered cut-out is broken; coordinator, 2 Dec)
+ROSE_CARD = lambda tex, light, **kw: {"kind": "paper", "tone": "dark", "tex": {"file": TEX + tex, "strength": 0.22}, "light": light, "grain": 0.05, **kw}
+FOREST_CARD = lambda at: {"kind": "paper", "tone": "dark", "tex": "theme", "light": {"at": at, "size": 1000, "strength": 0.13}}
+PLATE_PAPER = {"stain": 0.12, "edge": 0.3}
+PLATE_LIGHT = lambda at, s=0.15: {"light": {"at": at, "size": 1000, "strength": s}, "edge": 0.3}
+# Designer v3 (Sam, 2 Dec 2026: rose paper in no more than 3 shots; Vox off-white, a dark desk for the 1844 documents, kraft/cream for period pages)
+OFFWHITE_CARD = lambda light, **kw: {"kind": "paper", "tone": "dark", "stock": "offwhite", "light": light, "falloff": "rgba(58,50,42,0.30)", "grain": 0.04, **kw}
+OFFWHITE_SHEET = {"kind": "paper", "tone": "light", "stock": "offwhite"}
+KRAFT_SHEET = {"kind": "paper", "tone": "light", "stock": "kraft"}
+DESK = lambda light, **kw: {"kind": "paper", "tone": "dark", "stock": "desk", "light": light, "grain": 0.05, **kw}
+PEN = lambda d, kind, at, at_sec, **kw: ov(d).setdefault("marks", []).append({"kind": kind, "at": at, "atSec": round(at_sec - d["start"], 2), "pen": True, **kw})
+# study options (POLYMATTER_SEARCHPARTY_VISUAL_STUDY_2026-12-02, Sam approved A B C D F G J, 2 Dec 2026)
+STAMP = lambda d, year, x, y: labels(d, ("/" + str(year), d["start"] + 0.1, x, y, {"size": 30}))  # A: the year stamp, top-left inside the real item, whole shot
+CALLOUT = lambda d, at, to, text, at_sec: ov(d).setdefault("marks", []).append({"kind": "callout", "at": at, "to": to, "text": text, "atSec": round(at_sec - d["start"], 2)})  # J: one per shot
+LIT = lambda d, at, to, at_sec, dim=None: ov(d).setdefault("marks", []).append({"kind": "lit", "at": at, "to": to, "atSec": round(at_sec - d["start"], 2), **({"dim": dim} if dim else {})})  # F: one phrase per page
+DALTON_FACE = [330, 170, 360, 360]  # G: the badge crop of SRC-004 (his face)
 ROSE, FOREST = "LOK-036", "LOK-037"
 PIG = {"prussian": "#1550A8", "vermilion": "#E5432B", "rose": "#E77B86", "amber": "#E8A93A", "laid": "#F4EAD5"}
 SKY, RED = "#86B5E8", "#C8402F"  # Dalton's reported colours (1798 pp. 29-30), as in WCL-E01 (data colours, never the accent)
@@ -76,7 +107,7 @@ cues = []  # (id, atSec, volumeDb, extra)
 
 
 def shot(beats, sid, component, props, transitionIn, drop=(), extra=(), **kw):
-    assert all(CUTS[b] == sid[0] for b in beats), (sid, beats)
+    assert all(CUTS[b] == sid[0] or (sid == "N_request" and CUTS[b] == "O") for b in beats), (sid, beats)  # v4: N runs over O's beats
     s, e = BEAT[beats[0]][0], BEAT[beats[-1]][1]
     r = lambda x: round(x - s, 2)
     assets = [x for x in ids(beats) if x not in drop and not x.startswith("TRN-")]
@@ -91,9 +122,13 @@ def shot(beats, sid, component, props, transitionIn, drop=(), extra=(), **kw):
     if d.get("themeId") and d["themeId"] not in assets:
         assets.append(d["themeId"])
     if "ground" in d:
-        gid = {"blur": "LOK-028", "paper": "LOK-027", "inset": "LOK-029"}.get(d["ground"]["kind"], "VIS-078")
-        if gid not in assets:
-            assets.append(gid)
+        g_ = d["ground"]
+        gid = {"blur": "LOK-028", "paper": "LOK-027", "inset": "LOK-029", "collage": "VIS-050", "map": "MAP-011"}.get(g_["kind"], "VIS-078")
+        for x in [gid, g_.get("srcId"), (g_.get("source") or {}).get("srcId")] + [it["srcId"] for it in g_.get("items", [])] + (["TEX-009"] if isinstance(g_.get("tex"), dict) else []):
+            if x and x not in assets:
+                assets.append(x)
+    if isinstance(d["props"], dict) and isinstance(d["props"].get("underlay"), dict) and d["props"]["underlay"]["srcId"] not in assets:
+        assets.append(d["props"]["underlay"]["srcId"])
     if "fx" in d and "VIS-073" not in assets:
         assets.append("VIS-073")
     shots.append(d)
@@ -161,6 +196,7 @@ def quote(d, words, at, x, y, src, size=56, until=None, step=0.12, src_xy=None):
          "size": size}
     if until is not None:
         q["untilSec"] = round(until - s, 2)
+        q["source"]["untilSec"] = round(until - s, 2)  # the source chip leaves with its quote (Director v2 NOTE 3, Designer v2 M2)
     ov(d).setdefault("quotes", []).append(q)
     need(d, "TXT-025")
 
@@ -178,73 +214,117 @@ def END(d, k=0.45):
 
 TOP_LEFT = (120, 130)
 NAME_Y = (830, 888, 946)
+# plan v2 §7.1
+HOOPER = {"srcId": "SRC-076", "file": SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", "size": [2338, 3050], "at": [620, 540], "w": 620}
+HOOPER_SHEET = SRC + "eye_diagram_hooper1803_fullsheet_key_wellcome.jpg"  # [5704, 6926]
+DALTON42 = {"srcId": "SRC-077", "file": SRC + "dalton_stephenson1842_litphil_wellcome.jpg", "size": [1250, 1950], "at": [620, 540], "w": 500}
+LAB = "TODAY · NOT THE 1995 LAB"
+KEEP = ["LOK-010", "MOT-013"]
+LAB_MICRO = SRC + "lab_microscope_sampletubes_mixkit4733.mp4"  # SRC-083, 1280 x 720, 20.5 s
+LAB_DROPS = SRC + "lab_drops_tube_mixkit17456.mp4"  # SRC-085, 1280 x 720, 11.6 s
+LAB_TUBES = SRC + "lab_tubes_dropper_mixkit17497.mp4"  # SRC-084, 1280 x 720, 15.7 s
+LAB_PIPETTE = SRC + "lab_multichannel_pipette_cdc_unsplash.jpg"  # SRC-081, 2560 x 1707
+LAB_ROBOT = SRC + "lab_pipetting_robot_nci_unsplash.jpg"  # SRC-082, 2560 x 1707
+TWEEZERS = SRC + "lab_tweezers_petri_nci_unsplash.jpg"  # SRC-080, 2560 x 1668
 
-# ================================================================ A · SPECK (0.00-9.62): the hook, a speck, a team, a year
-a = shot(B(1, 2, 3, 4), "A_speck", "EngravingPlate", lambda r: {
-    "scene": "speck", "view": "speck", "startSec": -2, "inkOnly": True,
-    "washes": {"tweezers": {"inSec": r(2.32)}, "slide": {"inSec": r(2.5)}, "slideLabel": {"inSec": r(2.7)}, "speck": {"inSec": r(7.12)}},
-    "speck": {"lens": {"atSec": r(7.12), "at": [700, 380], "r": 150}}},
-    "cut", focus=[640, 470], fx={"dust": {"count": 18, "opacity": 0.22, "color": "#7A4526"}})
+# ================================================================ A · LAB (0.00-9.62): today's lab tells 1995 (Forest; plan v2 A)
+ALL = lambda *n: tuple(ids(B(*n)))  # plan v2 §7.1: a rebuilt shot drops the sheet IDs and lists what is on screen
+a = shot(B(1, 2, 3, 4), "A_lab", "FootageMontage", {"frame": "full", "startSec": -1, "clips": [
+    {"srcId": "SRC-083", "file": LAB_MICRO, "kind": "video", "size": [1280, 720], "atSec": 0, "clipStartSec": 0, "label": LAB},
+    {"srcId": "SRC-085", "file": LAB_DROPS, "kind": "video", "size": [1280, 720], "atSec": 2.90, "clipStartSec": 1, "label": LAB},
+    {"srcId": "SRC-081", "file": LAB_PIPETTE, "kind": "image", "size": [2560, 1707], "atSec": 5.26, "focus": [0.6, 0.5], "label": LAB},
+    {"srcId": "SRC-080", "file": TWEEZERS, "kind": "image", "size": [2560, 1668], "atSec": 7.48, "focus": [0.35, 0.5], "label": LAB}]},
+    "cut", drop=ALL(1, 2, 3, 4), themeId=FOREST, extra=KEEP + ["VIS-052", "SRC-083", "SRC-085", "SRC-081", "SRC-080"])
 a["transitionIn"] = "cut"
 dateline(a, [("1995", 0.0), ("LONDON · CAMBRIDGE", 2.32)])
-honesty(a, "ILLUSTRATION")
+ov(a)["tag"]["sep"] = " · "  # even spacing: 1995 · LONDON · CAMBRIDGE (Designer v2 M3)
 labels(a, ("DAVID HUNT", 4.30, 1800, NAME_Y[0], {"align": "right", "size": 26, "settle": True}),
        ("JOHN MOLLON", 5.26, 1800, NAME_Y[1], {"align": "right", "size": 26, "settle": True}),
        ("PUBLISHED 1995", 6.26, 1800, NAME_Y[2], {"align": "right", "size": 26}))
-cue("SFX-017", 0.05, -24.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
+chips(a, 64, [("a speck of dried tissue", 7.48, 120, 176, {})])  # y 130 -> 160 -> 176 (Designer v3: the tilted chip came within ~11 px of the dateline)  # y 130 -> 160: clear of the dateline by >= 16 px (Designer v2 M3)
 for t_ in (2.32, 4.30, 5.26, 6.26):
     cue("SFX-026", t_, -25.0)
+PEN(a, "ring", [910, 520], 8.30, r=240, ry=125)  # Designer v3: the red-pen loop on the specks (beat 4's one mark)
 
 # ================================================================ B · SCALE (9.62-17.56): a millimetre made visible (Forest)
 b = shot(B(5, 6, 7), "B_scale", "ScaleCompare", lambda r: {
-    "layout": "beside", "pxPerMm": 130, "head": True,
-    "ladder": [{"name": "A GRAIN OF RICE", "sizeUm": 6500, "widthUm": 2200, "shape": "grain", "at": [1330, 500], "atSec": r(12.76)},
-               {"name": "THE SPECK", "sizeUm": 1000, "shape": "speck", "at": [600, 470], "atSec": -1}],
-    "names": False, "ruler": {"y": 700, "x0": 300, "mm": 10},
+    "layout": "beside", "pxPerMm": 90, "head": True,
+    "ladder": [{"name": "A GRAIN OF RICE", "sizeUm": 6500, "widthUm": 2200, "shape": "grain", "at": [1350, 500], "atSec": r(12.76),
+                "photo": {"srcId": "SRC-086", "file": SRC + "rice_white_closeup_alchapar_unsplash.jpg", "crop": [780, 980, 420, 280], "lenPx": 235, "rot": -1.5, "tag": "RICE · PHOTO TODAY"}},  # Designer v3: the real grain, its length (235 px in the photo) set to 6.5 mm on the ruler; no drawn pill
+               {"name": "THE SPECK", "sizeUm": 1000, "shape": "speck", "at": [470, 560], "atSec": -1}],
+    "names": False, "ruler": {"y": 900, "x0": 220, "mm": 18},
     "subjectColor": PIG["amber"], "subjectTo": {"color": PIG["rose"], "atSec": r(15.50)},
-    "tag": "TO SCALE · ILLUSTRATION"},
-    "match", focus=[640, 470], themeId=FOREST)
-chips(b, 56, [("no bigger than about a millimetre", 11.20, 150, 150, {})])
-chips(b, 64, [("a grain of rice", 12.76, 1060, 230, {})])
-chips(b, 56, [("part of a man's eye", 15.50, 240, 570, {"accent": True})])
+    "tag": "SPECK DRAWN TO SCALE · ILLUSTRATION"},
+    "match", focus=[1074, 360], drop=ALL(5, 6, 7), themeId=FOREST, extra=KEEP + ["VIS-076", "SRC-086"],
+    ground=FOREST_CARD([960, 560]), groundInTheme=True)
+chips(b, 56, [("no bigger than about a millimetre", 11.20, 120, 130, {})], until=12.6)
+chips(b, 64, [("a grain of rice", 12.76, 120, 130, {})], until=15.3)
+chips(b, 56, [("part of a man's eye", 15.50, 120, 130, {"accent": True})])
 cue("SFX-020", 9.47, -22.0, file="public/sfx/kit/whoosh/low_whoosh_v1.wav")
 
-# ================================================================ C · MARGIN (17.56-31.85): 1844 to 1995, the guess about to fall, the screen
-c = shot(B(8, 9, 10, 11, 12, 13), "C_margin", "EngravingPlate", lambda r: {
-    "scene": "speck", "view": "wide",
-    "speck": {"dates": {"atSec": 0.5, "countSec": r(20.6), "lockSec": r(21.94)}},
-    "drainSec": r(26.64), "roundel": {"srcId": "SRC-017", "file": SRC + "rgb_pixels_mixkit258.mp4", "openSec": r(29.33)}},
-    "flood", transition={"color": PIG["rose"], "at": [640, 470], "r0": 60}, extra=["SRC-017"])
-chips(c, 72, [("kept dried, in air", 19.98, 120, 130, {})], until=23.66)
-labels(c, ("TODAY · A SCREEN, CLOSE UP", 29.60, 1150, 335, {"align": "right", "size": 24}))
-honesty(c, "ILLUSTRATION")
+# ================================================================ C1 · YEARS (17.56-23.36): 151 years kept dried (Forest)
+c1 = shot(B(8, 9), "C1_years", "YearCounter",
+          lambda r: {"from": 0, "to": 151, "unit": "YEARS", "countFromSec": r(20.86), "lockSec": r(21.94), "hitSec": r(21.94), "startSec": -1},
+          "flood", transition={"color": PIG["rose"], "at": [640, 560], "r0": 60}, drop=ALL(8, 9), themeId=FOREST, extra=KEEP + ["VIS-018"],
+          ground={"kind": "collage", "seed": 5, "dim": 0.36, "tex": "theme", "items": [{"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230]}, {"srcId": "SRC-077", "file": DALTON42["file"], "size": [1250, 1950]}, {"srcId": "SRC-067", "file": SRC + "henry1854_p198.jpg", "size": [1600, 2804]}]}, groundInTheme=True)
+labels(c1, ("1844 → 1995", 20.60, 960, 800, {"align": "center", "size": 30}))
+chips(c1, 64, [("kept dried, in air", 19.98, 120, 130, {})], until=23.3)
 cue("SFX-015", 21.94, -24.0)
 cue("SFX-005", 21.96, -22.0)
-cue("SFX-016", 26.90, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
-cue("SFX-026", 29.33, -25.0)
+
+# ================================================================ C2 · OLD GUESS (23.36-27.69): the lab, today (Forest)
+c2 = shot(B(10, 11), "C2_old_guess", "FootagePlate",
+          {"srcId": "SRC-083", "file": LAB_MICRO, "kind": "video", "size": [1280, 720], "clipStartSec": 8, "push": 0.02, "startSec": -1},
+          "slide", drop=ALL(10, 11), themeId=FOREST, extra=KEEP + ["VIS-016", "SRC-083", "TXT-020"])
+chips(c2, 72, [("a very old guess", 25.00, 120, 130, {"strikeSec": 26.64})])
+for pn in ov(c2)["chips"]:
+    pn["inkStrike"] = True
+honesty(c2, LAB)
+cue("SFX-024", 23.28, -21.0, file="public/sfx/kit/whoosh/air_swish_v1.wav")
+
+# ================================================================ C3 · SCREEN (27.69-31.85): the real sub-pixels (Forest; the act's one effect in)
+c3 = shot(B(12, 13), "C3_screen", "FootagePlate",
+          {"srcId": "SRC-087", "file": SRC + "screen_subpixels_maltsev_unsplash.jpg", "kind": "image", "size": [2560, 2560], "crop": [0, 560, 2560, 1440], "push": 0.03, "warmth": [0, 0], "startSec": -1},
+          "rgb", drop=ALL(12, 13), themeId=FOREST, extra=KEEP + ["VIS-016", "SRC-087"])
+honesty(c3, "TODAY · A SCREEN, CLOSE UP", at=29.97)
+cue("SFX-020", 27.62, -22.0, file="public/sfx/kit/whoosh/low_whoosh_v1.wav")
 
 # ================================================================ D · DALTON (31.85-43.33): the man, the old answer, the real one
 DALTON = {"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "at": [620, 540], "w": 540}
 d = shot(B(14, 15, 16, 17, 18), "D_dalton", "CutoutRig", lambda r: {
-    "finish": "paper", "lightFrom": "top-left",
+    "finish": "paper", "lightFrom": "top-left", "round": 18,  # B: the print at its own shape on a rounded card over its own blur
+   
     "objects": [dict(DALTON, atSec=-1, rest=-1.5, marks=[{"kind": "ring", "at": [470, 385], "r": 120, "atSec": r(37.14)}])]},
     "morph", drop=("VIS-004",), extra=["VIS-034"],
-    transition={"fromShape": [1350, 351, 340, 340, 170], "toShape": [620, 540, 560, 690, 6], "fill": False},
+    transition={"fromShape": [960, 540, 1920, 1080, 0], "toShape": [620, 540, 560, 690, 6], "fill": False},
     ground={"kind": "blur", "srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "focus": [0.5, 0.35], "blurPx": 34, "brightness": 0.5})
+STAMP(d, 1834, 372, 232)
 labels(d, ("JOHN DALTON · 1834", 32.89, 620, 916, {"align": "center", "size": 26, "settle": True}),
        ("“THE CHEMISTRY OF JOHN DALTON'S", 38.33, 1010, 300, {"size": 26, "lines": ["COLOR BLINDNESS” · SCIENCE · 1995"]}))
 chips(d, 72, [("a colour your screen", 40.53, 1010, 560, {}), ("can't show", word("show", 41.0), 1010, 670, {"accent": True})])
 
-# ================================================================ E · BLUE GUESS (43.33-49.98): Dalton's guess as a wash
+# ================================================================ E1 · THE REAL EYE (43.33-45.70): Hooper's 1803 plate, the fluid lit
 EYE_E = {"scene": "eye", "caption": False, "inkOnly": True}
-e = shot(B(19, 20, 21), "E_blue_guess", "EngravingPlate", lambda r: dict(EYE_E, washes={
-    "coats": {"inSec": 0.2, "outSec": r(48.00)},
-    "lens": {"inSec": 0.3},
+e1 = shot(B(19), "E1_real_eye", "PageStage",
+          lambda r: {"srcId": "SRC-076", "file": HOOPER["file"], "imgSize": [2338, 3050], "mode": "spotlight", "cols": [0, 2338], "width": 900,
+                     "frames": [{"atSec": 0, "y": 1600}], "spot": {"box": [430, 1000, 1480, 1400], "atSec": r(45.22)},
+                     "source": "A DIAGRAM OF THE HUMAN EYE · 1803", "sourceAt": "low-right"},
+          "slide", ground={"kind": "paper", "tone": "dark", "stock": "kraft", "tex": {"file": TEX + "Texturelabs_Paper_367M.jpg", "strength": 0.22}, "light": {"at": [960, 500], "size": 950, "strength": 0.22}, "grain": 0.05, "source": {"srcId": "SRC-003", "file": P43, "size": [1920, 2813], "focus": [0.5, 0.42], "zoom": 1.15, "opacity": 0.16}},  # Designer v3: kraft, not rose
+          drop=ALL(19), extra=KEEP + ["VIS-072", "SRC-076"])
+labels(e1, ("DALTON'S GUESS", 44.25, 120, 140, {"size": 40}))
+honesty(e1, "COLOURS AS PRINTED · 1803")
+cue("SFX-024", 43.25, -21.0, file="public/sfx/kit/whoosh/air_swish_v2.wav")
+cue("SFX-026", 45.22, -25.0)
+
+# ================================================================ E2 · BLUE GUESS (45.70-49.98): the one blue-fluid simulation
+e2 = shot(B(20, 21), "E2_blue_guess", "EngravingPlate", lambda r: dict(EYE_E, startSec=-1,
+    underlay={"srcId": "SRC-003", "file": P43, "size": [1920, 2813], "focus": [0.5, 0.42], "zoom": 1.15, "opacity": 0.10}, paper={**PLATE_PAPER, **PLATE_LIGHT([990, 520])}, washes={
+    "coats": {"inSec": -1, "outSec": r(48.00)},
+    "lens": {"inSec": -1},
     "vitreous": {"inSec": r(46.94), "color": "prussian", "opacity": 0.8}}),
-    "ink", transition={"at": [600, 400], "tint": PIG["prussian"]}, fx={"dolly": {"to": 1.03, "x": 1000, "y": 520}})
-labels(e, ("DALTON'S GUESS", 44.25, 120, 140, {"size": 40}))
-honesty(e, "ILLUSTRATION · SIMPLIFIED")
-cue("SFX-017", 43.40, -24.0, file="public/sfx/kit/tactile/marker_stroke.wav")
+    "match", focus=[990, 550], fx={"dolly": {"to": 1.03, "x": 1000, "y": 520}})
+labels(e2, ("DALTON'S GUESS", 45.25, 120, 140, {"size": 40}))
+honesty(e2, "SIMULATED · ILLUSTRATION · SIMPLIFIED")
 cue("SFX-016", 46.94, -24.0, file="public/sfx/kit/tactile/pages_move.wav")
 
 # ================================================================ F · YOUNG'S PAGE (49.98-55.40): page 1 of 3, lifted
@@ -255,150 +335,185 @@ f = shot(B(22, 23), "F_young_page", "PageStage", lambda r: {
     "lift": {"box": [1040, 2509, 960, 236], "atSec": 0.3, "w": 1560, "at": [960, 470]},
     "highlights": [{"box": [1205, 2602, 263, 58], "atSec": r(52.28)}],
     "source": "YOUNG · 1807 · VOL. 2 · P. 315"},
-    "lens", transition={"durSec": 0.7, "blur": 14},
+    "draft", transition={"angle": 8, "dir": "right"},
     ground={"kind": "blur", "srcId": "SRC-068", "file": SRC + Y7 + ".jpg", "size": [2262, 3074], "focus": [0.7, 0.85], "blurPx": 30, "brightness": 1.0, "wash": 0.5})
 labels(f, ("THOMAS YOUNG", 50.90, 210, 720, {"size": 30, "settle": True}))
-cue("SFX-003", 49.98, -24.0, file="public/sfx/kit/mechanical/shutter_click.wav")
+cue("SFX-017", 49.50, -24.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
 cue("SFX-006", 50.40, -24.0)
 cue("SFX-026", 50.90, -25.0)
 
-# ================================================================ G · RETINA (55.40-65.65): what Young thought was missing
-g = shot(B(24, 25, 26, 27), "G_retina", "EngravingPlate", lambda r: dict(EYE_E, washes={
-    "lens": {"inSec": -1},
-    "vitreous": {"inSec": -2, "color": "prussian", "opacity": 0.8},
-    "retina": {"inSec": r(58.74), "color": "vermilion", "opacity": 0.95}}),
-    "draft", transition={"angle": 8, "dir": "right"})
-chips(g, 64, [("Thomas Young", word("young", 56.0), 120, 340, {})], until=word("retina") - 0.2)
-quote(g, "“…calculated to perceive red”", 61.16, 120, 150, "YOUNG · 1807", size=56)
-chips(g, 72, [("fair guess", 64.72, 120, 340, {"accent": True})])
-honesty(g, "YOUNG'S GUESS · ILLUSTRATION · SIMPLIFIED")
-cue("SFX-017", 54.90, -24.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
+# ================================================================ G · RETINA (55.40-65.65): the real plate, the back of the eye
+g = shot(B(24, 25, 26, 27), "G_retina", "CutoutRig",
+         lambda r: {"finish": "paper", "lightFrom": "top-left",
+                    "objects": [dict(HOOPER, atSec=-1, rest=-1, chip="A DIAGRAM OF THE HUMAN EYE · 1803",
+                                     )]},  # Designer v3: the bracket becomes a red-pen loop on the retina (overlay, below)
+         "slide", ground=OFFWHITE_CARD({"at": [560, 420], "size": 900, "strength": 0.2}), drop=ALL(24, 25, 26, 27), extra=KEEP + ["VIS-034", "SRC-076"])
+chips(g, 64, [("Thomas Young", 56.38, 1000, 160, {})], until=58.5)
+quote(g, "“…calculated to perceive red”", 61.16, 1000, 330, "YOUNG · 1807", size=50)  # x 1080 / 56 px overflowed the right edge (Gate 2 v2 still)
+chips(g, 72, [("fair guess", 64.72, 1000, 700, {"accent": True})])
+labels(g, ("YOUNG'S GUESS", 56.38, 1800, 84, {"align": "right", "size": 22}))
+CALLOUT(g, [622, 760], [1000, 760], "THE RETINA", 58.74)  # J: dot on the retina at the back of the plate (object px [1170, 2300]), leader to the word column
+STAMP(g, 1803, 332, 160)
+cue("SFX-024", 55.32, -21.0, file="public/sfx/kit/whoosh/air_swish_v3.wav")
 
 # ================================================================ H · PRISM (65.65-72.93): Dalton's own words, the red end dims
 FULL = [[400, 1], [700, 1]]
 DIM = [[400, 1], [570, 1], [610, 0.6], [650, 0.34], [700, 0.3]]
 h = shot(B(28, 29, 30), "H_prism", "SpectrumStrip", lambda r: {
     "engraved": {"prismAt": [300, 470], "dimSec": r(70.51), "dimTo": 0.33, "bracketSec": r(70.51) + 0.4}},
-    "prism", transition={"y": 540, "splitX": 760}, extra=["TEX-009"])
+    "prism", transition={"y": 540, "splitX": 760}, extra=["TEX-009"], ground=OFFWHITE_SHEET)  # Designer v3: Vox off-white with toner speckle under the data
 quote(h, "“little more than a shade, or defect of light”", 69.49, 160, 680, "DALTON · 1798 · P. 31", size=56, step=0.1)
 cue("SFX-024", 65.57, -21.0, file="public/sfx/kit/whoosh/air_swish_v1.wav")
 
-# ================================================================ I · BOOKS (72.93-75.67): most people went with it
-STUDY_BOOKS = {"label": YOUNG_LABEL, "front": True}  # Director/Designer: one full label (the front book), the rest period-plain with slips
-i_ = shot(B(31), "I_books", "EngravingPlate", lambda r: {
-    "scene": "study", "view": "shelf", "study": {"books": dict(STUDY_BOOKS, labelSec=r(73.23), slipSec=r(word("went", 74.0))), "props": True}},
-    "band", transition={"dir": "up", "tone": "paper"})
-honesty(i_, "ILLUSTRATION")
+# ================================================================ I · THE RECORD (72.93-75.67): most people since Young went with it (v4: SourceWall)
+i_ = shot(B(31), "I_record", "SourceWall", lambda r: {"startSec": -1, "items": [
+    {"srcId": "SRC-068", "imgSize": [2262, 3074], "crop": [1040, 2300, 1100, 700], "label": "YOUNG · 1807", "atSec": -1},
+    {"srcId": "SRC-006", "imgSize": [1400, 1823], "label": "YOUNG · 1802", "atSec": 0.9},
+    {"srcId": "SRC-029", "imgSize": [1920, 2934], "label": "DALTON · 1798", "atSec": 1.8}]},
+    "band", transition={"dir": "up", "tone": "paper"}, drop=ALL(31), extra=["VIS-026", "SRC-068", "SRC-006", "SRC-029"], ground=KRAFT_SHEET)  # Designer v3: period pages on kraft
+chips(i_, 56, [(YOUNG_LABEL, 73.23, 120, 130, {})])
 cue("SFX-024", 72.85, -21.0, file="public/sfx/kit/whoosh/air_swish_v2.wav")
 cue("SFX-026", 74.63, -25.0)
 
-# ================================================================ J · THE SPECK SPEAKS (75.67-99.28): the turn (Forest)
-J0 = BEAT["E02-A1-32"][0]
-HUNT = {"cite": "HUNT ET AL. · SCIENCE · 1995 · P. 985", "quote": "a LW but no MW opsin gene is present", "cover": "but no MW", "slip": "LATER",
-        "underline": "LW", "gloss": "LW = THE LONG-WAVE (“RED”) PIGMENT GENE"}
-j = shot(B(32, 33, 34, 35, 36, 37, 38, 39, 40), "J_speck_speaks", "EngravingPlate", lambda r: {
-    "scene": "speck", "view": "speck", "panTo": "margin", "panSec": r(78.85), "panDur": 2.4,
-    "speck": {"strandSec": r(79.6), "copiesSec": r(82.83), "copies": 6, "flapSec": r(86.67),
-              "card": dict(HUNT, typeSec=r(86.83), underlineSec=r(88.73), glowSec=r(90.85)),
-              "slots": {"riseSec": r(94.11), "label": "LW", "breatheSec": r(97.84)}}},
-    "pageturn", transition={"durSec": 0.8, "hinge": "left"}, themeId=FOREST, extra=["SRC-074", "SRC-070"])
-dateline(j, [("1995", 75.97)], until=78.6)
-chips(j, 64, [("the pigment genes", 80.61, 480, 110, {})], until=86.3)
-chips(j, 48, [("Thomas Young", word("young", 89.0), 480, 110, {})], until=90.5)
-labels(j, ("QUOTED FROM THE PAPER · PART COVERED", 86.83, 760, 900, {"size": 22, "untilSec": 93.9}),
-       ("QUOTED FROM THE PAPER · PART COVERED", 95.1, 200, 900, {"size": 22}))
-honesty(j, "ILLUSTRATION · SIMPLIFIED")
-cue("SFX-016", 75.67, -22.0, file="public/sfx/kit/tactile/page_turn.wav")
-cue("SFX-018", 82.83, -30.0, file="public/sfx/kit/mechanical/ticker_run.wav", dur=2.4)
-cue("SFX-016", 86.67, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
+# ================================================================ J1 · THE LAB READS IT (75.67-86.37): today's lab, the copies (Forest)
+j1 = shot(B(32, 33, 34, 35), "J1_lab", "FootageMontage", {"frame": "full", "startSec": -1, "clips": [
+    {"srcId": "SRC-080", "file": TWEEZERS, "kind": "image", "size": [2560, 1668], "atSec": 0, "focus": [0.35, 0.5], "label": LAB},
+    {"srcId": "SRC-084", "file": LAB_TUBES, "kind": "video", "size": [1280, 720], "atSec": 2.88, "clipStartSec": 0, "label": LAB},
+    {"srcId": "SRC-081", "file": LAB_PIPETTE, "kind": "image", "size": [2560, 1707], "atSec": 4.94, "label": LAB},
+    {"srcId": "SRC-082", "file": LAB_ROBOT, "kind": "image", "size": [2560, 1707], "atSec": 7.16, "label": LAB},
+    {"srcId": "SRC-083", "file": LAB_MICRO, "kind": "video", "size": [1280, 720], "atSec": 8.92, "clipStartSec": 14, "label": LAB}]},
+    "match", focus=[1400, 560], drop=ALL(32, 33, 34, 35), themeId=FOREST, extra=KEEP + ["VIS-052", "SRC-080", "SRC-084", "SRC-081", "SRC-082", "SRC-083"])
+dateline(j1, [("1995", 75.97)], until=78.5)
+chips(j1, 64, [("the pigment genes", 80.61, 120, 130, {})], until=82.6)
+chips(j1, 64, [("over and over", 82.83, 120, 130, {})], until=84.4)
+chips(j1, 64, [("enough to read", 84.87, 120, 130, {})], until=86.2)
+cue("SFX-018", 82.83, -30.0, file="public/sfx/kit/mechanical/ticker_run.wav", dur=1.6)
+
+# ================================================================ J2 · WHAT THE SPECK SAID (86.37-99.28): the running list (Forest)
+j2 = shot(B(36, 37, 38, 39, 40), "J2_what_we_know", "WhatWeKnow",
+          lambda r: {"title": "WHAT THE SPECK SAID", "side": "left", "startSec": -1, "newPerReturn": 3,
+                     "lines": [{"text": "They found the gene for one pigment,", "atSec": r(86.83)},
+                               {"text": "the one Young said was missing.", "atSec": r(88.73), "tickAtSec": r(90.85)},
+                               {"text": "The red one was there.", "atSec": r(91.79), "tickAtSec": r(92.59)}]},
+          "cut", drop=ALL(36, 37, 38, 39, 40), themeId=FOREST, extra=KEEP + ["VIS-054", "SRC-074", "SRC-070"],
+          groundInTheme=True)  # Designer v3: the Forest canvas (textured by ShotCanvas) keeps the paper/desk share under LOK-027's ~35%
+quote(j2, "“a LW … opsin gene is present”", 86.83, 920, 330, "HUNT ET AL. · SCIENCE · 1995 · P. 985", size=46, until=93.6)  # x 1060 / 52 px overflowed the right edge (Gate 2 v2 still): column moved to 920
+labels(j2, ("QUOTED FROM THE PAPER · WORDS LEFT OUT", 87.6, 920, 520, {"size": 22, "untilSec": 93.6}),
+       ("LW = THE LONG-WAVE (“RED”) PIGMENT GENE", 88.73, 920, 570, {"size": 24, "untilSec": 93.6}))
+chips(j2, 72, [("what was", 95.63, 920, 420, {}), ("missing?", 96.49, 920, 520, {"accent": True})])
 cue("SFX-027", 86.83, -26.0, file="public/sfx/kit/mechanical/typewriter_run_v1.wav", dur=1.4)
 cue("MUS-015", 88.35, -22.0, dur=2.5, fadeInSec=0.2)
 cue("SFX-025", 90.85, -18.0, file="public/sfx/kit/mechanical/sub_impact_v1.wav")
 
-# ================================================================ K · WRONG (99.28-104.78): Young's guess falls
-k = shot(B(41, 42), "K_wrong", "EngravingPlate", lambda r: {
-    "scene": "study", "view": "shelf", "study": {"books": dict(STUDY_BOOKS, slipSec=-5, strikeSec=r(100.36), toppleSec=r(103.02)), "props": True}},
-    "block", transition={"color": PIG["vermilion"], "side": "right"}, extra=["TXT-020"])
-honesty(k, "ILLUSTRATION")
+# ================================================================ K · WRONG (99.28-104.78): the same wall, the claim struck (v4: SourceWall callback)
+k = shot(B(41, 42), "K_wrong", "SourceWall", lambda r: {"startSec": -1, "items": [{"srcId": "SRC-006", "imgSize": [1400, 1823], "label": "YOUNG · 1802", "atSec": -1},
+              {"srcId": "SRC-029", "imgSize": [1920, 2934], "label": "DALTON · 1798", "atSec": -1},
+              {"srcId": "SRC-068", "imgSize": [2262, 3074], "crop": [1040, 2300, 1100, 700], "label": "YOUNG · 1807", "atSec": -1}]},
+    "block", transition={"color": PIG["vermilion"], "side": "right"}, drop=ALL(41, 42), extra=["VIS-026", "SRC-068", "SRC-006", "SRC-029", "TXT-020"], ground=KRAFT_SHEET)
+chips(k, 56, [(YOUNG_LABEL, 99.4, 120, 130, {"strikeSec": 100.36})])
+for pn in ov(k)["chips"]:
+    pn["inkStrike"] = True
+chips(k, 72, [("wrong", word("wrong", 103.0), 120, 240, {"accent": True})])
 cue("SFX-024", 99.20, -21.0, file="public/sfx/kit/whoosh/air_swish_v3.wav")
 cue("SFX-028", 103.55, -22.0, file="public/sfx/kit/pixabay/page_turn_book_v1.wav")
 
-# ================================================================ L · NEW PLATE (104.78-126.04): the hinge question, then the flower
-BLANK = {"kind": "art", "art": "engraving", "scene": "geranium", "builtSec": -1000, "plate": {"inscription": {"left": "1844", "right": "1995", "opacity": 0.4}}}  # the plate before a line is cut: laid paper and its plate mark
-l1 = shot(B(43, 44), "L1_question", "KineticLine", lambda r: {
-    "ink": True, "lines": [{"text": "How does it reach 1995?", "atSec": r(106.25), "untilSec": r(109.79) - 0.75}]},
-    "pageturn", transition={"durSec": 0.8, "hinge": "left"}, ground=BLANK, extra=["VIS-078"])
+# ================================================================ L1 · THE RAIL (104.78-109.79): how does it reach 1995? (v4: TimelineRail)
+l1 = shot(B(43, 44), "L1_rail", "TimelineRail", lambda r: {
+    "from": 1830, "to": 2000, "pxPerYear": 70, "labelTone": "chip", "yearLabels": [1844, 1995], "startSec": -1,  # Designer v3: yearLabels/startSec were inside the comment (never set); 60 -> 70 so the bigger portrait's tag clears the 1844 slip
+    # chip: the accent tag's type read pale on the saffron (still 107.79); 20 -> 60: at 20 px a year the 1834 portrait, its tag and the 1844 slip overlapped
+    "cams": [{"atSec": -1, "year": 1844}, {"atSec": r(word("1995", 108.0)) - 0.2, "year": 1995, "sec": 1.2}],  # 1.2 s: the pan lands inside the shot
+    "items": [{"year": 1834, "atSec": -1, "srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "label": "JOHN DALTON · 1834", "w": 380, "h": 500},  # Designer v3: fill the frame (was 230 x 290)
+              {"year": 1844, "atSec": r(word("piece", 106.0)), "text": "A PIECE OF A MAN'S EYE", "w": 300, "h": 220},
+              {"year": 1995, "atSec": r(word("1995", 108.0)), "text": "1995", "w": 300, "h": 220}]},
+    "pageturn", transition={"durSec": 0.8, "hinge": "left"}, drop=ALL(43, 44), extra=KEEP + ["VIS-055", "SRC-004"],
+    themeId=FOREST, ground=FOREST_CARD([960, 600]), groundInTheme=True)  # Designer v3: the rail is the act's 1995 question, so Forest (V calls it back), off the run of rose grounds
+chips(l1, 64, [("How does it reach 1995?", 106.25, 1120, 130, {"accent": True})])
 cue("SFX-016", 104.78, -22.0, file="public/sfx/kit/tactile/pages_move.wav")
+# ---- L2a · THE REAL FLOWER (109.79-116.71): a pink geranium, today (crop: the flower head on the left third)
+L2A_CROP = [600, 150, 2000, 1125]
+GER_HEAD = [720, 558]  # the flower head's centre on screen with L2A_CROP (photo px ~[1350, 731])
+l2a = shot(B(45, 46, 47), "L2a_real_flower", "FootagePlate",
+           {"srcId": "SRC-072", "file": SRC + "geranium_cockley_unsplash.jpg", "kind": "image", "size": [2600, 1733], "crop": L2A_CROP, "push": 0.03, "warmth": [0, 0], "startSec": -1},
+           "lens", transition={"durSec": 0.7, "blur": 14}, drop=ALL(45, 46, 47), extra=KEEP + ["VIS-016", "SRC-072"])
+honesty(l2a, "PHOTO TODAY")
+CALLOUT(l2a, [720, 470], [1060, 300], "A PINK GERANIUM", 112.15)  # J: on the flower head (photo), in place of the chip
+chips(l2a, 72, [("nothing rare", 113.27, 120, 130, {})], until=114.7)
+chips(l2a, 72, [("walked past this week", 114.89, 120, 130, {})], until=116.5)
+cue("SFX-026", 109.79, -25.0)
 
-l2 = shot(B(45, 46, 47, 48, 49, 50, 51), "L2_geranium", "EngravingPlate", lambda r: {
-    "scene": "geranium", "startSec": 0.31, "inkOnly": True,
-    "washes": {"petals": {"inSec": r(112.15)}, "centres": {"inSec": r(112.15) + 0.2}, "leaves": {"inSec": r(112.35)},
-               "zones": {"inSec": r(112.35) + 0.3}, "stems": {"inSec": r(112.35) + 0.1}, "buds": {"inSec": r(112.35) + 0.2}},
+# ---- L2b · BY DAY, BY CANDLE (116.71-126.04): the drawn flower, the reported colours
+l2b = shot(B(48, 49, 50, 51), "L2b_geranium", "EngravingPlate", lambda r: {
+    "scene": "geranium", "startSec": -1, "inkOnly": True,
+    "underlay": {"srcId": "SRC-029", "file": P30, "size": [1920, 2934], "focus": [0.5, 0.5], "zoom": 1.1, "opacity": 0.08, "inSec": r(123.76) - 0.3}, "paper": PLATE_PAPER,
+    "washes": {"petals": {"inSec": -1}, "centres": {"inSec": -1}, "leaves": {"inSec": -1},
+               "zones": {"inSec": -1}, "stems": {"inSec": -1}, "buds": {"inSec": -1}},
     "geranium": {"flapSec": r(117.01), "daySec": r(119.79) - 0.4, "dayColour": SKY, "candleSec": r(121.16), "candleColour": RED, "candlestick": [200, 840]}},  # dayHold left off: the opening IS the flower head, so a held sky-blue would show the flower blue by candlelight (Dalton 1798: red)
-    "cut", drop=("LOK-016",),
+    "flood", transition={"color": PIG["rose"], "at": GER_HEAD, "r0": 60}, drop=("LOK-016",),
     fx=lambda r: {"rays": {"x": 200, "y": 530, "angle": -30, "spread": 300, "opacity": 0.15, "color": "#FFD9A0", "atSec": r(121.16)}})
-chips(l2, 72, [("a pink geranium", 112.15, 1100, 200, {})], until=116.6)
-chips(l2, 64, [("to him, by day:", 119.40, 1200, 700, {}), ("almost sky-blue", 119.79, 1200, 800, {"color": SKY})], until=121.0)
-quote(l2, "“what I called red”", 123.76, 1200, 700, "DALTON · 1798", size=60)
-honesty(l2, "ILLUSTRATION")
-labels(l2, ("REPORTED COLOURS", 117.0, 1800, 130, {"align": "right", "size": 22}))
-cue("SFX-017", 110.09, -24.0, file="public/sfx/kit/tactile/marker_stroke.wav")
+chips(l2b, 64, [("to him, by day:", 119.40, 1200, 700, {}), ("almost sky-blue", 119.79, 1200, 800, {"color": SKY})], until=121.0)
+quote(l2b, "“what I called red”", 123.76, 1200, 700, "DALTON · 1798", size=60)
+honesty(l2b, "ILLUSTRATION")
+labels(l2b, ("REPORTED COLOURS", 117.0, 1800, 130, {"align": "right", "size": 22}))
 cue("SFX-016", 117.01, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
 
-# ================================================================ M · BENCH: THE GUESS (126.04-130.44): demonstration beat 1
-GER = {"srcId": "SRC-013", "file": SRC + "geranium_stang_flowerhead_cutout.png", "size": [1185, 769], "at": [700, 620], "w": 440}
-LEAF = {"srcId": "SRC-014", "file": SRC + "laurel_runicearth_leaf_cutout.png", "size": [800, 700], "at": [1180, 640], "w": 330}
-BENCH_LABEL = [(180, 800), (180, 900)]  # Director/Designer: labels on the bench front, never on the wall's pictures
-BLUE = [0.22, 0.42, 0.95]  # a blue filter's transmission (approximate: tagged SIMULATED)
-STUDY_GROUND = lambda r, drain=None: {"kind": "art", "art": "engraving", "scene": "study", "soften": 0.3,
-                                      "plate": {"view": "wide", **({"washes": {"framedVitreous": {"outSec": drain}}} if drain is not None else {})}}
-m = shot(B(52, 53), "M_bench_guess", "LabBench", lambda r: {
-    "style": "engraving", "wall": "ground", "tag": "RE-STAGED · SIMULATED", "tagAtSec": 0.6,
-    "objects": [dict(GER, atSec=-1, rest=-3), dict(LEAF, atSec=-1, rest=4)],
-    "glasses": [{"at": [700, 650], "rx": 150, "tint": BLUE, "fluid": 0.6, "inSec": r(127.10), "from": "left",
-                 "label": {"text": "DALTON'S GUESS: A BLUE FLUID", "atSec": r(127.32), "at": BENCH_LABEL[0]}}]},
-    "match", focus=[700, 640], ground=lambda r: STUDY_GROUND(r), extra=["TEX-005"],
-    fx={"rack": {"atSec": 0, "from": 7, "to": 0, "sec": 0.8}})
-cue("SFX-028", 128.00, -22.0, file="public/sfx/kit/pixabay/glass_clink.wav")
+# ================================================================ M · THE GUESS, TO BE TESTED (126.04-130.44): his page, Henry's line (v4: ObjectEntrance)
+M_PAGE_LAND = 126.04 + 0.2 + 0.8  # p. 43 set down as the shot opens (on the match)
+M_LAND = 129.12 + 0.6  # Henry's line lands on "wanted" (129.72)
+m = shot(B(52, 53), "M_guess_tested", "ObjectEntrance", lambda r: {"startSec": -1, "objects": [
+    {"srcId": "SRC-003", "file": P43, "size": [1920, 2813], "at": [600, 700], "w": 900, "rot": -2, "atSec": r(126.24),  # Designer v3: his own page is the hero, sharp, not a 0.16 underlay
+     "enter": {"kind": "setDown", "from": "left", "sec": 0.8}, "shape": "flat", "edge": 10, "label": {"text": "DALTON · 1798 · P. 43"}},
+    {"srcId": "SRC-007", "file": WISH, "size": [1850, 170], "at": [1120, 930], "w": 1400, "rot": -1.5, "atSec": r(129.12),  # lands on "wanted", 0.7 s on screen
+     "enter": {"kind": "setDown", "from": "bottom", "sec": 0.6}, "shape": "flat", "label": {"text": "HENRY · 1854 · P. 25"}}]},
+    "match", focus=[700, 640],
+    ground=DESK({"at": [620, 520], "size": 1000, "strength": 0.3}),  # Designer v3: a dark desk under a pool of light  # the page is the object now: no pale p. 43 under it; a deeper edge than E1/G/P1
+    drop=ALL(52, 53), extra=["VIS-058", "SRC-007", "SRC-003"])
+chips(m, 72, [("Dalton's guess:", word("blue", 126.04), 1150, 380, {}), ("a blue fluid", word("fluid", 126.04), 1150, 490, {"accent": True})])
+LIT(m, [258, 572], [404, 598], 127.40, dim=[150, 240, 900, 840])  # F: the page dims, one phrase lit: "fication of blue" on his own p. 43
+ov(m)["stickers"] = [{"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "crop": DALTON_FACE, "at": [1240, 190], "w": 150, "atSec": round(126.34 - m["start"], 2),
+                      "badge": True, "edge": 0, "tag": {"text": "JOHN DALTON · 1834", "dy": 18}}]  # G: the portrait badge on "Dalton"
+need(m, "SRC-004", "VIS-060")
+cue("SFX-016", M_PAGE_LAND - 0.1, -24.0, file="public/sfx/kit/tactile/paper_move.wav")  # p. 43 lands
+cue("SFX-016", M_LAND - 0.1, -24.0, file="public/sfx/kit/tactile/paper_move.wav")  # the landing's sound (gate2-qa window -0.35/+0.15 s)
 
-# ================================================================ N · THE REQUEST (130.44-135.04)
-n = shot(B(54, 55), "N_request", "CutoutRig", lambda r: {
-    "finish": "paper", "lightFrom": "top-left",
-    "objects": [dict(DALTON, atSec=-1, rest=-1.5, marks=[{"kind": "ring", "at": [470, 385], "r": 120, "atSec": r(word("eyes", 132.0))}])]},
-    "iris", drop=("VIS-004",), extra=["VIS-034"],
-    ground={"kind": "blur", "srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "focus": [0.5, 0.35], "blurPx": 34, "brightness": 0.5})
-labels(n, ("JOHN DALTON · 1834", 130.6, 620, 916, {"align": "center", "size": 26}))
-dateline(n, [("MANCHESTER · 1844", 133.54)])
-chips(n, 64, [("examined, after he died", word("examined", 132.5), 1010, 560, {})])
+# ================================================================ N · THE REQUEST, AND RANSOME (130.44-139.86): the 1842 engraving over N and O's beats (v4)
+n = shot(B(54, 55, 56, 57), "N_request", "CutoutRig", lambda r: {
+    "finish": "paper", "lightFrom": "top-left", "round": 18,  # B
+   
+    "objects": [dict(DALTON42, atSec=-1, rest=-1.5, marks=[{"kind": "ring", "at": [490, 585], "r": 110, "atSec": r(132.18)}])]},
+    "iris", drop=("VIS-004", "SRC-004", "VIS-077", "VIS-078", "TEX-005"), extra=["VIS-034", "SRC-077"],
+    ground={"kind": "blur", "srcId": "SRC-077", "file": DALTON42["file"], "size": [1250, 1950], "focus": [0.45, 0.3], "blurPx": 34, "brightness": 0.5})
+labels(n, ("JOHN DALTON · ENGRAVED 1842", 130.6, 1010, 420, {"size": 26}))
+STAMP(n, 1842, 392, 175)
+labels(n, ("MANCHESTER · 1844", 133.54, 392, 885, {"size": 24}))  # A: the place pill, bottom-left inside the print (was the corner dateline)
+chips(n, 64, [("examined, after he died", 132.72, 1010, 560, {})], until=136.0)
+chips(n, 64, [("his doctor,", 136.26, 1010, 560, {}), ("Joseph Ransome", 137.34, 1010, 660, {"accent": True})])
 cue("SFX-026", 133.54, -25.0)
 
-# ================================================================ O · RANSOME (135.04-139.86): his doctor; the empty bench in his study
-o = shot(B(56, 57), "O_ransome", "LabBench", lambda r: {
-    "style": "engraving", "wall": "ground", "tag": "ILLUSTRATION", "tagAtSec": 0.5, "objects": [],
-    "props": [{"kind": "watchglass", "at": [560, 700], "w": 220}, {"kind": "watchglass", "at": [830, 730], "w": 170},
-              {"kind": "scalpel", "at": [1090, 700], "w": 260, "rot": -8}, {"kind": "casebook", "at": [1360, 690], "w": 230, "rot": 4}]},
-    "band", transition={"dir": "down", "tone": "dark"}, extra=["TEX-005"],
-    ground={"kind": "art", "art": "engraving", "scene": "study", "plate": {"view": "wide"}})
-dateline(o, [("MANCHESTER · 1844", 135.04)])
-chips(o, 64, [("his doctor,", word("doctor", 135.5), 1180, 800, {}), ("Joseph Ransome", 137.10, 1180, 890, {"accent": True})])
-cue("SFX-024", 134.96, -21.0, file="public/sfx/kit/whoosh/air_swish_v1.wav")
-
-# ================================================================ P · WATCH-GLASS (139.86-150.38): the hero object, then what it is
-CLEAR_GLASS = {"glass": {"color": "cyanWhite", "opacity": 0.6}}  # a clear glass's faint tint (never blue: it must not read as the blue fluid)
+# ================================================================ P1 · THE FLUIDS (139.86-144.08): G's plate again, the humours ringed
 WATCH = {"srcId": "SRC-075", "file": SRC + "pocketwatch_roskell1820_met199408_cutout.png", "size": [1007, 1371]}
-p = shot(B(58, 59, 60, 61), "P_watch_glass", "ObjectEntrance", lambda r: {
-    "objects": [dict(WATCH, at=[1610, 540], w=340, rot=4, atSec=r(144.18), enter={"kind": "slide", "from": "right", "sec": 0.9},
-                     action={"kind": "glint", "atSec": r(148.88)}, label={"text": "A POCKET WATCH · 1820–21", "atSec": r(145.4)}, shape="solid")]},
-    "match", focus=[960, 560], drop=("VIS-034",), extra=["SRC-075", "MOT-015"],
-    ground=lambda r: {"kind": "art", "art": "engraving", "scene": "glass", "plate": {"view": "plate", "panTo": "left", "panSec": r(144.18), "panDur": 0.9, "washes": CLEAR_GLASS}})
-chips(p, 72, [("Joseph Ransome", word("ransom", 140.0), 120, 150, {}), ("Dalton's doctor", word("ransom", 140.0) + 0.35, 120, 250, {})], until=141.3)
-chips(p, 80, [("one eye", 141.44, 120, 150, {}), ("watch-glasses", word("watch", 142.0), 560, 150, {"accent": True})], until=144.0)
-chips(p, 72, [("small", 145.16, 120, 860, {}), ("shallow", word("shallow", 145.0), 380, 860, {}), ("curved", word("curved", 145.0), 720, 860, {})])
-honesty(p, "ILLUSTRATION")
-chips(p, 56, [("the glass over its face", 148.88, 1000, 180, {})])
-ov(p)["marks"] = [{"kind": "ring", "atSec": round(148.88 - p["start"], 2), "at": [1624, 592], "r": 140},
-                  {"kind": "leader", "atSec": round(149.2 - p["start"], 2), "at": [1482, 592], "to": [905, 560]}]
-cue("SFX-026", round(144.18 + 0.9, 2), -24.0)
+p1 = shot(B(58, 59), "P1_fluids", "CutoutRig",
+          lambda r: {"finish": "paper", "lightFrom": "top-left",
+                     "objects": [dict(HOOPER, atSec=-1, rest=-1, chip="A DIAGRAM OF THE HUMAN EYE · 1803",
+                                      )]},
+          "slide", ground=OFFWHITE_CARD({"at": [600, 460], "size": 950, "strength": 0.2}, source={"srcId": "SRC-076", "file": HOOPER_SHEET, "size": [5704, 6926], "focus": [0.5, 0.4], "zoom": 1.3, "opacity": 0.14}),  # Designer v3: off-white, the plate's own sheet pale
+          drop=ALL(58, 59), extra=KEEP + ["VIS-034", "SRC-076"])
+chips(p1, 64, [("the fluids of one eye", 140.94, 1080, 300, {}), ("watch-glasses", 142.24, 1080, 420, {"accent": True})])
+honesty(p1, "COLOURS AS PRINTED · 1803")
+STAMP(p1, 1803, 332, 160)
+PEN(p1, "ring", [638, 586], 140.94, r=190, ry=175)  # the humours (object px [1237, 1700]), red pen
+cue("SFX-024", 139.78, -21.0, file="public/sfx/kit/whoosh/air_swish_v2.wav")
+
+# ================================================================ P2 · WHAT A WATCH-GLASS IS (144.08-150.38): the real glasses, the real watch
+p2 = shot(B(60, 61), "P2_watch_glass", "FootagePlate",
+          {"srcId": "SRC-079", "file": SRC + "watchglass_lab_nested_navpreet_ccbysa.jpg", "kind": "image", "size": [1084, 1123], "crop": [0, 260, 1084, 610], "push": 0.02, "warmth": [0, 0], "startSec": -1},
+          "match", focus=[620, 585], drop=ALL(60, 61), extra=KEEP + ["VIS-016", "SRC-079", "SRC-075", "VIS-060", "VIS-061", "MOT-015"])  # the Sticker layer also reads VIS-060
+ov(p2)["stickers"] = [{"srcId": "SRC-075", "file": WATCH["file"], "size": [1007, 1371], "at": [1480, 560], "w": 470, "atSec": round(147.72 - p2["start"], 2),
+                       "tilt": 4, "edge": 0, "object": True, "tag": {"text": "A POCKET WATCH · 1820–21"}}]
+CALLOUT(p2, [1440, 560], [1640, 330], "THE GLASS", 148.88)  # J: on the watch's glass
+chips(p2, 72, [("small", 145.16, 120, 880, {}), ("shallow", 145.62, 380, 880, {}), ("curved", 146.10, 720, 880, {})])
+chips(p2, 56, [("the glass over its face", 148.88, 1000, 150, {})])
+honesty(p2, "A WATCH-GLASS · TODAY")
+cue("SFX-026", 148.0, -24.0)
 cue("SFX-028", 148.95, -26.0, file="public/sfx/kit/pixabay/glass_clink_wine.wav")
 
 # ================================================================ Q · PELLUCID (150.38-154.79): page 2 of 3, the one lit line
@@ -412,77 +527,110 @@ Q = shot(B(62, 63), "Q_pellucid", "PageStage", lambda r: {
     "slide")
 cue("SFX-024", 150.30, -21.0, file="public/sfx/kit/whoosh/air_swish_v2.wav")
 cue("SFX-006", 150.95, -24.0)
+STAMP(Q, 1854, 236, 110)
 
-# ================================================================ R · BENCH: CLEAR (154.79-160.59): demonstration beat 2
-R_ = shot(B(64, 65), "R_bench_clear", "LabBench", lambda r: {
-    "style": "engraving", "wall": "ground", "tag": "RE-STAGED · SIMULATED", "tagAtSec": -1,
-    "objects": [dict(GER, atSec=-1, rest=-3), dict(LEAF, atSec=-1, rest=4)],
-    "glasses": [{"at": [300, 680], "rx": 130, "tint": BLUE, "fluid": 0.6, "inSec": -2, "outSec": r(159.6), "to": "left",
-                 "label": {"text": "DALTON'S GUESS: A BLUE FLUID", "atSec": -1, "strikeSec": r(158.73), "inkStrike": True, "at": BENCH_LABEL[0]}},
-                {"at": [700, 650], "rx": 150, "inSec": r(155.83), "from": "right",
-                 "label": {"text": "RANSOME, 1844: FLUIDS CLEAR", "atSec": r(156.3), "at": BENCH_LABEL[1]}}]},
-    "draft", transition={"angle": 8, "dir": "right"}, ground=lambda r: STUDY_GROUND(r, drain=r(158.73)), extra=["TEX-005"])
-cue("SFX-028", 156.60, -22.0, file="public/sfx/kit/pixabay/glass_clink.wav")
-cue("SFX-026", 158.73, -26.0)
+# ================================================================ R1 · CLEAR (154.79-157.83): the real watch-glass, framed, on Ransome's page (v4)
+R1 = shot(B(64), "R1_clear", "ObjectEntrance", lambda r: {"startSec": -1, "objects": [
+    {"srcId": "SRC-079", "file": WG_PHOTO, "size": [1084, 1123], "at": [560, 560], "w": 740, "rot": -2, "atSec": r(155.83),
+     "enter": {"kind": "setDown", "from": "right"}, "shape": "flat", "edge": 10, "label": {"text": "A WATCH-GLASS · TODAY"}}]},
+    "draft", transition={"angle": 8, "dir": "right"},
+    ground=DESK({"at": [600, 540], "size": 900, "strength": 0.3}, source={"srcId": "SRC-067", "file": P202, "size": [1600, 2804], "crop": [0, 520, 1600, 2284], "focus": [0.5, 0.5], "zoom": 1.1, "opacity": 0.16}),  # Designer v3: the 1844 account on a dark desk
+    drop=ALL(64), extra=["VIS-058", "SRC-079", "SRC-067", "TXT-020"])
+chips(R1, 56, [("Dalton's guess: a blue fluid", 154.9, 1060, 300, {"strikeSec": 156.3}), ("Ransome, 1844: fluids clear", 156.3, 1060, 420, {"accent": True})])
+for pn in ov(R1)["chips"]:
+    pn["inkStrike"] = True
+cue("SFX-028", 156.60, -22.0, file="public/sfx/kit/pixabay/glass_clink.wav")  # the landing (156.73) within -0.35 s
 
-# ================================================================ S · FLAP 3 (160.59-170.78): he kept them; the fragments
+# ================================================================ R2 · THERE GOES THE GUESS (157.83-160.59): the blue drains from the drawn eye
+r2 = shot(B(65), "R2_drain", "EngravingPlate",
+          lambda r: {"scene": "eye", "caption": False, "startSec": -1,
+                     "underlay": {"srcId": "SRC-003", "file": P43, "size": [1920, 2813], "focus": [0.5, 0.42], "zoom": 1.15, "opacity": 0.10, "outSec": r(158.73)}, "paper": {**PLATE_PAPER, **PLATE_LIGHT([940, 520])},
+                     "washes": {"vitreous": {"inSec": -2, "color": "prussian", "opacity": 0.8, "outSec": r(158.73)}, "aqueous": {"off": True}, "cornea": {"off": True}}},
+          "dive", transition={"focus": [940, 330], "r0": 30}, focus=[940, 330], extra=["TEX-005", "TXT-020"])
+chips(r2, 72, [("Dalton's guess", 157.9, 120, 130, {"strikeSec": 158.73})])
+for pn in ov(r2)["chips"]:
+    pn["inkStrike"] = True
+labels(r2, ("SIMULATED · ILLUSTRATION", 157.9, 1800, 84, {"align": "right", "size": 22}))  # one tag for the whole shot; S changes it on the cut (Director v2 NOTE 6)
+cue("SFX-016", 158.73, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
+
+# ================================================================ S · FLAP 3 (160.59-170.78): he kept them; the fragments (opens in R2's end state)
 s_ = shot(B(66, 67, 68, 69), "S_flap", "EngravingPlate", lambda r: {
-    "scene": "eye", "caption": False, "washes": {"vitreous": {"off": True}, "aqueous": {"off": True}, "cornea": {"off": True}}, "eye": {"flapSec": r(163.71)}},
-    "match", focus=[980, 545], extra=["MOT-016"], fx={"dust": {"count": 14, "opacity": 0.2, "color": "#7A4526"}})
-chips(s_, 72, [("Ransome", word("ransom", 161.0), 120, 130, {})], until=163.5)
+    "scene": "eye", "caption": False, "washes": {"vitreous": {"off": True}, "aqueous": {"off": True}, "cornea": {"off": True}}, "eye": {"flapSec": r(163.71)},
+    "underlay": {"srcId": "SRC-067", "file": P202, "size": [1600, 2804], "crop": [0, 520, 1600, 2284], "focus": [0.5, 0.5], "zoom": 1.1, "opacity": 0.10, "inSec": r(161.97)}, "paper": {**PLATE_PAPER, **PLATE_LIGHT([940, 520])}},
+    "cut", extra=["MOT-016"], fx={"dust": {"count": 14, "opacity": 0.2, "color": "#7A4526"}})
+chips(s_, 72, [("Ransome", 161.97, 120, 130, {})], until=163.5)
 chips(s_, 72, [("kept dried, in air", 165.71, 120, 130, {}), ("not in any fluid", 167.21, 120, 230, {"accent": True})], until=168.9)
 labels(s_, ("THE FRAGMENTS", 169.02, 1150, 545, {"size": 30}))
 honesty(s_, "ILLUSTRATION · DRAWN")
 cue("SFX-016", 163.71, -24.0, file="public/sfx/kit/tactile/paper_move.wav")
 
-# ================================================================ T · TWO GUESSES (170.78-181.25)
-t1 = shot(B(70), "T1_speck", "EngravingPlate", lambda r: {"scene": "speck", "view": "speck", "startSec": -2, "speck": {"lens": {"atSec": -2, "at": [700, 380], "r": 150}}},
-          "dive", transition={"focus": [980, 545], "r0": 30}, focus=[980, 545])
+# ================================================================ T1 · THE SPECK (170.78-174.02): the tweezers again (A's and J1's framing; Forest)
+t1 = shot(B(70), "T1_speck", "FootagePlate",
+          {"srcId": "SRC-080", "file": TWEEZERS, "kind": "image", "size": [2560, 1668], "crop": [0, 114, 2560, 1440], "push": 0.02, "startSec": -1},
+          "match", focus=[900, 580], drop=ALL(70), themeId=FOREST, extra=KEEP + ["VIS-016", "SRC-080"])
 chips(t1, 64, [("the speck", 172.22, 150, 780, {})])
-ov(t1)["marks"] = [{"kind": "leader", "atSec": round(172.4 - t1["start"], 2), "at": [330, 780], "to": [585, 470]}]
-honesty(t1, "ILLUSTRATION")
-cue("SFX-020", 170.70, -22.0, file="public/sfx/kit/whoosh/low_whoosh_v2.wav")
+PEN(t1, "ring", [800, 480], 172.50, r=230, ry=130)  # Designer v3: the red-pen loop on the specks, A's callback
+honesty(t1, LAB)
 
+# ================================================================ T2 · TWO GUESSES (174.02-181.25): 1844 drawn beside today's lab (Forest)
 t2 = shot(B(71, 72, 73), "T2_two_guesses", "SplitComparisonCard", lambda r: {
-    "panels": [{"srcId": "VIS-078", "kind": "image", "size": [1920, 1080], "label": "", "atSec": -1, "plate": {"scene": "glass", "startSec": -2, "washes": CLEAR_GLASS}},
-               {"srcId": "VIS-078", "kind": "image", "size": [1920, 1080], "label": " ", "atSec": -1, "plate": {"scene": "speck", "view": "speck", "startSec": -2}}]},
-    "cut", extra=["VIS-078", "VIS-079", "TEX-005", "TXT-020"])
-chips(t2, 52, [("Dalton: a blue fluid", 176.34, 180, 180, {"strikeSec": 175.9})], maxw=760)
-chips(t2, 52, [("Young: no “red” fibres", 178.69, 1044, 180, {"strikeSec": 178.2})], maxw=760)
+    "panels": [{"srcId": "SRC-067", "kind": "image", "file": P202, "size": [1600, 2804], "crop": [0, 900, 1600, 1100], "label": "", "atSec": -1},  # v4: Ransome's account, real (the phrenology top block stays out)
+               {"srcId": "SRC-084", "kind": "video", "file": LAB_TUBES, "size": [1280, 720], "focus": 0.5, "clipStartSec": 4, "label": " ", "atSec": -1}]},
+    "cut", drop=ALL(71, 72, 73), themeId=FOREST, extra=KEEP + ["VIS-008", "TXT-020", "SRC-084", "SRC-067"],
+    ground={"kind": "collage", "seed": 8, "dim": 0.34, "tex": "theme", "items": [{"srcId": "SRC-003", "file": P43, "size": [1920, 2813]}, {"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230]}, {"srcId": "SRC-076", "file": HOOPER["file"], "size": [2338, 3050]}, {"srcId": "SRC-067", "file": SRC + "henry1854_p199.jpg", "size": [1600, 2804]}]}, groundInTheme=True)
+chips(t2, 52, [("Dalton: a blue fluid", 174.1, 180, 180, {"strikeSec": 176.34})], maxw=760)  # C+D: both rows held from the start, each struck on its beat
+chips(t2, 52, [("Young: no “red” fibres", 174.1, 1044, 180, {"strikeSec": 178.69})], maxw=760)
 for pn in ov(t2)["chips"]:
     pn["inkStrike"] = True  # strike in ink (Designer)
-labels(t2, ("THE WATCH-GLASS", 174.02, 528, 882, {"align": "center", "size": 22}), ("THE SPECK", 174.02, 1392, 882, {"align": "center", "size": 22}),
+labels(t2, ("RANSOME'S ACCOUNT · HENRY 1854", 174.02, 528, 882, {"align": "center", "size": 22}), (LAB, 174.02, 1392, 882, {"align": "center", "size": 22}),
        ("FELL TO A WATCH-GLASS · 1844", 176.34, 528, 936, {"align": "center", "size": 24}),
        ("FELL TO DNA FROM A SPECK · 1995", 178.69, 1392, 936, {"align": "center", "size": 24}))
-labels(t2, ("ILLUSTRATION", 174.4, 120, 84, {"size": 22}))
 
-# ================================================================ U · WAITING (181.25-190.53): the questions; the screen again
-GER_TRUE = {"kind": "art", "art": "engraving", "scene": "geranium", "soften": 0.4}
-u1 = shot(B(74, 75), "U1_question", "KineticLine", lambda r: {
-    "ink": True, "place": {"x": 1050, "y": 400, "w": 710, "size": 72},
-    "lines": [{"text": "What was different", "atSec": r(183.31), "untilSec": r(186.31) - 0.75},
-              {"text": "about his eyes?", "atSec": r(184.25), "untilSec": r(186.31) - 0.7}]},
-    "tear", ground=GER_TRUE, extra=["VIS-078", "VIS-080"])
+# ================================================================ U1 · THE QUESTION (181.25-186.31): the real geranium again, wide (v4; Forest, clean)
+u1 = shot(B(74, 75), "U1_question", "FootagePlate",
+          {"srcId": "SRC-072", "file": SRC + "geranium_cockley_unsplash.jpg", "kind": "image", "size": [2600, 1733], "crop": [0, 0, 2600, 1462], "push": 0.02, "warmth": [0, 0], "startSec": -1},
+          "band", transition={"dir": "down", "tone": "dark"}, drop=ALL(74, 75), themeId=FOREST, clean=True, extra=KEEP + ["VIS-016", "SRC-072"])
+honesty(u1, "PHOTO TODAY")
+chips(u1, 72, [("What was different", 183.31, 1100, 700, {}), ("about his eyes?", 184.25, 1100, 800, {"accent": True})])
 cue("SFX-016", 181.25, -24.0, file="public/sfx/kit/tactile/pages_move.wav")
-u2 = shot(B(76, 77), "U2_screen", "EngravingPlate", lambda r: {
-    "scene": "geranium", "roundel": {"srcId": "SRC-017", "file": SRC + "rgb_pixels_mixkit258.mp4", "openSec": r(186.61)}},
-    "cut", drop=("VIS-020", "TXT-016"), extra=["SRC-017", "VIS-081"])
-labels(u2, ("TODAY · A SCREEN, CLOSE UP", 188.29, 1330, 180, {"align": "center", "size": 24}))
-honesty(u2, "ILLUSTRATION")
+
+# ================================================================ U2 · THE SCREEN AGAIN (186.31-190.53): the live sub-pixels (Forest; bookends C3)
+u2 = shot(B(76, 77), "U2_screen", "FootagePlate",
+          {"srcId": "SRC-017", "file": SRC + "rgb_pixels_mixkit258.mp4", "kind": "video", "size": [1920, 1080], "push": 0.02, "warmth": [0, 0], "startSec": -1},
+          "slide", drop=ALL(76, 77), themeId=FOREST, extra=KEEP + ["VIS-016", "SRC-017"])
+labels(u2, ("TODAY · A SCREEN, CLOSE UP", 188.29, 1800, 84, {"align": "right", "size": 24}))
+chips(u2, 72, [("right now", 189.01, 120, 130, {"accent": True})])
+cue("SFX-024", 186.23, -21.0, file="public/sfx/kit/whoosh/air_swish_v2.wav")
 cue("SFX-026", 188.29, -25.0)
 
-# ================================================================ V · SHELF (190.53-200.60): the fragments wait
-v = shot(B(78, 79, 80, 81), "V_shelf", "EngravingPlate", lambda r: {
-    "scene": "study", "view": "shelf", "study": {"night": True, "lightBand": {"fromSec": 0.4, "toSec": r(199.6)}, "fragments": True, "props": "inkpot",
-              "books": dict(STUDY_BOOKS, slipSec=-5, strikeSec=-5, toppleSec=-5)}},  # K's end state (continuity): fallen, struck
-    "band", transition={"dir": "down", "tone": "dark"}, fx={"dust": {"count": 12, "opacity": 0.18, "color": "#FFE9B8"}})
-dateline(v, [("1844 → 1995", 194.50)])
-honesty(v, "ILLUSTRATION")
+# ================================================================ V · THE WAIT (190.53-200.60): L1's rail again, wide: about 150 years (v4)
+V_CARDS = [  # (object, landing word time): one entrance per beat, a held layout of the act's real items (study options B, C)
+    ({"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "at": [300, 380], "w": 405, "rot": -1, "label": {"text": "JOHN DALTON · 1834"}}, 190.60),
+    ({"srcId": "SRC-076", "file": HOOPER["file"], "size": [2338, 3050], "at": [715, 380], "w": 383, "rot": 1}, 193.24),
+    ({"srcId": "SRC-067", "file": SRC + "henry1854_p198.jpg", "size": [1600, 2804], "at": [1070, 380], "w": 285, "rot": -1}, 195.32),
+    ({"srcId": "SRC-082", "file": LAB_ROBOT, "size": [2560, 1707], "at": [1525, 380], "w": 600, "rot": 1, "label": {"text": LAB}}, 197.46)]
+v = shot(B(78, 79, 80, 81), "V_wait", "ObjectEntrance", lambda r: {"startSec": -1, "objects": [
+    dict(o, atSec=r(t_), enter={"kind": "setDown", "from": "bottom", "sec": 0.8}, shape="flat", edge=10) for o, t_ in V_CARDS]},
+    "band", transition={"dir": "down", "tone": "dark"}, drop=ALL(78, 79, 80, 81), extra=KEEP + ["VIS-058", "SRC-004", "SRC-076", "SRC-067", "SRC-082"],
+    themeId=FOREST, groundInTheme=True, ground=FOREST_CARD([960, 400]))  # Designer v3 / study: V built from the act's own real items, filled, not a sparse rail
+for (o, t_), (yr, x0) in zip(V_CARDS[:3], [(1834, 300 - 202 + 18), (1803, 715 - 191 + 18), (1854, 1070 - 142 + 16)]):
+    labels(v, ("/" + str(yr), t_ + 0.8, x0, 150, {"size": 28}))  # A: each period card's year stamp, in as it lands (the cards arrive one a beat); the plate and page carry only their stamps (their name tags ran together under 4 cards)
+# C+D: T2's strike list carried to the answer, held at the right, one build per beat
+chips(v, 46, [("Dalton: a blue fluid", 190.60, 1180, 760, {"strikeSec": 190.60}), ("Young: no “red” fibres", 190.60, 1180, 840, {"strikeSec": 190.60}),
+              ("about 150 years", word("150", 194.0), 1180, 930, {"accent": True})])
+for pn in ov(v)["chips"]:
+    pn["inkStrike"] = True
+for o, t_ in V_CARDS:
+    cue("SFX-028", round(t_ + 0.8 - 0.1, 2), -26.0, file="public/sfx/kit/pixabay/paper_handle_v1.wav")  # every landing has its sound
 cue("SFX-024", 190.45, -21.0, file="public/sfx/kit/whoosh/air_swish_v3.wav")
 cue("SFX-018", 190.9, -32.0, file="public/sfx/kit/mechanical/ticker_run.wav", dur=3.0)
 
+# ---- grounds v3 §4.5: TODAY footage keeps its own surface (no act grain, grade wash or film dust; DIRECTOR rule 25)
+for x in (a, c2, c3, j1, l2a, p2, t1, u2):
+    x["clean"] = True
+
 # ---- the act's theme switches (designed transitions only) and shot checks
-assert [x["id"] for x in shots][0] == "A_speck"
+assert [x["id"] for x in shots][0] == "A_lab"
 for i, x in enumerate(shots):
     if i:
         assert abs(x["start"] - shots[i - 1]["end"]) < 1e-6

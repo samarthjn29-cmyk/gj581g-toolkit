@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T09:41:30.747Z",
+ "generated": "2026-12-02T11:32:10.781Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4311,6 +4311,151 @@
    "status": "Active",
    "use": "Limit: act 1 only.",
    "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-076": {
+   "id": "SRC-076",
+   "folder": "11_Sources",
+   "name": "eye_section_kirtland_hooper1803_wellcome",
+   "paths": [
+    "public/assets/sources/eye_section_kirtland_hooper1803_wellcome.jpg",
+    "public/assets/sources/eye_diagram_hooper1803_fullsheet_key_wellcome.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 14 beats per episode.",
+   "maxBeats": 14,
+   "maxShare": null
+  },
+  "SRC-077": {
+   "id": "SRC-077",
+   "folder": "11_Sources",
+   "name": "dalton_stephenson1842_litphil_wellcome",
+   "paths": [
+    "public/assets/sources/dalton_stephenson1842_litphil_wellcome.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 6 beats per episode.",
+   "maxBeats": 6,
+   "maxShare": null
+  },
+  "SRC-078": {
+   "id": "SRC-078",
+   "folder": "11_Sources",
+   "name": "manchester_royal_institution_winkles_wellcome",
+   "paths": [
+    "public/assets/sources/manchester_royal_institution_winkles_wellcome.jpg"
+   ],
+   "status": "Planned",
+   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-079": {
+   "id": "SRC-079",
+   "folder": "11_Sources",
+   "name": "watchglass_lab_nested_navpreet_ccbysa",
+   "paths": [
+    "public/assets/sources/watchglass_lab_nested_navpreet_ccbysa.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-080": {
+   "id": "SRC-080",
+   "folder": "11_Sources",
+   "name": "lab_tweezers_petri_nci_unsplash",
+   "paths": [
+    "public/assets/sources/lab_tweezers_petri_nci_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-081": {
+   "id": "SRC-081",
+   "folder": "11_Sources",
+   "name": "lab_multichannel_pipette_cdc_unsplash",
+   "paths": [
+    "public/assets/sources/lab_multichannel_pipette_cdc_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-082": {
+   "id": "SRC-082",
+   "folder": "11_Sources",
+   "name": "lab_pipetting_robot_nci_unsplash",
+   "paths": [
+    "public/assets/sources/lab_pipetting_robot_nci_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-083": {
+   "id": "SRC-083",
+   "folder": "11_Sources",
+   "name": "lab_microscope_sampletubes_mixkit4733",
+   "paths": [
+    "public/assets/sources/lab_microscope_sampletubes_mixkit4733.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-084": {
+   "id": "SRC-084",
+   "folder": "11_Sources",
+   "name": "lab_tubes_dropper_mixkit17497",
+   "paths": [
+    "public/assets/sources/lab_tubes_dropper_mixkit17497.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-085": {
+   "id": "SRC-085",
+   "folder": "11_Sources",
+   "name": "lab_drops_tube_mixkit17456",
+   "paths": [
+    "public/assets/sources/lab_drops_tube_mixkit17456.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-086": {
+   "id": "SRC-086",
+   "folder": "11_Sources",
+   "name": "rice_white_closeup_alchapar_unsplash",
+   "paths": [
+    "public/assets/sources/rice_white_closeup_alchapar_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-087": {
+   "id": "SRC-087",
+   "folder": "11_Sources",
+   "name": "screen_subpixels_maltsev_unsplash",
+   "paths": [
+    "public/assets/sources/screen_subpixels_maltsev_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
    "maxShare": null
   }
  }

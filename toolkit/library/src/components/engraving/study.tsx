@@ -21,12 +21,16 @@ export type StudyOptions = {
     // others are period-plain (gilt bands, volume numerals I-VI), and small slips with the same words pop in at their tops
     front?: boolean;
     slipSec?: number;
+    slipBlank?: boolean; // Designer Gate 2 v2 M5: the slips are plain paper strips (hatched edge, no text); only the front book is lettered
   };
   // an inkpot, a quill and a candlestick on the shelf's free right end (the reading room where the guess was repeated);
   // with props the last book falls against the inkpot instead of lying flat
   props?: boolean | "inkpot";
   night?: boolean; // the study at night: an indigo glaze over the plate
-  lightBand?: { fromSec: number; toSec: number }; // one band of window light crosses left to right (night)
+  nightTone?: { color: string; opacity: number }; // Designer Gate 2 v2 M6: the night veil's colour (default the indigo glaze, 0.84)
+  // one band of window light crosses left to right (night); x0/x1/top (plate px, optional): the band runs only from x0 to x1
+  // and starts at `top`, so it rises from a source inside the frame (Designer Gate 2 v2 M6: no glare off the corner)
+  lightBand?: { fromSec: number; toSec: number; x0?: number; x1?: number; top?: number };
   fragments?: boolean | { atSec: number }; // the fragments card on the shelf
 };
 
@@ -145,8 +149,10 @@ export const StudyArt: React.FC<{ o: StudyOptions }> = ({ o }) => {
                 const avail = ly1 - ly0 - 22;
                 const size = 18;
                 const natural = label.length * size * 0.66;
+                // blank slips (Designer v2 M5): the one lettered spine keeps its spaces: shrink the type, never squeeze the glyphs
+                const fs = b.slipBlank ? Math.min(size, avail / (label.length * 0.6)) : natural > avail ? Math.max(14, size * Math.sqrt(avail / natural)) : size;
                 return (
-                  <text x={0} y={0} transform={`translate(${lx - 6} ${ly0 + 11}) rotate(90)`} fontFamily={serif} fontWeight={600} fontSize={natural > avail ? Math.max(14, size * Math.sqrt(avail / natural)) : size} letterSpacing="0.04em" textLength={natural > avail ? avail : undefined} lengthAdjust="spacingAndGlyphs" fill={P.engraverInk}>
+                  <text x={0} y={0} transform={`translate(${lx - 6} ${ly0 + 11}) rotate(90)`} fontFamily={serif} fontWeight={600} fontSize={fs} letterSpacing={b.slipBlank ? undefined : "0.04em"} textLength={!b.slipBlank && natural > avail ? avail : undefined} lengthAdjust="spacingAndGlyphs" fill={P.engraverInk}>
                     {label}
                   </text>
                 );
@@ -171,9 +177,10 @@ export const StudyArt: React.FC<{ o: StudyOptions }> = ({ o }) => {
         {slip > 0 && b.label ? (
           <g opacity={slip} transform={`translate(0 ${(1 - slip) * 30})`}>
             <rect x={lx - 13} y={top - 68} width={26} height={84} fill={P.laidPaper} stroke={P.engraverInk} strokeWidth={1.2} />
-            <text x={0} y={0} transform={`translate(${lx - 5} ${top - 63}) rotate(90)`} fontFamily={serif} fontWeight={600} fontSize={11} textLength={74} lengthAdjust="spacingAndGlyphs" fill={P.engraverInk}>
+            {b.slipBlank ? <rect x={lx + 5} y={top - 66} width={7} height={80} fill={h(0.45, "v")} /> : null}
+            {b.slipBlank ? null : <text x={0} y={0} transform={`translate(${lx - 5} ${top - 63}) rotate(90)`} fontFamily={serif} fontWeight={600} fontSize={11} textLength={74} lengthAdjust="spacingAndGlyphs" fill={P.engraverInk}>
               {b.label}
-            </text>
+            </text>}
           </g>
         ) : null}
       </g>
@@ -287,7 +294,10 @@ export const NightGlaze: React.FC<{ o: StudyOptions; id: string; worldW: number;
   const { time } = usePlate();
   if (!o.night) return null;
   const band = o.lightBand ? ramp(time, o.lightBand.fromSec, Math.max(0.5, o.lightBand.toSec - o.lightBand.fromSec), (x) => x) : -1;
-  const bx = -700 + band * (worldW + 900);
+  const lb = o.lightBand;
+  const bx = lb?.x0 !== undefined || lb?.x1 !== undefined ? (lb?.x0 ?? 0) + band * ((lb?.x1 ?? worldW) - (lb?.x0 ?? 0)) - 150 : -700 + band * (worldW + 900);
+  const by = lb?.top ?? -60;
+  const tone = o.nightTone ?? { color: P.nightGlaze, opacity: 0.84 };
   return (
     <svg width={worldW} height={worldH} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "multiply" }}>
       <defs>
@@ -296,10 +306,10 @@ export const NightGlaze: React.FC<{ o: StudyOptions; id: string; worldW: number;
         </filter>
         <mask id={`${id}band`} maskUnits="userSpaceOnUse" x={0} y={0} width={worldW} height={worldH}>
           <rect width={worldW} height={worldH} fill="#FFFFFF" />
-          {band >= 0 ? <path d={`M ${bx} -60 h 300 l 340 ${worldH + 120} h -300 Z`} fill="#000000" opacity={0.92} filter={`url(#${id}bandblur)`} /> : null}
+          {band >= 0 ? <path d={`M ${bx} ${by} h 300 l ${(340 * (worldH + 60 - by)) / (worldH + 120)} ${worldH + 60 - by} h -300 Z`} fill="#000000" opacity={0.92} filter={`url(#${id}bandblur)`} /> : null}
         </mask>
       </defs>
-      <rect width={worldW} height={worldH} fill={P.nightGlaze} opacity={0.84} mask={`url(#${id}band)`} />
+      <rect width={worldW} height={worldH} fill={tone.color} opacity={tone.opacity} mask={`url(#${id}band)`} />
     </svg>
   );
 };

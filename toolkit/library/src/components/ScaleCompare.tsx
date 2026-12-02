@@ -1,7 +1,7 @@
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, interpolateColors, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, interpolateColors, useCurrentFrame, useVideoConfig } from "remotion";
 import { useTheme } from "../themes";
-import { useAssets } from "../registry";
+import { useAssets, useSourceFile } from "../registry";
 
 // VIS-076 ScaleCompare (objects study, 1 Dec 2026, item 7; Sam: "Do 2 to 7"): a thing shown at its real size beside
 // something everyone knows (Vox's habit: a cell next to a hair, a pill in a hand). Both are drawn to one scale in the
@@ -20,6 +20,9 @@ export type Rung = {
   widthUm?: number;
   at?: readonly [number, number];
   nameAt?: "above" | "below";
+  // beside only (Designer v3, WCL-E02 act 1: "drop the drawn pill"): the thing as a real photo crop, scaled so that
+  // `lenPx` source pixels (the thing's own length in the photo, measured) span sizeUm on the ruler; drawn in place of the shape
+  photo?: { srcId: string; file?: string; crop: readonly [number, number, number, number]; lenPx: number; rot?: number; tag?: string };
 };
 export type ScaleCompareProps = {
   ladder: Rung[]; // from the known thing down to the subject; the last rung is the subject
@@ -42,7 +45,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const fmt = (um: number) => (um >= 1000 ? `${+(um / 1000).toFixed(um >= 10000 ? 0 : 1)} mm` : um >= 1 ? `${+um.toFixed(um >= 10 ? 0 : 1)} µm` : `${Math.round(um * 1000)} nm`);
 
 export const ScaleCompare: React.FC<ScaleCompareProps> = (props) => {
-  useAssets(["VIS-076"]);
+  useAssets(["VIS-076", ...props.ladder.filter((r) => r.photo).map((r) => r.photo!.srcId)]);
   if (props.ladder.length < 2 || props.ladder.length > 4) throw new Error("ScaleCompare: 2-4 rungs (calm limit).");
   return props.layout === "beside" ? <Beside {...props} /> : <Nest {...props} />;
 };
@@ -67,6 +70,25 @@ const SPECK_D = (() => {
 const speckAt = (cx: number, cy: number, r: number) => {
   let k = 0;
   return SPECK_D.replace(/-?\d+(\.\d+)?(e-?\d+)?/g, (n) => (k++ % 2 === 0 ? (cx + Number(n) * r).toFixed(1) : (cy + Number(n) * r).toFixed(1)));
+};
+
+const RungPhoto: React.FC<{ r: Rung; k: number; time: number; i: number }> = ({ r, k, time, i }) => {
+  const t = useTheme();
+  const ph = r.photo!;
+  const src = useSourceFile(ph.srcId, ph.file);
+  const p = interpolate(time, [r.atSec ?? -1, (r.atSec ?? -1) + 0.6], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  if (p <= 0) return null;
+  const s = (r.sizeUm * k) / ph.lenPx; // screen px per source px: the thing is drawn true to the ruler
+  const [cx, cy0] = r.at ?? [640 + i * 500, 540];
+  const cy = cy0 - (1 - p) * 24;
+  const [x, y, w, h] = ph.crop;
+  const W = w * s, H = h * s;
+  return (
+    <div style={{ position: "absolute", left: cx - W / 2, top: cy - H / 2, width: W, height: H, opacity: p, transform: `rotate(${ph.rot ?? -1.5}deg)`, border: "8px solid #F7F2EA", boxShadow: "0 18px 40px rgba(0,0,0,0.38)", overflow: "hidden", boxSizing: "content-box" }}>
+      <Img src={src} style={{ position: "absolute", left: -x * s, top: -y * s, width: undefined, height: undefined, transform: `scale(${s})`, transformOrigin: "0 0", maxWidth: "none" }} />
+      {ph.tag ? <div style={{ position: "absolute", right: 14, bottom: 14, fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 2, color: "#24180F", background: "rgba(250,246,240,0.94)", padding: "5px 11px" }}>{ph.tag}</div> : null}
+    </div>
+  );
 };
 
 const Beside: React.FC<ScaleCompareProps> = ({ ladder, subjectColor, caption, subjectTo, pxPerMm = 130, tag = "TO SCALE · ILLUSTRATION", names = true, ruler }) => {
@@ -113,6 +135,7 @@ const Beside: React.FC<ScaleCompareProps> = ({ ladder, subjectColor, caption, su
           const Wd = (r.widthUm ?? r.sizeUm) * k;
           const fill = isSubj ? subj : "none";
           const sty = { opacity: p, filter: isSubj ? `drop-shadow(0 0 14px ${subj})` : undefined };
+          if (r.photo) return null;
           if (r.shape === "speck")
             return (
               <g key={i} style={{ opacity: p }}>
@@ -121,17 +144,26 @@ const Beside: React.FC<ScaleCompareProps> = ({ ladder, subjectColor, caption, su
                 <path d={speckAt(cx, cy, L / 2)} fill="none" stroke="#24180F" strokeWidth={3} />
               </g>
             );
-          if (r.shape === "grain")
+          if (r.shape === "grain") {
+            // Designer Gate 2 v2 M4 (WCL-E02 act 1): a real grain's silhouette, not a capsule - one blunt end and one
+            // tapered end (end radii 1 : 0.6), a slight belly on the top edge, tilted 7 degrees, hatching along the curve
+            const R = Wd / 2, rr = 0.6 * R, ga = cx - L / 2 + R, gb = cx + L / 2 - rr;
+            const gd = `M ${ga} ${cy - R} Q ${cx} ${cy - 1.28 * R} ${gb} ${cy - rr} A ${rr} ${rr} 0 0 1 ${gb} ${cy + rr} Q ${cx} ${cy + 1.04 * R} ${ga} ${cy + R} A ${R} ${R} 0 0 1 ${ga} ${cy - R} Z`;
             return (
-              <g key={i} style={{ opacity: p }} transform={`rotate(-3 ${cx} ${cy})`}>
+              <g key={i} style={{ opacity: p }} transform={`rotate(-7 ${cx} ${cy})`}>
                 <ellipse cx={cx + 10} cy={cy + Wd / 2 + 6} rx={L / 2} ry={10} fill="#000000" opacity={0.35} style={{ filter: "blur(6px)" }} />
-                <rect x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} fill="#EFE3C8" />
-                <rect x={cx - L / 2} y={cy} width={L} height={Wd / 2} rx={Wd / 4} fill="url(#scHatch)" opacity={0.9} clipPath="url(#scGrain)" />
-                <clipPath id="scGrain"><rect x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} /></clipPath>
-                <path d={`M ${cx - L * 0.36} ${cy - Wd * 0.22} Q ${cx} ${cy - Wd * 0.34} ${cx + L * 0.36} ${cy - Wd * 0.22}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.7} strokeWidth={6} strokeLinecap="round" />
-                <rect x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} fill="none" stroke="#24180F" strokeWidth={3} />
+                <clipPath id="scGrain"><path d={gd} /></clipPath>
+                <path d={gd} fill="#EFE3C8" />
+                <g clipPath="url(#scGrain)" fill="none" stroke="#24180F" strokeLinecap="round">
+                  {[0.18, 0.36, 0.54, 0.72, 0.9].map((f, k) => (
+                    <path key={k} d={`M ${cx - L / 2} ${cy + f * R} Q ${cx} ${cy + f * R + (0.22 + 0.25 * f) * R} ${cx + L / 2} ${cy + f * rr}`} strokeWidth={1.2 + 1.4 * f} strokeOpacity={0.25 + 0.4 * f} />
+                  ))}
+                </g>
+                <path d={`M ${ga - R * 0.2} ${cy - R * 0.5} Q ${cx} ${cy - R * 0.98} ${gb} ${cy - rr * 0.55}`} fill="none" stroke="#FFFFFF" strokeOpacity={0.7} strokeWidth={6} strokeLinecap="round" clipPath="url(#scGrain)" />
+                <path d={gd} fill="none" stroke="#24180F" strokeWidth={3} />
               </g>
             );
+          }
           return (r.shape ?? "circle") === "rod" ? (
             <rect key={i} x={cx - L / 2} y={cy - Wd / 2} width={L} height={Wd} rx={Wd / 2} fill={fill} fillOpacity={isSubj ? 0.85 : 0} stroke={ink} strokeWidth={4} style={sty} />
           ) : (
@@ -139,6 +171,7 @@ const Beside: React.FC<ScaleCompareProps> = ({ ladder, subjectColor, caption, su
           );
         })}
       </svg>
+      {ladder.map((r, i) => (r.photo ? <RungPhoto key={`p${i}`} r={r} k={k} time={time} i={i} /> : null))}
       {(names ? ladder : []).map((r, i) => {
         const p = interpolate(time, [(r.atSec ?? -1) + 0.2, (r.atSec ?? -1) + 0.8], [0, 1], clamp);
         if (p <= 0) return null;

@@ -13,9 +13,10 @@ export type DatelineTagProps = {
   toCornerAtSec?: number;
   untilSec?: number;
   cornerEase?: boolean; // ease in and out of the move to the corner (Gate 3 v6 picture pass S8; opt-in, act 1 stays)
+  sep?: string; // between parts (default "  ·  "); " · " when a part holds its own " · " (Designer, WCL-E02 act 1 v2 M3: even spacing)
 };
 
-export const DatelineTag: React.FC<DatelineTagProps> = ({ parts, at = "corner", toCornerAtSec, untilSec, cornerEase }) => {
+export const DatelineTag: React.FC<DatelineTagProps> = ({ parts, at = "corner", toCornerAtSec, untilSec, cornerEase, sep = "  ·  " }) => {
   useAsset("TXT-011");
   const t = useTheme();
   const frame = useCurrentFrame();
@@ -58,7 +59,7 @@ export const DatelineTag: React.FC<DatelineTagProps> = ({ parts, at = "corner", 
       }}
     >
       {shown.map((p, i) => {
-        const text = `${i > 0 ? "  ·  " : ""}${p.text}`;
+        const text = `${i > 0 ? sep : ""}${p.text}`;
         const v0 = i === 0 && p.untilSec === undefined ? 1 : vis(p);
         // smoothstep: the width (and so a centred tag's glide) eases at both ends, never stopping dead (recheck v18)
         const v = v0 * v0 * (3 - 2 * v0);

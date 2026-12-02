@@ -46,11 +46,12 @@ export type CutoutRigProps = {
   finish?: "paper" | "print" | "clean";
   lightFrom?: "top-left" | "top" | "top-right";
   startSec?: number;
+  round?: number; // corner radius (px) of a rectangular print: archival on a rounded card over its own blur (study option B, 2 Dec 2026)
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-export const CutoutRig: React.FC<CutoutRigProps> = ({ objects, finish = "paper", lightFrom = "top-left" }) => {
+export const CutoutRig: React.FC<CutoutRigProps> = ({ objects, finish = "paper", lightFrom = "top-left", round = 0 }) => {
   useAssets(["VIS-034", "MOT-001"]);
   if (objects.length > 3) throw new Error("CutoutRig: at most 3 objects in a shot (calm limit).");
   const t = useTheme();
@@ -63,15 +64,15 @@ export const CutoutRig: React.FC<CutoutRigProps> = ({ objects, finish = "paper",
   return (
     <AbsoluteFill style={{ transform: `scale(${drift(frame, durationInFrames, 0.015)})` }}>
       {objects.map((o, i) => {
-        return <RigItem key={i} o={o} i={i} time={time} fps={fps} frame={frame} finish={finish} lx={lx} paper={paper} ink={t.colors.ink} accent={t.colors.accent} mono={t.fonts.mono} chipBg={t.colors.chip} />;
+        return <RigItem key={i} o={o} i={i} time={time} fps={fps} frame={frame} finish={finish} round={round} lx={lx} paper={paper} ink={t.colors.ink} accent={t.colors.accent} mono={t.fonts.mono} chipBg={t.colors.chip} />;
       })}
     </AbsoluteFill>
   );
 };
 
 const RigItem: React.FC<{
-  o: RigObject; i: number; time: number; fps: number; frame: number; finish: "paper" | "print" | "clean"; lx: number; paper: string; ink: string; accent: string; mono: string; chipBg: string;
-}> = ({ o, time, fps, frame, finish, lx, paper, ink, accent, mono, chipBg }) => {
+  o: RigObject; i: number; time: number; fps: number; frame: number; finish: "paper" | "print" | "clean"; round: number; lx: number; paper: string; ink: string; accent: string; mono: string; chipBg: string;
+}> = ({ o, time, fps, frame, finish, round, lx, paper, ink, accent, mono, chipBg }) => {
   const src = useSourceFile(o.srcId, o.file);
   const tilt0 = Math.min(8, o.tilt ?? 6);
   const enterSec = 0.85;
@@ -103,13 +104,13 @@ const RigItem: React.FC<{
     <div style={{ position: "absolute", left: x - o.w / 2, top: y - h / 2, width: o.w, height: h, opacity: vis, perspective: 1400 }}>
       <div style={{ position: "absolute", inset: 0, transform: `rotateX(${tiltX}deg) rotateZ(${rot}deg)`, transformOrigin: "50% 80%" }}>
         {/* the shadow, cast away from the light */}
-        <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: `brightness(0) blur(${sBlur}px)`, opacity: sAlpha, transform: `translate(${lx * sDist}px, ${sDist}px)` }} />
+        <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: round, filter: `brightness(0) blur(${sBlur}px)`, opacity: sAlpha, transform: `translate(${lx * sDist}px, ${sDist}px)` }} />
         {/* the paper edge: the silhouette grown outward in paper colour (thickness reads at its lower right) */}
         {border > 0 ? (
-          <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%",
+          <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: round,
             filter: `brightness(0) invert(1) drop-shadow(0 0 0 ${paper}) drop-shadow(${border}px 0 0 ${paper}) drop-shadow(-${border}px 0 0 ${paper}) drop-shadow(0 ${border}px 0 ${paper}) drop-shadow(0 -${border}px 0 ${paper}) drop-shadow(1.5px 2.5px 0 #C9BFAE)` }} />
         ) : null}
-        <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", borderRadius: round }} />
         {dotMask ? (
           <div style={{ position: "absolute", inset: 0, WebkitMaskImage: `url(${src})`, maskImage: `url(${src})`, WebkitMaskSize: "100% 100%", maskSize: "100% 100%",
             backgroundImage: "radial-gradient(rgba(20,14,10,0.30) 28%, transparent 31%)", backgroundSize: "7px 7px", mixBlendMode: "multiply" }} />

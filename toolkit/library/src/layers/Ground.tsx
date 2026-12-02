@@ -1,7 +1,8 @@
 import React, { useId } from "react";
 import { AbsoluteFill, Img, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { isLightTheme, useTheme } from "../themes";
-import { assetFile, useAsset, useAssets, useSourceFile } from "../registry";
+import { assetFile, checkAsset, useAsset, useAssets, useRegistryMode, useSourceFile } from "../registry";
+import { LightPool, PaleSource, type GroundSource } from "./PaleSource";
 import { chapterColour } from "../themes/chapterKey";
 import { ScreenprintLandscape, type ScreenprintScene } from "../components/ScreenprintLandscape";
 import { AbstractBrushPlate, type AbstractLayout } from "../components/AbstractBrushPlate";
@@ -23,11 +24,17 @@ import { EngravingPlate, type EngravingScene, type EngravingPlateProps } from ".
 //   inset   LOK-029 InsetGround: a deeper canvas with the act's chapter colour (LOK-026) as a low glow and slow dust.
 //   art     VIS-063 ScreenprintLandscape or VIS-064 AbstractBrushPlate drawn behind the shot (Sam, 29 Nov 2026: "Update act 1
 //           and act 2 for this new art"); only where the art's own best use fits; soften/veil keep the words readable.
+// grounds v3 (WCL-E02 act 1, 2 Dec 2026, director/ep02-act01_grounds_v3.md 3.1-3.2): the dark paper takes `tex` (a file or
+// "theme": the shot theme's own registered texture), `source` (the subject's own page, pale), `light` (a warm pool),
+// `falloff` (its edge colour; default warm dark on a light theme - the old dimMask edge was cream on Rose Clay) and
+// `grain` (static card grain, 0-0.08); the collage takes `dim` and `tex`.
+export type GroundTex = { file: string; strength?: number; blend?: "multiply" | "overlay" | "soft-light" } | "theme";
+export type GroundLight = { at: readonly [number, number]; size?: number; strength?: number };
 export type GroundSpec =
-  | { kind: "paper"; seed?: number; tone?: "light" | "dark"; tex?: { file: string; strength?: number } } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
+  | { kind: "paper"; seed?: number; tone?: "light" | "dark"; stock?: PaperStock; tex?: GroundTex; source?: GroundSource; light?: GroundLight; falloff?: string; grain?: number } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
   | { kind: "map"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number }
   | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number; wash?: number } // blurPx/brightness/zoom: default 38 / 0.42 / 1.18; wash 0-1: a light page ground (the theme canvas laid over the blurred page, a soft warm vignette instead of the dark one; act 4 v2 Gate 3, 29 Nov 2026)
-  | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number }
+  | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number; dim?: number; tex?: GroundTex }
   | { kind: "inset"; act: number }
   | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
@@ -37,6 +44,23 @@ export type GroundSpec =
   | { kind: "art"; art: "linocut"; scene?: LinocutScene; prism?: boolean; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "engraving"; scene?: EngravingScene; caption?: boolean | string; plate?: Omit<EngravingPlateProps, "scene" | "caption" | "startSec" | "soften">; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; tone?: "tea" | "prussian"; frame?: "sheet" | "full"; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec };
+
+// stock (Designer v3, Sam 2 Dec 2026: no more than 3 rose grounds an act): the sheet's own colour in place of the theme
+// canvas. offwhite: Vox-style off-white with toner speckle (diagrams, words); cream: aged cream (period pages); kraft:
+// brown wrapping paper (period pages); desk: a dark wood-brown desk for the 1844 documents (use with tone "dark" and a light pool).
+export type PaperStock = "offwhite" | "cream" | "kraft" | "desk";
+const STOCK: Record<PaperStock, string> = { offwhite: "#EEEAE2", cream: "#E8DAC0", kraft: "#BF9C72", desk: "#2E241F" };
+const Speckle: React.FC<{ uid: string; seed: number }> = ({ uid, seed }) => (
+  <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+    <defs>
+      <filter id={`spk${uid}`}>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves={1} seed={seed} />
+        <feColorMatrix values="0 0 0 0 0.12  0 0 0 0 0.11  0 0 0 0 0.10  0 0 0 9 -6.2" />
+      </filter>
+    </defs>
+    <rect width={1920} height={1080} filter={`url(#spk${uid})`} opacity={0.55} />
+  </svg>
+);
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
 const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071", engraving: "VIS-078" };
@@ -64,6 +88,36 @@ const cover = (size: readonly [number, number], scale: number, focus: readonly [
   return { left, top, width: w, height: h };
 };
 
+/** a texture laid in a ground: a TEX-009 file, or the shot theme's own registered texture ("theme", no new asset) */
+const TexLayer: React.FC<{ tex: GroundTex; z: number; who: string }> = ({ tex, z, who }) => {
+  const t = useTheme();
+  const mode = useRegistryMode();
+  const e = checkAsset("TEX-009", mode);
+  const own = tex === "theme" ? t.optical.texture : undefined;
+  if (tex === "theme" && !own) return null;
+  const file = tex === "theme" ? own!.file : tex.file;
+  const strength = Math.min(0.3, tex === "theme" ? own!.strength : tex.strength ?? 0.2);
+  if (tex !== "theme" && ((tex.strength ?? 0.2) < 0 || (tex.strength ?? 0.2) > 0.3)) throw new Error(`${who}: tex strength ${tex.strength} is outside 0-0.3.`);
+  const blend = tex === "theme" ? own!.blend : tex.blend ?? "multiply";
+  return (
+    <Img src={assetFile(e, file)} style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, objectFit: "cover", transform: `scale(${z * 1.04})`, transformOrigin: "50% 50%", mixBlendMode: blend, opacity: strength, filter: tex === "theme" ? "grayscale(1)" : "grayscale(0.6) sepia(0.25)" }} />
+  );
+};
+
+/** static card grain (not film grain: it does not step with frames) */
+const CardGrain: React.FC<{ amount: number; uid: string }> = ({ amount, uid }) => {
+  if (amount < 0 || amount > 0.08) throw new Error(`Ground paper grain ${amount} is outside 0-0.08.`);
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "overlay", opacity: amount * 6 }}>
+      <filter id={`cg${uid}`}>
+        <feTurbulence type="fractalNoise" baseFrequency={1.4} numOctaves={1} seed={7} />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width={1920} height={1080} filter={`url(#cg${uid})`} />
+    </svg>
+  );
+};
+
 export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
   useAssets([groundId(spec)]);
   const t = useTheme();
@@ -76,9 +130,13 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
       const z = 1 + 0.03 * p; // the texture zooms slowly, under a still layout
       if (spec.tone === "dark") {
         const warm = t.colors.kraft ?? t.colors.secondary;
+        const light = isLightTheme(t);
+        const edge = spec.falloff ?? (spec.stock === "desk" ? "rgba(10,7,5,0.72)" : light ? "rgba(74,46,42,0.55)" : t.colors.dimMask); // #4A2E2A, Rose Clay's dark (STYLE finish 4)
         return (
-          <AbsoluteFill style={{ background: t.colors.canvas }}>
+          <AbsoluteFill style={{ background: spec.stock ? STOCK[spec.stock] : t.colors.canvas, overflow: "hidden" }}>
             <AbsoluteFill style={{ background: warm, opacity: 0.1 }} />
+            {spec.tex ? <TexLayer tex={spec.tex} z={z} who="Ground paper" /> : null}
+            {spec.source ? <PaleSource s={spec.source} range={[0.06, 0.2]} blend={spec.stock === "desk" ? "soft-light" : light ? "multiply" : "soft-light"} z={z} who="Ground paper" /> : null}
             <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, transform: `scale(${z})` }}>
               <defs>
                 <filter id={`dfib${uid}`}>
@@ -89,17 +147,21 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               <rect width={1920} height={1080} filter={`url(#dfib${uid})`} />
             </svg>
             <AbsoluteFill style={{ background: `radial-gradient(ellipse at 28% 18%, ${t.colors.ink} 0%, transparent 55%)`, opacity: 0.09 }} />
-            <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, ${t.colors.dimMask} 100%)` }} />
+            {spec.light ? <LightPool at={spec.light.at} size={spec.light.size} strength={spec.light.strength} who="Ground paper" /> : null}
+            {spec.grain ? <CardGrain amount={spec.grain} uid={uid} /> : null}
+            {spec.stock === "offwhite" ? <Speckle uid={uid} seed={spec.seed ?? 4} /> : null}
+            <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, ${edge} 100%)` }} />
           </AbsoluteFill>
         );
       }
-      const tex = spec.tex;
+      const tex = spec.tex === "theme" ? undefined : spec.tex;
+      if (spec.tex === "theme") throw new Error("Ground paper: tex \"theme\" is for the dark tone.");
       if (tex && ((tex.strength ?? 0.2) < 0 || (tex.strength ?? 0.2) > 0.3))
         throw new Error(`Ground paper tex strength ${tex.strength} is outside 0-0.3.`);
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const texEntry = tex ? useAsset("TEX-009") : null;
       return (
-        <AbsoluteFill style={{ background: t.colors.canvas }}>
+        <AbsoluteFill style={{ background: spec.stock ? STOCK[spec.stock] : t.colors.canvas }}>
           {tex && texEntry ? (
             <Img
               src={assetFile(texEntry, tex.file)}
@@ -121,10 +183,11 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
                 <stop offset="100%" stopColor={t.colors.kraft ?? t.colors.secondary} stopOpacity={0.38} />
               </radialGradient>
             </defs>
-            <rect width={1920} height={1080} filter={`url(#gru${uid})`} style={{ mixBlendMode: "multiply" }} />
+            {spec.stock === "offwhite" ? null : <rect width={1920} height={1080} filter={`url(#gru${uid})`} style={{ mixBlendMode: "multiply" }} />}
             <rect width={1920} height={1080} filter={`url(#fib${uid})`} />
             <rect width={1920} height={1080} fill={`url(#edge${uid})`} style={{ mixBlendMode: "multiply" }} />
           </svg>
+          {spec.stock === "offwhite" ? <Speckle uid={uid} seed={spec.seed ?? 3} /> : null}
           <Dust n={70} color={t.colors.secondary} opacity={0.35} seed={spec.seed ?? 3} />
         </AbsoluteFill>
       );
@@ -169,12 +232,15 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const srcs = spec.items.map((it) => useSourceFile(it.srcId, it.file));
       const seed = spec.seed ?? 5;
+      const dim = spec.dim ?? 0.5;
+      if (dim < 0.3 || dim > 0.6) throw new Error(`CollageGround dim ${dim} is outside 0.3-0.6.`);
       const slots = [
         [180, 160], [760, 90], [1380, 200], [330, 620], [1050, 560], [1600, 700],
       ];
       return (
         <AbsoluteFill style={{ background: t.colors.canvas, overflow: "hidden" }}>
-          <AbsoluteFill style={{ transform: `scale(${1.06 + 0.03 * p})`, filter: isLightTheme(t) ? "blur(7px) brightness(0.95) saturate(0.5)" : "blur(5px) brightness(0.5) saturate(0.6)", opacity: isLightTheme(t) ? 0.5 : 1 }}>
+          {spec.tex ? <TexLayer tex={spec.tex} z={1 + 0.03 * p} who="CollageGround" /> : null}
+          <AbsoluteFill style={{ transform: `scale(${1.06 + 0.03 * p})`, filter: isLightTheme(t) ? "blur(7px) brightness(0.95) saturate(0.5)" : `blur(5px) brightness(${dim}) saturate(0.6)`, opacity: isLightTheme(t) ? 0.5 : 1 }}>
             {spec.items.map((it, i) => {
               const h = 520 + random(`cg${seed}-${i}-h`) * 160;
               const w = (h * it.size[0]) / it.size[1];

@@ -213,6 +213,9 @@ export type FlapRender = {
   back?: React.ReactNode; // HTML on the flap's underside (a card)
   under?: React.ReactNode; // HTML seen in the opening once it lifts
   dx?: number; // a later slide of the whole flap (px)
+  // Designer Gate 2 v2 M7 (WCL-E02 act 1, 2 Dec 2026): a finished back - laid paper, hatching on the side away from the
+  // light, a 2 px ink edge, nothing of the print ghosting through, and a fold shadow along the hinge
+  finish?: boolean;
 };
 
 export const Flap: React.FC<{ f: FlapRender; time: number; worldW: number; worldH: number }> = ({ f: fl, time, worldW, worldH }) => {
@@ -261,8 +264,18 @@ export const Flap: React.FC<{ f: FlapRender; time: number; worldW: number; world
         </div>
         {lifting ? (
           <div style={{ position: "absolute", inset: 0, overflow: "hidden", backfaceVisibility: "hidden", transform: axisY ? "rotateY(180deg)" : "rotateX(180deg)", background: backTint, boxShadow: `0 ${6 + 10 * (1 - turn)}px ${14}px ${P.engraverInk}44` }}>
-            {/* the print shows through the back of the sheet, mirrored and faint */}
-            <div style={{ position: "absolute", inset: 0, opacity: 0.1, transform: axisY ? "scaleX(-1)" : "scaleY(-1)", filter: "blur(0.6px)" }}>{frontArt}</div>
+            {/* the print shows through the back of the sheet, mirrored and faint (not on a finished back) */}
+            {fl.finish ? null : <div style={{ position: "absolute", inset: 0, opacity: 0.1, transform: axisY ? "scaleX(-1)" : "scaleY(-1)", filter: "blur(0.6px)" }}>{frontArt}</div>}
+            {fl.finish ? (
+              <>
+                <div style={{ position: "absolute", inset: 0, background: P.laidPaper }} />
+                {/* hatching on the side away from the light (the light is top-left on the plates) */}
+                <div style={{ position: "absolute", inset: 0, background: `repeating-linear-gradient(135deg, ${P.engraverInk}2E 0 1.4px, transparent 1.4px 7px)`, WebkitMaskImage: "linear-gradient(110deg, transparent 35%, #000 85%)", maskImage: "linear-gradient(110deg, transparent 35%, #000 85%)" }} />
+                {/* the fold shadow along the hinge (the back is mirrored: the hinge edge is on the same side) */}
+                <div style={{ position: "absolute", inset: 0, background: `linear-gradient(${{ top: "180deg", bottom: "0deg", left: "90deg", right: "270deg" }[fl.hinge]}, #2B211E40 0, transparent 18px)` }} />
+                <div style={{ position: "absolute", inset: 0, border: `2px solid ${P.engraverInk}` }} />
+              </>
+            ) : null}
             {fl.back}
             <div style={{ position: "absolute", inset: 0, background: P.engraverInk, opacity: 0.1 * turn }} />
           </div>

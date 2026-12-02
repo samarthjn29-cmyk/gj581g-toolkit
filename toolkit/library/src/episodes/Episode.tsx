@@ -7,7 +7,7 @@ import { CinematicFinish, type FinishSpec } from "../layers/CinematicFinish";
 import { COMPONENTS } from "../components";
 import { ThemeOverride, ThemeProvider, useTheme } from "../themes";
 import { Ground, groundId, type GroundSpec } from "../layers/Ground";
-import { OpticalStack } from "../layers/OpticalStack";
+import { OpticalGround, OpticalStack } from "../layers/OpticalStack";
 import { PrismSplit } from "../components/PrismSplit";
 import { PageTurn } from "../components/PageTurn";
 import { ColourFlood } from "../components/ColourFlood";
@@ -61,6 +61,7 @@ export type Beat = {
   joinFrom?: { id: string; file: string };
   // VIS-073 CinemaFX (Sam, 30 Nov 2026): dolly (the ground follows at its parallax), rack focus, rays, dust, flare, flicker
   fx?: CinemaFXSpec;
+  clean?: boolean; // grounds v3 (DIRECTOR rule 25): TODAY footage keeps its own surface - no act grain, grade wash or film dust on it
   groundInTheme?: boolean; // a themeId shot draws its ground too, in its own theme (episode 2 two-theme art grounds); off for the locked acts, where a themeId shot never showed its ground
   note?: string;
 };
@@ -281,7 +282,7 @@ const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean | number }> = ({ bea
         if (motionBlur && prev && b.transitionIn && MOVING.has(b.transitionIn)) body = <BlurWindow frames={Math.round(0.8 * fps)} samples={typeof motionBlur === "number" ? motionBlur : 12}>{body}</BlurWindow>;
         return (
           <Sequence key={b.id} from={from} durationInFrames={dur} name={`${b.id} ${b.component}`}>
-            <OpticalStack grid={entry?.grid ?? true}>{body}</OpticalStack>
+            <OpticalStack grid={entry?.grid ?? true} grain={!b.clean}>{body}</OpticalStack>
           </Sequence>
         );
       })}
@@ -290,10 +291,13 @@ const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean | number }> = ({ bea
 };
 
 // A shot in its own theme paints that theme's canvas over the act's moving colour fields (act 3's last shot is act 4's dark room).
-const ShotCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const t = useTheme();
-  return <AbsoluteFill style={{ background: t.colors.canvas }}>{children}</AbsoluteFill>;
-};
+// grounds v3 (2 Dec 2026): the theme's whole layer 1 (canvas, blobs, texture), not one solid colour.
+const ShotCanvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <AbsoluteFill>
+    <OpticalGround grid={false} />
+    {children}
+  </AbsoluteFill>
+);
 
 export const Episode: React.FC<EpisodeProps> = ({ themeId, beats, voice, audio = [], runningHead, finish, motionBlur, previewMode }) => (
   // previewMode: a test cut for Sam with candidate (Planned) pieces; frames carry BUILD PREVIEW. Never for a delivery.
@@ -301,7 +305,7 @@ export const Episode: React.FC<EpisodeProps> = ({ themeId, beats, voice, audio =
     <ThemeProvider themeId={themeId}>
       <AbsoluteFill>
         {finish ? (
-          <CinematicFinish spec={finish}>
+          <CinematicFinish spec={finish} cleanFrames={beats.filter((b) => b.clean).map((b) => [Math.round(b.start * 30), Math.round(b.end * 30)] as [number, number])}>
             <Beats beats={beats} motionBlur={motionBlur} />
           </CinematicFinish>
         ) : (

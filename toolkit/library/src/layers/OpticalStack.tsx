@@ -3,25 +3,16 @@ import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
 import { useTheme } from "../themes";
 import { assetFile, checkAsset, useAsset, useRegistryMode } from "../registry";
 
-// LOK-010 OpticalStack: the five-layer frame every shot sits in, all from the active theme.
-// 1 canvas (+ optional hairline grid and faint corner glows), 2 evidence (children), 3 callouts,
-// 4 grade, 5 grain (pattern changes every N frames) and vignette.
-export const OpticalStack: React.FC<{
-  children: React.ReactNode;
-  callouts?: React.ReactNode;
-  grid?: boolean;
-}> = ({ children, callouts, grid = true }) => {
-  useAsset("LOK-010");
+// grounds v3 (WCL-E02 act 1, 2 Dec 2026): layer 1 on its own, so a shot in its own theme (Episode's ShotCanvas) draws
+// that theme's canvas, blobs and texture instead of one solid colour (Forest shots were a flat #1D3A2E).
+export const OpticalGround: React.FC<{ grid?: boolean }> = ({ grid = true }) => {
   const t = useTheme();
   const mode = useRegistryMode();
   const frame = useCurrentFrame();
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const seed = Math.floor(frame / t.optical.grainStepFrames);
   const corners = ["0% 0%", "100% 0%", "100% 100%"];
   return (
-    <AbsoluteFill
-      style={{ backgroundColor: t.colors.canvas, overflow: "hidden" }}
-    >
+    <AbsoluteFill style={{ backgroundColor: t.colors.canvas, overflow: "hidden" }}>
       {grid && t.colors.grid ? (
         <svg
           width={1920}
@@ -73,8 +64,33 @@ export const OpticalStack: React.FC<{
           }}
         />
       ))}
+    </AbsoluteFill>
+  );
+};
+
+// LOK-010 OpticalStack: the five-layer frame every shot sits in, all from the active theme.
+// 1 canvas (+ optional hairline grid and faint corner glows), 2 evidence (children), 3 callouts,
+// 4 grade, 5 grain (pattern changes every N frames) and vignette.
+export const OpticalStack: React.FC<{
+  children: React.ReactNode;
+  callouts?: React.ReactNode;
+  grid?: boolean;
+  grain?: boolean; // grounds v3: false on a `clean` beat (TODAY footage keeps its own surface: no grade wash, no grain; DIRECTOR rule 25)
+}> = ({ children, callouts, grid = true, grain = true }) => {
+  useAsset("LOK-010");
+  const t = useTheme();
+  const mode = useRegistryMode();
+  const frame = useCurrentFrame();
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const seed = Math.floor(frame / t.optical.grainStepFrames);
+  return (
+    <AbsoluteFill
+      style={{ backgroundColor: t.colors.canvas, overflow: "hidden" }}
+    >
+      <OpticalGround grid={grid} />
       <AbsoluteFill>{children}</AbsoluteFill>
       {callouts ? <AbsoluteFill>{callouts}</AbsoluteFill> : null}
+      {grain ? (<>
       <AbsoluteFill
         style={{
           background:
@@ -98,6 +114,7 @@ export const OpticalStack: React.FC<{
           <rect width="100%" height="100%" filter={`url(#grain${uid})`} />
         </svg>
       </AbsoluteFill>
+      </>) : null}
       <AbsoluteFill
         style={{
           background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,${t.optical.vignette}) 100%)`,

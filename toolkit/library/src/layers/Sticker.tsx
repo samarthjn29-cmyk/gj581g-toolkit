@@ -30,6 +30,7 @@ export type StickerSpec = {
   tag?: { text: string; dy?: number; untilSec?: number; align?: "centre" | "right" }; // '\n' breaks the tag into lines; right: under the sticker's right end (off a page card beside it)
   highlights?: { box: readonly [number, number, number, number]; atSec: number }[]; // source px; the marker wipes in over 0.7 s, as on a page card (WCL-E01 act 6: the p.25 wish strip)
   untilSec?: number; // leaves from here
+  badge?: boolean; // a portrait badge (study option G): the square crop shown round, in an accent ring, upright; real portraits only, with a name tag
   exit?: "sink" | "unwipe";
 };
 
@@ -54,7 +55,7 @@ export const Sticker: React.FC<{ s: StickerSpec }> = ({ s }) => {
   const h = (w * cr[3]) / cr[2];
   const k = w / cr[2]; // frame px per source px
   const p = interpolate(frame, [sec(s.atSec, fps), sec(s.atSec + 0.6, fps)], [0, 1], { ...clamp, easing: SLOW_OUT });
-  const rest = s.tilt ?? 2;
+  const rest = s.badge ? 0 : s.tilt ?? 2;
   const from = s.fromTilt ?? (rest >= 0 ? rest + 4 : rest - 4); // pops in from about 6 degrees, settles to 2-3
   const tilt = from + (rest - from) * p;
   const scale = 0.94 + 0.06 * p;
@@ -92,7 +93,7 @@ export const Sticker: React.FC<{ s: StickerSpec }> = ({ s }) => {
       <div style={{ position: "absolute", inset: 0, transform: `rotate(${tilt.toFixed(2)}deg) scale(${scale.toFixed(4)})`, opacity: op, filter: "drop-shadow(0px 8px 10px rgba(0,0,0,0.30))" }}>
         {s.crop ? (
           <div style={{ position: "absolute", inset: 0, filter: edge > 0 ? `url(#${fid})` : undefined }}>
-            <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+            <div style={{ position: "absolute", inset: 0, overflow: "hidden", ...(s.badge ? { borderRadius: "50%", boxShadow: `0 0 0 5px ${t.colors.accent}` } : {}) }}>
               <Img src={src} style={{ position: "absolute", left: -cr[0] * k, top: -cr[1] * k, width: s.size[0] * k, height: s.size[1] * k, maxWidth: "none" }} />
             </div>
           </div>

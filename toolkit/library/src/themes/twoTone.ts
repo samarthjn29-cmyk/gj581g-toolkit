@@ -25,6 +25,7 @@ export const roseClay: Theme = {
     panel: "#F6E3DA",
     chip: "rgba(250,238,232,0.94)",
     dimMask: "rgba(229,191,175,0.86)",
+    pen: "#C23A2B",
     leaks: [],
   },
   optical: {
@@ -52,6 +53,7 @@ export const forest: Theme = {
     panel: "#26483A",
     chip: "rgba(14,32,24,0.80)",
     dimMask: "rgba(18,40,30,0.84)",
+    pen: "#E2553F",
     leaks: [],
   },
   optical: {

@@ -36,6 +36,7 @@ export type EntryObject = {
   label?: { text: string; atSec?: number };
   illustrative?: boolean;
   shadow?: boolean;
+  edge?: number; // a print's paper border (px, laid paper), for a whole photo set down as a framed print (WCL-E02 act 1 v4 R1: the registered cut-out is broken)
   shape?: "flat" | "solid"; // flat things (a page, spectacles lying open) cast a drop shadow; solid things (a pot, a jar) a contact shadow
 };
 export type ObjectEntranceProps = { objects: EntryObject[]; caption?: string; startSec?: number };
@@ -121,7 +122,7 @@ const Thing: React.FC<{ o: EntryObject }> = ({ o }) => {
   const ap = a ? interpolate(frame, [sec(a.atSec, fps), sec(a.atSec + 0.6, fps)], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) }) : 0;
   const flip = a?.kind === "swap" ? ap * 180 : 0;
   const tilt = a?.kind === "tilt" ? -18 * ap : 0;
-  const imgStyle: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", maxWidth: "none" };
+  const imgStyle: React.CSSProperties = { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", maxWidth: "none", ...(o.edge ? { boxSizing: "border-box", border: `${o.edge}px solid #F4EAD5` } : {}) };
   const maskStyle = (u: string): React.CSSProperties => ({ WebkitMaskImage: `url(${u})`, maskImage: `url(${u})`, WebkitMaskSize: "100% 100%", maskSize: "100% 100%" });
   const solid = (o.shape ?? (k === "setDown" || k === "roll" || k === "grow" ? "solid" : "flat")) === "solid";
   const shadow = o.shadow !== false && solid;

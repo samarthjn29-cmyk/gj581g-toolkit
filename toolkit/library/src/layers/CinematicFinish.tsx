@@ -14,7 +14,8 @@ export type FinishSpec = { shake?: number; split?: number; warm?: number; dust?:
 
 const target = (k: number, s: string) => (random(`cf-${s}-${k}`) - 0.5) * 2;
 
-export const CinematicFinish: React.FC<{ spec?: FinishSpec; children: React.ReactNode }> = ({ spec = {}, children }) => {
+// cleanFrames (grounds v3, DIRECTOR rule 25): act frame ranges of `clean` beats (TODAY footage), where no film dust falls
+export const CinematicFinish: React.FC<{ spec?: FinishSpec; children: React.ReactNode; cleanFrames?: [number, number][] }> = ({ spec = {}, children, cleanFrames = [] }) => {
   useAsset("LOK-030");
   const t = useTheme();
   const frame = useCurrentFrame();
@@ -22,7 +23,7 @@ export const CinematicFinish: React.FC<{ spec?: FinishSpec; children: React.Reac
   const shake = Math.min(0.6, spec.shake ?? 0.45);
   const split = Math.min(1.2, spec.split ?? 1);
   const warm = Math.min(0.12, spec.warm ?? 0.08);
-  const dust = Math.min(0.3, spec.dust ?? 0.18);
+  const dust = cleanFrames.some(([a, b]) => frame >= a && frame < b) ? 0 : Math.min(0.3, spec.dust ?? 0.18);
   const flicker = Math.min(0.015, spec.flicker ?? 0.01);
   // eased hand-held breath between targets that change every 6 frames
   const k = Math.floor(frame / 6);

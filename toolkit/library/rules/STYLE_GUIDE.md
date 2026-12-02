@@ -118,3 +118,12 @@ Measured targets (median frame, `toolkit/study/frame_metrics.py` on the act's 72
 1. Each act has a home style used richly: 3-6 plates an act (opening plate, the ground behind the demonstration, a page ground, a closing plate). A plate may return in a later act as a callback when it is useful. This replaces the per-episode plate caps of 29 Nov; the 4-5 styles per video rule stays.
 2. The act's demonstration is drawn inside its style (episode 2 act 1: the bench on a cyanotype wall, the leaf and seal as cyanotype prints, the watch-glass print as the hero object).
 3. Art uses true, saturated pigment colours (`PIGMENTS` in `src/layers/artPalette.ts`) instead of being pulled into the theme's muted family; the theme's saffron stays the one accent. The themes (Rose Clay, Forest) keep cards and text (Sam: "Art carries the colour (Recommended)"). Evidence stays on calm grounds.
+
+## Finish checks (Designer, WCL-E02 act 1 Gate 2 v2, 2 Dec 2026)
+1. A shot that borrows one theme's type over another theme's ground (`themeId` + `groundInTheme`) has its text colour checked against the rendered ground, not the theme token; under 4.5:1 is a MUST (U1: Forest cream ink on a cream plate was invisible).
+2. Chips and tags never touch or overlap: at least 16 px between stacked chips, and a source tag never sits under or behind a keyword chip; measured on the full-size still.
+3. Text on small repeated objects (slips, spines, labels on props) obeys the 20 px floor or carries no text; only the subject object carries the words.
+4. Dim, night and veil states stay in the act's warm family (Rose Clay dark `#4A2E2A`, Forest dark `#1F3A2E`), never a cold blue-grey; any light band starts from a source inside the frame.
+5. Anything that opens, folds or lifts (a flap, a cover, a slip) shows a finished back: paper texture, hatching, an ink edge, a fold shadow, opaque; never a flat panel with the drawing ghosting through.
+6. Everyday objects drawn for scale (a rice grain, a glass, a dish) take their real silhouette and asymmetry (tapered ends, rim highlight, meniscus); a symmetric capsule or a glowing ring reads as a default shape.
+7. One tag tone per frame: over footage and photos every mono tag is on the dark chip.

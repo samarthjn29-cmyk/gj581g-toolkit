@@ -19,7 +19,38 @@ import { DatelineTag, type DatelineTagProps } from "../components/DatelineTag";
 // a dateline (TXT-011) over any component, for components that draw none of their own (EngravingPlate VIS-078 leaves
 // its honesty tags to the episode layer: "Honesty tags are the episode layer's, not the plate's").
 // `marks`: an accent ring on a named part (objects rule 4) or a thin leader from it, in frame px and shot seconds
-export type OverlayMark = { kind: "ring" | "leader"; atSec: number; at: readonly [number, number]; r?: number; to?: readonly [number, number] };
+// pen (Designer v3, Sam 2 Dec 2026 "the Johnny Harris way"): a hand mark in the theme's red pen, drawn on with a wipe and a
+// slight boil (the path re-jitters every 4 frames): ring (rx = r, ry = ry ?? r*0.7), underline (at -> to) or arrow (tail
+// `to` -> head `at`). One per beat; it lies under the chips so text stays crisp.
+// study options F and J (PolyMatter / Search Party, Sam 2 Dec 2026): "lit" lights one phrase on a real page - the box
+// at -> to wipes on in the accent highlighter and, with `dim` [x, y, w, h], the rest of that page area dims to about 60%
+// (one phrase per page); "callout" is a red-ringed dot on a real photo or print with a leader to a mono pill at `to`
+// (`text`), drawn in 0.5 s, one per shot.
+export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout"; atSec: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; dim?: readonly [number, number, number, number]; text?: string };
+
+const jit = (seed: number) => {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296 - 0.5; };
+};
+const penPath = (m: OverlayMark, boil: number): string => {
+  const R = jit(97 + boil * 13);
+  const [x, y] = m.at;
+  if (m.kind === "ring") {
+    const rx = m.r ?? 60, ry = m.ry ?? rx * 0.7;
+    const pts: string[] = [];
+    const N = 40;
+    for (let i = 0; i <= N; i++) {
+      const a = -2.4 + (i / N) * Math.PI * 2.18; // a little more than one turn, the ends overlapping like a real pen loop
+      const k = 1 + 0.05 * Math.sin(i * 0.7) + R() * 0.035 + (i / N) * 0.06;
+      pts.push(`${(x + Math.cos(a) * rx * k).toFixed(1)} ${(y + Math.sin(a) * ry * k).toFixed(1)}`);
+    }
+    return "M " + pts.join(" L ");
+  }
+  const to = m.to ?? [x + 200, y];
+  const [ax, ay, bx, by] = m.kind === "arrow" ? [to[0], to[1], x, y] : [x, y, to[0], to[1]];
+  const mx = (ax + bx) / 2 + R() * 10, my = (ay + by) / 2 + R() * 10 + (m.kind === "underline" ? 5 : -18);
+  return `M ${ax + R() * 3} ${ay + R() * 3} Q ${mx} ${my} ${bx + R() * 3} ${by + R() * 3}`;
+};
 export type ShotOverlaySpec = { chips?: KeywordPanel[]; quotes?: QuotePanel[]; stickers?: StickerSpec[]; drift?: number; spectrum?: SpectrumRow[]; rays?: OverlayRaySpec[]; labels?: LabelSpec[]; tag?: DatelineTagProps; marks?: OverlayMark[] };
 
 const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
@@ -32,6 +63,54 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
         const p = Math.min(1, Math.max(0, (frame / fps - m.atSec) / 0.45));
         if (p <= 0) return null;
         const e = 1 - Math.pow(1 - p, 3);
+        if (m.kind === "lit") {
+          const to = m.to ?? [m.at[0] + 200, m.at[1] + 40];
+          const [x0, y0, x1, y1] = [m.at[0] - 6, m.at[1] - 4, to[0] + 6, to[1] + 4];
+          const dimK = Math.min(1, Math.max(0, (frame / fps - m.atSec + 0.4) / 0.8));
+          return (
+            <g key={i}>
+              {m.dim ? <path d={`M ${m.dim[0]} ${m.dim[1]} h ${m.dim[2]} v ${m.dim[3]} h ${-m.dim[2]} Z M ${x0} ${y0} v ${y1 - y0} h ${x1 - x0} v ${y0 - y1} Z`} fillRule="evenodd" fill="#1A120E" opacity={0.4 * dimK} /> : null}
+              <rect x={x0} y={y0} width={(x1 - x0) * e} height={y1 - y0} rx={3} fill={t.colors.accentSoft} style={{ mixBlendMode: "multiply" }} />
+            </g>
+          );
+        }
+        if (m.kind === "callout") {
+          const pen = t.colors.pen ?? t.colors.accent;
+          const to = m.to ?? [m.at[0] + 200, m.at[1] - 120];
+          const lx = m.at[0] + (to[0] - m.at[0]) * e, ly = m.at[1] + (to[1] - m.at[1]) * e;
+          const tw = (m.text ?? "").length * 14.5 + 26;
+          const left = to[0] >= m.at[0];
+          return (
+            <g key={i}>
+              <circle cx={m.at[0]} cy={m.at[1]} r={13} fill="none" stroke={pen} strokeWidth={4} />
+              <circle cx={m.at[0]} cy={m.at[1]} r={5} fill={pen} />
+              <line x1={m.at[0]} y1={m.at[1]} x2={lx} y2={ly} stroke={pen} strokeWidth={3} strokeLinecap="round" />
+              {e >= 0.98 && m.text ? (
+                <g>
+                  <rect x={left ? to[0] : to[0] - tw} y={to[1] - 19} width={tw} height={38} rx={19} fill={pen} />
+                  <text x={left ? to[0] + 13 : to[0] - tw + 13} y={to[1] + 7} fontFamily={t.fonts.mono} fontSize={22} letterSpacing={2} fill="#FBF3EC">{m.text}</text>
+                </g>
+              ) : null}
+            </g>
+          );
+        }
+        if (m.pen || m.kind === "underline" || m.kind === "arrow") {
+          const pen = t.colors.pen ?? t.colors.accent;
+          const d = penPath(m, Math.floor(frame / 4) % 3);
+          const L = 4000;
+          const head = m.kind === "arrow" && e > 0.85 ? (() => {
+            const to = m.to ?? [m.at[0] + 200, m.at[1]];
+            const ang = Math.atan2(m.at[1] - to[1], m.at[0] - to[0]);
+            const hx = m.at[0], hy = m.at[1], s = 26;
+            return <path d={`M ${hx - s * Math.cos(ang - 0.45)} ${hy - s * Math.sin(ang - 0.45)} L ${hx} ${hy} L ${hx - s * Math.cos(ang + 0.45)} ${hy - s * Math.sin(ang + 0.45)}`} fill="none" stroke={pen} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />;
+          })() : null;
+          return (
+            <g key={i} opacity={0.92}>
+              <path d={d} fill="none" stroke={pen} strokeWidth={6.5} strokeLinecap="round" strokeLinejoin="round" pathLength={L} strokeDasharray={L} strokeDashoffset={L * (1 - e)} />
+              {head}
+            </g>
+          );
+        }
         if (m.kind === "ring") {
           const r = m.r ?? 60;
           const C = 2 * Math.PI * r;

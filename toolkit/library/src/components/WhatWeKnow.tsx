@@ -20,6 +20,7 @@ export type WhatWeKnowProps = {
   beside?: { srcId: string; file?: string; imgSize: readonly [number, number]; focus?: readonly [number, number]; label?: string };
   side?: "left" | "right";
   startSec?: number;
+  newPerReturn?: number; // WCL-E02 act 1 Gate 2 v2 (2 Dec 2026): lines written on their words in this return (default 1; the list's first showing may write up to 3)
 };
 
 const CARD = { w: 700, h: 760, row: 92 };
@@ -36,10 +37,11 @@ const Beside: React.FC<{ b: NonNullable<WhatWeKnowProps["beside"]>; side: "left"
   );
 };
 
-export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", lines, beside, side = "left", startSec = 0 }) => {
+export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", lines, beside, side = "left", startSec = 0, newPerReturn = 1 }) => {
   useAssets(["VIS-054", "MOT-001", "MOT-002", ...(beside ? [beside.srcId] : [])]);
   if (lines.length > 6) throw new Error("WhatWeKnow: up to 6 lines.");
-  if (lines.filter((l) => l.atSec !== undefined).length > 1) throw new Error("WhatWeKnow: one new line per return.");
+  if (newPerReturn < 1 || newPerReturn > 3) throw new Error("WhatWeKnow: newPerReturn 1-3.");
+  if (lines.filter((l) => l.atSec !== undefined).length > newPerReturn) throw new Error(`WhatWeKnow: ${newPerReturn} new line(s) per return.`);
   const t = useTheme();
   const P = { ...t.colors, ...(t.paper ?? {}) };
   const frame = useCurrentFrame();
