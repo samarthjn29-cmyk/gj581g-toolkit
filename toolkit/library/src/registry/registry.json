@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T08:46:05.039Z",
+ "generated": "2026-12-02T09:03:35.337Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -46,7 +46,7 @@
     "src/components/ParallaxCutout.tsx"
    ],
    "status": "Active",
-   "use": "Best use: the first appearance of a named person or a hero subject. Limit: max 8 beats per episode. Not for: repeating a portrait already shown.",
+   "use": "Best use: the first appearance of a named person or a hero subject. Limit: max 8 beats per episode. Not for: repeating a portrait already shown. (exception: WCL-E02 act 1 repeats Dalton's portrait once)",
    "maxBeats": 8,
    "maxShare": null
   },
@@ -1664,8 +1664,8 @@
     "src/layers/LineBoil.tsx"
    ],
    "status": "Active",
-   "use": "Best use: our own line drawings (map pins and rings, routes, connectors, hatched period drawings). Limit: max 16 beats per episode; amplitude <= 2 px. Not for: text, photos, real scans or data charts.",
-   "maxBeats": 16,
+   "use": "Best use: our own line drawings (map pins and rings, routes, connectors, hatched period drawings). Limit: max 20 beats per episode; amplitude <= 2 px. Not for: text, photos, real scans or data charts.",
+   "maxBeats": 20,
    "maxShare": null
   },
   "TEX-005": {
@@ -1676,8 +1676,8 @@
     "src/layers/EngravingHatch.tsx"
    ],
    "status": "Active",
-   "use": "Best use: drawn period objects and scenes (a diary, a room, instruments). Limit: max 10 beats per episode. Not for: modern scenes, photos, real scans or text.",
-   "maxBeats": 10,
+   "use": "Best use: drawn period objects and scenes (a diary, a room, instruments). Limit: max 60 beats per episode. Not for: modern scenes, photos, real scans or text.",
+   "maxBeats": 60,
    "maxShare": null
   },
   "MUS-007": {
@@ -4125,8 +4125,8 @@
     "no image)"
    ],
    "status": "Active",
-   "use": "Best use: the 1995 answer named as a citation (WCL-E01 act 7 E2 tease; episode 2 where the paper is told). Limit: max 4 beats per episode. Not for: quoting the paper's text or figures (copyright).",
-   "maxBeats": 4,
+   "use": "Best use: the 1995 answer named as a citation (WCL-E01 act 7 E2 tease; episode 2 where the paper is told). Limit: max 8 beats per episode. Not for: quoting the paper's text or figures (copyright).",
+   "maxBeats": 8,
    "maxShare": null
   },
   "SRC-071": {
@@ -4235,6 +4235,56 @@
    "status": "Active",
    "use": "Best use: episode 2's 1844 world as a hand-coloured medical-atlas engraving (the eye in section, the watch-glass, the surgeon's study wall behind the LabBench demonstration), used richly through its act. Limit: max 6 plates an act, 12 an episode; ILLUSTRATION tag on any drawing that stands for a real thing. Not for: a real person's likeness, gore, or behind evidence pages being read.",
    "maxBeats": null,
+   "maxShare": null
+  },
+  "VIS-079": {
+   "id": "VIS-079",
+   "folder": "1_Visuals",
+   "name": "EngravingPlate_SpeckScene",
+   "paths": [],
+   "status": "Planned",
+   "use": "Limit: max 25 beats per episode.",
+   "maxBeats": 25,
+   "maxShare": null
+  },
+  "VIS-080": {
+   "id": "VIS-080",
+   "folder": "1_Visuals",
+   "name": "EngravingPlate_GeraniumScene",
+   "paths": [],
+   "status": "Planned",
+   "use": "Limit: max 12 beats per episode.",
+   "maxBeats": 12,
+   "maxShare": null
+  },
+  "VIS-081": {
+   "id": "VIS-081",
+   "folder": "1_Visuals",
+   "name": "EngravingPlate_WashesFlapsStudy",
+   "paths": [],
+   "status": "Planned",
+   "use": "Limit: max 55 beats per episode.",
+   "maxBeats": 55,
+   "maxShare": null
+  },
+  "SRC-074": {
+   "id": "SRC-074",
+   "folder": "11_Sources",
+   "name": "Hunt1995_Science_p985_quote",
+   "paths": [],
+   "status": "Active",
+   "use": "Limit: max 8 beats per episode.",
+   "maxBeats": 8,
+   "maxShare": null
+  },
+  "SRC-075": {
+   "id": "SRC-075",
+   "folder": "11_Sources",
+   "name": "PocketWatch_period_TBD",
+   "paths": [],
+   "status": "Planned",
+   "use": "Limit: max 2 beats per episode.",
+   "maxBeats": 2,
    "maxShare": null
   }
  }

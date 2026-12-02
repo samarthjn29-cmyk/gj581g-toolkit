@@ -142,10 +142,10 @@ S = {
 "R": ("VIS-077, VIS-078, NEW-3", "TXT-020, TXT-010", "MOT-016, MOT-013", "TRN-002", ROSE, "", "SRC-013, SRC-014",
       P + "geranium_stang_flowerhead_cutout.png; " + P + "laurel_runicearth_leaf_cutout.png", "",
       "Calm, then the comic peak. R BENCH: CLEAR: TRN-002 DraftingWipe (the lit line becomes the stroke); VIS-077 set up exactly as in M (callback), the blue glass resting at left. Tag RE-STAGED · SIMULATED while the blue glass is on screen. Eye [940, 330].",
-      [("A clear watch-glass slides in from the right over the geranium on 'see-through' 155.83: nothing changes; label `RANSOME, 1844: CLEAR`; SFX-028 at 156.6. Monocle Egg (NEW-6, size 0.24, clear of all tags) peeks in from bottom right at 157.2 in the pause (SFX-026 on the pop).", "SFX-028, SFX-026",
-        {"vis": "VIS-077, VIS-078, NEW-3, NEW-6", "new": "NEW-6: Monocle Egg pop-up as a registered overlay"}),
-       ("Peak. The egg side-eyes on 'Well' 158.13; on 'there goes' 158.73 the blue label is struck (`DALTON'S GUESS: A BLUE FLUID`, TXT-020), the blue glass leaves to the left and the framed Fig. 1's blue drains (NEW-3); the egg raises his brow at 159.6 and is gone by 160.3; out: focus match into the framed Fig. 1 [940, 330].", "",
-        {"vis": "VIS-077, VIS-078, NEW-3, NEW-6", "new": "NEW-3: the framed Fig. 1's vitreous drain"})]),
+      [("A clear watch-glass slides in from the right over the geranium on 'see-through' 155.83: nothing changes; label `RANSOME, 1844: CLEAR`; SFX-028 at 156.6. The pause holds on the clear glass (no mascot: Sam, 2 Dec 2026, the Monocle Egg is retired).", "SFX-028",
+        {"vis": "VIS-077, VIS-078, NEW-3"}),
+       ("Peak. On 'there goes' 158.73 the blue label is struck (`DALTON'S GUESS: A BLUE FLUID`, TXT-020), the blue glass leaves to the left and the framed Fig. 1's blue drains (NEW-3); hold; out: focus match into the framed Fig. 1 [940, 330].", "",
+        {"vis": "VIS-077, VIS-078, NEW-3", "new": "NEW-3: the framed Fig. 1's vitreous drain"})]),
 "S": ("VIS-078, NEW-3, VIS-073", "TXT-024, TXT-010", "MOT-009, MOT-016, MOT-013", "TRN-015", ROSE, "TEX-005", "", "", "NEW-3: `eye` flap 3 over drawn fragments",
       "Calm (MUS-016 reprise). S FLAP 3: TRN-015 FocusMatchCut from [940, 330] to VIS-078 `eye` full frame, its blue drained. The 1982 photograph (copyright) is neither shown nor mentioned. Tag ILLUSTRATION · DRAWN. Subject the fragments [960, 560].",
       [("Match lands on the drained eye, full frame.", "", {}),
@@ -217,6 +217,14 @@ for r in rows:
         r[21] += " FC2: the retina wash is an arc round the back of the eye only, never a ring in front of the lens. No FIG. numbers on any plate (captions off)."
     if r[0] == "E02-A1-60":
         r[21] = r[21].replace("label `A POCKET WATCH · c. [record date]`.", "label `A POCKET WATCH · c. YYYY` (FC2: year from the museum record; PD/CC0, made 1844 or earlier; never 'Ransome's').")
+
+# Sam, 2 Dec 2026, Gate 1: new assets approved and registered (NEW-1..5 -> IDs); NEW-6 (Monocle Egg) dropped.
+IDMAP = {"NEW-1": "VIS-079", "NEW-2": "VIS-080", "NEW-3": "VIS-081", "NEW-4": "SRC-074", "NEW-5": "SRC-075"}
+import re as _re
+for r in rows:
+    for c in range(8, 22):
+        if isinstance(r[c], str):
+            r[c] = _re.sub(r"NEW-[1-5]", lambda m: IDMAP[m.group(0)], r[c])
 assert len(rows) == len(C)
 json.dump(rows, open("act1_rows.json", "w"), indent=1, ensure_ascii=False)
 print(len(rows), "rows")
