@@ -4,6 +4,7 @@ import { useTheme } from "../themes";
 import { useAssets, useSourceFile } from "../registry";
 import { drift, SLOW_OUT } from "../motion";
 import { PIGMENTS } from "../layers/artPalette";
+import { HatchDefs, hatch } from "../layers/EngravingHatch";
 
 // VIS-077 LabBench (demonstration study, 2 Dec 2026; Sam: "unfortunately i can't shoot and you will have to design the
 // demonstrations here."). A drawn bench where a historical test is re-staged: real cut-out objects rest on it and glass
@@ -35,7 +36,8 @@ export type LabBenchProps = {
   benchTop?: number; // y of the bench's back edge
   tag: string; // honesty tag, always shown: "RE-STAGED · DRAWN", "SIMULATED"
   tagAtSec?: number;
-  wall?: "theme" | "ground"; // ground: the wall is left open so the shot's art ground shows behind the bench
+  wall?: "theme" | "ground";
+  style?: "plain" | "engraving"; // engraving: the bench drawn as a hand-coloured engraving (VIS-078 world): laid paper, ochre wash, hatched grain // ground: the wall is left open so the shot's art ground shows behind the bench
   startSec?: number;
 };
 
@@ -45,8 +47,8 @@ const H = 1080;
 
 const mix = (a: string, b: string, t: number) => `color-mix(in srgb, ${a} ${Math.round((1 - t) * 100)}%, ${b})`;
 
-export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], benchTop = 520, tag, tagAtSec = 0.6, wall = "theme" }) => {
-  useAssets(["VIS-077", "MOT-001", "TXT-020"]);
+export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], benchTop = 520, tag, tagAtSec = 0.6, wall = "theme", style = "plain" }) => {
+  useAssets(["VIS-077", "MOT-001", "TXT-020", ...(style === "engraving" ? ["TEX-005"] : [])]);
   if (objects.length > 3) throw new Error("LabBench: at most 3 objects in a shot (calm limit).");
   if (glasses.length > 2) throw new Error("LabBench: at most 2 glasses in a shot (calm limit).");
   for (const g of glasses) if ((g.magnify ?? 1.06) < 1 || (g.magnify ?? 1.06) > 1.1) throw new Error("LabBench: magnify outside 1.00-1.10.");
@@ -79,8 +81,23 @@ export const LabBench: React.FC<LabBenchProps> = ({ objects, glasses = [], bench
           </linearGradient>
         </defs>
         {/* back edge in perspective, front edge thickness */}
-        <polygon points={`${-60},${benchTop} ${W + 60},${benchTop} ${W + 260},${H - 70} ${-260},${H - 70}`} fill={`url(#benchTop${under ? "u" : ""})`} />
-        <polygon points={`${-260},${H - 70} ${W + 260},${H - 70} ${W + 260},${H} ${-260},${H}`} fill={mix(PIGMENTS.ochreDeep, t.colors.ink, 0.35)} />
+        {style === "engraving" ? (
+          <>
+            <defs><HatchDefs prefix={`bh${under ? "u" : ""}`} angle={-8} color={PIGMENTS.engraverInk} /></defs>
+            <polygon points={`${-60},${benchTop} ${W + 60},${benchTop} ${W + 260},${H - 70} ${-260},${H - 70}`} fill={PIGMENTS.laidPaper} />
+            <polygon points={`${-60},${benchTop} ${W + 60},${benchTop} ${W + 260},${H - 70} ${-260},${H - 70}`} fill={PIGMENTS.ochre} opacity={0.72} style={{ mixBlendMode: "multiply" }} />
+            <polygon points={`${-60},${benchTop} ${W + 60},${benchTop} ${W + 260},${H - 70} ${-260},${H - 70}`} fill={hatch(0.18, `bh${under ? "u" : ""}`)} opacity={0.55} />
+            <polygon points={`${-260},${H - 70} ${W + 260},${H - 70} ${W + 260},${H} ${-260},${H}`} fill={PIGMENTS.ochreDeep} />
+            <polygon points={`${-260},${H - 70} ${W + 260},${H - 70} ${W + 260},${H} ${-260},${H}`} fill={hatch(0.75, `bh${under ? "u" : ""}`)} />
+            <line x1={-60} y1={benchTop} x2={W + 60} y2={benchTop} stroke={PIGMENTS.engraverInk} strokeWidth={4} />
+            <line x1={-260} y1={H - 70} x2={W + 260} y2={H - 70} stroke={PIGMENTS.engraverInk} strokeWidth={3} />
+          </>
+        ) : (
+          <>
+            <polygon points={`${-60},${benchTop} ${W + 60},${benchTop} ${W + 260},${H - 70} ${-260},${H - 70}`} fill={`url(#benchTop${under ? "u" : ""})`} />
+            <polygon points={`${-260},${H - 70} ${W + 260},${H - 70} ${W + 260},${H} ${-260},${H}`} fill={mix(PIGMENTS.ochreDeep, t.colors.ink, 0.35)} />
+          </>
+        )}
         <line x1={-60} y1={benchTop} x2={W + 60} y2={benchTop} stroke={mix(wood, t.colors.panel, 0.4)} strokeWidth={3} opacity={0.6} />
         {/* faint grain lines on the bench */}
         {[0.18, 0.37, 0.55, 0.74, 0.9].map((k, i) => {

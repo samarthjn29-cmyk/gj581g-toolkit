@@ -120,4 +120,11 @@ export const PIGMENTS = {
   ochreDeep: "#9C5418",
   vermilion: "#E5432B",
   leafGreen: "#2F8F4E",
+  // hand-coloured engraving (VIS-078, Sam 2 Dec 2026: "Go with the hand coloured engraving.")
+  laidPaper: "#F4EAD5",
+  engraverInk: "#24180F",
+  sapGreen: "#3E9A45",
+  amber: "#E8A93A",
+  rose: "#E77B86",
+  parchmentWash: "#F2D9A8",
 } as const;

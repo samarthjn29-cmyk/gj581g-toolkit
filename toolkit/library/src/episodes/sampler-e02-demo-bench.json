@@ -1,58 +1,70 @@
 {
  "finish": {},
  "motionBlur": 6,
- "episodeId": "WCL-SAMPLER-E02-DEMO-BENCH-V2",
+ "episodeId": "WCL-SAMPLER-E02-DEMO-BENCH-V3",
  "themeId": "LOK-036",
  "previewMode": true,
  "note": "E02 demonstration D1 (the bench), build preview: VIS-077 LabBench is Planned. Draft VO as subtitles, not fact-checked.",
  "audio": [],
  "beats": [
   {
-   "id": "D0_print",
+   "id": "D0_eye",
    "start": 0.0,
-   "end": 6.0,
-   "component": "CyanotypePrint",
+   "end": 7.0,
+   "component": "EngravingPlate",
    "assets": [
-    "VIS-071",
+    "VIS-078",
+    "TEX-005",
     "TXT-024"
    ],
    "props": {
-    "scene": "leafwax",
-    "tone": "prussian",
-    "frame": "full"
+    "scene": "eye"
    },
    "overlay": {
     "chips": [
      {
-      "size": 60,
+      "size": 56,
       "chips": [
        {
         "text": "MANCHESTER · 1844",
-        "atSec": 0.8,
+        "atSec": 0.6,
         "x": 150,
-        "y": 150
+        "y": 140
        }
       ],
-      "untilSec": 5.2,
+      "untilSec": 6.2,
+      "exitSec": 0.3
+     },
+     {
+      "size": 40,
+      "chips": [
+       {
+        "text": "ILLUSTRATION",
+        "atSec": 1.4,
+        "x": 1500,
+        "y": 140
+       }
+      ],
+      "untilSec": 6.2,
       "exitSec": 0.3
      }
     ]
    },
    "focus": [
-    1000,
-    550
+    980,
+    520
    ]
   },
   {
    "id": "D1_bench",
-   "start": 6.0,
-   "end": 31.0,
+   "start": 7.0,
+   "end": 32.0,
    "component": "LabBench",
    "transitionIn": "ink",
    "transition": {
     "at": [
-     1000,
-     600
+     980,
+     520
     ]
    },
    "assets": [
@@ -62,21 +74,20 @@
     "TXT-020",
     "MOT-001",
     "TXT-024",
-    "VIS-071",
-    "TRN-005"
+    "VIS-078",
+    "TRN-005",
+    "TEX-005"
    ],
    "ground": {
     "kind": "art",
-    "art": "cyanotype",
-    "tone": "prussian",
-    "frame": "full",
-    "scene": "leaves",
-    "soften": 0.15
+    "art": "engraving",
+    "scene": "study"
    },
    "props": {
     "tag": "RE-STAGED · DRAWN",
     "tagAtSec": 1.6,
     "wall": "ground",
+    "style": "engraving",
     "objects": [
      {
       "srcId": "SRC-015",
@@ -204,23 +215,23 @@
   },
   {
    "id": "D1_page",
-   "start": 31.0,
-   "end": 42.0,
+   "start": 32.0,
+   "end": 43.0,
    "component": "PageStage",
    "transitionIn": "slide",
    "assets": [
     "VIS-072",
     "SRC-067",
     "TRN-007",
-    "VIS-071"
+    "VIS-078",
+    "TEX-005"
    ],
    "ground": {
     "kind": "art",
-    "art": "cyanotype",
-    "tone": "prussian",
-    "frame": "full",
-    "scene": "fronds",
-    "soften": 0.2
+    "art": "engraving",
+    "scene": "eye",
+    "caption": false,
+    "soften": 0.35
    },
    "props": {
     "srcId": "SRC-067",
@@ -274,19 +285,18 @@
   },
   {
    "id": "D1_kept",
-   "start": 42.0,
-   "end": 50.0,
-   "component": "CyanotypePrint",
+   "start": 43.0,
+   "end": 51.0,
+   "component": "EngravingPlate",
    "transitionIn": "push",
    "assets": [
-    "VIS-071",
+    "VIS-078",
+    "TEX-005",
     "TXT-024",
     "TRN-006"
    ],
    "props": {
-    "scene": "glass",
-    "tone": "prussian",
-    "frame": "full"
+    "scene": "glass"
    },
    "overlay": {
     "chips": [
@@ -297,13 +307,13 @@
         "text": "the watch-glass",
         "atSec": 0.8,
         "x": 150,
-        "y": 150
+        "y": 140
        },
        {
         "text": "kept",
         "atSec": 3.2,
         "x": 150,
-        "y": 240,
+        "y": 230,
         "accent": true
        }
       ],

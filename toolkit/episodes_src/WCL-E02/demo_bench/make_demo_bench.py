@@ -26,18 +26,20 @@ GLASS = {"at": [968, 712], "rx": 380}
 def chips(*groups):
     return {"chips": [{k: v for k, v in {"size": g.get("size", 60), "chips": g["chips"], "untilSec": g.get("untilSec"), "exitSec": 0.3}.items() if v is not None} for g in groups]}
 
-BASE = ["VIS-077", "SRC-014", "SRC-015", "TXT-020", "MOT-001", "TXT-024", "VIS-071"]
+BASE = ["VIS-077", "SRC-014", "SRC-015", "TXT-020", "MOT-001", "TXT-024", "VIS-078"]
 S = []
-CY = {"kind": "art", "art": "cyanotype", "tone": "prussian", "frame": "full"}
-# 0 · 1844 opens as a sun print: the leaf and the seal print pale on Prussian blue (the act's art set, Sam 2 Dec 2026:
-#     one style used richly through the act, in true pigment colour; the same objects the bench then re-stages)
-S.append({"id": "D0_print", "start": 0.0, "end": 6.0, "component": "CyanotypePrint", "assets": ["VIS-071", "TXT-024"],
-          "props": {"scene": "leafwax", "tone": "prussian", "frame": "full"},
-          "overlay": chips({"size": 60, "chips": [{"text": "MANCHESTER · 1844", "atSec": 0.8, "x": 150, "y": 150}], "untilSec": 5.2}),
-          "focus": [1000, 550]})
-S.append({"id": "D1_bench", "start": 6.0, "end": 31.0, "component": "LabBench", "transitionIn": "ink", "transition": {"at": [1000, 600]},
-          "assets": BASE + ["TRN-005"], "ground": dict(CY, scene="leaves", soften=0.15),
-          "props": {"tag": "RE-STAGED · DRAWN", "tagAtSec": 1.6, "wall": "ground",
+# Episode 2 act 1's home style (Sam, 2 Dec 2026: "Go with the hand coloured engraving."): a hand-coloured medical-atlas
+# engraving used as a world through the act: the eye in section opens it, the study wall stands behind the bench, the
+# page lies on the engraved plate, the watch-glass closes it as Fig. 2. Vivid pigment washes (Sam: "not dull colors").
+ENG = {"kind": "art", "art": "engraving"}
+S.append({"id": "D0_eye", "start": 0.0, "end": 7.0, "component": "EngravingPlate", "assets": ["VIS-078", "TEX-005", "TXT-024"],
+          "props": {"scene": "eye"},
+          "overlay": chips({"size": 56, "chips": [{"text": "MANCHESTER · 1844", "atSec": 0.6, "x": 150, "y": 140}], "untilSec": 6.2},
+                           {"size": 40, "chips": [{"text": "ILLUSTRATION", "atSec": 1.4, "x": 1500, "y": 140}], "untilSec": 6.2}),
+          "focus": [980, 520]})
+S.append({"id": "D1_bench", "start": 7.0, "end": 32.0, "component": "LabBench", "transitionIn": "ink", "transition": {"at": [980, 520]},
+          "assets": BASE + ["TRN-005", "TEX-005"], "ground": dict(ENG, scene="study"),
+          "props": {"tag": "RE-STAGED · DRAWN", "tagAtSec": 1.6, "wall": "ground", "style": "engraving",
                     "objects": [dict(WAX, atSec=0.4), dict(LEAF, atSec=1.0)],
                     "glasses": [dict(GLASS, tint=BLUE, inSec=4.2, outSec=11.6, frm="right",
                                      label={"text": "DALTON'S GUESS", "atSec": 4.9, "strikeSec": 10.2, "sub": "A BLUE HUMOUR · SIMULATED"}),
@@ -46,16 +48,16 @@ S.append({"id": "D1_bench", "start": 6.0, "end": 31.0, "component": "LabBench", 
                            {"size": 60, "chips": [{"text": "both go dark", "atSec": 6.6, "x": 1240, "y": 900, "accent": True}], "untilSec": 9.8},
                            {"size": 60, "chips": [{"text": "nothing changes", "atSec": 16.2, "x": 1200, "y": 900, "accent": True}], "untilSec": 23.8}),
           "focus": [968, 712]})
-S.append({"id": "D1_page", "start": 31.0, "end": 42.0, "component": "PageStage", "transitionIn": "slide", "assets": ["VIS-072", "SRC-067", "TRN-007", "VIS-071"],
-          "ground": dict(CY, scene="fronds", soften=0.2),
+S.append({"id": "D1_page", "start": 32.0, "end": 43.0, "component": "PageStage", "transitionIn": "slide", "assets": ["VIS-072", "SRC-067", "TRN-007", "VIS-078", "TEX-005"],
+          "ground": dict(ENG, scene="eye", caption=False, soften=0.35),
           "props": {"srcId": "SRC-067", "file": "public/assets/sources/henry1854_p202.jpg", "imgSize": [1600, 2804], "mode": "pan",
                     "cols": [180, 1600], "width": 1500, "frames": [{"atSec": 0, "y": 1313}, {"atSec": 5.0, "y": 2265}],
                     "highlights": [{"box": [555, 1282, 880, 62], "atSec": 1.0}, {"box": [1195, 2234, 372, 62], "atSec": 6.4}],
                     "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"},
           "focus": [960, 540]})
-S.append({"id": "D1_kept", "start": 42.0, "end": 50.0, "component": "CyanotypePrint", "transitionIn": "push", "assets": ["VIS-071", "TXT-024", "TRN-006"],
-          "props": {"scene": "glass", "tone": "prussian", "frame": "full"},
-          "overlay": chips({"size": 60, "chips": [{"text": "the watch-glass", "atSec": 0.8, "x": 150, "y": 150}, {"text": "kept", "atSec": 3.2, "x": 150, "y": 240, "accent": True}]}),
+S.append({"id": "D1_kept", "start": 43.0, "end": 51.0, "component": "EngravingPlate", "transitionIn": "push", "assets": ["VIS-078", "TEX-005", "TXT-024", "TRN-006"],
+          "props": {"scene": "glass"},
+          "overlay": chips({"size": 60, "chips": [{"text": "the watch-glass", "atSec": 0.8, "x": 150, "y": 140}, {"text": "kept", "atSec": 3.2, "x": 150, "y": 230, "accent": True}]}),
           "focus": [960, 560]})
 
 # the generator keeps "frm" readable in Python; the component's prop is "from"
@@ -64,21 +66,21 @@ for b in S:
         if "frm" in g:
             g["from"] = g.pop("frm")
 
-ep = {"finish": {}, "motionBlur": 6, "episodeId": "WCL-SAMPLER-E02-DEMO-BENCH-V2", "themeId": ROSE, "previewMode": True,
+ep = {"finish": {}, "motionBlur": 6, "episodeId": "WCL-SAMPLER-E02-DEMO-BENCH-V3", "themeId": ROSE, "previewMode": True,
       "note": "E02 demonstration D1 (the bench), build preview: VIS-077 LabBench is Planned. Draft VO as subtitles, not fact-checked.",
       "audio": [], "beats": S}
 out = os.path.join(LIB, "src/episodes/sampler-e02-demo-bench.json")
 json.dump(ep, open(out, "w"), indent=1, ensure_ascii=False)
 
-VO = [(0.4, 5.6, "Manchester, 1844. Dalton has asked for something no one had done before: open my eyes, and look."),
-      (6.5, 9.9, "Ransome did something Dalton could never have done for himself."),
-      (10.2, 15.8, "If Dalton was right, the fluid in his eye was tinted blue, and a blue filter darkens scarlet until it looks like green."),
-      (16.2, 18.4, "That was the guess."),
-      (18.8, 23.0, "What Ransome found was clear."),
-      (23.2, 30.6, "Through Dalton's own eye, scarlet and green looked as different as ever."),
-      (31.4, 36.2, "In his words: perfectly pellucid and free from colour."),
-      (36.6, 41.6, "The contrast of the colours was as great as ever."),
-      (42.4, 49.4, "Whatever made Dalton see the world differently, it wasn't in the glass.")]
+VO = [(0.4, 6.6, "Manchester, 1844. Dalton had asked for something no one had done before: open my eyes, and look."),
+      (7.5, 10.9, "Ransome did something Dalton could never have done for himself."),
+      (11.2, 16.8, "If Dalton was right, the fluid in his eye was tinted blue, and through blue, scarlet and green both turn dark."),
+      (17.2, 19.4, "That was the guess."),
+      (19.8, 24.0, "What Ransome found was clear."),
+      (24.2, 31.6, "Through Dalton's own eye, scarlet and green looked as different as ever."),
+      (32.4, 37.2, "In his words: perfectly pellucid and free from colour."),
+      (37.6, 42.6, "The contrast of the colours was as great as ever."),
+      (43.4, 50.4, "Whatever made Dalton see the world differently, it wasn't in the glass.")]
 def ts(t): return f"{int(t//3600):02d}:{int(t%3600//60):02d}:{int(t%60):02d},{int(round(t%1*1000)):03d}"
 open(os.path.join(HERE, "draft_vo_en.srt"), "w").write("\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{t}\n" for i, (a, b, t) in enumerate(VO)))
 print("written", out)

@@ -9,6 +9,7 @@ import { RisoPrint, type RisoScene } from "../components/RisoPrint";
 import { PaperCutCollage, type PaperCutScene } from "../components/PaperCutCollage";
 import { LinocutPlate, type LinocutScene } from "../components/LinocutPlate";
 import { CyanotypePrint, type CyanotypeScene } from "../components/CyanotypePrint";
+import { EngravingPlate, type EngravingScene } from "../components/EngravingPlate";
 
 // The ground a shot sits on (Sam, 23 Nov 2026: "it gets a bit boring when you use only one background for all
 // your frames"; study styles/BACKGROUNDS_STUDY_2026-11-23.md). The rule: no ground for more than 2 shots in a row,
@@ -34,10 +35,11 @@ export type GroundSpec =
   | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec } // under: the ground the plate lifts off to (Sam, 29 Nov 2026, act 4 v2 Gate 3: the bare colour fields after the lift "can be improved")
   | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "linocut"; scene?: LinocutScene; prism?: boolean; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
+  | { kind: "art"; art: "engraving"; scene?: EngravingScene; caption?: boolean; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; tone?: "tea" | "prussian"; frame?: "sheet" | "full"; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec };
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
-const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071" };
+const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071", engraving: "VIS-078" };
 export const groundId = (g: GroundSpec) => (g.kind === "art" ? ART_IDS[g.art] : GROUND_IDS[g.kind]);
 
 const Dust: React.FC<{ n: number; color: string; opacity: number; seed: number }> = ({ n, color, opacity, seed }) => {
@@ -206,6 +208,8 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
           return <PaperCutCollage scene={spec.scene} startSec={built} soften={spec.soften} />;
         case "linocut":
           return <LinocutPlate scene={spec.scene} prism={spec.prism} seed={spec.seed} startSec={built} soften={spec.soften} />;
+        case "engraving":
+          return <EngravingPlate scene={spec.scene} caption={spec.caption} startSec={built} soften={spec.soften} />;
         case "cyanotype":
           return <CyanotypePrint scene={spec.scene} tone={spec.tone} frame={spec.frame} startSec={built} soften={spec.soften} />;
         default:

@@ -394,5 +394,11 @@
     "beatType": 4,
     "energy": "Calm",
     "grid": false
+  },
+  "EngravingPlate": {
+    "assetId": "VIS-078",
+    "beatType": 4,
+    "energy": "Calm",
+    "grid": false
   }
 }

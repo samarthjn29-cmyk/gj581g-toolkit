@@ -1,35 +1,35 @@
 1
-00:00:00,400 --> 00:00:05,600
-Manchester, 1844. Dalton has asked for something no one had done before: open my eyes, and look.
+00:00:00,400 --> 00:00:06,600
+Manchester, 1844. Dalton had asked for something no one had done before: open my eyes, and look.
 
 2
-00:00:06,500 --> 00:00:09,900
+00:00:07,500 --> 00:00:10,900
 Ransome did something Dalton could never have done for himself.
 
 3
-00:00:10,200 --> 00:00:15,800
-If Dalton was right, the fluid in his eye was tinted blue, and a blue filter darkens scarlet until it looks like green.
+00:00:11,200 --> 00:00:16,800
+If Dalton was right, the fluid in his eye was tinted blue, and through blue, scarlet and green both turn dark.
 
 4
-00:00:16,200 --> 00:00:18,400
+00:00:17,200 --> 00:00:19,400
 That was the guess.
 
 5
-00:00:18,800 --> 00:00:23,000
+00:00:19,800 --> 00:00:24,000
 What Ransome found was clear.
 
 6
-00:00:23,200 --> 00:00:30,600
+00:00:24,200 --> 00:00:31,600
 Through Dalton's own eye, scarlet and green looked as different as ever.
 
 7
-00:00:31,400 --> 00:00:36,200
+00:00:32,400 --> 00:00:37,200
 In his words: perfectly pellucid and free from colour.
 
 8
-00:00:36,600 --> 00:00:41,600
+00:00:37,600 --> 00:00:42,600
 The contrast of the colours was as great as ever.
 
 9
-00:00:42,400 --> 00:00:49,400
+00:00:43,400 --> 00:00:50,400
 Whatever made Dalton see the world differently, it wasn't in the glass.
