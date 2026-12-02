@@ -106,3 +106,18 @@ export const artPaletteFrom = (theme: Theme): ArtPalette => {
 };
 
 export const useArtPalette = () => artPaletteFrom(useTheme());
+
+// Episode 2 pigments (Sam, 2 Dec 2026: "Use a lot more colors in the art." / "I want to make the video feel more lively
+// and more richer and vibrant ... using better colors and not dull colors."). True pigment colours for art styles whose
+// colour IS the style (a cyanotype is Prussian blue), used at full strength instead of being pulled into the theme's
+// muted family. The theme's saffron stays the one accent across them.
+export const PIGMENTS = {
+  prussian: "#1550A8", // a fresh cyanotype's blue
+  prussianDeep: "#0A2F6E",
+  prussianLight: "#3E7FD0",
+  cyanWhite: "#EEF5FC", // the pale print where something lay on the sheet
+  ochre: "#D9892B", // bench wood
+  ochreDeep: "#9C5418",
+  vermilion: "#E5432B",
+  leafGreen: "#2F8F4E",
+} as const;

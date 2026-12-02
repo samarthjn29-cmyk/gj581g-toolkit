@@ -61,6 +61,7 @@ import { ModernistFigure } from "./ModernistFigure";
 import { PageStage } from "./PageStage";
 import { MechanismStage } from "./MechanismStage";
 import { CutawayCallout } from "./CutawayCallout";
+import { LabBench } from "./LabBench";
 import { RayFollow } from "./RayFollow";
 import { CutoutRig } from "./CutoutRig";
 import { Photo25D } from "./Photo25D";
@@ -143,6 +144,7 @@ const IMPL: Record<keyof typeof catalog, LibraryEntry["Component"]> = {
   CutoutRig,
   Photo25D,
   ScaleCompare,
+  LabBench,
 };
 
 export const COMPONENTS: Record<string, LibraryEntry> = Object.fromEntries(

@@ -34,7 +34,7 @@ export type GroundSpec =
   | { kind: "art"; art: "riso"; scene?: RisoScene; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec } // under: the ground the plate lifts off to (Sam, 29 Nov 2026, act 4 v2 Gate 3: the bare colour fields after the lift "can be improved")
   | { kind: "art"; art: "papercut"; scene?: PaperCutScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "linocut"; scene?: LinocutScene; prism?: boolean; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
-  | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec };
+  | { kind: "art"; art: "cyanotype"; scene?: CyanotypeScene; tone?: "tea" | "prussian"; frame?: "sheet" | "full"; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec };
 
 export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
 const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071" };
@@ -207,7 +207,7 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
         case "linocut":
           return <LinocutPlate scene={spec.scene} prism={spec.prism} seed={spec.seed} startSec={built} soften={spec.soften} />;
         case "cyanotype":
-          return <CyanotypePrint scene={spec.scene} startSec={built} soften={spec.soften} />;
+          return <CyanotypePrint scene={spec.scene} tone={spec.tone} frame={spec.frame} startSec={built} soften={spec.soften} />;
         default:
           return <AbstractBrushPlate layout={spec.layout} seed={spec.seed ?? 5} startSec={built} soften={spec.soften} />;
       } })();

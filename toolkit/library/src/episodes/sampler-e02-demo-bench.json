@@ -1,0 +1,320 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-SAMPLER-E02-DEMO-BENCH-V2",
+ "themeId": "LOK-036",
+ "previewMode": true,
+ "note": "E02 demonstration D1 (the bench), build preview: VIS-077 LabBench is Planned. Draft VO as subtitles, not fact-checked.",
+ "audio": [],
+ "beats": [
+  {
+   "id": "D0_print",
+   "start": 0.0,
+   "end": 6.0,
+   "component": "CyanotypePrint",
+   "assets": [
+    "VIS-071",
+    "TXT-024"
+   ],
+   "props": {
+    "scene": "leafwax",
+    "tone": "prussian",
+    "frame": "full"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "MANCHESTER · 1844",
+        "atSec": 0.8,
+        "x": 150,
+        "y": 150
+       }
+      ],
+      "untilSec": 5.2,
+      "exitSec": 0.3
+     }
+    ]
+   },
+   "focus": [
+    1000,
+    550
+   ]
+  },
+  {
+   "id": "D1_bench",
+   "start": 6.0,
+   "end": 31.0,
+   "component": "LabBench",
+   "transitionIn": "ink",
+   "transition": {
+    "at": [
+     1000,
+     600
+    ]
+   },
+   "assets": [
+    "VIS-077",
+    "SRC-014",
+    "SRC-015",
+    "TXT-020",
+    "MOT-001",
+    "TXT-024",
+    "VIS-071",
+    "TRN-005"
+   ],
+   "ground": {
+    "kind": "art",
+    "art": "cyanotype",
+    "tone": "prussian",
+    "frame": "full",
+    "scene": "leaves",
+    "soften": 0.15
+   },
+   "props": {
+    "tag": "RE-STAGED · DRAWN",
+    "tagAtSec": 1.6,
+    "wall": "ground",
+    "objects": [
+     {
+      "srcId": "SRC-015",
+      "file": "public/assets/sources/sealingwax_petrik_cutout.png",
+      "size": [
+       438,
+       497
+      ],
+      "at": [
+       835,
+       705
+      ],
+      "w": 300,
+      "rest": -6,
+      "atSec": 0.4
+     },
+     {
+      "srcId": "SRC-014",
+      "file": "public/assets/sources/laurel_runicearth_leaf_cutout.png",
+      "size": [
+       800,
+       700
+      ],
+      "at": [
+       1110,
+       700
+      ],
+      "w": 390,
+      "rest": 4,
+      "atSec": 1.0
+     }
+    ],
+    "glasses": [
+     {
+      "at": [
+       968,
+       712
+      ],
+      "rx": 380,
+      "tint": [
+       0.22,
+       0.42,
+       0.95
+      ],
+      "inSec": 4.2,
+      "outSec": 11.6,
+      "label": {
+       "text": "DALTON'S GUESS",
+       "atSec": 4.9,
+       "strikeSec": 10.2,
+       "sub": "A BLUE HUMOUR · SIMULATED"
+      },
+      "from": "right"
+     },
+     {
+      "at": [
+       968,
+       712
+      ],
+      "rx": 380,
+      "inSec": 12.8,
+      "label": {
+       "text": "WHAT RANSOME FOUND",
+       "atSec": 13.6,
+       "sub": "1844 · RE-STAGED"
+      }
+     }
+    ]
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 56,
+      "chips": [
+       {
+        "text": "scarlet",
+        "atSec": 1.2,
+        "x": 640,
+        "y": 900
+       },
+       {
+        "text": "green",
+        "atSec": 1.8,
+        "x": 1180,
+        "y": 900
+       }
+      ],
+      "untilSec": 4.0,
+      "exitSec": 0.3
+     },
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "both go dark",
+        "atSec": 6.6,
+        "x": 1240,
+        "y": 900,
+        "accent": true
+       }
+      ],
+      "untilSec": 9.8,
+      "exitSec": 0.3
+     },
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "nothing changes",
+        "atSec": 16.2,
+        "x": 1200,
+        "y": 900,
+        "accent": true
+       }
+      ],
+      "untilSec": 23.8,
+      "exitSec": 0.3
+     }
+    ]
+   },
+   "focus": [
+    968,
+    712
+   ]
+  },
+  {
+   "id": "D1_page",
+   "start": 31.0,
+   "end": 42.0,
+   "component": "PageStage",
+   "transitionIn": "slide",
+   "assets": [
+    "VIS-072",
+    "SRC-067",
+    "TRN-007",
+    "VIS-071"
+   ],
+   "ground": {
+    "kind": "art",
+    "art": "cyanotype",
+    "tone": "prussian",
+    "frame": "full",
+    "scene": "fronds",
+    "soften": 0.2
+   },
+   "props": {
+    "srcId": "SRC-067",
+    "file": "public/assets/sources/henry1854_p202.jpg",
+    "imgSize": [
+     1600,
+     2804
+    ],
+    "mode": "pan",
+    "cols": [
+     180,
+     1600
+    ],
+    "width": 1500,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 1313
+     },
+     {
+      "atSec": 5.0,
+      "y": 2265
+     }
+    ],
+    "highlights": [
+     {
+      "box": [
+       555,
+       1282,
+       880,
+       62
+      ],
+      "atSec": 1.0
+     },
+     {
+      "box": [
+       1195,
+       2234,
+       372,
+       62
+      ],
+      "atSec": 6.4
+     }
+    ],
+    "source": "RANSOME · IN W. C. HENRY · 1854 · P. 202"
+   },
+   "focus": [
+    960,
+    540
+   ]
+  },
+  {
+   "id": "D1_kept",
+   "start": 42.0,
+   "end": 50.0,
+   "component": "CyanotypePrint",
+   "transitionIn": "push",
+   "assets": [
+    "VIS-071",
+    "TXT-024",
+    "TRN-006"
+   ],
+   "props": {
+    "scene": "glass",
+    "tone": "prussian",
+    "frame": "full"
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 60,
+      "chips": [
+       {
+        "text": "the watch-glass",
+        "atSec": 0.8,
+        "x": 150,
+        "y": 150
+       },
+       {
+        "text": "kept",
+        "atSec": 3.2,
+        "x": 150,
+        "y": 240,
+        "accent": true
+       }
+      ],
+      "exitSec": 0.3
+     }
+    ]
+   },
+   "focus": [
+    960,
+    560
+   ]
+  }
+ ]
+}

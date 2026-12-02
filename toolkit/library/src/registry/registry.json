@@ -4228,6 +4228,18 @@
    "use": "Best use (objects study, 1 Dec 2026, item 7): a thing shown at its real size beside something everyone knows; the zoom steps down a ladder of known things (2-4 rungs) to the subject, a scale bar rewriting its length, colour only on the subject. Every size is a fact from the claims list and the fact-check. Limit: max 1 per act, 3 per episode, 6-12 s. Not for: anything whose size is not checked.",
    "maxBeats": 6,
    "maxShare": null
+  },
+  "VIS-077": {
+   "id": "VIS-077",
+   "folder": "1_Visuals",
+   "name": "LabBench",
+   "paths": [
+    "src/components/LabBench.tsx"
+   ],
+   "status": "Planned",
+   "use": "Best use: re-staging a historical test on a drawn bench with real cut-out objects and glass vessels (Ransome 1844: a blue glass for Dalton's guess, a clear glass for what was found; the 1995 paper strips). Limit: max 3 beats per act, 8 per episode; tinted glass always tagged SIMULATED, every shot tagged RE-STAGED / DRAWN. Not for: anything that was not a real test, a real person or a real eye.",
+   "maxBeats": 8,
+   "maxShare": null
   }
  }
 }
