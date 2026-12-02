@@ -1,0 +1,246 @@
+# Rows to check (242)
+
+Apply toolkit/story/FACTCHECK_CHECKLIST.md to each. Give: line | verdict (OK / no claim / FIX / OVERSTATED / WRONG) | evidence | replacement.
+
+- **a1-01** (narration): Nineteen ninety-five. A team in London and Cambridge, among them David Hunt and John Mollon, is looking at a speck of dried tissue.
+- **a1-02** (narration): It's no bigger than about a millimetre. Smaller than a grain of rice in your kitchen. And it used to be part of a man's eye.
+- **a1-03** (narration): What was left of his eyes has been kept dried, in air, for about a hundred and fifty years.
+- **a1-04** (narration): And it's about to prove the most famous guess about his eyes wrong.
+- **a1-05** (narration): The man is John Dalton. And for a long time, people thought they knew what was wrong with him.
+- **a1-06** (narration): Dalton's own guess? The fluid inside his eyeball was tinted blue. Filtering out the red.
+- **a1-07** (narration): Then the scientist Thomas Young said it was "much more simple" to suppose something else.
+- **a1-08** (narration): Dalton, Young thought, was missing the fibres meant to "perceive red". Today we'd call that the long-wave part of the retina. The so-called red one.
+- **a1-09** (narration): And honestly? Fair guess. Dalton himself said red looked like "little more than a shade, or defect of light."
+- **a1-10** (narration): Most people since Young went with it.
+- **a1-11** (narration): So what did the speck actually say?
+- **a1-12** (narration): The team copied short stretches of the colour-pigment genes. Over and over, until there was enough to read.
+- **a1-13** (narration): They found the gene for the long-wave pigment.
+- **a1-14** (narration): The red one was there.
+- **a1-15** (narration): What was missing was the middle-wave one. The so-called green one. Not a trace of it.
+- **a1-16** (narration): Young had picked the wrong one. The guess most people had trusted... was wrong.
+- **a1-18** (narration): But hang on. How does a piece of a man's eye even make it to nineteen ninety-five?
+- **a1-18a** (narration): That story starts with a flower.
+- **a1-19** (narration): A geranium. Nothing rare. The kind you've probably walked past this week.
+- **a1-20** (narration): By day, to him, it looked almost exactly sky-blue. By candlelight, in his words, it became "what I called red."
+- **a1-21** (narration): Dalton guessed a blue fluid in his eyes was to blame. And he wanted that tested.
+- **a1-21a** (narration): So he asked for his own eyes to be examined. After he died.
+- **a1-22** (narration): When he died, his doctor, Joseph Ransome, did exactly that.
+- **a1-23** (narration): Ransome collected the fluids of one eye into watch-glasses.
+- **a1-24** (narration): A watch-glass is a small, shallow, curved glass dish. Like the glass over a pocket watch's face.
+- **a1-25** (narration): And the fluids were clear. "Perfectly pellucid," the report says. Basically, see-through. No blue.
+- **a1-26** (narration): Well. There goes Dalton's guess.
+- **a1-27** (narration): But here's the thing. Ransome didn't throw the eyes away.
+- **a1-28** (narration): He kept them dried, in air, not in any fluid. And fragments survived.
+- **a1-29** (narration): Those are the fragments that speck came from.
+- **a1-30** (narration): Two famous guesses. Dalton's fell to a watch-glass. Young's fell to a speck of DNA.
+- **a1-31** (narration): Which leaves the real question. What was actually different about his eyes?
+- **a1-32** (narration): And why is the answer hiding in the screen you're watching right now?
+- **a1-33** (narration): Because that answer sat in those dried fragments for about a hundred and fifty years. Waiting for a way to read it.
+- **a2-01** (narration): Picture those fragments on a shelf. Which raises a question. What would it take to actually read them?
+- **a2-02** (narration): First Dalton Hall kept them. Then the Manchester Lit and Phil.
+- **a2-03** (narration): They narrowly survived wartime air raids. Not a sentence you expect to say about an eye.
+- **a2-04** (narration): Today they're with the Science Museum Group, in Manchester.
+- **a2-05** (narration): Meanwhile, out in the world, colour blindness was turning into a problem.
+- **a2-06** (narration): Edinburgh, eighteen fifty-five. George Wilson publishes what's been called the first book on colour blindness.
+- **a2-07** (narration): And look at the subtitle. "The danger attending the present system of railway and marine coloured signals."
+- **a2-08** (narration): In plain words? Trains and ships were talking in colour. And Wilson's warning was that not everyone heard the same thing.
+- **a2-11** (narration): His book even reprinted a letter from James Clerk Maxwell. Maxwell had a spinning top. Put paper discs of colour on it, spin, and the colours blur into one you can measure.
+- **a2-11a** (narration): Clever. But a top can measure what you see. It can't open up an eye.
+- **a2-12** (narration): A few years later, Maxwell wrote to his old friend, the physicist P. G. Tait, about one of his students.
+- **a2-13** (narration): "I have got a good specimen of colour blindness in my class. I experimented on him yesterday."
+- **a2-14** (narration): "He is absent today I hope not in fear of the top."
+- **a2-15** (narration): And then it stopped being funny.
+- **a2-16** (narration): Sweden. A November night, near a place called Lagerlunda.
+- **a2-17** (narration): Two express trains collide head-on. Nine people are killed.
+- **a2-18** (narration): Frithiof Holmgren, a physiologist, blamed colour blindness. In the driver, or his oiler.
+- **a2-19** (narration): Both had died. So neither was ever tested.
+- **a2-20** (narration): Testing of railway staff followed anyway. Holmgren's own test, with coloured wool.
+- **a2-21** (narration): A much later look said the crash "cannot be attributed to color blindness alone."
+- **a2-23** (narration): Either way, colour blindness wasn't a curiosity anymore. People believed it could cost lives.
+- **a2-09** (narration): And if you've ever stopped at a red light without thinking... you know why. You trusted a colour.
+- **a2-22** (narration): And in Manchester, what was left of Dalton's eyes was still sitting there. Nobody could read it yet.
+- **a2-24** (narration): Nineteen eighty-six. Jeremy Nathans and colleagues find the genes for the eye's three colour pigments.
+- **a2-25** (narration): The long-wave and middle-wave ones, so-called red and green, sit side by side on the X chromosome.
+- **a2-26** (narration): Changes in that pair cause red-green colour blindness.
+- **a2-27** (narration): Now, at last, there was a way in. But to test what, exactly?
+- **a2-28** (narration): The old answer most people had trusted. Thomas Young's.
+- **a2-29** (narration): To be fair, he was careful. He noted Dalton's blue fluid "has not been observed by anatomists."
+- **a2-31** (narration): Here's the part that gets me.
+- **a2-32** (narration): Young's big idea was that each spot of your eye has just three kinds of light-sensitive particle. He's the man who made that idea famous.
+- **a2-33** (narration): And that idea is exactly what you need to read Dalton's fragments.
+- **a2-34** (narration): Which means the man whose idea unlocks the fragments... is the man they're about to prove wrong.
+- **a2-35** (narration): First, then, we need Young's idea. And it starts on the screen in front of you.
+- **a3-01** (narration): And the strange part is, you can test it tonight. Right where you're sitting.
+- **a3-02** (narration): Find something yellow on it. A banana, a sticky note, a warning sign. Anything.
+- **a3-03** (narration): Yellow, right? Keep that yellow in mind. It's about to get strange.
+- **a3-04** (narration): Here's what Young was up against.
+- **a3-05** (narration): There are countless colours out there. Every shade of every flower.
+- **a3-06** (narration): So how does one tiny spot in your eye tell them all apart?
+- **a3-07** (narration): The obvious answer? A detector for every colour. One for yellow, one for orange, one for that exact teal.
+- **a3-08** (narration): That's a lot of detectors. For one spot.
+- **a3-09** (narration): Young went the other way. A small number of kinds of sensitive particle, at each point of the retina. Just three.
+- **a3-10** (narration): At first he picked red, yellow and blue. Later, red, green and violet.
+- **a3-11** (narration): Three? For everything? Sounds like a cheat. So don't take his word for it. Check it.
+- **a3-12** (narration): Remember that yellow on your screen?
+- **a3-13** (narration): Now imagine getting closer than your eyes allow. Under a magnifier, it looks like this.
+- **a3-14** (narration): Your phone screen almost certainly has tiny dots in just three colours. Red. Green. Blue.
+- **a3-15** (narration): Not one of them is yellow.
+- **a3-16** (narration): Then where's the yellow coming from? It's red light plus green light. That's it.
+- **a3-17** (narration): And get this. To a typical eye, the right mix of red and green light can look identical. Identical to the pure yellow of a rainbow.
+- **a3-18** (narration): Side by side, most people couldn't tell which is which.
+- **a3-19** (narration): Maxwell, the spinning-top man, pointed out the one difference. A prism can split the mix. Your eye can't.
+- **a3-20** (narration): Your eye isn't reading the light like a label. It's doing something cheaper. And cleverer.
+- **a3-21** (narration): Today we know what Young's three are. Three kinds of light-sensitive cell in the back of your eye. They're called cones.
+- **a3-22** (narration): Each is named by the light it responds to most. Long-wave, middle-wave and short-wave. L, M and S.
+- **a3-23** (narration): And each one answers a broad band of light, overlapping its neighbours. Not one colour each.
+- **a3-24** (narration): The nicknames, red, green and blue? Just that. Nicknames.
+- **a3-25** (narration): Stay with me, because this is the whole trick.
+- **a3-26** (narration): Whatever light lands on one spot of your retina gets boiled down to three numbers.
+- **a3-27** (narration): How strongly that light excites your L cones. Your M cones. Your S cones.
+- **a3-28** (narration): Two lights that give the same three numbers look identical, side by side.
+- **a3-29** (narration): That's the trick your screen plays. Different light, mixed just right, same three numbers. Your eye can't tell.
+- **a3-30** (narration): Now, one honest footnote. What you see also depends on what's around it. And on what you just looked at.
+- **a3-31** (narration): We'll come back to that, near the end. But for one spot, at one moment? Three numbers.
+- **a3-32** (narration): Look at your screen again. That yellow is almost certainly red and green dots, mixed to land on the right three numbers.
+- **a3-33** (narration): Your phone's been pulling this on you all day. Nicely done, phone.
+- **a3-34** (narration): Which brings us back to Dalton. Three kinds of cone, three numbers.
+- **a3-35** (narration): And the speck says one of his three was simply never there. The middle-wave one.
+- **a3-36** (narration): If three numbers can fake a rainbow's yellow... what happens to a world built from only two?
+- **a3-37** (narration): And how on earth could anyone be sure of that, from a speck?
+- **a4-01** (narration): To answer that, we go back to the speck. And this time, into the room.
+- **a4-02** (narration): London, the Institute of Ophthalmology. David Hunt, Kanwaljit Dulai and James Bowmaker.
+- **a4-03** (narration): And from Cambridge, John Mollon. A small team, with a very old question.
+- **a4-05** (narration): What they've got are dried specks, taken from what they judged to be the retina. The back of the eye, where the cones live.
+- **a4-06** (narration): Here's the catch. Old, dried tissue like that holds only tiny scraps of DNA.
+- **a4-07** (narration): So they pick one short stretch of a colour-pigment gene. And they copy it. Then they copy the copies.
+- **a4-08** (narration): Millions of times over.
+- **a4-09** (narration): Basically, a photocopier for one line of a very, very long book.
+- **a4-10** (narration): If you're a sceptic... and you should be... here's your question.
+- **a4-11** (narration): How do you know that DNA is Dalton's? And not from someone who handled it?
+- **a4-12** (narration): Fair question. They took samples from inside the eye. Sterile gloves. A fresh room.
+- **a4-13** (narration): And each copying run used a different piece. Same result, every time.
+- **a4-13a** (narration): Careful people. Which is what you want when your evidence is the size of a crumb.
+- **a4-14** (narration): But the best answer is sneakier. It's about what they didn't find.
+- **a4-15** (narration): Think about it. Stray DNA tends to add things. It can make a gene show up that shouldn't be there.
+- **a4-16** (narration): It can't easily make one vanish. An absence is hard to fake.
+- **a4-16a** (narration): Which is a weird thing to be glad about. Evidence by nothing.
+- **a4-17** (narration): You already know how this ends. But you know about three numbers now. So watch it again.
+- **a4-18** (narration): Remember the X chromosome? The long-wave and middle-wave genes, sitting side by side.
+- **a4-19** (narration): On a typical page, open the book, and both rise. L. Then M.
+- **a4-20** (narration): Dalton's page. L rises.
+- **a4-21** (narration): And next to it... nothing. No middle-wave gene.
+- **a4-22** (narration): Remember the question? A world built from only two numbers? That was Dalton's world. Every spot of his retina gave him two, not three.
+- **a4-23** (narration): Young thought the long-wave one was gone. The so-called red one.
+- **a4-24** (narration): Not red. Green.
+- **a4-26** (narration): That's called being a deuteranope. No middle-wave pigment at all.
+- **a4-27** (narration): Remember "hold that thought"? The last episode asked if Thomas Young was right about Dalton.
+- **a4-28** (narration): Here's the answer. He was right about three. And wrong about which one.
+- **a4-28a** (narration): And it took his own idea, three kinds of cone, to show it.
+- **a4-29** (narration): A fair miss, mind you. Dalton's own words had pointed him at red.
+- **a4-30** (narration): Even so, Hunt's team went back to Dalton's own descriptions. They fit this answer at least as well as the old one.
+- **a4-31** (narration): A long tradition. Contradicted by a gene that wasn't there.
+- **a4-32** (narration): And you? At the back of your eyes right now are L, M and S cones. Probably.
+- **a4-33** (narration): And the genes for your L and M sit on your X chromosome too.
+- **a4-34** (narration): Here's why that matters. Men have one X. Women have two.
+- **a4-36** (narration): And that's a big part of why red-green colour blindness is far more common in men.
+- **a4-37** (narration): About eight men in every hundred, of European descent. In women, it's far rarer.
+- **a4-38** (narration): Dalton's exact kind, with no middle-wave pigment at all, is rarer still.
+- **a4-39** (narration): So say your family is of European descent. Think of a dozen men you know. Odds are better than even that one of them sees some colours differently from most people.
+- **a4-40** (narration): Maybe he's never mentioned it. Maybe he doesn't even know. Maybe it's you.
+- **a4-41** (narration): But that still leaves Dalton's flower.
+- **a4-42** (narration): Missing one cone is one thing. But a pink geranium looking sky-blue by day?
+- **a4-43** (narration): How does losing the so-called green one turn a pink flower blue?
+- **a5-01** (narration): Start with the colours Dalton kept mixing up. And with a book that tried to name every colour there is.
+- **a5-02** (narration): It's called Werner's Nomenclature of Colours. It came out years after Dalton's paper.
+- **a5-03** (narration): Page after page of little swatches. Each one named. Each one matched to something real. An animal. A plant. A mineral.
+- **a5-04** (narration): Darwin carried a copy on the Beagle. Colour, sorted. Very tidy.
+- **a5-05** (narration): Now put Dalton next to that row.
+- **a5-06** (narration): He once wrote that the face of a laurel leaf was a good match for a stick of red sealing-wax.
+- **a5-07** (narration): A leaf. And sealing-wax. Green and red, to you. To him... a good match.
+- **a5-08** (narration): He kept testing himself for the rest of his life. The Science Museum Group holds a little booklet of coloured silk threads he used.
+- **a5-10** (narration): He used it to check his own colour vision. Writing down what he saw by daylight. And again by candlelight.
+- **a5-11** (narration): A grown man, quizzing his own eyes with thread.
+- **a5-12** (narration): And then there's the geranium. By day, almost exactly sky-blue. By candlelight, "what I called red."
+- **a5-13** (narration): So how does a missing middle-wave cone do that?
+- **a5-14** (narration): The tempting answer is a filter. Take the green light out, leave everything else the same.
+- **a5-15** (narration): He already tried a filter idea once. The blue fluid. That went well.
+- **a5-16** (narration): But no light gets filtered out. One signal goes missing. And colours get folded together.
+- **a5-17** (narration): Think back to the three numbers. Dalton's eyes only ever gave him two.
+- **a5-18** (narration): With only two, lots of colours that look different to you land on the same pair. They fold onto one simpler scale.
+- **a5-19** (narration): Drawn simply, it's a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.
+- **a5-20** (narration): In daylight, a pink flower like his lands just on the blue side of that grey.
+- **a5-20a** (narration): Bluish. But only just.
+- **a5-21** (narration): Now light a candle. Candlelight has far less blue in it than daylight.
+- **a5-22** (narration): That missing blue nudges the same flower across the grey point. Onto the red side.
+- **a5-23** (narration): The flower doesn't change. The light does. And with only two numbers, that's enough to tip it over.
+- **a5-24** (narration): Here's a version on your screen. Simulated. A computer's best guess at which colours fold together.
+- **a5-25** (narration): First, the real geranium in daylight. The pink you'd see.
+- **a5-26** (narration): Now the same photo, computed for an eye with no middle-wave cone.
+- **a5-27** (narration): It slides toward the sky.
+- **a5-28** (narration): Now the candle. And it shifts again... to the colours he'd confuse with red.
+- **a5-29** (narration): And this isn't only a computer talking. Hunt's team showed the same kind of flower to a modern deuteranope.
+- **a5-30** (narration): By day, in that person's words, like the sky. A little washed out. By candlelight, red.
+- **a5-31** (narration): Just what Dalton described.
+- **a5-32** (narration): Look at it one more time. Daylight. Then candle.
+- **a5-33** (narration): A pink geranium, the kind he looked at by candlelight in Kendal, all those years ago.
+- **a5-34** (narration): For one second, this is his flower.
+- **a5-35** (narration): And here's the limit. We can compute which colours fold together for him.
+- **a5-36** (narration): We can't compute how they felt.
+- **a5-37** (narration): That sky-blue on your screen is your sky-blue. Not his. Nobody can be certain of another person's sensations.
+- **a5-38** (narration): Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen.
+- **a5-39** (narration): Losing one number doesn't blank a colour out. It folds colours together.
+- **a5-40** (narration): Now flip it. What if you could get just one kind of cone talking? On its own?
+- **a5-41** (narration): What colour would that even be?
+- **a6-01** (narration): Somebody actually tried it.
+- **a6-02** (narration): A team at UC Berkeley and the University of Washington mapped single cones in a tiny patch of retina.
+- **a6-03** (narration): Then they aimed tiny laser doses at the M cones, to set them off as nearly alone as they could.
+- **a6-04** (narration): Why lasers?
+- **a6-05** (narration): Because no natural light can do it. M sits between L and S, and overlaps both.
+- **a6-06** (narration): Light that sets off M sets off a neighbour too. M never gets to talk alone.
+- **a6-07** (narration): Five people looked into that laser. Two of them were the lead scientists, looking at their own experiment.
+- **a6-08** (narration): They described a blue-green "of unprecedented saturation."
+- **a6-09** (narration): That's scientist for... wow.
+- **a6-10** (narration): They named it olo. Zero, one, zero. The three numbers they were aiming for: no L, full M, no S.
+- **a6-11** (narration): But the aim wasn't perfect. The team confirmed only a partial success.
+- **a6-12** (narration): And at least one outside vision scientist, John Barbur, disputes calling it a new colour.
+- **a6-13** (narration): And you? Think of those red, green and blue dots on your screen.
+- **a6-14** (narration): None of them can set off M alone.
+- **a6-15** (narration): Your screen can't make it.
+- **a6-16** (narration): Any olo you see here is a stand-in. Roorda, from the team, says the version on a screen "absolutely pales by comparison."
+- **a6-17** (narration): We'll come back to olo later in the season.
+- **a6-18** (narration): But think about what they changed. Not the kind of light. Just which cones got it.
+- **a6-19** (narration): Dalton once thought the answer was sitting in the fluid of his eyes. In that watch-glass, it wasn't. And it isn't in the light either.
+- **a6-20** (narration): It's made from what your cones report.
+- **a6-21** (narration): And your own cones can make a colour that isn't in the light reaching you. No laser needed.
+- **a7-01** (narration): Before we try that, let the watch-glass do one last job.
+- **a7-02** (narration): It held the fluid from one of Dalton's eyes. Perfectly clear.
+- **a7-03** (narration): Slide it over every picture in this story. The speck. The shelf. The phone. The pop-up page. The flower. The colour we couldn't show.
+- **a7-04** (narration): Nothing changes colour.
+- **a7-06** (narration): To be fair, Ransome did find one thing tinted. The lens had yellowed, as you'd expect at Dalton's age.
+- **a7-08** (narration): Newton had put the whole idea in one line, long before any of this.
+- **a7-09** (narration): "For the Rays to speak properly are not coloured."
+- **a7-10** (narration): Look at what each clue gave us.
+- **a7-11** (narration): Dried fragments that outlived the man, and the air raids. Proof that something could still be read.
+- **a7-12** (narration): A screen with no yellow dot. Proof that three numbers can fake a colour.
+- **a7-12a** (narration): A page where one gene never rose. Proof of which number Dalton lost.
+- **a7-13** (narration): A flower that changed with the candle, not the petal. Proof that two numbers fold a world together.
+- **a7-13a** (narration): And a colour we couldn't show you. Proof that cone signals, not the light, set what you see.
+- **a7-16** (narration): Which moves the question this series keeps asking. Is your red the same as my red?
+- **a7-17** (narration): We still can't say. Not really.
+- **a7-17a** (narration): Nobody can climb inside your head and check. Not even with a speck of DNA.
+- **a7-18** (narration): But we know where it starts. Your red starts as three numbers in your eye. Dalton's started as two.
+- **a7-18a** (narration): Two numbers. And a whole world of colour, folded to fit them.
+- **a7-19a** (narration): Earlier I promised you one footnote. What you see also depends on what you just looked at.
+- **a7-20** (narration): Want proof? Try this. Right now, on this screen.
+- **a7-21** (narration): A coloured patch is about to appear. Stare at the small dot in its middle. About thirty seconds.
+- **a7-22** (narration): Don't look away. When it turns white, keep your eyes on the dot.
+- **a7-23** (narration): Go on. Really. I'll wait. I've got nowhere to be.
+- **a7-24** (narration): White. Keep looking.
+- **a7-25** (narration): See it? A faint patch, in the opposite colour. Most people will.
+- **a7-26** (narration): Your screen is showing plain white. That colour isn't in the light reaching you.
+- **a7-27** (narration): It's made by your own tired cones and visual system.
+- **a7-28** (narration): That colour was made by you.
+- **a7-28a** (narration): Not the screen. Not the light. You.
+- **a7-29** (narration): Ransome searched a dead man's eye for colour, and found it clear. You just found a colour on a blank white screen.
+- **a7-30** (narration): And if your own visual system can paint a colour that isn't in the light... what else is it painting?
+- **a7-32** (narration): And don't forget to live well.
