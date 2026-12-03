@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T13:00:07.017Z",
+ "generated": "2026-12-03T14:25:43.182Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -1375,9 +1375,9 @@
     "src/components/FootagePlate.tsx"
    ],
    "status": "Active",
-   "use": "Best use: a real clip or photo that sets a scene (a candle in a dark room, a place, people today under one sky, an instrument measuring the weather) with its dateline or label. Limit: max 30 beats per episode (raised to 27 at WCL-E01 act 7 Gate 2, Sam 30 Nov 2026: \"Raise both (Recommended)\", and to 30 for the weather station Sam asked for: \"we can use a lot more video backgrounds\"); max 30% of runtime (raised from 15 by the six-channel rule change, Sam 2 Dec 2026 at WCL-E02 act 1 Gate 2: \"Change the rules to allow for changes required as per the channel study\"; footage and montages together; from 12 at act 1 Gate 1 and from 16 at act 2 Gate 1, Sam, 22 Nov 2026). Not for: documents (ArchivalScanCard) or a named person's first appearance (ParallaxCutout).",
-   "maxBeats": 30,
-   "maxShare": 30
+   "use": "Best use: a real clip or photo that sets a scene or fills the frame as the shot's own ground. Limit: max 100 beats per episode (raised from 30, Sam 3 Dec 2026); max 40% of runtime as foreground footage/montage. Not for: documents or a named person's first appearance.",
+   "maxBeats": 100,
+   "maxShare": 40
   },
   "VIS-017": {
    "id": "VIS-017",
@@ -4818,6 +4818,18 @@
    ],
    "status": "Active",
    "use": "Best use: ground under S (the timeline rail) and V (callback, wider crop) in WCL-E02 act 2 (toned mustard, darkened; slow drift). Limit: max 2 beats per act, max 6 per episode; label MANCHESTER · 1854. Not for: identifying a building on it unless fact-checked.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "TRN-030": {
+   "id": "TRN-030",
+   "folder": "4_Transitions",
+   "name": "Dissolve",
+   "paths": [
+    "src/episodes/Episode.tsx (transitionIn \"dissolve\")"
+   ],
+   "status": "Active",
+   "use": "Best use: a change of world or era. Limit: 1-3 per act; 0.8-2.2 s; never inside a scene. Not for: act turns that need a card.",
    "maxBeats": null,
    "maxShare": null
   }
