@@ -30,4 +30,7 @@ echo "== frame fill (FAIL on SPARSE, Sam 3 Dec)"; python3 scripts/frame-fill-che
 echo "== six-channel table with reference pairs (DESIGNER.md)"; if test -s "$QA/six_channel_check.md" && ! grep -q "| FIX" "$QA/six_channel_check.md"; then
   grep -qi "reference" "$QA/six_channel_check.md" || { echo "six_channel_check.md has no reference-pair column (closest channel frame per shot, CHANNEL_GRAMMAR examples)"; fail=1; }
 else echo "six_channel_check.md missing or has FIX rows"; fail=1; fi
+echo "== reference pairs (each frame beside the closest channel frames of its type)"
+[ -d /home/claude/reflib ] || python3 scripts/ref-library-build.py >/dev/null 2>&1 || echo "reference library missing: stage REF_frames.zip from G: Video Reference Library"
+python3 scripts/reference-pairs.py "$ACT" "$QA" | tail -1; python3 scripts/reference-pairs.py "$ACT" "$QA" >/dev/null || fail=1
 echo; [ $fail = 0 ] && echo "PREFLIGHT PASS" || echo "PREFLIGHT FAIL"; exit $fail

@@ -1,0 +1,10 @@
+SRC-099 · Nathans et al. 1986, Science (citations + title, text only)
+
+1. J. Nathans, D. Thomas, D. S. Hogness, "Molecular genetics of human color vision: the genes encoding blue, green, and red pigments", Science 232:193-202 (11 Apr 1986).
+   https://pubmed.ncbi.nlm.nih.gov/2937147
+   On screen: `NATHANS, THOMAS & HOGNESS · SCIENCE · 1986`; the title with `blue, green, and red pigments` lit (the title does not say "three").
+2. J. Nathans, T. P. Piantanida, R. L. Eddy, T. B. Shows, D. S. Hogness, "Molecular genetics of inherited variation in human color vision", Science 232:203-210 (1986).
+   https://pubmed.ncbi.nlm.nih.gov/3485310
+   On screen: `NATHANS ET AL. · SCIENCE · 1986`.
+Text only: the papers' pages are not shown; no portrait of Nathans.
+Checked: 3 Dec 2026 (WCL-E02 act 2 Gate 1, fact-check 2; FC1 E2-13).

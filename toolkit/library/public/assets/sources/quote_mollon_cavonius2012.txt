@@ -1,0 +1,9 @@
+SRC-098 · Mollon & Cavonius 2012 (quotation, text only)
+
+"... we ... conclude that the accident cannot be attributed to color blindness alone."
+On screen: "cannot be attributed to color blindness alone" (US spelling, as printed).
+
+Source: J. D. Mollon and L. R. Cavonius, "The Lagerlunda collision and the introduction of color vision testing", Survey of Ophthalmology 57(2):178-194 (2012), abstract.
+https://pubmed.ncbi.nlm.nih.gov/22301271
+On-screen source line: `MOLLON & CAVONIUS · SURVEY OF OPHTHALMOLOGY · 2012`
+Checked: 3 Dec 2026 (WCL-E02 act 2 Gate 1, fact-check 2).

@@ -1,0 +1,9 @@
+SRC-093 · Maxwell to P. G. Tait, 1859 (quotation, text only)
+
+"I have got a good specimen of colour blindness in my class. I experimented on him yesterday. He is absent today I hope not in fear of the top."
+
+Source: National Museums Scotland, "Edinburgh physicist James Clerk Maxwell's explorations in colour":
+https://www.nms.ac.uk/discover-catalogue/edinburgh-physicist-james-clerk-maxwells-explorations-in-colour
+("In 1859, Maxwell wrote to his childhood friend, the physicist Peter Guthrie Tait.")
+Punctuation as printed by NMS. Day and month of the letter unconfirmed: on screen `MAXWELL TO P. G. TAIT · 1859` only.
+Checked: 3 Dec 2026 (WCL-E02 act 2 Gate 1, fact-check 2).
