@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, interpolate, OffthreadVideo, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, OffthreadVideo, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
 import { useAssets, useSourceFile } from "../registry";
 import { drift, exit, reveal, sec, SLOW_OUT } from "../motion";
 import { CropImage, type Rect } from "../layers/CropImage";
@@ -22,6 +22,7 @@ export type FootagePlateProps = {
   crop?: Rect; // image: the part to show (image pixels)
   focus?: number; // video: vertical focus 0..1
   zoom?: number; // video: extra scale on top of cover (1 = cover)
+  focusX?: number; // video (colour pass, 3 Dec 2026): horizontal focus 0..1 when zoomed (default centred), to frame the subject tighter; nothing else changes on the footage
   clipStartSec?: number;
   playbackRate?: number;
   push?: number; // the slow move, 0..0.03
@@ -37,6 +38,7 @@ export type FootagePlateProps = {
   flicker?: { strength?: number; seed?: number };
   analogue?: { strength?: number; seed?: number }; // LOK-015 AnalogueFinish (candlelit, archival, memory scenes)
   startSec?: number;
+  cutIn?: boolean; // the plate appears on its startSec frame, a cut inside the shot (WCL-E02 act 2 R: the stop light, then the cab on "every train driver"); its clip starts there
 };
 
 const grade = (w: number) =>
@@ -50,6 +52,7 @@ export const FootagePlate: React.FC<FootagePlateProps> = ({
   crop,
   focus = 0.5,
   zoom = 1,
+  focusX,
   clipStartSec = 0,
   playbackRate = 1,
   push = 0.03,
@@ -63,6 +66,7 @@ export const FootagePlate: React.FC<FootagePlateProps> = ({
   flicker,
   analogue,
   startSec = 0,
+  cutIn,
 }) => {
   useAssets(["VIS-016", "MOT-001", ...(screen ? ["LOK-023"] : []), ...(flicker ? ["LOK-016"] : []), ...(analogue ? ["LOK-015"] : [])]);
   const src = useSourceFile(srcId, file);
@@ -75,7 +79,7 @@ export const FootagePlate: React.FC<FootagePlateProps> = ({
     extrapolateRight: "clamp",
     easing: SLOW_OUT,
   });
-  const pIn = reveal(frame, fps, startSec, 0.9);
+  const pIn = cutIn ? (frame >= sec(startSec, fps) ? 1 : 0) : reveal(frame, fps, startSec, 0.9);
   const pOut = fadeOutSec !== undefined ? exit(frame, fps, fadeOutSec, 0.9) : 1;
   // Flame flicker: three slow incommensurate waves plus a gentle random step every 3 frames, mean 1, within
   // +-strength (default 0.035, cap 0.06), scaled by the warmth so a neutral grade never flickers.
@@ -95,15 +99,16 @@ export const FootagePlate: React.FC<FootagePlateProps> = ({
     const vw = size[0] * scale;
     const vh = size[1] * scale;
     const top = Math.min(0, Math.max(1080 - vh, 540 - focus * vh));
-    picture = (
+    const vid = (
       <OffthreadVideo
         src={src}
         muted
         startFrom={sec(clipStartSec, fps)}
         playbackRate={playbackRate}
-        style={{ position: "absolute", left: (1920 - vw) / 2, top, width: vw, height: vh, maxWidth: "none", filter }}
+        style={{ position: "absolute", left: focusX === undefined ? (1920 - vw) / 2 : Math.min(0, Math.max(1920 - vw, 960 - focusX * vw)), top, width: vw, height: vh, maxWidth: "none", filter }}
       />
     );
+    picture = cutIn ? <Sequence from={Math.max(0, sec(startSec, fps))} layout="none">{vid}</Sequence> : vid;
   } else {
     picture = <CropImage src={src} imgSize={size} crop={crop} width={1920} height={1080} filter={filter} />;
   }

@@ -4,6 +4,7 @@ import { useTheme } from "../themes";
 import { useAssets } from "../registry";
 import { drift, exit, lock, reveal, rise, sec, SLOW_OUT } from "../motion";
 import { Label, type LabelSpec } from "../layers/Label";
+import { ColourTop, type ColourTopSpec } from "../layers/ColourTop";
 
 // VIS-017 SwatchRows (beat type 2: comparing what different people see, calm).
 // Rows of colour swatches under column heads (BY DAY / BY CANDLE), one row per person or group. A swatch
@@ -28,9 +29,12 @@ export type SwatchRowsProps = {
   startSec?: number;
   zoomAtX?: number; // the x the zoom grows from (keeps the right-hand tag inside the frame)
   zoom?: number; // the whole table larger around the frame centre (stimulation test, 25 Nov 2026)
+  // disc (WCL-E02 act 2 I, 3 Dec 2026, "Real disc demo"): the swatches as sectors of a spinning colour top that mixes them
+  // in linear light (layers/ColourTop.tsx); drawn above the rows, outside the table zoom. rows may then be empty.
+  disc?: ColourTopSpec;
 };
 
-export const SwatchRows: React.FC<SwatchRowsProps> = ({ columns, rows, caption, labels = [], startSec = 0, zoom = 1, zoomAtX = 960 }) => {
+export const SwatchRows: React.FC<SwatchRowsProps> = ({ columns, rows, caption, labels = [], startSec = 0, zoom = 1, zoomAtX = 960, disc }) => {
   useAssets(["VIS-017", "MOT-001", "MOT-002", "MOT-003"]);
   const t = useTheme();
   const frame = useCurrentFrame();
@@ -59,6 +63,7 @@ export const SwatchRows: React.FC<SwatchRowsProps> = ({ columns, rows, caption, 
         });
 
   return (
+    <>
     <AbsoluteFill style={{ transform: `scale(${zoom * drift(frame, durationInFrames, 0.015)})`, transformOrigin: `${zoomAtX}px 540px` }}>
       {columns.map((c, i) => (
         <div
@@ -208,5 +213,7 @@ export const SwatchRows: React.FC<SwatchRowsProps> = ({ columns, rows, caption, 
         <Label key={`${l.text}${l.atSec}`} spec={l} />
       ))}
     </AbsoluteFill>
+    {disc ? <AbsoluteFill><ColourTop spec={disc} /></AbsoluteFill> : null}
+    </>
   );
 };

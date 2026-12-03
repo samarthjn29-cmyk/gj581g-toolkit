@@ -32,11 +32,19 @@ export const lookStyle = (look: ChipLook | undefined, accent: boolean, size: num
 };
 export type KeywordPanel = { look?: ChipLook; chips: KeywordChip[]; arrows?: { atSec: number; from: XY; to: XY }[]; untilSec?: number; size?: number; inkStrike?: boolean; exitSec?: number }; // exitSec: un-wipe length (default 0.5 s; 0.25 in act 4 v2, Designer S7: no word fragments left on screen) // inkStrike: strikes in ink, the accent kept for the replacement chip (Designer, 25 Nov 2026)
 export type QuotePanel = {
-  lines: { x: number; y: number; words: { text: string; atSec: number }[] }[];
+  lines: { x: number; y: number; words: { text: string; atSec: number; accent?: boolean; markSec?: number }[] }[]; // markSec (plain quotes): the marked phrase lights when it is said, after the quote is up // accent (colour pass, 3 Dec 2026): the key phrase's words on the accent paper
   source?: { text: string; atSec: number; x: number; y: number; untilSec?: number };
   untilSec?: number;
   size?: number;
   look?: ChipLook;
+  // plain (declutter, Sam 3 Dec 2026: "quotes in large clean type with one marked phrase (no chip per word)"): the words
+  // set in the headline serif straight on the ground, the accent words marked by one flat highlighter band; the source a
+  // plain mono line (sourceSize px)
+  plain?: boolean;
+  ink?: string;
+  mark?: string; // the marked phrase's band colour (default the theme accent)
+  markInk?: string; // the marked words' colour (default: dark ink on the band)
+  sourceSize?: number;
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -137,7 +145,47 @@ export const KeywordChips: React.FC<{ panel: KeywordPanel }> = ({ panel }) => {
   );
 };
 
+const PlainQuote: React.FC<{ panel: QuotePanel }> = ({ panel }) => {
+  const L = useChipLook();
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const out = unwipe(frame, fps, panel.untilSec);
+  const size = panel.size ?? 72;
+  const ink = panel.ink ?? L.t.colors.ink;
+  const src = panel.source;
+  const sOut = src ? unwipe(frame, fps, src.untilSec) : 0;
+  const sIn = src ? interpolate(frame, [sec(src.atSec, fps), sec(src.atSec + 0.35, fps)], [0, 1], { ...clamp, easing: SLOW_OUT }) : 0;
+  if (out <= 0) return null;
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: Math.min(1, out * 2.5) }}>
+      {panel.lines.map((ln, li) => (
+        <div key={li} style={{ position: "absolute", left: ln.x, top: ln.y, whiteSpace: "nowrap", fontFamily: L.font, fontWeight: L.weight, fontSize: size, lineHeight: 1.12, color: ink, textShadow: "0 2px 14px rgba(0,0,0,0.45)" }}>
+          {ln.words.map((w, wi) => {
+            const p = interpolate(frame, [sec(w.atSec, fps), sec(w.atSec + 0.3, fps)], [0, 1], { ...clamp, easing: SLOW_OUT });
+            const next = ln.words[wi + 1];
+            const band = w.accent ? interpolate(frame, [sec((w.markSec ?? w.atSec) + 0.1, fps), sec((w.markSec ?? w.atSec) + 0.45, fps)], [0, 1], { ...clamp, easing: SLOW_OUT }) : 0;
+            return (
+              <span key={wi} style={{ position: "relative", display: "inline-block", opacity: p, transform: `translateY(${((1 - p) * 8).toFixed(1)}px)`, paddingRight: next ? size * 0.26 : 0, color: w.accent && band > 0.5 ? panel.markInk ?? "#1E1712" : ink, textShadow: w.accent && band > 0.5 ? "none" : undefined }}>
+                {w.accent ? <span style={{ position: "absolute", left: -size * 0.06, right: next && next.accent ? 0 : -size * 0.06, top: "8%", bottom: "2%", background: panel.mark ?? L.accent, transformOrigin: "0 50%", transform: `scaleX(${band.toFixed(3)})` }} /> : null}
+                <span style={{ position: "relative" }}>{w.text}</span>
+              </span>
+            );
+          })}
+        </div>
+      ))}
+      {src && sIn > 0 && sOut > 0 ? (
+        <div style={{ position: "absolute", left: src.x, top: src.y, fontFamily: L.mono, fontSize: panel.sourceSize ?? 24, letterSpacing: 2, color: ink, opacity: 0.88 * sIn * Math.min(1, sOut * 2.5), whiteSpace: "nowrap", textShadow: "0 1px 6px rgba(0,0,0,0.5)" }}>{src.text}</div>
+      ) : null}
+    </div>
+  );
+};
+
 export const QuoteChips: React.FC<{ panel: QuotePanel }> = ({ panel }) => {
+  if (panel.plain) return <PlainQuote panel={panel} />;
+  return <QuoteChipsBoxed panel={panel} />;
+};
+
+const QuoteChipsBoxed: React.FC<{ panel: QuotePanel }> = ({ panel }) => {
   const L = useChipLook();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -155,7 +203,7 @@ export const QuoteChips: React.FC<{ panel: QuotePanel }> = ({ panel }) => {
       {panel.lines.map((ln, li) => (
         <div key={li} style={{ position: "absolute", left: ln.x, top: ln.y, display: "flex", gap: 8, alignItems: "baseline" }}>
           {ln.words.map((w, wi) => (
-            <Chip key={wi} text={w.text} atSec={w.atSec} size={size} tilt={(k++ % 2 ? 1 : -1) * 1.0} out={out} look={panel.look} />
+            <Chip key={wi} text={w.text} atSec={w.atSec} accent={w.accent} size={size} tilt={(k++ % 2 ? 1 : -1) * 1.0} out={out} look={panel.look} />
           ))}
         </div>
       ))}

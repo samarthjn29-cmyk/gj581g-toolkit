@@ -1,9 +1,11 @@
+import { BaseMapSvg, type BaseMapSpec } from "./BaseMap";
 import React, { useId } from "react";
-import { AbsoluteFill, Img, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, OffthreadVideo, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { isLightTheme, useTheme } from "../themes";
 import { assetFile, checkAsset, useAsset, useAssets, useRegistryMode, useSourceFile } from "../registry";
 import { LightPool, PaleSource, type GroundSource } from "./PaleSource";
 import { chapterColour } from "../themes/chapterKey";
+import { travel } from "../motion";
 import { ScreenprintLandscape, type ScreenprintScene } from "../components/ScreenprintLandscape";
 import { AbstractBrushPlate, type AbstractLayout } from "../components/AbstractBrushPlate";
 import { RisoPrint, type RisoScene } from "../components/RisoPrint";
@@ -29,14 +31,26 @@ import { EngravingPlate, type EngravingScene, type EngravingPlateProps } from ".
 // `falloff` (its edge colour; default warm dark on a light theme - the old dimMask edge was cream on Rose Clay) and
 // `grain` (static card grain, 0-0.08); the collage takes `dim` and `tex`.
 export type GroundTex = { file: string; strength?: number; blend?: "multiply" | "overlay" | "soft-light" } | "theme";
+// Source opacity up to 0.5 (Sam, 3 Dec 2026, ground-flat-check: "the pale pages and grids are too faint to register"; the
+// page at about 35-50% so the ground reads as material at look-sheet size; words stay on their chips/cards above it).
 // grid (PolyMatter data ground) and pattern (art study option J, a faint period diaper) (Sam, 3 Dec 2026, TOOLBOX 7b: no
 // plain colour grounds; a flat field only for pure data, and then with a fine grid or pattern)
 export type GroundGrid = { step?: number; opacity?: number; major?: number };
+// a darkening laid over a photo, clip or map ground where type sits: "left" / "right" / "bottom" / "top" gradients to `amount` (0-0.85), or "all" (a flat dim)
+export type GroundShade = { side: "left" | "right" | "bottom" | "top" | "all"; amount: number; reach?: number };
+const ShadeLayer: React.FC<{ s?: GroundShade }> = ({ s }) => {
+  if (!s) return null;
+  if (s.amount < 0 || s.amount > 0.85) throw new Error(`Ground shade ${s.amount} is outside 0-0.85.`);
+  const reach = Math.round((s.reach ?? 0.62) * 100);
+  const dir = { left: "to right", right: "to left", bottom: "to top", top: "to bottom" } as const;
+  const bg = s.side === "all" ? `rgba(4,5,8,${s.amount})` : `linear-gradient(${dir[s.side]}, rgba(4,5,8,${s.amount}) 0%, rgba(4,5,8,${(s.amount * 0.6).toFixed(3)}) ${Math.round(reach * 0.55)}%, rgba(4,5,8,0) ${reach}%)`;
+  return <AbsoluteFill style={{ background: bg }} />;
+};
 export type GroundPattern = { kind: "diaper" | "chromosome"; opacity?: number; scale?: number };
 const GridLayer: React.FC<{ g: GroundGrid; color: string; uid: string }> = ({ g, color, uid }) => {
   const step = g.step ?? 40;
   const op = g.opacity ?? 0.08;
-  if (op < 0 || op > 0.16) throw new Error(`Ground grid opacity ${op} is outside 0-0.16.`);
+  if (op < 0 || op > 0.24) throw new Error(`Ground grid opacity ${op} is outside 0-0.16.`);
   const M = step * (g.major ?? 5);
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
@@ -92,11 +106,36 @@ const PatternLayer: React.FC<{ p: GroundPattern; color: string; uid: string }> =
   );
 };
 export type GroundLight = { at: readonly [number, number]; size?: number; strength?: number };
+// sheets (WCL-E02 act 2 colour pass, Sam 3 Dec 2026: "They look really dull and have almost same kind of color background"):
+// a real page lying on the desk, crisp, in its own colour and lit (Vox's lit document on a dark desk), in place of a
+// page washed pale into the ground. at = centre, w = width in px, rot in degrees, crop in source px. It is a ground
+// piece: the shot's subject (chips, cards, badges) sits on top; count it as a use of the source.
+export type GroundSheet = { srcId: string; file?: string; size: readonly [number, number]; crop?: readonly [number, number, number, number]; at: readonly [number, number]; w: number; rot?: number; inSec?: number };
+// dusk (colour pass, 3 Dec 2026; act 2 A): the room goes dark round the subject mid-shot (a deep edge and a light pool
+// fading in over `sec` from atSec), so a shot that must open on the previous act's frame can still end with real darks.
+export type GroundDusk = { atSec: number; sec?: number; color?: string; light?: GroundLight };
+const Dusk: React.FC<{ d: GroundDusk }> = ({ d }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const k = interpolate(frame / fps, [d.atSec, d.atSec + (d.sec ?? 1)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  if (k <= 0) return null;
+  return (
+    <AbsoluteFill style={{ opacity: k }}>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at ${d.light ? `${d.light.at[0]}px ${d.light.at[1]}px` : "50% 50%"}, rgba(0,0,0,0) 22%, ${d.color ?? "rgba(4,4,6,0.9)"} 88%)` }} />
+      {d.light ? <LightPool at={d.light.at} size={d.light.size} strength={d.light.strength} who="Ground dusk" /> : null}
+    </AbsoluteFill>
+  );
+};
 export type GroundSpec =
-  | { kind: "paper"; seed?: number; tone?: "light" | "dark"; stock?: PaperStock; tex?: GroundTex; source?: GroundSource; light?: GroundLight; falloff?: string; grain?: number; grid?: GroundGrid; pattern?: GroundPattern } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
-  | { kind: "map"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number }
-  | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number; wash?: number } // blurPx/brightness/zoom: default 38 / 0.42 / 1.18; wash 0-1: a light page ground (the theme canvas laid over the blurred page, a soft warm vignette instead of the dark one; act 4 v2 Gate 3, 29 Nov 2026)
-  | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number; dim?: number; tex?: GroundTex; bold?: boolean; clear?: { at: readonly [number, number]; w: number; h: number } } // bold (WCL-E02 act 2 Gate 2, Sam 3 Dec 2026: "bolder collage", E/Q were washed to pale pink): on a light theme the pieces keep their contrast and colour (light blur, full opacity, a warm multiply) instead of the 0.5 wash; clear: a soft canvas pool where the words sit, so the collage stays behind them
+  | { kind: "paper"; seed?: number; tone?: "light" | "dark"; stock?: PaperStock; tex?: GroundTex; source?: GroundSource; light?: GroundLight; falloff?: string; grain?: number; grid?: GroundGrid; pattern?: GroundPattern; sheets?: GroundSheet[]; dusk?: GroundDusk } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
+  | { kind: "map"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number; grade?: "dark" | "paper"; shade?: GroundShade; drift?: number; tone?: string; span?: readonly [number, number]; base?: BaseMapSpec; center?: readonly [number, number]; reveal?: GroundReveal; dimAtSec?: number } // base (clean base maps, Sam 3 Dec 2026): SRC-110 drawn clean (layers/BaseMap), framed by `center` (canvas px) and `zoom` (canvas px -> frame px), creeping 3.5% over `span`; reveal: the period map laid at its place over it for the era, then lifted away; dimAtSec: the map darkens (0.6 s) to a near-black stage for a picture laid on it // span (held ground, 3 Dec 2026): this shot shows fractions span[0]..span[1] of one slow creep (3.5% zoom, drift) held across consecutive shots, so a map held over several cuts keeps moving without a jump // grade "paper" (CHANNEL_GRAMMAR map 64%, WCL-E02 act 2 grammar pass 3 Dec 2026): the scan in its own colour, crisp, not greyed to 0.42; shade darkens only where words sit; drift: px of slow pan (default 18)
+  // grammar pass (3 Dec 2026, CHANNEL_GRAMMAR section 1: a place / document / data on "its own footage or photo, full frame"):
+  // a registered photo or clip full frame in its own colour, crisp (no blur); `shade` darkens one side or the whole frame
+  // where type sits (PolyMatter data over darkened footage); TODAY footage takes no grain (beat `clean`)
+  | { kind: "photo"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number; shade?: GroundShade; push?: number; travel?: readonly [number, number] }
+  | { kind: "footage"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number; shade?: GroundShade; clipStartSec?: number; playbackRate?: number; push?: number; travel?: readonly [number, number] }
+  | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number; wash?: number; tex?: GroundTex; grain?: number } // tex/grain (ground-flat-check, 3 Dec 2026): paper texture over a soft blur so it reads as material // blurPx/brightness/zoom: default 38 / 0.42 / 1.18; wash 0-1: a light page ground (the theme canvas laid over the blurred page, a soft warm vignette instead of the dark one; act 4 v2 Gate 3, 29 Nov 2026)
+  | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number; dim?: number; tex?: GroundTex; bold?: boolean; clear?: { at: readonly [number, number]; w: number; h: number }; stock?: PaperStock } // stock (colour pass, 3 Dec 2026): the pieces cut out on a coloured paper (JH photo cut-outs on deep coloured paper), crisp and in their own colour; the clear pool takes the paper's colour // bold (WCL-E02 act 2 Gate 2, Sam 3 Dec 2026: "bolder collage", E/Q were washed to pale pink): on a light theme the pieces keep their contrast and colour (light blur, full opacity, a warm multiply) instead of the 0.5 wash; clear: a soft canvas pool where the words sit, so the collage stays behind them
   | { kind: "inset"; act: number }
   | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
@@ -110,8 +149,36 @@ export type GroundSpec =
 // stock (Designer v3, Sam 2 Dec 2026: no more than 3 rose grounds an act): the sheet's own colour in place of the theme
 // canvas. offwhite: Vox-style off-white with toner speckle (diagrams, words); cream: aged cream (period pages); kraft:
 // brown wrapping paper (period pages); desk: a dark wood-brown desk for the 1844 documents (use with tone "dark" and a light pool).
-export type PaperStock = "offwhite" | "cream" | "kraft" | "desk";
-const STOCK: Record<PaperStock, string> = { offwhite: "#EEEAE2", cream: "#E8DAC0", kraft: "#BF9C72", desk: "#2E241F" };
+// colour pass (Sam, 3 Dec 2026: "I don't think none of the 6 channels use dull colors"): bold and dark papers for
+// Vox / Johnny Harris coloured-paper grounds and PolyMatter fields. ink: a warm near-black desk; navy: an archive box;
+// prussian: PIGMENTS.prussian (cyanotype blue); teal; oxblood; signal: a signal red; mustard: a bold yellow paper.
+// On these the warm kraft wash is skipped (it greys the colour out).
+export type PaperStock = "offwhite" | "cream" | "kraft" | "desk" | "ink" | "navy" | "prussian" | "teal" | "oxblood" | "signal" | "mustard";
+const STOCK: Record<PaperStock, string> = { offwhite: "#EEEAE2", cream: "#E8DAC0", kraft: "#BF9C72", desk: "#2E241F", ink: "#17130F", navy: "#14296A", prussian: "#1550A8", teal: "#075E66", oxblood: "#74161E", signal: "#C2281F", mustard: "#E3A51A" };
+const BOLD = new Set<PaperStock>(["ink", "navy", "prussian", "teal", "oxblood", "signal", "mustard"]);
+export const stockColour = (s: PaperStock) => STOCK[s];
+
+const Sheets: React.FC<{ sheets: GroundSheet[]; z: number }> = ({ sheets, z }) => (
+  <>
+    {sheets.map((sh, i) => <Sheet key={i} sh={sh} z={z} />)}
+  </>
+);
+const Sheet: React.FC<{ sh: GroundSheet; z: number }> = ({ sh, z }) => {
+  const src = useSourceFile(sh.srcId, sh.file);
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const c = sh.crop ?? [0, 0, sh.size[0], sh.size[1]];
+  const k = sh.w / c[2];
+  const h = c[3] * k;
+  const fin = sh.inSec !== undefined ? interpolate(frame / fps, [sh.inSec, sh.inSec + 0.6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  return (
+    <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "50% 50%", opacity: fin }}>
+      <div style={{ position: "absolute", left: sh.at[0] - sh.w / 2, top: sh.at[1] - h / 2, width: sh.w, height: h, overflow: "hidden", transform: `rotate(${sh.rot ?? 0}deg)`, boxShadow: "0 30px 60px rgba(0,0,0,0.6), 0 4px 10px rgba(0,0,0,0.5)" }}>
+        <Img src={src} style={{ position: "absolute", left: -c[0] * k, top: -c[1] * k, width: sh.size[0] * k, height: sh.size[1] * k, maxWidth: "none", filter: "contrast(1.06)" }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
 const Speckle: React.FC<{ uid: string; seed: number }> = ({ uid, seed }) => (
   <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
     <defs>
@@ -124,7 +191,8 @@ const Speckle: React.FC<{ uid: string; seed: number }> = ({ uid, seed }) => (
   </svg>
 );
 
-export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029" };
+export type GroundReveal = { srcId: string; file?: string; at: readonly [number, number, number, number]; untilSec: number; sec?: number }; // at: canvas px [x, y, w, h]
+export const GROUND_IDS: Record<Exclude<GroundSpec["kind"], "art">, string> = { paper: "LOK-027", map: "MAP-011", blur: "LOK-028", collage: "VIS-050", inset: "LOK-029", photo: "VIS-016", footage: "VIS-016" };
 const ART_IDS: Record<string, string> = { screenprint: "VIS-063", abstract: "VIS-064", riso: "VIS-066", papercut: "VIS-067", linocut: "VIS-068", cyanotype: "VIS-071", engraving: "VIS-078" };
 export const groundId = (g: GroundSpec) => (g.kind === "art" ? ART_IDS[g.art] : GROUND_IDS[g.kind]);
 
@@ -180,6 +248,11 @@ const CardGrain: React.FC<{ amount: number; uid: string }> = ({ amount, uid }) =
   );
 };
 
+const RevealSheet: React.FC<{ r: GroundReveal; o: number }> = ({ r, o }) => {
+  const src = useSourceFile(r.srcId, r.file);
+  return <Img src={src} style={{ position: "absolute", left: r.at[0], top: r.at[1], width: r.at[2], height: r.at[3], maxWidth: "none", opacity: o, filter: "contrast(1.05)" }} />;
+};
+
 export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
   useAssets([groundId(spec)]);
   const t = useTheme();
@@ -193,14 +266,14 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
       if (spec.tone === "dark") {
         const warm = t.colors.kraft ?? t.colors.secondary;
         const light = isLightTheme(t);
-        const edge = spec.falloff ?? (spec.stock === "desk" ? "rgba(10,7,5,0.72)" : light ? "rgba(74,46,42,0.55)" : t.colors.dimMask); // #4A2E2A, Rose Clay's dark (STYLE finish 4)
+        const edge = spec.falloff ?? (spec.stock === "desk" || spec.stock === "ink" ? "rgba(10,7,5,0.72)" : light ? "rgba(74,46,42,0.55)" : t.colors.dimMask); // #4A2E2A, Rose Clay's dark (STYLE finish 4)
         return (
           <AbsoluteFill style={{ background: spec.stock ? STOCK[spec.stock] : t.colors.canvas, overflow: "hidden" }}>
-            <AbsoluteFill style={{ background: warm, opacity: 0.1 }} />
+            {spec.stock && BOLD.has(spec.stock) ? null : <AbsoluteFill style={{ background: warm, opacity: 0.1 }} />}
             {spec.tex ? <TexLayer tex={spec.tex} z={z} who="Ground paper" /> : null}
-            {spec.source ? <PaleSource s={spec.source} range={[0.06, 0.2]} blend={spec.stock === "desk" ? "soft-light" : light ? "multiply" : "soft-light"} z={z} who="Ground paper" /> : null}
-            {spec.pattern ? <PatternLayer p={spec.pattern} color={spec.stock === "kraft" || spec.stock === "desk" ? "#2A1F14" : t.colors.ink} uid={uid} /> : null}
-            {spec.grid ? <GridLayer g={spec.grid} color={spec.stock === "kraft" ? "#2A1F14" : t.colors.ink} uid={uid} /> : null}
+            {spec.source ? <PaleSource s={spec.source} range={[0.06, 0.5]} blend={spec.stock === "desk" ? "soft-light" : light ? "multiply" : "soft-light"} z={z} who="Ground paper" /> : null}
+            {spec.pattern ? <PatternLayer p={spec.pattern} color={spec.stock === "kraft" || spec.stock === "desk" || spec.stock === "mustard" ? "#2A1F14" : spec.stock && BOLD.has(spec.stock) ? "#F2E6D8" : t.colors.ink} uid={uid} /> : null}
+            {spec.grid ? <GridLayer g={spec.grid} color={spec.stock === "kraft" || spec.stock === "mustard" ? "#2A1F14" : spec.stock && BOLD.has(spec.stock) ? "#F2E6D8" : t.colors.ink} uid={uid} /> : null}
             <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, transform: `scale(${z})` }}>
               <defs>
                 <filter id={`dfib${uid}`}>
@@ -211,10 +284,12 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               <rect width={1920} height={1080} filter={`url(#dfib${uid})`} />
             </svg>
             <AbsoluteFill style={{ background: `radial-gradient(ellipse at 28% 18%, ${t.colors.ink} 0%, transparent 55%)`, opacity: 0.09 }} />
+            {spec.sheets ? <Sheets sheets={spec.sheets} z={z} /> : null}
             {spec.light ? <LightPool at={spec.light.at} size={spec.light.size} strength={spec.light.strength} who="Ground paper" /> : null}
             {spec.grain ? <CardGrain amount={spec.grain} uid={uid} /> : null}
             {spec.stock === "offwhite" ? <Speckle uid={uid} seed={spec.seed ?? 4} /> : null}
             <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 50%, ${edge} 100%)` }} />
+            {spec.dusk ? <Dusk d={spec.dusk} /> : null}
           </AbsoluteFill>
         );
       }
@@ -232,7 +307,7 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, objectFit: "cover", transform: `scale(${z * 1.04})`, transformOrigin: "50% 50%", mixBlendMode: "multiply", opacity: tex.strength ?? 0.2, filter: "grayscale(0.6) sepia(0.25)" }}
             />
           ) : null}
-          {spec.source ? <PaleSource s={spec.source} range={[0.06, 0.24]} blend="multiply" z={z} who="Ground paper" /> : null}
+          {spec.source ? <PaleSource s={spec.source} range={[0.06, 0.5]} blend="multiply" z={z} who="Ground paper" /> : null}
           {spec.pattern ? <PatternLayer p={spec.pattern} color={t.colors.ink} uid={uid} /> : null}
           {spec.grid ? <GridLayer g={spec.grid} color={t.colors.ink} uid={uid} /> : null}
           {spec.light ? <LightPool at={spec.light.at} size={spec.light.size} strength={spec.light.strength} who="Ground paper" /> : null}
@@ -260,15 +335,69 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
         </AbsoluteFill>
       );
     }
+    case "photo":
+    case "footage": {
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      const src = useSourceFile(spec.srcId, spec.file);
+      const push = spec.push ?? 0.02;
+      if (push < 0 || push > 0.03) throw new Error(`Ground ${spec.kind} push ${push} is outside the calm limit (0-0.03).`);
+      // travel (motion study 3 Dec 2026): px/s in x and y; the picture is scaled just enough to cover the distance
+      const tv = spec.travel ?? [0, 0];
+      const tx = travel(frame, fps, durationInFrames, tv[0]), ty = travel(frame, fps, durationInFrames, tv[1]);
+      const reach = (Math.max(Math.abs(tv[0]) / 1920, Math.abs(tv[1]) / 1080) * durationInFrames) / fps;
+      const z = (spec.zoom ?? 1) * (1 + push * p) * (1 + reach);
+      const box = cover(spec.size, spec.zoom ?? 1, spec.focus);
+      const st: React.CSSProperties = { position: "absolute", left: box.left, top: box.top, width: box.width, height: box.height, maxWidth: "none" };
+      return (
+        <AbsoluteFill style={{ background: "#050505", overflow: "hidden" }}>
+          <AbsoluteFill style={{ transform: `translate(${(tx - (tv[0] * durationInFrames) / fps / 2).toFixed(2)}px, ${(ty - (tv[1] * durationInFrames) / fps / 2).toFixed(2)}px) scale(${(z / (spec.zoom ?? 1)).toFixed(5)})`, transformOrigin: "50% 50%" }}>
+            {spec.kind === "footage" ? (
+              <OffthreadVideo src={src} muted startFrom={Math.round((spec.clipStartSec ?? 0) * fps)} playbackRate={spec.playbackRate ?? 1} style={st} />
+            ) : (
+              <Img src={src} style={st} />
+            )}
+          </AbsoluteFill>
+          <ShadeLayer s={spec.shade} />
+        </AbsoluteFill>
+      );
+    }
     case "map":
     case "blur": {
+      if (spec.kind === "map" && spec.base) {
+        const mb = spec;
+        const bm = spec.base;
+        const sp0 = mb.span;
+        const pm = sp0 ? sp0[0] + (sp0[1] - sp0[0]) * p : p;
+        const zb = (mb.zoom ?? 1) * (1 + 0.035 * pm);
+        const c = mb.center ?? [0, 0];
+        const rv = mb.reveal;
+        const tNow = frame / fps;
+        const rvo = rv ? 1 - Math.min(1, Math.max(0, (tNow - rv.untilSec) / (rv.sec ?? 0.8))) : 0;
+        const dim = mb.dimAtSec !== undefined ? Math.min(1, Math.max(0, (tNow - mb.dimAtSec) / 0.6)) : 0;
+        return (
+          <AbsoluteFill style={{ background: bm.sea, overflow: "hidden" }}>
+            <div style={{ position: "absolute", left: 960, top: 540, transformOrigin: "0 0", transform: `scale(${zb.toFixed(5)}) translate(${-c[0]}px, ${-c[1]}px)` }}>
+              <BaseMapSvg spec={bm} />
+              {rv && rvo > 0 ? <RevealSheet r={rv} o={rvo} /> : null}
+            </div>
+            <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 45%, rgba(4,6,10,0.5) 100%)" }} />
+            {dim > 0 ? <AbsoluteFill style={{ background: "rgba(6,6,8,0.78)", opacity: dim }} /> : null}
+            <ShadeLayer s={mb.shade} />
+          </AbsoluteFill>
+        );
+      }
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const src = useSourceFile(spec.srcId, spec.file);
       const isMap = spec.kind === "map";
-      const z = isMap ? (spec.zoom ?? 1.25) * (1 + 0.035 * p) : ((spec as { zoom?: number }).zoom ?? 1.18) * (1 + 0.03 * p);
+      const sp0 = isMap ? (spec as { span?: readonly [number, number] }).span : undefined;
+      const pm = sp0 ? sp0[0] + (sp0[1] - sp0[0]) * p : p;
+      const z = isMap ? (spec.zoom ?? 1.25) * (1 + 0.035 * pm) : ((spec as { zoom?: number }).zoom ?? 1.18) * (1 + 0.03 * p);
       const bl = spec.kind === "blur" ? spec : undefined;
       const box = cover(spec.size, z, spec.focus);
-      const panX = isMap ? interpolate(p, [0, 1], [18, -18]) : 0;
+      const mp = isMap ? (spec as Extract<GroundSpec, { kind: "map" }>) : undefined;
+      const dr = mp ? (mp.drift ?? 18) : 0;
+      const panX = isMap ? interpolate(pm, [0, 1], [dr, -dr]) : 0;
+      const paperGrade = mp?.grade === "paper";
       return (
         <AbsoluteFill style={{ background: t.colors.canvas, overflow: "hidden" }}>
           <Img
@@ -280,17 +409,25 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               width: box.width,
               height: box.height,
               maxWidth: "none",
-              filter: isMap ? "grayscale(0.85) sepia(0.25) contrast(1.1) brightness(0.42)" : `blur(${bl?.blurPx ?? 38}px) saturate(0.85) brightness(${bl?.brightness ?? 0.42})`,
+              filter: paperGrade && mp?.tone ? "grayscale(1) contrast(1.7) brightness(1.18)" : paperGrade ? "contrast(1.12) saturate(1.1)" : isMap ? "grayscale(0.85) sepia(0.25) contrast(1.1) brightness(0.42)" : `blur(${bl?.blurPx ?? 38}px) saturate(0.85) brightness(${bl?.brightness ?? 0.42})`,
             }}
           />
-          {bl?.wash ? (
+          {paperGrade ? (
+            <>
+              {mp?.tone ? <AbsoluteFill style={{ background: mp.tone, mixBlendMode: "multiply" }} /> : null}
+              <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(20,12,6,0.45) 100%)" }} />
+              <ShadeLayer s={mp?.shade} />
+            </>
+          ) : bl?.wash ? (
             <>
               <AbsoluteFill style={{ background: t.colors.canvas, opacity: bl.wash }} />
               <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 45%, rgba(90,60,40,0.22) 100%)" }} />
             </>
           ) : (
             <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 30%, rgba(22,21,20,0.8) 100%)" }} />
-          )}{/* a darkened picture vignettes to dark on every theme (dimMask is cream on light themes; act 2 v2 Gate 3); a washed page stays light */}
+          )}
+          {bl?.tex ? <TexLayer tex={bl.tex} z={z} who="BlurPlate" /> : null}
+          {bl?.grain ? <CardGrain amount={bl.grain} uid={uid} /> : null}{/* a darkened picture vignettes to dark on every theme (dimMask is cream on light themes; act 2 v2 Gate 3); a washed page stays light */}
         </AbsoluteFill>
       );
     }
@@ -305,10 +442,11 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
       const slots = [
         [180, 160], [760, 90], [1380, 200], [330, 620], [1050, 560], [1600, 700],
       ];
+      const paperBg = spec.stock ? STOCK[spec.stock] : undefined;
       return (
-        <AbsoluteFill style={{ background: t.colors.canvas, overflow: "hidden" }}>
+        <AbsoluteFill style={{ background: paperBg ?? t.colors.canvas, overflow: "hidden" }}>
           {spec.tex ? <TexLayer tex={spec.tex} z={1 + 0.03 * p} who="CollageGround" /> : null}
-          <AbsoluteFill style={{ transform: `scale(${1.06 + 0.03 * p})`, filter: spec.bold ? (isLightTheme(t) ? "blur(2.5px) brightness(0.9) contrast(1.12) saturate(1.05)" : `blur(2.5px) brightness(${Math.min(0.8, dim + 0.2)}) contrast(1.1) saturate(0.95)`) : isLightTheme(t) ? "blur(7px) brightness(0.95) saturate(0.5)" : `blur(5px) brightness(${dim}) saturate(0.6)`, opacity: isLightTheme(t) && !spec.bold ? 0.5 : 1 }}>
+          <AbsoluteFill style={{ transform: `scale(${1.06 + 0.03 * p})`, filter: paperBg ? "contrast(1.05)" : spec.bold ? (isLightTheme(t) ? "blur(2.5px) brightness(0.9) contrast(1.12) saturate(1.05)" : `blur(2.5px) brightness(${Math.min(0.8, dim + 0.2)}) contrast(1.1) saturate(0.95)`) : isLightTheme(t) ? "blur(7px) brightness(0.95) saturate(0.5)" : `blur(5px) brightness(${dim}) saturate(0.6)`, opacity: isLightTheme(t) && !spec.bold ? 0.5 : 1 }}>
             {spec.items.map((it, i) => {
               const h = 520 + random(`cg${seed}-${i}-h`) * 160;
               const w = (h * it.size[0]) / it.size[1];
@@ -316,14 +454,15 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               const rot = (random(`cg${seed}-${i}-r`) - 0.5) * 18;
               return (
                 <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - h / 3, width: w, height: h, transform: `rotate(${rot}deg)`, padding: 12, background: t.colors.panel, boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
-                  <Img src={srcs[i]} style={{ width: "100%", height: "100%", objectFit: "cover", filter: spec.bold ? "grayscale(0.15) sepia(0.3)" : "grayscale(0.5) sepia(0.15)" }} />
+                  <Img src={srcs[i]} style={{ width: "100%", height: "100%", objectFit: "cover", filter: paperBg ? "none" : spec.bold ? "grayscale(0.15) sepia(0.3)" : "grayscale(0.5) sepia(0.15)" }} />
                 </div>
               );
             })}
           </AbsoluteFill>
-          {spec.bold ? <AbsoluteFill style={{ background: t.colors.kraft ?? t.colors.secondary, mixBlendMode: "multiply", opacity: 0.22 }} /> : null}
-          {spec.clear ? <div style={{ position: "absolute", left: spec.clear.at[0] - spec.clear.w / 2, top: spec.clear.at[1] - spec.clear.h / 2, width: spec.clear.w, height: spec.clear.h, borderRadius: "50%", background: `radial-gradient(ellipse at 50% 50%, ${t.colors.canvas} 0%, ${t.colors.canvas} 45%, rgba(0,0,0,0) 72%)`, opacity: 0.92 }} /> : null}
-          <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, ${spec.bold && isLightTheme(t) ? "rgba(74,46,42,0.45)" : t.colors.dimMask} 100%)` }} />
+          {spec.bold && !paperBg ? <AbsoluteFill style={{ background: t.colors.kraft ?? t.colors.secondary, mixBlendMode: "multiply", opacity: 0.22 }} /> : null}
+          {spec.clear ? <div style={{ position: "absolute", left: spec.clear.at[0] - spec.clear.w / 2, top: spec.clear.at[1] - spec.clear.h / 2, width: spec.clear.w, height: spec.clear.h, borderRadius: "50%", background: `radial-gradient(ellipse at 50% 50%, ${paperBg ?? t.colors.canvas} 0%, ${paperBg ?? t.colors.canvas} 45%, rgba(0,0,0,0) 72%)`, opacity: 0.92 }} /> : null}
+          {paperBg ? <CardGrain amount={0.06} uid={uid} /> : null}
+          <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, ${paperBg ? "rgba(6,8,16,0.6)" : spec.bold && isLightTheme(t) ? "rgba(74,46,42,0.45)" : t.colors.dimMask} 100%)` }} />
         </AbsoluteFill>
       );
     }

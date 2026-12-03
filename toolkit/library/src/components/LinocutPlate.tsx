@@ -1,7 +1,7 @@
 import React, { useId } from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import { useAssets } from "../registry";
-import { useArtPalette } from "../layers/artPalette";
+import { PIGMENTS, useArtPalette } from "../layers/artPalette";
 import { W, H, rng, useBuild, PaperDefs, Fibre, Veil, checkSoften } from "./art/kit";
 
 // VIS-068 LinocutPlate (Sam, 29 Nov 2026: "Build all 6 and determine their best use."). A linocut: the ink block with the
@@ -22,9 +22,11 @@ import { W, H, rng, useBuild, PaperDefs, Fibre, Veil, checkSoften } from "./art/
 // ILLUSTRATION.
 export type LinocutScene = "candle" | "shutter" | "searchlights" | "lamps";
 export type LampTimes = { railAtSec: number; marineAtSec: number; red: string; green: string };
-export type LinocutPlateProps = { scene?: LinocutScene; seed?: number; startSec?: number; soften?: number; prism?: boolean; lamps?: LampTimes }; // prism false: the candle alone on the table (WCL-E01 act 6: Dalton's last evening, no experiment in it)
+// night (colour pass, Sam 3 Dec 2026: no dull colours; searchlights only): the block printed in Prussian blue (PIGMENTS
+// prussianDeep) instead of the theme ink, the beams cream, and a vermilion-to-amber fire glow along the roofline (the raids)
+export type LinocutPlateProps = { scene?: LinocutScene; seed?: number; startSec?: number; soften?: number; prism?: boolean; lamps?: LampTimes; night?: boolean }; // prism false: the candle alone on the table (WCL-E01 act 6: Dalton's last evening, no experiment in it)
 
-export const LinocutPlate: React.FC<LinocutPlateProps> = ({ scene = "candle", seed = 11, startSec = 0, soften, prism = true, lamps }) => {
+export const LinocutPlate: React.FC<LinocutPlateProps> = ({ scene = "candle", seed = 11, startSec = 0, soften, prism = true, lamps, night }) => {
   useAssets(["VIS-068"]);
   checkSoften("LinocutPlate", soften);
   const p = useArtPalette();
@@ -53,7 +55,7 @@ export const LinocutPlate: React.FC<LinocutPlateProps> = ({ scene = "candle", se
   }
   const fan = (x: number, y: number) =>
     [0, 1, 2].map((i) => <polygon key={i} points={`${x},${y} ${W},${y - 140 + i * 70} ${W},${y - 100 + i * 70}`} fill={p.accent} opacity={(1 - i * 0.2) * layer(6, 8)} />);
-  if (scene === "searchlights") return <Searchlights seed={seed} startSec={startSec} soften={soften} />;
+  if (scene === "searchlights") return <Searchlights seed={seed} startSec={startSec} soften={soften} night={night} />;
   if (scene === "lamps") {
     if (!lamps) throw new Error("LinocutPlate lamps: give the lamps' times and colours.");
     return <Lamps seed={seed} startSec={startSec} soften={soften} lamps={lamps} />;
@@ -93,8 +95,9 @@ export const LinocutPlate: React.FC<LinocutPlateProps> = ({ scene = "candle", se
   );
 };
 
-const Searchlights: React.FC<{ seed: number; startSec: number; soften?: number }> = ({ seed, startSec, soften }) => {
-  const p = useArtPalette();
+const Searchlights: React.FC<{ seed: number; startSec: number; soften?: number; night?: boolean }> = ({ seed, startSec, soften, night }) => {
+  const p0 = useArtPalette();
+  const p = night ? { ...p0, ink: PIGMENTS.prussianDeep, paper: "#F4EBD8" } : p0;
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const { layer, life } = useBuild(startSec, 1.6);
   const R = rng(seed);
@@ -154,6 +157,18 @@ const Searchlights: React.FC<{ seed: number; startSec: number; soften?: number }
         <defs>
           <PaperDefs id={id} ink={p.ink} />
         </defs>
+        {night ? (
+          <>
+            <defs>
+              <linearGradient id={`fire${id}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={PIGMENTS.vermilion} stopOpacity={0} />
+                <stop offset="55%" stopColor={PIGMENTS.vermilion} stopOpacity={0.75} />
+                <stop offset="100%" stopColor={PIGMENTS.amber} stopOpacity={0.95} />
+              </linearGradient>
+            </defs>
+            <rect x={0} y={520} width={W} height={300} fill={`url(#fire${id})`} opacity={life > 0 ? 1 : 0} />
+          </>
+        ) : null}
         {sky}
         {beams}
         {stacks}

@@ -14,6 +14,19 @@ export function drift(frame: number, durationInFrames: number, amount = 0.03): n
   });
 }
 
+// Camera travel you can see (motion study 3 Dec 2026, CHANNEL_GRAMMAR "Joins and motion" rule 3; Sam approved): a slow,
+// steady pan in px, at most ~2% of the frame width per second (38 px/s: Johnny Harris's map flights, Search Party's
+// map pushes), on held grounds and maps; eased only over its first and last 0.6 s so it never starts or stops dead.
+// drift() stays for still pictures. Returns the offset in px at this frame.
+export const TRAVEL_MAX_PX_PER_SEC = 38;
+export function travel(frame: number, fps: number, durationInFrames: number, pxPerSec: number): number {
+  if (Math.abs(pxPerSec) > TRAVEL_MAX_PX_PER_SEC) throw new Error(`travel ${pxPerSec} px/s is above ~2% of the frame width per second (${TRAVEL_MAX_PX_PER_SEC}).`);
+  const T = Math.max(1, durationInFrames) / fps, t = Math.min(T, Math.max(0, frame / fps)), r = Math.min(0.6, T / 3);
+  // trapezoid velocity: ramp up over r, cruise, ramp down over r; distance = v * (T - r)
+  const d = t < r ? (t * t) / (2 * r) : t > T - r ? T - r - ((T - t) * (T - t)) / (2 * r) : t - r / 2;
+  return pxPerSec * d;
+}
+
 // Same easing as drift, for slow sideways moves in px.
 export function slide(frame: number, durationInFrames: number, px: number): number {
   return interpolate(frame, [0, Math.max(1, durationInFrames)], [0, px], { ...clamp, easing: Easing.inOut(Easing.sin) });

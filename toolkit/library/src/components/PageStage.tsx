@@ -26,14 +26,17 @@ export type PageStageProps = {
   cols?: readonly [number, number];
   width?: number;
   frames?: { atSec: number; y: number }[]; // page y held at screen y 540 from atSec (eased 0.9 s)
-  spot?: { box: Rect; atSec: number }; // spotlight: the lit line
+  spot?: { box: Rect; atSec: number; dim?: number }; // spotlight: the lit line; dim (colour pass, 3 Dec 2026): how dark the rest of the page goes, 0.3-0.82 (default 0.82; 0.45 keeps the page readable, Sam: pages stay readable)
+  fade?: string; // colour pass (3 Dec 2026): the colour the page's top and bottom fade into (the desk's own colour), or "none"; default the theme canvas (on Rose Clay that was a pink haze over a dark desk)
+  markColor?: string; // the highlighter colour (default the theme accentSoft), e.g. a highlighter yellow rgba(255,214,0,0.6)
   clip?: { box: Rect; field?: string; w?: number; at?: readonly [number, number]; tilt?: number; atSec?: number; seed?: number }; // clip: region torn out
   lift?: { box: Rect; atSec: number; w?: number; at?: readonly [number, number] }; // lift: region that lifts off
   book?: { file2: string; pushes?: { page: 0 | 1; atSec: number; y: number; scale?: number }[] }; // book: the right-hand page and the camera pushes (each eases on from the last)
   covers?: { box: Rect; page?: number }[]; // page areas veiled from frame 0 (lines that must never read: fact-check)
   coverColor?: string; // the page's own paper tone (default the theme panel); the veil is near solid (0.96) with a soft edge (Gate 3: 0.82 cream let the lines read)
-  veil?: { atSec: number; opacity?: number }; // the whole page darkens from atSec (pan), e.g. so a later date never reads as the page's own
+  veil?: { atSec: number; opacity?: number; color?: string }; // the whole page darkens from atSec (pan), e.g. so a later date never reads as the page's own
   dark?: boolean; // the page area on a dark desk (book) or a dark veil (pan)
+  liftFade?: number; // lift (colour pass, 3 Dec 2026): how far the page fades as its lines lift (0-0.45, default 0.45); 0 keeps it solid (a faded page took the desk's colour: a pink haze on red paper)
   source: string;
   sourceAt?: "low-left" | "low-right" | "top-left";
   startSec?: number;
@@ -61,7 +64,7 @@ export const PageStage: React.FC<PageStageProps> = (P) => {
   const { fps, durationInFrames } = useVideoConfig();
   const pIn = reveal(frame, fps, startSec, 0.75);
   const dr = drift(frame, durationInFrames, 0.025);
-  const mark = t.colors.accentSoft;
+  const mark = P.markColor ?? t.colors.accentSoft;
   const ink = t.colors.ink;
 
   // the page placed in the frame: columns x0..x1 fill `width` px, centred; the camera holds page y at screen 540
@@ -96,16 +99,17 @@ export const PageStage: React.FC<PageStageProps> = (P) => {
 
   if (mode === "pan" || mode === "spotlight" || mode === "lift") {
     const sp = P.spot;
+    if (sp?.dim !== undefined && (sp.dim < 0.3 || sp.dim > 0.82)) throw new Error(`PageStage spot dim ${sp.dim} is outside 0.3-0.82.`);
     const pSpot = sp ? reveal(frame, fps, sp.atSec, 0.7) : 0;
     const lf = P.lift;
     const pLift = lf ? interpolate(frame, [sec(lf.atSec, fps), sec(lf.atSec + 0.9, fps)], [0, 1], ease) : 0;
     return (
       <AbsoluteFill style={{ opacity: pIn }}>
-        {pageLayer(mode === "lift" ? 8 * pLift : 0, mode === "lift" ? 1 - 0.45 * pLift : 1)}
+        {pageLayer(mode === "lift" ? 8 * pLift : 0, mode === "lift" ? 1 - (P.liftFade ?? 0.45) * pLift : 1)}
         {/* soft top and bottom fades into the ground, so the page reads as a page, not a wall */}
-        <AbsoluteFill style={{ background: `linear-gradient(180deg, ${t.colors.canvas} 0%, transparent 14%, transparent 84%, ${t.colors.canvas} 100%)`, opacity: 0.85 }} />
+        {P.fade === "none" ? null : <AbsoluteFill style={{ background: `linear-gradient(180deg, ${P.fade ?? t.colors.canvas} 0%, transparent 14%, transparent 84%, ${P.fade ?? t.colors.canvas} 100%)`, opacity: 0.85 }} />}
         {P.dark ? <AbsoluteFill style={{ background: "rgba(20,16,12,0.35)" }} /> : null}
-        {P.veil ? <AbsoluteFill style={{ background: t.colors.canvas, opacity: (P.veil.opacity ?? 0.8) * reveal(frame, fps, P.veil.atSec, 0.7) }} /> : null}
+        {P.veil ? <AbsoluteFill style={{ background: P.veil.color ?? t.colors.canvas, opacity: (P.veil.opacity ?? 0.8) * reveal(frame, fps, P.veil.atSec, 0.7) }} /> : null}
         {sp ? (
           <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
             <defs>
@@ -114,7 +118,7 @@ export const PageStage: React.FC<PageStageProps> = (P) => {
                 <rect x={ox + (sp.box[0] - 14) * k} y={oy + (sp.box[1] - 10) * k} width={(sp.box[2] + 28) * k} height={(sp.box[3] + 20) * k} rx={8} fill="black" />
               </mask>
             </defs>
-            <rect width={1920} height={1080} fill="rgba(24,20,17,0.82)" mask={`url(#sp${uid})`} opacity={pSpot} />
+            <rect width={1920} height={1080} fill={`rgba(24,20,17,${sp.dim ?? 0.82})`} mask={`url(#sp${uid})`} opacity={pSpot} />
             {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], i) => {
               const L = 34;
               const g = 18 * (1 - pSpot);

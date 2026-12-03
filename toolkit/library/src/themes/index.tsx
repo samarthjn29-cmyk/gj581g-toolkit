@@ -47,3 +47,12 @@ export const ThemeOverride: React.FC<{ paper?: boolean; children: React.ReactNod
   const theme = { ...base, colors: { ...base.colors, ...base.paper }, optical: { ...base.optical, vignette: base.optical.vignette * 0.5 } } as Theme;
   return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
 };
+
+// colour pass (WCL-E02 act 2, Sam 3 Dec 2026): a shot's own colour override (beat `colors`), e.g. cream ink and lines on a
+// dark or coloured paper without switching the theme (a theme switch needs a designed transition; a colour change of
+// the ground does not). Only the named colours change; fonts, motion and the accent stay the act's.
+export const ThemeColors: React.FC<{ colors?: Partial<Theme["colors"]>; children: React.ReactNode }> = ({ colors, children }) => {
+  const base = useTheme();
+  if (!colors) return <>{children}</>;
+  return <ThemeContext.Provider value={{ ...base, colors: { ...base.colors, ...colors } } as Theme}>{children}</ThemeContext.Provider>;
+};

@@ -5,7 +5,7 @@ import { FocusMatchCut } from "../components/FocusMatchCut";
 import { LensSettle } from "../components/LensSettle";
 import { CinematicFinish, type FinishSpec } from "../layers/CinematicFinish";
 import { COMPONENTS } from "../components";
-import { ThemeOverride, ThemeProvider, useTheme } from "../themes";
+import { ThemeColors, ThemeOverride, ThemeProvider, useTheme } from "../themes";
 import { Ground, groundId, type GroundSpec } from "../layers/Ground";
 import { OpticalGround, OpticalStack } from "../layers/OpticalStack";
 import { PrismSplit } from "../components/PrismSplit";
@@ -41,7 +41,7 @@ export type Beat = {
   props: Record<string, unknown>;
   assets: string[]; // every registry ID the beat uses, as on the beat sheet
   themeId?: string; // this shot alone renders in another theme (act 3's last shot is act 4's dark room, LOK-009: the join is one picture)
-  transitionIn?: "cut" | "push" | "slide" | "band" | "block" | "flash" | "match" | "lens" | "draft" | "photocard" | "canvas" | "ink" | "morph" | "action" | "static" | "prism" | "pageturn" | "flood" | "dive" | "iris" | "leak" | "sweep" | "tear" | "rgb" | "whip" | "pinhole"; // lens = TRN-017 LensSettle (a cut that settles through a lens)
+  transitionIn?: "cut" | "dissolve" | "push" | "slide" | "band" | "block" | "flash" | "match" | "lens" | "draft" | "photocard" | "canvas" | "ink" | "morph" | "action" | "static" | "prism" | "pageturn" | "flood" | "dive" | "iris" | "leak" | "sweep" | "tear" | "rgb" | "whip" | "pinhole"; // lens = TRN-017 LensSettle (a cut that settles through a lens)
   // Options for the transition (22 Nov 2026, Sam: "more transitions and transition music"): band = TRN-011
   // PaperBandWipe {dir, tone}; block = TRN-012 ColourBlockWipe {color (data colour), side}; flash = TRN-013 FlashFrame.
   // 23 Nov 2026 (Sam: "Build the transitions which we haven't built yet"): draft = TRN-002 DraftingWipe {angle, dir};
@@ -62,6 +62,8 @@ export type Beat = {
   // VIS-073 CinemaFX (Sam, 30 Nov 2026): dolly (the ground follows at its parallax), rack focus, rays, dust, flare, flicker
   fx?: CinemaFXSpec;
   clean?: boolean; // grounds v3 (DIRECTOR rule 25): TODAY footage keeps its own surface - no act grain, grade wash or film dust on it
+  colors?: Record<string, string>; // colour pass (3 Dec 2026): the component's theme colours overridden for this shot (e.g. ink cream on a dark paper ground); ground and overlay keep theirs
+  edge?: number; // grammar pass (3 Dec 2026): real darks at the frame's edge over the picture, under the overlay (0-0.85; Johnny Harris's map and page vignettes); the act's colour gate measured pale maps and pages as dull
   groundInTheme?: boolean; // a themeId shot draws its ground too, in its own theme (episode 2 two-theme art grounds); off for the locked acts, where a themeId shot never showed its ground
   note?: string;
 };
@@ -136,9 +138,12 @@ const Shot: React.FC<{ beat: Beat; built?: boolean }> = ({ beat, built }) => {
   const picture = (
     <>
       <FXCamera fx={fx}>
-        <C {...props} />
+        <ThemeColors colors={beat.colors as any}>
+          <C {...props} />
+        </ThemeColors>
       </FXCamera>
       {fx ? <FXLight fx={fx} /> : null}
+      {beat.edge ? <AbsoluteFill style={{ pointerEvents: "none", background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 38%, rgba(8,6,4,${Math.min(0.85, beat.edge)}) 100%)` }} /> : null}
     </>
   );
   if (beat.ground && !beat.assets.includes(groundId(beat.ground))) throw new Error(`${beat.id}: ground ${groundId(beat.ground)} is not listed in the beat's assets.`);
@@ -184,6 +189,23 @@ const JoinStill: React.FC<{ id: string; file: string }> = ({ id, file }) => {
   );
 };
 
+// dissolve (motion study 3 Dec 2026, CHANNEL_GRAMMAR "Joins and motion" rule 1; Sam: "Follow the channels"): a plain
+// crossfade, the last frame of the old shot fading off the new one as it plays, over transition.durSec (0.8-2.2 s,
+// default 1.5); no blur, no scale. Only where the act changes world or era (PolyMatter, Howtown), 1-3 per act.
+// Needs a registry row (TRN) before an act may use it.
+const Dissolve: React.FC<{ durSec?: number; from: React.ReactNode; to: React.ReactNode }> = ({ durSec = 1.5, from, to }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (durSec < 0.8 || durSec > 2.2) throw new Error(`dissolve ${durSec} s is outside 0.8-2.2 s.`);
+  const p = interpolate(frame, [0, durSec * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill>{to}</AbsoluteFill>
+      {p < 1 ? <AbsoluteFill style={{ opacity: 1 - p }}>{from}</AbsoluteFill> : null}
+    </AbsoluteFill>
+  );
+};
+
 const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean | number }> = ({ beats, motionBlur }) => {
   const { fps } = useVideoConfig();
   useAssets(Array.from(new Set(beats.flatMap((b) => [...b.assets, COMPONENTS[b.component]?.assetId ?? b.component]))));
@@ -223,6 +245,7 @@ const Beats: React.FC<{ beats: Beat[]; motionBlur?: boolean | number }> = ({ bea
         };
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const o = (b.transition ?? {}) as any;
+        if (b.transitionIn === "dissolve" && prev) body = <Dissolve durSec={o.durSec} from={frozenPrev()} to={<Shot beat={b} />} />;
         if (b.transitionIn === "band" && prev) body = <PaperBandWipe {...o} from={frozenPrev()} to={<Shot beat={b} built />} />;
         if (b.transitionIn === "block" && prev) body = <ColourBlockWipe {...o} from={frozenPrev()} to={<Shot beat={b} built />} />;
         if (b.transitionIn === "flash" && prev) body = <FlashFrame {...o} from={frozenPrev()} to={<Shot beat={b} built />} />;

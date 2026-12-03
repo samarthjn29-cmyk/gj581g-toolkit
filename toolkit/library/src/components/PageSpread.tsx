@@ -6,7 +6,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { useTheme } from "../themes";
-import { useAssets, useSource } from "../registry";
+import { useAssets, useSource, useSourceFile } from "../registry";
 import { drift, reveal, rise, sec, SLOW_OUT } from "../motion";
 import { CropImage, cropToBox, type Rect } from "../layers/CropImage";
 import { ScreenStrokes, type StrokesSpec } from "../layers/ScreenStrokes";
@@ -20,6 +20,7 @@ import { DatelineTag, type DatelineTagProps } from "./DatelineTag";
 // Limit: max 2 per episode; real pages only, credited; at least 4 s on screen before a highlight.
 type Page = {
   srcId: string;
+  file?: string; // one of the source's registered files (default its first)
   imgSize: readonly [number, number];
   crop?: Rect;
   label?: string;
@@ -59,7 +60,7 @@ export const PageSpread: React.FC<PageSpreadProps> = ({
     throw new Error("PageSpread: 2 or 3 pages of one document.");
   if (focus && (focus.scale ?? 1.3) > 1.4)
     throw new Error("PageSpread: focus scale over 1.4 (calm limit).");
-  const srcs = pages.map((p) => useSource(p.srcId)); // eslint-disable-line react-hooks/rules-of-hooks
+  const srcs = pages.map((p) => (p.file ? useSourceFile(p.srcId, p.file) : useSource(p.srcId))); // eslint-disable-line react-hooks/rules-of-hooks
   const t = useTheme();
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();

@@ -225,6 +225,15 @@ if (rendered.length) {
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...inputs, "-filter_complex", graph, "-map", "[out]", "-frames:v", "1", path.join(qa, "contact_sheet.jpg")]);
 }
 
+// Plain-ground check (Sam, 3 Dec 2026: "It still seems like we are using the solid backgrounds"): every beat still's
+// ground must read as material (scripts/ground-flat-check.py); a PLAIN frame is a FAIL.
+{
+  const gf = spawnSync("python3", ["scripts/ground-flat-check.py", stillsDir], { encoding: "utf8" });
+  const plain = (gf.stdout || "").split("\n").filter((l) => l.startsWith("PLAIN"));
+  checks.push(`Plain-ground check: ${plain.length} PLAIN of ${(gf.stdout || "").split("\n").filter((l) => /^(ok|PLAIN)/.test(l)).length} beat stills`);
+  if (gf.status === null || gf.error) crit.push("plain-ground check did not run (scripts/ground-flat-check.py)");
+  plain.forEach((l) => crit.push(`plain ground: ${l.trim()}`));
+}
 const verdict = crit.length ? "FAIL" : "AUTO-PASS (visual review pending)";
 checks.push("--- critical", ...(crit.length ? crit.map((c) => `  - ${c}`) : ["  none"]), "--- warnings", ...(warn.length ? warn.map((w) => `  - ${w}`) : ["  none"]), `Result: ${verdict}`);
 fs.writeFileSync(path.join(qa, "checks.txt"), checks.join("\n") + "\n");

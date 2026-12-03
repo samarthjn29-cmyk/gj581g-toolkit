@@ -5,6 +5,7 @@ import { useTheme } from "../themes";
 import { reveal, sec, SLOW_OUT } from "../motion";
 import { Label, type LabelSpec } from "../layers/Label";
 import { DatelineTag, type DatelineTagProps } from "./DatelineTag";
+import { BaseMapSvg, type BaseMapSpec } from "../layers/BaseMap";
 
 // MAP-012 TravellingMap (Johnny Harris 'Coups, Mapped' and 'Sudan, Mapped'; byl's tilted map; Mapal; analysis only;
 // Sam, 23 Nov 2026: "Build the necessary cinematic pieces"). One registered map is the act's world and the camera
@@ -29,7 +30,8 @@ import { DatelineTag, type DatelineTagProps } from "./DatelineTag";
 // - sheet (MAP-015 MapOverlaySheet): a registered period map laid over the base map at its place, lifted, shadowed.
 type XY = readonly [number, number];
 export type MapCam = { atSec: number; center: XY; zoom: number; tilt?: number; turn?: number; sec?: number };
-export type MapPin = { at: XY; label?: string; atSec: number; untilSec?: number; sub?: string; accent?: boolean; drop?: boolean; flat?: boolean; flatSize?: number };
+export type MapPin = { at: XY; label?: string; atSec: number; untilSec?: number; sub?: string; accent?: boolean; drop?: boolean; flat?: boolean; flatSize?: number; flatPx?: number; flatInk?: string; flatFont?: "mono" | "headline"; flatHalo?: boolean };
+// flatPx (clean base maps, 3 Dec 2026): the flat label's size on screen whatever the zoom (Johnny Harris's one big label); flatInk its colour
 export type MapRoute = { points: XY[]; atSec: number; sec?: number; mark?: boolean; dashed?: boolean; shadow?: boolean; glow?: boolean }; // glow: MAP-016 LightTrace
 export type MapRegion = {
   points: XY[]; // map px, closed
@@ -53,9 +55,11 @@ export type TravellingMapProps = {
   routes?: MapRoute[];
   regions?: MapRegion[];
   sheet?: MapSheet;
-  caption: string;
+  caption?: string; // the map's date line; omitted on a clean base map (declutter, 3 Dec 2026)
+  base?: BaseMapSpec; // SRC-110 Natural Earth drawn clean (layers/BaseMap) instead of a scanned map; `sheet` lays the period map over it for the era
   labels?: LabelSpec[]; // screen-space lines (the layers/Label chip), as on PeriodMapPlate
   tag?: DatelineTagProps; // the corner place tag, as on PeriodMapPlate
+  tone?: string; // grammar pass (3 Dec 2026): the scan toned into one colour (multiply over its greys), darks kept deep, as the approved WCL-E02 act 2 ground plan
   dark?: boolean; // the lit-map grade (MAP-011's look) instead of the warm paper grade
   lag?: number; // s, turn and tilt behind the position (0-0.4; default 0.25)
   holdTilt?: number; // degrees over the whole shot (0-4; default 0)
@@ -81,7 +85,7 @@ const pointAt = (pts: readonly XY[], p: number): XY => {
 };
 const pathOf = (pts: readonly XY[], close = false) => pts.map((q, k) => `${k ? "L" : "M"} ${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(" ") + (close ? " Z" : "");
 
-export const TravellingMap: React.FC<TravellingMapProps> = ({ srcId, file, size, cams, pins = [], routes = [], regions = [], sheet, caption, labels = [], tag, dark, lag = 0.25, holdTilt = 0, dof, startSec = 0 }) => {
+export const TravellingMap: React.FC<TravellingMapProps> = ({ srcId, file, size, cams, pins = [], routes = [], regions = [], sheet, caption, base, labels = [], tag, dark, tone, lag = 0.25, holdTilt = 0, dof, startSec = 0 }) => {
   const usesDrop = pins.some((p) => p.drop);
   useAssets([
     "MAP-012",
@@ -120,7 +124,7 @@ export const TravellingMap: React.FC<TravellingMapProps> = ({ srcId, file, size,
   const z = c.z * creep;
   const tilt = Math.min(40, c.tilt + holdTilt * Easing.inOut(Easing.sin)(prog));
   const pIn = reveal(frame, fps, startSec, 0.8);
-  const grade = dark ? "grayscale(0.85) sepia(0.25) contrast(1.1) brightness(0.5)" : "sepia(0.35) saturate(0.7) contrast(1.05) brightness(0.98)";
+  const grade = tone ? "grayscale(1) contrast(1.7) brightness(1.18)" : dark ? "grayscale(0.85) sepia(0.25) contrast(1.1) brightness(0.5)" : "sepia(0.35) saturate(0.7) contrast(1.05) brightness(0.98)";
   const planeStyle: React.CSSProperties = {
     position: "absolute",
     left: 960,
@@ -137,7 +141,8 @@ export const TravellingMap: React.FC<TravellingMapProps> = ({ srcId, file, size,
   // the map's surface: image, sheet, regions and routes (drawn twice under depth of field: soft and sharp)
   const surface = (key: string) => (
     <div key={key} style={planeStyle}>
-      <Img src={src} style={{ position: "absolute", left: 0, top: 0, width: size[0], height: size[1], maxWidth: "none", filter: grade }} />
+      {base ? <BaseMapSvg spec={base} /> : <Img src={src} style={{ position: "absolute", left: 0, top: 0, width: size[0], height: size[1], maxWidth: "none", filter: grade }} />}
+      {tone && !base ? <div style={{ position: "absolute", left: 0, top: 0, width: size[0], height: size[1], background: tone, mixBlendMode: "multiply" }} /> : null}
       {sheet
         ? (() => {
             const a = reveal(frame, fps, sheet.atSec, 0.9);
@@ -264,9 +269,9 @@ export const TravellingMap: React.FC<TravellingMapProps> = ({ srcId, file, size,
           const a = reveal(frame, fps, pin.atSec, 0.8);
           const out = pin.untilSec !== undefined ? 1 - reveal(frame, fps, pin.untilSec, 0.6) : 1;
           if (a * out <= 0) return null;
-          const fs = pin.flatSize ?? 40 / cams[0].zoom;
+          const fs = pin.flatPx ? pin.flatPx / z : pin.flatSize ?? 40 / cams[0].zoom;
           return (
-            <div key={`flat-${pin.label ?? ''}-${pin.atSec}`} style={{ position: "absolute", left: pin.at[0], top: pin.at[1], transform: `translate(-50%, -50%) translateY(${(1 - a) * fs * 0.3}px)`, opacity: a * out * 0.82, whiteSpace: "nowrap", fontFamily: t.fonts.mono, fontSize: fs, letterSpacing: fs * 0.32, color: dark ? t.colors.ink : t.paper?.ink ?? t.colors.secondary, textShadow: dark ? `0 0 ${fs * 0.3}px rgba(0,0,0,0.6)` : undefined }}>
+            <div key={`flat-${pin.label ?? ''}-${pin.atSec}`} style={{ position: "absolute", left: pin.at[0], top: pin.at[1], transform: `translate(-50%, -50%) translateY(${(1 - a) * fs * 0.3}px)`, opacity: a * out * (pin.flatInk ? 1 : 0.82), whiteSpace: "nowrap", fontFamily: pin.flatFont === "headline" ? t.fonts.headline : t.fonts.mono, fontWeight: pin.flatFont === "headline" ? t.fonts.headlineWeight : undefined, fontSize: fs, letterSpacing: pin.flatFont === "headline" ? 0 : fs * 0.32, color: pin.flatInk ?? (dark ? t.colors.ink : t.paper?.ink ?? t.colors.secondary), textShadow: pin.flatHalo ? `0 0 ${fs * 0.035}px rgba(0,0,0,0.95), 0 0 ${fs * 0.1}px rgba(0,0,0,0.85), 0 ${fs * 0.03}px ${fs * 0.28}px rgba(0,0,0,0.7)` : dark || pin.flatInk ? `0 ${fs * 0.04}px ${fs * 0.3}px rgba(0,0,0,0.6)` : undefined }}>
               {pin.label}
             </div>
           );
@@ -326,8 +331,8 @@ export const TravellingMap: React.FC<TravellingMapProps> = ({ srcId, file, size,
         <AbsoluteFill style={persp}>{surface("one")}</AbsoluteFill>
       )}
       <AbsoluteFill style={persp}>{standing}</AbsoluteFill>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) ${dark ? 30 : 55}%, ${t.colors.dimMask} 100%)`, pointerEvents: "none" }} />
-      <div style={{ position: "absolute", left: t.safe.x, bottom: 60, fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 2, color: t.colors.ink, background: t.colors.chip, padding: "6px 12px", borderRadius: 3 }}>{caption}</div>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) ${dark || base ? 30 : 55}%, ${base ? "rgba(4,8,12,0.55)" : t.colors.dimMask} 100%)`, pointerEvents: "none" }} />
+      {caption ? <div style={{ position: "absolute", left: t.safe.x, bottom: 60, fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 2, color: t.colors.ink, background: t.colors.chip, padding: "6px 12px", borderRadius: 3 }}>{caption}</div> : null}
       {labels.map((l) => (
         <Label key={`${l.text}${l.atSec}`} spec={l} />
       ))}

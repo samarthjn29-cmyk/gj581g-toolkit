@@ -29,9 +29,12 @@ export type LabelSpec = {
   // accent rule at its left edge (N, the plate-data caption beside a real print). Never textured (DIRECTOR rule 21).
   plain?: boolean;
   ink?: string;
-  face?: "mono" | "serif";
+  face?: "mono" | "serif" | "headline"; // headline (declutter, 3 Dec 2026): the theme headline serif, upright: the act's one reading face
   rule?: boolean;
   look?: ChipLook; // the act's own tag look (WCL-E02 act 2): chip labels only, never plain ones
+  // halo (WCL-E02 act 2 "Fix the gaps", 3 Dec 2026): a plain label set bold on a busy map or picture with a dark halo
+  // round the letters, so it reads at high contrast without a box (Johnny Harris's one big map label)
+  halo?: boolean;
 };
 
 export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
@@ -65,6 +68,7 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
   const n = spec.text.length;
   const fs = spec.size ?? 32;
   const serif = spec.face === "serif";
+  const head = spec.face === "headline";
   const plainInk = spec.ink ?? t.colors.ink;
   const hx = plainInk.replace("#", "");
   const light = !!spec.plain && hx.length >= 6 && (parseInt(hx.slice(0, 2), 16) * 0.3 + parseInt(hx.slice(2, 4), 16) * 0.59 + parseInt(hx.slice(4, 6), 16) * 0.11) > 140;
@@ -83,10 +87,11 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
               : "0% 0%",
         opacity: r.opacity * Math.min(1, out * 2.5),
         clipPath: out < 1 ? `inset(-4px -4px -4px ${((1 - out) * 100).toFixed(1)}%)` : undefined,
-        fontFamily: serif ? t.fonts.serif : t.fonts.mono,
+        fontFamily: head ? t.fonts.headline : serif ? t.fonts.serif : t.fonts.mono,
+        fontWeight: head ? t.fonts.headlineWeight : undefined,
         fontStyle: serif ? "italic" : undefined,
         fontSize: spec.size ?? 32,
-        letterSpacing: serif ? 0 : 2,
+        letterSpacing: serif || head ? 0 : 2,
         lineHeight: spec.plain ? 1.35 : undefined,
         color: spec.plain ? plainInk : spec.settle
           ? interpolateColors(frame, [sec(spec.atSec + 0.5, fps), sec(spec.atSec + 1.1, fps)], [t.colors.accent, t.colors.ink])
@@ -94,7 +99,7 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
             ? t.colors.accent
             : t.colors.ink,
         background: spec.plain ? undefined : t.colors.chip,
-        textShadow: spec.plain ? (light ? "0 1px 3px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.45)" : "0 0 10px rgba(255,250,240,0.55)") : undefined,
+        textShadow: spec.plain && spec.halo ? "0 0 2px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.85), 0 2px 16px rgba(0,0,0,0.7)" : spec.plain ? (light ? "0 1px 3px rgba(0,0,0,0.75), 0 0 14px rgba(0,0,0,0.45)" : "0 0 10px rgba(255,250,240,0.55)") : undefined,
         borderLeft: spec.rule ? `3px solid ${t.colors.pen ?? t.colors.accent}` : undefined,
         padding: spec.plain ? (spec.rule ? "2px 0 2px 16px" : 0) : "8px 14px",
         borderRadius: 4,

@@ -29,7 +29,16 @@ import { DatelineTag, type DatelineTagProps } from "../components/DatelineTag";
 // six-channel study option Q (Howtown HT2 1:15, Sam 2 Dec 2026): "path" is one thin line drawing of the idea laid across a
 // real page (an SVG path `d` in frame px, `width` default 3), drawn on in 0.7 s in the pen colour; the page stays
 // readable under it (no fill), and the spoken phrase is lifted off the page onto a chip with a "leader" back to it.
-export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout" | "path"; atSec: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; offSec?: number; dim?: readonly [number, number, number, number]; text?: string; d?: string; width?: number };
+// color (colour pass, 3 Dec 2026): a data colour in place of the red pen, for a mark that names a colour (the 1986 title's
+// "blue", "green", "red" underlined in blue, green and red). Never the theme accent.
+// pop / drawSec (motion study 3 Dec 2026, CHANNEL_GRAMMAR "Joins and motion" rule 4): a small mark pops on in 3-6 frames with no
+// overshoot (pop: frames, default 4); a line, route or underline draws on over drawSec (2-9 s)
+export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout" | "path"; atSec: number; pop?: number | boolean; drawSec?: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; offSec?: number; dim?: readonly [number, number, number, number]; text?: string; d?: string; width?: number; color?: string };
+// shapes (colour pass, 3 Dec 2026; WCL-E02 act 2 U): one drawn diagram held and built a piece per sentence (explaining
+// science), drawn where no real picture can show the thing (tag it ILLUSTRATION). Each shape is an SVG path in frame px:
+// its outline draws on over `sec` (default 0.6 s) from atSec, then its fill comes up over 0.4 s; `glow` gives a soft
+// halo in the fill colour (a lit data colour). A shape is part of the picture: it stays to the cut unless untilSec.
+export type OverlayShape = { d: string; atSec: number; sec?: number; fill?: string; stroke?: string; width?: number; glow?: boolean; untilSec?: number; opacity?: number };
 
 const jit = (seed: number) => {
   let a = seed >>> 0;
@@ -54,7 +63,32 @@ const penPath = (m: OverlayMark, boil: number): string => {
   const mx = (ax + bx) / 2 + R() * 10, my = (ay + by) / 2 + R() * 10 + (m.kind === "underline" ? 5 : -18);
   return `M ${ax + R() * 3} ${ay + R() * 3} Q ${mx} ${my} ${bx + R() * 3} ${by + R() * 3}`;
 };
-export type ShotOverlaySpec = { chips?: KeywordPanel[]; quotes?: QuotePanel[]; stickers?: StickerSpec[]; drift?: number; spectrum?: SpectrumRow[]; rays?: OverlayRaySpec[]; labels?: LabelSpec[]; tag?: DatelineTagProps; marks?: OverlayMark[] };
+export type ShotOverlaySpec = { chips?: KeywordPanel[]; quotes?: QuotePanel[]; stickers?: StickerSpec[]; drift?: number; spectrum?: SpectrumRow[]; rays?: OverlayRaySpec[]; labels?: LabelSpec[]; tag?: DatelineTagProps; marks?: OverlayMark[]; shapes?: OverlayShape[] };
+
+const Shapes: React.FC<{ shapes: OverlayShape[] }> = ({ shapes }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+      {shapes.map((s, i) => {
+        const dur = s.sec ?? 0.6;
+        const p = Math.min(1, Math.max(0, (t - s.atSec) / dur));
+        if (p <= 0) return null;
+        const e = 1 - Math.pow(1 - p, 3);
+        const f = Math.min(1, Math.max(0, (t - s.atSec - dur * 0.7) / 0.4));
+        const out = s.untilSec === undefined ? 1 : Math.min(1, Math.max(0, (s.untilSec - t) / 0.3));
+        const L = 8000;
+        return (
+          <g key={i} opacity={(s.opacity ?? 1) * out}>
+            {s.fill ? <path d={s.d} fill={s.fill} opacity={f} style={s.glow ? { filter: `drop-shadow(0 0 14px ${s.fill})` } : undefined} /> : null}
+            {s.stroke ? <path d={s.d} fill="none" stroke={s.stroke} strokeWidth={s.width ?? 3} strokeLinecap="round" strokeLinejoin="round" pathLength={L} strokeDasharray={L} strokeDashoffset={L * (1 - e)} /> : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
 
 const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
   const t = useTheme();
@@ -72,13 +106,16 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
     </svg>
   );
   function markEl(m: OverlayMark, i: number) {
-        const p = Math.min(1, Math.max(0, (frame / fps - m.atSec) / 0.45));
+        if (m.drawSec !== undefined && (m.drawSec < 2 || m.drawSec > 9)) throw new Error(`ShotOverlay: drawSec ${m.drawSec} is outside 2-9 s.`);
+        const popF = m.pop === true ? 4 : typeof m.pop === "number" ? m.pop : 0;
+        if (popF && (popF < 3 || popF > 6)) throw new Error(`ShotOverlay: pop ${popF} frames is outside 3-6.`);
+        const p = Math.min(1, Math.max(0, (frame / fps - m.atSec) / (m.drawSec ?? (popF ? popF / fps : 0.45))));
         if (p <= 0) return null;
         const e = 1 - Math.pow(1 - p, 3);
         if (m.kind === "path") {
-          const pp = Math.min(1, Math.max(0, (frame / fps - m.atSec) / 0.7));
+          const pp = Math.min(1, Math.max(0, (frame / fps - m.atSec) / (m.drawSec ?? 0.7)));
           const L = 6000;
-          return <path key={i} d={m.d ?? ""} fill="none" stroke={t.colors.pen ?? t.colors.accent} strokeWidth={m.width ?? 3} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} pathLength={L} strokeDasharray={L} strokeDashoffset={L * (1 - (1 - Math.pow(1 - pp, 3)))} />;
+          return <path key={i} d={m.d ?? ""} fill="none" stroke={m.color ?? t.colors.pen ?? t.colors.accent} strokeWidth={m.width ?? 3} strokeLinecap="round" strokeLinejoin="round" opacity={0.9} pathLength={L} strokeDasharray={L} strokeDashoffset={L * (1 - (1 - Math.pow(1 - pp, 3)))} />;
         }
         if (m.kind === "lit") {
           const to = m.to ?? [m.at[0] + 200, m.at[1] + 40];
@@ -112,7 +149,7 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
           );
         }
         if (m.pen || m.kind === "underline" || m.kind === "arrow") {
-          const pen = t.colors.pen ?? t.colors.accent;
+          const pen = m.color ?? t.colors.pen ?? t.colors.accent;
           const d = penPath(m, Math.floor(frame / 4) % 3);
           const L = 4000;
           const head = m.kind === "arrow" && e > 0.85 ? (() => {
@@ -166,6 +203,7 @@ export const ShotOverlay: React.FC<{ spec: ShotOverlaySpec }> = ({ spec }) => {
           <Sticker key={i} s={s} />
         ))}
       </AbsoluteFill>
+      {(spec.shapes ?? []).length ? <Shapes shapes={spec.shapes!} /> : null}
       {(spec.marks ?? []).length ? <Marks marks={spec.marks!} /> : null}
       {(spec.quotes ?? []).map((q, i) => (
         <QuoteChips key={`q${i}`} panel={q} />
