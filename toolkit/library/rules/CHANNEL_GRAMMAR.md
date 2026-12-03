@@ -203,3 +203,10 @@ VX 39, JH 44, PM 33, SP 55, PE 24, HT 22; pooled **36**.
 | Howtown | 4 | 16 | 6.6 | 0% |
 | pooled | 10 | | 4.4 | 13% |
 "Hold" counts the ground class, so a run of different footage clips counts as one footage ground; it overstates holds on footage-heavy channels.
+
+## Keeping this rulebook current (Sam, 3 Dec 2026: "How will you make sure that the rulebook will stay up to date?")
+1. **Dated bands.** `scripts/data/channel_grammar_bands.json` carries `measured_on` and `max_age_days` (60). Preflight prints the age on every run and WARNs when it is stale; a stale rulebook is refreshed before the next Gate 2 sign-off.
+2. **Refresh every 60 days (scheduled) and after any new channel study:** sample the six channels' newest videos (2 per channel, recent first; top up the thin samples first: Vox has 1 video, Johnny Harris leans on one 3D cold open), classify frames with the same method (`scripts/data/grammar_study/`), add them to `channel_frames_<date>.csv`, and recompute the bands, weighting the last 12 months of uploads double (the channels change their looks by era: PolyMatter's data ground went from light-grey tiles in 2019 to saturated red in 2026).
+3. **Changes go to Sam as a diff, never silently:** a table of every band that moved by 5 points or more, with the frames behind it. On his approval the new bands file replaces the old (the old one is kept as `channel_grammar_bands_<date>.json`), this file's tables are updated, and the rules audit is re-run on every rule file for lines the new bands contradict.
+4. **Sam's notes feed it too:** a frame Sam rejects that passed the checks means a band or a check is missing; it is added as "the channels do X (measured), we do X within band Y, checked by Z" in the same turn.
+5. **Motion and sound** join as their studies finish (motion and transitions study, 3 Dec; sound rules in SOUND.md), measured the same way.

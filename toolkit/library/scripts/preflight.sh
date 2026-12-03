@@ -4,6 +4,12 @@
 # Exit 0 only when every hard check passes. Claude never sends a look sheet that fails it.
 # The ground, shot-mix and colour gates are measured on the six channels: rules/CHANNEL_GRAMMAR.md (3 Dec 2026).
 set -u; ACT=$1; QA=$2; ST=${3:-$QA/stills}; fail=0
+echo "== rulebook age"; python3 - <<'PY'
+import json,datetime
+d=json.load(open('scripts/data/channel_grammar_bands.json')); m=datetime.date.fromisoformat(d.get('measured_on','2000-01-01'))
+age=(datetime.date.today()-m).days
+print(f"channel grammar measured {m} ({age} days ago; refresh due after {d.get('max_age_days',60)})" + ("  WARN: STALE - run the grammar refresh before Gate 2 sign-off" if age>d.get('max_age_days',60) else ""))
+PY
 echo "== marks leave before the cut"; python3 scripts/marks-check.py "$ACT" || fail=1
 echo "== what is behind the subject, against the channels (CHANNEL_GRAMMAR tables C, D, F)"; python3 scripts/ground-mix-check.py "$ACT" | grep -E "FAIL|WARN|% of screen|ground mix" || true; python3 scripts/ground-mix-check.py "$ACT" >/dev/null || fail=1
 echo "== shot-type mix, against the channels (CHANNEL_GRAMMAR table B)"; python3 scripts/shot-mix-check.py "$ACT" | grep -E "^(WARN|FAIL):|shot mix|drawn scene" || true; python3 scripts/shot-mix-check.py "$ACT" >/dev/null || fail=1

@@ -209,5 +209,15 @@
   "MAP": {
    "BLK": "JH nukes 114 s map inside a screen on black"
   }
+ },
+ "measured_on": "2026-12-03",
+ "max_age_days": 60,
+ "samples": {
+  "videos": 12,
+  "frames": 688,
+  "thin": [
+   "Vox: 1 video",
+   "Johnny Harris: weighted to one 3D cold open"
+  ]
  }
 }
