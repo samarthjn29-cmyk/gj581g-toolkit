@@ -43,7 +43,15 @@ export const groundFiles = (b) => {
   };
   add(g);
   (g.items ?? []).forEach(add);
-  return [...out].filter((f) => !f.includes("/textures/"));
+  add(g.reveal); // a period map laid over a clean base map for the era (3 Dec 2026) is a picture use
+  return [...out].filter((f) => !f.includes("/textures/") && !baseLayer(f));
+};
+
+/** a base layer the registry lets every map shot use (SRC-110 Natural Earth: "no limit on uses as a base layer (it is a
+ *  map base like a typeface)"): not a picture repeat; the period maps laid over it still count */
+const baseLayer = (f) => {
+  regFirstPath("SRC-110");
+  return Object.values(registry ?? {}).some((r) => /no limit on uses as a base layer/i.test(r.use ?? "") && (r.paths ?? []).includes(f));
 };
 
 export const shotFiles = (b) => {
@@ -61,8 +69,8 @@ export const shotFiles = (b) => {
   };
   walk(b.props);
   walk(b.overlay);
-  // textures are paper, not pictures
-  return [...out].filter((f) => !f.includes("/textures/"));
+  // textures are paper, not pictures; a registered base layer is not a picture repeat
+  return [...out].filter((f) => !f.includes("/textures/") && !baseLayer(f));
 };
 
 export function repeatCheck(act) {

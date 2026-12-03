@@ -43,7 +43,7 @@ CARD_MIN = B["card_share"]["min_seen"]  # 26
 HEAD_ON = {"KineticLine", "ScaleField", "SwatchRows", "SplitComparisonCard", "ConeTrio", "ConeCurveChart", "SpectrumStrip",
            "EyeDiagram", "EyeDissection", "PerspectiveGrid", "YearCounter", "ColourPathMap", "LedgerCard", "MinimalDataChart"}
 FULL_COMPONENTS = {"FootagePlate", "FootageMontage", "EngravingPlate", "LinocutPlate", "TravellingMap", "BuildUpMap",
-                   "EarthFlyIn", "ColourPathMap", "MacroDive", "LensDive", "ScreenprintLandscape", "Photo25D"}
+                   "EarthFlyIn", "ColourPathMap", "MacroDive", "LensDive", "ScreenprintLandscape", "Photo25D", "LayerStage"}
 CARD_COMPONENTS = {"CutoutRig", "ObjectEntrance", "SourceWall", "PageSpread", "CleanUICard", "SplitComparisonCard",
                    "WhatWeKnow", "ScaleCompare", "ArchivalScanCard", "PhotoToCard", "LedgerCard", "CardCarousel", "StillsMontage"}
 DATA_TYPES = {"DAT", "MAP"}
@@ -104,11 +104,13 @@ def overlay(s, ov):
     for q in ov.get("quotes", []):
         words = [w for ln in q.get("lines", []) for w in ln.get("words", [])]
         if words:
-            s.text(" ".join(w["text"] for w in words), q.get("size", 44), boxed=True, on=min(w.get("atSec", 0) for w in words),
-                   off=q.get("untilSec"), sc=q.get("look") == "letterpress")
+            # a plain quote (3 Dec 2026): large clean type, its one marked phrase part of it (Search Party's headline with
+            # one phrase in colour = one thing); a chip-per-word quote is boxed
+            s.text(" ".join(w["text"] for w in words), q.get("size", 44), boxed=not q.get("plain"), on=min(w.get("atSec", 0) for w in words),
+                   off=q.get("untilSec"), sc=q.get("look") == "letterpress" and not q.get("plain"))
         if q.get("source"):
-            src = q["source"]; s.text(src["text"], 20, boxed=True, on=src.get("atSec"), off=src.get("untilSec") or q.get("untilSec"),
-                                      role="credit", sc=q.get("look") == "letterpress")
+            src = q["source"]; s.text(src["text"], q.get("sourceSize", 24) if q.get("plain") else 20, boxed=not q.get("plain"), on=src.get("atSec"), off=src.get("untilSec") or q.get("untilSec"),
+                                      role="credit", sc=q.get("look") == "letterpress" and not q.get("plain"))
     for k in ov.get("stickers", []):
         s.mark("sticker card " + k.get("srcId", "") + (" (portrait badge)" if k.get("badge") else ""), on=k.get("atSec"), off=k.get("untilSec"))
         if k.get("tag"): s.text(k["tag"]["text"].replace("\n", " / "), 20, boxed=True, on=k.get("atSec"), off=k["tag"].get("untilSec") or k.get("untilSec"))
@@ -159,7 +161,7 @@ def component(s):
         if pins: s.mark("pin set", on=min(x.get("atSec", 0) for x in pins))
         for x in pins:
             if x.get("label"):
-                s.text(x["label"] + (" / " + x["sub"] if x.get("sub") else ""), (x.get("flatSize") or 30) if x.get("flat") else (20 if x.get("sub") else 30),
+                s.text(x["label"] + (" / " + x["sub"] if x.get("sub") else ""), (x.get("flatPx") or x.get("flatSize") or 30) if x.get("flat") else (20 if x.get("sub") else 30),
                        boxed=not x.get("flat"), on=x.get("atSec"), off=x.get("untilSec"))
         for r in p.get("routes", []): s.mark("route", on=r.get("atSec"))
         for r in p.get("regions", []): s.mark("region fill", on=r.get("atSec"))
@@ -243,6 +245,17 @@ def component(s):
             if r.get("sub"): s.text(r["sub"]["text"], 26, on=r["sub"].get("atSec"))
         if p.get("caption"): s.text(p["caption"]["text"], 28, on=p["caption"].get("atSec"), off=p["caption"].get("untilSec"))
         for l in p.get("labels", []): label_spec(s, l)
+    elif c == "LayerStage":  # a world (photo or footage) full frame; its own words (3 Dec 2026)
+        if p.get("caption"): s.text(p["caption"], 20, True, role="credit", off=p.get("captionUntilSec"))
+        for w in p.get("worlds", []):
+            if w.get("label"): s.text(w["label"], 20, True, on=w.get("atSec"), off=w.get("outSec"), role="credit")
+            for rg in w.get("rings", []): s.mark("world ring", on=rg.get("atSec"), off=rg.get("untilSec"))
+            for h in w.get("highlights", []): s.mark("highlight", on=h.get("atSec"))
+        for cr in p.get("carry", []):
+            s.mark("carried thing " + cr.get("srcId", ""), on=cr.get("atSec"), off=cr.get("untilSec"))
+            if cr.get("caption"): s.text(cr["caption"], cr.get("captionSize", 16), True, on=cr.get("atSec"), off=cr.get("captionUntilSec") or cr.get("untilSec"), role="credit")
+        for l in p.get("labels", []): label_spec(s, l)
+        if p.get("tag"): dateline(s, p["tag"])
     elif c == "KineticLine":
         place = p.get("place") or {}
         for ln in p.get("lines", []):
