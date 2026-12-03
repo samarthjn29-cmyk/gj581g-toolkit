@@ -15,7 +15,7 @@ in order; act N+1 gets act N's final text so voice and callbacks carry over.
 
 ## What it gets (the brief, written by Claude into `story/storyteller/act<N>_brief.md`)
 
-1. The approved outline for the act: its time and word budget (148 wpm), the hinge in and out, the one real
+1. The approved outline for the act: its time and word budget (160 wpm; Sam, 3 Dec 2026: "About 160 wpm"), the hinge in and out, the one real
    proof, the feeling it must stir and the line where it peaks (HEART_CHECKLIST item 1).
 2. The claims it may use for this act, each with its ID, the exact allowed wording and hedge, and the source.
    **It may not state anything that is not in this list.** A new fact it wants goes in its "requests" section, not

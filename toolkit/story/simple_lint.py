@@ -1,7 +1,7 @@
 """First-lecture lint (GJ 581g, Sam 3 Nov 2026): is the script simple enough for a student on the first day of college?
 Usage: python3 simple_lint.py script.json [timing.json]
 script.json: a list of lines (or {"lines": [...]}), each with "text" (and optional "id", "scene", "who"; heckler lines are skipped).
-Without timing.json, duration is estimated at 150 words a minute (the pace of the small channels that win with simple explainers).
+Without timing.json, duration is estimated at 160 words a minute (Sam, 3 Dec 2026: narration pace about 160 wpm).
 Checks (from the 3 Nov peer study: small-channel winners speak 2.4-3.4 numbers a minute, ours spoke about 17):
   - spoken numbers per minute: FAIL above 4, WARN above 3 (whole video) and per scene;
   - more than one number in a sentence: WARN (a two-number comparison is fine if it is the point);

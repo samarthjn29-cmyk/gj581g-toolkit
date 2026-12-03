@@ -49,10 +49,10 @@ deliberate. Not applied to WCL-E02 act 1 (approved and locked); item 13 applies 
     input-walk line just before it. (EXP recipe step 5, pattern 10: no channel jokes on the key step.)
 12. **Callback and limit close the beat.** Each mechanism beat returns to its opening object (the plate, the yellow,
     the flower) before the act moves on, and where the claim has a limit in the claims list, the limit line comes
-    within about 10 s of the aha (about 25 words at 148 wpm), not at the end of the act. (EXP patterns 7 and 11;
+    within about 10 s of the aha (about 27 words at 160 wpm), not at the end of the act. (EXP patterns 7 and 11;
     Howtown 4:56-5:10; E02 option G: a5-35/36 within 10 s of a5-31.)
-13. **Opening timings (new episodes' act 1 only).** At 148 wpm from 0:00: first word is about the hero object; a BUT
-    (reversal) by 0:45 (about 110 words); the promise sentence by 1:10 (about 170 words), mapping 2-3 parts; no
+13. **Opening timings (new episodes' act 1 only).** At 160 wpm from 0:00: first word is about the hero object; a BUT
+    (reversal) by 0:45 (about 120 words); the promise sentence by 1:10 (about 187 words), mapping 2-3 parts; no
     series or title card before the promise. (OPN: first line by 0:03 in 11 of 12; BUT inside 45 s in the logged
     examples; promise at 0:35-1:10 in 9 of 12, median about 0:50; no card in the first 50 s.)
 
