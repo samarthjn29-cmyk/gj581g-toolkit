@@ -33,13 +33,13 @@ def words(s): return re.findall(r"[A-Za-z0-9$%'.,-]+", s)
 fails, warns = [], []
 alltext = ' '.join(l['text'] for l in L)
 total_words = len(words(alltext))
-dur = sum(T[l['id']]['end'] - T[l['id']]['start'] for l in L if l.get('id') in T) if T else total_words / 150 * 60
+dur = sum(T[l['id']]['end'] - T[l['id']]['start'] for l in L if l.get('id') in T) if T else total_words / 160 * 60
 nums = len(NUM.findall(alltext)); npm = nums / (dur / 60)
 (fails if npm > 4 else warns if npm > 3 else []).append(f'spoken numbers: {nums} in {dur/60:.1f} min = {npm:.1f}/min (target 3 or fewer)')
 scenes = {}
 for l in L: scenes.setdefault(l.get('scene', 'all'), []).append(l)
 for sc, ls in scenes.items():
-    t = ' '.join(x['text'] for x in ls); w = len(words(t)); n = len(NUM.findall(t)); m = w / 150
+    t = ' '.join(x['text'] for x in ls); w = len(words(t)); n = len(NUM.findall(t)); m = w / 160
     if m < 0.33: continue  # too short to judge alone (under about 20 s)
     if n / m > 4 and not (any(x.get('ladder') for x in ls) and n <= 4): warns.append(f'scene {sc}: {n} numbers in ~{m*60:.0f} s ({n/m:.1f}/min)')
 ladders = {l.get('scene') for l in L if l.get('ladder')}
