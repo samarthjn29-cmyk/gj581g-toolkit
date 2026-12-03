@@ -344,3 +344,16 @@ Also list lines in the cached skills (/root/.claude/skills/synced/*/gj581g-*/SKI
 
 ## Files changed by this audit
 Rules: AGENT_BRIEFS, CHANNEL_GRAMMAR, CREATIVE_DIRECTOR, DIRECTOR, DIRECTOR_NOTES, EDITOR, ENERGY, RULES_AUDIT_2026-12-03 (pointer), SIX_CHANNEL_PLAYBOOK, STYLE_GUIDE, TOOLBOX, WORKFLOW_GUARDS, beat-routing, notes/CREATIVE_IDEAS; this file; toolkit/LESSONS.md. Scripts: grammar.py, ground-mix-check.py, shot-mix-check.py, motion-check.py, repeat-check.mjs, preflight.sh, ground-check.mjs, stillness-check.py, frame-fill-check.py; new `scripts/data/redteam/` (make.py, run.sh, rt1-rt5 acts). Not touched: gate2-qa.mjs, src/episodes/*.json, make_act2.py, src/ components, Episode.tsx, the skill cache, scheduled tasks, memory. story/*.md: read, no conflict found (STORYTELLER and STORY_EDITOR are script rules; SKILL_EDITS_3DEC.md's edits do not touch the look).
+
+
+## Sam's decisions (3 Dec 2026, after this audit)
+- f1 Marks: "Follow the channels" - marks may stay to the cut, never past it (TOOLBOX 5, marks-check.py).
+- f2 Source hunts: "One per episode + top-up" (TOOLBOX 7, WORKFLOW_GUARDS 5, AGENT_BRIEFS).
+- f3 Pace: "About 160 wpm" (memory, STORYTELLER, STORY_EDITOR, simple_lint).
+- f4 Demonstrations: "Real first" (TOOLBOX 4).
+- f5/f7 Animation and 3D: "Mechanisms only" - within ~15%; animated real sources are not drawing (TOOLBOX 4).
+- f6 Footage share: the grammar's 11-41% band (skill edit L3, VIS-016 limit 100).
+- f8 Renders: "Cloud, in parts".
+- f9 Audit limits: "Approve all".
+- Scheduled-task prompts (d1, d2): the update was blocked by the permission check; texts above wait for Sam.
+- Memory lines e1, e2, e4 left as Sam stated them (they are his words); the rulebook governs where they read differently.
