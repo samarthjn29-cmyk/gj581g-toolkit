@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T14:25:43.182Z",
+ "generated": "2026-12-03T15:05:21.286Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4830,6 +4830,23 @@
    ],
    "status": "Active",
    "use": "Best use: a change of world or era. Limit: 1-3 per act; 0.8-2.2 s; never inside a scene. Not for: act turns that need a card.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-110": {
+   "id": "SRC-110",
+   "folder": "11_Sources",
+   "name": "NaturalEarth_10m_BaseMap",
+   "paths": [
+    "public/assets/maps/naturalearth/ne_10m_land.geojson",
+    "public/assets/maps/naturalearth/ne_10m_ocean.geojson",
+    "public/assets/maps/naturalearth/ne_10m_coastline.geojson",
+    "public/assets/maps/naturalearth/ne_10m_admin_0_countries.geojson",
+    "public/assets/maps/naturalearth/ne_10m_lakes.geojson",
+    "public/assets/maps/naturalearth/ne_10m_populated_places.geojson"
+   ],
+   "status": "Active",
+   "use": "Best use: base map for travelling maps and pins; no limit on uses as a base layer (it is a map base like a typeface), labels added by us. Limit: none as a base layer; place and country labels are our own overlay (Natural Earth names are not shown as-is). Not for: a map of a past era without a clear modern label (it shows today's borders).",
    "maxBeats": null,
    "maxShare": null
   }
