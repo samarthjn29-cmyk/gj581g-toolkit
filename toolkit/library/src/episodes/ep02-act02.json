@@ -1,0 +1,4594 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E02-act02",
+ "themeId": "LOK-036",
+ "runningHead": {
+  "text": "2 · THE SHELF THAT WAITS",
+  "fromSec": 6.62,
+  "untilSec": 197.95
+ },
+ "lift": {
+  "id": "LOK-038",
+  "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"
+ },
+ "note": "Act 2 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 3 Dec 2026. Built by episodes_src/WCL-E02/gate2_act2/make_act2.py from act2_rows.json + director/ep02-act02_plan.md + the on-screen fact-check. Narration 02_shelf.mp3 (take v3, 197.98 s); NAR-009 registered 3 Dec 2026.",
+ "voice": {
+  "id": "NAR-009",
+  "file": "public/episodes/wcl-e02/02_shelf.mp3",
+  "atSec": 0.0,
+  "tailSec": -0.03,
+  "fadeOutSec": 0.03,
+  "note": "Register NAR-009 (12_Narration, WCL-E02_Act2_Narration, public/episodes/wcl-e02/02_shelf.mp3, act 2 only), then move this block to `voice`. The act ends 0.03 s before the file does."
+ },
+ "music": [
+  {
+   "id": "MUS-021",
+   "at": 0.0,
+   "until": 197.95,
+   "shots": "A-ZB",
+   "underVoiceDb": "pocket",
+   "fadeInSec": 1.2,
+   "note": "Uneasy Silence under the whole act, in the pocket under the voice. The join breath is act 1's 2.54 s music-alone tail (198.06-200.60 of act 1, MUS-020) handing to this bed, which fades in over 1.2 s under act 1's last frame; the voice starts at 0.17 s."
+  },
+  {
+   "dip": [
+    32.2,
+    38.9
+   ],
+   "db": -6,
+   "why": "Wilson's subtitle read as a quote"
+  },
+  {
+   "dip": [
+    68.9,
+    79.0
+   ],
+   "db": -6,
+   "why": "Maxwell's letter, read word for word (the comic peak needs the room)"
+  },
+  {
+   "dip": [
+    87.0,
+    90.2
+   ],
+   "db": -10,
+   "why": "'Nine people are killed': near silence"
+  },
+  {
+   "dip": [
+    107.9,
+    111.0
+   ],
+   "db": -6,
+   "why": "the 2012 quote"
+  },
+  {
+   "dip": [
+    166.6,
+    172.6
+   ],
+   "db": -8,
+   "why": "Young's note, then 'Here's the part that gets me' on stillness"
+  },
+  {
+   "id": "MUS-011",
+   "at": 21.13,
+   "shots": "D->E block",
+   "note": "bed filter sweep"
+  },
+  {
+   "id": "MUS-011",
+   "at": 79.1,
+   "shots": "L->M block",
+   "note": "bed filter sweep; the bed thins into M"
+  }
+ ],
+ "audio": [
+  {
+   "id": "SFX-024",
+   "atSec": 2.5,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 2.65,
+   "volumeDb": -28.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 5.53,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 6.55,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 8.59,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 11.57,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 12.25,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 17.65,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 19.19,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 20.41,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 21.05,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 24.73,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 25.48,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 25.9,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 30.17,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-017",
+   "atSec": 36.91,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/pencil_stroke.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 40.82,
+   "volumeDb": -27.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 41.34,
+   "volumeDb": -27.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 43.22,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 48.7,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/pixabay/paper_sheet_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 49.51,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 54.39,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 57.07,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 58.43,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 61.71,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 62.87,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 67.15,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-017",
+   "atSec": 77.76,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/pencil_stroke.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 79.02,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-003",
+   "atSec": 81.37,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 90.61,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 92.71,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 100.3,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/pages_move.wav"
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 101.21,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/pixabay/paper_handle_v1.wav"
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 103.15,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/pixabay/paper_handle_v1.wav"
+  },
+  {
+   "id": "SFX-028",
+   "atSec": 104.92,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/pixabay/paper_handle_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 105.66,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 110.47,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 111.06,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 113.97,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 116.47,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 117.8,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v3.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 126.75,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 130.65,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 132.49,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 135.85,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 138.14,
+   "volumeDb": -27.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 140.31,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 141.03,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 144.05,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 146.93,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 149.07,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 152.16,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 155.55,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 157.41,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 159.08,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 162.03,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 164.71,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 165.29,
+   "volumeDb": -21.0,
+   "file": "public/sfx/kit/whoosh/air_swish_v1.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 165.6,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 172.5,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/page_turn.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 173.0,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 180.35,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 181.3,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 182.23,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 184.79,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 187.2,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 189.65,
+   "volumeDb": -25.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 194.52,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 194.9,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/whoosh/low_whoosh_v2.wav"
+  }
+ ],
+ "beats": [
+  {
+   "id": "A_shelf",
+   "beats": [
+    "E02-A2-01",
+    "E02-A2-02",
+    "E02-A2-03"
+   ],
+   "start": 0.0,
+   "end": 6.62,
+   "component": "ObjectEntrance",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-058",
+    "MOT-015",
+    "SRC-004",
+    "SRC-076",
+    "SRC-067",
+    "SRC-082",
+    "LOK-037",
+    "LOK-027",
+    "TXT-010",
+    "TXT-024",
+    "TXT-020",
+    "SFX-024",
+    "SFX-016",
+    "SFX-026"
+   ],
+   "props": {
+    "startSec": -1,
+    "hold": 1.02,
+    "objects": [
+     {
+      "srcId": "SRC-004",
+      "file": "public/assets/sources/dalton_turner1834.jpg",
+      "size": [
+       996,
+       1230
+      ],
+      "at": [
+       300,
+       380
+      ],
+      "w": 405,
+      "rot": -1,
+      "label": {
+       "text": "JOHN DALTON · 1834"
+      },
+      "atSec": -6.0,
+      "enter": {
+       "kind": "setDown",
+       "from": "bottom",
+       "sec": 0.8
+      },
+      "shape": "flat",
+      "edge": 10,
+      "exit": {
+       "atSec": 2.55,
+       "to": "left",
+       "sec": 0.9
+      }
+     },
+     {
+      "srcId": "SRC-076",
+      "file": "public/assets/sources/eye_section_kirtland_hooper1803_wellcome.jpg",
+      "size": [
+       2338,
+       3050
+      ],
+      "at": [
+       715,
+       380
+      ],
+      "w": 383,
+      "rot": 1,
+      "atSec": -5.9,
+      "enter": {
+       "kind": "setDown",
+       "from": "bottom",
+       "sec": 0.8
+      },
+      "shape": "flat",
+      "edge": 10,
+      "exit": {
+       "atSec": 2.67,
+       "to": "left",
+       "sec": 0.9
+      }
+     },
+     {
+      "srcId": "SRC-067",
+      "file": "public/assets/sources/henry1854_p198.jpg",
+      "size": [
+       1600,
+       2804
+      ],
+      "at": [
+       1070,
+       380
+      ],
+      "w": 285,
+      "rot": -1,
+      "atSec": -5.8,
+      "enter": {
+       "kind": "setDown",
+       "from": "bottom",
+       "sec": 0.8
+      },
+      "shape": "flat",
+      "edge": 10,
+      "move": {
+       "at": [
+        640,
+        540
+       ],
+       "w": 520,
+       "rot": -1.5,
+       "sec": 1.2,
+       "atSec": 3.05
+      }
+     },
+     {
+      "srcId": "SRC-082",
+      "file": "public/assets/sources/lab_pipetting_robot_nci_unsplash.jpg",
+      "size": [
+       2560,
+       1707
+      ],
+      "at": [
+       1525,
+       380
+      ],
+      "w": 600,
+      "rot": 1,
+      "label": {
+       "text": "TODAY · NOT THE 1995 LAB"
+      },
+      "atSec": -5.7,
+      "enter": {
+       "kind": "setDown",
+       "from": "bottom",
+       "sec": 0.8
+      },
+      "shape": "flat",
+      "edge": 10,
+      "exit": {
+       "atSec": 2.61,
+       "to": "right",
+       "sec": 0.9
+      }
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-01",
+     0.0,
+     2.49
+    ],
+    [
+     "E02-A2-02",
+     2.49,
+     4.57
+    ],
+    [
+     "E02-A2-03",
+     4.57,
+     6.62
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": "theme",
+    "light": {
+     "at": [
+      960,
+      400
+     ],
+     "size": 1000,
+     "strength": 0.13
+    },
+    "source": {
+     "srcId": "SRC-067",
+     "file": "public/assets/sources/henry1854_p198.jpg",
+     "size": [
+      1600,
+      2804
+     ],
+     "focus": [
+      0.5,
+      0.6
+     ],
+     "zoom": 1.0,
+     "opacity": 0.12,
+     "inSec": 3.65
+    }
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "/1834",
+      "atSec": -1.0,
+      "x": 116,
+      "y": 150,
+      "size": 28,
+      "untilSec": 2.5
+     },
+     {
+      "text": "/1803",
+      "atSec": -1.0,
+      "x": 542,
+      "y": 150,
+      "size": 28,
+      "untilSec": 2.5
+     },
+     {
+      "text": "/1854",
+      "atSec": -1.0,
+      "x": 944,
+      "y": 150,
+      "size": 28,
+      "untilSec": 2.65
+     },
+     {
+      "text": "/1854",
+      "atSec": 4.35,
+      "x": 402,
+      "y": 110,
+      "size": 30
+     },
+     {
+      "text": "what was left, kept dry",
+      "atSec": 1.29,
+      "x": 930,
+      "y": 668,
+      "size": 38,
+      "plain": true,
+      "face": "serif",
+      "ink": "#F3E9DC"
+     }
+    ],
+    "chips": [
+     {
+      "size": 46,
+      "chips": [
+       {
+        "text": "Dalton: a blue fluid",
+        "atSec": -1.0,
+        "x": 1180,
+        "y": 760,
+        "strikeSec": -1.0
+       },
+       {
+        "text": "Young: no “red” fibres",
+        "atSec": -1.0,
+        "x": 1180,
+        "y": 840,
+        "strikeSec": -1.0
+       }
+      ],
+      "inkStrike": true
+     },
+     {
+      "size": 46,
+      "chips": [
+       {
+        "text": "about 150 years",
+        "atSec": -1.0,
+        "x": 1180,
+        "y": 930,
+        "accent": true
+       }
+      ],
+      "untilSec": 2.55,
+      "exitSec": 0.3,
+      "inkStrike": true
+     },
+     {
+      "size": 64,
+      "chips": [
+       {
+        "text": "read them?",
+        "atSec": 5.53,
+        "x": 1180,
+        "y": 930,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "B_keepers",
+   "beats": [
+    "E02-A2-04",
+    "E02-A2-05"
+   ],
+   "start": 6.62,
+   "end": 12.31,
+   "component": "EvidenceChain",
+   "assets": [
+    "TRN-007",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-053",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026",
+    "SFX-020"
+   ],
+   "props": {
+    "startSec": -0.6,
+    "nodes": [
+     {
+      "id": "frag",
+      "at": [
+       400,
+       600
+      ],
+      "atSec": 0.1,
+      "label": "THE FRAGMENTS",
+      "sub": "KEPT DRY · 1844",
+      "icon": "jar",
+      "size": 300
+     },
+     {
+      "id": "hall",
+      "at": [
+       960,
+       290
+      ],
+      "atSec": 1.37,
+      "label": "DALTON HALL",
+      "sub": "A STUDENT HALL, MANCHESTER",
+      "icon": "house",
+      "size": 250
+     },
+     {
+      "id": "soc",
+      "at": [
+       1510,
+       600
+      ],
+      "atSec": 3.65,
+      "label": "MANCHESTER LITERARY &",
+      "sub": "PHILOSOPHICAL SOCIETY",
+      "icon": "bank",
+      "accent": true,
+      "size": 290
+     }
+    ],
+    "links": [
+     {
+      "from": "frag",
+      "to": "hall",
+      "atSec": 1.6700000000000002,
+      "sec": 0.8
+     },
+     {
+      "from": "hall",
+      "to": "soc",
+      "atSec": 3.9499999999999997,
+      "sec": 0.8
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-04",
+     6.62,
+     9.75
+    ],
+    [
+     "E02-A2-05",
+     9.75,
+     12.31
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "kraft",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3
+    },
+    "light": {
+     "at": [
+      960,
+      480
+     ],
+     "size": 1000,
+     "strength": 0.32
+    },
+    "grain": 0.07,
+    "falloff": "rgba(52,30,16,0.72)"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "kept them",
+      "atSec": 2.85,
+      "x": 960,
+      "y": 640,
+      "size": 64,
+      "plain": true,
+      "face": "serif",
+      "ink": "#2A1F14",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C_raids",
+   "beats": [
+    "E02-A2-06",
+    "E02-A2-07"
+   ],
+   "start": 12.31,
+   "end": 17.73,
+   "component": "LinocutPlate",
+   "assets": [
+    "TRN-017",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-068",
+    "TXT-010",
+    "SFX-024"
+   ],
+   "props": {
+    "scene": "searchlights",
+    "seed": 7,
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A2-06",
+     12.31,
+     14.95
+    ],
+    [
+     "E02-A2-07",
+     14.95,
+     17.73
+    ]
+   ],
+   "transitionIn": "lens",
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22,
+      "look": "letterpress"
+     },
+     {
+      "text": "/1940",
+      "atSec": 0.1,
+      "x": 120,
+      "y": 140,
+      "size": 30,
+      "look": "letterpress"
+     },
+     {
+      "text": "MANCHESTER",
+      "atSec": 1.9,
+      "x": 120,
+      "y": 960,
+      "size": 24,
+      "look": "letterpress"
+     },
+     {
+      "text": "wartime air raids",
+      "atSec": 1.4,
+      "x": 120,
+      "y": 220,
+      "size": 46,
+      "plain": true,
+      "face": "serif",
+      "ink": "#F3E9DC",
+      "untilSec": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "D_record",
+   "beats": [
+    "E02-A2-08"
+   ],
+   "start": 17.73,
+   "end": 21.13,
+   "component": "CleanUICard",
+   "assets": [
+    "TRN-011",
+    "LOK-010",
+    "MOT-013",
+    "VIS-006",
+    "SRC-069",
+    "SRC-004",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "kicker": "SCIENCE MUSEUM GROUP COLLECTION",
+    "title": "Remains of John Dalton's eyes",
+    "nodes": [
+     {
+      "label": "Object number",
+      "detail": "Y1997.6.38"
+     },
+     {
+      "label": "Held",
+      "detail": "Manchester · since 1997"
+     }
+    ],
+    "firstSec": 1.46,
+    "stepSec": 1.1,
+    "beside": {
+     "srcId": "SRC-004",
+     "file": "public/assets/sources/dalton_turner1834.jpg",
+     "imgSize": [
+      996,
+      1230
+     ],
+     "h": 720,
+     "label": "JOHN DALTON · 1834"
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A2-08",
+     17.73,
+     21.13
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "up",
+    "tone": "paper"
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      900,
+      460
+     ],
+     "size": 950,
+     "strength": 0.3
+    },
+    "grain": 0.07,
+    "falloff": "rgba(6,18,12,0.82)"
+   }
+  },
+  {
+   "id": "E_world",
+   "beats": [
+    "E02-A2-09",
+    "E02-A2-10"
+   ],
+   "start": 21.13,
+   "end": 25.56,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-012",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "VIS-050",
+    "SRC-088",
+    "SRC-096",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "lines": [
+     {
+      "text": "OUT IN THE WORLD",
+      "atSec": 1.22,
+      "style": "mono"
+     },
+     {
+      "text": "a problem",
+      "atSec": 3.6
+     }
+    ],
+    "align": "centre"
+   },
+   "beatTimes": [
+    [
+     "E02-A2-09",
+     21.13,
+     23.19
+    ],
+    [
+     "E02-A2-10",
+     23.19,
+     25.56
+    ]
+   ],
+   "transitionIn": "block",
+   "transition": {
+    "color": "#1550A8",
+    "side": "right"
+   },
+   "ground": {
+    "kind": "collage",
+    "seed": 11,
+    "dim": 0.55,
+    "tex": "theme",
+    "bold": true,
+    "clear": {
+     "at": [
+      960,
+      560
+     ],
+     "w": 1250,
+     "h": 560
+    },
+    "items": [
+     {
+      "srcId": "SRC-088",
+      "file": "public/assets/sources/wilson1855_p151_top.jpg",
+      "size": [
+       2478,
+       4333
+      ]
+     },
+     {
+      "srcId": "SRC-096",
+      "file": "public/assets/sources/holmgren1877_title.jpg",
+      "size": [
+       2042,
+       3386
+      ]
+     },
+     {
+      "srcId": "SRC-096",
+      "file": "public/assets/sources/holmgren1877_wool_plate.jpg",
+      "size": [
+       2050,
+       3340
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "F_wilson",
+   "beats": [
+    "E02-A2-11",
+    "E02-A2-12",
+    "E02-A2-13",
+    "E02-A2-14",
+    "E02-A2-15",
+    "E02-A2-16"
+   ],
+   "start": 25.56,
+   "end": 38.95,
+   "component": "PageStage",
+   "assets": [
+    "TRN-015",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-088",
+    "LOK-027",
+    "TEX-009",
+    "TXT-011",
+    "TXT-010",
+    "TXT-024",
+    "SFX-006",
+    "SFX-026",
+    "SFX-017"
+   ],
+   "props": {
+    "srcId": "SRC-088",
+    "file": "public/assets/sources/wilson1855_title.jpg",
+    "imgSize": [
+     2510,
+     4348
+    ],
+    "mode": "spotlight",
+    "cols": [
+     -1387,
+     1123
+    ],
+    "width": 760,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 2174
+     }
+    ],
+    "spot": {
+     "box": [
+      250,
+      1968,
+      1900,
+      182
+     ],
+     "atSec": 7.49
+    },
+    "highlights": [
+     {
+      "box": [
+       270,
+       1978,
+       1866,
+       72
+      ],
+      "atSec": 8.71
+     },
+     {
+      "box": [
+       420,
+       2072,
+       1545,
+       72
+      ],
+      "atSec": 11.05
+     }
+    ],
+    "source": ""
+   },
+   "beatTimes": [
+    [
+     "E02-A2-11",
+     25.56,
+     27.92
+    ],
+    [
+     "E02-A2-12",
+     27.92,
+     29.97
+    ],
+    [
+     "E02-A2-13",
+     29.97,
+     32.0
+    ],
+    [
+     "E02-A2-14",
+     32.0,
+     34.27
+    ],
+    [
+     "E02-A2-15",
+     34.27,
+     36.61
+    ],
+    [
+     "E02-A2-16",
+     36.61,
+     38.95
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    700,
+    520
+   ],
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "kraft",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.22
+    },
+    "light": {
+     "at": [
+      1380,
+      540
+     ],
+     "size": 950,
+     "strength": 0.24
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "tag": {
+     "parts": [
+      {
+       "text": "EDINBURGH · 1855",
+       "atSec": 0.49
+      }
+     ],
+     "at": "corner"
+    },
+    "labels": [
+     {
+      "text": "/1855",
+      "atSec": 0.1,
+      "x": 1018,
+      "y": 120,
+      "size": 30,
+      "look": "letterpress"
+     },
+     {
+      "text": "RESEARCHES ON COLOUR-BLINDNESS",
+      "atSec": 2.69,
+      "x": 150,
+      "y": 330,
+      "size": 26,
+      "lines": [
+       "GEORGE WILSON, M.D.",
+       "EDINBURGH · 1855"
+      ],
+      "plain": true,
+      "rule": true,
+      "ink": "#F3E9DC"
+     }
+    ],
+    "chips": [
+     {
+      "size": 34,
+      "look": "letterpress",
+      "chips": [
+       {
+        "text": "called the first book on colour blindness",
+        "atSec": 4.61,
+        "x": 150,
+        "y": 560
+       }
+      ],
+      "untilSec": 6.71,
+      "exitSec": 0.3
+     }
+    ],
+    "marks": [
+     {
+      "kind": "underline",
+      "at": [
+       1131,
+       532
+      ],
+      "atSec": 11.35,
+      "pen": true,
+      "to": [
+       1610,
+       532
+      ],
+      "offSec": 13.04
+     }
+    ]
+   }
+  },
+  {
+   "id": "G_lamps",
+   "beats": [
+    "E02-A2-17",
+    "E02-A2-18"
+   ],
+   "start": 38.95,
+   "end": 43.3,
+   "component": "LinocutPlate",
+   "assets": [
+    "TRN-002",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-068",
+    "TXT-010",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "scene": "lamps",
+    "seed": 17,
+    "startSec": -1,
+    "lamps": {
+     "railAtSec": 1.82,
+     "marineAtSec": 2.34,
+     "red": "#C8402F",
+     "green": "#3E9B5A"
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A2-17",
+     38.95,
+     41.29
+    ],
+    [
+     "E02-A2-18",
+     41.29,
+     43.3
+    ]
+   ],
+   "transitionIn": "draft",
+   "transition": {
+    "angle": 8,
+    "dir": "right"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22,
+      "look": "letterpress"
+     },
+     {
+      "text": "RAILWAY SIGNALS",
+      "atSec": 1.82,
+      "x": 540,
+      "y": 990,
+      "size": 26,
+      "align": "center",
+      "look": "letterpress"
+     },
+     {
+      "text": "MARINE SIGNALS",
+      "atSec": 2.34,
+      "x": 1470,
+      "y": 990,
+      "size": 26,
+      "align": "center",
+      "look": "letterpress"
+     },
+     {
+      "text": "talking in colour",
+      "atSec": 3.72,
+      "x": 1470,
+      "y": 150,
+      "size": 50,
+      "plain": true,
+      "face": "serif",
+      "ink": "#F3E9DC",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "H_letter",
+   "beats": [
+    "E02-A2-19",
+    "E02-A2-20",
+    "E02-A2-21"
+   ],
+   "start": 43.3,
+   "end": 50.67,
+   "component": "ObjectEntrance",
+   "assets": [
+    "TRN-007",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-058",
+    "MOT-015",
+    "SRC-088",
+    "SRC-089",
+    "LOK-027",
+    "TXT-010",
+    "SRC-090",
+    "VIS-060",
+    "SFX-028",
+    "SFX-026"
+   ],
+   "props": {
+    "startSec": -1,
+    "objects": [
+     {
+      "srcId": "SRC-089",
+      "file": "public/assets/sources/wilson1855_p153_maxwell_letter.jpg",
+      "size": [
+       2478,
+       4333
+      ],
+      "at": [
+       1150,
+       540
+      ],
+      "w": 500,
+      "rot": 1.5,
+      "atSec": 4.6,
+      "enter": {
+       "kind": "path",
+       "path": [
+        [
+         600,
+         560
+        ],
+        [
+         900,
+         548
+        ]
+       ],
+       "sec": 0.9
+      },
+      "shape": "flat",
+      "edge": 0
+     },
+     {
+      "srcId": "SRC-088",
+      "file": "public/assets/sources/wilson1855_title.jpg",
+      "size": [
+       2510,
+       4348
+      ],
+      "at": [
+       560,
+       560
+      ],
+      "w": 500,
+      "rot": -2,
+      "atSec": -0.9,
+      "enter": {
+       "kind": "setDown",
+       "from": "bottom",
+       "sec": 0.8
+      },
+      "shape": "flat",
+      "edge": 0
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-19",
+     43.3,
+     46.43
+    ],
+    [
+     "E02-A2-20",
+     46.43,
+     48.53
+    ],
+    [
+     "E02-A2-21",
+     48.53,
+     50.67
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      860,
+      520
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "Wilson's warning",
+      "atSec": 0.95,
+      "x": 1000,
+      "y": 260,
+      "size": 46,
+      "plain": true,
+      "face": "serif",
+      "ink": "#F3E9DC",
+      "untilSec": 4.4
+     },
+     {
+      "text": "PRINTED IN THE BOOK",
+      "atSec": 5.7,
+      "x": 1450,
+      "y": 640,
+      "size": 24,
+      "lines": [
+       "PP. 153-159",
+       "DATED 4 JAN. 1855"
+      ],
+      "plain": true,
+      "rule": true,
+      "ink": "#F3E9DC"
+     }
+    ],
+    "stickers": [
+     {
+      "srcId": "SRC-090",
+      "file": "public/assets/sources/maxwell_stodart1881_wellcome.jpg",
+      "size": [
+       1600,
+       2335
+      ],
+      "crop": [
+       470,
+       620,
+       560,
+       560
+      ],
+      "at": [
+       1620,
+       300
+      ],
+      "w": 190,
+      "atSec": 5.91,
+      "badge": true,
+      "edge": 0,
+      "tag": {
+       "text": "JAMES CLERK MAXWELL",
+       "dy": 18,
+       "align": "centre"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "I1_top",
+   "beats": [
+    "E02-A2-22"
+   ],
+   "start": 50.67,
+   "end": 54.07,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-017",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-091",
+    "LOK-028",
+    "TXT-010"
+   ],
+   "props": {
+    "finish": "paper",
+    "lightFrom": "top-left",
+    "round": 18,
+    "objects": [
+     {
+      "srcId": "SRC-091",
+      "file": "public/assets/sources/maxwell_with_top_commons.jpg",
+      "size": [
+       300,
+       388
+      ],
+      "at": [
+       640,
+       540
+      ],
+      "w": 560,
+      "atSec": -1,
+      "rest": -1.5
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-22",
+     50.67,
+     54.07
+    ]
+   ],
+   "transitionIn": "lens",
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-091",
+    "file": "public/assets/sources/maxwell_with_top_commons.jpg",
+    "size": [
+     300,
+     388
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "blurPx": 30,
+    "brightness": 0.5
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "JAMES CLERK MAXWELL",
+      "atSec": 0.13,
+      "x": 1010,
+      "y": 300,
+      "size": 26,
+      "look": "letterpress"
+     },
+     {
+      "text": "paper discs of colour",
+      "atSec": 2.2,
+      "x": 1010,
+      "y": 470,
+      "size": 44,
+      "plain": true,
+      "face": "serif",
+      "ink": "#F3E9DC"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "callout",
+      "at": [
+       425,
+       800
+      ],
+      "atSec": 1.38,
+      "to": [
+       1010,
+       640
+      ],
+      "text": "HIS COLOUR TOP",
+      "offSec": 3.05
+     }
+    ]
+   }
+  },
+  {
+   "id": "I2_spin",
+   "beats": [
+    "E02-A2-23",
+    "E02-A2-24"
+   ],
+   "start": 54.07,
+   "end": 58.51,
+   "component": "SwatchRows",
+   "assets": [
+    "TRN-007",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-017",
+    "LOK-027",
+    "SRC-091",
+    "TXT-010",
+    "SFX-020",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "columns": [
+     " ",
+     "  ",
+     "   "
+    ],
+    "startSec": -1,
+    "zoom": 1.3,
+    "zoomAtX": 1060,
+    "head": false,
+    "rows": [
+     {
+      "name": "PAPER DISCS",
+      "atSec": -1,
+      "cells": [
+       {
+        "color": "#C8402F",
+        "atSec": -1,
+        "fillSec": -0.6
+       },
+       {
+        "color": "#3E9B5A",
+        "atSec": -1,
+        "fillSec": -0.6
+       },
+       {
+        "color": "#2F5FA8",
+        "atSec": -1,
+        "fillSec": -0.6
+       }
+      ]
+     },
+     {
+      "name": "SPUN",
+      "nameAtSec": 0.42,
+      "atSec": 0.21999999999999997,
+      "cells": [
+       {
+        "color": "#676966",
+        "atSec": 0.42,
+        "fillSec": 1.66
+       }
+      ]
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-23",
+     54.07,
+     56.27
+    ],
+    [
+     "E02-A2-24",
+     56.27,
+     58.51
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "tone": "light",
+    "stock": "cream",
+    "light": {
+     "at": [
+      1100,
+      460
+     ],
+     "size": 1000,
+     "strength": 0.3
+    },
+    "source": {
+     "srcId": "SRC-091",
+     "file": "public/assets/sources/maxwell_with_top_commons.jpg",
+     "size": [
+      300,
+      388
+     ],
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "zoom": 1.0,
+     "opacity": 0.24,
+     "blurPx": 16
+    }
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "SIMULATION",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22,
+      "look": "letterpress"
+     },
+     {
+      "text": "ONE COLOUR YOU CAN MEASURE",
+      "atSec": 3.0,
+      "x": 1240,
+      "y": 900,
+      "size": 28,
+      "align": "center",
+      "look": "letterpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "J_limit",
+   "beats": [
+    "E02-A2-25",
+    "E02-A2-26"
+   ],
+   "start": 58.51,
+   "end": 62.95,
+   "component": "SplitComparisonCard",
+   "assets": [
+    "TRN-007",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-008",
+    "SRC-091",
+    "SRC-047",
+    "LOK-027",
+    "TXT-010",
+    "TXT-024",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "startSec": -1,
+    "panels": [
+     {
+      "srcId": "SRC-091",
+      "file": "public/assets/sources/maxwell_with_top_commons.jpg",
+      "size": [
+       300,
+       388
+      ],
+      "kind": "image",
+      "crop": [
+       0,
+       184,
+       300,
+       204
+      ],
+      "label": "",
+      "atSec": -1
+     },
+     {
+      "srcId": "SRC-047",
+      "file": "public/assets/sources/eye_model_wellcome_L0058734.jpg",
+      "size": [
+       1920,
+       1278
+      ],
+      "kind": "image",
+      "crop": [
+       0,
+       0,
+       1920,
+       1278
+      ],
+      "label": "",
+      "atSec": -0.6
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-25",
+     58.51,
+     60.83
+    ],
+    [
+     "E02-A2-26",
+     60.83,
+     62.95
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "tone": "light",
+    "stock": "kraft"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "MEASURES WHAT YOU SEE",
+      "atSec": 0.2,
+      "x": 526,
+      "y": 880,
+      "size": 26,
+      "align": "center",
+      "look": "letterpress"
+     },
+     {
+      "text": "A MODEL OF AN EYE",
+      "atSec": 0.5,
+      "x": 1394,
+      "y": 880,
+      "size": 26,
+      "align": "center",
+      "look": "letterpress"
+     }
+    ],
+    "chips": [
+     {
+      "size": 64,
+      "look": "letterpress",
+      "chips": [
+       {
+        "text": "can't open an eye",
+        "atSec": 3.2,
+        "x": 1010,
+        "y": 130,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K_tait",
+   "beats": [
+    "E02-A2-27",
+    "E02-A2-28"
+   ],
+   "start": 62.95,
+   "end": 68.86,
+   "component": "EvidenceChain",
+   "assets": [
+    "TRN-011",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-053",
+    "SRC-090",
+    "SRC-092",
+    "LOK-027",
+    "SRC-089",
+    "TEX-009",
+    "TXT-011",
+    "TXT-010",
+    "VIS-060",
+    "SFX-026"
+   ],
+   "props": {
+    "startSec": -0.6,
+    "nodes": [
+     {
+      "id": "mx",
+      "at": [
+       500,
+       440
+      ],
+      "atSec": 0.1,
+      "label": "JAMES CLERK MAXWELL",
+      "icon": "person",
+      "size": 400
+     },
+     {
+      "id": "tait",
+      "at": [
+       1420,
+       440
+      ],
+      "atSec": 3.9000000000000004,
+      "label": "P. G. TAIT",
+      "sub": "PHYSICIST · HIS OLD FRIEND",
+      "icon": "person",
+      "size": 400
+     },
+     {
+      "id": "stu",
+      "at": [
+       960,
+       850
+      ],
+      "atSec": 5.24,
+      "label": "ONE OF HIS STUDENTS",
+      "icon": "question",
+      "size": 150
+     }
+    ],
+    "links": [
+     {
+      "from": "mx",
+      "to": "tait",
+      "atSec": 1.6,
+      "sec": 0.9,
+      "token": {
+       "text": "LETTER",
+       "atSec": 2.0,
+       "sec": 1.1
+      }
+     },
+     {
+      "from": "mx",
+      "to": "stu",
+      "atSec": 5.44,
+      "sec": 0.7,
+      "label": "ABOUT"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-27",
+     62.95,
+     65.9
+    ],
+    [
+     "E02-A2-28",
+     65.9,
+     68.86
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "down",
+    "tone": "dark"
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "kraft",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3
+    },
+    "light": {
+     "at": [
+      960,
+      460
+     ],
+     "size": 1000,
+     "strength": 0.3
+    },
+    "grain": 0.07,
+    "falloff": "rgba(52,30,16,0.72)",
+    "source": {
+     "srcId": "SRC-089",
+     "file": "public/assets/sources/wilson1855_p153_maxwell_letter.jpg",
+     "size": [
+      2478,
+      4333
+     ],
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "zoom": 1.0,
+     "opacity": 0.2
+    }
+   },
+   "overlay": {
+    "tag": {
+     "parts": [
+      {
+       "text": "1859",
+       "atSec": 0.36
+      }
+     ],
+     "at": "corner"
+    },
+    "stickers": [
+     {
+      "srcId": "SRC-090",
+      "file": "public/assets/sources/maxwell_stodart1881_wellcome.jpg",
+      "size": [
+       1600,
+       2335
+      ],
+      "crop": [
+       480,
+       680,
+       520,
+       520
+      ],
+      "at": [
+       500,
+       440
+      ],
+      "w": 430,
+      "atSec": 0.05,
+      "badge": true,
+      "edge": 0
+     },
+     {
+      "srcId": "SRC-092",
+      "file": "public/assets/sources/tait_hole1884_wellcome.jpg",
+      "size": [
+       1600,
+       2140
+      ],
+      "crop": [
+       740,
+       400,
+       380,
+       380
+      ],
+      "at": [
+       1420,
+       440
+      ],
+      "w": 430,
+      "atSec": 3.9,
+      "badge": true,
+      "edge": 0
+     }
+    ],
+    "labels": [
+     {
+      "text": "to his old friend",
+      "atSec": 2.12,
+      "x": 960,
+      "y": 330,
+      "size": 44,
+      "plain": true,
+      "face": "serif",
+      "ink": "#2A1F14",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "L_quote",
+   "beats": [
+    "E02-A2-29",
+    "E02-A2-30",
+    "E02-A2-31",
+    "E02-A2-32"
+   ],
+   "start": 68.86,
+   "end": 79.1,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "LOK-027",
+    "SRC-089",
+    "TEX-009",
+    "TXT-025",
+    "TXT-010",
+    "SFX-017",
+    "SFX-024"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A2-29",
+     68.86,
+     72.34
+    ],
+    [
+     "E02-A2-30",
+     72.34,
+     74.62
+    ],
+    [
+     "E02-A2-31",
+     74.62,
+     76.67
+    ],
+    [
+     "E02-A2-32",
+     76.67,
+     79.1
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "kraft",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3
+    },
+    "light": {
+     "at": [
+      760,
+      460
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.07,
+    "falloff": "rgba(52,30,16,0.72)",
+    "source": {
+     "srcId": "SRC-089",
+     "file": "public/assets/sources/wilson1855_p153_maxwell_letter.jpg",
+     "size": [
+      2478,
+      4333
+     ],
+     "focus": [
+      0.5,
+      0.55
+     ],
+     "zoom": 1.0,
+     "opacity": 0.2
+    }
+   },
+   "overlay": {
+    "quotes": [
+     {
+      "lines": [
+       {
+        "x": 180,
+        "y": 250,
+        "words": [
+         {
+          "text": "“I",
+          "atSec": 0.27
+         },
+         {
+          "text": "have",
+          "atSec": 0.57
+         },
+         {
+          "text": "got",
+          "atSec": 0.73
+         },
+         {
+          "text": "a",
+          "atSec": 0.91
+         },
+         {
+          "text": "good",
+          "atSec": 1.23
+         },
+         {
+          "text": "specimen",
+          "atSec": 1.45
+         },
+         {
+          "text": "of",
+          "atSec": 1.91
+         },
+         {
+          "text": "colour",
+          "atSec": 2.19
+         },
+         {
+          "text": "blindness",
+          "atSec": 2.31
+         }
+        ]
+       },
+       {
+        "x": 180,
+        "y": 340,
+        "words": [
+         {
+          "text": "in",
+          "atSec": 2.63
+         },
+         {
+          "text": "my",
+          "atSec": 2.85
+         },
+         {
+          "text": "class.",
+          "atSec": 3.01
+         },
+         {
+          "text": "I",
+          "atSec": 3.67
+         },
+         {
+          "text": "experimented",
+          "atSec": 3.89
+         },
+         {
+          "text": "on",
+          "atSec": 4.41
+         },
+         {
+          "text": "him",
+          "atSec": 4.75
+         },
+         {
+          "text": "yesterday.",
+          "atSec": 4.89
+         }
+        ]
+       },
+       {
+        "x": 180,
+        "y": 500,
+        "words": [
+         {
+          "text": "He",
+          "atSec": 6.19
+         },
+         {
+          "text": "is",
+          "atSec": 6.51
+         },
+         {
+          "text": "absent",
+          "atSec": 6.81
+         },
+         {
+          "text": "today",
+          "atSec": 7.15
+         }
+        ]
+       },
+       {
+        "x": 180,
+        "y": 590,
+        "words": [
+         {
+          "text": "I",
+          "atSec": 8.07
+         },
+         {
+          "text": "hope",
+          "atSec": 8.17
+         },
+         {
+          "text": "not",
+          "atSec": 8.57
+         },
+         {
+          "text": "in",
+          "atSec": 8.85
+         },
+         {
+          "text": "fear",
+          "atSec": 9.07
+         },
+         {
+          "text": "of",
+          "atSec": 9.19
+         },
+         {
+          "text": "the",
+          "atSec": 9.37
+         },
+         {
+          "text": "top.”",
+          "atSec": 9.51
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "MAXWELL TO P. G. TAIT · 1859",
+       "atSec": 1.77,
+       "x": 180,
+       "y": 720
+      },
+      "size": 58,
+      "look": "letterpress"
+     }
+    ],
+    "labels": [
+     {
+      "text": "QUOTED",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22,
+      "look": "letterpress"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "underline",
+      "at": [
+       555,
+       686
+      ],
+      "atSec": 8.85,
+      "pen": true,
+      "to": [
+       1165,
+       686
+      ],
+      "offSec": 9.89
+     }
+    ]
+   }
+  },
+  {
+   "id": "M_wreck",
+   "beats": [
+    "E02-A2-33",
+    "E02-A2-34",
+    "E02-A2-35",
+    "E02-A2-36"
+   ],
+   "start": 79.1,
+   "end": 90.23,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-012",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-094",
+    "LOK-028",
+    "TXT-010",
+    "TXT-011",
+    "SFX-003"
+   ],
+   "props": {
+    "finish": "paper",
+    "lightFrom": "top-left",
+    "round": 14,
+    "objects": [
+     {
+      "srcId": "SRC-094",
+      "file": "public/assets/sources/lagerlunda1875_wreck.jpg",
+      "size": [
+       800,
+       386
+      ],
+      "at": [
+       960,
+       470
+      ],
+      "w": 1200,
+      "atSec": 1.27,
+      "rest": 0,
+      "from": "bottom"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-33",
+     79.1,
+     82.02
+    ],
+    [
+     "E02-A2-34",
+     82.02,
+     84.05
+    ],
+    [
+     "E02-A2-35",
+     84.05,
+     87.13
+    ],
+    [
+     "E02-A2-36",
+     87.13,
+     90.23
+    ]
+   ],
+   "transitionIn": "block",
+   "transition": {
+    "color": "#16110E",
+    "side": "left"
+   },
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-094",
+    "file": "public/assets/sources/lagerlunda1875_wreck.jpg",
+    "size": [
+     800,
+     386
+    ],
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "blurPx": 34,
+    "brightness": 0.38
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "/1875",
+      "atSec": 0.1,
+      "x": 392,
+      "y": 250,
+      "size": 30,
+      "look": "letterpress"
+     },
+     {
+      "text": "LAGERLUNDA · SWEDEN",
+      "atSec": 5.81,
+      "x": 392,
+      "y": 640,
+      "size": 24,
+      "look": "letterpress"
+     },
+     {
+      "text": "9 KILLED",
+      "atSec": 9.67,
+      "x": 960,
+      "y": 900,
+      "size": 44,
+      "align": "center",
+      "look": "letterpress"
+     }
+    ],
+    "tag": {
+     "parts": [
+      {
+       "text": "SWEDEN",
+       "atSec": 3.33
+      },
+      {
+       "text": "NIGHT OF 14–15 NOVEMBER 1875",
+       "atSec": 4.13
+      }
+     ],
+     "at": "corner"
+    },
+    "marks": [
+     {
+      "kind": "callout",
+      "at": [
+       1180,
+       395
+      ],
+      "atSec": 7.07,
+      "to": [
+       1480,
+       840
+      ],
+      "text": "TWO EXPRESS TRAINS",
+      "offSec": 10.78
+     }
+    ]
+   }
+  },
+  {
+   "id": "N_holmgren",
+   "beats": [
+    "E02-A2-37",
+    "E02-A2-38",
+    "E02-A2-39",
+    "E02-A2-40"
+   ],
+   "start": 90.23,
+   "end": 100.33,
+   "component": "WhatWeKnow",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-054",
+    "SRC-095",
+    "LOK-028",
+    "TXT-010",
+    "SFX-026",
+    "SFX-016"
+   ],
+   "props": {
+    "title": "LAGERLUNDA · 1875",
+    "side": "right",
+    "startSec": -0.6,
+    "newPerReturn": 3,
+    "beside": {
+     "srcId": "SRC-095",
+     "file": "public/assets/sources/holmgren_photo_wellcome.jpg",
+     "imgSize": [
+      1600,
+      2398
+     ],
+     "focus": [
+      0.5,
+      0.32
+     ],
+     "label": "FRITHIOF HOLMGREN · PHYSIOLOGIST"
+    },
+    "lines": [
+     {
+      "text": "Blamed: colour blindness",
+      "atSec": 2.28
+     },
+     {
+      "text": "In the driver, or his oiler?",
+      "atSec": 4.18
+     },
+     {
+      "text": "Neither was ever tested",
+      "atSec": 8.22
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-37",
+     90.23,
+     93.73
+    ],
+    [
+     "E02-A2-38",
+     93.73,
+     95.77
+    ],
+    [
+     "E02-A2-39",
+     95.77,
+     97.98
+    ],
+    [
+     "E02-A2-40",
+     97.98,
+     100.33
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-095",
+    "file": "public/assets/sources/holmgren_photo_wellcome.jpg",
+    "size": [
+     1600,
+     2398
+    ],
+    "focus": [
+     0.5,
+     0.32
+    ],
+    "blurPx": 40,
+    "brightness": 0.34
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "BOTH DIED",
+      "atSec": 6.72,
+      "x": 1800,
+      "y": 960,
+      "size": 26,
+      "align": "right",
+      "look": "letterpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "O_wools",
+   "beats": [
+    "E02-A2-41",
+    "E02-A2-42"
+   ],
+   "start": 100.33,
+   "end": 105.74,
+   "component": "ObjectEntrance",
+   "assets": [
+    "TRN-026",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-058",
+    "MOT-015",
+    "SRC-096",
+    "SRC-097",
+    "LOK-027",
+    "TXT-010",
+    "SFX-028",
+    "SFX-024"
+   ],
+   "props": {
+    "startSec": -1,
+    "objects": [
+     {
+      "srcId": "SRC-096",
+      "file": "public/assets/sources/holmgren1877_title.jpg",
+      "size": [
+       2042,
+       3386
+      ],
+      "at": [
+       420,
+       560
+      ],
+      "w": 440,
+      "rot": -2,
+      "atSec": 0.18,
+      "enter": {
+       "kind": "setDown",
+       "from": "bottom",
+       "sec": 0.8
+      },
+      "shape": "flat",
+      "edge": 0
+     },
+     {
+      "srcId": "SRC-096",
+      "file": "public/assets/sources/holmgren1877_wool_plate.jpg",
+      "size": [
+       2050,
+       3340
+      ],
+      "at": [
+       900,
+       540
+      ],
+      "w": 440,
+      "rot": 1.5,
+      "atSec": 2.12,
+      "enter": {
+       "kind": "slide",
+       "from": "bottom",
+       "sec": 0.8
+      },
+      "shape": "flat",
+      "edge": 0
+     },
+     {
+      "srcId": "SRC-097",
+      "file": "public/assets/sources/berlin_wools_table1884.jpg",
+      "size": [
+       1914,
+       2887
+      ],
+      "at": [
+       1440,
+       545
+      ],
+      "w": 500,
+      "rot": -1,
+      "atSec": 3.99,
+      "enter": {
+       "kind": "slide",
+       "from": "right",
+       "sec": 0.7
+      },
+      "shape": "flat",
+      "edge": 0
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-41",
+     100.33,
+     102.96
+    ],
+    [
+     "E02-A2-42",
+     102.96,
+     105.74
+    ]
+   ],
+   "transitionIn": "tear",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1150,
+     "strength": 0.32
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "HOLMGREN · ON COLOUR BLINDNESS, RAILWAYS AND THE SEA",
+      "atSec": 1.08,
+      "x": 120,
+      "y": 980,
+      "size": 22,
+      "look": "letterpress"
+     },
+     {
+      "text": "/1884",
+      "atSec": 4.74,
+      "x": 1215,
+      "y": 225,
+      "size": 28,
+      "look": "letterpress"
+     },
+     {
+      "text": "A WOOL TEST TABLE · LONDON · 1884",
+      "atSec": 4.74,
+      "x": 1440,
+      "y": 924,
+      "size": 22,
+      "align": "center",
+      "look": "letterpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "P_2012",
+   "beats": [
+    "E02-A2-43",
+    "E02-A2-44"
+   ],
+   "start": 105.74,
+   "end": 111.14,
+   "component": "CleanUICard",
+   "assets": [
+    "TRN-007",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-006",
+    "SRC-098",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "kicker": "A MUCH LATER LOOK · 2012",
+    "title": "“…cannot be attributed to color blindness alone”",
+    "nodes": [
+     {
+      "label": "Authors",
+      "detail": "Mollon & Cavonius"
+     },
+     {
+      "label": "Journal",
+      "detail": "Survey of Ophthalmology · 2012"
+     }
+    ],
+    "firstSec": 2.67,
+    "stepSec": 0.8,
+    "zoom": 1.3
+   },
+   "beatTimes": [
+    [
+     "E02-A2-43",
+     105.74,
+     109.13
+    ],
+    [
+     "E02-A2-44",
+     109.13,
+     111.14
+    ]
+   ],
+   "transitionIn": "slide",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      480
+     ],
+     "size": 950,
+     "strength": 0.3
+    },
+    "grain": 0.07,
+    "falloff": "rgba(6,18,12,0.82)",
+    "grid": {
+     "step": 40,
+     "opacity": 0.1
+    }
+   },
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       775,
+       484
+      ],
+      "atSec": 4.23,
+      "pen": true,
+      "r": 83,
+      "ry": 39,
+      "offSec": 5.28
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q_stakes",
+   "beats": [
+    "E02-A2-45",
+    "E02-A2-46",
+    "E02-A2-47"
+   ],
+   "start": 111.14,
+   "end": 117.86,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-011",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "VIS-050",
+    "SRC-094",
+    "SRC-097",
+    "SRC-088",
+    "SFX-026",
+    "SFX-020"
+   ],
+   "props": {
+    "lines": [
+     {
+      "text": "not a curiosity",
+      "atSec": 2.83,
+      "untilSec": 4.01
+     },
+     {
+      "text": "PEOPLE BELIEVED",
+      "atSec": 4.39,
+      "style": "mono"
+     },
+     {
+      "text": "could cost lives",
+      "atSec": 5.33
+     }
+    ],
+    "align": "centre"
+   },
+   "beatTimes": [
+    [
+     "E02-A2-45",
+     111.14,
+     113.17
+    ],
+    [
+     "E02-A2-46",
+     113.17,
+     115.53
+    ],
+    [
+     "E02-A2-47",
+     115.53,
+     117.86
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "up",
+    "tone": "paper"
+   },
+   "ground": {
+    "kind": "collage",
+    "seed": 12,
+    "dim": 0.55,
+    "tex": "theme",
+    "bold": true,
+    "clear": {
+     "at": [
+      960,
+      540
+     ],
+     "w": 1300,
+     "h": 640
+    },
+    "items": [
+     {
+      "srcId": "SRC-094",
+      "file": "public/assets/sources/lagerlunda1875_wreck.jpg",
+      "size": [
+       800,
+       386
+      ]
+     },
+     {
+      "srcId": "SRC-097",
+      "file": "public/assets/sources/berlin_wools_table1884.jpg",
+      "size": [
+       1914,
+       2887
+      ]
+     },
+     {
+      "srcId": "SRC-088",
+      "file": "public/assets/sources/wilson1855_p151_top.jpg",
+      "size": [
+       2478,
+       4333
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "R_red",
+   "beats": [
+    "E02-A2-48",
+    "E02-A2-49",
+    "E02-A2-50"
+   ],
+   "start": 117.86,
+   "end": 126.83,
+   "component": "FootagePlate",
+   "assets": [
+    "TRN-017",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-016",
+    "SRC-102",
+    "LOK-037",
+    "TXT-010",
+    "SFX-024"
+   ],
+   "props": {
+    "srcId": "SRC-102",
+    "file": "public/assets/sources/stoplight_timelapse_mixkit127.mp4",
+    "kind": "video",
+    "size": [
+     1280,
+     720
+    ],
+    "clipStartSec": 8.1,
+    "playbackRate": 0.5,
+    "push": 0.02,
+    "warmth": [
+     0,
+     0
+    ],
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A2-48",
+     117.86,
+     121.13
+    ],
+    [
+     "E02-A2-49",
+     121.13,
+     124.63
+    ],
+    [
+     "E02-A2-50",
+     124.63,
+     126.83
+    ]
+   ],
+   "transitionIn": "lens",
+   "themeId": "LOK-037",
+   "clean": true,
+   "transition": {
+    "durSec": 0.7,
+    "blur": 14
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "TODAY",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     },
+     {
+      "text": "you trusted a colour",
+      "atSec": 3.67,
+      "x": 140,
+      "y": 860,
+      "size": 58,
+      "plain": true,
+      "face": "serif",
+      "ink": "#FBF3EC",
+      "untilSec": 5.59
+     }
+    ]
+   }
+  },
+  {
+   "id": "S_rail",
+   "beats": [
+    "E02-A2-51",
+    "E02-A2-52",
+    "E02-A2-53"
+   ],
+   "start": 126.83,
+   "end": 134.23,
+   "component": "TimelineRail",
+   "assets": [
+    "TRN-007",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-055",
+    "TEX-009",
+    "LOK-027",
+    "TXT-024",
+    "SFX-026"
+   ],
+   "props": {
+    "from": 1835,
+    "to": 1900,
+    "pxPerYear": 40,
+    "labelTone": "chip",
+    "yearLabels": [
+     1844,
+     1855,
+     1875
+    ],
+    "startSec": -1,
+    "cams": [
+     {
+      "atSec": -1,
+      "year": 1859
+     }
+    ],
+    "items": [
+     {
+      "year": 1844,
+      "atSec": -1,
+      "card": {
+       "kicker": "MANCHESTER · 1844",
+       "title": "Dried fragments",
+       "detail": "KEPT"
+      },
+      "w": 520,
+      "h": 410
+     },
+     {
+      "year": 1855,
+      "atSec": -0.7,
+      "text": "Wilson's warning",
+      "w": 280,
+      "h": 200
+     },
+     {
+      "year": 1875,
+      "atSec": -0.4,
+      "text": "Lagerlunda",
+      "w": 320,
+      "h": 200
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-51",
+     126.83,
+     130.09
+    ],
+    [
+     "E02-A2-52",
+     130.09,
+     132.2
+    ],
+    [
+     "E02-A2-53",
+     132.2,
+     134.23
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "tone": "light",
+    "stock": "kraft",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3
+    },
+    "light": {
+     "at": [
+      520,
+      440
+     ],
+     "size": 1000,
+     "strength": 0.3
+    },
+    "pattern": {
+     "kind": "diaper",
+     "opacity": 0.09
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 64,
+      "look": "letterpress",
+      "chips": [
+       {
+        "text": "still sitting there",
+        "atSec": 3.82,
+        "x": 120,
+        "y": 130
+       }
+      ],
+      "untilSec": 5.56,
+      "exitSec": 0.3
+     },
+     {
+      "size": 64,
+      "look": "letterpress",
+      "chips": [
+       {
+        "text": "nobody could read it yet",
+        "atSec": 5.66,
+        "x": 120,
+        "y": 130,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "T_1986",
+   "beats": [
+    "E02-A2-54",
+    "E02-A2-55"
+   ],
+   "start": 134.23,
+   "end": 139.91,
+   "component": "CleanUICard",
+   "assets": [
+    "TRN-024",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-006",
+    "SRC-099",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "TXT-011",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "kicker": "SCIENCE · 1986",
+    "title": "Molecular genetics of human color vision: the genes encoding blue, green, and red pigments",
+    "nodes": [
+     {
+      "label": "Authors",
+      "detail": "Nathans, Thomas & Hogness"
+     },
+     {
+      "label": "Journal",
+      "detail": "Science · 1986"
+     }
+    ],
+    "firstSec": 3.38,
+    "stepSec": 0.7,
+    "zoom": 1.3
+   },
+   "beatTimes": [
+    [
+     "E02-A2-54",
+     134.23,
+     137.61
+    ],
+    [
+     "E02-A2-55",
+     137.61,
+     139.91
+    ]
+   ],
+   "transitionIn": "leak",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      480
+     ],
+     "size": 950,
+     "strength": 0.3
+    },
+    "grain": 0.07,
+    "falloff": "rgba(6,18,12,0.82)",
+    "grid": {
+     "step": 40,
+     "opacity": 0.1
+    }
+   },
+   "overlay": {
+    "tag": {
+     "parts": [
+      {
+       "text": "1986",
+       "atSec": 0.34
+      }
+     ],
+     "at": "corner"
+    },
+    "labels": [
+     {
+      "text": "JEREMY NATHANS AND COLLEAGUES",
+      "atSec": 1.62,
+      "x": 1800,
+      "y": 960,
+      "size": 24,
+      "align": "right",
+      "look": "modern"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "underline",
+      "at": [
+       1196,
+       472
+      ],
+      "atSec": 3.86,
+      "pen": true,
+      "to": [
+       1600,
+       472
+      ],
+      "offSec": 5.33
+     },
+     {
+      "kind": "underline",
+      "at": [
+       287,
+       558
+      ],
+      "atSec": 4.16,
+      "pen": true,
+      "to": [
+       888,
+       558
+      ],
+      "offSec": 5.33
+     }
+    ]
+   }
+  },
+  {
+   "id": "U_genes",
+   "beats": [
+    "E02-A2-56",
+    "E02-A2-57",
+    "E02-A2-58",
+    "E02-A2-59",
+    "E02-A2-60"
+   ],
+   "start": 139.91,
+   "end": 152.24,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-099",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A2-56",
+     139.91,
+     141.97
+    ],
+    [
+     "E02-A2-57",
+     141.97,
+     144.05
+    ],
+    [
+     "E02-A2-58",
+     144.05,
+     146.37
+    ],
+    [
+     "E02-A2-59",
+     146.37,
+     148.81
+    ],
+    [
+     "E02-A2-60",
+     148.81,
+     152.24
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      700,
+      520
+     ],
+     "size": 950,
+     "strength": 0.3
+    },
+    "grain": 0.07,
+    "falloff": "rgba(6,18,12,0.82)",
+    "grid": {
+     "step": 36,
+     "opacity": 0.09
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 56,
+      "look": "modern",
+      "chips": [
+       {
+        "text": "L · long-wave",
+        "atSec": 0.4,
+        "x": 180,
+        "y": 250
+       },
+       {
+        "text": "M · middle-wave",
+        "atSec": 1.12,
+        "x": 180,
+        "y": 360
+       },
+       {
+        "text": "S · short-wave",
+        "atSec": -0.61,
+        "x": 180,
+        "y": 600,
+        "dimSec": 9.16
+       }
+      ]
+     },
+     {
+      "size": 72,
+      "look": "modern",
+      "chips": [
+       {
+        "text": "3 pigments",
+        "atSec": 7.02,
+        "x": 1010,
+        "y": 700,
+        "accent": true
+       }
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "“RED”",
+      "atSec": 2.64,
+      "x": 700,
+      "y": 262,
+      "size": 30,
+      "look": "modern"
+     },
+     {
+      "text": "“GREEN”",
+      "atSec": 3.26,
+      "x": 700,
+      "y": 372,
+      "size": 30,
+      "look": "modern"
+     },
+     {
+      "text": "X CHROMOSOME · SIDE BY SIDE",
+      "atSec": 4.14,
+      "x": 1010,
+      "y": 318,
+      "size": 30,
+      "look": "modern"
+     },
+     {
+      "text": "CHROMOSOME 7",
+      "atSec": 4.54,
+      "x": 700,
+      "y": 612,
+      "size": 30,
+      "look": "modern"
+     },
+     {
+      "text": "CHANGES HERE → RED-GREEN COLOUR BLINDNESS",
+      "atSec": 9.16,
+      "x": 180,
+      "y": 900,
+      "size": 26,
+      "look": "modern"
+     },
+     {
+      "text": "NATHANS ET AL. · SCIENCE · 1986",
+      "atSec": 10.06,
+      "x": 180,
+      "y": 960,
+      "size": 20,
+      "look": "modern"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "path",
+      "at": [
+       0,
+       0
+      ],
+      "atSec": 4.14,
+      "pen": true,
+      "d": "M 940 236 L 966 236 L 966 446 L 940 446",
+      "width": 4,
+      "offSec": 11.98
+     }
+    ]
+   }
+  },
+  {
+   "id": "V_question",
+   "beats": [
+    "E02-A2-61",
+    "E02-A2-62",
+    "E02-A2-63"
+   ],
+   "start": 152.24,
+   "end": 159.16,
+   "component": "TimelineRail",
+   "assets": [
+    "TRN-011",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-055",
+    "SRC-099",
+    "TEX-009",
+    "LOK-027",
+    "TXT-024",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "from": 1835,
+    "to": 1995,
+    "pxPerYear": 9,
+    "labelTone": "chip",
+    "yearLabels": [
+     1844,
+     1986
+    ],
+    "startSec": -1,
+    "cams": [
+     {
+      "atSec": -1,
+      "year": 1915
+     }
+    ],
+    "items": [
+     {
+      "year": 1844,
+      "atSec": -1,
+      "card": {
+       "kicker": "MANCHESTER · 1844",
+       "title": "Dried fragments",
+       "detail": "KEPT"
+      },
+      "w": 500,
+      "h": 440
+     },
+     {
+      "year": 1986,
+      "atSec": 1.77,
+      "card": {
+       "kicker": "SCIENCE · 1986",
+       "title": "The genes for three pigments",
+       "detail": "NATHANS ET AL."
+      },
+      "w": 500,
+      "h": 440
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-61",
+     152.24,
+     154.71
+    ],
+    [
+     "E02-A2-62",
+     154.71,
+     157.01
+    ],
+    [
+     "E02-A2-63",
+     157.01,
+     159.16
+    ]
+   ],
+   "transitionIn": "band",
+   "transition": {
+    "dir": "down",
+    "tone": "dark"
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "light",
+    "stock": "kraft",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3
+    },
+    "light": {
+     "at": [
+      960,
+      420
+     ],
+     "size": 1000,
+     "strength": 0.3
+    },
+    "pattern": {
+     "kind": "diaper",
+     "opacity": 0.09
+    }
+   },
+   "overlay": {
+    "chips": [
+     {
+      "size": 64,
+      "look": "letterpress",
+      "chips": [
+       {
+        "text": "a way in",
+        "atSec": 3.31,
+        "x": 800,
+        "y": 400
+       }
+      ],
+      "untilSec": 4.87,
+      "exitSec": 0.3
+     },
+     {
+      "size": 76,
+      "look": "letterpress",
+      "chips": [
+       {
+        "text": "to test what, exactly?",
+        "atSec": 5.17,
+        "x": 480,
+        "y": 860,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "W_young",
+   "beats": [
+    "E02-A2-64",
+    "E02-A2-65"
+   ],
+   "start": 159.16,
+   "end": 165.37,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-015",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-100",
+    "LOK-028",
+    "TXT-010",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "finish": "paper",
+    "lightFrom": "top-left",
+    "round": 18,
+    "objects": [
+     {
+      "srcId": "SRC-100",
+      "file": "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg",
+      "size": [
+       1600,
+       2214
+      ],
+      "at": [
+       620,
+       540
+      ],
+      "w": 600,
+      "atSec": -1,
+      "rest": -1
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-64",
+     159.16,
+     162.31
+    ],
+    [
+     "E02-A2-65",
+     162.31,
+     165.37
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    960,
+    860
+   ],
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-100",
+    "file": "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg",
+    "size": [
+     1600,
+     2214
+    ],
+    "focus": [
+     0.5,
+     0.4
+    ],
+    "blurPx": 34,
+    "brightness": 0.5
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "/1840",
+      "atSec": 0.1,
+      "x": 350,
+      "y": 150,
+      "size": 30,
+      "look": "letterpress"
+     },
+     {
+      "text": "THOMAS YOUNG · 1773–1829",
+      "atSec": 2.87,
+      "x": 1010,
+      "y": 420,
+      "size": 26,
+      "lines": [
+       "STIPPLE ENGRAVING, 1840",
+       "AFTER SIR T. LAWRENCE"
+      ],
+      "plain": true,
+      "rule": true,
+      "ink": "#F3E9DC"
+     },
+     {
+      "text": "careful",
+      "atSec": 5.55,
+      "x": 1010,
+      "y": 640,
+      "size": 64,
+      "plain": true,
+      "face": "serif",
+      "ink": "#F2B233"
+     }
+    ]
+   }
+  },
+  {
+   "id": "X1_note",
+   "beats": [
+    "E02-A2-66",
+    "E02-A2-67"
+   ],
+   "start": 165.37,
+   "end": 170.32,
+   "component": "PageStage",
+   "assets": [
+    "TRN-007",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-068",
+    "LOK-027",
+    "TXT-010",
+    "TXT-025",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-068",
+    "file": "public/assets/sources/young1807_v2_p315.jpg",
+    "imgSize": [
+     2262,
+     3074
+    ],
+    "mode": "lift",
+    "cols": [
+     1040,
+     2000
+    ],
+    "width": 1400,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 2450
+     }
+    ],
+    "lift": {
+     "box": [
+      1080,
+      2500,
+      840,
+      110
+     ],
+     "atSec": 0.35,
+     "w": 1560,
+     "at": [
+      960,
+      440
+     ]
+    },
+    "highlights": [
+     {
+      "box": [
+       1255,
+       2552,
+       650,
+       52
+      ],
+      "atSec": 3.2
+     }
+    ],
+    "source": ""
+   },
+   "beatTimes": [
+    [
+     "E02-A2-66",
+     165.37,
+     168.31
+    ],
+    [
+     "E02-A2-67",
+     168.31,
+     170.32
+    ]
+   ],
+   "transitionIn": "slide",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      460
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "/1807",
+      "atSec": 0.1,
+      "x": 120,
+      "y": 140,
+      "size": 30,
+      "look": "letterpress"
+     }
+    ],
+    "quotes": [
+     {
+      "lines": [
+       {
+        "x": 400,
+        "y": 720,
+        "words": [
+         {
+          "text": "“…never",
+          "atSec": 3.4
+         },
+         {
+          "text": "been",
+          "atSec": 3.5
+         },
+         {
+          "text": "observed",
+          "atSec": 3.6
+         },
+         {
+          "text": "by",
+          "atSec": 3.7
+         },
+         {
+          "text": "anatomists”",
+          "atSec": 4.06
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "YOUNG · 1807 · P. 315",
+       "atSec": 4.36,
+       "x": 400,
+       "y": 820
+      },
+      "size": 60,
+      "look": "letterpress"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "leader",
+      "at": [
+       1100,
+       560
+      ],
+      "atSec": 3.4,
+      "to": [
+       1100,
+       700
+      ],
+      "offSec": 4.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "X2_still",
+   "beats": [
+    "E02-A2-68"
+   ],
+   "start": 170.32,
+   "end": 172.59,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "LOK-027",
+    "SRC-068",
+    "TXT-025",
+    "SFX-016"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A2-68",
+     170.32,
+     172.59
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      700
+     ],
+     "size": 1000,
+     "strength": 0.3
+    },
+    "grain": 0.05,
+    "source": {
+     "srcId": "SRC-068",
+     "file": "public/assets/sources/young1807_v2_p315.jpg",
+     "size": [
+      2262,
+      3074
+     ],
+     "focus": [
+      0.62,
+      0.8
+     ],
+     "zoom": 1.0,
+     "opacity": 0.18,
+     "blurPx": 7,
+     "blend": "screen"
+    }
+   },
+   "continuation": {
+    "of": "X1_note",
+    "why": "the page drops away on the cut and the lifted words stay where they were: the stillness is the beat ('Here's the part that gets me')"
+   },
+   "overlay": {
+    "quotes": [
+     {
+      "lines": [
+       {
+        "x": 400,
+        "y": 720,
+        "words": [
+         {
+          "text": "“…never",
+          "atSec": -1.0
+         },
+         {
+          "text": "been",
+          "atSec": -1.0
+         },
+         {
+          "text": "observed",
+          "atSec": -1.0
+         },
+         {
+          "text": "by",
+          "atSec": -1.0
+         },
+         {
+          "text": "anatomists”",
+          "atSec": -1.0
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "YOUNG · 1807 · P. 315",
+       "atSec": -1.0,
+       "x": 400,
+       "y": 820
+      },
+      "size": 60,
+      "look": "letterpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "Y_three",
+   "beats": [
+    "E02-A2-69",
+    "E02-A2-70",
+    "E02-A2-71"
+   ],
+   "start": 172.59,
+   "end": 181.39,
+   "component": "PageStage",
+   "assets": [
+    "TRN-026",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-006",
+    "TEX-009",
+    "LOK-027",
+    "TXT-010",
+    "TXT-024",
+    "SFX-006",
+    "SFX-026",
+    "SFX-020"
+   ],
+   "props": {
+    "srcId": "SRC-006",
+    "file": "public/assets/sources/young1802_p21.jpg",
+    "imgSize": [
+     1815,
+     2363
+    ],
+    "mode": "spotlight",
+    "cols": [
+     0,
+     1815
+    ],
+    "width": 1300,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 820
+     }
+    ],
+    "spot": {
+     "box": [
+      280,
+      748,
+      1070,
+      112
+     ],
+     "atSec": 2.28
+    },
+    "highlights": [
+     {
+      "box": [
+       1225,
+       757,
+       100,
+       50
+      ],
+      "atSec": 3.68
+     },
+     {
+      "box": [
+       285,
+       814,
+       620,
+       50
+      ],
+      "atSec": 3.98
+     }
+    ],
+    "source": "YOUNG · 1802 · P. 21",
+    "sourceAt": "low-right"
+   },
+   "beatTimes": [
+    [
+     "E02-A2-69",
+     172.59,
+     175.97
+    ],
+    [
+     "E02-A2-70",
+     175.97,
+     178.46
+    ],
+    [
+     "E02-A2-71",
+     178.46,
+     181.39
+    ]
+   ],
+   "transitionIn": "tear",
+   "ground": {
+    "kind": "paper",
+    "tone": "light",
+    "stock": "kraft"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "/1802",
+      "atSec": 0.1,
+      "x": 330,
+      "y": 120,
+      "size": 30,
+      "look": "letterpress"
+     },
+     {
+      "text": "ILLUSTRATION",
+      "atSec": 5.08,
+      "x": 414,
+      "y": 620,
+      "size": 18,
+      "align": "center",
+      "untilSec": 8.1,
+      "look": "letterpress"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "path",
+      "at": [
+       0,
+       0
+      ],
+      "atSec": 4.98,
+      "pen": true,
+      "d": "M 414 560 m -12 0 a 12 12 0 1 0 24 0 a 12 12 0 1 0 -24 0 M 366 504 l 22 26 M 414 484 l 0 34 M 462 504 l -22 26",
+      "width": 4,
+      "offSec": 8.45
+     }
+    ],
+    "chips": [
+     {
+      "size": 64,
+      "look": "letterpress",
+      "chips": [
+       {
+        "text": "Young made it famous",
+        "atSec": 7.76,
+        "x": 640,
+        "y": 760,
+        "accent": true
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "Z_key",
+   "beats": [
+    "E02-A2-72",
+    "E02-A2-73"
+   ],
+   "start": 181.39,
+   "end": 186.67,
+   "component": "WhatWeKnow",
+   "assets": [
+    "TRN-006",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-054",
+    "SRC-067",
+    "LOK-037",
+    "LOK-027",
+    "SFX-026"
+   ],
+   "props": {
+    "title": "WHAT YOU NEED",
+    "side": "left",
+    "startSec": -0.6,
+    "newPerReturn": 2,
+    "beside": {
+     "srcId": "SRC-067",
+     "file": "public/assets/sources/henry1854_p202.jpg",
+     "imgSize": [
+      1600,
+      2804
+     ],
+     "focus": [
+      0.5,
+      0.56
+     ],
+     "label": "RANSOME'S ACCOUNT · HENRY 1854 · P. 202"
+    },
+    "lines": [
+     {
+      "text": "Young's idea",
+      "atSec": 0.84
+     },
+     {
+      "text": "to read Dalton's fragments",
+      "atSec": 3.4
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A2-72",
+     181.39,
+     184.51
+    ],
+    [
+     "E02-A2-73",
+     184.51,
+     186.67
+    ]
+   ],
+   "transitionIn": "push",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": "theme",
+    "light": {
+     "at": [
+      960,
+      480
+     ],
+     "size": 1000,
+     "strength": 0.13
+    }
+   },
+   "focus": [
+    800,
+    470
+   ]
+  },
+  {
+   "id": "ZA_irony",
+   "beats": [
+    "E02-A2-74",
+    "E02-A2-75",
+    "E02-A2-76"
+   ],
+   "start": 186.67,
+   "end": 194.95,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-015",
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "LOK-028",
+    "SRC-100",
+    "TXT-020",
+    "TXT-010",
+    "SFX-026",
+    "SFX-005",
+    "SFX-020"
+   ],
+   "props": {
+    "place": {
+     "x": 140,
+     "y": 330,
+     "w": 1000,
+     "size": 72,
+     "gap": 40
+    },
+    "lines": [
+     {
+      "text": "Young: no “red” fibres",
+      "atSec": 0.43,
+      "strike": {
+       "atSec": 0.48,
+       "sec": 0.3,
+       "greyTo": "#BBA999"
+      }
+     },
+     {
+      "text": "his idea unlocks them",
+      "atSec": 2.98
+     },
+     {
+      "text": "THE MAN THOSE FRAGMENTS WOULD PROVE WRONG",
+      "atSec": 6.5600000000000005,
+      "style": "mono"
+     }
+    ],
+    "backdrop": {
+     "srcId": "SRC-100",
+     "imgSize": [
+      1600,
+      2214
+     ],
+     "crop": [
+      0,
+      60,
+      1600,
+      2048
+     ],
+     "layout": "card-right"
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A2-74",
+     186.67,
+     189.65
+    ],
+    [
+     "E02-A2-75",
+     189.65,
+     192.75
+    ],
+    [
+     "E02-A2-76",
+     192.75,
+     194.95
+    ]
+   ],
+   "transitionIn": "match",
+   "focus": [
+    560,
+    640
+   ],
+   "ground": {
+    "kind": "blur",
+    "srcId": "SRC-100",
+    "file": "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg",
+    "size": [
+     1600,
+     2214
+    ],
+    "focus": [
+     0.45,
+     0.3
+    ],
+    "blurPx": 26,
+    "brightness": 0.42
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "THOMAS YOUNG · 1840",
+      "atSec": 0.53,
+      "x": 1450,
+      "y": 950,
+      "size": 24,
+      "align": "center",
+      "look": "letterpress"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "arrow",
+      "at": [
+       940,
+       400
+      ],
+      "atSec": 6.86,
+      "pen": true,
+      "to": [
+       1120,
+       470
+      ],
+      "offSec": 8.16
+     }
+    ]
+   },
+   "hitSec": 7.85
+  },
+  {
+   "id": "ZB_screen",
+   "beats": [
+    "E02-A2-77"
+   ],
+   "start": 194.95,
+   "end": 197.95,
+   "component": "FootagePlate",
+   "assets": [
+    "TRN-027",
+    "LOK-010",
+    "MOT-013",
+    "VIS-016",
+    "SRC-087",
+    "LOK-037",
+    "TXT-010",
+    "TXT-024"
+   ],
+   "props": {
+    "srcId": "SRC-087",
+    "file": "public/assets/sources/screen_subpixels_maltsev_unsplash.jpg",
+    "kind": "image",
+    "size": [
+     2560,
+     2560
+    ],
+    "crop": [
+     0,
+     560,
+     2560,
+     1440
+    ],
+    "push": 0.02,
+    "warmth": [
+     0,
+     0
+    ],
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A2-77",
+     194.95,
+     197.95
+    ]
+   ],
+   "transitionIn": "rgb",
+   "themeId": "LOK-037",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "TODAY · A SCREEN, CLOSE UP",
+      "atSec": 0.35,
+      "x": 1800,
+      "y": 84,
+      "align": "right",
+      "size": 22
+     }
+    ],
+    "chips": [
+     {
+      "size": 64,
+      "look": "modern",
+      "chips": [
+       {
+        "text": "Young's idea",
+        "atSec": 1.68,
+        "x": 140,
+        "y": 860
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

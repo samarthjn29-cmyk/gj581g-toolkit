@@ -29,12 +29,74 @@ import { EngravingPlate, type EngravingScene, type EngravingPlateProps } from ".
 // `falloff` (its edge colour; default warm dark on a light theme - the old dimMask edge was cream on Rose Clay) and
 // `grain` (static card grain, 0-0.08); the collage takes `dim` and `tex`.
 export type GroundTex = { file: string; strength?: number; blend?: "multiply" | "overlay" | "soft-light" } | "theme";
+// grid (PolyMatter data ground) and pattern (art study option J, a faint period diaper) (Sam, 3 Dec 2026, TOOLBOX 7b: no
+// plain colour grounds; a flat field only for pure data, and then with a fine grid or pattern)
+export type GroundGrid = { step?: number; opacity?: number; major?: number };
+export type GroundPattern = { kind: "diaper" | "chromosome"; opacity?: number; scale?: number };
+const GridLayer: React.FC<{ g: GroundGrid; color: string; uid: string }> = ({ g, color, uid }) => {
+  const step = g.step ?? 40;
+  const op = g.opacity ?? 0.08;
+  if (op < 0 || op > 0.16) throw new Error(`Ground grid opacity ${op} is outside 0-0.16.`);
+  const M = step * (g.major ?? 5);
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0 }}>
+      <defs>
+        <pattern id={`gmin${uid}`} width={step} height={step} patternUnits="userSpaceOnUse">
+          <path d={`M ${step} 0 L 0 0 0 ${step}`} fill="none" stroke={color} strokeWidth={1} />
+        </pattern>
+        <pattern id={`gmaj${uid}`} width={M} height={M} patternUnits="userSpaceOnUse">
+          <path d={`M ${M} 0 L 0 0 0 ${M}`} fill="none" stroke={color} strokeWidth={1.6} />
+        </pattern>
+      </defs>
+      <rect width={1920} height={1080} fill={`url(#gmin${uid})`} opacity={op} />
+      <rect width={1920} height={1080} fill={`url(#gmaj${uid})`} opacity={op * 1.6} />
+    </svg>
+  );
+};
+const PatternLayer: React.FC<{ p: GroundPattern; color: string; uid: string }> = ({ p, color, uid }) => {
+  const op = p.opacity ?? 0.08;
+  if (op < 0 || op > 0.14) throw new Error(`Ground pattern opacity ${op} is outside 0-0.14.`);
+  const k = p.scale ?? 1;
+  if (p.kind === "chromosome") {
+    // a faint field of paired chromatid bars with banding, like a karyotype plate (no claim: decoration under data labels)
+    const T = 150 * k;
+    return (
+      <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, opacity: op }}>
+        <defs>
+          <pattern id={`pch${uid}`} width={T} height={T * 1.3} patternUnits="userSpaceOnUse">
+            {[0, 1].map((j) => (
+              <g key={j} transform={`translate(${T * 0.3 + j * 22 * k} ${T * 0.15})`}>
+                <rect x={0} y={0} width={16 * k} height={T * 0.95} rx={8 * k} fill="none" stroke={color} strokeWidth={2} />
+                {[0.16, 0.3, 0.38, 0.55, 0.7, 0.82].map((f) => <line key={f} x1={2} y1={T * 0.95 * f} x2={14 * k} y2={T * 0.95 * f} stroke={color} strokeWidth={f === 0.38 ? 5 : 2.5} />)}
+              </g>
+            ))}
+          </pattern>
+        </defs>
+        <rect width={1920} height={1080} fill={`url(#pch${uid})`} />
+      </svg>
+    );
+  }
+  // diaper: a Victorian lattice of fine diagonals with a small quatrefoil at each crossing
+  const T = 72 * k;
+  return (
+    <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, opacity: op }}>
+      <defs>
+        <pattern id={`pdi${uid}`} width={T} height={T} patternUnits="userSpaceOnUse">
+          <path d={`M 0 0 L ${T} ${T} M ${T} 0 L 0 ${T}`} fill="none" stroke={color} strokeWidth={1.2} />
+          {[[T / 2, T / 2 - 7 * k], [T / 2, T / 2 + 7 * k], [T / 2 - 7 * k, T / 2], [T / 2 + 7 * k, T / 2]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={5 * k} fill="none" stroke={color} strokeWidth={1.4} />)}
+          {[[0, 0], [T, 0], [0, T], [T, T]].map(([x, y], i) => <circle key={`d${i}`} cx={x} cy={y} r={2.2 * k} fill={color} />)}
+        </pattern>
+      </defs>
+      <rect width={1920} height={1080} fill={`url(#pdi${uid})`} />
+    </svg>
+  );
+};
 export type GroundLight = { at: readonly [number, number]; size?: number; strength?: number };
 export type GroundSpec =
-  | { kind: "paper"; seed?: number; tone?: "light" | "dark"; stock?: PaperStock; tex?: GroundTex; source?: GroundSource; light?: GroundLight; falloff?: string; grain?: number } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
+  | { kind: "paper"; seed?: number; tone?: "light" | "dark"; stock?: PaperStock; tex?: GroundTex; source?: GroundSource; light?: GroundLight; falloff?: string; grain?: number; grid?: GroundGrid; pattern?: GroundPattern } // dark: a warm dark desk under a light pool (things lie on it); tex: a TEX-009 Texturelabs paper inside the desk (multiply, 0.1-0.3), never over the shot's ink (DIRECTOR rules 20-26; WCL-E01 act 1 v2)
   | { kind: "map"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; zoom?: number }
   | { kind: "blur"; srcId: string; file?: string; size: readonly [number, number]; focus?: readonly [number, number]; blurPx?: number; brightness?: number; zoom?: number; wash?: number } // blurPx/brightness/zoom: default 38 / 0.42 / 1.18; wash 0-1: a light page ground (the theme canvas laid over the blurred page, a soft warm vignette instead of the dark one; act 4 v2 Gate 3, 29 Nov 2026)
-  | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number; dim?: number; tex?: GroundTex }
+  | { kind: "collage"; items: { srcId: string; file?: string; size: readonly [number, number] }[]; seed?: number; dim?: number; tex?: GroundTex; bold?: boolean; clear?: { at: readonly [number, number]; w: number; h: number } } // bold (WCL-E02 act 2 Gate 2, Sam 3 Dec 2026: "bolder collage", E/Q were washed to pale pink): on a light theme the pieces keep their contrast and colour (light blur, full opacity, a warm multiply) instead of the 0.5 wash; clear: a soft canvas pool where the words sit, so the collage stays behind them
   | { kind: "inset"; act: number }
   | { kind: "art"; art: "screenprint"; scene: ScreenprintScene; seed?: number; soften?: number; veil?: "left" | "none"; bloomX?: number; bloomY?: number; bloomSize?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
   | { kind: "art"; art: "abstract"; layout: AbstractLayout; seed?: number; soften?: number; builtSec?: number; fromSec?: number; endSec?: number; under?: GroundSpec }
@@ -137,6 +199,8 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
             <AbsoluteFill style={{ background: warm, opacity: 0.1 }} />
             {spec.tex ? <TexLayer tex={spec.tex} z={z} who="Ground paper" /> : null}
             {spec.source ? <PaleSource s={spec.source} range={[0.06, 0.2]} blend={spec.stock === "desk" ? "soft-light" : light ? "multiply" : "soft-light"} z={z} who="Ground paper" /> : null}
+            {spec.pattern ? <PatternLayer p={spec.pattern} color={spec.stock === "kraft" || spec.stock === "desk" ? "#2A1F14" : t.colors.ink} uid={uid} /> : null}
+            {spec.grid ? <GridLayer g={spec.grid} color={spec.stock === "kraft" ? "#2A1F14" : t.colors.ink} uid={uid} /> : null}
             <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, transform: `scale(${z})` }}>
               <defs>
                 <filter id={`dfib${uid}`}>
@@ -168,6 +232,10 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, objectFit: "cover", transform: `scale(${z * 1.04})`, transformOrigin: "50% 50%", mixBlendMode: "multiply", opacity: tex.strength ?? 0.2, filter: "grayscale(0.6) sepia(0.25)" }}
             />
           ) : null}
+          {spec.source ? <PaleSource s={spec.source} range={[0.06, 0.24]} blend="multiply" z={z} who="Ground paper" /> : null}
+          {spec.pattern ? <PatternLayer p={spec.pattern} color={t.colors.ink} uid={uid} /> : null}
+          {spec.grid ? <GridLayer g={spec.grid} color={t.colors.ink} uid={uid} /> : null}
+          {spec.light ? <LightPool at={spec.light.at} size={spec.light.size} strength={spec.light.strength} who="Ground paper" /> : null}
           <svg width={1920} height={1080} style={{ position: "absolute", left: 0, top: 0, transform: `scale(${z})`, transformOrigin: "50% 50%" }}>
             <defs>
               <filter id={`fib${uid}`}>
@@ -240,7 +308,7 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
       return (
         <AbsoluteFill style={{ background: t.colors.canvas, overflow: "hidden" }}>
           {spec.tex ? <TexLayer tex={spec.tex} z={1 + 0.03 * p} who="CollageGround" /> : null}
-          <AbsoluteFill style={{ transform: `scale(${1.06 + 0.03 * p})`, filter: isLightTheme(t) ? "blur(7px) brightness(0.95) saturate(0.5)" : `blur(5px) brightness(${dim}) saturate(0.6)`, opacity: isLightTheme(t) ? 0.5 : 1 }}>
+          <AbsoluteFill style={{ transform: `scale(${1.06 + 0.03 * p})`, filter: spec.bold ? (isLightTheme(t) ? "blur(2.5px) brightness(0.9) contrast(1.12) saturate(1.05)" : `blur(2.5px) brightness(${Math.min(0.8, dim + 0.2)}) contrast(1.1) saturate(0.95)`) : isLightTheme(t) ? "blur(7px) brightness(0.95) saturate(0.5)" : `blur(5px) brightness(${dim}) saturate(0.6)`, opacity: isLightTheme(t) && !spec.bold ? 0.5 : 1 }}>
             {spec.items.map((it, i) => {
               const h = 520 + random(`cg${seed}-${i}-h`) * 160;
               const w = (h * it.size[0]) / it.size[1];
@@ -248,12 +316,14 @@ export const Ground: React.FC<{ spec: GroundSpec }> = ({ spec }) => {
               const rot = (random(`cg${seed}-${i}-r`) - 0.5) * 18;
               return (
                 <div key={i} style={{ position: "absolute", left: x - w / 2, top: y - h / 3, width: w, height: h, transform: `rotate(${rot}deg)`, padding: 12, background: t.colors.panel, boxShadow: "0 30px 60px rgba(0,0,0,0.6)" }}>
-                  <Img src={srcs[i]} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(0.5) sepia(0.15)" }} />
+                  <Img src={srcs[i]} style={{ width: "100%", height: "100%", objectFit: "cover", filter: spec.bold ? "grayscale(0.15) sepia(0.3)" : "grayscale(0.5) sepia(0.15)" }} />
                 </div>
               );
             })}
           </AbsoluteFill>
-          <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, ${t.colors.dimMask} 100%)` }} />
+          {spec.bold ? <AbsoluteFill style={{ background: t.colors.kraft ?? t.colors.secondary, mixBlendMode: "multiply", opacity: 0.22 }} /> : null}
+          {spec.clear ? <div style={{ position: "absolute", left: spec.clear.at[0] - spec.clear.w / 2, top: spec.clear.at[1] - spec.clear.h / 2, width: spec.clear.w, height: spec.clear.h, borderRadius: "50%", background: `radial-gradient(ellipse at 50% 50%, ${t.colors.canvas} 0%, ${t.colors.canvas} 45%, rgba(0,0,0,0) 72%)`, opacity: 0.92 }} /> : null}
+          <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 35%, ${spec.bold && isLightTheme(t) ? "rgba(74,46,42,0.45)" : t.colors.dimMask} 100%)` }} />
         </AbsoluteFill>
       );
     }

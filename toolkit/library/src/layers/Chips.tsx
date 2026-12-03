@@ -15,12 +15,28 @@ import { sec, SLOW_OUT } from "../motion";
 // highlight. TXT-025: a verbatim quote as spoken, word by word, with its source on a mono chip; max 3 an act.
 type XY = readonly [number, number];
 export type KeywordChip = { text: string; atSec: number; x: number; y: number; accent?: boolean; color?: string; strikeSec?: number; dimSec?: number; dimTo?: number }; // color: a story colour for a chip that names it, in place of the accent (STYLE_GUIDE harmony 5, 26 Nov 2026), cream text; dimSec: the chip goes quiet (to dimTo, default 0.35) when the story turns away from it (act 4)
-export type KeywordPanel = { chips: KeywordChip[]; arrows?: { atSec: number; from: XY; to: XY }[]; untilSec?: number; size?: number; inkStrike?: boolean; exitSec?: number }; // exitSec: un-wipe length (default 0.5 s; 0.25 in act 4 v2, Designer S7: no word fragments left on screen) // inkStrike: strikes in ink, the accent kept for the replacement chip (Designer, 25 Nov 2026)
+// look (WCL-E02 act 2, Sam 3 Dec 2026: "Give act 2 its own label and chip style"): "letterpress" for the 1855-1875 story
+// (small caps pressed on aged paper, a double rule, set straight), "modern" for 1986 and today (a clean flat white chip,
+// the mono face, an accent bar); unset = act 1's tilted paper chips.
+export type ChipLook = "letterpress" | "modern";
+export const LETTERPRESS = { paper: "#EBDFC4", accentPaper: "#EDB64A", ink: "#2A1F14", rule: "rgba(42,31,20,0.5)" };
+export const MODERN = { paper: "#F7F6F2", ink: "#16211B" };
+export const lookStyle = (look: ChipLook | undefined, accent: boolean, size: number, mono: string, accentColor: string): React.CSSProperties => {
+  if (look === "letterpress") {
+    const bg = accent ? LETTERPRESS.accentPaper : LETTERPRESS.paper;
+    return { background: `radial-gradient(ellipse at 30% 30%, ${bg} 0%, ${bg} 60%, rgba(150,120,80,0.18) 140%), ${bg}`, color: LETTERPRESS.ink, fontVariant: "small-caps", letterSpacing: "0.03em", borderRadius: 2, textShadow: "0 0 0.8px rgba(42,31,20,0.55)", boxShadow: `inset 0 0 0 ${Math.max(3, Math.round(size * 0.06))}px ${bg}, inset 0 0 0 ${Math.max(4, Math.round(size * 0.06)) + 1}px ${LETTERPRESS.rule}, 0 5px 12px rgba(0,0,0,0.25)` };
+  }
+  if (look === "modern")
+    return { background: accent ? accentColor : MODERN.paper, color: MODERN.ink, fontFamily: mono, fontWeight: 500, fontSize: Math.round(size * 0.86), letterSpacing: 0, borderRadius: 0, borderLeft: accent ? undefined : `${Math.max(5, Math.round(size * 0.08))}px solid ${accentColor}`, boxShadow: "0 8px 20px rgba(0,0,0,0.22)" };
+  return {};
+};
+export type KeywordPanel = { look?: ChipLook; chips: KeywordChip[]; arrows?: { atSec: number; from: XY; to: XY }[]; untilSec?: number; size?: number; inkStrike?: boolean; exitSec?: number }; // exitSec: un-wipe length (default 0.5 s; 0.25 in act 4 v2, Designer S7: no word fragments left on screen) // inkStrike: strikes in ink, the accent kept for the replacement chip (Designer, 25 Nov 2026)
 export type QuotePanel = {
   lines: { x: number; y: number; words: { text: string; atSec: number }[] }[];
   source?: { text: string; atSec: number; x: number; y: number; untilSec?: number };
   untilSec?: number;
   size?: number;
+  look?: ChipLook;
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -49,7 +65,8 @@ const PanelClip: React.FC<{ out: number; x0: number; x1: number; children: React
     <div style={{ position: "absolute", inset: 0, clipPath: out < 1 ? `inset(-40px -40px -40px ${(x0 + (x1 - x0) * (1 - out)).toFixed(1)}px)` : undefined, opacity: Math.min(1, out * 2.5) }}>{children}</div>
   );
 
-const Chip: React.FC<{ text: string; atSec: number; accent?: boolean; color?: string; size: number; tilt: number; strikeSec?: number; dimSec?: number; dimTo?: number; out: number; style?: React.CSSProperties; inkStrike?: boolean }> = ({ text, atSec, accent, color, size, tilt, strikeSec, dimSec, dimTo, out, style, inkStrike }) => {
+const Chip: React.FC<{ text: string; atSec: number; accent?: boolean; color?: string; size: number; tilt: number; strikeSec?: number; dimSec?: number; dimTo?: number; out: number; style?: React.CSSProperties; inkStrike?: boolean; look?: ChipLook }> = ({ text, atSec, accent, color, size, tilt: tilt0, strikeSec, dimSec, dimTo, out, style, inkStrike, look }) => {
+  const tilt = look ? 0 : tilt0;
   const L = useChipLook();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -73,6 +90,7 @@ const Chip: React.FC<{ text: string; atSec: number; accent?: boolean; color?: st
         transform: `translateY(${((1 - p) * 12).toFixed(1)}px) rotate(${tilt}deg)`,
         opacity: Math.min(1, p * 1.8) * (dimSec === undefined ? 1 : interpolate(frame, [sec(dimSec, fps), sec(dimSec + 0.6, fps)], [1, dimTo ?? 0.35], clamp)),
         boxShadow: "0 6px 16px rgba(0,0,0,0.28)",
+        ...(color ? {} : lookStyle(look, !!accent, size, L.mono, L.accent)),
         ...style,
       }}
     >
@@ -112,7 +130,7 @@ export const KeywordChips: React.FC<{ panel: KeywordPanel }> = ({ panel }) => {
       })}
       {panel.chips.map((c, i) => (
         <div key={i} style={{ position: "absolute", left: c.x, top: c.y }}>
-          <Chip text={c.text} atSec={c.atSec} accent={c.accent} color={c.color} size={size} tilt={i % 2 ? 1.5 : -1.5} strikeSec={c.strikeSec} dimSec={c.dimSec} dimTo={c.dimTo} out={out} inkStrike={panel.inkStrike} />
+          <Chip text={c.text} atSec={c.atSec} accent={c.accent} color={c.color} size={size} tilt={i % 2 ? 1.5 : -1.5} strikeSec={c.strikeSec} dimSec={c.dimSec} dimTo={c.dimTo} out={out} inkStrike={panel.inkStrike} look={panel.look} />
         </div>
       ))}
     </PanelClip>
@@ -137,16 +155,24 @@ export const QuoteChips: React.FC<{ panel: QuotePanel }> = ({ panel }) => {
       {panel.lines.map((ln, li) => (
         <div key={li} style={{ position: "absolute", left: ln.x, top: ln.y, display: "flex", gap: 8, alignItems: "baseline" }}>
           {ln.words.map((w, wi) => (
-            <Chip key={wi} text={w.text} atSec={w.atSec} size={size} tilt={(k++ % 2 ? 1 : -1) * 1.0} out={out} />
+            <Chip key={wi} text={w.text} atSec={w.atSec} size={size} tilt={(k++ % 2 ? 1 : -1) * 1.0} out={out} look={panel.look} />
           ))}
         </div>
       ))}
       </PanelClip>
       {src && sIn > 0 && sOut > 0 ? (
-        <div style={{ position: "absolute", left: src.x, top: src.y, fontFamily: L.mono, fontSize: 20, letterSpacing: 2, color: L.t.colors.ink, background: L.t.colors.chip, padding: "6px 12px", borderRadius: 3, opacity: sIn * Math.min(1, sOut * 2.5), transform: `translateY(${((1 - sIn) * 10).toFixed(1)}px)`, clipPath: sOut < 1 ? `inset(-4px -4px -4px ${((1 - sOut) * 100).toFixed(1)}%)` : undefined, whiteSpace: "nowrap" }}>
+        <div style={{ position: "absolute", left: src.x, top: src.y, fontFamily: L.mono, fontSize: 20, letterSpacing: 2, color: L.t.colors.ink, background: L.t.colors.chip, padding: "6px 12px", borderRadius: 3, ...tagLook(panel.look, L.t.fonts.serif), opacity: sIn * Math.min(1, sOut * 2.5), transform: `translateY(${((1 - sIn) * 10).toFixed(1)}px)`, clipPath: sOut < 1 ? `inset(-4px -4px -4px ${((1 - sOut) * 100).toFixed(1)}%)` : undefined, whiteSpace: "nowrap" }}>
           {src.text}
         </div>
       ) : null}
     </>
   );
 };
+
+/** the mono tag (TXT-010 labels, quote sources) in an act's own look: letterpress small caps on aged paper, or a clean modern chip */
+export const tagLook = (look: ChipLook | undefined, serif: string): React.CSSProperties =>
+  look === "letterpress"
+    ? { fontFamily: serif, fontStyle: "normal", fontWeight: 600, textTransform: "lowercase", fontVariant: "small-caps", letterSpacing: 1.5, color: LETTERPRESS.ink, background: LETTERPRESS.paper, borderRadius: 2, boxShadow: `inset 0 0 0 3px ${LETTERPRESS.paper}, inset 0 0 0 4px ${LETTERPRESS.rule}` }
+    : look === "modern"
+      ? { color: MODERN.ink, background: MODERN.paper, borderRadius: 0 }
+      : {};

@@ -29,7 +29,7 @@ export type KineticLineProps = {
   ink?: boolean; // TXT-016 InkPress on the serif lines (period headline cards)
   backdrop?: { srcId: string; imgSize: readonly [number, number]; crop?: Rect; layout: "full" | "card-right"; dim?: number };
   align?: "centre" | "left";
-  place?: { x: number; y: number; w: number; size?: number }; // a block at a set place (WCL-E02 act 1 U1: the question beside the art, not over it)
+  place?: { x: number; y: number; w: number; size?: number; gap?: number }; // gap: px between serif lines (WCL-E02 act 2 ZA) // a block at a set place (WCL-E02 act 1 U1: the question beside the art, not over it)
   tag?: DatelineTagProps;
   notebook?: NotebookSpec; // TEX-005 hatched notebook on the right (illustrative), lines on the left
   startSec?: number;
@@ -93,7 +93,7 @@ export const KineticLine: React.FC<KineticLineProps> = ({ lines, backdrop, align
       {notebook ? <HatchNotebook spec={notebook} /> : null}
       {ink ? <InkPressFilter id="klinkpress" /> : null}
       <div style={boxStyle}>
-        {lines.map((l) => {
+        {lines.map((l, li) => {
           // A typed line appears letter by letter, so it skips the rise (it would double the entrance).
           const p = l.type ? (frame >= Math.round(l.atSec * fps) ? 1 : 0) : reveal(frame, fps, l.atSec, t.motion.enterSec);
           const out = l.untilSec !== undefined ? exit(frame, fps, l.untilSec, t.motion.enterSec) : 1;
@@ -108,7 +108,7 @@ export const KineticLine: React.FC<KineticLineProps> = ({ lines, backdrop, align
                 fontSize: mono ? 32 : place?.size ?? 96,
                 lineHeight: mono ? 1.4 : 1.05,
                 color: backdrop ? (mono ? "#D8CFC2" : "#FFF8EC") : mono ? t.colors.secondary : t.colors.ink,
-                marginTop: mono ? 30 : 0,
+                marginTop: mono ? 30 : li > 0 ? place?.gap ?? 0 : 0,
                 textShadow: backdrop?.layout === "full" ? "0 4px 30px rgba(0,0,0,0.6)" : undefined,
                 filter: ink && !mono ? "url(#klinkpress)" : undefined,
                 ...rise(p * out, mono ? 12 : 26),

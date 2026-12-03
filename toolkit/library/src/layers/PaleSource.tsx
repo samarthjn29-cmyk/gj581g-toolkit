@@ -15,6 +15,8 @@ export type GroundSource = {
   opacity?: number;
   inSec?: number; // fades in over 0.6 s from here (shot seconds)
   outSec?: number; // fades out over 0.6 s from here
+  blurPx?: number; // WCL-E02 act 2 (Sam 3 Dec 2026, no plain grounds): the page or photo softened behind the words (0-24 px)
+  blend?: "multiply" | "soft-light" | "screen" | "overlay"; // in place of the ground's default blend (screen: a dark page lifted out of a dark desk)
 };
 
 const coverBox = (size: readonly [number, number], scale: number, focus: readonly [number, number] = [0.5, 0.5]) => {
@@ -35,8 +37,9 @@ export const PaleSource: React.FC<{ s: GroundSource; range: readonly [number, nu
   const fout = s.outSec !== undefined ? interpolate(t, [s.outSec, s.outSec + 0.6], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
   const c = s.crop ?? [0, 0, s.size[0], s.size[1]];
   const box = coverBox([c[2], c[3]], s.zoom ?? 1.15, s.focus);
+  if (s.blurPx !== undefined && (s.blurPx < 0 || s.blurPx > 24)) throw new Error(`${who}: source blur ${s.blurPx} is outside 0-24 px.`);
   return (
-    <AbsoluteFill style={{ overflow: "hidden", mixBlendMode: blend, opacity: op * fin * fout, transform: `scale(${z})`, transformOrigin: "50% 50%" }}>
+    <AbsoluteFill style={{ overflow: "hidden", mixBlendMode: s.blend ?? blend, filter: s.blurPx ? `blur(${s.blurPx}px)` : undefined, opacity: op * fin * fout, transform: `scale(${z})`, transformOrigin: "50% 50%" }}>
       <div style={{ position: "absolute", left: box.left, top: box.top, width: box.width, height: box.height, overflow: "hidden" }}>
         <Img src={src} style={{ position: "absolute", left: -c[0] * box.s, top: -c[1] * box.s, width: s.size[0] * box.s, height: s.size[1] * box.s, maxWidth: "none", filter: "grayscale(0.7) sepia(0.2) contrast(0.9)" }} />
       </div>

@@ -43,3 +43,14 @@ the theme file (`src/themes/warmGraphite.ts` for LOK-009) and the earlier acts' 
 - Facts, licences and meaning are not the Designer's call (fact-check, register, Director).
 - It may propose a different picture treatment (e.g. a halftone cutting instead of a drawing), never a new picture
   that is not registered: new pictures go through the register first.
+
+## Six-channel alignment check (Sam, 3 Dec 2026: "We should check for this every time we create the look sheet")
+Every look sheet, at every gate and every revision, gets this check before Sam sees it. Compare each frame with how Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown would build it (studies in project styles/). Judge at look-sheet size. Write the result as a table in the act's qa folder (`six_channel_check.md`: shot, PASS / FIX, which item, the fix) and fix every FIX before the sheet goes to Sam; the Gate 2 card reports the counts.
+1. Ground built from the shot's own material; no plain colour (data only, with a grid or pattern).
+2. Frame filled: the subject at least ~60% of the height; no small items floating on empty space.
+3. Real source first; anything drawn is needed, tagged, and the act's drawn share is about 15% or less.
+4. No repeats: a picture in at most 2 shots of the act, no layout more than 3 times or twice in a row (the repeat check); returns show a new detail crop.
+5. Each era in its own look; TODAY footage clean; the act's own label style.
+6. One clear focal point and one strong label; text crisp, never textured; no on-screen credits.
+7. Marks on their subject and leaving before the cut.
+8. Would one of the six channels plausibly cut this frame? If not, say which channel's device would fix it.

@@ -24,6 +24,7 @@ type Item = {
   focus?: readonly [number, number];
   icon?: ChainIcon;
   text?: string; // a short line on a paper slip
+  card?: { kicker: string; title: string; detail?: string }; // WCL-E02 act 2 Gate 2 (Sam, 3 Dec 2026): a designed record card (CleanUICard's look: mono kicker, serif title, an accent bar and detail) in place of a plain slip, for a thing with no licensed picture
   label?: string; // the name tag (accent chip)
   w?: number;
   h?: number;
@@ -121,6 +122,17 @@ export const TimelineRail: React.FC<TimelineRailProps> = ({
                 <svg width={w} height={h} viewBox={`${-w / 2} ${-h / 2} ${w} ${h}`}>
                   <Icon k={it.icon} c={t.colors.ink} s={Math.min(w, h) * 0.8} />
                 </svg>
+              ) : it.card ? (
+                <div style={{ width: w, height: h, boxSizing: "border-box", background: t.colors.panel, borderRadius: 12, border: `1px solid ${t.colors.hairline}`, boxShadow: "0 24px 50px rgba(0,0,0,0.35)", padding: "26px 30px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                  <div style={{ fontFamily: t.fonts.mono, fontSize: 20, letterSpacing: 2.5, color: t.colors.secondary }}>{it.card.kicker}</div>
+                  <div style={{ fontFamily: t.fonts.headline, fontWeight: t.fonts.headlineWeight, fontSize: Math.min(54, Math.round(w / 7.5)), lineHeight: 1.05, color: t.colors.ink, margin: "12px 0 18px" }}>{it.card.title}</div>
+                  {it.card.detail ? (
+                    <div style={{ borderTop: `1px solid ${t.colors.hairline}`, paddingTop: 16, display: "flex", alignItems: "center", gap: 14 }}>
+                      <div style={{ width: 6, height: 30, borderRadius: 3, background: t.colors.accent }} />
+                      <div style={{ fontFamily: t.fonts.mono, fontSize: 22, letterSpacing: 2, color: t.colors.ink }}>{it.card.detail}</div>
+                    </div>
+                  ) : null}
+                </div>
               ) : (
                 <div style={{ width: w, height: h, background: t.colors.panel, boxShadow: "0 10px 26px rgba(0,0,0,0.22)", display: "flex", alignItems: "center", justifyContent: "center", padding: 18, boxSizing: "border-box", fontFamily: t.fonts.serif, fontSize: 30, lineHeight: 1.2, color: t.colors.ink, textAlign: "center" }}>{it.text}</div>
               )}

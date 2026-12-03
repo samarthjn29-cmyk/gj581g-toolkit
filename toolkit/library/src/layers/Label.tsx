@@ -2,6 +2,7 @@ import React from "react";
 import { interpolate, interpolateColors, useCurrentFrame, useVideoConfig } from "remotion";
 import { useTheme } from "../themes";
 import { exit, lock, rise, sec, SLOW_OUT } from "../motion";
+import { tagLook, type ChipLook } from "./Chips";
 
 // A small mono label (TXT-010 style) that locks on its word, and may later move and shrink to a corner.
 // Used inside components (it is not a beat visual of its own). Positions are frame pixels.
@@ -30,6 +31,7 @@ export type LabelSpec = {
   ink?: string;
   face?: "mono" | "serif";
   rule?: boolean;
+  look?: ChipLook; // the act's own tag look (WCL-E02 act 2): chip labels only, never plain ones
 };
 
 export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
@@ -97,6 +99,7 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
         padding: spec.plain ? (spec.rule ? "2px 0 2px 16px" : 0) : "8px 14px",
         borderRadius: 4,
         whiteSpace: "nowrap",
+        ...(spec.plain || spec.settle || spec.accent ? {} : tagLook(spec.look, t.fonts.serif)),
       }}
     >
       {spec.text}

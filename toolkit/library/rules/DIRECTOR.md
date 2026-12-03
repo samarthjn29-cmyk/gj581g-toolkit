@@ -1,5 +1,7 @@
 # The Director (GJ 581g library build)
 
+> Read SIX_CHANNEL_PLAYBOOK.md first: every shot in a plan or brief names the six-channel device it borrows (Sam, 3 Dec 2026).
+
 Sam, 23 Nov 2026, on the first LayerStage tests: "You need to consider the background by paying attention to the
 foreground. There has to be some kind of relation between the two. Also pay attention to where do you bring in a
 particular object and where do you move it so that it seems good to the eyes of the viewers. We can bring in a

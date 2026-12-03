@@ -38,8 +38,12 @@ export type EntryObject = {
   shadow?: boolean;
   edge?: number; // a print's paper border (px, laid paper), for a whole photo set down as a framed print (WCL-E02 act 1 v4 R1: the registered cut-out is broken)
   shape?: "flat" | "solid"; // flat things (a page, spectacles lying open) cast a drop shadow; solid things (a pot, a jar) a contact shadow
+  exit?: { atSec: number; to: "left" | "right" | "top" | "bottom"; sec?: number }; // WCL-E02 act 2 A (3 Dec 2026): slid off an edge (the reverse of a slide entry, 0.6-1.2 s)
+  move?: { atSec: number; at: XY; w: number; rot?: number; sec?: number }; // WCL-E02 act 2 Gate 2 (Sam, 3 Dec 2026: fill the frame): once the others have gone, the one left glides to the centre and grows (0.8-1.4 s, eased)
 };
-export type ObjectEntranceProps = { objects: EntryObject[]; caption?: string; startSec?: number };
+// hold (WCL-E02 act 2 A): the camera scale held still at this value in place of the slow drift, so a shot that opens on
+// the previous act's last frame (V_wait ends drifted to 1.02) starts on the same picture, not 2% smaller
+export type ObjectEntranceProps = { objects: EntryObject[]; caption?: string; startSec?: number; hold?: number };
 
 const friction = Easing.bezier(0.2, 0.75, 0.25, 1);
 const lower = Easing.bezier(0.45, 0, 0.25, 1);
@@ -75,40 +79,46 @@ const Thing: React.FC<{ o: EntryObject }> = ({ o }) => {
   if (o.action?.kind === "swap" && !o.action.file && !o.action.srcId) throw new Error("ObjectEntrance: swap needs the second picture.");
   const lin = interpolate(frame, [sec(o.atSec, fps), sec(land, fps)], [0, 1], clamp);
   if (frame < sec(o.atSec, fps)) return null;
-  const h = (o.w * o.size[1]) / o.size[0];
-  const rot = o.rot ?? 0;
-  let x = o.at[0];
-  let y = o.at[1];
+  const mv = o.move;
+  if (mv && ((mv.sec ?? 1.1) < 0.8 || (mv.sec ?? 1.1) > 1.4)) throw new Error("ObjectEntrance: a move takes 0.8-1.4 s.");
+  const pm = mv ? Easing.bezier(0.45, 0, 0.15, 1)(interpolate(frame, [sec(mv.atSec, fps), sec(mv.atSec + (mv.sec ?? 1.1), fps)], [0, 1], clamp)) : 0;
+  const ow = mv ? o.w + (mv.w - o.w) * pm : o.w;
+  const h = (ow * o.size[1]) / o.size[0];
+  const rot = (o.rot ?? 0) + (mv ? ((mv.rot ?? o.rot ?? 0) - (o.rot ?? 0)) * pm : 0);
+  const x0 = mv ? o.at[0] + (mv.at[0] - o.at[0]) * pm : o.at[0];
+  const y0 = mv ? o.at[1] + (mv.at[1] - o.at[1]) * pm : o.at[1];
+  let x = x0;
+  let y = y0;
   let r = rot;
   let lift = 0; // height above the surface (px), for the shadow
   let sx = 1;
   let sy = 1;
   const k = o.enter.kind;
   const from = o.enter.from ?? (k === "setDown" || k === "grow" ? "top" : "left");
-  const off = (side: string) => (side === "left" ? [-o.w, o.at[1]] : side === "right" ? [1920 + o.w, o.at[1]] : side === "top" ? [o.at[0], -h] : [o.at[0], 1080 + h]);
+  const off = (side: string) => (side === "left" ? [-ow, y0] : side === "right" ? [1920 + ow, y0] : side === "top" ? [x0, -h] : [x0, 1080 + h]);
   if (k === "slide") {
     const p = friction(lin);
     const [fx, fy] = off(from);
-    x = fx + (o.at[0] - fx) * p;
-    y = fy + (o.at[1] - fy) * p;
+    x = fx + (x0 - fx) * p;
+    y = fy + (y0 - fy) * p;
     r = rot + 7 * (1 - p) * (from === "right" ? -1 : 1);
   } else if (k === "roll") {
     const p = friction(lin);
     const [fx] = off(from);
-    x = fx + (o.at[0] - fx) * p;
-    const radius = Math.min(o.w, h) / 2;
-    r = rot + (((x - o.at[0]) / radius) * 180) / Math.PI;
+    x = fx + (x0 - fx) * p;
+    const radius = Math.min(ow, h) / 2;
+    r = rot + (((x - x0) / radius) * 180) / Math.PI;
   } else if (k === "setDown") {
     const p = lower(lin);
     lift = 70 * (1 - p);
-    y = o.at[1] - lift;
+    y = y0 - lift;
     sx = sy = 1 + 0.06 * (1 - p);
     r = rot + 4 * (1 - p);
   } else if (k === "path") {
     const pts = o.enter.path ?? [];
     if (pts.length < 2) throw new Error("ObjectEntrance: path needs 2+ points ending where it rests.");
     const p = friction(lin);
-    const q = along([...pts, o.at], p);
+    const q = along([...pts, [x0, y0] as XY], p);
     x = q.x;
     y = q.y;
     r = rot + (p < 0.85 ? q.a * 0.15 : q.a * 0.15 * (1 - (p - 0.85) / 0.15));
@@ -116,6 +126,16 @@ const Thing: React.FC<{ o: EntryObject }> = ({ o }) => {
   } else if (k === "grow") {
     sy = Easing.out(Easing.cubic)(lin);
     sx = 0.85 + 0.15 * sy;
+  }
+  if (o.exit) {
+    const xd = o.exit.sec ?? 0.9;
+    if (xd < 0.6 || xd > 1.2) throw new Error("ObjectEntrance: exits take 0.6-1.2 s.");
+    const q = Easing.bezier(0.55, 0, 0.8, 0.25)(interpolate(frame, [sec(o.exit.atSec, fps), sec(o.exit.atSec + xd, fps)], [0, 1], clamp));
+    if (q >= 1) return null;
+    const [ex, ey] = off(o.exit.to);
+    x = x + (ex - x) * q;
+    y = y + (ey - y) * q;
+    r = r + 5 * q * (o.exit.to === "left" ? -1 : 1);
   }
   // actions after landing
   const a = o.action;
@@ -130,9 +150,9 @@ const Thing: React.FC<{ o: EntryObject }> = ({ o }) => {
   return (
     <>
       {shadow ? (
-        <div style={{ position: "absolute", left: x - (o.w * 0.48) * (1 + lift / 140), top: o.at[1] + h * 0.34 + (k === "grow" ? h * 0.12 : 0), width: o.w * 0.96 * (1 + lift / 140), height: h * 0.22, borderRadius: "50%", background: "rgba(0,0,0,0.42)", filter: `blur(${(8 + lift * 0.35).toFixed(1)}px)`, opacity: sh * (k === "grow" ? sy : 1), transform: k === "slide" || k === "roll" ? `translateY(${(y - o.at[1]).toFixed(1)}px)` : undefined }} />
+        <div style={{ position: "absolute", left: x - (ow * 0.48) * (1 + lift / 140), top: y0 + h * 0.34 + (k === "grow" ? h * 0.12 : 0), width: ow * 0.96 * (1 + lift / 140), height: h * 0.22, borderRadius: "50%", background: "rgba(0,0,0,0.42)", filter: `blur(${(8 + lift * 0.35).toFixed(1)}px)`, opacity: sh * (k === "grow" ? sy : 1), transform: k === "slide" || k === "roll" ? `translateY(${(y - y0).toFixed(1)}px)` : undefined }} />
       ) : null}
-      <div style={{ position: "absolute", left: x - o.w / 2, top: y - h / 2, width: o.w, height: h, transformOrigin: k === "grow" ? "50% 100%" : "50% 50%", transform: `perspective(1400px) rotate(${r.toFixed(2)}deg) rotateX(${tilt}deg) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})` }}>
+      <div style={{ position: "absolute", left: x - ow / 2, top: y - h / 2, width: ow, height: h, transformOrigin: k === "grow" ? "50% 100%" : "50% 50%", transform: `perspective(1400px) rotate(${r.toFixed(2)}deg) rotateX(${tilt}deg) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})` }}>
         {a?.kind === "swap" && ap > 0 ? <Img src={alt} style={{ ...imgStyle, filter: `drop-shadow(0 6px 10px rgba(0,0,0,0.4))` }} /> : null}
         <div style={{ position: "absolute", inset: 0, transformOrigin: "0% 50%", transform: flip ? `perspective(1600px) rotateY(${(-flip).toFixed(2)}deg)` : undefined, backfaceVisibility: "hidden", opacity: flip > 90 ? 0 : 1 }}>
         <Img src={src} style={{ ...imgStyle, filter: solid || o.shadow === false ? "drop-shadow(0 2px 2px rgba(0,0,0,0.25))" : `drop-shadow(0 ${(6 + lift * 0.5).toFixed(1)}px ${(10 + lift * 0.4).toFixed(1)}px rgba(0,0,0,${(0.4 * sh).toFixed(3)}))` }} />
@@ -146,13 +166,13 @@ const Thing: React.FC<{ o: EntryObject }> = ({ o }) => {
   );
 };
 
-export const ObjectEntrance: React.FC<ObjectEntranceProps> = ({ objects, caption, startSec = 0 }) => {
+export const ObjectEntrance: React.FC<ObjectEntranceProps> = ({ objects, caption, startSec = 0, hold }) => {
   useAssets(["VIS-058", "MOT-015", "MOT-001", ...objects.map((o) => o.srcId), ...objects.filter((o) => o.action?.srcId).map((o) => o.action?.srcId as string)]);
   if (objects.length < 1 || objects.length > 4) throw new Error("ObjectEntrance: 1-4 objects.");
   const t = useTheme();
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const z = drift(frame, durationInFrames, 0.02);
+  const z = hold ?? drift(frame, durationInFrames, 0.02);
   const pIn = reveal(frame, fps, startSec, 0.6);
   return (
     <AbsoluteFill style={{ opacity: pIn }}>
@@ -162,6 +182,7 @@ export const ObjectEntrance: React.FC<ObjectEntranceProps> = ({ objects, caption
         ))}
         {objects.map((o, i) => {
           if (!o.label) return null;
+          if (o.exit && frame >= sec(o.exit.atSec, fps)) return null;
           const la = reveal(frame, fps, o.label.atSec ?? landingSec(o) + 0.3, 0.6);
           if (la <= 0) return null;
           const h = (o.w * o.size[1]) / o.size[0];

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T09:17:37.137Z",
+ "generated": "2026-12-03T11:13:06.843Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4576,8 +4576,8 @@
     "public/assets/sources/wilson1855_p159_maxwell_signed.jpg"
    ],
    "status": "Active",
-   "use": "Best use: Maxwell's 1855 letter as a desk object (act 2 H). Limit: max 3 beats per episode. Not for: the 1859 Tait quote (SRC-093).",
-   "maxBeats": 3,
+   "use": "Best use: Maxwell's 1855 letter as a desk object (act 2 H), and pale behind Maxwell's words (act 2 K, L). Limit: max 3 foreground beats per episode; pale background use (ground) up to 6 more beats (Sam 3 Dec 2026: background uses don't count as repeats). Not for: the 1859 Tait quote (SRC-093).",
+   "maxBeats": null,
    "maxShare": null
   },
   "SRC-090": {
@@ -4723,6 +4723,18 @@
    "status": "Active",
    "use": "Best use: the modern red-light beat (act 2 R). Limit: max 3 beats per episode; TODAY tag. Not for: period scenes.",
    "maxBeats": 3,
+   "maxShare": null
+  },
+  "NAR-009": {
+   "id": "NAR-009",
+   "folder": "12_Narration",
+   "name": "WCL-E02_Act2_Narration",
+   "paths": [
+    "public/episodes/wcl-e02/02_shelf.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 2 voice. Limit: act 2 only.",
+   "maxBeats": null,
    "maxShare": null
   }
  }

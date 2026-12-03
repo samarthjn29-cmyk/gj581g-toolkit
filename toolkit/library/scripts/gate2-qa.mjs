@@ -7,6 +7,7 @@ import { openBrowser, renderStill, selectComposition } from "@remotion/renderer"
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { repeatCheck } from "./repeat-check.mjs";
 
 const args = process.argv.slice(2);
 const actFile = args.find((a) => a.endsWith(".json"));
@@ -39,6 +40,13 @@ beats.forEach((b, i) => {
   if (f(b.end) <= f(b.start)) crit.push(`${b.id}: zero or negative length`);
   if (i && f(b.start) !== f(beats[i - 1].end)) gaps++;
 });
+// Repeat check (Sam, 3 Dec 2026, anti-repetition pass): a picture in at most 2 shots, a component at most 3 times and never
+// twice in a row; `callback: true` shots exempt. WARNs, listed in checks.txt.
+{
+  const rc = repeatCheck(act);
+  warn.push(...rc.warn);
+  checks.push(`Repeat check: ${rc.warn.length} WARN; components ${JSON.stringify(rc.counts.components)}`);
+}
 checks.push(`Frame parity: ${beats.length} beats on whole frames (Math.round(s*30)); gaps/overlaps between beats: ${gaps}`);
 if (gaps) crit.push(`${gaps} gap(s) or overlap(s) between beats`);
 for (const b of units) {
@@ -107,6 +115,9 @@ for (const b of beats.filter((x) => x.component === "ObjectEntrance")) {
   for (const o of b.props?.objects ?? []) {
     if (!o.enter?.kind) crit.push(`${b.id}: an object with no entrance (rule R: slide, setDown, roll, path or grow)`);
     const land = b.start + o.atSec + (o.enter?.sec ?? 0.9);
+    // WCL-E02 act 2 A (3 Dec 2026): an object that landed before the act began opens the act on the previous act's last
+    // frame; its landing (and sound) belong to that act
+    if (land < 0) { checks.push(`Rule R: ${b.id} ${o.srcId} landed in the previous act (${land.toFixed(2)} s), not checked here`); continue; }
     const heard = cues.some((c) => c.atSec >= land - 0.35 && c.atSec <= land + 0.15);
     if (!heard) crit.push(`${b.id}: ${o.srcId} lands at ${land.toFixed(2)} s with no sound (rule R: a cue within -0.35/+0.15 s)`);
   }
