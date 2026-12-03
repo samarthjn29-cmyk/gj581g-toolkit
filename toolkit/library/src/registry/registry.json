@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T11:13:06.843Z",
+ "generated": "2026-12-03T12:58:30.981Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -3467,7 +3467,7 @@
    "paths": [
     "public/assets/sources/manchestercathedral_pexels27893739.mp4"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: Manchester today where a line names the town (WCL-E01 act 4+), tagged MANCHESTER · TODAY. Limit: max 2 shots per episode each; counts towards the footage share (VIS-016, 15%); never presented as period footage; place names only as the clip shows them.",
    "maxBeats": 2,
    "maxShare": null
@@ -3491,7 +3491,7 @@
    "paths": [
     "public/assets/sources/manchestercentrallibrary_pexels12163709.mp4"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: Manchester today between graphics, tagged MANCHESTER · TODAY. Limit: max 2 shots per episode each; counts towards the footage share (VIS-016, 15%); never presented as period footage; place names only as the clip shows them.",
    "maxBeats": 2,
    "maxShare": null
@@ -4735,6 +4735,78 @@
    "status": "Active",
    "use": "Best use: WCL-E02 act 2 voice. Limit: act 2 only.",
    "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-103": {
+   "id": "SRC-103",
+   "folder": "11_Sources",
+   "name": "Copley1861_RailroadsGBIreland_LoC",
+   "paths": [
+    "public/assets/sources/copley1861_britain_railway_map_loc.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: ground behind B (Manchester keepers) and K (the Maxwell-Tait letter) in WCL-E02 act 2 (toned and darkened, under MAP-012 TravellingMap, one move per beat). Limit: max 2 beats per act, max 3 per episode; label year 1861. Not for: a modern map, or foreground evidence of the places' exact pins.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-105": {
+   "id": "SRC-105",
+   "folder": "11_Sources",
+   "name": "HillAdamson_ScottMonument_Edinburgh_Met268405",
+   "paths": [
+    "public/assets/sources/hilladamson_scott_monument_met268405.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: ground behind F (Wilson's 1855 title page) in WCL-E02 act 2 (toned oxblood, page lit on top). Limit: max 1 beat per act, max 3 per episode; tag EDINBURGH · 1840s. Not for: foreground evidence of Wilson's Edinburgh or of the 1855 book.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-106": {
+   "id": "SRC-106",
+   "folder": "11_Sources",
+   "name": "Maxwell1855_TransRSE_PlateVI_IA",
+   "paths": [
+    "public/assets/sources/maxwell1855_transrse_plate6_ia.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: ground behind I2 (the SIMULATION discs) in WCL-E02 act 2 (inverted cream lines on ink, Fig. 5 aligned behind the disc). Limit: max 2 beats per act, max 3 per episode; tag MAXWELL · 1855. Not for: foreground evidence of his apparatus beyond what the plate shows.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-107": {
+   "id": "SRC-107",
+   "folder": "11_Sources",
+   "name": "Johnston_SwedenNorway_1872-77_Stanford",
+   "paths": [
+    "public/assets/sources/johnston_sweden_norway_1872_stanford.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: ground behind N (Holmgren) and P (the 2012 slip) in WCL-E02 act 2 (toned, darkened under the cards, one travelling move each). Limit: max 2 beats per act, max 3 per episode; label MAP · 1870s. Not for: foreground evidence of the crash site or the railway as it was in 1875.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-108": {
+   "id": "SRC-108",
+   "folder": "11_Sources",
+   "name": "RoyalInstitution_Rowlandson_Pugin1809_Met744854",
+   "paths": [
+    "public/assets/sources/royalinstitution_rowlandson_pugin1809_met744854.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: ground behind X2 (Young's lifted words) in WCL-E02 act 2 (toned Prussian, darkened 50%) and Young beats in act 3. Limit: max 2 beats per act, max 3 per episode; label THE ROYAL INSTITUTION · LONDON · 1809. Not for: foreground evidence of Young's lecture theatre (the plate shows the library room).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-109": {
+   "id": "SRC-109",
+   "folder": "11_Sources",
+   "name": "GelPipette_Pexels31767898",
+   "paths": [
+    "public/assets/sources/gel_pipette_pexels31767898.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: ground behind T (the 1986 gene papers slip) in WCL-E02 act 2 (darkened 55%, cooled, one slow push); counts towards the footage share (VIS-016). Limit: max 2 shots per episode; always tagged TODAY · NOT THE 1986 LAB. Not for: foreground evidence of Nathans or his lab, or period footage.",
+   "maxBeats": 2,
    "maxShare": null
   }
  }
