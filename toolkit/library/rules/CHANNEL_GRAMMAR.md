@@ -211,3 +211,22 @@ VX 39, JH 44, PM 33, SP 55, PE 24, HT 22; pooled **36**.
 4. **Sam's notes feed it too:** a frame Sam rejects that passed the checks means a band or a check is missing; it is added as "the channels do X (measured), we do X within band Y, checked by Z" in the same turn.
 5. **The reference library** (`/home/claude/reflib`, built by `scripts/ref-library-build.py` from the study frame sheets; a copy as `REF_frames.zip` in G: Video Reference Library) is rebuilt with every refresh, so the pair sheet always draws from the newest measured frames.
 6. **Motion and sound** join as their studies finish (motion and transitions study, 3 Dec; sound rules in SOUND.md), measured the same way.
+
+
+## Joins and motion (measured 3 Dec 2026; Sam: "Follow the channels (Recommended)"; adopted "Held backgrounds, Camera travel, Pops and draws, Turn cards + 1 burst")
+Study: styles/MOTION_TRANSITIONS_SIX_CHANNELS_2026-12-03.md (10 new videos, 4 passages each, against WCL-E02 act 1).
+| | Vox | JH | PolyMatter | Search Party | Phil Edwards | Howtown | band for us |
+|---|---|---|---|---|---|---|---|
+| joins that are plain hard cuts | 97% | 93% | 75% | 99% | 96% | 75% | >= 75% |
+| kinds of join | 1-2 | 2 | 2 | 1 | 1-2 | 3-4 | <= 4 (cut counts) |
+| designed transitions / 10 s | 0.1 | 0.2 | 0.4 (dissolves) | ~0 | 0.1 | 0.3 | <= 1 per 30 s, at turns only |
+| dissolve length | - | - | 0.8-2.1 s | - | - | 1.5-2.2 s | 0.8-2.2 s, 1-3 per act, only to change worlds |
+| still frames | 38% | 22% | 47% | 40% | 32% | 37% | 22-47% |
+| longest held ground | - | - | 22-34 s | maps held | - | 23.9 s | at least one 10-25 s hold per act |
+1. **A join is a hard cut,** as the channels make 93-99% of theirs. A slow dissolve (0.8-2.2 s) carries a change of world or era (PolyMatter, Howtown), 1-3 per act. A designed transition (wipe, band, match, page turn, flash) sits only on an act turn, at most one per 30 s, marked `"turn": true` on the shot. 2-4 kinds of join per act. (Supersedes the 22 Nov 2026 "every scene change gets a designed, sounded transition".)
+2. **Motion lives inside the shot:** hold one ground 10-25 s and change it one build at a time every 2-5 s (a pin, a line, a label, a value), as PolyMatter's charts, Search Party's maps and Howtown's 24 s chart do.
+3. **Camera travel you can see:** a slow pan or push inside the shot, up to about 2% of the frame width per second (Johnny Harris's map flights, Search Party's map pushes), on held grounds and maps; the 3% drift stays for still pictures.
+4. **Marks pop or draw:** pins, badges and small marks pop on in 3-6 frames; lines, routes and underlines draw on over 2-9 s; elements leave with the cut rather than on their own.
+5. **Turns:** an act turn is a 3-5 s card entered on a hard cut, its words typing or fading in one by one (Search Party "/01", Howtown), or PolyMatter's 2 s dissolve into a new world.
+6. **Punctuation, once:** at most one rhythmic burst per act (1-4 s, 0.3-0.5 s per picture) and at most one 4-6 frame white flash, where the story jumps.
+Checked by `scripts/motion-check.py` in preflight (hard-cut share, kinds of join, designed-transition rate and turn marking, dissolve length and count, longest held ground).

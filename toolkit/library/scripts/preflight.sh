@@ -13,6 +13,7 @@ PY
 echo "== marks leave before the cut"; python3 scripts/marks-check.py "$ACT" || fail=1
 echo "== what is behind the subject, against the channels (CHANNEL_GRAMMAR tables C, D, F)"; python3 scripts/ground-mix-check.py "$ACT" | grep -E "FAIL|WARN|% of screen|ground mix" || true; python3 scripts/ground-mix-check.py "$ACT" >/dev/null || fail=1
 echo "== shot-type mix, against the channels (CHANNEL_GRAMMAR table B)"; python3 scripts/shot-mix-check.py "$ACT" | grep -E "^(WARN|FAIL):|shot mix|drawn scene" || true; python3 scripts/shot-mix-check.py "$ACT" >/dev/null || fail=1
+echo "== joins and motion (motion study 3 Dec)"; python3 scripts/motion-check.py "$ACT" | grep -E "^joins|FAIL" ; python3 scripts/motion-check.py "$ACT" >/dev/null || fail=1
 echo "== repeats"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | tail -3; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -q "0 WARN" || { echo "repeat check not clean"; fail=1; }
 echo "== grounds (look-sheet tiles)"; rm -rf /tmp/pf_tiles; mkdir -p /tmp/pf_tiles
 python3 - "$QA/look_sheet.jpg" <<'PY'

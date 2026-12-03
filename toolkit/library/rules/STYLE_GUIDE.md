@@ -2,6 +2,8 @@
 
 > **Order of authority (3 Dec 2026):** `CHANNEL_GRAMMAR.md` (the six channels, measured) comes first; where a line below disagrees with it, the grammar wins and the line is marked SUPERSEDED with its reason. History is kept, not deleted.
 >
+> **Superseded (Sam, 3 Dec 2026, motion study: "Follow the channels"):** any line here asking for a designed or sounded transition at every scene change, or for scenes to lead into each other instead of hard cuts. Joins follow CHANNEL_GRAMMAR.md "Joins and motion": hard cuts by default, slow dissolves to change worlds, designed transitions only at act turns.
+
 > **Superseded in part (Sam, 3 Dec 2026, dull act 2 frames):** wherever this guide says to dim, soften, pale or tint a page, art plate or ground (lit phrase on a page dimmed ~40%, softened art 0.45-0.55, dim states in the warm family, theme tint over grounds), the result must still pass SIX_CHANNEL_PLAYBOOK point 9 and colour-range-check.py: real darks, clean brights, one saturated accent, no one-colour frame. The theme's cream tint never greys out an accent. When the two conflict, point 9 wins.
 
 

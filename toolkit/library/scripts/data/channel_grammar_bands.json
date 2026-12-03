@@ -219,5 +219,36 @@
    "Vox: 1 video",
    "Johnny Harris: weighted to one 3D cold open"
   ]
+ },
+ "motion": {
+  "hard_cut_share_min": 0.75,
+  "join_kinds_max": 4,
+  "designed_per_30s_max": 1,
+  "dissolve_sec": [
+   0.8,
+   2.2
+  ],
+  "dissolves_per_act_max": 3,
+  "held_ground_sec_min": 10,
+  "still_frames_share": [
+   0.22,
+   0.47
+  ],
+  "camera_travel_frame_width_per_sec_max": 0.02,
+  "pop_frames": [
+   3,
+   6
+  ],
+  "draw_sec": [
+   2,
+   9
+  ],
+  "turn_card_sec": [
+   3,
+   5
+  ],
+  "bursts_per_act_max": 1,
+  "flashes_per_act_max": 1,
+  "source": "MOTION_TRANSITIONS_SIX_CHANNELS_2026-12-03"
  }
 }
