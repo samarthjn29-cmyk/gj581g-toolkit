@@ -29,6 +29,33 @@ reviewer, the fresher test, the fact-check and Sam.
    to a real person with no source, an invented detail, an urgency the story did not earn. These go to the
    fact-check as well.
 
+### Measured checks from the six-channel studies (3 Dec 2026)
+
+Five checks only; everything else from these studies is the Storyteller's toolbox (STORYTELLER.md, "From the
+six-channel studies"). Sources: `styles/EXPLAINING_SCIENCE_SIX_CHANNELS_2026-12-03.md` (EXP),
+`styles/OPENINGS_ACT_TURNS_SIX_CHANNELS_2026-12-03.md` (OPN). A miss is a MUST unless the brief says why it is
+deliberate. Not applied to WCL-E02 act 1 (approved and locked); item 13 applies to new episodes' act 1 only.
+
+9. **Term after its concept.** No new term (a word the viewer is not expected to know, e.g. "deuteranope",
+   "trichromacy") is spoken before the line(s) that show or walk through what it means, and it is glossed in the same
+   sentence as its first use. Check: list each new term's first line id and the first line id of its concept; the term
+   id must be later. (EXP pattern 6: Vox 2:08, Johnny Harris 2:32, Search Party 6:34, Phil Edwards 1:17.)
+10. **One question per act ending, met within 10 words.** The act's last spoken lines (the final 3-8 s) carry at most
+    one question, and the next act's first line answers, reframes (BUT / "Then came") or voices it within its first 10
+    words. Two open questions at a join, or a first line that opens a detour, is a miss. Check against the previous or
+    next act's text in the brief. (OPN patterns 11 and 13; E02 joins 1→2, 3→4, 4→5 failed it in v5, 5→6 is the model.)
+11. **The aha line is short and clean.** In each mechanism beat, the line that lands the aha has 8 words or fewer,
+    has a pause or held beat before it (`...` or `pause_before`), and no joke or `pattern` tag sits on it or on the
+    input-walk line just before it. (EXP recipe step 5, pattern 10: no channel jokes on the key step.)
+12. **Callback and limit close the beat.** Each mechanism beat returns to its opening object (the plate, the yellow,
+    the flower) before the act moves on, and where the claim has a limit in the claims list, the limit line comes
+    within about 10 s of the aha (about 25 words at 148 wpm), not at the end of the act. (EXP patterns 7 and 11;
+    Howtown 4:56-5:10; E02 option G: a5-35/36 within 10 s of a5-31.)
+13. **Opening timings (new episodes' act 1 only).** At 148 wpm from 0:00: first word is about the hero object; a BUT
+    (reversal) by 0:45 (about 110 words); the promise sentence by 1:10 (about 170 words), mapping 2-3 parts; no
+    series or title card before the promise. (OPN: first line by 0:03 in 11 of 12; BUT inside 45 s in the logged
+    examples; promise at 0:35-1:10 in 9 of 12, median about 0:50; no card in the first 50 s.)
+
 ## What it returns (`story/storyteller/act<N>_notes.md`)
 
 - A verdict: **READY** (minor notes only), **REVISE** (line-level notes), or **REWRITE** (structure: the act
