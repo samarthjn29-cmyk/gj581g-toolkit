@@ -23,6 +23,9 @@ Block above + the act's script lines and word times; this act's list from the ep
 ## Gate 2 Director + builder
 Block above + approved rows; plan per shot with shot type, grounds from the grammar, reference pair; frames filled; no repeats; act's own label style; drawn ≤15% tagged; marks with offSec; stills, mark QC, six_channel_check.md with reference pairs, preflight PASS.
 
+## Gate 2 producer gap review (Sam, 3 Dec 2026)
+After preflight PASS: Claude writes the unfiltered gap review against the channels' real frames (WORKFLOW_GUARDS "Gap review with every look sheet") and sends it with the look sheet and reference_pairs.jpg.
+
 ## Gate 2 Designer
 Block above + the look sheet; DESIGNER "Six-channel alignment check with reference pairs" (one row per shot: shot type, reference pair, ground / middle / front compared, PASS only if ours would sit in that channel's video); fix every FIX; preflight PASS; up to 3 taste questions.
 
