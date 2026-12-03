@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T15:47:44.461Z",
+ "generated": "2026-12-03T09:17:37.137Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4099,8 +4099,8 @@
     "public/assets/sources/young1807_v2_p315.jpg"
    ],
    "status": "Active",
-   "use": "Best use: Young's 1807 guess that Dalton lacked the red-sensing fibres (WCL-E01 act 7 B2; episode 2 when Young's guess is tested). Limit: max 6 beats per episode. Not for: Young's three-colour idea itself (that is SRC-006 p. 21).",
-   "maxBeats": 6,
+   "use": "Best use: Young's 1807 guess that Dalton lacked the red-sensing fibres (WCL-E01 act 7 B2; episode 2 when Young's guess is tested). Limit: max 8 beats per episode (raised: Sam 3 Dec 2026, act 1 as built). Not for: Young's three-colour idea itself (that is SRC-006 p. 21).",
+   "maxBeats": 8,
    "maxShare": null
   },
   "SRC-069": {
@@ -4322,8 +4322,8 @@
     "public/assets/sources/eye_diagram_hooper1803_fullsheet_key_wellcome.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 14 beats per episode.",
-   "maxBeats": 14,
+   "use": "Best use: the real period eye for 1844 shots, with labels/washes added beside it, never over its own lettering. Limit: max 15 beats per episode (raised: Sam 3 Dec 2026, act 1 as built). Not for: modern explanations of cones (use diagrams).",
+   "maxBeats": 15,
    "maxShare": null
   },
   "SRC-077": {
@@ -4394,8 +4394,8 @@
     "public/assets/sources/lab_pipetting_robot_nci_unsplash.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 3 beats per episode.",
-   "maxBeats": 3,
+   "use": "Best use: 'over and over' copying. Limit: max 9 beats per episode; TODAY tag (raised: Sam 3 Dec 2026, act 1 as built).",
+   "maxBeats": 9,
    "maxShare": null
   },
   "SRC-083": {
@@ -4552,6 +4552,177 @@
    "status": "Active",
    "use": "Best use: WCL-E02 act 7 bed (intimacy, ending). Limit: act 7 only. Not for: other episodes.",
    "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-088": {
+   "id": "SRC-088",
+   "folder": "11_Sources",
+   "name": "Wilson1855_ResearchesColourBlindness_Wellcome",
+   "paths": [
+    "public/assets/sources/wilson1855_title.jpg",
+    "public/assets/sources/wilson1855_p151_top.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Wilson's book and his warning about signals (act 2 F, H, collages E/Q, rail S/V). Limit: max 22 beats per episode. Not for: Maxwell's letter (SRC-089).",
+   "maxBeats": 22,
+   "maxShare": null
+  },
+  "SRC-089": {
+   "id": "SRC-089",
+   "folder": "11_Sources",
+   "name": "Wilson1855_MaxwellLetter_pp153_159_Wellcome",
+   "paths": [
+    "public/assets/sources/wilson1855_p153_maxwell_letter.jpg",
+    "public/assets/sources/wilson1855_p159_maxwell_signed.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Maxwell's 1855 letter as a desk object (act 2 H). Limit: max 3 beats per episode. Not for: the 1859 Tait quote (SRC-093).",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-090": {
+   "id": "SRC-090",
+   "folder": "11_Sources",
+   "name": "Maxwell_Stodart1881_Wellcome",
+   "paths": [
+    "public/assets/sources/maxwell_stodart1881_wellcome.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Maxwell's portrait badge. Limit: max 6 beats per episode. Not for: full-frame hero shots under unrelated narration.",
+   "maxBeats": 6,
+   "maxShare": null
+  },
+  "SRC-091": {
+   "id": "SRC-091",
+   "folder": "11_Sources",
+   "name": "MaxwellWithTop_Photo_Commons",
+   "paths": [
+    "public/assets/sources/maxwell_with_top_commons.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Maxwell and his colour top (act 2 I, J only), small card. Limit: max 5 beats per episode. Not for: full-frame or enlarged use (300 px source).",
+   "maxBeats": 5,
+   "maxShare": null
+  },
+  "SRC-092": {
+   "id": "SRC-092",
+   "folder": "11_Sources",
+   "name": "Tait_Hole1884_Wellcome",
+   "paths": [
+    "public/assets/sources/tait_hole1884_wellcome.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Tait's portrait badge beside Maxwell (act 2 K). Limit: max 2 beats per episode.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-093": {
+   "id": "SRC-093",
+   "folder": "11_Sources",
+   "name": "Quote_MaxwellToTait1859_NMS",
+   "paths": [
+    "public/assets/sources/quote_maxwell_to_tait1859_nms.txt"
+   ],
+   "status": "Active",
+   "use": "Best use: the typed quote panel for Maxwell's 1859 joke (act 2 L), NMS punctuation kept. Limit: max 4 beats per episode. Not for: fake handwriting or a drawn letter.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-094": {
+   "id": "SRC-094",
+   "folder": "11_Sources",
+   "name": "Lagerlunda1875_Wreck_Photo_Commons",
+   "paths": [
+    "public/assets/sources/lagerlunda1875_wreck.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: the Lagerlunda crash (act 2 M, N, collages, rail). Limit: max 20 beats per episode. Not for: full-frame enlargement (800x386 source).",
+   "maxBeats": 20,
+   "maxShare": null
+  },
+  "SRC-095": {
+   "id": "SRC-095",
+   "folder": "11_Sources",
+   "name": "Holmgren_Photo1892_Wellcome",
+   "paths": [
+    "public/assets/sources/holmgren_photo_wellcome.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Holmgren's portrait badge. Limit: max 4 beats per episode.",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-096": {
+   "id": "SRC-096",
+   "folder": "11_Sources",
+   "name": "Holmgren_CeciteDesCouleurs_TitlePlate_Wellcome",
+   "paths": [
+    "public/assets/sources/holmgren1877_title.jpg",
+    "public/assets/sources/holmgren1877_wool_plate.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Holmgren's wool test as his own (act 2 O, collages E/Q). Limit: max 8 beats per episode. Not for: a dated label (the record says [1877?]).",
+   "maxBeats": 8,
+   "maxShare": null
+  },
+  "SRC-097": {
+   "id": "SRC-097",
+   "folder": "11_Sources",
+   "name": "Roberts1884_BerlinWoolsTable_Wellcome",
+   "paths": [
+    "public/assets/sources/berlin_wools_table1884.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: wool testing as it spread (act 2 O, Q). Limit: max 6 beats per episode. Not for: labelling as Holmgren's own test.",
+   "maxBeats": 6,
+   "maxShare": null
+  },
+  "SRC-098": {
+   "id": "SRC-098",
+   "folder": "11_Sources",
+   "name": "Quote_MollonCavonius2012_SurvOphthalmol",
+   "paths": [
+    "public/assets/sources/quote_mollon_cavonius2012.txt"
+   ],
+   "status": "Active",
+   "use": "Best use: the 2012 re-examination quote panel (act 2 P). Limit: max 2 beats per episode. Not for: claims beyond the abstract (e.g. how the men died).",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-099": {
+   "id": "SRC-099",
+   "folder": "11_Sources",
+   "name": "Citation_Nathans1986_Science",
+   "paths": [
+    "public/assets/sources/citation_nathans1986_science.txt"
+   ],
+   "status": "Active",
+   "use": "Best use: citation and title panels for the 1986 gene papers (act 2 T, U). Limit: max 8 beats per episode. Not for: page images or an invented portrait.",
+   "maxBeats": 8,
+   "maxShare": null
+  },
+  "SRC-100": {
+   "id": "SRC-100",
+   "folder": "11_Sources",
+   "name": "Young_Thomson1840_Lawrence_Wellcome",
+   "paths": [
+    "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: Young's portrait card and badge (act 2 W, ZA; act 3). Limit: max 8 beats per episode.",
+   "maxBeats": 8,
+   "maxShare": null
+  },
+  "SRC-102": {
+   "id": "SRC-102",
+   "folder": "11_Sources",
+   "name": "StoplightTimelapse_Mixkit127",
+   "paths": [
+    "public/assets/sources/stoplight_timelapse_mixkit127.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: the modern red-light beat (act 2 R). Limit: max 3 beats per episode; TODAY tag. Not for: period scenes.",
+   "maxBeats": 3,
    "maxShare": null
   }
  }

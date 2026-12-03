@@ -1,0 +1,548 @@
+[
+ [
+  "E02-A2-01",
+  0.0,
+  2.49,
+  "Picture those fragments on a shelf. Which",
+  "A"
+ ],
+ [
+  "E02-A2-02",
+  2.49,
+  4.57,
+  "raises a question, what would it",
+  "A"
+ ],
+ [
+  "E02-A2-03",
+  4.57,
+  6.62,
+  "take to actually read them?",
+  "A"
+ ],
+ [
+  "E02-A2-04",
+  6.62,
+  9.75,
+  "First, a Manchester student hall named after Dalton kept",
+  "B"
+ ],
+ [
+  "E02-A2-05",
+  9.75,
+  12.31,
+  "them. Then a Manchester Science Society.",
+  "B"
+ ],
+ [
+  "E02-A2-06",
+  12.31,
+  14.95,
+  "They narrowly survived wartime air raids.",
+  "C"
+ ],
+ [
+  "E02-A2-07",
+  14.95,
+  17.73,
+  "Not a sentence you expect to say about an eye.",
+  "C"
+ ],
+ [
+  "E02-A2-08",
+  17.73,
+  21.13,
+  "Today, they're with the Science Museum group in Manchester.",
+  "D"
+ ],
+ [
+  "E02-A2-09",
+  21.13,
+  23.19,
+  "But out in the world, colour",
+  "E"
+ ],
+ [
+  "E02-A2-10",
+  23.19,
+  25.56,
+  "blindness was turning into a problem.",
+  "E"
+ ],
+ [
+  "E02-A2-11",
+  25.56,
+  27.92,
+  "Edinburgh, 1855.",
+  "F"
+ ],
+ [
+  "E02-A2-12",
+  27.92,
+  29.97,
+  "George Wilson publishes what's been called",
+  "F"
+ ],
+ [
+  "E02-A2-13",
+  29.97,
+  32.0,
+  "the first book on colour blindness.",
+  "F"
+ ],
+ [
+  "E02-A2-14",
+  32.0,
+  34.27,
+  "And look at the subtitle, The",
+  "F"
+ ],
+ [
+  "E02-A2-15",
+  34.27,
+  36.61,
+  "Danger Attending the Present System of",
+  "F"
+ ],
+ [
+  "E02-A2-16",
+  36.61,
+  38.95,
+  "Railway and Marine Coloured Signals.",
+  "F"
+ ],
+ [
+  "E02-A2-17",
+  38.95,
+  41.29,
+  "In plain words, trains and",
+  "G"
+ ],
+ [
+  "E02-A2-18",
+  41.29,
+  43.3,
+  "ships were talking in colour.",
+  "G"
+ ],
+ [
+  "E02-A2-19",
+  43.3,
+  46.43,
+  "And Wilson's warning was that not everyone heard the same",
+  "H"
+ ],
+ [
+  "E02-A2-20",
+  46.43,
+  48.53,
+  "thing. His book even reprinted",
+  "H"
+ ],
+ [
+  "E02-A2-21",
+  48.53,
+  50.67,
+  "a letter from James Clerk Maxwell.",
+  "H"
+ ],
+ [
+  "E02-A2-22",
+  50.67,
+  54.07,
+  "Maxwell had a spinning top. Put paper discs of colour on",
+  "I"
+ ],
+ [
+  "E02-A2-23",
+  54.07,
+  56.27,
+  "it, spin and the colours blur",
+  "I"
+ ],
+ [
+  "E02-A2-24",
+  56.27,
+  58.51,
+  "into one you can measure. Clever.",
+  "I"
+ ],
+ [
+  "E02-A2-25",
+  58.51,
+  60.83,
+  "But a top can measure what you see.",
+  "J"
+ ],
+ [
+  "E02-A2-26",
+  60.83,
+  62.95,
+  "It can't open up an eye.",
+  "J"
+ ],
+ [
+  "E02-A2-27",
+  62.95,
+  65.9,
+  "A few years later, Maxwell wrote to his old friend,",
+  "K"
+ ],
+ [
+  "E02-A2-28",
+  65.9,
+  68.86,
+  "the physicist P .G. Tate, about one of his students.",
+  "K"
+ ],
+ [
+  "E02-A2-29",
+  68.86,
+  72.34,
+  "I have got a good specimen of colour blindness in my class.",
+  "L"
+ ],
+ [
+  "E02-A2-30",
+  72.34,
+  74.62,
+  "I experimented on him yesterday.",
+  "L"
+ ],
+ [
+  "E02-A2-31",
+  74.62,
+  76.67,
+  "He is absent today.",
+  "L"
+ ],
+ [
+  "E02-A2-32",
+  76.67,
+  79.1,
+  "I hope not in fear of the top.",
+  "L"
+ ],
+ [
+  "E02-A2-33",
+  79.1,
+  82.02,
+  "But then it stopped being funny.",
+  "M"
+ ],
+ [
+  "E02-A2-34",
+  82.02,
+  84.05,
+  "Sweden. A November night,",
+  "M"
+ ],
+ [
+  "E02-A2-35",
+  84.05,
+  87.13,
+  "near a place called Lagerlunda. Two express trains",
+  "M"
+ ],
+ [
+  "E02-A2-36",
+  87.13,
+  90.23,
+  "collide head on. Nine people are killed.",
+  "M"
+ ],
+ [
+  "E02-A2-37",
+  90.23,
+  93.73,
+  "Frithjof Holmgren, a physiologist, blamed colour blindness.",
+  "N"
+ ],
+ [
+  "E02-A2-38",
+  93.73,
+  95.77,
+  "In the driver or the man who",
+  "N"
+ ],
+ [
+  "E02-A2-39",
+  95.77,
+  97.98,
+  "oiled his engine, both had died,",
+  "N"
+ ],
+ [
+  "E02-A2-40",
+  97.98,
+  100.33,
+  "so neither was ever tested.",
+  "N"
+ ],
+ [
+  "E02-A2-41",
+  100.33,
+  102.96,
+  "Testing of railway staff followed anyway.",
+  "O"
+ ],
+ [
+  "E02-A2-42",
+  102.96,
+  105.74,
+  "Holmgren's own test, with coloured wool.",
+  "O"
+ ],
+ [
+  "E02-A2-43",
+  105.74,
+  109.13,
+  "A much later look said the crash cannot be",
+  "P"
+ ],
+ [
+  "E02-A2-44",
+  109.13,
+  111.14,
+  "attributed to colour blindness alone.",
+  "P"
+ ],
+ [
+  "E02-A2-45",
+  111.14,
+  113.17,
+  "Either way, colour blindness",
+  "Q"
+ ],
+ [
+  "E02-A2-46",
+  113.17,
+  115.53,
+  "wasn't a curiosity anymore. People",
+  "Q"
+ ],
+ [
+  "E02-A2-47",
+  115.53,
+  117.86,
+  "believed it could cost lives.",
+  "Q"
+ ],
+ [
+  "E02-A2-48",
+  117.86,
+  121.13,
+  "Think of the last time you stopped at a red light without thinking.",
+  "R"
+ ],
+ [
+  "E02-A2-49",
+  121.13,
+  124.63,
+  "You trusted a colour. Every train driver",
+  "R"
+ ],
+ [
+  "E02-A2-50",
+  124.63,
+  126.83,
+  "reading those signal lamps did the same.",
+  "R"
+ ],
+ [
+  "E02-A2-51",
+  126.83,
+  130.09,
+  "And in Manchester, what was left of Dalton's",
+  "S"
+ ],
+ [
+  "E02-A2-52",
+  130.09,
+  132.2,
+  "eyes was still sitting there.",
+  "S"
+ ],
+ [
+  "E02-A2-53",
+  132.2,
+  134.23,
+  "Nobody could read it yet.",
+  "S"
+ ],
+ [
+  "E02-A2-54",
+  134.23,
+  137.61,
+  "1986. Jeremy Nathans and colleagues find the",
+  "T"
+ ],
+ [
+  "E02-A2-55",
+  137.61,
+  139.91,
+  "genes for the eyes three colour pigments.",
+  "T"
+ ],
+ [
+  "E02-A2-56",
+  139.91,
+  141.97,
+  "The long -wave and middle -wave ones,",
+  "U"
+ ],
+ [
+  "E02-A2-57",
+  141.97,
+  144.05,
+  "so -called red and green, sit",
+  "U"
+ ],
+ [
+  "E02-A2-58",
+  144.05,
+  146.37,
+  "side by side on the X chromosome.",
+  "U"
+ ],
+ [
+  "E02-A2-59",
+  146.37,
+  148.81,
+  "Three pigments. Hold that number.",
+  "U"
+ ],
+ [
+  "E02-A2-60",
+  148.81,
+  152.24,
+  "Changes in that pair cause red -green colour blindness.",
+  "U"
+ ],
+ [
+  "E02-A2-61",
+  152.24,
+  154.71,
+  "Now, at last,",
+  "V"
+ ],
+ [
+  "E02-A2-62",
+  154.71,
+  157.01,
+  "there was a way in. But",
+  "V"
+ ],
+ [
+  "E02-A2-63",
+  157.01,
+  159.16,
+  "to test what exactly?",
+  "V"
+ ],
+ [
+  "E02-A2-64",
+  159.16,
+  162.31,
+  "The old answer most people had trusted. Thomas",
+  "W"
+ ],
+ [
+  "E02-A2-65",
+  162.31,
+  165.37,
+  "Young's. To be fair, he was careful.",
+  "W"
+ ],
+ [
+  "E02-A2-66",
+  165.37,
+  168.31,
+  "He noted, Dalton's blue fluid has not",
+  "X"
+ ],
+ [
+  "E02-A2-67",
+  168.31,
+  170.32,
+  "been observed by anatomists.",
+  "X"
+ ],
+ [
+  "E02-A2-68",
+  170.32,
+  172.59,
+  "Here's the part that gets me.",
+  "X"
+ ],
+ [
+  "E02-A2-69",
+  172.59,
+  175.97,
+  "Young's big idea was that each spot of your eye has",
+  "Y"
+ ],
+ [
+  "E02-A2-70",
+  175.97,
+  178.46,
+  "just three kinds of light -sensitive particle.",
+  "Y"
+ ],
+ [
+  "E02-A2-71",
+  178.46,
+  181.39,
+  "He's the man who made that idea famous.",
+  "Y"
+ ],
+ [
+  "E02-A2-72",
+  181.39,
+  184.51,
+  "And that idea is exactly what you need",
+  "Z"
+ ],
+ [
+  "E02-A2-73",
+  184.51,
+  186.67,
+  "to read Dalton's fragments.",
+  "Z"
+ ],
+ [
+  "E02-A2-74",
+  186.67,
+  189.65,
+  "Which means the man whose idea",
+  "ZA"
+ ],
+ [
+  "E02-A2-75",
+  189.65,
+  192.75,
+  "unlocks the fragments is the man those",
+  "ZA"
+ ],
+ [
+  "E02-A2-76",
+  192.75,
+  194.95,
+  "fragments would prove wrong.",
+  "ZA"
+ ],
+ [
+  "E02-A2-77",
+  194.95,
+  197.65,
+  "First then, we need Young's idea.",
+  "ZB"
+ ],
+ [
+  "E02-A2-78",
+  197.65,
+  200.28,
+  "And it starts on the screen in front of you.",
+  "ZB"
+ ]
+]

@@ -28,7 +28,7 @@ a2-25 | The long-wave and middle-wave ones, so-called red and green, sit side by
 a2-26 | Changes in that pair cause red-green colour blindness. | E2-13 | the two bands glow, the rest dims
 a2-27 | [short pause] So now the fragments could finally be read. Read against what, though? | reflection | the shelf window and the chromosome window side by side
 a2-28 | The standard answer for Dalton. And it came from Thomas Young. | E2-03,E2-04 | the row of books from act 1, redrawn in cyanotype, Young's name on the first spine
-a2-29 | To be fair, he was careful. He noted Dalton's blue fluid "has not been observed by anatomists." | E2-04 | real 1807 note, that line underlined
+a2-29 | To be fair, he was careful. He noted Dalton's blue fluid "has never been observed by anatomists." | E2-04 | real 1807 note, that line underlined
 a2-30 | And Dalton's own words pointed him at red. "A shade, or defect of light." | E2-35 | Dalton's 1798 phrase, callback from act 1, in period type
 a2-31 | Here's the part that gets me. | reflection | everything stills
 a2-32 | Young is the man who made the three-receptor idea famous. Just three kinds of light-sensitive particle in each spot of your eye. | E2-14 | three small shapes drawn on one point of a retina, Young's name above
