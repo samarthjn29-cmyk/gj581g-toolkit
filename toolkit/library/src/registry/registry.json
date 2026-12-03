@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T15:05:21.286Z",
+ "generated": "2026-12-03T15:16:23.328Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4848,6 +4848,54 @@
    "status": "Active",
    "use": "Best use: base map for travelling maps and pins; no limit on uses as a base layer (it is a map base like a typeface), labels added by us. Limit: none as a base layer; place and country labels are our own overlay (Natural Earth names are not shown as-is). Not for: a map of a past era without a clear modern label (it shows today's borders).",
    "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-111": {
+   "id": "SRC-111",
+   "folder": "11_Sources",
+   "name": "KLMonorail_RedSignal_Pexels38272667",
+   "paths": [
+    "public/assets/sources/klmonorail_signal_pexels38272667.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage/ground for WCL-E02 act 2 shot G (In plain words? Trains and ships were talking in colour.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-112": {
+   "id": "SRC-112",
+   "folder": "11_Sources",
+   "name": "TrainCabinFront_Pexels36777744",
+   "paths": [
+    "public/assets/sources/train_cabin_front_pexels36777744.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage/ground for WCL-E02 act 2 shot R (Every train driver reading those signal lamps did the same.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-113": {
+   "id": "SRC-113",
+   "folder": "11_Sources",
+   "name": "OptometristPhoropter_Pexels39995341",
+   "paths": [
+    "public/assets/sources/optometrist_phoropter_pexels39995341.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage/ground for WCL-E02 act 2 shot V (Now, at last, there was a way in. But to test what, exactly?). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-114": {
+   "id": "SRC-114",
+   "folder": "11_Sources",
+   "name": "ScientistTalkingLab_Pexels10598658",
+   "paths": [
+    "public/assets/sources/scientist_talking_lab_pexels10598658.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage/ground for WCL-E02 act 2 shot U (The long-wave and middle-wave ones ... sit side by side on the X chromosome.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence.",
+   "maxBeats": 2,
    "maxShare": null
   }
  }
