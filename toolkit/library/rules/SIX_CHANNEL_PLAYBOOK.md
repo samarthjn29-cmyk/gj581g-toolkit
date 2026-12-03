@@ -1,22 +1,29 @@
 # Six-channel playbook (read FIRST, before planning any shot)
 
-Sam, 3 Dec 2026: "I feel like I have been repeating the same thing regarding us following the 6 channels but it seems like this instruction keep on getting missed."
+Sam, 3 Dec 2026: "I feel like I have been repeating the same thing regarding us following the 6 channels but it seems like this instruction keep on getting missed." And: "It's better to write the rules which imitates the channel structure which we are trying to achieve. Check your rules again and make them full proof."
 
-Our frames must look like Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown would have cut them. This is not a final check: it is how every shot is planned. Full studies are in project styles/ (BACKGROUNDS, VOX/JH TEXTURE, POLYMATTER_SEARCHPARTY_VISUAL, PHILEDWARDS_HOWTOWN_VISUAL, ART_STYLE, EXPLAINING_SCIENCE, OPENINGS_ACT_TURNS, THUMBNAIL, TITLES); this page is the working summary.
+Our frames are built the way Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown build theirs. **The reference is `CHANNEL_GRAMMAR.md`**: for every shot type it gives what the channels put in the ground, the middle and the front, with measured shares and their own examples (channel, video, time), and the act-level mix our act must match within a band. This page is only the entry point. (Rewritten 3 Dec 2026; the earlier nine-point list is replaced by the grammar, see RULES_AUDIT_2026-12-03.md.)
 
-## When it applies (three times per act, not once)
-1. **Director plan / brief:** every shot names the channel and the device it borrows ("Phil Edwards: plate-data caption beside the real print"). A shot that can't name one is redesigned before it is built.
-2. **Stills / look sheet:** the nine-point check in DESIGNER.md, written to `six_channel_check.md`; every FIX fixed before Sam sees anything.
-3. **The render:** the same nine points on the moving cut (marks leave before cuts; nothing lingers; holds and moves calm).
-Claude (the producer) also checks the look sheet against this page before sending it; a sheet with plain grounds, floating small items or repeats is never sent.
+## Read in this order
+1. `CHANNEL_GRAMMAR.md` (the measured grammar: sections 1-3).
+2. `TOOLBOX.md` (the few hard rules, then the toolbox of devices).
+3. `WORKFLOW_GUARDS.md`, then your role file (DIRECTOR / DESIGNER / EDITOR) and `DIRECTOR_NOTES.md`.
 
-## What their frames have (the nine points)
-1. Grounds are pictures (TOOLBOX 7d: >=60% of shots a map, footage, place/period photo, art plate, toned or blurred copy of the photo, or a collage of real sources; plain colour <=20%, data and quotes only). Grounds from the shot's own material: the page crisp and lit (or dark) behind its card, never dimmed and blurred to a wash, the photo's own blur, a collage of the real sources, real paper with grain and light fall-off. Plain colour only for data, with a grid or pattern.
-2. Frames filled: subject at least ~60% of the height; one focal point; one strong label.
-3. Real sources first; drawing only for what cannot be shown (~15%), tagged.
-4. Pictures rarely repeat: new sources every act; a return shows a new detail crop; layouts vary (not more than 3 times per act, never twice running).
-5. Each era its own look; modern footage clean; each act its own label style.
-6. Devices they use (pick per shot): year stamps inside real items; archival at its own shape over its blur; held layouts that change by builds and strikes; one lit phrase on a dimmed page; portrait badges with name chips; dot-and-leader callouts; plate-data captions; serif labels in the picture's empty space; real beside drawn; thin line across a page with the phrase lifted; red-pen ring/underline/arrow (one per beat); data grounds with a grid; split-screen "aha"; one diagram held and built a piece per sentence.
-7. Text crisp, never textured; no credits on screen; honest tags.
-9. Vivid, never dull (Sam, 3 Dec 2026: "I don't think none of the 6 channels use dull colors in their videos"): every frame has real darks beside bright subjects and at least one saturated accent (signal red, highlighter yellow, the real red/green/blue of cones and genes), carried by a picture ground toned in the act's colours, not by an empty coloured sheet (TOOLBOX 7d). Even archival frames (Johnny Harris, Vox) keep deep blacks and clean whites; colour fields (PolyMatter, Search Party) are bold, not pastel. No frame is one beige, green or pink tint from edge to edge; no sepia or cream wash over a whole act. Planned in the act's colour plan (TOOLBOX 7c), measured by colour-range-check.py; the test is "would this sit in a Vox or PolyMatter video?"
-8. Calm motion: one move per shot, entrances 0.6-0.9 s, marks leave before the cut, nothing carries into the next shot.
+## When the grammar is applied (three times per act)
+1. **Director plan:** every shot names its shot type, copies that type's ground / middle / front from CHANNEL_GRAMMAR section 1, and names the channel example it follows (its *reference pair*). Our own real sources fill it.
+2. **Stills / look sheet:** `scripts/preflight.sh` measures the act against the grammar (ground mix and attested grounds, shot-type mix, colour) and the Designer writes `six_channel_check.md` with the reference pair per shot; PASS only if our frame would sit in that channel's video.
+3. **The render:** the same reference pairs on the moving cut, plus calm motion (one move per shot, entrances 0.6-0.9 s, marks leave before the cut).
+
+## The ten grammar rules (full text and numbers in CHANNEL_GRAMMAR section 3)
+1. A document sits as the channels place it: the page fills the frame or lies on a real sheet or desk, crisp, one phrase marked.
+2. A place is its own footage or photo, full frame.
+3. Data is built on footage, cream paper, or a saturated field with a grid, one value per beat.
+4. Words stand on a near-black panel or on the page they come from.
+5. A mechanism is drawn in its world, one diagram held and built a piece per sentence.
+6. An object is a thing in the hand or under light: on a real tabletop or paper, or in a window on black.
+7. Pictures carry the act: 51-81% picture grounds, paper 5-35%, a colour field at most 19% and one shot at a time.
+8. The act's shot types sit inside the channels' bands; at least 5 types.
+9. Colour as the vivid channels use it: real darks and lights, a strong accent in at least a quarter of frames, at most 15% dull frames.
+10. Every shot has a reference pair (the closest channel frame) and passes only if it would sit in that channel's video.
+
+Text stays crisp, never textured; honest tags; no on-screen credits; real sources first (TOOLBOX hard rules).

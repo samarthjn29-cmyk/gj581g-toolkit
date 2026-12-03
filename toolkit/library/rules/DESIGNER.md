@@ -14,18 +14,18 @@ look like this series?**
 shot changed after Sam's notes (look-sheet.py `--shots`).
 
 **Reads:** the look sheet (`python3 scripts/look-sheet.py <act.json> qa/<ep>/look_sheet.jpg`), the strict stills of
-any shot it wants closer (`node scripts/act-stills.mjs <act.json> <dir> <t1,t2> --scale 1`), `rules/STYLE_GUIDE.md`,
-the theme file (`src/themes/warmGraphite.ts` for LOK-009) and the earlier acts' look sheets in `qa/<ep>/`.
+any shot it wants closer (`node scripts/act-stills.mjs <act.json> <dir> <t1,t2> --scale 1`), `rules/CHANNEL_GRAMMAR.md` (first), `rules/STYLE_GUIDE.md`,
+the act's theme file (`src/themes/`; LOK-036/037 from episode 2) and the earlier acts' look sheets in `qa/<ep>/`.
 
 ## What the Designer judges (per shot)
 1. **Craft:** does the picture look made by a designer, or like a default? A bare line diagram, a lone small object on a
    big canvas, clip-art shapes, placeholder boxes, unstyled text, a stock photo that looks like stock: flag them.
-2. **Series look:** does it match `STYLE_GUIDE.md` and the acts already locked: grounds, paper, cut-outs, chips,
+2. **Series look:** does it match `CHANNEL_GRAMMAR.md` first (where the two differ, the grammar wins), then `STYLE_GUIDE.md` and the acts already locked: grounds, paper, cut-outs, chips,
    tags, type, accent use, texture, the way real pictures are treated (scan on desk, sticker, halftone cutting)?
 3. **Type:** one family per role (serif for quotes and titles, mono for tags), sizes from the guide, nothing under
    20 px at 1080p, line lengths readable, no orphans, no clashing weights.
 4. **Colour:** accent on one focal thing only (about 10% of the frame at most); data colours (reported or imagined
-   colours) never in the theme accent; contrast of text at least 4.5:1 on what is behind it. **Harmony (26 Nov 2026):** the frame keeps to the act's palette (STYLE_GUIDE "Colour harmony" 1-6): 60/30/10, one accent, at most two story colours, colour fields in one family, no accent clashing with a story colour; read `scripts/harmony-check.py` and give each frame over its limit a reason or a MUST fix.
+   colours) never in the theme accent; contrast of text at least 4.5:1 on what is behind it. **Harmony (26 Nov 2026, amended 3 Dec 2026):** at most two story colours on a frame and no accent clashing with a story colour; read `scripts/harmony-check.py` and give each frame over its limit a reason or a MUST fix. Brightness range and accent strength follow CHANNEL_GRAMMAR "Colour, measured" (STYLE_GUIDE's 60/30/10 "at most 10% colour" and "one warm family" are superseded there).
 5. **Hierarchy:** one thing to look at first; tags and credits clearly secondary; nothing competing with the subject.
 6. **Texture and finish:** real pictures carry their texture (paper, halftone, grain) and sit in the frame (shadow,
    edge, light) rather than floating; digital-flat pieces next to textured ones are flagged.
@@ -44,15 +44,15 @@ the theme file (`src/themes/warmGraphite.ts` for LOK-009) and the earlier acts' 
 - It may propose a different picture treatment (e.g. a halftone cutting instead of a drawing), never a new picture
   that is not registered: new pictures go through the register first.
 
-## Six-channel alignment check (Sam, 3 Dec 2026: "We should check for this every time we create the look sheet")
-Every look sheet, at every gate and every revision, gets this check before Sam sees it. Compare each frame with how Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown would build it (studies in project styles/). Judge at look-sheet size. Write the result as a table in the act's qa folder (`six_channel_check.md`: shot, PASS / FIX, which item, the fix) and fix every FIX before the sheet goes to Sam; the Gate 2 card reports the counts.
-1. Ground built from the shot's own material; no plain colour (data only, with a grid or pattern).
-1a. A picture behind the subject (TOOLBOX 7d): a frame whose ground is only paper or colour is FIX unless it is a document on a desk or a data/quote shot within the act's 20% colour-field share.
-1b. Vivid, never dull (playbook point 9; Sam: "I don't think none of the 6 channels use dull colors"). Colour and contrast: the frame has real darks and lights and a saturated accent; it follows the act's colour plan; no beige-on-beige, green-on-green or pink haze (colour-range-check.py must pass, and by eye: a frame that looks muted or sepia is FIX even if the script passes).
-2. Frame filled: the subject at least ~60% of the height; no small items floating on empty space.
-3. Real source first; anything drawn is needed, tagged, and the act's drawn share is about 15% or less.
-4. No repeats: a picture in at most 2 shots of the act, no layout more than 3 times or twice in a row (the repeat check); returns show a new detail crop.
-5. Each era in its own look; TODAY footage clean; the act's own label style.
-6. One clear focal point and one strong label; text crisp, never textured; no on-screen credits.
-7. Marks on their subject and leaving before the cut.
-8. Would one of the six channels plausibly cut this frame? If not, say which channel's device would fix it.
+## Six-channel alignment check with reference pairs (Sam, 3 Dec 2026: "We should check for this every time we create the look sheet"; reference pairs added 3 Dec 2026 with CHANNEL_GRAMMAR.md)
+Every look sheet, at every gate and every revision, gets this check before Sam sees it. Judge at look-sheet size and on the full-size still of any doubtful shot. Write it as a table in the act's qa folder, `six_channel_check.md`, with these columns:
+
+| shot | shot type | reference pair (channel, video, time, from CHANNEL_GRAMMAR section 1) | ground / middle / front: ours vs theirs | verdict | fix |
+
+1. **Shot type.** Name it (document, person, place, map, data, quote, mechanism, object, footage modern, footage archival, card, drawn plate).
+2. **Reference pair.** Name the closest channel frame from CHANNEL_GRAMMAR section 1 for that shot type (its own examples, not our past builds). If the study cited there is not in front of you, describe the frame from the grammar text.
+3. **Compare layer by layer.** Ground: is it a ground the channels use for this type, at their strength (crisp, not dimmed to a wash)? Middle: is the subject as large and as real as theirs? Front: one mark or label, as theirs?
+4. **Verdict: PASS only if our frame would sit in that channel's video** without looking out of place (ground, scale, colour, finish). Otherwise FIX, with the exact change that brings it to the reference (e.g. "ground: the page itself full frame, as Vox 3:06; chip moves to the margin").
+5. Fix every FIX before the sheet goes to Sam; the Gate 2 card reports the counts and the act's grammar check results (ground mix, shot mix, colour). `scripts/preflight.sh` fails when the table is missing, has a FIX row, or has no reference column.
+
+Still judged on every frame, as before: text crisp, never textured, 20 px floor, 4.5:1 contrast; no on-screen credits; real source first, drawn about 15% or less and tagged; no repeats (the repeat check); marks on their subject and leaving before the cut; one focal point and one strong label; the frame filled (subject about 60% of the height or more, as in the channels' frames).

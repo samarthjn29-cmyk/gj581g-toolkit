@@ -10,11 +10,21 @@ per frame (Lab, 240x135):
   FAIL FLAT      if Lspread < 35                                  (washed-out, little dark-to-light range)
   FAIL NO-ACCENT if accent < 25 and Lspread < 70 on a tinted frame (mean C* >= 6): a pastel wash with nothing to hold the eye
   A black-and-white photo with real darks and lights passes; a beige page on beige does not.
+  A saturated colour field (accent >= 30) is not FLAT: PolyMatter's red chart field and Search Party's chart panels have
+  little light-to-dark range but carry full colour (3 Dec 2026: the old FLAT rule flagged 18 of 18 such channel frames).
 
 per act (frames in order):
   family = brightness band (dark < 35 L*, light > 65, else mid) + hue bucket (60 deg) or 'neutral'
   FAIL if fewer than 3 brightness bands appear, or more than 3 frames in a row share one family,
-  or fewer than 25% of frames carry an accent (>= 30).
+  or fewer than 25% of frames carry an accent (>= 30), or more than 15% of frames are flagged dull.
+
+Measured on the six channels (rules/CHANNEL_GRAMMAR.md, "Colour, measured"; 688 frames, 12 videos, same thresholds):
+  median L* spread 65 (57-69 by channel); accent >= 30 in 39% of frames (12-68%; PolyMatter 51%, Search Party 68%);
+  frames flagged dull 6-36% by video (PolyMatter 6-7%, Search Party 9-22%, Howtown's parchment drawings up to 81%);
+  all three brightness bands in 10 of 12 videos; one colour family runs up to 8-13 frames (16-26 s) in their footage runs.
+  So the per-frame thresholds are kept; the act gate imitates the vivid end of the six (PolyMatter/Search Party):
+  dull frames at most 15% of the act, accent in at least 25% of frames, all three brightness bands, a family at most
+  3 look-sheet tiles running (about 15 s at our shot length, inside the channels' 16-26 s).
 usage: colour-range-check.py STILLS_DIR"""
 import sys, glob, os
 import numpy as np
@@ -37,7 +47,7 @@ for f in files:
     else:
         hsd, hue = 0.0, None
     flag = 'ok'
-    if ls < 35: flag = 'FLAT'
+    if ls < 35 and acc < 30: flag = 'FLAT'
     elif hsd < 12 and acc < 30 and ls < 60: flag = 'ONE-TONE'
     elif acc < 25 and ls < 70 and C.mean() >= 6: flag = 'NO-ACCENT'
     bad += flag != 'ok'; accents += acc >= 30
@@ -52,6 +62,7 @@ act_fail = []
 if len(bands) < 3: act_fail.append(f"only {sorted(bands)} brightness bands (need dark, mid and light)")
 if worst > 3: act_fail.append(f"{worst} frames in a row share one colour family (max 3)")
 if accents / n < 0.25: act_fail.append(f"accent colour in {accents}/{n} frames (need 25%)")
+if bad / n > 0.15: act_fail.append(f"{bad}/{n} frames dull ({100*bad//n}%; the vivid channels 6-22%, gate 15%)")
 for m in act_fail: print("ACT FAIL:", m)
-print(f"{bad} dull frames; act checks {'FAIL' if act_fail else 'ok'}")
-sys.exit(1 if bad or act_fail else 0)
+print(f"{bad} dull frames of {n}; act checks {'FAIL' if act_fail else 'ok'}")
+sys.exit(1 if act_fail else 0)

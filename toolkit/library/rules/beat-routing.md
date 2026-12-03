@@ -13,6 +13,9 @@ Only Active assets render (Master_Asset_Registry); the Registry_Check column mus
 | 6 | Web, spec or process evidence | CleanUICard (VIS-006) | Calm | 3-6 s, 2-5 rows |
 | 7 | Chapter or thesis turn | ChapterSlate (VIS-007) | Reset | 2.5-4 s |
 
+## Shot types (CHANNEL_GRAMMAR.md, 3 Dec 2026)
+Every component maps to a channel shot type, used by `scripts/shot-mix-check.py` and `scripts/ground-mix-check.py` (the map is in `scripts/grammar.py`). Document: PageStage, ArchivalScanCard, PageSpread, SourcePageStory, LedgerCard, CleanUICard, SpotlightIsolator, HeadlineMatchCut, SourceWall, SplitComparisonCard. Object: CutoutRig, ObjectEntrance, ObjectStory, ParallaxCutout, Photo25D. Footage (modern): FootagePlate, FootageMontage, StillsMontage. Map: TravellingMap, PeriodMapPlate, BuildUpMap, ColourPathMap, EarthFlyIn. Data: MinimalDataChart, ConeCurveChart, YearCounter, TimelineRail, SwatchRows, ScaleCompare, ScaleField. Quote/text: KineticLine, KeywordPanel, WhatWeKnow. Mechanism: MechanismStage, CutawayCallout, EyeDissection, SpectrumStrip, RayFollow, EngravingPlate, EvidenceChain, LensDive. Card: ChapterSlate, SeriesTitleCard. Drawn plate: LinocutPlate, ScreenprintLandscape, RisoPlate, CyanotypePrint and the other art plates. Where the default mislabels a shot (a CutoutRig of a portrait is a person; footage from 1950 is archival), set `"shotType"` on the beat (DOC, PER, PLC, MAP, DAT, TXT, MEC, OBJ, FTM, FTA, CRD, ILL), and `"groundClass"` if the ground spec cannot say it.
+
 ## Pace (Sam, 22 Nov 2026: "We will go for a calmer version")
 - A change on every 2.0-3.5 s phrase, but a change can sit inside the shot (a highlight sweeps, a row lights, a number counts).
   A new layout or picture about every 2-4 beats (6-12 s).

@@ -1,5 +1,7 @@
 # Style guide: Where Colour Lives (LOK-009 Warm Graphite)
 
+> **Order of authority (3 Dec 2026):** `CHANNEL_GRAMMAR.md` (the six channels, measured) comes first; where a line below disagrees with it, the grammar wins and the line is marked SUPERSEDED with its reason. History is kept, not deleted.
+>
 > **Superseded in part (Sam, 3 Dec 2026, dull act 2 frames):** wherever this guide says to dim, soften, pale or tint a page, art plate or ground (lit phrase on a page dimmed ~40%, softened art 0.45-0.55, dim states in the warm family, theme tint over grounds), the result must still pass SIX_CHANNEL_PLAYBOOK point 9 and colour-range-check.py: real darks, clean brights, one saturated accent, no one-colour frame. The theme's cream tint never greys out an accent. When the two conflict, point 9 wins.
 
 
@@ -7,10 +9,10 @@ The Designer's reference (rules/DESIGNER.md). Seeded 24 Nov 2026 from the theme 
 board and the locked acts 1-2 and act 3 v5. Each later line carries its date and who settled it.
 
 ## Grounds
-- Default: warm graphite `#2F2D2C` with the soft corner light; at most 40% of an act on graphite (ground rule, 23 Nov).
+- Default: warm graphite `#2F2D2C` with the soft corner light; at most 40% of an act on graphite (ground rule, 23 Nov). **[SUPERSEDED 3 Dec 2026: a theme canvas is a flat colour field; the channels put a colour field behind 4% of frames (band 0-19%, one shot at a time) and there is no default ground: each shot type has its own grounds. See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 - Documents lie on the paper desk (LOK-027, light or dark desk); places on lit period maps (MAP-011); a person or the
-  person a line points to as a blur ground (LOK-028), dark and soft, never sharp enough to compete with what is on it.
-- No ground three shots running; four or more grounds an act.
+  person a line points to as a blur ground (LOK-028), dark and soft, never sharp enough to compete with what is on it. **[SUPERSEDED 3 Dec 2026: documents: the page fills the frame (49%) or lies on a sheet/desk (24%); places: their own footage or photo (100%); a map for map shots; a person: own footage or photo, a blur copy only as Search Party's archival card (attested once). See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
+- No ground three shots running; four or more grounds an act. *(kept; the act's ground changes are also measured against the channels' 1.4-7.6 a minute by ground-mix-check.py)*
 
 ## Real pictures (always real first; never a photo alone on screen)
 - Pages and scans: on the desk with a shadow, a highlight in accentSoft on the words being read, the source tag below.
@@ -37,18 +39,18 @@ board and the locked acts 1-2 and act 3 v5. Each later line carries its date and
 
 ## Colour harmony (Sam, 26 Nov 2026: "colors on our videos should not feel too much"; background option A)
 Every frame is built from a small palette that belongs together:
-1. **60 / 30 / 10.** About 60% ground (cream or graphite), 30% neutrals (ink, paper, greyscale scans), at most 10% colour.
+1. **60 / 30 / 10.** About 60% ground (cream or graphite), 30% neutrals (ink, paper, greyscale scans), at most 10% colour. **[SUPERSEDED 3 Dec 2026: the channels' grounds are pictures (66%), not cream or graphite; colour is measured as a strong accent in 25-68% of frames and a full light-to-dark range (CHANNEL_GRAMMAR "Colour, measured"). See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 2. **One accent per act.** The theme's accent is the only invented colour. No second highlight colour, ever.
 3. **Story colours only when they are the story.** A data colour (the geranium's pink, Dalton's sky-blue, a swatch)
    appears when the line is about it, at most two story colours on a frame; anything else on screen goes neutral.
 4. **Colour fields are one family.** Moving background colour fields (OpticalStack blobs) are shades of one warm
    family around the accent (LOK-033: `#FF9A7A #FFC9A8 #F2B48C #FFD9C2`), or a tint of the shot's story colour; never
-   unrelated hues side by side.
+   unrelated hues side by side. **[SUPERSEDED 3 Dec 2026: "one warm family" made frames one colour from edge to edge; the channels' colour fields are saturated house colours with a grid (PolyMatter red, Search Party black panel) and appear behind data only. See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 5. **The accent never fights a story colour.** No accent chip or highlight sitting on, or right beside, a photo or swatch
    whose own colour clashes with it (tomato on a pink petal): that chip goes paper/ink. A chip that names a story
    colour may take that colour instead of the accent.
 6. **Footage and photos are graded part-way to the palette** (warmth, slightly lower saturation) unless their colour is
-   the evidence (the geranium, the screen's sub-pixels, a spectrum).
+   the evidence (the geranium, the screen's sub-pixels, a spectrum). **[SUPERSEDED 3 Dec 2026: the channels leave archive in its own colour and grade modern footage lightly and naturally (POLYMATTER_SEARCHPARTY study 2); look lift B already replaced the desaturation. See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 7. **Checked:** `scripts/harmony-check.py CLIP ACT.json` at Gate 3 (and on the look-sheet frames at Gate 2): at most 3
    colour families on a frame (4 on a shot whose subject is colour itself), loud (very saturated) area at most 25%.
    It reports; the Designer reads it, and a frame over the limit needs a reason in the review or a fix.
@@ -56,7 +58,7 @@ Every frame is built from a small palette that belongs together:
 ## Motion and finish
 - Calm motion: slow drift on held frames, eased moves, no overshoot except sticker pops; designed transitions between
   scenes (push, slide, band, match, morph, cut on action), hard cuts inside a scene.
-- Cinematic finish on every act (LOK-030): light grain, warm grade, soft vignette.
+- Cinematic finish on every act (LOK-030): light grain, warm grade, soft vignette. *(amended 3 Dec 2026: the finish is LiftFinish, look lift A below; "warm grade" never greys an accent or tints a whole frame one colour; TODAY footage and archival scans get nothing added)*
 - Drawn spectra and light patches are smooth gradients with feathered edges and fading ends, never stepped bands (PerspectiveGrid fan `smooth`; Designer, act 4, 25 Nov 2026).
 - Props in a drawn room (boards, screens, tables) are shaded objects with texture, thickness and a contact shadow, never flat panel rectangles; name and credit tags are dark chips, also on the rail (TimelineRail `labelTone: "chip"`; Designer, act 4, 25 Nov 2026).
 - Strike-throughs on keyword chips should be ink, keeping the accent for the one replacement chip (Designer SHOULD, act 4; not yet built).
@@ -75,15 +77,15 @@ Every frame is built from a small palette that belongs together:
 Sam, at WCL-E01 act 6 Gate 2: "We need to bring in a lot more variety in our backgrounds as we are using a similar kind of background everywhere. Specifically the background where we are reading the excerpts from the studies can use frequent changes or different types of presentation." Plan chosen: "Act 6 now + standing rule (Recommended)"; acts 1-5 stay as locked.
 1. A page is never shown the same way twice in a row. The ways: ArchivalScanCard (card + quote column), PageStage VIS-072 `pan` (full width, the camera glides line to line), `spotlight` (page dark but one lit line), `clip` (key lines torn out on a colour field), `lift` (lines lift off a blurred page), `book` (two facing pages open on a desk), PageSpread VIS-045.
 2. An act with 5 or more page shots uses at least 4 of those ways.
-3. The ground under pages rotates: cream desk, dark desk, a colour field from the act's family, the blurred page itself, a dimmed period picture, an art plate; no one ground over about a third of the act (ground-check shares).
+3. The ground under pages rotates: cream desk, dark desk, a colour field from the act's family, the blurred page itself, a dimmed period picture, an art plate; no one ground over about a third of the act (ground-check shares). **[SUPERSEDED 3 Dec 2026: the channels put a document on its own page filling the frame (49%), a sheet or desk (24%), footage (12%) or a black panel (7%); a colour field (Howtown only) is a WARN, a blurred page and a dimmed picture are not attested. The ways of showing a page (point 1) still rotate. See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 4. Fact-check veils still rule: lines that must never read get PageStage `covers` (or ArchivalScanCard `callout.cover`) from frame 0, checked on the 0.35 s still.
 Checked by `scripts/gate2-qa.mjs` (same layout twice in a row and fewer than 4 layouts are critical).
-5. Art plates are page grounds too (Sam, 30 Nov 2026: "What can also be done is to use art types as backgrounds."; "Rule + act 6 at Gate 3"): a PageStage clip or lift may lie on a softened art plate (soften 0.4-0.5) from the video's art set, within each plate's per-episode limit, never behind data, maps or numbers; the page itself stays the evidence. WCL-E01 act 6: E2 on the abstract brush pool, P on the screenprint fells.
+5. *(amended 3 Dec 2026: an art plate behind a page is attested once (Howtown, Brain rot, 1:08: a book page over a painting), at full strength, not softened; ground-mix-check WARNs it)* Art plates are page grounds too (Sam, 30 Nov 2026: "What can also be done is to use art types as backgrounds."; "Rule + act 6 at Gate 3"): a PageStage clip or lift may lie on a softened art plate (soften 0.4-0.5) from the video's art set, within each plate's per-episode limit, never behind data, maps or numbers; the page itself stays the evidence. WCL-E01 act 6: E2 on the abstract brush pool, P on the screenprint fells.
 
 ## Two themes, art first (Sam, 30 Nov 2026, from episode 2; sampler approved: "Approve")
 1. Each episode has a theme pair that plays against each other: episode 2 = LOK-036 Rose Clay (story: people, pages, places, the past) and LOK-037 Forest (science: the eye, light, data, today), sharing the saffron accent #F2B233. The act theme is the story theme; a science shot takes `themeId` (with `groundInTheme` when it has an art ground).
 2. A theme switch happens only on a story turn (3-6 times an act) and only through a designed transition (colour flood, ink bleed, light leak, match cut), never a plain cut. Neither theme takes more than 70% of an episode.
-3. Art plates are the default ground; the two themes are two colour moods of the same art (artPalette follows theme.art). Under evidence: softened art (0.45-0.5) or textured paper; behind a quote: softened art; under data: no art, the theme's textured canvas only; a flat colour field only for a brief beat.
+3. Art plates are the default ground; the two themes are two colour moods of the same art (artPalette follows theme.art). Under evidence: softened art (0.45-0.5) or textured paper; behind a quote: softened art; under data: no art, the theme's textured canvas only; a flat colour field only for a brief beat. **[SUPERSEDED 3 Dec 2026: art is 1% of the channels' grounds; evidence sits on its page or a desk, quotes on a near-black panel or their page, data on footage, cream paper or a gridded field (CHANNEL_GRAMMAR 1). Art plates stay a toolbox item inside the drawn ~15%. See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 4. CinemaFX (VIS-073) makes art and footage cinematic: a dolly with the art ground at parallax 0.35-0.45 under a page; candle shots get radial rays from the flame (spread ~300, opacity 0.15), warm dust and flicker 0.05-0.07; an art-to-real join lands with a rack focus (7 -> 0 px); one flare on a reveal at most once a minute. Never over text that must be read, never on data.
 5. Art and real meet at least twice an act: art dives into the real picture (MacroDive) and real match-cuts back into art (FocusMatchCut at the same point, e.g. the real flame into the linocut flame).
 6. Render cost: art plates ~3 s a frame and moving transitions with motion blur up to ~15 s a frame on the 2-CPU box; an act over a WebGL globe uses `motionBlur: 6` (12 crashed Chrome); split long renders into two frame ranges, each its own 2 h job.
@@ -92,7 +94,7 @@ Reference: sampler_ep2 (G: clips WCL_sampler_ep2_look_v1_1080p.mp4; episodes_src
 ## Fewer pages, more visuals (Sam, 30 Nov 2026, act 7 Gate 2: "In Episode 1 we had used a lot of text book notes which I feel is way too much. We need to reduce our usage of that and bring in different visuals and ideas to convey our script."; "Act 7 now + rule (Recommended)", "Max 3 page shots/act")
 1. From episode 2, an act shows at most 3 page shots (a scanned page, card, strip or title page; a period drawing or plate counts as a picture, not a page). **Amended 2 Dec 2026 (six-channel rule change, below):** the cap counts read pages only (a page the camera reads: PageStage, ArchivalScanCard, PageSpread, SourcePageStory, LedgerCard); a page shown as a piece of a wall, timeline or comparison panel (SourceWall, TimelineRail, SplitComparisonCard, ObjectEntrance cards) is a picture in an arrangement and does not count. gate2-qa enforces the 3. Pick the strongest proof the line rests on; every other line gets a visual: a drawn diagram, an art plate, an object, a map, a timeline, real footage or a photo.
 2. A quote that matters can live as a quote chip over a visual instead of on its page.
-3. Texture on every frame: grounds carry Texturelabs paper or grunge, art plates move with CinemaFX (dolly with parallax, dust, light) where it helps; bare cream with only chips is a breath of one shot at most.
+3. Texture on every frame: grounds carry Texturelabs paper or grunge, art plates move with CinemaFX (dolly with parallax, dust, light) where it helps; bare cream with only chips is a breath of one shot at most. **[SUPERSEDED 3 Dec 2026: texture does not change a ground's class: textured paper is still paper and a textured colour stock is still a colour field ("real paper with grain" no longer counts as material or picture). See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 4. Page variety (above) still applies to the pages that remain. WCL-E01 act 7 was reworked to 2 text pages (Young 1807, Newton p. 90) and Newton's plate.
 
 ## From the Vox and Johnny Harris studies, standing from episode 2 (Sam, 1 Dec 2026, after act 7 Gate 3: "Series sound motif, Sound under 1 in 3 cuts, Pace 160 wpm + one demo/act, Numbers built up")
@@ -113,12 +115,12 @@ Reference: sampler_ep2 (G: clips WCL_sampler_ep2_look_v1_1080p.mp4; episodes_src
 Measured targets (median frame, `toolkit/study/frame_metrics.py` on the act's 720p): contrast 0.17-0.23 (episode 1: 0.10-0.14); true darks (under 12% brightness) 2-10% of pixels; accent strength (95th-percentile saturation) 0.6 or more on at least half the frames; colourfulness at most 55. Checked at Gate 3 beside the stillness and harmony checks.
 1. **A. The finish on every act** (LOK-038 LiftFinish): full mode on cream grounds and footage (contrast S-curve with true darks, accent vibrance, soft bloom, edge vignette, fine grain), warm mode on Rose Clay (gentler curve, vibrance 0.15, lighter vignette; Sam, 1 Dec 2026: "Lighter on Rose Clay"), soft mode on dark grounds (no curve). Grades run in RGB (LESSONS). A page being read gets nothing beyond the vignette.
 2. **B. Accents at full strength.** Still one accent per act and one or two story colours on a frame (Colour harmony stays), but the accent at full saturation, with glow on the thing being pointed at; footage graded into the episode's palette, not part-way to neutral. This replaces Colour harmony's "pale accent" practice, not its 60/30/10 rule.
-3. **C. The dark stage for the science.** Forest (LOK-037) as a lit dark stage for mechanism, eye and light shots, about a third of each act: ink lines on the deep green, colour only on the signal, glowing (MechanismStage VIS-074, CutawayCallout VIS-075, RayFollow). Switches to and from it follow "Two themes, art first".
+3. *(amended 3 Dec 2026: a deep-green theme canvas is a colour field (band 0-19%); the channels' dark stage is a near-black panel (BLACK band 0-24%: PE3 black grid, Johnny Harris space) or the mechanism's own world (satellite, parchment, its footage).)* **C. The dark stage for the science.** Forest (LOK-037) as a lit dark stage for mechanism, eye and light shots, about a third of each act: ink lines on the deep green, colour only on the signal, glowing (MechanismStage VIS-074, CutawayCallout VIS-075, RayFollow). Switches to and from it follow "Two themes, art first".
 4. **D. One effect per act at the big moment**, on a sound: a light leak, an RGB split or a glow burst (existing transitions TRN-024 LightLeak, TRN-027 RGBSplit, CinemaFX VIS-073). Never two in an act; never on a question or thesis line.
 
 ## Art as a world, in vivid colour (Sam, 2 Dec 2026)
 "We need to use art styles in a better and impactful manner. Like if we are using Linocut style, then we should use that more to have more synergy in our style. For a single act, we don't need to show just one linocut image and we can do more. Also one linocut image, may or may not come back later in the acts depending upon how useful that is." / "Align the demonstration with art style if we can. Use a lot more colors in the art." / "I want to make the video feel more lively and more richer and vibrant ... using better colors and not dull colors."
-1. Each act has a home style used richly: 3-6 plates an act (opening plate, the ground behind the demonstration, a page ground, a closing plate). A plate may return in a later act as a callback when it is useful. This replaces the per-episode plate caps of 29 Nov; the 4-5 styles per video rule stays.
+1. *(note 3 Dec 2026: plates count toward the drawn share, TOOLBOX hard rule 4, about 15%; shot-mix-check reports it)* Each act has a home style used richly: 3-6 plates an act (opening plate, the ground behind the demonstration, a page ground, a closing plate). A plate may return in a later act as a callback when it is useful. This replaces the per-episode plate caps of 29 Nov; the 4-5 styles per video rule stays.
 2. The act's demonstration is drawn inside its style (episode 2 act 1: the bench on a cyanotype wall, the leaf and seal as cyanotype prints, the watch-glass print as the hero object).
 3. Art uses true, saturated pigment colours (`PIGMENTS` in `src/layers/artPalette.ts`) instead of being pulled into the theme's muted family; the theme's saffron stays the one accent. The themes (Rose Clay, Forest) keep cards and text (Sam: "Art carries the colour (Recommended)"). Evidence stays on calm grounds.
 
@@ -126,7 +128,7 @@ Measured targets (median frame, `toolkit/study/frame_metrics.py` on the act's 72
 1. A shot that borrows one theme's type over another theme's ground (`themeId` + `groundInTheme`) has its text colour checked against the rendered ground, not the theme token; under 4.5:1 is a MUST (U1: Forest cream ink on a cream plate was invisible).
 2. Chips and tags never touch or overlap: at least 16 px between stacked chips, and a source tag never sits under or behind a keyword chip; measured on the full-size still.
 3. Text on small repeated objects (slips, spines, labels on props) obeys the 20 px floor or carries no text; only the subject object carries the words.
-4. Dim, night and veil states stay in the act's warm family (Rose Clay dark `#4A2E2A`, Forest dark `#1F3A2E`), never a cold blue-grey; any light band starts from a source inside the frame.
+4. Dim, night and veil states stay in the act's warm family (Rose Clay dark `#4A2E2A`, Forest dark `#1F3A2E`), never a cold blue-grey; any light band starts from a source inside the frame. **[SUPERSEDED 3 Dec 2026: dim states keep real darks (near-black; L* < 12 covers 3-23% of the channels' pixels); a one-hue "warm family" veil made frames one colour. The light-source half stands. See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]**
 5. Anything that opens, folds or lifts (a flap, a cover, a slip) shows a finished back: paper texture, hatching, an ink edge, a fold shadow, opaque; never a flat panel with the drawing ghosting through.
 6. Everyday objects drawn for scale (a rice grain, a glass, a dish) take their real silhouette and asymmetry (tapered ends, rim highlight, meniscus); a symmetric capsule or a glowing ring reads as a default shape.
 7. One tag tone per frame: over footage and photos every mono tag is on the dark chip.
@@ -138,7 +140,7 @@ Elements in use (Sam approved A B C D F G J on 2 Dec 2026 and N O P Q the same d
 - **A year stamp** `/1834` top-left inside each real period item, in on its first beat, held. **One per real item**, not one per shot (a held arrangement of three period cards carries three, each in with its card).
 - **B archival at its own shape** on a rounded card over its own blur (LOK-028), or pillarboxed; never cropped to fill 16:9.
 - **C/D one held layout with builds**, strikes in ink, a list that slides.
-- **F one phrase lit** on a real page (the rest dims about 40%). **J** a red-ringed dot, leader and pill on a real photo or print, one per shot.
+- **F one phrase lit** on a real page (the rest dims about 40%). **[SUPERSEDED 3 Dec 2026: the page stays crisp and lit; the phrase gets a flat highlighter (Phil Edwards) or a colour box (Search Party, Serbian fans 17:37), as the channels do; nothing dims the page. See CHANNEL_GRAMMAR.md, RULES_AUDIT_2026-12-03.md.]** **J** a red-ringed dot, leader and pill on a real photo or print, one per shot.
 - **G** the portrait badge (round, accent ring, mono name chip); no invented portraits.
 - **N plate data** (Phil Edwards PE3): 2-4 short lines of light mono caps beside a hero print or page, no chip, a thin pen-red rule at the left (Label `plain` + `rule`), taken from the register only (what it is, year, medium or edition, page); a label, not a credit (a likeness's maker is allowed, archives and licences are not). Once or twice an act.
 - **O labels set in the picture's own space** (Howtown): small Fraunces italic (the theme serif; no new face), no chip, in the photo's empty area (sky, wall, leaves, a dish's rim), never over a face or page text, one per beat, 4.5:1 with its soft shadow (Label `plain` + `face: "serif"`). Used where it reads better than a chip; keyword chips stay for story turns.
@@ -148,6 +150,9 @@ Caps changed for these elements (each still checked):
 1. **Footage share:** present-day footage and photos (VIS-016 FootagePlate + VIS-052 FootageMontage) up to **30%** of an act and of an episode (was 15% of an episode; act 1 sits at 27%). gate2-qa and beatsheet-check (register K) enforce it.
 2. **Read pages:** max 3 an act, walls, rails and panels not counted (above). gate2-qa enforces it.
 3. **Year stamps:** one per real item (was one per shot).
-4. **Blur grounds (LOK-028):** max **5** an act, never 3 in a row (was 3). ground-check enforces both.
+4. **Blur grounds (LOK-028):** max **5** an act, never 3 in a row (was 3). ground-check enforces both. *(3 Dec 2026: no blur-copy ground in 571 sampled channel frames; attested only for a person or archival photo on a card over its own blur (Search Party) and an object over a blurred photo (PolyMatter); ground-mix-check WARNs each use and FAILs it under a document)*
 5. **SRC-072** (the geranium photo): max 10 beats an episode (was 8), for P.
 6. **Continuations:** one picture split across two shot letters on a plain cut (WCL-E02 act 1 R2 -> S) is recorded on the second shot as `continuation: {of, why}`; gate2-qa logs the waiver instead of the clone failure. Never a dummy prop to dodge the check.
+
+## Channel grammar (3 Dec 2026)
+Sam, 3 Dec 2026: "It's better to write the rules which imitates the channel structure which we are trying to achieve." The six channels' frame structure is now measured in `CHANNEL_GRAMMAR.md` (688 frames, 12 videos) and enforced by `ground-mix-check.py`, `shot-mix-check.py` and `colour-range-check.py` in preflight. Lines above marked SUPERSEDED are kept as history; the audit is `RULES_AUDIT_2026-12-03.md`.

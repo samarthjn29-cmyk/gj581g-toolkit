@@ -1,0 +1,1 @@
+Working scripts of the 3 Dec 2026 channel-grammar measurement (frames.py = the by-eye classification; analyse.py = tables; colour_channels.py + calib.py = colour metrics on the frame sheets, which stay on Sam's computer and are not kept here).

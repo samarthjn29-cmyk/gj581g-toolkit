@@ -1,0 +1,213 @@
+{
+ "source": "CHANNEL_GRAMMAR.md, measured 3 Dec 2026: 688 frames every 2 s from 12 videos of the six channels (talking heads removed: 571)",
+ "rule": "PASS inside pooled +/-15 points; WARN outside it but inside one channel's own range (name the channel you imitate); FAIL outside both.",
+ "family": {
+  "PICTURE": {
+   "pooled": 66.2,
+   "lo": 51.2,
+   "hi": 81.2,
+   "ch_min": 40.8,
+   "ch_max": 88.8
+  },
+  "PAPER": {
+   "pooled": 20.4,
+   "lo": 5.4,
+   "hi": 35.4,
+   "ch_min": 0.0,
+   "ch_max": 50.0
+  },
+  "FIELD": {
+   "pooled": 4.5,
+   "lo": 0,
+   "hi": 19.5,
+   "ch_min": 0.0,
+   "ch_max": 11.1
+  },
+  "BLACK": {
+   "pooled": 8.9,
+   "lo": 0,
+   "hi": 23.9,
+   "ch_min": 0.0,
+   "ch_max": 19.8
+  }
+ },
+ "shot": {
+  "DOC": {
+   "pooled": 8.3,
+   "lo": 0,
+   "hi": 23.3,
+   "ch_min": 1.9,
+   "ch_max": 14.5
+  },
+  "PER": {
+   "pooled": 4.0,
+   "lo": 0,
+   "hi": 19.0,
+   "ch_min": 0.0,
+   "ch_max": 12.0
+  },
+  "PLC": {
+   "pooled": 9.9,
+   "lo": 0,
+   "hi": 24.9,
+   "ch_min": 0.0,
+   "ch_max": 32.8
+  },
+  "MAP": {
+   "pooled": 6.4,
+   "lo": 0,
+   "hi": 21.4,
+   "ch_min": 0.0,
+   "ch_max": 13.9
+  },
+  "DAT": {
+   "pooled": 10.8,
+   "lo": 0,
+   "hi": 25.8,
+   "ch_min": 0.0,
+   "ch_max": 28.0
+  },
+  "TXT": {
+   "pooled": 2.7,
+   "lo": 0,
+   "hi": 17.7,
+   "ch_min": 0.0,
+   "ch_max": 9.3
+  },
+  "MEC": {
+   "pooled": 14.6,
+   "lo": 0,
+   "hi": 29.6,
+   "ch_min": 0.0,
+   "ch_max": 53.8
+  },
+  "OBJ": {
+   "pooled": 9.8,
+   "lo": 0,
+   "hi": 24.8,
+   "ch_min": 0.0,
+   "ch_max": 30.6
+  },
+  "FTM": {
+   "pooled": 26.3,
+   "lo": 11.3,
+   "hi": 41.3,
+   "ch_min": 2.6,
+   "ch_max": 44.0
+  },
+  "FTA": {
+   "pooled": 6.0,
+   "lo": 0,
+   "hi": 21.0,
+   "ch_min": 0.0,
+   "ch_max": 14.5
+  },
+  "CRD": {
+   "pooled": 1.3,
+   "lo": 0,
+   "hi": 16.3,
+   "ch_min": 0.0,
+   "ch_max": 2.8
+  }
+ },
+ "attested": {
+  "DOC": {
+   "FTG": 12.2,
+   "PAGE": 48.8,
+   "PAPER": 24.4,
+   "BLK": 7.3
+  },
+  "PER": {
+   "FTG": 85.7,
+   "PHO": 14.3
+  },
+  "PLC": {
+   "FTG": 100.0,
+   "PHO": 0.0
+  },
+  "MAP": {
+   "SAT": 33.3,
+   "MAP": 64.1
+  },
+  "DAT": {
+   "FTG": 35.8,
+   "GRID": 26.9,
+   "PAPER": 34.3
+  },
+  "TXT": {
+   "PAGE": 26.7,
+   "BLK": 60.0,
+   "ART": 13.3
+  },
+  "MEC": {
+   "PAPER": 24.4,
+   "FTG": 17.1,
+   "SAT": 47.6
+  },
+  "OBJ": {
+   "PAPER": 38.6,
+   "FLAT": 13.6,
+   "BLK": 34.1,
+   "COL": 6.8
+  },
+  "FTM": {
+   "FTG": 92.9,
+   "COL": 7.1
+  },
+  "FTA": {
+   "FTG": 60.6,
+   "BLK": 39.4
+  },
+  "CRD": {
+   "FTG": 33,
+   "BLK": 33,
+   "COL": 33
+  }
+ },
+ "accent_share": {
+  "pooled": 36.1,
+  "our_min": 25
+ },
+ "grounds_per_minute": {
+  "pooled": 4.4,
+  "ch_min": 1.4,
+  "ch_max": 7.6,
+  "note": "ground-class changes a minute, talking heads removed: PM 1.4, SP 2.0, JH 3.8, VX 5.1, HT 6.6, PE 7.6"
+ },
+ "field_run_max_shots": 1,
+ "attested_study": {
+  "PER": {
+   "BLR": "SP2 3:28 archival photo on a rounded card over a blurred copy of itself (POLYMATTER_SEARCHPARTY study)",
+   "FLAT": "Howtown HT2 0:06 photo cards with a white mat on slate blue (PHILEDWARDS_HOWTOWN study)",
+   "PAPER": "Howtown interview cards on warm paper, HT1 11:14 (PHILEDWARDS_HOWTOWN study; frames HT2 714-746)"
+  },
+  "FTA": {
+   "BLR": "SP2 3:28 archival photo card over its own blur"
+  },
+  "OBJ": {
+   "BLR": "PM1 10:15 Honda Fit cut-out over a blurred real photo",
+   "GRID": "PE3 0:21, 4:08 real objects in a blue glow on a black grid"
+  },
+  "TXT": {
+   "BLR": "PM1 10:32 list over the defocused photo",
+   "FTG": "SP1 0:09 date line over news footage; PE1 0:33 pull-quote over the host",
+   "PAPER": "Vox: keyword and quote cards on cream paper (VOX_TEXTURE study)"
+  },
+  "DOC": {
+   "FLAT": "Howtown HT2 0:06, 9:05 pages on framed cards on slate blue (one channel only)",
+   "COL": "HT1 72 s page on a collage of the other sources",
+   "ART": "Howtown, Brain rot, 1:08-1:10: a book page over a painting (4.9% of document frames)"
+  },
+  "DAT": {
+   "BLK": "SP1 6:46, 7:25 charts in a rounded panel on near-black"
+  },
+  "MEC": {
+   "BLK": "PE3 spotlight disc on the black grid; JH nukes 122-136 s",
+   "FLAT": "Howtown HT1 6-10 s test diagram on flat slate blue",
+   "ART": "HT1 22-24 s brain drawing on a dark textured plate"
+  },
+  "MAP": {
+   "BLK": "JH nukes 114 s map inside a screen on black"
+  }
+ }
+}

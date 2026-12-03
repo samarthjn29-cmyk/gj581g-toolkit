@@ -1,43 +1,54 @@
 #!/usr/bin/env python3
-"""What is behind the subject, per shot (Sam, 3 Dec 2026: "still a lot of our frames only have just colors in the
-background. I don't think other 6 channels use just colors"). Reads the act JSON (one entry per shot) and sorts each
-shot's ground into:
-  PICTURE  a map, footage, an art plate, a blurred copy of a real photo, a collage of real sources, a real place or
-           period photo (ground kinds blur / collage / photo / map / footage, or a scene component with its own world)
-  DESK     plain paper (dark, off-white, desk, theme) under a document or page: allowed for documents
-  COLOUR   a coloured paper stock or flat colour field with nothing on it (navy, teal, oxblood, mustard, ...)
-Act rules (from the six channels: maps, photos, footage and collages carry their grounds; PolyMatter's flat colour
-field only behind charts and icon cards, with a grid):
-  PICTURE >= 60% of shots; COLOUR <= 20% and never two shots in a row; DESK + COLOUR <= 40%.
-usage: ground-mix-check.py ACT.json        exit 1 on a FAIL"""
+"""What is behind the subject, measured against the six channels (rules/CHANNEL_GRAMMAR.md, 3 Dec 2026).
+Each shot of the act gets a shot type and a ground class (scripts/grammar.py). The act must sit where the channels sit:
+
+  1. Ground families by screen time (bands from 571 measured channel frames, talking heads removed):
+       PICTURE (map, satellite, footage, photo, blur, collage, art)  pooled 66%   band 51-81
+       PAPER   (paper sheet/desk, the page filling the frame)          pooled 20%   band  5-35
+       FIELD   (flat colour, with or without grid; the theme canvas)    pooled  4%   band  0-19
+       BLACK   (near-black panel)                                      pooled  9%   band  0-24
+     PASS inside the band; WARN outside it but inside one channel's own range (say which channel you imitate);
+     FAIL outside both.
+  2. Each shot's ground is one the channels use for that shot type (grammar table F): PASS if measured (>= 5% of that
+     type's frames), WARN if only one study example attests it (named), FAIL if no channel does it.
+  3. A colour field holds one shot and hands back to a picture (PolyMatter's red chart field, Search Party's panel):
+     FIELD twice in a row is a FAIL.
+  4. Variety: the channels change ground class 1.4-7.6 times a minute (pooled 4.4; PolyMatter 1.4 ... Phil Edwards 7.6);
+     under 1.4 is a FAIL (one ground carries the act), over 7.6 a WARN.
+usage: ground-mix-check.py ACT.json      exit 1 on any FAIL"""
 import json, sys
-SCENE = {"LinocutPlate", "FootagePlate", "TravellingMap", "MapStage", "LayerStage", "ObjectStory", "LensDive",
-         "MechanismStage", "CinemaFX", "Photo25D", "EyeDissection", "ScreenprintPlate", "ArtPlate"}
-PIC_KINDS = {"blur", "collage", "photo", "map", "footage", "art", "plate", "image", "video"}
-COLOUR_STOCKS = {"navy", "teal", "oxblood", "mustard", "prussian", "signal", "red", "green", "blue", "colour", "color",
-                 "rose", "forest", "saffron", "field"}
-act = json.load(open(sys.argv[1])); shots = []; seen = set()
-for b in act["beats"]:
-    sid = b.get("shot") or b.get("id")
-    if sid in seen: continue
-    seen.add(sid)
-    g = b.get("ground") or (b.get("props") or {}).get("ground") or {}
-    kind = (g.get("kind") or "").lower(); stock = (g.get("stock") or "").lower()
-    if kind in PIC_KINDS or (not g and b.get("component") in SCENE) or g.get("srcId") or g.get("file"):
-        cls = "PICTURE"
-    elif kind == "field" or stock in COLOUR_STOCKS:
-        cls = "COLOUR"
+from grammar import BANDS, shots, band_verdict, FAMILY, SHOT_NAMES, GROUND_NAMES
+
+act = json.load(open(sys.argv[1])); S = shots(act)
+total = sum(s[4] for s in S) or 1
+fails, warns = [], []
+for sid, comp, st, gc, sec in S:
+    att = BANDS["attested"].get(st, {}); stud = BANDS["attested_study"].get(st, {})
+    if st == "ILL": verdict = "ILL"           # drawn plates: counted against the ~15% drawn share (TOOLBOX hard rule 4)
+    elif gc in att: verdict = "ok"
+    elif gc in stud: verdict = "WARN"; warns.append(f"{sid}: {SHOT_NAMES[st]} on {GROUND_NAMES[gc]} is attested once only: {stud[gc]}")
     else:
-        cls = "DESK"
-    shots.append((sid, cls, b.get("component"), kind or "-", stock or "-"))
-n = len(shots); cnt = {c: sum(s[1] == c for s in shots) for c in ("PICTURE", "DESK", "COLOUR")}
-for s in shots: print(f"{s[1]:8} {s[0]:12} {s[2] or '-':20} kind={s[3]} stock={s[4]}")
-fails = []
-if cnt["PICTURE"] < 0.6 * n: fails.append(f"picture grounds {cnt['PICTURE']}/{n} ({100*cnt['PICTURE']//n}%), need 60%")
-if cnt["COLOUR"] > 0.2 * n: fails.append(f"colour-field grounds {cnt['COLOUR']}/{n}, max 20%")
-if cnt["DESK"] + cnt["COLOUR"] > 0.4 * n: fails.append(f"paper grounds (desk + colour) {cnt['DESK'] + cnt['COLOUR']}/{n}, max 40%")
-for a, b in zip(shots, shots[1:]):
-    if a[1] == b[1] == "COLOUR": fails.append(f"colour field twice in a row: {a[0]} -> {b[0]}")
+        verdict = "FAIL"
+        fails.append(f"{sid}: {SHOT_NAMES[st]} on {GROUND_NAMES[gc]}: no channel does this; they use "
+                     + ", ".join(f"{GROUND_NAMES[g]} {v:.0f}%" for g, v in sorted(att.items(), key=lambda x: -x[1])))
+    print(f"{verdict:5} {FAMILY[gc]:8} {gc:5} {st:4} {sid:16} {comp or '-':20} {sec:5.1f}s")
+print()
+for fam, band in BANDS["family"].items():
+    share = 100 * sum(s[4] for s in S if FAMILY[s[3]] == fam) / total
+    v = band_verdict(share, band)
+    line = f"{fam:8} {share:5.1f}% of screen time (channels pooled {band['pooled']:.0f}%, band {band['lo']:.0f}-{band['hi']:.0f}, one channel {band['ch_min']:.0f}-{band['ch_max']:.0f}): {v}"
+    print(line)
+    if v == "FAIL": fails.append(line)
+    elif v == "WARN": warns.append(line)
+for a, b in zip(S, S[1:]):
+    if FAMILY[a[3]] == FAMILY[b[3]] == "FIELD": fails.append(f"colour field twice in a row: {a[0]} -> {b[0]}")
+changes = sum(1 for a, b in zip(S, S[1:]) if a[3] != b[3]); per_min = changes / (total / 60)
+gpm = BANDS["grounds_per_minute"]
+line = f"ground changes {per_min:.1f} a minute (channels {gpm['ch_min']}-{gpm['ch_max']}, pooled {gpm['pooled']})"
+print(line)
+if per_min < gpm["ch_min"]: fails.append(line)
+elif per_min > gpm["ch_max"]: warns.append(line + ": busier than any channel; they hold a ground and change it by builds")
+for w in warns: print("WARN:", w)
 for f in fails: print("FAIL:", f)
-print(f"ground mix: picture {cnt['PICTURE']}, desk {cnt['DESK']}, colour {cnt['COLOUR']} of {n} shots; {'FAIL' if fails else 'ok'}")
+print(f"ground mix: {len(S)} shots, {len(fails)} FAIL, {len(warns)} WARN; {'FAIL' if fails else 'ok'}")
 sys.exit(1 if fails else 0)

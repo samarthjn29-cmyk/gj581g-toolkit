@@ -1,7 +1,7 @@
 # The Director (GJ 581g library build)
 
-> Read SIX_CHANNEL_PLAYBOOK.md first: every shot in a plan or brief names the six-channel device it borrows (Sam, 3 Dec 2026).
-> Before any shot is planned, write the act's colour plan (TOOLBOX 7c): each shot's ground family (dark / mid / light), hue and saturated accent. No dull frames: real darks, bright subjects, one strong accent (playbook point 9).
+> Read SIX_CHANNEL_PLAYBOOK.md and CHANNEL_GRAMMAR.md first: every shot in a plan or brief names its shot type, copies that type's ground / middle / front from CHANNEL_GRAMMAR section 1, and names its reference pair (the channel frame it follows) (Sam, 3 Dec 2026).
+> Before any shot is planned, write the act's colour plan (TOOLBOX 7c): each shot's brightness band (dark / mid / light), hue and saturated accent, imitating the vivid channels (CHANNEL_GRAMMAR "Colour, measured": accent in at least 25% of frames, dull frames at most 15%).
 
 Sam, 23 Nov 2026, on the first LayerStage tests: "You need to consider the background by paying attention to the
 foreground. There has to be some kind of relation between the two. Also pay attention to where do you bring in a
@@ -30,6 +30,7 @@ Plain cards, charts and pages get a one-line brief (where the eye starts and end
 |---|---|
 | Line | The words this shot sits on, with their times. |
 | Subject | The one thing the viewer must look at. |
+| Shot type and reference pair | The shot type (CHANNEL_GRAMMAR section 1) and the channel frame it follows (channel, video, time); its ground is one the channels use for that type. |
 | World and why | Each background and the one-line relation to the subject: **same place, same time, same idea, or the change itself** (the geranium by day and by candle). A world with no relation is not used. Generic stock (a sky, a texture) only when the line is about that thing. |
 | Period honesty | A modern clip or photo behind a period object carries a TODAY tag, or the world is a period picture (a print, painting, map or page of the time). Film did not exist before the late 1880s: no "period footage" for earlier times. |
 | Entry | Where the subject comes in, from which side, and why that side (where the eye already is, where the story comes from). |
@@ -86,7 +87,7 @@ Plain cards, charts and pages get a one-line brief (where the eye starts and end
 ### Texture placement (Vox and Johnny Harris texture studies, 24 Nov 2026: `styles/VOX_TEXTURE_STUDY_2026-11-24.md`, `styles/JOHNNY_HARRIS_TEXTURE_STUDY_2026-11-24.md`; Sam: "G + M rules")
 20. **Each shot has one texture placement,** named in its brief (or set by the frame review for shots without one):
     - **ground:** the ground carries the texture (speckled or stained paper, a desk, the subject's own document pale and
-      large); everything on it is flat. For diagrams, charts with a ground, keyword panels, spectrum strips.
+      large); everything on it is flat. *(amended 3 Dec 2026: texture never changes the ground's class; a document is shown crisp on its own page or a sheet or desk, not pale under something else; CHANNEL_GRAMMAR 1)* For diagrams, charts with a ground, keyword panels, spectrum strips.
     - **object:** one textured hero (an engraving-hatched drawing, a photo cut-out, a period object) on a quiet or flat
       ground. For one thing that must feel real or of its time.
     - **ensemble:** several textured pieces together on a textured ground. For collage, evidence boards, timelines and
@@ -99,7 +100,7 @@ Plain cards, charts and pages get a one-line brief (where the eye starts and end
     the ceiling; a second textured object makes it an ensemble, and rule 24 applies.
 24. **One badge shape holds an ensemble together (M).** When several textured pieces share a frame, they share one
     repeated container or edge: circles, octagon badges, torn-paper edges, or one sticker cut with the same white
-    border. Their colours stay in one warm, low-contrast range, and the crisp ink (rule 21) carries the structure.
+    border. Their colours stay in one warm, low-contrast range, and the crisp ink (rule 21) carries the structure. *(SUPERSEDED in part 3 Dec 2026: "one warm, low-contrast range" conflicts with the measured colour of the channels; the pieces keep their own colours and the frame keeps a full light-to-dark range, CHANNEL_GRAMMAR "Colour, measured". The one-badge-shape rule stands.)*
 25. **Real sources keep their own surface.** An archival scan, photo, print, map or footage gets nothing new laid on
     it: at most our usual grain and vignette (OpticalStack, CinematicFinish) and a highlight. Present-day footage
     (TODAY) gets nothing.
@@ -129,6 +130,7 @@ A fresh agent each time (it has not seen the work being made), given:
 - this file and `rules/DIRECTOR_NOTES.md` (Sam's notes and past decisions come first);
 - the act's script lines with word times, the beat sheet rows, the register's best use and limit for every asset
   it may pick, and the list of Active sources;
+- `rules/CHANNEL_GRAMMAR.md` (the measured six-channel frame grammar; first);
 - the studies: `docs/studies/` (Vox and Johnny Harris entry and exit, maps and cinematics) and the project's
   BACKGROUNDS_STUDY and CINEMATIC_REVIEW, and the Vox and Johnny Harris texture studies (24 Nov 2026);
 - for the frame review, the stills (as images it reads) and the act file.
@@ -148,7 +150,7 @@ Every shot with a real object (cut-out, prop, sticker, photo object) is held to 
 
 ## The six channels (Sam, 2 Dec 2026: "Consider the visuals of these channels as your guiding light which you shall follow always")
 Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown are the reference for every shot (STYLE_GUIDE "The six channels as the guiding light", with the element list and the changed caps).
-27. **Each shot names its channel element** in the brief (a `Channel` line: e.g. "Search Party year stamp + PolyMatter held build") and in the act's six-channel table; a shot with only series habits (typewriter paper chips on a plain card, a centred chip column) is a note.
+27. **Each shot names its shot type, its reference pair and its channel element** in the brief (the reference pair from CHANNEL_GRAMMAR section 1; the element from the toolbox) and in the act's six-channel table; a shot with only series habits is a note.
 28. **Labels belong to the picture.** A name, place or question sits in the picture's own empty space (option O) or beside a print as plate data (option N) when that reads better than a chip; it never covers a face, page text or the subject.
 29. **Real beside drawn.** A drawing that must stay drawn is shown beside its real counterpart where one exists (option P), one part lit per beat.
 30. **Pages are evidence, drawn on lightly.** A phrase may leave its page for a chip on a leader, with one thin line drawing of the idea across the page (option Q); type never sits on the page's own lines.

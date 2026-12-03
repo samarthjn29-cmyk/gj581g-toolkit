@@ -24,7 +24,7 @@ These rules replace the calm limits of 22 Nov 2026 wherever they conflict. Accur
    the sound (26 Nov 2026):** a sub, thump or other impact lands on a visible picture event in the same frame (a
    1.0 -> 1.06 -> 1.0 pop, a shadow bloom, a cut, a flash), never on a picture that settled earlier
    (YearCounter `hitSec`; `scripts/hit-check.py` at Gate 3).
-7. **Ground: LOK-033 Studio Cream** (warm cream, slow colour fields) for diagram, chip and data shots; pages keep
+7. *(SUPERSEDED 3 Dec 2026 by CHANNEL_GRAMMAR.md: a theme canvas is a colour field (band 0-19%); diagrams, chips and data take the grounds the channels use for those shot types)* **Ground: LOK-033 Studio Cream** (warm cream, slow colour fields) for diagram, chip and data shots; pages keep
    the paper desk; photos and footage keep their own frames.
 8. **The boredom pass.** At Gate 2 and Gate 3 the Editor also answers: "Where would a viewer reach for their phone?"
    Every stretch it names gets a change before Sam sees the clip.

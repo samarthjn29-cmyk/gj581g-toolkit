@@ -2,22 +2,26 @@
 
 Every brief starts with this block, word for word:
 
-> Read first, in this order: library/rules/SIX_CHANNEL_PLAYBOOK.md, library/rules/TOOLBOX.md, library/rules/WORKFLOW_GUARDS.md, then your role file (DIRECTOR.md / DESIGNER.md / EDITOR.md) and DIRECTOR_NOTES.md. Hard rules in TOOLBOX are not optional. You are done only when `scripts/preflight.sh <act.json> <qa dir>` prints PREFLIGHT PASS (stills stages) and you have looked at the look sheet yourself at its real size. Do not ask Sam anything; report decisions for him.
+> Read first, in this order: library/rules/SIX_CHANNEL_PLAYBOOK.md, library/rules/CHANNEL_GRAMMAR.md, library/rules/TOOLBOX.md, library/rules/WORKFLOW_GUARDS.md, then your role file (DIRECTOR.md / DESIGNER.md / EDITOR.md) and DIRECTOR_NOTES.md. Hard rules in TOOLBOX are not optional. Every shot copies the ground / middle / front of its shot type from CHANNEL_GRAMMAR section 1 and names its reference pair (the channel example it follows). You are done only when `scripts/preflight.sh <act.json> <qa dir>` prints PREFLIGHT PASS (stills stages) and you have looked at the look sheet yourself at its real size. Do not ask Sam anything; report decisions for him.
+
+## How briefs give examples (3 Dec 2026, WORKFLOW_GUARDS meta-rule)
+- A brief quotes the grammar, not ad-hoc examples: "a document sits as the channels place it: the page fills the frame or lies on a sheet or desk (CHANNEL_GRAMMAR 1, e.g. Vox 3:06)". It never gives a loose suggestion ("bold coloured paper", "a navy ground") or an example from our own past builds, because the cheapest compliant build copies it literally.
+- A brief that needs a new look rule cites the measured line and the check that enforces it; if none exists, the rule is written in WORKFLOW_GUARDS form first.
 
 ## Models
 Opus: Director, Designer, Storyteller, Story Editor, fact-check, studies. Sonnet: registration, sheet writes, renders, splices, sound builds, captions, Drive copies. (WORKFLOW_GUARDS time and token rule 2.)
 
 ## Order inside a stills stage
-colour plan (TOOLBOX 7c: ground family, hue and accent per shot) + ground plan (TOOLBOX 7d: what picture sits behind each shot) -> plan JSON -> marks-check.py + repeat-check.mjs on the JSON -> stills once -> preflight.sh -> look at the sheet -> report.
+grammar plan (per shot: shot type, ground / middle / front copied from CHANNEL_GRAMMAR section 1, reference pair) + colour plan (TOOLBOX 7c: brightness band, hue, accent per shot) -> plan JSON (`shotType` / `groundClass` on a beat where the component's default would mislabel it, beat-routing.md) -> `ground-mix-check.py` + `shot-mix-check.py` + marks-check.py + repeat-check.mjs on the JSON -> stills once -> preflight.sh -> look at the sheet -> report.
 
 ## Gate 1 (beat sheet + sources)
-Block above + the act's script lines and word times; fresh source hunt for this act (new real pictures/footage/pages/objects AND ground sources: maps of the act's places, period photos of its places and settings, footage (TOOLBOX 7d); licences checked on the record page, commercial use only); every shot idea names its six-channel device; fact-check 2; Gate 1 checks; beat sheet rows; new-assets list (not registered until Sam approves).
+Block above + the act's script lines and word times; fresh source hunt for this act: new real pictures, footage, pages and objects AND the grounds the grammar needs for the act's shot types (maps of the act's places, footage and photos of its places and settings, objects to shoot in the hand or under light); licences checked on the record page, commercial use only; every shot idea names its shot type and reference pair; fact-check 2; Gate 1 checks; beat sheet rows; new-assets list (not registered until Sam approves).
 
 ## Gate 2 Director + builder
-Block above + approved rows; plan with a device per shot; grounds from material (no plain colour); frames filled; no repeats; act's own label style; drawn ≤15% tagged; marks with offSec; stills, mark QC, six_channel_check.md, preflight PASS.
+Block above + approved rows; plan per shot with shot type, grounds from the grammar, reference pair; frames filled; no repeats; act's own label style; drawn ≤15% tagged; marks with offSec; stills, mark QC, six_channel_check.md with reference pairs, preflight PASS.
 
 ## Gate 2 Designer
-Block above + the look sheet; DESIGNER nine-point six-channel table (point 1b colour, playbook point 9 vivid); fix every FIX; preflight PASS; up to 3 taste questions.
+Block above + the look sheet; DESIGNER "Six-channel alignment check with reference pairs" (one row per shot: shot type, reference pair, ground / middle / front compared, PASS only if ours would sit in that channel's video); fix every FIX; preflight PASS; up to 3 taste questions.
 
 ## Gate 3 render
-Block above + render-parts.sh (parts ≤2000 frames, each its own background job); sound built with ffmpeg from cues; mix-act-bed.py; -16 LUFS ±0.5, TP ≤ -1.5; frame count + splice alignment; 720p review copy. Re-run the marks and six-channel checks on the moving cut.
+Block above + render-parts.sh (parts ≤2000 frames, each its own background job); sound built with ffmpeg from cues; mix-act-bed.py; -16 LUFS ±0.5, TP ≤ -1.5; frame count + splice alignment; 720p review copy. Re-run the marks check and the reference pairs on the moving cut.
