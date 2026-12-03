@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T12:58:30.981Z",
+ "generated": "2026-12-03T13:00:07.017Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4807,6 +4807,18 @@
    "status": "Active",
    "use": "Best use: ground behind T (the 1986 gene papers slip) in WCL-E02 act 2 (darkened 55%, cooled, one slow push); counts towards the footage share (VIS-016). Limit: max 2 shots per episode; always tagged TODAY · NOT THE 1986 LAB. Not for: foreground evidence of Nathans or his lab, or period footage.",
    "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-104": {
+   "id": "SRC-104",
+   "folder": "11_Sources",
+   "name": "Bradshaw1854_ManchesterSalford_Commons",
+   "paths": [
+    "public/assets/sources/bradshaw1854_manchester_salford_map_commons.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: ground under S (the timeline rail) and V (callback, wider crop) in WCL-E02 act 2 (toned mustard, darkened; slow drift). Limit: max 2 beats per act, max 6 per episode; label MANCHESTER · 1854. Not for: identifying a building on it unless fact-checked.",
+   "maxBeats": null,
    "maxShare": null
   }
  }
