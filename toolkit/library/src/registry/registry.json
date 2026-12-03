@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T16:47:38.742Z",
+ "generated": "2026-12-03T17:18:02.029Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4943,6 +4943,18 @@
    ],
    "status": "Active",
    "use": "Best use: TODAY footage for WCL-E02 act 2 U (The long-wave and middle-wave ones ... sit side by side on the X chromosome.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence; not the 1986 lab, not DNA sequencing or gel work.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-119": {
+   "id": "SRC-119",
+   "folder": "11_Sources",
+   "name": "SIMMuseumColumn_Unsplash_N2Zhoxvoq0w",
+   "paths": [
+    "public/assets/sources/sim_museum_column_train_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: the Science and Industry Museum, Manchester, today (where the Science Museum Group's Manchester museum is) - WCL-E02 act 2 D_record. Limit: max 2 shots per episode; tagged TODAY. Not for: the room where Dalton's eye is held (not shown), aviation subjects.",
    "maxBeats": 2,
    "maxShare": null
   }
