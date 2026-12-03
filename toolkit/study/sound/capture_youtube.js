@@ -42,13 +42,13 @@ window.__cap = async (name, segs, rate = 2) => {
       const n = Math.ceil((e - s) / 2) + 1, cols = 10, W = 192, H = 108;
       const cv = document.createElement("canvas"); cv.width = cols * W; cv.height = Math.ceil(n / cols) * H;
       const cx = cv.getContext("2d"); cx.font = "bold 16px sans-serif"; let k = 0, nextT = s;
-      v.preservesPitch = false; v.playbackRate = rate; v.muted = false; // muted would silence the recording too
+      v.preservesPitch = false; v.playbackRate = rate; v.muted = false; v.volume = 1; // player volume 0 records silence (3 Dec 2026) // muted would silence the recording too
       const rec = new MediaRecorder(__dest.stream, { mimeType: "audio/webm;codecs=opus", audioBitsPerSecond: 256000 });
       const ch = []; rec.ondataavailable = (ev) => ch.push(ev.data);
       const t0 = v.currentTime, w0 = performance.now(); rec.start(1000); await v.play(); st.state = "rec " + s; let bad = false;
       while (v.currentTime < e && !v.ended) {
         if (ad()) { bad = true; break; }
-        if (v.muted) v.muted = false; if (v.playbackRate !== rate) v.playbackRate = rate;
+        if (v.muted) v.muted = false; if (v.volume < 1) v.volume = 1; if (v.playbackRate !== rate) v.playbackRate = rate;
         if (v.currentTime >= nextT && k < n) { try { cx.drawImage(v, (k % cols) * W, Math.floor(k / cols) * H, W, H); cx.fillStyle = "#ff0"; cx.fillText(Math.round(v.currentTime), (k % cols) * W + 4, Math.floor(k / cols) * H + 18); } catch (x) {} k++; nextT += 2; }
         await sleep(100);
       }
