@@ -24,6 +24,7 @@ export type RigMark = {
   at: XY; // object-local px (in the cut-out's own pixel frame)
   r?: number; // ring radius / underline half-length, object px
   atSec: number;
+  offSec?: number; // shot seconds: the mark fades out over 0.3 s ending here (Sam, 3 Dec 2026)
   label?: string;
 };
 export type RigObject = {
@@ -118,6 +119,8 @@ const RigItem: React.FC<{
         {/* marks anchored to the object's own parts */}
         <svg width={o.w} height={h} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
           {(o.marks ?? []).map((m, k) => {
+            const q = m.offSec === undefined ? 1 : interpolate(time, [m.offSec - 0.3, m.offSec], [1, 0], clamp);
+            return q <= 0 ? null : <g key={k} opacity={q}>{((): React.ReactNode => {
             const mp = interpolate(time, [m.atSec, m.atSec + 0.6], [0, 1], { ...clamp, easing: (z) => 1 - Math.pow(1 - z, 3) });
             if (mp <= 0) return null;
             const cx = m.at[0] * scale, cy = m.at[1] * scale, r = (m.r ?? 60) * scale;
@@ -135,13 +138,14 @@ const RigItem: React.FC<{
             // arrow: from up-left outside the object to the point
             const ax = cx - 140 * mp, ay = cy - 110 * mp;
             return <g key={k} style={{ filter: glow }}><path d={`M ${cx - 140} ${cy - 110} L ${ax === cx - 140 ? cx - 139 : cx - 18} ${ay === cy - 110 ? cy - 109 : cy - 14}`} stroke={accent} strokeWidth={5} fill="none" strokeLinecap="round" opacity={mp} /><path d={`M ${cx - 6} ${cy - 2} l -26 -6 l 12 -20 z`} fill={accent} opacity={mp} /></g>;
+            })()}</g>;
           })}
         </svg>
         {/* labels for marks: they ride with the object too */}
         {(o.marks ?? []).map((m, k) =>
           m.label ? (
             <div key={k} style={{ position: "absolute", left: m.at[0] * scale + (m.r ?? 60) * scale + 14, top: m.at[1] * scale - 18, whiteSpace: "nowrap", fontFamily: mono, fontSize: 24, letterSpacing: 3, color: ink, background: chipBg, padding: "4px 10px", borderRadius: 6,
-              opacity: interpolate(time, [m.atSec + 0.3, m.atSec + 0.8], [0, 1], clamp) }}>
+              opacity: interpolate(time, [m.atSec + 0.3, m.atSec + 0.8], [0, 1], clamp) * (m.offSec === undefined ? 1 : interpolate(time, [m.offSec - 0.3, m.offSec], [1, 0], clamp)) }}>
               {m.label}
             </div>
           ) : null,

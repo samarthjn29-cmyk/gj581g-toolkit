@@ -250,7 +250,7 @@ labels(a, ("DAVID HUNT", 4.30, 1800, NAME_Y[0], {"align": "right", "size": 26, "
 chips(a, 64, [("a speck of dried tissue", 7.48, 120, 176, {})])  # y 130 -> 160 -> 176 (Designer v3: the tilted chip came within ~11 px of the dateline)  # y 130 -> 160: clear of the dateline by >= 16 px (Designer v2 M3)
 for t_ in (2.32, 4.30, 5.26, 6.26):
     cue("SFX-026", t_, -25.0)
-PEN(a, "ring", [910, 520], 8.30, r=240, ry=125)  # Designer v3: the red-pen loop on the specks (beat 4's one mark)
+PEN(a, "ring", [900, 560], 8.30, r=230, ry=120)  # Designer v3: the red-pen loop on the specks (beat 4's one mark)
 
 # ================================================================ B · SCALE (9.62-17.56): a millimetre made visible (Forest)
 b = shot(B(5, 6, 7), "B_scale", "ScaleCompare", lambda r: {
@@ -360,7 +360,7 @@ chips(g, 64, [("Thomas Young", 56.38, 1000, 160, {})], until=58.5)
 quote(g, "“…calculated to perceive red”", 61.16, 1000, 330, "YOUNG · 1807", size=50)  # x 1080 / 56 px overflowed the right edge (Gate 2 v2 still)
 chips(g, 72, [("fair guess", 64.72, 1000, 700, {"accent": True})])
 labels(g, ("YOUNG'S GUESS", 56.38, 1800, 84, {"align": "right", "size": 22}))
-CALLOUT(g, [622, 760], [1000, 760], "THE RETINA", 58.74)  # J: dot on the retina at the back of the plate (object px [1170, 2300]), leader to the word column
+CALLOUT(g, [622, 760], [1000, 960], "THE RETINA", 58.74)  # J: dot on the retina at the back of the plate (object px [1170, 2300]), leader to the word column
 STAMP(g, 1803, 332, 160)
 cue("SFX-024", 55.32, -21.0, file="public/sfx/kit/whoosh/air_swish_v3.wav")
 
@@ -462,7 +462,7 @@ l2b = shot(B(48, 49, 50, 51), "L2b_geranium", "EngravingPlate", lambda r: {
 # the real flower head ("it"), b49 the drawn petals turn sky-blue, b50 the candle is lit, b51 the red
 ov(l2b)["stickers"] = [{"srcId": "SRC-072", "file": SRC + "geranium_cockley_unsplash.jpg", "size": [2600, 1733], "crop": [500, 0, 1540, 1733], "at": [480, 540], "w": 960,
                         "atSec": -1.2, "tilt": 0, "fromTilt": 0, "edge": 0}]
-PEN(l2b, "ring", [467, 470], 117.0, r=250, ry=215)
+PEN(l2b, "ring", [468, 455], 117.0, r=165, ry=155)
 chips(l2b, 64, [("to him, by day:", 119.40, 1000, 130, {}), ("almost sky-blue", 119.79, 1000, 230, {"color": SKY})], until=121.0)
 quote(l2b, "“what I called red”", 123.76, 1000, 130, "DALTON · 1798", size=60)
 honesty(l2b, "ILLUSTRATION · REPORTED COLOURS", y=960)  # v5: bottom right, mirroring PHOTO TODAY (the quote owns the top)
@@ -484,8 +484,7 @@ chips(m, 72, [("Dalton's guess:", word("blue", 126.04), 1150, 380, {}), ("a blue
 LIT(m, [258, 572], [404, 598], 127.40, dim=[150, 240, 900, 840])  # F: the page dims, one phrase lit: "fication of blue" on his own p. 43
 # v5 Q (Howtown HT2 1:15): the phrase lifted to its chip on a leader, and one thin eye drawn across the page under it
 ov(m)["marks"].append({"kind": "leader", "at": [410, 585], "to": [1138, 545], "atSec": round(word("fluid", 126.04) - m["start"], 2)})
-ov(m)["marks"].append({"kind": "path", "width": 3, "atSec": round(word("eyes", 126.04) - m["start"], 2),
-                       "d": "M 450 720 A 110 110 0 1 1 670 720 A 110 110 0 1 1 450 720 M 482 688 A 18 34 0 1 0 482 752 A 18 34 0 1 0 482 688 M 668 730 L 735 742"})
+# Sam 3 Dec 2026 QC: the thin eye drawn over p. 43 read as stray marks on the text; removed
 ov(m)["stickers"] = [{"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "crop": DALTON_FACE, "at": [1240, 190], "w": 150, "atSec": round(126.34 - m["start"], 2),
                       "badge": True, "edge": 0, "tag": {"text": "JOHN DALTON · 1834", "dy": 18}}]  # G: the portrait badge on "Dalton"
 need(m, "SRC-004", "VIS-060")
@@ -517,7 +516,7 @@ p1 = shot(B(58, 59), "P1_fluids", "CutoutRig",
 chips(p1, 64, [("the fluids of one eye", 140.94, 1080, 300, {}), ("watch-glasses", 142.24, 1080, 420, {"accent": True})])
 honesty(p1, "COLOURS AS PRINTED · 1803")
 STAMP(p1, 1803, 332, 160)
-PEN(p1, "ring", [638, 586], 140.94, r=190, ry=175)  # the humours (object px [1237, 1700]), red pen
+PEN(p1, "ring", [628, 600], 140.94, r=170, ry=180)  # the humours (object px [1237, 1700]), red pen
 cue("SFX-024", 139.78, -21.0, file="public/sfx/kit/whoosh/air_swish_v2.wav")
 
 # ================================================================ P2 · WHAT A WATCH-GLASS IS (144.08-150.38): the real glasses, the real watch
@@ -588,7 +587,7 @@ t1 = shot(B(70), "T1_speck", "FootagePlate",
           "match", focus=[900, 580], drop=ALL(70), themeId=FOREST, extra=KEEP + ["VIS-016", "SRC-080"])
 labels(t1, ("the speck", 172.22, 1120, 455, {"size": 54, "plain": True, "face": "serif", "ink": "#1B2630"}))  # v5 O: set in the dish's own empty space, no chip
 cue("SFX-026", 172.22, -25.0)
-PEN(t1, "ring", [800, 480], 172.50, r=230, ry=130)  # Designer v3: the red-pen loop on the specks, A's callback
+PEN(t1, "ring", [830, 500], 172.50, r=190, ry=105)  # Designer v3: the red-pen loop on the specks, A's callback
 honesty(t1, LAB)
 
 # ================================================================ T2 · TWO GUESSES (174.02-181.25): 1844 drawn beside today's lab (Forest)
@@ -699,5 +698,8 @@ act = {"finish": {}, "motionBlur": 6, "episodeId": "WCL-E02-act01", "themeId": R
 for _b in act["beats"]:
     for _m in (_b.get("overlay") or {}).get("marks", []):
         _m.setdefault("offSec", round(_b["end"] - _b["start"] - 0.35, 2))
+    for _o in (_b.get("props") or {}).get("objects", []):
+        for _m in _o.get("marks", []):
+            _m.setdefault("offSec", round(_b["end"] - _b["start"] - 0.35, 2))
 json.dump(act, open(OUT, "w"), indent=1, ensure_ascii=False)
 print(len(shots), "shots,", sum(len(x["beats"]) for x in shots), "beats,", shots[-1]["end"], "s;", len(audio), "sounds ->", OUT)
