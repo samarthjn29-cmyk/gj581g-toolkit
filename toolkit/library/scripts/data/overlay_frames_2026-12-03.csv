@@ -1,0 +1,157 @@
+id,channel,video_code,video,t_sec,time,shot_type,ground,text_elements,boxed_text,marks,overlays,text_max_pct,text_min_pct,fill,card_share_pct,note
+O000,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",4,0:04,CRD,COL,1,0,0,1,42,42,FULL,,"""2022"" set huge over the 3D collage"
+O001,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",6,0:06,MEC,FLAT,2,0,0,2,10,6,CARD,26,"""60 people"" on blue field beside one framed test card (its own word ""test"")"
+O002,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",22,0:22,MEC,ART,0,0,0,0,,,FULL,,"head plate, nothing on top"
+O003,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),382,6:22,MEC,PAPER,2,0,0,2,3.5,3.5,OPEN,,two species names over two engraved horses on parchment
+O004,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),388,6:28,MEC,PAPER,2,0,0,2,4,2,OPEN,,species name + tiny bone label
+O005,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),394,6:34,MEC,PAPER,1,0,0,1,4,4,OPEN,,one species name
+O006,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),412,6:52,MEC,PAPER,1,0,0,1,4,4,OPEN,,one species name
+O007,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",14,0:14,OBJ,FLAT,0,0,0,0,,,OPEN,,"phone in hand on pale grey, app lit"
+O008,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",20,0:20,OBJ,FLAT,0,0,0,0,,,OPEN,,phone in hand on pale grey
+O009,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),704,11:44,OBJ,BLK,0,0,0,0,,,CARD,45,micrograph in a round window on black
+O010,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),710,11:50,OBJ,BLK,0,0,0,0,,,CARD,50,micrograph in a round window on black
+O011,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),720,12:00,OBJ,BLK,1,0,0,1,1.5,1.5,FULL,,SEM grain; tiny credit line top-left
+O012,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),726,12:06,OBJ,PAPER,1,0,0,1,1.5,1.5,CARD,29,SEM in a square card on parchment; tiny credit line
+O013,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),736,12:16,OBJ,PHO,1,0,0,1,1.5,1.5,FULL,,SEM full frame; tiny credit line
+O014,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),742,12:22,OBJ,COL,0,0,0,0,,,OPEN,,collage of leaves and pollen cut-outs on grey
+O015,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",32,0:32,TXT,ART,1,0,0,1,28,28,FULL,,"""brainrot"" set huge across the brain plate"
+O016,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",40,0:40,FTM,COL,0,0,0,0,,,FULL,,wall of phone clips (their own captions are the footage)
+O017,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",48,0:48,FTM,COL,0,0,0,0,,,FULL,,wall of phone clips
+O018,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),372,6:12,FTM,FTG,0,0,0,0,,,FULL,,"lab footage, nothing on top"
+O019,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),378,6:18,FTM,FTG,0,0,0,0,,,FULL,,"museum drawer footage, nothing on top"
+O020,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),414,6:54,FTM,FTG,0,0,0,0,,,FULL,,"interview-free lab footage, nothing on top"
+O021,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",62,1:02,DOC,PAGE,0,0,0,0,,,FULL,,"newspaper page fills the frame, nothing added"
+O022,Howtown,HT1,"What the actual science says about ""brain rot"" (tdIUMkXxtHg)",72,1:12,DOC,COL,1,1,0,1,4.5,4.5,CARD,52,"collage: magazine page card + clipping card over street footage, one highlighted quote"
+O023,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),366,6:06,DOC,BLK,0,0,0,0,,,FULL,,inverted page table fills the frame (its own heading)
+O024,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),370,6:10,PLC,FTG,1,0,0,1,2.5,1.8,FULL,,two-line place caption centred over landscape footage
+O025,Howtown,HT2,Why horses lost their toes (uGabaaJ2r7k),400,6:40,DAT,PAPER,2,0,0,2,1.5,1.5,OPEN,,"timeline bar on parchment, tiny tick labels, one drawn horse"
+O026,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",0,0:00,FTA,BLK,0,0,0,0,,,PILLAR,75,"archive pillarboxed on black, nothing on top"
+O027,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",116,1:56,FTA,BLK,0,0,0,0,,,CARD,53,archive inside a screen frame on black
+O028,Johnny Harris,JHs,"Switzerland (sound-study sheet ""swiss"", 650-704 s)",654,10:54,FTA,BLK,0,0,0,0,,,PILLAR,73,"archive pillarboxed, rounded film edge"
+O029,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",16,0:16,MEC,FTG,0,0,0,0,,,FULL,,missile simulation full frame
+O030,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",24,0:24,MEC,SAT,0,0,0,0,,,FULL,,satellite earth simulation
+O031,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",34,0:34,MEC,SAT,0,0,0,0,,,FULL,,3D city simulation
+O032,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",42,0:42,MEC,SAT,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O033,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",50,0:50,MEC,SAT,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O034,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",60,1:00,MEC,SAT,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O035,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",68,1:08,MEC,SAT,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O036,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",76,1:16,MEC,SAT,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O037,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",84,1:24,MEC,SAT,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O038,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",94,1:34,MEC,FTG,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O039,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",102,1:42,MEC,FTG,0,0,0,0,,,FULL,,"blast simulation full frame, nothing on top"
+O040,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",130,2:10,MEC,FTG,0,0,0,0,,,FULL,,"simulation full frame, nothing on top"
+O041,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",140,2:20,MEC,SAT,0,0,0,0,,,FULL,,"simulation full frame, nothing on top"
+O042,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",148,2:28,MEC,SAT,0,0,0,0,,,FULL,,"simulation full frame, nothing on top"
+O043,Johnny Harris,JHs,"Switzerland (sound-study sheet ""swiss"", 650-704 s)",668,11:08,MAP,SAT,1,0,1,2,5,2,FULL,,"3D terrain: ""660 m / 2,165 ft"" set plain, one red route"
+O044,Johnny Harris,JHn,"nukes (sound-study sheet ""nukes"", cold open 0-148 s)",126,2:06,OBJ,BLK,0,0,0,0,,,CARD,53,archive photo in a screen frame on black
+O045,Johnny Harris,JHo,"ocean / fishing fleets (sound-study sheet ""ocean"", 840-894 s)",860,14:20,DOC,BLK,0,0,0,0,,,FULL,,web page fills the frame
+O046,Johnny Harris,JHo,"ocean / fishing fleets (sound-study sheet ""ocean"", 840-894 s)",864,14:24,FTM,FTG,0,0,0,0,,,FULL,,night boat footage
+O047,Johnny Harris,JHo,"ocean / fishing fleets (sound-study sheet ""ocean"", 840-894 s)",874,14:34,FTM,FTG,0,0,0,0,,,FULL,,deck footage
+O048,Johnny Harris,JHs,"Switzerland (sound-study sheet ""swiss"", 650-704 s)",662,11:02,FTM,FTG,0,0,0,0,,,FULL,,street footage
+O049,Johnny Harris,JHs,"Switzerland (sound-study sheet ""swiss"", 650-704 s)",682,11:22,FTM,FTG,1,0,0,1,3,3,FULL,,"train footage, small altitude stamp top-left"
+O050,Johnny Harris,JHo,"ocean / fishing fleets (sound-study sheet ""ocean"", 840-894 s)",888,14:48,PLC,FTG,0,0,0,0,,,FULL,,ocean footage
+O051,Johnny Harris,JHs,"Switzerland (sound-study sheet ""swiss"", 650-704 s)",702,11:42,PLC,FTG,0,0,0,0,,,FULL,,mountain footage
+O052,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),0,0:00,OBJ,PAPER,0,0,0,0,,,FULL,,real tabletop top-down (demo desk)
+O053,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),12,0:12,OBJ,PAPER,0,0,0,0,,,FULL,,hands on a tablet on the real table
+O054,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),24,0:24,OBJ,PAPER,0,0,0,0,,,FULL,,Street View car photo full frame
+O055,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),50,0:50,OBJ,PAPER,0,0,0,0,,,FULL,,hands on a tablet on the real table
+O056,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),64,1:04,OBJ,PAPER,0,0,0,0,,,FULL,,hands on a tablet on the real table
+O057,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),514,8:34,OBJ,BLK,0,0,0,0,,,CARD,37,one magazine page (its own title) as a card on black
+O058,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),520,8:40,OBJ,BLK,0,0,0,0,,,CARD,43,one magazine page as a card on black
+O059,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),18,0:18,FTM,FTG,0,0,0,0,,,FULL,,hands on a tablet on the real table
+O060,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),28,0:28,MAP,MAP,0,0,0,0,,,FULL,,map screen capture fills the frame (its own UI line)
+O061,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),36,0:36,MAP,MAP,0,0,0,0,,,FULL,,map screen capture fills the frame
+O062,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),86,1:26,MAP,MAP,0,0,0,0,,,FULL,,map screen capture fills the frame
+O063,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),46,0:46,PLC,FTG,0,0,0,0,,,FULL,,Street View screen capture fills the frame
+O064,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),68,1:08,PLC,FTG,0,0,0,0,,,FULL,,Street View screen capture fills the frame
+O065,Phil Edwards,PE1,The secret economics of Google Street View (Jp2Qgw44MsA),80,1:20,CRD,BLK,1,0,0,1,12,7,OPEN,,"title card on black: one title block, two sizes"
+O066,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),510,8:30,DOC,PAPER,0,0,0,0,,,FULL,,notebook page fills the frame
+O067,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),524,8:44,DOC,PAGE,0,0,1,1,,,FULL,,web page fills the frame + host round inset
+O068,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),532,8:52,DOC,PAGE,0,0,1,1,,,FULL,,web page fills the frame + host round inset
+O069,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),983,16:23,DOC,PAPER,0,0,1,1,,,FULL,,period ad pushed in to one line + host round inset
+O070,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),536,8:56,PER,PHO,0,0,1,1,,,FULL,,period photo fills the frame + host round inset
+O071,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),542,9:02,TXT,PAGE,0,0,1,1,,,FULL,,real comment page fills the frame + host round inset
+O072,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),957,15:57,FTA,FTG,0,0,0,0,,,PILLAR,76,"1970s commercial, 4:3 with rounded film edge, untinted"
+O073,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),967,16:07,FTA,FTG,0,0,0,0,,,PILLAR,76,"1970s commercial, 4:3"
+O074,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),977,16:17,FTA,FTG,0,0,0,0,,,PILLAR,76,"1970s commercial, 4:3"
+O075,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),985,16:25,MEC,PAPER,0,0,0,0,,,FULL,,"hand-drawn notebook diagram beside the host (split, both full height)"
+O076,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),993,16:33,MEC,PAPER,0,0,0,0,,,FULL,,notebook diagram beside the host
+O077,Phil Edwards,PE2,Why the 90s looked like that (kV42fuPGaXk),1001,16:41,MEC,PAPER,0,0,0,0,,,FULL,,"notebook diagram beside the host, one phrase in red"
+O078,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),2,0:02,DAT,FTG,1,0,1,2,16,5,FULL,,"""69,302 STUDENTS"" big over darkened stadium footage, one small crest"
+O079,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),14,0:14,DAT,FTG,2,0,3,5,6,2.5,FULL,,"two bars with values and labels over stadium footage, crest"
+O080,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),26,0:26,DAT,FTG,3,0,1,4,5,1.5,FULL,,"""DAY 1"" + two small value lists, one translucent column over stadium footage"
+O081,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),50,0:50,DAT,GRID,2,0,1,3,5,1.5,OPEN,,"line chart on red grid field: title, axis labels, line, crest"
+O082,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),62,1:02,DAT,GRID,2,0,3,5,3,1.5,OPEN,,"line chart on red grid: title, axes, line, two markers, crest"
+O083,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",4,0:04,DAT,FTG,1,0,2,3,9,9,FULL,,"ring gauge + car icon + ""84%"" over landscape footage"
+O084,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",16,0:16,DAT,FTG,2,0,2,4,6,6,FULL,,two car icons with two numbers over landscape footage
+O085,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),34,0:34,PLC,FTG,4,0,2,6,5,1.5,FULL,,"""DAY 1""/""DAY 2"" with two translucent columns of small values over aerial"
+O086,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),966,16:06,PLC,FTG,0,0,0,0,,,FULL,,stadium footage
+O087,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),988,16:28,PLC,FTG,0,0,0,0,,,FULL,,campus footage
+O088,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),1000,16:40,PLC,FTG,0,0,0,0,,,FULL,,"place footage, nothing on top"
+O089,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",40,0:40,PLC,FTG,0,0,0,0,,,FULL,,"place footage, nothing on top"
+O090,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",566,9:26,PLC,FTG,0,0,0,0,,,FULL,,"place footage, nothing on top"
+O091,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",582,9:42,PLC,FTG,0,0,0,0,,,FULL,,"place footage, nothing on top"
+O092,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",598,9:58,PLC,FTG,0,0,0,0,,,FULL,,"place footage, nothing on top"
+O093,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),74,1:14,MAP,SAT,2,0,2,4,5.5,1.8,FULL,,"satellite US: two count rings, each with a number and ""STUDENTS"""
+O094,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),82,1:22,FTM,FTG,2,0,0,2,4,4,FULL,,"campus footage, two numbers fading out"
+O095,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),1004,16:44,FTM,FTG,0,0,0,0,,,FULL,,campus footage
+O096,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",46,0:46,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O097,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",56,0:56,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O098,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",68,1:08,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O099,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",78,1:18,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O100,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",580,9:40,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O101,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",604,10:04,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O102,PolyMatter,PM1,How College Broke the Labor Market (ITwNiZ_j_24),978,16:18,DOC,FTG,0,0,0,0,,,FULL,,college web page fills the frame (its own headline)
+O103,PolyMatter,PM2,"Why the Average New Car Costs $50,000 (QEVTeJtzJFo)",560,9:20,OBJ,FTG,0,0,0,0,,,FULL,,"car at a dealer, footage"
+O104,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),0,0:00,FTA,FTG,0,0,0,0,,,FULL,,1988 archive full frame (top-left corner under the sheet number: a year stamp there would be hidden)
+O105,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),84,1:24,FTA,FTG,0,0,0,0,,,FULL,,b/w archive full frame
+O106,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),4,0:04,PER,FTG,0,0,0,0,,,FULL,,"IOC president footage, no chip at this frame"
+O107,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),1041,17:21,PER,FTG,0,0,0,0,,,FULL,,"president interview footage, no chip at this frame"
+O108,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),8,0:08,CRD,FTG,1,0,0,1,5,5,FULL,,"""SEPTEMBER 2017"" set plain over the session footage"
+O109,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),10,0:10,FTM,FTG,0,0,0,0,,,FULL,,session footage
+O110,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),24,0:24,FTM,FTG,0,0,0,0,,,FULL,,session footage
+O111,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),62,1:02,FTM,FTG,0,0,0,0,,,FULL,,session footage
+O112,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),86,1:26,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O113,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),476,7:56,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O114,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),12,0:12,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O115,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),22,0:22,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O116,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),34,0:34,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O117,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),62,1:02,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O118,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),82,1:22,FTM,FTG,1,0,0,1,3,3,FULL,,night street footage with a typewriter subtitle line (translated speech)
+O119,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),1045,17:25,FTM,FTG,0,0,0,0,,,FULL,,TV footage (its own channel logo)
+O120,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),38,0:38,MAP,MAP,0,0,1,1,,,FULL,,"flat blue/white world, one set of black host-city dots"
+O121,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),52,0:52,MAP,MAP,6,5,0,6,4,2,FULL,,flat world: year stamp + five city pills (one red)
+O122,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),492,8:12,MAP,MAP,0,0,0,0,,,FULL,,"flat map of the Mediterranean, nothing yet"
+O123,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),448,7:28,DAT,BLK,3,0,0,3,3,1.2,OPEN,,"bar chart on black: title, axes, legend"
+O124,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),1055,17:35,DAT,GRID,2,0,0,2,2.5,1.2,OPEN,,"line chart on dark grid: title, axes"
+O125,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),0,0:00,DOC,PAGE,0,0,0,0,,,FULL,,search page fills the frame
+O126,Search Party,SP1,Why no one wants to host the Olympics (VpMgn0S3QOE),468,7:48,PLC,FTG,0,0,1,1,,,FULL,,stadium construction footage + one red price-tag sticker
+O127,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),68,1:08,PLC,FTG,1,0,0,1,3,3,FULL,,"aerial crowd footage, ""December 28th, 2024"" typewriter dateline"
+O128,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),6,0:06,TXT,PAGE,0,0,1,1,,,FULL,,"page text pushed in, one word highlighted"
+O129,Search Party,SP2,The surreal power of Serbian football fans (tQq1UN0x9ao),1073,17:53,TXT,BLK,2,0,2,4,4,1.5,OPEN,,"headline on near-black: small kicker, headline with one phrase in a red box, one leader line"
+O130,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),2,0:02,DOC,PAPER,0,0,0,0,,,CARD,29,one recruiting poster on cream paper
+O131,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),20,0:20,DOC,PAPER,0,0,0,0,,,CARD,45,two posters side by side on cream paper
+O132,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),292,4:52,DOC,FTG,0,0,0,0,,,FULL,,posters pushed in to fill the frame
+O133,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),6,0:06,FTA,FTG,0,0,0,0,,,FULL,,archive footage
+O134,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),12,0:12,FTM,COL,0,0,0,0,,,FULL,,"three footage panels side by side, full height"
+O135,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),28,0:28,FTM,FTG,0,0,0,0,,,FULL,,night footage
+O136,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),34,0:34,FTM,FTG,0,0,0,0,,,FULL,,b/w footage
+O137,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),68,1:08,FTM,FTG,1,0,0,1,2.5,2.5,FULL,,footage with one two-line yellow caption (the fact) set plain
+O138,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),80,1:20,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O139,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),162,2:42,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O140,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),266,4:26,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O141,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),298,4:58,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O142,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),441,7:21,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O143,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),447,7:27,FTM,FTG,0,0,0,0,,,FULL,,"footage, nothing on top"
+O144,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),471,7:51,FTM,FTG,0,0,0,0,,,FULL,,rally footage
+O145,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),22,0:22,PER,FTG,1,0,0,1,1.5,1.5,FULL,,"speaker footage, tiny photo credit bottom-left"
+O146,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),170,2:50,PER,FTG,0,0,0,0,,,FULL,,rally footage
+O147,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),469,7:49,PER,FTG,0,0,0,0,,,FULL,,rally footage
+O148,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),42,0:42,DAT,PAPER,2,0,0,2,2,1,OPEN,,"line chart on cream paper: title, axes"
+O149,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),62,1:02,DAT,PAPER,3,0,0,3,2.5,1.2,OPEN,,"bar chart on cream paper: title, one red bar with ""11%"", axes"
+O150,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),194,3:14,DAT,PAPER,2,0,0,2,2,1,OPEN,,"bar chart on cream paper: title, axes"
+O152,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),284,4:44,DAT,PAPER,2,0,0,2,3,2,OPEN,,"ring gauge around a figure on cream paper: title, ""43%"""
+O153,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),459,7:39,DAT,PAPER,3,0,0,3,3,1.5,OPEN,,"ring gauge around a sign on cream paper: title, year, ""6%"""
+O154,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),465,7:45,DAT,PAPER,3,0,0,3,3,1.5,OPEN,,"ring gauge around a sign on cream paper: title, year, ""45%"""
+O155,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),54,0:54,CRD,FTG,1,0,1,2,7,7,FULL,,"""RARE LOOK INSIDE US BORDER PATROL"" over darkened footage, one red rule"
+O156,Vox,VX,History Can't Hide: Latino ICE agents (X9hUgEy__ZE),198,3:18,DAT,PAPER,3,0,0,3,3.5,1,OPEN,,"bar chart on cream paper: title, ""$750"", axes (replaces the empty O151 cell: VX 3:18)"

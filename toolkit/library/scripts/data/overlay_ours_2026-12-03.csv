@@ -1,0 +1,78 @@
+id,act,shot,frame,t_sec,time,shot_type,ground,text_elements,boxed_text,marks,overlays,text_max_pct,text_min_pct,fill,card_share_pct,note
+A1-00,WCL-E02 act 1,A_lab,qa/WCL-E02-act01/look_sheet_frames/t3.37.jpg,3.37,0:03,,,2,2,0,2,2,1,FULL,,lab footage: dateline chip + TODAY honesty chip
+A1-01,WCL-E02 act 1,A_lab,qa/WCL-E02-act01/look_sheet_frames/t7.70.jpg,7.7,0:07,,,6,6,0,6,3.5,1,FULL,,"dateline, keyword chip, 3 credit chips, TODAY chip over footage"
+A1-02,WCL-E02 act 1,B_scale,qa/WCL-E02-act01/look_sheet_frames/t14.38.jpg,14.38,0:14,,,5,2,0,5,3.5,1,CARD,38,"keyword chip, running head, photo tag, ruler numbers, ILLUSTRATION caption; rice photo card on green"
+A1-03,WCL-E02 act 1,C1_years,qa/WCL-E02-act01/look_sheet_frames/t21.04.jpg,21.04,0:21,,,4,2,0,4,13,1.5,OPEN,,"keyword chip, running head, ""60 YEARS"", year chip over blurred documents"
+A1-04,WCL-E02 act 1,C2_old_guess,qa/WCL-E02-act01/look_sheet_frames/t25.96.jpg,25.96,0:25,,,2,2,0,2,3.5,1.2,FULL,,footage: keyword chip + TODAY chip
+A1-05,WCL-E02 act 1,C3_screen,qa/WCL-E02-act01/look_sheet_frames/t30.19.jpg,30.19,0:30,,,1,1,0,1,1.2,1.2,FULL,,screen pixels full frame + TODAY chip
+A1-06,WCL-E02 act 1,D_dalton,qa/WCL-E02-act01/look_sheet_frames/t35.87.jpg,35.87,0:35,,,2,1,0,2,1.8,1.2,CARD,19,portrait card on blurred copy: /1834 chip + 3-line plate caption
+A1-07,WCL-E02 act 1,D_dalton,qa/WCL-E02-act01/look_sheet_frames/t41.03.jpg,41.03,0:41,,,4,3,1,5,3.5,1.2,CARD,19,"portrait card: /1834, caption, source chip, keyword chip, ring on the eye"
+A1-08,WCL-E02 act 1,E1_real_eye,qa/WCL-E02-act01/look_sheet_frames/t44.75.jpg,44.75,0:44,,,3,3,0,3,2.2,1.1,CARD,48,1803 eye plate over a blurred page: title chip + 2 plate tags
+A1-09,WCL-E02 act 1,E2_blue_guess,qa/WCL-E02-act01/look_sheet_frames/t48.27.jpg,48.27,0:48,,,6,2,0,6,2.2,1.1,OPEN,,"drawn eye on a page: title chip, ILLUSTRATION chip, 4 part labels"
+A1-10,WCL-E02 act 1,F_young_page,qa/WCL-E02-act01/look_sheet_frames/t53.23.jpg,53.23,0:53,,,2,1,1,3,1.5,1.3,CARD,33,"quote clipping on blurred page: highlight, name chip, 3-line source caption"
+A1-11,WCL-E02 act 1,G_retina,qa/WCL-E02-act01/look_sheet_frames/t58.99.jpg,58.99,0:58,,,3,2,1,4,1.8,1.0,CARD,27,"plate card on dark blur: /1803 chip, YOUNG'S GUESS chip, faint caption, leader"
+A1-12,WCL-E02 act 1,G_retina,qa/WCL-E02-act01/look_sheet_frames/t63.60.jpg,63.6,1:03,,,6,5,1,7,3,1.0,CARD,27,"plate card: /1803, YOUNG'S GUESS, boxed-word quote, YOUNG 1807, THE RETINA pill + leader, caption"
+A1-13,WCL-E02 act 1,H_prism,qa/WCL-E02-act01/look_sheet_frames/t70.02.jpg,70.02,1:10,,,3,1,0,3,3,1.0,OPEN,,"prism and spectrum on paper: running head, nm ticks, boxed-word quote"
+A1-14,WCL-E02 act 1,I_record,qa/WCL-E02-act01/look_sheet_frames/t74.57.jpg,74.57,1:14,,,3,1,0,3,3.5,1.2,CARD,17,three page cards on tan: big claim chip + two page tags
+A1-15,WCL-E02 act 1,J1_lab,qa/WCL-E02-act01/look_sheet_frames/t79.42.jpg,79.42,1:19,,,1,1,0,1,1.1,1.1,FULL,,lab footage + TODAY chip
+A1-16,WCL-E02 act 1,J1_lab,qa/WCL-E02-act01/look_sheet_frames/t84.23.jpg,84.23,1:24,,,2,2,0,2,3.5,1.1,FULL,,robot footage: keyword chip + TODAY chip
+A1-17,WCL-E02 act 1,J2_what_we_know,qa/WCL-E02-act01/look_sheet_frames/t90.89.jpg,90.89,1:30,,,5,4,0,5,3,1.0,CARD,30,"WhatWeKnow card on green: card list, boxed-word quote, source chip, 2 note chips"
+A1-18,WCL-E02 act 1,J2_what_we_know,qa/WCL-E02-act01/look_sheet_frames/t96.70.jpg,96.7,1:36,,,2,1,1,3,3.5,1.5,CARD,30,"WhatWeKnow card on green with ticks + ""what was missing?"" chips"
+A1-19,WCL-E02 act 1,K_wrong,qa/WCL-E02-act01/look_sheet_frames/t102.58.jpg,102.58,1:42,,,3,1,0,3,3.5,1.2,CARD,35,two page cards on tan: struck claim chip + two page tags
+A1-20,WCL-E02 act 1,L1_rail,qa/WCL-E02-act01/look_sheet_frames/t107.79.jpg,107.79,1:47,,,5,1,0,5,3,1.0,OPEN,,"timeline rail on green: portrait card, name tag, years, small card, question chip"
+A1-21,WCL-E02 act 1,L2a_real_flower,qa/WCL-E02-act01/look_sheet_frames/t113.94.jpg,113.94,1:53,,,3,2,1,4,3.5,1.0,FULL,,"geranium photo full frame: keyword chip, PHOTO TODAY chip, callout pill + dot"
+A1-22,WCL-E02 act 1,L2b_geranium,qa/WCL-E02-act01/look_sheet_frames/t119.98.jpg,119.98,1:59,,,4,3,1,5,3.5,1.0,FULL,,"photo | drawn plate split: PHOTO TODAY, 2 keyword chips, ILLUSTRATION chip, pen ring"
+A1-23,WCL-E02 act 1,L2b_geranium,qa/WCL-E02-act01/look_sheet_frames/t124.17.jpg,124.17,2:04,,,3,2,1,4,3.5,1.0,FULL,,"photo | drawn plate split: PHOTO TODAY, boxed-word quote, ILLUSTRATION chip, pen ring"
+A1-24,WCL-E02 act 1,M_guess_tested,qa/WCL-E02-act01/look_sheet_frames/t128.68.jpg,128.68,2:08,,,3,3,4,7,3.5,1.0,CARD,48,"page card: highlight, pen ring, round portrait badge + name chip, 2 claim chips, leader"
+A1-25,WCL-E02 act 1,N_request,qa/WCL-E02-act01/look_sheet_frames/t133.74.jpg,133.74,2:13,,,4,4,1,5,3.2,1.2,CARD,20,"portrait card on blur: /1842, place chip, name chip, keyword chip, ring"
+A1-26,WCL-E02 act 1,N_request,qa/WCL-E02-act01/look_sheet_frames/t137.98.jpg,137.98,2:17,,,5,5,1,6,3.2,1.2,CARD,20,"portrait card on blur: /1842, place chip, name chip, 2 keyword chips, ring"
+A1-27,WCL-E02 act 1,P1_fluids,qa/WCL-E02-act01/look_sheet_frames/t142.39.jpg,142.39,2:22,,,5,4,1,6,3,1.0,CARD,27,"plate card on paper: /1803, plate tag, caption, 2 keyword chips, red outline"
+A1-28,WCL-E02 act 1,P2_watch_glass,qa/WCL-E02-act01/look_sheet_frames/t147.86.jpg,147.86,2:27,,,4,4,0,4,3.5,1.1,FULL,,watch-glass photo full frame: TODAY chip + 3 word chips
+A1-29,WCL-E02 act 1,Q_pellucid,qa/WCL-E02-act01/look_sheet_frames/t153.03.jpg,153.03,2:33,,,2,2,1,3,1.8,1.0,FULL,,"1854 page pushed in, fills the frame: /1854, one highlight with brackets, page chip"
+A1-30,WCL-E02 act 1,R1_clear,qa/WCL-E02-act01/look_sheet_frames/t156.61.jpg,156.61,2:36,,,2,2,0,2,2.5,2.5,CARD,28,photo card on blurred page: struck claim chip + replacement chip
+A1-31,WCL-E02 act 1,R2_drain,qa/WCL-E02-act01/look_sheet_frames/t159.49.jpg,159.49,2:39,,,6,2,0,6,3,1.1,OPEN,,"drawn eye on a page: struck title chip, ILLUSTRATION chip, 4 part labels"
+A1-32,WCL-E02 act 1,S_flap,qa/WCL-E02-act01/look_sheet_frames/t164.16.jpg,164.16,2:44,,,5,1,0,5,1.6,1.1,OPEN,,"drawn eye + flap on a page: ILLUSTRATION chip, 4 part labels"
+A1-33,WCL-E02 act 1,S_flap,qa/WCL-E02-act01/look_sheet_frames/t168.74.jpg,168.74,2:48,,,7,3,0,7,3.5,1.1,OPEN,,"drawn eye + flap: ILLUSTRATION chip, 4 labels, 2 keyword chips"
+A1-34,WCL-E02 act 1,T1_speck,qa/WCL-E02-act01/look_sheet_frames/t172.72.jpg,172.72,2:52,,,2,1,1,3,2.5,1.1,FULL,,"dish footage: TODAY chip, pen ring, plain serif label"
+A1-35,WCL-E02 act 1,T2_two_guesses,qa/WCL-E02-act01/look_sheet_frames/t178.36.jpg,178.36,2:58,,,5,4,0,5,2.5,1.0,CARD,23,"page card + footage card on green: 2 claim chips, 3 tags, running head"
+A1-36,WCL-E02 act 1,U1_question,qa/WCL-E02-act01/look_sheet_frames/t184.29.jpg,184.29,3:04,,,2,1,0,2,2.5,1.1,FULL,,geranium photo full frame: PHOTO TODAY chip + plain serif line
+A1-37,WCL-E02 act 1,U2_screen,qa/WCL-E02-act01/look_sheet_frames/t188.84.jpg,188.84,3:08,,,1,1,0,1,1.1,1.1,FULL,,screen pixels full frame + TODAY chip
+A1-38,WCL-E02 act 1,V_wait,qa/WCL-E02-act01/look_sheet_frames/t194.05.jpg,194.05,3:14,,,4,3,0,4,2.5,1.2,CARD,13,"2 small cards on green: /1834 tag, name chip, 2 struck chips"
+A1-39,WCL-E02 act 1,V_wait,qa/WCL-E02-act01/look_sheet_frames/t198.59.jpg,198.59,3:18,,,8,6,0,8,2.5,1.0,CARD,12,"4 small cards on green: 3 year tags, name chip, TODAY tag, 2 struck chips, 1 new chip"
+A2-40,WCL-E02 act 2,A_shelf,qa/WCL-E02-act02/look_sheet_frames/t3.97.jpg,3.97,0:03,,,3,2,0,3,2.5,2.2,CARD,24,page card on dark green: plain serif line + 2 struck chips
+A2-41,WCL-E02 act 2,B_keepers,qa/WCL-E02-act02/look_sheet_frames/t10.03.jpg,10.03,0:10,,,5,4,3,8,3.5,0.7,FULL,,"toned 1854 map: plain title, 2 octagon badges with labels+subs, link line, MANCHESTER chip, map tag"
+A2-42,WCL-E02 act 2,C_raids,qa/WCL-E02-act02/look_sheet_frames/t15.56.jpg,15.56,0:15,,,4,3,0,4,5,0.8,FULL,,"drawn raid scene: /1940, ""air raids"", ILLUSTRATION chip, MANCHESTER chip"
+A2-43,WCL-E02 act 2,D_record,qa/WCL-E02-act02/look_sheet_frames/t19.77.jpg,19.77,0:19,,,5,2,2,7,3,1.0,CARD,22,"aerial footage under a portrait card + museum record card: name tag, card kicker/title/rows, place chip"
+A2-44,WCL-E02 act 2,E_world,qa/WCL-E02-act02/look_sheet_frames/t23.79.jpg,23.79,0:23,,,3,3,2,5,2.5,0.9,FULL,,"toned 1861 map: title chip, MANCHESTER chip + pin, red route, map tag"
+A2-45,WCL-E02 act 2,F_wilson,qa/WCL-E02-act02/look_sheet_frames/t30.25.jpg,30.25,0:30,,,3,3,0,3,1.3,1.2,FULL,,"1855 title page fills: place chip, /1855, claim chip"
+A2-46,WCL-E02 act 2,F_wilson,qa/WCL-E02-act02/look_sheet_frames/t36.27.jpg,36.27,0:36,,,2,2,1,3,1.2,1.2,FULL,,"title page pushed in: place chip, /1855, highlight with brackets"
+A2-47,WCL-E02 act 2,G_lamps,qa/WCL-E02-act02/look_sheet_frames/t41.56.jpg,41.56,0:41,,,3,3,0,3,0.8,0.8,FULL,,drawn signals on dark: ILLUSTRATION chip + 2 small name chips
+A2-48,WCL-E02 act 2,H_letter,qa/WCL-E02-act02/look_sheet_frames/t47.72.jpg,47.72,0:47,,,1,1,0,1,1.2,1.2,CARD,22,three page cards on paper: one source chip
+A2-49,WCL-E02 act 2,I_top,qa/WCL-E02-act02/look_sheet_frames/t55.37.jpg,55.37,0:55,,,10,7,1,11,1.5,0.8,CARD,25,"portrait card + colour wheel + plate card on paper: running head, SIMULATION chip, 3 colour chips, callout pill+leader, name chip, plate tag, FIG text"
+A2-50,WCL-E02 act 2,J_limit,qa/WCL-E02-act02/look_sheet_frames/t61.17.jpg,61.17,1:01,,,3,2,0,3,1.2,0.8,CARD,23,two photo cards on paper: running head + 2 caption chips
+A2-51,WCL-E02 act 2,K_tait,qa/WCL-E02-act02/look_sheet_frames/t66.50.jpg,66.5,1:06,,,6,4,3,9,2.8,0.9,FULL,,"toned map: 1859 chip, EDINBURGH chip, round portrait badge + name chip, serif line with rule, map tag, 2 route lines"
+A2-52,WCL-E02 act 2,L_quote,qa/WCL-E02-act02/look_sheet_frames/t72.44.jpg,72.44,1:12,,,3,1,0,3,4.5,0.8,OPEN,,quote of 11 boxed words on dark panel + QUOTED chip + source chip
+A2-53,WCL-E02 act 2,L_quote,qa/WCL-E02-act02/look_sheet_frames/t77.05.jpg,77.05,1:17,,,3,1,0,3,4.5,0.8,OPEN,,quote of 21 boxed words on dark panel + QUOTED chip + source chip
+A2-54,WCL-E02 act 2,M_wreck,qa/WCL-E02-act02/look_sheet_frames/t83.00.jpg,83,1:23,,,3,3,1,4,1.8,0.8,FULL,,"toned 1870s map: SWEDEN chip, ring, map tag"
+A2-55,WCL-E02 act 2,M_wreck,qa/WCL-E02-act02/look_sheet_frames/t88.00.jpg,88,1:28,,,6,5,3,9,1.8,0.8,CARD,25,"toned map under a wreck photo card: dateline chip, /1875, place chip, red pill + leader, ring, map tag"
+A2-56,WCL-E02 act 2,N_holmgren,qa/WCL-E02-act02/look_sheet_frames/t93.77.jpg,93.77,1:33,,,4,4,1,5,2.2,0.8,FULL,,"toned map: claim chip, octagon portrait badge + name chip, place chip, map tag"
+A2-57,WCL-E02 act 2,N_holmgren,qa/WCL-E02-act02/look_sheet_frames/t98.31.jpg,98.31,1:38,,,7,7,3,10,2.2,0.8,FULL,,"toned map: claim chip, 3 octagon badges with 3 name chips, place chip, BOTH DIED chip, map tag"
+A2-58,WCL-E02 act 2,O_wools,qa/WCL-E02-act02/look_sheet_frames/t103.58.jpg,103.58,1:43,,,1,1,0,1,0.8,0.8,CARD,20,two page cards on dark grid: one source chip
+A2-59,WCL-E02 act 2,P_2012,qa/WCL-E02-act02/look_sheet_frames/t108.98.jpg,108.98,1:48,,,4,0,0,4,3.5,1.6,CARD,53,"paper record card on dark grid: kicker, quote, 3 rows of fields"
+A2-60,WCL-E02 act 2,Q_stakes,qa/WCL-E02-act02/look_sheet_frames/t115.17.jpg,115.17,1:55,,,3,1,0,3,9,1.0,OPEN,,"headline on dark grid: kicker, 2-line headline, red phrase box (running head faint)"
+A2-61,WCL-E02 act 2,R_red,qa/WCL-E02-act02/look_sheet_frames/t121.00.jpg,121,2:01,,,2,2,0,2,3.5,0.8,FULL,,signal footage: TODAY chip + red phrase box
+A2-62,WCL-E02 act 2,R_red,qa/WCL-E02-act02/look_sheet_frames/t125.04.jpg,125.04,2:05,,,2,2,0,2,3.5,0.8,FULL,,signal footage: TODAY chip + green phrase box
+A2-63,WCL-E02 act 2,S_rail,qa/WCL-E02-act02/look_sheet_frames/t131.27.jpg,131.27,2:11,,,2,2,0,2,2.2,0.8,FULL,,Manchester aerial: place/TODAY chip + phrase chip
+A2-64,WCL-E02 act 2,T_1986,qa/WCL-E02-act02/look_sheet_frames/t137.64.jpg,137.64,2:17,,,5,3,0,5,3.5,0.8,CARD,62,"paper record card over lab footage: year chip, card kicker/title/fields, TODAY chip, names chip"
+A2-65,WCL-E02 act 2,U_genes,qa/WCL-E02-act02/look_sheet_frames/t144.23.jpg,144.23,2:24,,,5,5,0,5,2.8,0.8,OPEN,,"drawn chromosomes over dimmed lab footage: ILLUSTRATION chip, 2 colour chips, 2 word chips, SIDE BY SIDE chip"
+A2-66,WCL-E02 act 2,U_genes,qa/WCL-E02-act02/look_sheet_frames/t149.77.jpg,149.77,2:29,,,8,8,0,8,2.8,0.8,OPEN,,"drawn chromosomes over dimmed footage: 2 title chips, ILLUSTRATION, 3 colour chips, 3 pigments chip, 2 small chips, caption chip"
+A2-67,WCL-E02 act 2,V_question,qa/WCL-E02-act02/look_sheet_frames/t156.39.jpg,156.39,2:36,,,4,1,2,6,2.8,0.8,CARD,17,"cathedral aerial under 2 record cards: place/TODAY chip, A WAY IN chip, 1986 plain"
+A2-68,WCL-E02 act 2,W_young,qa/WCL-E02-act02/look_sheet_frames/t162.89.jpg,162.89,2:42,,,2,2,0,2,1.5,0.8,FULL,,Young portrait engraving fills the frame: /1840 chip + 3-line plate tag
+A2-69,WCL-E02 act 2,X1_note,qa/WCL-E02-act02/look_sheet_frames/t168.34.jpg,168.34,2:48,,,2,2,1,3,1.5,0.8,FULL,,"1807 page pushed in, fills the frame: /1807 chip, highlight, page chip"
+A2-70,WCL-E02 act 2,X2_still,qa/WCL-E02-act02/look_sheet_frames/t171.68.jpg,171.68,2:51,,,3,1,0,3,4.5,0.8,FULL,,"page fills, dimmed, 6 boxed-word quote chips + source chip (running head faint)"
+A2-71,WCL-E02 act 2,Y_three,qa/WCL-E02-act02/look_sheet_frames/t175.67.jpg,175.67,2:55,,,2,2,1,3,1.5,0.8,FULL,,"1802 page fills: /1802 chip, highlight with brackets, page chip"
+A2-72,WCL-E02 act 2,Y_three,qa/WCL-E02-act02/look_sheet_frames/t179.63.jpg,179.63,2:59,,,3,3,2,5,1.5,0.6,FULL,,"1802 page fills: /1802 chip, highlight, drawn icon + ILLUSTRATION chip, page chip"
+A2-73,WCL-E02 act 2,Z_key,qa/WCL-E02-act02/look_sheet_frames/t184.56.jpg,184.56,3:04,,,2,2,0,2,4.5,0.7,FULL,,Manchester aerial: place/TODAY chip + big phrase chip
+A2-74,WCL-E02 act 2,ZA_irony,qa/WCL-E02-act02/look_sheet_frames/t189.57.jpg,189.57,3:09,,,4,2,0,4,3.5,0.8,FULL,,"Young portrait fills: struck line, phrase chip, name chip, faint running head"
+A2-75,WCL-E02 act 2,ZA_irony,qa/WCL-E02-act02/look_sheet_frames/t193.29.jpg,193.29,3:13,,,5,3,0,5,3.5,0.8,FULL,,"Young portrait fills: struck line, phrase chip, red line chip, name chip, faint running head"
+A2-76,WCL-E02 act 2,ZB_screen,qa/WCL-E02-act02/look_sheet_frames/t196.75.jpg,196.75,3:16,,,2,2,0,2,2.8,1.0,FULL,,screen pixels full frame: TODAY chip + phrase chip

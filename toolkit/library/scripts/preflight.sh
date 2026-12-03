@@ -14,6 +14,9 @@ echo "== marks leave before the cut"; python3 scripts/marks-check.py "$ACT" || f
 echo "== what is behind the subject, against the channels (CHANNEL_GRAMMAR tables C, D, F)"; python3 scripts/ground-mix-check.py "$ACT" | grep -E "FAIL|WARN|% of screen|ground mix|^overrides" || true; python3 scripts/ground-mix-check.py "$ACT" >/dev/null || fail=1
 echo "== shot-type mix, against the channels (CHANNEL_GRAMMAR table B)"; python3 scripts/shot-mix-check.py "$ACT" | grep -E "^(WARN|FAIL):|shot mix|drawn scene|overrides" || true; python3 scripts/shot-mix-check.py "$ACT" >/dev/null || fail=1
 echo "== joins and motion (motion study 3 Dec)"; python3 scripts/motion-check.py "$ACT" | grep -E "^joins|FAIL|WARN" ; python3 scripts/motion-check.py "$ACT" >/dev/null || fail=1
+echo "== what sits on top of the picture, against the channels (CHANNEL_GRAMMAR 'What sits on top')"
+ov=$(python3 scripts/overlay-check.py "$ACT" $( [ -d "$QA/look_sheet_frames" ] && echo --frames "$QA/look_sheet_frames" )); orc=$?
+echo "$ov" | grep -E "^act:|^ACT|^FAIL|pixel helper|^overlay check"; [ $orc = 0 ] || fail=1
 echo "== repeats"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -E "WARN|Repeat check"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -qE ": 0 WARN$" || { echo "repeat check not clean"; fail=1; }  # ': 0 WARN$' (alignment audit 3 Dec: '0 WARN' also matched '10 WARN')
 echo "== grounds (look-sheet tiles)"; rm -rf /tmp/pf_tiles; mkdir -p /tmp/pf_tiles
 python3 - "$QA/look_sheet.jpg" <<'PY'
