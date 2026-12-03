@@ -24,3 +24,18 @@ Sam: "Why are we making these rules? Are we restricting ourselves by making rule
 - Explaining science: one diagram held, one element per sentence (6-10 s each); follow one example through; the aha as a split (same output from two inputs, or a part removed); picture before the term; return to the opening object; honest limit after the aha.
 - Openings and turns: speak by 0:03 on one concrete thing; BUT within 45 s; promise at 0:35-1:10; series/title card after the promise; each act ends on one question answered in the next act's first ~10 words; a 1.5-2.5 s music breath at every act join (Sam, 3 Dec 2026: yes; "join" here is the join between acts, not every shot cut, (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md)).
 - Art (ART_STYLE study): A the watch-glass circle as the episode motif (pays off in act 7); D monochrome with colour on the one key thing (never on archive scans or prints); G act cards drawn in the act's own art; J faint period patterns in grounds; F a real object cut out for scale; B real-material swatch chips; E paper diorama (e.g. the 1995 lab); H one separate look for made-up/impossible colours; I real data as the act's most colourful frame. Art plates stay inside hard rule 4.
+
+## Video sources, in search order (Sam, 3 Dec 2026: "Update your list for video sources and use them going forward.")
+Every source hunt searches these in this order; the clip's own page licence is read and recorded (with the date) before use; commercial use only, never non-commercial; TODAY footage always tagged.
+**Modern stock**
+1. Pexels (Pexels License: free, commercial, no attribution). Its pages block the cloud workspace (Cloudflare); Sam downloads the approved clips into Downloads, Claude stages and registers them.
+2. Pixabay (Pixabay Content License: free, commercial, no attribution) - the second stock source.
+3. Coverr (Coverr license: free, commercial) - smaller, lifestyle-leaning backup.
+4. Mixkit - only clips under the Stock Video **Free** License; Restricted License clips are personal/non-commercial and never used. Re-check older Mixkit rows (SRC-011, 016, 017, 018, 040, 071, 073, 083-085) before reuse.
+5. Videvo / Videezy - last resort; licence varies per clip (some need attribution, some are premium).
+**Archive / period footage** (for period shots; check each item's rights note)
+6. Internet Archive, Prelinger collection (many public domain).
+7. Wikimedia Commons video (public domain or open licences that allow commercial use; licence on the file page).
+8. US National Archives, Library of Congress, NASA (US government work, mostly public domain).
+9. Europeana (filter "can reuse"; exclude anything non-commercial).
+**Never:** British Pathé or AP Archive (paid licences), Imperial War Museum (non-commercial), anything marked NC or "personal use only".
