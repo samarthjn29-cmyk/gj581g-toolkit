@@ -8,6 +8,9 @@ Every brief starts with this block, word for word:
 - A brief quotes the grammar, not ad-hoc examples: "a document sits as the channels place it: the page fills the frame or lies on a sheet or desk (CHANNEL_GRAMMAR 1, e.g. Vox 3:06)". It never gives a loose suggestion ("bold coloured paper", "a navy ground") or an example from our own past builds, because the cheapest compliant build copies it literally.
 - A brief that needs a new look rule cites the measured line and the check that enforces it; if none exists, the rule is written in WORKFLOW_GUARDS form first.
 
+## Downloads (Sam, 3 Dec 2026: "Save the files directly to downloads without asking me.")
+Files that need downloading (approved sources, study captures) are saved straight into Sam's Downloads folder (C:\Users\samar\Downloads) without asking him: fetch in the workspace and write with mcp__remote-devices__device_commit_files, or stage from Downloads after a browser download. Licences and source approval rules still apply; never download from untrusted sources or anything that runs.
+
 ## Models
 Opus: Director, Designer, Storyteller, Story Editor, fact-check, studies. Sonnet: registration, sheet writes, renders, splices, sound builds, captions, Drive copies. (WORKFLOW_GUARDS time and token rule 2.)
 
