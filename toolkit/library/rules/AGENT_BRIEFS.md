@@ -4,6 +4,12 @@ Every brief starts with this block, word for word:
 
 > Read first, in this order: library/rules/SIX_CHANNEL_PLAYBOOK.md, library/rules/TOOLBOX.md, library/rules/WORKFLOW_GUARDS.md, then your role file (DIRECTOR.md / DESIGNER.md / EDITOR.md) and DIRECTOR_NOTES.md. Hard rules in TOOLBOX are not optional. You are done only when `scripts/preflight.sh <act.json> <qa dir>` prints PREFLIGHT PASS (stills stages) and you have looked at the look sheet yourself at its real size. Do not ask Sam anything; report decisions for him.
 
+## Models
+Opus: Director, Designer, Storyteller, Story Editor, fact-check, studies. Sonnet: registration, sheet writes, renders, splices, sound builds, captions, Drive copies. (WORKFLOW_GUARDS time and token rule 2.)
+
+## Order inside a stills stage
+plan JSON -> marks-check.py + repeat-check.mjs on the JSON -> stills once -> preflight.sh -> look at the sheet -> report.
+
 ## Gate 1 (beat sheet + sources)
 Block above + the act's script lines and word times; fresh source hunt for this act (new real pictures/footage/pages/objects; licences checked on the record page, commercial use only); every shot idea names its six-channel device; fact-check 2; Gate 1 checks; beat sheet rows; new-assets list (not registered until Sam approves).
 

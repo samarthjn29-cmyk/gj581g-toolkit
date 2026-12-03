@@ -24,3 +24,13 @@
 | Typed values into registry H/I (broke #REF!) | write A:G, J:K, W separately; never a range spanning H:I | registry writes |
 | Non-commercial licence image chosen | licence checked on the record page; NC never used | Gate 1 sources |
 | Look sheet sent before checks | preflight PASS required; Claude reviews against the playbook | producer |
+
+## Time and token rules (Sam, 3 Dec 2026: "Do all 8")
+1. **One session per gate.** Start each gate in a fresh session from the hand-off doc; write the hand-off before closing. Never run a session for days.
+2. **Model per job.** Opus: Director, Designer, Storyteller/Story Editor, studies, fact-checks. Sonnet: mechanical work — registering sources, sheet writes, renders, splicing, sound-track builds, captions, Drive copies, usage log.
+3. **Six-channel kit.** Directors pick ready-made, pre-checked kit pieces (material grounds, data-grid ground, pale-page ground, plate-data caption, callout, badge, lit phrase, year stamp, strike list, real-beside-drawn) instead of improvising devices per shot. Kit lives in library/src/kit/ (built once; see KIT.md when present).
+4. **Check the plan before rendering anything.** Order: plan JSON → `scripts/marks-check.py` + `scripts/repeat-check.mjs` on the JSON → stills once → `scripts/preflight.sh` → producer review → Sam. One stills round, not several.
+5. **One source hunt per episode.** Hunt all remaining acts' sources in one session (asset pack per episode), so acts don't repeat each other and the browser isn't reopened per act.
+6. **Don't pay while waiting.** For a render, schedule one check-in at the expected finish (send_later) instead of polling every 10 min. View a look sheet once; rely on the measured checks.
+7. **One decision card per gate.** Verdict first, then taste calls and the fixes Claude proposes, on one card; Sam batches notes in one message. **Small fixes Claude may make without asking (list them in the report):** a mark nudged onto its subject or its exit time moved; a cropped, clipped or overlapping label moved; a typo or caption spelling; a sound level or timing nudge under 0.5 s; a still re-render; registry housekeeping (Drive copies, K wording that keeps the same limit). **Always Sam's call:** anything about the look or style, story or words, which sources or pictures, a limit raised, a rule changed, a gate verdict.
+8. **Studies are frozen.** 14 six-channel studies are enough; agents read SIX_CHANNEL_PLAYBOOK.md only. A new study only for a real gap (next: motion and transitions; measured sound is running).
