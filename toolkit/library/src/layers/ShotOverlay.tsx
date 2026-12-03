@@ -29,7 +29,7 @@ import { DatelineTag, type DatelineTagProps } from "../components/DatelineTag";
 // six-channel study option Q (Howtown HT2 1:15, Sam 2 Dec 2026): "path" is one thin line drawing of the idea laid across a
 // real page (an SVG path `d` in frame px, `width` default 3), drawn on in 0.7 s in the pen colour; the page stays
 // readable under it (no fill), and the spoken phrase is lifted off the page onto a chip with a "leader" back to it.
-export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout" | "path"; atSec: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; dim?: readonly [number, number, number, number]; text?: string; d?: string; width?: number };
+export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout" | "path"; atSec: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; offSec?: number; dim?: readonly [number, number, number, number]; text?: string; d?: string; width?: number };
 
 const jit = (seed: number) => {
   let a = seed >>> 0;
@@ -63,6 +63,15 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
       {marks.map((m, i) => {
+        // offSec (3 Dec 2026, Sam: the ring "moves on to the next scene"): the mark leaves before the cut
+        const q = m.offSec === undefined ? 1 : Math.min(1, Math.max(0, (m.offSec - frame / fps) / 0.3));
+        if (q <= 0) return null;
+        const el = markEl(m, i);
+        return el ? <g key={i} opacity={q}>{el}</g> : null;
+      })}
+    </svg>
+  );
+  function markEl(m: OverlayMark, i: number) {
         const p = Math.min(1, Math.max(0, (frame / fps - m.atSec) / 0.45));
         if (p <= 0) return null;
         const e = 1 - Math.pow(1 - p, 3);
@@ -126,9 +135,7 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
         }
         const to = m.to ?? m.at;
         return <line key={i} x1={m.at[0]} y1={m.at[1]} x2={m.at[0] + (to[0] - m.at[0]) * e} y2={m.at[1] + (to[1] - m.at[1]) * e} stroke={t.colors.accent} strokeWidth={3} strokeLinecap="round" />;
-      })}
-    </svg>
-  );
+  }
 };
 
 export const ShotOverlay: React.FC<{ spec: ShotOverlaySpec }> = ({ spec }) => {

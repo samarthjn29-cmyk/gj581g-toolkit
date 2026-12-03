@@ -301,8 +301,7 @@ d = shot(B(14, 15, 16, 17, 18), "D_dalton", "CutoutRig", lambda r: {
     "finish": "paper", "lightFrom": "top-left", "round": 18,  # B: the print at its own shape on a rounded card over its own blur
    
     "objects": [dict(DALTON, atSec=-1, rest=-1.5, marks=[{"kind": "ring", "at": [470, 385], "r": 120, "atSec": r(37.14)}])]},
-    "morph", drop=("VIS-004",), extra=["VIS-034"],
-    transition={"fromShape": [960, 540, 1920, 1080, 0], "toShape": [620, 540, 560, 690, 6], "fill": False},
+    "slide", drop=("VIS-004",), extra=["VIS-034"],  # Sam 3 Dec 2026: the morph outline box read as broken; plain slide instead
     ground={"kind": "blur", "srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "focus": [0.5, 0.35], "blurPx": 34, "brightness": 0.5})
 STAMP(d, 1834, 372, 232)
 PLATE = lambda d, lines, at, x, y, ink, size=22: labels(d, (lines[0], at, x, y, {"size": size, "lines": lines[1:], "plain": True, "rule": True, "ink": ink}))  # N: the plate-data caption (PE3 11:04), from the register only
@@ -696,5 +695,9 @@ act = {"finish": {}, "motionBlur": 6, "episodeId": "WCL-E02-act01", "themeId": R
        "note": "Act 1 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 2 Dec 2026 (NEW-1..5 registered, NEW-6 retired). Built by episodes_src/WCL-E02/gate2_act1/make_act1.py from act1_rows.json + director/ep02-act01_plan.md + the on-screen fact-check. Narration NAR-008 01_fragments_paced160 (198.06 s) + 2.54 s music tail.",
        "voice": {"id": "NAR-008", "atSec": 0.0, "tailSec": round(ACT_END - VOICE_SEC, 2), "fadeOutSec": 0.03},
        "music": music, "audio": audio, "beats": shots}
+# Sam 3 Dec 2026: an overlay mark must leave before its shot ends (the A ring leaked into B's match cut)
+for _b in act["beats"]:
+    for _m in (_b.get("overlay") or {}).get("marks", []):
+        _m.setdefault("offSec", round(_b["end"] - _b["start"] - 0.35, 2))
 json.dump(act, open(OUT, "w"), indent=1, ensure_ascii=False)
 print(len(shots), "shots,", sum(len(x["beats"]) for x in shots), "beats,", shots[-1]["end"], "s;", len(audio), "sounds ->", OUT)
