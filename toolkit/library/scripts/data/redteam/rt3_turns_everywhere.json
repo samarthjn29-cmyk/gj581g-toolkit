@@ -1,0 +1,571 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "REDTEAM-rt3_turns_everywhere",
+ "themeId": "LOK-036",
+ "runningHead": {
+  "text": "2 \u00b7 THE SHELF THAT WAITS",
+  "fromSec": 6.62,
+  "untilSec": 197.95
+ },
+ "lift": {
+  "id": "LOK-038",
+  "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"
+ },
+ "note": "Act 2 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 3 Dec 2026. Built by episodes_src/WCL-E02/gate2_act2/make_act2.py from act2_rows.json + director/ep02-act02_plan.md + the on-screen fact-check. Narration 02_shelf.mp3 (take v3, 197.98 s); NAR-009 registered 3 Dec 2026.",
+ "voice": {
+  "id": "NAR-009",
+  "file": "public/episodes/wcl-e02/02_shelf.mp3",
+  "atSec": 0.0,
+  "tailSec": -0.03,
+  "fadeOutSec": 0.03,
+  "note": "Register NAR-009 (12_Narration, WCL-E02_Act2_Narration, public/episodes/wcl-e02/02_shelf.mp3, act 2 only), then move this block to `voice`. The act ends 0.03 s before the file does."
+ },
+ "music": [
+  {
+   "id": "MUS-021",
+   "at": 0.0,
+   "until": 197.95,
+   "shots": "A-ZB",
+   "underVoiceDb": "pocket",
+   "fadeInSec": 1.2,
+   "note": "Uneasy Silence under the whole act, in the pocket under the voice. The join breath is act 1's 2.54 s music-alone tail (198.06-200.60 of act 1, MUS-020) handing to this bed, which fades in over 1.2 s under act 1's last frame; the voice starts at 0.17 s."
+  },
+  {
+   "dip": [
+    32.2,
+    38.9
+   ],
+   "db": -6,
+   "why": "Wilson's subtitle read as a quote"
+  },
+  {
+   "dip": [
+    68.9,
+    79.0
+   ],
+   "db": -6,
+   "why": "Maxwell's letter, read word for word (the comic peak needs the room)"
+  },
+  {
+   "dip": [
+    87.0,
+    90.2
+   ],
+   "db": -10,
+   "why": "'Nine people are killed': near silence"
+  },
+  {
+   "dip": [
+    107.9,
+    111.0
+   ],
+   "db": -6,
+   "why": "the 2012 quote"
+  },
+  {
+   "dip": [
+    166.6,
+    172.6
+   ],
+   "db": -8,
+   "why": "Young's note, then 'Here's the part that gets me' on stillness"
+  },
+  {
+   "id": "MUS-011",
+   "at": 21.13,
+   "shots": "D->E block",
+   "note": "bed filter sweep"
+  },
+  {
+   "id": "MUS-011",
+   "at": 79.1,
+   "shots": "L->M block",
+   "note": "bed filter sweep; the bed thins into M"
+  }
+ ],
+ "audio": [],
+ "beats": [
+  {
+   "id": "S00",
+   "start": 0.0,
+   "end": 6.5,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-053",
+    "file": "public/assets/sources/manchestercathedral_pexels27893739.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "turn": true
+  },
+  {
+   "id": "S01",
+   "start": 6.5,
+   "end": 13.0,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-055",
+    "file": "public/assets/sources/manchestercentrallibrary_pexels12163709.mp4"
+   },
+   "turn": true,
+   "transitionIn": "lens"
+  },
+  {
+   "id": "S02",
+   "start": 13.0,
+   "end": 19.5,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-001"
+   },
+   "turn": true
+  },
+  {
+   "id": "S03",
+   "start": 19.5,
+   "end": 26.0,
+   "component": "CutoutRig",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   },
+   "turn": true,
+   "transitionIn": "block",
+   "transition": {
+    "color": "#1550A8",
+    "side": "right"
+   }
+  },
+  {
+   "id": "S04",
+   "start": 26.0,
+   "end": 32.5,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-102",
+      "file": "public/assets/sources/stoplight_timelapse_mixkit127.mp4",
+      "kind": "video"
+     }
+    ]
+   },
+   "turn": true
+  },
+  {
+   "id": "S05",
+   "start": 32.5,
+   "end": 39.0,
+   "component": "TravellingMap",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-103",
+    "file": "public/assets/sources/copley1861_britain_railway_map_loc.jpg",
+    "size": [
+     4000,
+     3000
+    ]
+   },
+   "turn": true,
+   "transitionIn": "lens"
+  },
+  {
+   "id": "S06",
+   "start": 39.0,
+   "end": 51.0,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-083",
+    "file": "public/assets/sources/lab_microscope_sampletubes_mixkit4733.mp4"
+   },
+   "turn": true
+  },
+  {
+   "id": "S07",
+   "start": 51.0,
+   "end": 57.5,
+   "component": "StillsMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-017",
+      "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+      "kind": "video"
+     }
+    ]
+   },
+   "turn": true,
+   "transitionIn": "band"
+  },
+  {
+   "id": "S08",
+   "start": 57.5,
+   "end": 64.0,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   },
+   "turn": true
+  },
+  {
+   "id": "S09",
+   "start": 64.0,
+   "end": 70.5,
+   "component": "KineticLine",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   },
+   "turn": true,
+   "transitionIn": "lens"
+  },
+  {
+   "id": "S10",
+   "start": 70.5,
+   "end": 77.0,
+   "component": "ArchivalScanCard",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-002"
+   },
+   "turn": true
+  },
+  {
+   "id": "S11",
+   "start": 77.0,
+   "end": 83.5,
+   "component": "ConeCurveChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-109",
+    "file": "public/assets/sources/gel_pipette_pexels31767898.mp4"
+   },
+   "turn": true,
+   "transitionIn": "match"
+  },
+  {
+   "id": "S12",
+   "start": 83.5,
+   "end": 90.0,
+   "component": "ObjectEntrance",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   },
+   "turn": true
+  },
+  {
+   "id": "S13",
+   "start": 90.0,
+   "end": 96.5,
+   "component": "SpectrumStrip",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   },
+   "turn": true,
+   "transitionIn": "lens"
+  },
+  {
+   "id": "S14",
+   "start": 96.5,
+   "end": 103.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-071",
+    "file": "public/assets/sources/friends_sky_meadow_mixkit36828.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "turn": true
+  },
+  {
+   "id": "S15",
+   "start": 103.0,
+   "end": 109.5,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-073",
+    "file": "public/assets/sources/weather_station_mixkit11086.mp4"
+   },
+   "turn": true,
+   "transitionIn": "block",
+   "transition": {
+    "color": "#1550A8",
+    "side": "right"
+   }
+  },
+  {
+   "id": "S16",
+   "start": 109.5,
+   "end": 116.0,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-003"
+   },
+   "turn": true
+  },
+  {
+   "id": "S17",
+   "start": 116.0,
+   "end": 122.5,
+   "component": "CutoutRig",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   },
+   "turn": true,
+   "transitionIn": "lens"
+  },
+  {
+   "id": "S18",
+   "start": 122.5,
+   "end": 129.0,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-040",
+      "file": "public/assets/sources/sky_clouds_mixkit51102.mp4",
+      "kind": "video"
+     }
+    ]
+   },
+   "turn": true
+  },
+  {
+   "id": "S19",
+   "start": 129.0,
+   "end": 135.5,
+   "component": "TravellingMap",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-104",
+    "file": "public/assets/sources/bradshaw1854_manchester_salford_map_commons.jpg",
+    "size": [
+     4000,
+     3000
+    ]
+   },
+   "turn": true,
+   "transitionIn": "band"
+  },
+  {
+   "id": "S20",
+   "start": 135.5,
+   "end": 142.0,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-011",
+    "file": "public/assets/sources/candle_lighting_mixkit3458.mp4"
+   },
+   "turn": true
+  },
+  {
+   "id": "S21",
+   "start": 142.0,
+   "end": 148.5,
+   "component": "StillsMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-018",
+      "file": "public/assets/sources/cursor_pixels_mixkit3818.mp4",
+      "kind": "video"
+     }
+    ]
+   },
+   "turn": true,
+   "transitionIn": "lens"
+  },
+  {
+   "id": "S22",
+   "start": 148.5,
+   "end": 155.0,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   },
+   "turn": true
+  },
+  {
+   "id": "S23",
+   "start": 155.0,
+   "end": 161.5,
+   "component": "KineticLine",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   },
+   "turn": true,
+   "transitionIn": "match"
+  },
+  {
+   "id": "S24",
+   "start": 161.5,
+   "end": 168.0,
+   "component": "ArchivalScanCard",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-029"
+   },
+   "turn": true
+  },
+  {
+   "id": "S25",
+   "start": 168.0,
+   "end": 174.5,
+   "component": "ConeCurveChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-020",
+    "file": "public/assets/sources/blue_sky_mixkit2408.mp4"
+   },
+   "turn": true
+  },
+  {
+   "id": "S26",
+   "start": 174.5,
+   "end": 181.0,
+   "component": "ObjectEntrance",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   },
+   "turn": true
+  },
+  {
+   "id": "S27",
+   "start": 181.0,
+   "end": 187.5,
+   "component": "SpectrumStrip",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   },
+   "turn": true
+  },
+  {
+   "id": "S28",
+   "start": 187.5,
+   "end": 194.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-022",
+    "file": "public/assets/sources/earth_views_nasa.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "turn": true
+  },
+  {
+   "id": "S29",
+   "start": 194.0,
+   "end": 200.5,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-053",
+    "file": "public/assets/sources/manchestercathedral_pexels27893739.mp4"
+   },
+   "turn": true
+  },
+  {
+   "id": "S30",
+   "start": 200.5,
+   "end": 207.0,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-042"
+   },
+   "turn": true
+  }
+ ]
+}

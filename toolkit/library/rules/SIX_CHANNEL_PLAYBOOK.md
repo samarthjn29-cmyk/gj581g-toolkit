@@ -12,7 +12,7 @@ Our frames are built the way Vox, Johnny Harris, PolyMatter, Search Party, Phil 
 ## When the grammar is applied (three times per act)
 1. **Director plan:** every shot names its shot type, copies that type's ground / middle / front from CHANNEL_GRAMMAR section 1, and names the channel example it follows (its *reference pair*). Our own real sources fill it.
 2. **Stills / look sheet:** `scripts/preflight.sh` measures the act against the grammar (ground mix and attested grounds, shot-type mix, colour) and the Designer writes `six_channel_check.md` with the reference pair per shot; PASS only if our frame would sit in that channel's video.
-3. **The render:** the same reference pairs on the moving cut, plus calm motion (one move per shot, entrances 0.6-0.9 s, marks leave before the cut).
+3. **The render:** the same reference pairs on the moving cut, plus the channels' joins and motion (CHANNEL_GRAMMAR "Joins and motion": hard cuts by default, slow dissolves to change worlds, designed transitions only at act turns; held grounds that build every 2-5 s, camera travel up to ~2% of the frame width a second, marks that pop in 3-6 frames or draw over 2-9 s; marks leave before the cut, TOOLBOX hard rule 5). *(Rewritten (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md); was "one move per shot, entrances 0.6-0.9 s".)*
 
 ## The ten grammar rules (full text and numbers in CHANNEL_GRAMMAR section 3)
 1. A document sits as the channels place it: the page fills the frame or lies on a real sheet or desk, crisp, one phrase marked.

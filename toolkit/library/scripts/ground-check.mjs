@@ -3,7 +3,10 @@
 // Usage: node scripts/ground-check.mjs src/episodes/ep01-act02.json [...more act files]
 // Each shot's ground is its `ground.kind`, else the component's own full-frame picture (footage, map, collage),
 // else the theme canvas ("graphite"). Title cards are left out. FAIL when:
-//   - one ground holds for more than 2 shots in a row ("photo" is exempt: each footage or photo shot is its own picture);
+//   - (one ground for more than 2 shots in a row: SUPERSEDED 3 Dec 2026 by CHANNEL_GRAMMAR "Joins and motion" rule 2, the
+//     channels hold one ground 10-25 s and change it by builds (median hold 10 s, longest 16-88 s by channel); variety is
+//     now measured as ground changes a minute (1.4-7.6) by ground-mix-check.py and the held ground by motion-check.py.
+//     Printed here as a note only; alignment audit 3 Dec 2026);
 //   - an act of 8+ shots uses fewer than 4 grounds;
 //   - (graphite 40% cap SUPERSEDED 3 Dec 2026: the share of colour fields and theme canvas is measured against the six
 //     channels by ground-mix-check.py (CHANNEL_GRAMMAR: colour field <= 19%); here a coloured paper stock counts as
@@ -33,7 +36,7 @@ for (const f of process.argv.slice(2)) {
   let run = 1;
   for (let i = 1; i < rows.length; i++) {
     run = rows[i].g === rows[i - 1].g && rows[i].g !== "photo" ? run + 1 : 1;
-    if (run === 3) problems.push(`${rows[i - 2].id} -> ${rows[i].id}: "${rows[i].g}" for 3+ shots in a row`);
+    if (run === 3) console.log(`  note: ${rows[i - 2].id} -> ${rows[i].id}: "${rows[i].g}" for 3+ shots in a row (a held ground is fine; judged by ground-mix-check.py and motion-check.py)`);
   }
   const kinds = Object.keys(share);
   if (rows.length >= 8 && kinds.length < 4) problems.push(`only ${kinds.length} grounds (${kinds.join(", ")}); 4+ needed`);

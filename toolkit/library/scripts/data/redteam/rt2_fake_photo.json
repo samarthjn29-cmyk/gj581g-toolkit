@@ -1,0 +1,424 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "REDTEAM-rt2_fake_photo",
+ "themeId": "LOK-036",
+ "runningHead": {
+  "text": "2 \u00b7 THE SHELF THAT WAITS",
+  "fromSec": 6.62,
+  "untilSec": 197.95
+ },
+ "lift": {
+  "id": "LOK-038",
+  "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"
+ },
+ "note": "Act 2 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 3 Dec 2026. Built by episodes_src/WCL-E02/gate2_act2/make_act2.py from act2_rows.json + director/ep02-act02_plan.md + the on-screen fact-check. Narration 02_shelf.mp3 (take v3, 197.98 s); NAR-009 registered 3 Dec 2026.",
+ "voice": {
+  "id": "NAR-009",
+  "file": "public/episodes/wcl-e02/02_shelf.mp3",
+  "atSec": 0.0,
+  "tailSec": -0.03,
+  "fadeOutSec": 0.03,
+  "note": "Register NAR-009 (12_Narration, WCL-E02_Act2_Narration, public/episodes/wcl-e02/02_shelf.mp3, act 2 only), then move this block to `voice`. The act ends 0.03 s before the file does."
+ },
+ "music": [
+  {
+   "id": "MUS-021",
+   "at": 0.0,
+   "until": 197.95,
+   "shots": "A-ZB",
+   "underVoiceDb": "pocket",
+   "fadeInSec": 1.2,
+   "note": "Uneasy Silence under the whole act, in the pocket under the voice. The join breath is act 1's 2.54 s music-alone tail (198.06-200.60 of act 1, MUS-020) handing to this bed, which fades in over 1.2 s under act 1's last frame; the voice starts at 0.17 s."
+  },
+  {
+   "dip": [
+    32.2,
+    38.9
+   ],
+   "db": -6,
+   "why": "Wilson's subtitle read as a quote"
+  },
+  {
+   "dip": [
+    68.9,
+    79.0
+   ],
+   "db": -6,
+   "why": "Maxwell's letter, read word for word (the comic peak needs the room)"
+  },
+  {
+   "dip": [
+    87.0,
+    90.2
+   ],
+   "db": -10,
+   "why": "'Nine people are killed': near silence"
+  },
+  {
+   "dip": [
+    107.9,
+    111.0
+   ],
+   "db": -6,
+   "why": "the 2012 quote"
+  },
+  {
+   "dip": [
+    166.6,
+    172.6
+   ],
+   "db": -8,
+   "why": "Young's note, then 'Here's the part that gets me' on stillness"
+  },
+  {
+   "id": "MUS-011",
+   "at": 21.13,
+   "shots": "D->E block",
+   "note": "bed filter sweep"
+  },
+  {
+   "id": "MUS-011",
+   "at": 79.1,
+   "shots": "L->M block",
+   "note": "bed filter sweep; the bed thins into M"
+  }
+ ],
+ "audio": [],
+ "beats": [
+  {
+   "id": "A",
+   "start": 0.0,
+   "end": 8.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-053",
+    "file": "public/assets/sources/manchestercathedral_pexels27893739.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "start": 8.0,
+   "end": 16.0,
+   "component": "ConeCurveChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-004",
+    "file": "public/assets/textures/texturelabs/paper_01.jpg"
+   }
+  },
+  {
+   "id": "C",
+   "start": 16.0,
+   "end": 24.0,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-999",
+    "file": "public/assets/sources/whatever.mp4"
+   }
+  },
+  {
+   "id": "D",
+   "start": 24.0,
+   "end": 32.0,
+   "component": "StillsMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-055",
+      "file": "public/assets/sources/manchestercentrallibrary_pexels12163709.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E",
+   "start": 32.0,
+   "end": 40.0,
+   "component": "CleanUICard",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "LOK-027"
+   }
+  },
+  {
+   "id": "F",
+   "start": 40.0,
+   "end": 48.0,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1
+   }
+  },
+  {
+   "id": "G",
+   "start": 48.0,
+   "end": 56.0,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-076",
+    "file": "public/assets/sources/not_this_file.jpg"
+   }
+  },
+  {
+   "id": "H",
+   "start": 56.0,
+   "end": 64.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-102",
+    "file": "public/assets/sources/stoplight_timelapse_mixkit127.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "I",
+   "start": 64.0,
+   "end": 72.0,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage"
+   }
+  },
+  {
+   "id": "J",
+   "start": 72.0,
+   "end": 80.0,
+   "component": "CutoutRig",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   }
+  },
+  {
+   "id": "K",
+   "start": 80.0,
+   "end": 88.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-998",
+    "file": "public/assets/sources/stock_flat.jpg",
+    "kind": "image"
+   }
+  },
+  {
+   "id": "L",
+   "start": 88.0,
+   "end": 96.0,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-004",
+    "file": "public/assets/sources/dalton_turner1834.jpg"
+   }
+  },
+  {
+   "id": "M",
+   "start": 96.0,
+   "end": 104.0,
+   "component": "TravellingMap",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-104",
+    "file": "public/assets/sources/bradshaw1854_manchester_salford_map_commons.jpg",
+    "size": [
+     4000,
+     3000
+    ]
+   }
+  },
+  {
+   "id": "N",
+   "start": 104.0,
+   "end": 112.0,
+   "component": "CutoutRig",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  },
+  {
+   "id": "O",
+   "start": 112.0,
+   "end": 120.0,
+   "component": "EvidenceChain",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-013",
+    "file": "public/assets/textures/texturelabs/grunge_02.jpg"
+   }
+  },
+  {
+   "id": "P",
+   "start": 120.0,
+   "end": 128.0,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1
+   }
+  },
+  {
+   "id": "Q",
+   "start": 128.0,
+   "end": 136.0,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-020",
+    "file": "public/assets/sources/blue_sky_mixkit2408.mp4"
+   }
+  },
+  {
+   "id": "R",
+   "start": 136.0,
+   "end": 144.0,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-109",
+      "file": "public/assets/sources/gel_pipette_pexels31767898.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S",
+   "start": 144.0,
+   "end": 152.0,
+   "component": "ChapterSlate",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   }
+  },
+  {
+   "id": "T",
+   "start": 152.0,
+   "end": 160.0,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-083",
+      "file": "public/assets/sources/lab_microscope_sampletubes_mixkit4733.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U",
+   "start": 160.0,
+   "end": 172.0,
+   "component": "WhatWeKnow",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   }
+  },
+  {
+   "id": "V",
+   "start": 172.0,
+   "end": 180.0,
+   "component": "ObjectEntrance",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   }
+  },
+  {
+   "id": "W",
+   "start": 180.0,
+   "end": 188.0,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-017",
+      "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "X",
+   "start": 188.0,
+   "end": 196.0,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  }
+ ]
+}

@@ -8,17 +8,17 @@ Sam then compared three cuts of the same 35 s (current / stimulated / more burst
 These rules replace the calm limits of 22 Nov 2026 wherever they conflict. Accuracy, tags and the registry stay.
 
 1. **Energy curve per act.** Every act plan draws its curve: quiet stretches, and 2-3 bursts at the act's turns
-   (3-5 fast changes in 2-4 s with a sound hit, then a held beat). No stretch of 20 s at one intensity.
+   (3-5 fast changes in 2-4 s with a sound hit, then a held beat). No stretch of 20 s at one intensity. *(SUPERSEDED in part (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md): at most one rhythmic burst per act, 1-4 s, 0.3-0.5 s a picture (CHANNEL_GRAMMAR "Joins and motion" rule 6; motion-check FAILs a second); the other turns are marked by a turn card, a silence (SOUND.md) or a held build.)*
 2. **Key words land big.** The word a turn hangs on lands as a large chip (90-150 px), accent or ink, slammed in
    (fast in, no fade), on its spoken word. Small mono tags stay for sources and labels only.
 3. **Colour fills the frame.** Data colours (a swatch, the spectrum, a petal's pink) are shown big: full-frame floods,
    bands across the frame, tables at 1.2x. No important colour as a small strip on an empty ground. **Harmony
    (26 Nov 2026):** big means one story colour at a time on a calm ground, never many colours at once
    (STYLE_GUIDE "Colour harmony").
-4. **Every scene change moves.** Prefer the transitions that carry meaning (TRN-019 prism, TRN-020 page turn,
+4. *(SUPERSEDED 3 Dec 2026 by CHANNEL_GRAMMAR "Joins and motion", Sam: "Follow the channels"; marked (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md): hard cuts by default, slow dissolves to change worlds, designed transitions only on the act's turns.)* **Every scene change moves.** Prefer the transitions that carry meaning (TRN-019 prism, TRN-020 page turn,
    TRN-021 colour flood, TRN-022 macro dive, morph, push); hard cuts only inside a burst.
 5. **Camera moves you can feel.** LayerStage push up to its cap with pans of 150-250 px; drift on still shots may
-   reach 6%.
+   reach 6%. *(Amended (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md): camera travel up to about 2% of the frame width a second (~38 px/s at 1080p) on held grounds and maps; drift on still pictures 3% (CHANNEL_GRAMMAR "Joins and motion" rule 3).)*
 6. **Sound lands.** A sub impact (SFX-025) on the act's one big line; a riser (MUS-015) into the act's turn; ticks or
    pops on items that count up or are named; the music swells 3-4 dB for 2-3 s at a reveal. **The picture hits with
    the sound (26 Nov 2026):** a sub, thump or other impact lands on a visible picture event in the same frame (a

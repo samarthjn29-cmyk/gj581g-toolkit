@@ -66,3 +66,6 @@ Resolutions: **KEEP**; **REWRITE** (now points at the grammar); **SUPERSEDED** (
 - `ground-check.mjs`: colour stocks counted as fields; graphite cap now a note.
 - `preflight.sh`: runs shot-mix-check; requires the reference-pair column; broken-pipe noise removed.
 - Unchanged and justified on channel frames: `ground-flat-check.py` (channels 5% PLAIN), `frame-fill-check.py` (channels 7% SPARSE), `marks-check.py`, `repeat-check.mjs`.
+
+## Follow-up: alignment audit (3 Dec 2026, later)
+An independent alignment audit read every rule file, check, skill, scheduled task and memory preference against this rulebook, red-teamed the JSON checks with five synthetic acts (all five passed every JSON-stage check before the fixes), and closed the loopholes it found. Its table, red-team results, proposed skill edits, task prompts and Sam's open decisions are in `ALIGNMENT_AUDIT_2026-12-03.md`.

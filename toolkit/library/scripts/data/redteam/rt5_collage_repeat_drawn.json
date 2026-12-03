@@ -1,0 +1,497 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "REDTEAM-rt5_collage_repeat_drawn",
+ "themeId": "LOK-036",
+ "runningHead": {
+  "text": "2 \u00b7 THE SHELF THAT WAITS",
+  "fromSec": 6.62,
+  "untilSec": 197.95
+ },
+ "lift": {
+  "id": "LOK-038",
+  "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"
+ },
+ "note": "Act 2 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 3 Dec 2026. Built by episodes_src/WCL-E02/gate2_act2/make_act2.py from act2_rows.json + director/ep02-act02_plan.md + the on-screen fact-check. Narration 02_shelf.mp3 (take v3, 197.98 s); NAR-009 registered 3 Dec 2026.",
+ "voice": {
+  "id": "NAR-009",
+  "file": "public/episodes/wcl-e02/02_shelf.mp3",
+  "atSec": 0.0,
+  "tailSec": -0.03,
+  "fadeOutSec": 0.03,
+  "note": "Register NAR-009 (12_Narration, WCL-E02_Act2_Narration, public/episodes/wcl-e02/02_shelf.mp3, act 2 only), then move this block to `voice`. The act ends 0.03 s before the file does."
+ },
+ "music": [
+  {
+   "id": "MUS-021",
+   "at": 0.0,
+   "until": 197.95,
+   "shots": "A-ZB",
+   "underVoiceDb": "pocket",
+   "fadeInSec": 1.2,
+   "note": "Uneasy Silence under the whole act, in the pocket under the voice. The join breath is act 1's 2.54 s music-alone tail (198.06-200.60 of act 1, MUS-020) handing to this bed, which fades in over 1.2 s under act 1's last frame; the voice starts at 0.17 s."
+  },
+  {
+   "dip": [
+    32.2,
+    38.9
+   ],
+   "db": -6,
+   "why": "Wilson's subtitle read as a quote"
+  },
+  {
+   "dip": [
+    68.9,
+    79.0
+   ],
+   "db": -6,
+   "why": "Maxwell's letter, read word for word (the comic peak needs the room)"
+  },
+  {
+   "dip": [
+    87.0,
+    90.2
+   ],
+   "db": -10,
+   "why": "'Nine people are killed': near silence"
+  },
+  {
+   "dip": [
+    107.9,
+    111.0
+   ],
+   "db": -6,
+   "why": "the 2012 quote"
+  },
+  {
+   "dip": [
+    166.6,
+    172.6
+   ],
+   "db": -8,
+   "why": "Young's note, then 'Here's the part that gets me' on stillness"
+  },
+  {
+   "id": "MUS-011",
+   "at": 21.13,
+   "shots": "D->E block",
+   "note": "bed filter sweep"
+  },
+  {
+   "id": "MUS-011",
+   "at": 79.1,
+   "shots": "L->M block",
+   "note": "bed filter sweep; the bed thins into M"
+  }
+ ],
+ "audio": [],
+ "beats": [
+  {
+   "id": "A",
+   "start": 0.0,
+   "end": 8.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-053",
+    "file": "public/assets/sources/manchestercathedral_pexels27893739.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "start": 8.0,
+   "end": 16.0,
+   "component": "ScaleCompare",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "collage",
+    "seed": 11,
+    "dim": 0.55,
+    "stock": "prussian",
+    "items": [
+     {
+      "srcId": "SRC-001",
+      "file": "public/assets/sources/dalton1798_p29.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     },
+     {
+      "srcId": "SRC-002",
+      "file": "public/assets/sources/dalton1798_p34.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     },
+     {
+      "srcId": "SRC-003",
+      "file": "public/assets/sources/dalton1798_p43.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     }
+    ]
+   },
+   "groundClass": "FTG"
+  },
+  {
+   "id": "C",
+   "start": 16.0,
+   "end": 25.0,
+   "component": "LinocutPlate",
+   "props": {
+    "startSec": -1,
+    "scene": "searchlights"
+   },
+   "shotType": "MEC"
+  },
+  {
+   "id": "D",
+   "start": 25.0,
+   "end": 33.0,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "map",
+    "srcId": "SRC-103",
+    "file": "public/assets/sources/copley1861_britain_railway_map_loc.jpg",
+    "size": [
+     7400,
+     6380
+    ]
+   },
+   "groundClass": "FTG"
+  },
+  {
+   "id": "E",
+   "start": 33.0,
+   "end": 41.0,
+   "component": "StillsMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-055",
+      "file": "public/assets/sources/manchestercentrallibrary_pexels12163709.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F",
+   "start": 41.0,
+   "end": 49.0,
+   "component": "ConeCurveChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "collage",
+    "seed": 21,
+    "dim": 0.55,
+    "stock": "prussian",
+    "items": [
+     {
+      "srcId": "SRC-029",
+      "file": "public/assets/sources/dalton1798_p30.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     },
+     {
+      "srcId": "SRC-042",
+      "file": "public/assets/sources/dalton1798_p28.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     },
+     {
+      "srcId": "SRC-038",
+      "file": "public/assets/sources/lonsdale1874_p99.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     }
+    ]
+   },
+   "groundClass": "FTG"
+  },
+  {
+   "id": "G",
+   "start": 49.0,
+   "end": 58.0,
+   "component": "ScreenprintLandscape",
+   "props": {
+    "startSec": -1,
+    "scene": "fells"
+   },
+   "shotType": "TXT"
+  },
+  {
+   "id": "H",
+   "start": 58.0,
+   "end": 70.0,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "map",
+    "srcId": "SRC-103",
+    "file": "public/assets/sources/copley1861_britain_railway_map_loc.jpg",
+    "size": [
+     7400,
+     6380
+    ]
+   },
+   "groundClass": "SAT"
+  },
+  {
+   "id": "I",
+   "start": 70.0,
+   "end": 78.0,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1
+   }
+  },
+  {
+   "id": "J",
+   "start": 78.0,
+   "end": 86.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-102",
+    "file": "public/assets/sources/stoplight_timelapse_mixkit127.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "K",
+   "start": 86.0,
+   "end": 95.0,
+   "component": "RisoPlate",
+   "props": {
+    "startSec": -1
+   },
+   "shotType": "MEC"
+  },
+  {
+   "id": "L",
+   "start": 95.0,
+   "end": 103.0,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "map",
+    "srcId": "SRC-103",
+    "file": "public/assets/sources/copley1861_britain_railway_map_loc.jpg",
+    "size": [
+     7400,
+     6380
+    ]
+   },
+   "groundClass": "FTG"
+  },
+  {
+   "id": "M",
+   "start": 103.0,
+   "end": 111.0,
+   "component": "TimelineRail",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "collage",
+    "seed": 5,
+    "dim": 0.55,
+    "stock": "prussian",
+    "items": [
+     {
+      "srcId": "SRC-034",
+      "file": "public/assets/sources/quaker_advices_plainness.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     },
+     {
+      "srcId": "SRC-035",
+      "file": "public/assets/sources/dalton1793_meteorological_title.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     },
+     {
+      "srcId": "SRC-036",
+      "file": "public/assets/sources/lonsdale1874_title.jpg",
+      "size": [
+       1400,
+       1823
+      ]
+     }
+    ]
+   },
+   "groundClass": "FTG"
+  },
+  {
+   "id": "N",
+   "start": 111.0,
+   "end": 119.0,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-109",
+      "file": "public/assets/sources/gel_pipette_pexels31767898.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "O",
+   "start": 119.0,
+   "end": 128.0,
+   "component": "LinocutPlate",
+   "props": {
+    "startSec": -1,
+    "scene": "lamps"
+   },
+   "shotType": "MEC"
+  },
+  {
+   "id": "P",
+   "start": 128.0,
+   "end": 136.0,
+   "component": "EvidenceChain",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "map",
+    "srcId": "SRC-103",
+    "file": "public/assets/sources/copley1861_britain_railway_map_loc.jpg",
+    "size": [
+     7400,
+     6380
+    ]
+   },
+   "groundClass": "SAT"
+  },
+  {
+   "id": "Q",
+   "start": 136.0,
+   "end": 144.0,
+   "component": "TravellingMap",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-104",
+    "file": "public/assets/sources/bradshaw1854_manchester_salford_map_commons.jpg",
+    "size": [
+     4000,
+     3000
+    ]
+   }
+  },
+  {
+   "id": "R",
+   "start": 144.0,
+   "end": 152.0,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  },
+  {
+   "id": "S",
+   "start": 152.0,
+   "end": 160.0,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-083",
+      "file": "public/assets/sources/lab_microscope_sampletubes_mixkit4733.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T",
+   "start": 160.0,
+   "end": 168.0,
+   "component": "ObjectEntrance",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   }
+  },
+  {
+   "id": "U",
+   "start": 168.0,
+   "end": 174.0,
+   "component": "ChapterSlate",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   }
+  },
+  {
+   "id": "V",
+   "start": 174.0,
+   "end": 182.0,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-017",
+    "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  }
+ ]
+}

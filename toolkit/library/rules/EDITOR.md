@@ -22,7 +22,7 @@ the colour check (`scripts/colour-check.py`). It steps frame by frame (1/30 s) a
 2. **Reading time:** every tag, chip, quote and highlight stays long enough to read twice (about 2 s for a short tag,
    0.3 s a word for quotes), and is still up while the line it belongs to is spoken.
 3. **Holds and breaths:** pauses in the narration are used (a picture change, a sound, a move) or deliberately held;
-   no stretch over 4 s without a visible change; act ends: the last hold supports the next act's entry.
+   no stretch over 5 s without a visible change (was 4 s; the channels build a held ground every 2-5 s, CHANNEL_GRAMMAR "Joins and motion" rule 2; stillness-check default 5.0, (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md)); act ends: the last hold supports the next act's entry.
 4. **Pace curve:** fast after a turn, calm after a peak; three similar-length shots in a row flagged.
 5. **Eye trace:** at each cut, where the eye was looking in the last frame and where the next frame's subject is
    (within about 25% of the frame, or a move that carries the eye).
@@ -33,7 +33,7 @@ the colour check (`scripts/colour-check.py`). It steps frame by frame (1/30 s) a
 7. **Transitions read:** a cut on action shows the action; a morph is seen landing and stays long enough to be
    followed; a band, slide or push has no bare frame, flash or jump (check the frames either side).
 8. **Timing in frames:** sounds within 1 frame of their visual hit; pops and lands on the frame the thing settles.
-9. **Entrances and exits:** nothing pops in or out in one frame unless it is a hard cut; exits match their entrances.
+9. **Entrances and exits:** nothing pops in or out in one frame unless it is a hard cut; pins and small marks pop in 3-6 frames, lines draw over 2-9 s; things leave with the cut or by their `offSec` (TOOLBOX hard rule 5), not by long exits *(amended (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md); was "exits match their entrances")*. Joins: a hard cut by default, a 0.8-2.2 s dissolve to change worlds, a designed transition only on a marked act turn (motion-check).
 10. **Overlaps:** two things entering at once, a move fighting a camera drift, text moving while it must be read.
 11. **Picture hits (26 Nov 2026):** every impact sound (sub, thump, slam) has a picture event on its frame; a big
     sound on a still picture is a MUST. Run `scripts/hit-check.py CLIP ACT.json` and read its result.

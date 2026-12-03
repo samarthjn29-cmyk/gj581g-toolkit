@@ -1,0 +1,679 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "REDTEAM-rt4_dissolves_flashes",
+ "themeId": "LOK-036",
+ "runningHead": {
+  "text": "2 \u00b7 THE SHELF THAT WAITS",
+  "fromSec": 6.62,
+  "untilSec": 197.95
+ },
+ "lift": {
+  "id": "LOK-038",
+  "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"
+ },
+ "note": "Act 2 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 3 Dec 2026. Built by episodes_src/WCL-E02/gate2_act2/make_act2.py from act2_rows.json + director/ep02-act02_plan.md + the on-screen fact-check. Narration 02_shelf.mp3 (take v3, 197.98 s); NAR-009 registered 3 Dec 2026.",
+ "voice": {
+  "id": "NAR-009",
+  "file": "public/episodes/wcl-e02/02_shelf.mp3",
+  "atSec": 0.0,
+  "tailSec": -0.03,
+  "fadeOutSec": 0.03,
+  "note": "Register NAR-009 (12_Narration, WCL-E02_Act2_Narration, public/episodes/wcl-e02/02_shelf.mp3, act 2 only), then move this block to `voice`. The act ends 0.03 s before the file does."
+ },
+ "music": [
+  {
+   "id": "MUS-021",
+   "at": 0.0,
+   "until": 197.95,
+   "shots": "A-ZB",
+   "underVoiceDb": "pocket",
+   "fadeInSec": 1.2,
+   "note": "Uneasy Silence under the whole act, in the pocket under the voice. The join breath is act 1's 2.54 s music-alone tail (198.06-200.60 of act 1, MUS-020) handing to this bed, which fades in over 1.2 s under act 1's last frame; the voice starts at 0.17 s."
+  },
+  {
+   "dip": [
+    32.2,
+    38.9
+   ],
+   "db": -6,
+   "why": "Wilson's subtitle read as a quote"
+  },
+  {
+   "dip": [
+    68.9,
+    79.0
+   ],
+   "db": -6,
+   "why": "Maxwell's letter, read word for word (the comic peak needs the room)"
+  },
+  {
+   "dip": [
+    87.0,
+    90.2
+   ],
+   "db": -10,
+   "why": "'Nine people are killed': near silence"
+  },
+  {
+   "dip": [
+    107.9,
+    111.0
+   ],
+   "db": -6,
+   "why": "the 2012 quote"
+  },
+  {
+   "dip": [
+    166.6,
+    172.6
+   ],
+   "db": -8,
+   "why": "Young's note, then 'Here's the part that gets me' on stillness"
+  },
+  {
+   "id": "MUS-011",
+   "at": 21.13,
+   "shots": "D->E block",
+   "note": "bed filter sweep"
+  },
+  {
+   "id": "MUS-011",
+   "at": 79.1,
+   "shots": "L->M block",
+   "note": "bed filter sweep; the bed thins into M"
+  }
+ ],
+ "audio": [],
+ "beats": [
+  {
+   "id": "S00",
+   "start": 0.0,
+   "end": 5.6,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-053",
+    "file": "public/assets/sources/manchestercathedral_pexels27893739.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "S01",
+   "start": 5.6,
+   "end": 11.2,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-055",
+    "file": "public/assets/sources/manchestercentrallibrary_pexels12163709.mp4"
+   }
+  },
+  {
+   "id": "S02",
+   "start": 11.2,
+   "end": 16.8,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-001"
+   }
+  },
+  {
+   "id": "S03",
+   "start": 16.8,
+   "end": 22.4,
+   "component": "CutoutRig",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   },
+   "transitionIn": "dissolve",
+   "transition": {
+    "durSec": 0.5
+   }
+  },
+  {
+   "id": "S04",
+   "start": 22.4,
+   "end": 28.0,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-102",
+      "file": "public/assets/sources/stoplight_timelapse_mixkit127.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S05",
+   "start": 28.0,
+   "end": 40.0,
+   "component": "TravellingMap",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-103",
+    "file": "public/assets/sources/copley1861_britain_railway_map_loc.jpg",
+    "size": [
+     4000,
+     3000
+    ]
+   }
+  },
+  {
+   "id": "S06",
+   "start": 40.0,
+   "end": 45.6,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-083",
+    "file": "public/assets/sources/lab_microscope_sampletubes_mixkit4733.mp4"
+   }
+  },
+  {
+   "id": "S07",
+   "start": 45.6,
+   "end": 51.2,
+   "component": "StillsMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-017",
+      "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "start": 51.2,
+   "end": 56.8,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   },
+   "transitionIn": "dissolve",
+   "transition": {
+    "durSec": 0.5
+   }
+  },
+  {
+   "id": "S09",
+   "start": 56.8,
+   "end": 62.4,
+   "component": "KineticLine",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   }
+  },
+  {
+   "id": "S10",
+   "start": 62.4,
+   "end": 62.9,
+   "component": "ArchivalScanCard",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-002"
+   }
+  },
+  {
+   "id": "S11",
+   "start": 62.9,
+   "end": 63.4,
+   "component": "ConeCurveChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-109",
+    "file": "public/assets/sources/gel_pipette_pexels31767898.mp4"
+   }
+  },
+  {
+   "id": "S12",
+   "start": 63.4,
+   "end": 63.9,
+   "component": "ScaleCompare",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  },
+  {
+   "id": "S13",
+   "start": 63.9,
+   "end": 69.5,
+   "component": "SpectrumStrip",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  },
+  {
+   "id": "S14",
+   "start": 69.5,
+   "end": 75.1,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-071",
+    "file": "public/assets/sources/friends_sky_meadow_mixkit36828.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "S15",
+   "start": 75.1,
+   "end": 80.7,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-073",
+    "file": "public/assets/sources/weather_station_mixkit11086.mp4"
+   },
+   "transitionIn": "flash",
+   "turn": true
+  },
+  {
+   "id": "S16",
+   "start": 80.7,
+   "end": 86.3,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-003"
+   }
+  },
+  {
+   "id": "S17",
+   "start": 86.3,
+   "end": 91.9,
+   "component": "CutoutRig",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   },
+   "transitionIn": "dissolve",
+   "transition": {
+    "durSec": 0.5
+   }
+  },
+  {
+   "id": "S18",
+   "start": 91.9,
+   "end": 97.5,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-040",
+      "file": "public/assets/sources/sky_clouds_mixkit51102.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S19",
+   "start": 97.5,
+   "end": 103.1,
+   "component": "TravellingMap",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-104",
+    "file": "public/assets/sources/bradshaw1854_manchester_salford_map_commons.jpg",
+    "size": [
+     4000,
+     3000
+    ]
+   }
+  },
+  {
+   "id": "S20",
+   "start": 103.1,
+   "end": 108.7,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-011",
+    "file": "public/assets/sources/candle_lighting_mixkit3458.mp4"
+   }
+  },
+  {
+   "id": "S21",
+   "start": 108.7,
+   "end": 114.3,
+   "component": "StillsMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-018",
+      "file": "public/assets/sources/cursor_pixels_mixkit3818.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S22",
+   "start": 114.3,
+   "end": 119.9,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   },
+   "transitionIn": "dissolve",
+   "transition": {
+    "durSec": 0.5
+   }
+  },
+  {
+   "id": "S23",
+   "start": 119.9,
+   "end": 125.5,
+   "component": "KineticLine",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   }
+  },
+  {
+   "id": "S24",
+   "start": 125.5,
+   "end": 131.1,
+   "component": "ArchivalScanCard",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-029"
+   }
+  },
+  {
+   "id": "S25",
+   "start": 131.1,
+   "end": 131.6,
+   "component": "ConeCurveChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-020",
+    "file": "public/assets/sources/blue_sky_mixkit2408.mp4"
+   }
+  },
+  {
+   "id": "S26",
+   "start": 131.6,
+   "end": 132.1,
+   "component": "ScaleCompare",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  },
+  {
+   "id": "S27",
+   "start": 132.1,
+   "end": 132.6,
+   "component": "SpectrumStrip",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  },
+  {
+   "id": "S28",
+   "start": 132.6,
+   "end": 138.2,
+   "component": "FootagePlate",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-022",
+    "file": "public/assets/sources/earth_views_nasa.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ]
+   },
+   "transitionIn": "dissolve",
+   "transition": {
+    "durSec": 0.5
+   }
+  },
+  {
+   "id": "S29",
+   "start": 138.2,
+   "end": 143.8,
+   "component": "MinimalDataChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-053",
+    "file": "public/assets/sources/manchestercathedral_pexels27893739.mp4"
+   }
+  },
+  {
+   "id": "S30",
+   "start": 143.8,
+   "end": 149.4,
+   "component": "PageStage",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-042"
+   },
+   "transitionIn": "flash",
+   "turn": true
+  },
+  {
+   "id": "S31",
+   "start": 149.4,
+   "end": 155.0,
+   "component": "CutoutRig",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk"
+   }
+  },
+  {
+   "id": "S32",
+   "start": 155.0,
+   "end": 160.6,
+   "component": "FootageMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-055",
+      "file": "public/assets/sources/manchestercentrallibrary_pexels12163709.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S33",
+   "start": 160.6,
+   "end": 166.2,
+   "component": "TravellingMap",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-107",
+    "file": "public/assets/sources/johnston_sweden_norway_1872_stanford.jpg",
+    "size": [
+     4000,
+     3000
+    ]
+   },
+   "transitionIn": "dissolve",
+   "transition": {
+    "durSec": 0.5
+   }
+  },
+  {
+   "id": "S34",
+   "start": 166.2,
+   "end": 171.8,
+   "component": "MechanismStage",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-102",
+    "file": "public/assets/sources/stoplight_timelapse_mixkit127.mp4"
+   }
+  },
+  {
+   "id": "S35",
+   "start": 171.8,
+   "end": 177.4,
+   "component": "StillsMontage",
+   "props": {
+    "startSec": -1,
+    "clips": [
+     {
+      "srcId": "SRC-083",
+      "file": "public/assets/sources/lab_microscope_sampletubes_mixkit4733.mp4",
+      "kind": "video"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S36",
+   "start": 177.4,
+   "end": 183.0,
+   "component": "YearCounter",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream"
+   }
+  },
+  {
+   "id": "S37",
+   "start": 183.0,
+   "end": 188.6,
+   "component": "KineticLine",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink"
+   },
+   "transitionIn": "dissolve",
+   "transition": {
+    "durSec": 0.5
+   }
+  },
+  {
+   "id": "S38",
+   "start": 188.6,
+   "end": 194.2,
+   "component": "ArchivalScanCard",
+   "props": {
+    "startSec": -1,
+    "srcId": "SRC-038"
+   }
+  },
+  {
+   "id": "S39",
+   "start": 194.2,
+   "end": 199.8,
+   "component": "ConeCurveChart",
+   "props": {
+    "startSec": -1
+   },
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-017",
+    "file": "public/assets/sources/rgb_pixels_mixkit258.mp4"
+   }
+  }
+ ]
+}

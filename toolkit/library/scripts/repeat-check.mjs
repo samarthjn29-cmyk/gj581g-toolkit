@@ -1,6 +1,10 @@
 // Repeat check (Sam, 3 Dec 2026, WCL-E02 act 2 anti-repetition pass: "The six channels rarely repeat a picture, but we do").
 // WARNs when, in one act:
 //   1. a source file (picture, page, clip) appears in more than 2 shots (props, ground, overlay stickers; a shot counts once);
+//      a ground counts too (alignment audit, 3 Dec 2026: grounds now carry the act, CHANNEL_GRAMMAR picture 51-81%, and the
+//      same photo or map behind three separate stretches is a repeat); a ground held across consecutive shots (the
+//      channels' held ground, CHANNEL_GRAMMAR "Joins and motion" rule 2) counts as one use, and a ground that is the
+//      shot's own foreground picture counts once with it;
 //   2. a component is used in more than 3 shots;
 //   3. the same component appears in two consecutive shots.
 // Shots marked `"callback": true` (a deliberate, marked callback: the ending's collage or timeline callback) are exempt.
@@ -27,6 +31,21 @@ const regFirstPath = (srcId) => {
 /** every source file a shot shows in its foreground: any `file` under its props and overlay, or a bare srcId's first
  *  registered file. The shot's `ground` (a page pale behind a card, a photo's own blur, a collage) and anything marked
  *  `ground: true` are background uses and do not count (Sam, 3 Dec 2026, no-plain-grounds pass). */
+/** the real picture files a shot's ground shows (map, photo, footage, blur, collage pieces, art from a source) */
+export const groundFiles = (b) => {
+  const g = b.ground ?? b.props?.ground;
+  const out = new Set();
+  if (!g || typeof g !== "object") return [];
+  const add = (x) => {
+    if (!x) return;
+    if (typeof x.file === "string" && x.file.startsWith("public/assets/")) out.add(x.file);
+    else if (typeof x.srcId === "string" && x.srcId.startsWith("SRC-")) { const p = regFirstPath(x.srcId); if (p) out.add(p); }
+  };
+  add(g);
+  (g.items ?? []).forEach(add);
+  return [...out].filter((f) => !f.includes("/textures/"));
+};
+
 export const shotFiles = (b) => {
   const out = new Set();
   const walk = (v) => {
@@ -51,9 +70,12 @@ export function repeatCheck(act) {
   const warn = [];
   const fileShots = new Map();
   const comp = new Map();
-  beats.forEach((b) => {
+  beats.forEach((b, i) => {
     if (b.callback) return;
-    for (const f of shotFiles(b)) fileShots.set(f, [...(fileShots.get(f) ?? []), b.id]);
+    const prevGround = new Set(i > 0 ? groundFiles(beats[i - 1]) : []);
+    const files = new Set(shotFiles(b));
+    for (const f of groundFiles(b)) if (!prevGround.has(f)) files.add(f); // a held ground counts once
+    for (const f of files) fileShots.set(f, [...(fileShots.get(f) ?? []), b.id]);
     comp.set(b.component, [...(comp.get(b.component) ?? []), b.id]);
   });
   for (const [f, ids] of fileShots) if (ids.length > MAX_SHOTS_PER_FILE) warn.push(`repeat: ${f.split("/").pop()} in ${ids.length} shots (${ids.join(", ")}; max ${MAX_SHOTS_PER_FILE})`);

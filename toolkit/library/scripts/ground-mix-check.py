@@ -15,13 +15,27 @@ Each shot of the act gets a shot type and a ground class (scripts/grammar.py). T
      FIELD twice in a row is a FAIL.
   4. Variety: the channels change ground class 1.4-7.6 times a minute (pooled 4.4; PolyMatter 1.4 ... Phil Edwards 7.6);
      under 1.4 is a FAIL (one ground carries the act), over 7.6 a WARN.
+  5. Ground claims are verified (grammar.ground_check, alignment audit 3 Dec 2026): a picture ground must point at a
+     registered, Active real source and file (not a texture, not a flat image); a collage counts as a picture only when
+     3+ registered sources cover half the frame or more; a groundClass override needs groundClassWhy and cannot claim a
+     picture the spec cannot back. A failed claim is a FAIL and the shot is counted as what it really shows.
+  6. Overrides are listed; more than a third of the shots overridden is a WARN (the grammar is read from the component).
 usage: ground-mix-check.py ACT.json      exit 1 on any FAIL"""
 import json, sys
-from grammar import BANDS, shots, band_verdict, FAMILY, SHOT_NAMES, GROUND_NAMES
+from grammar import BANDS, shots, band_verdict, FAMILY, SHOT_NAMES, GROUND_NAMES, ground_check, overridden
 
 act = json.load(open(sys.argv[1])); S = shots(act)
 total = sum(s[4] for s in S) or 1
 fails, warns = [], []
+seen, ov = set(), []
+for b in act["beats"]:
+    sid = b.get("shot") or b.get("id")
+    if sid in seen: continue
+    seen.add(sid)
+    for p in ground_check(b)[1]: fails.append(f"{sid}: {p}")
+    if overridden(b): ov.append(f"{sid} ({', '.join(overridden(b))})")
+print(f"overrides: {len(ov)} of {len(S)} shots" + (": " + "; ".join(ov) if ov else ""))
+if len(ov) * 3 > len(S): warns.append(f"{len(ov)} of {len(S)} shots override the grammar's own reading; each needs its reason and the Designer checks it on the still")
 for sid, comp, st, gc, sec in S:
     att = BANDS["attested"].get(st, {}); stud = BANDS["attested_study"].get(st, {})
     if st == "ILL": verdict = "ILL"           # drawn plates: counted against the ~15% drawn share (TOOLBOX hard rule 4)

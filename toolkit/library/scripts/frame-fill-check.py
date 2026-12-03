@@ -2,7 +2,8 @@
 """Flags sparse frames: small items floating on a big empty ground (Sam's repeated note; 6-channel playbook point 2).
 Content = pixels with strong local edges (text, prints, photos, drawings); ground texture is mostly fine-grained and is
 suppressed by a 3 px blur first. Measures the height of the box holding 90% of the content and the share of 8x8 cells
-that hold content. SPARSE if the content box is under 45% of the height with under 20% of cells, or under 10% of cells hold content. A WARN aid for the Designer, calibrated on act 2 (3 Dec 2026), not a hard gate.
+that hold content. SPARSE if the content box is under 45% of the height with under 20% of cells, or under 10% of cells hold content. Calibrated on act 2 (3 Dec 2026); a SPARSE frame is a FAIL in preflight.sh (Sam, 3 Dec 2026; channels 7% SPARSE,
+CHANNEL_GRAMMAR "Colour, measured"); this docstring said "WARN aid, not a hard gate" until the 3 Dec alignment audit.
 usage: frame-fill-check.py DIR_OF_STILLS_OR_TILES"""
 import sys,glob,os
 import numpy as np

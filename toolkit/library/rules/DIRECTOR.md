@@ -37,7 +37,7 @@ Plain cards, charts and pages get a one-line brief (where the eye starts and end
 | Path and landing | Where it travels and where it lands (a third of the frame, a named place on the map), and what that landing means. |
 | Scale | Any size change and its motive (it becomes a detail in a bigger picture; we go into it). |
 | Action | The one thing it does after landing (swap, tint, glint, tilt, state change). |
-| Exit | How it leaves: in reverse of its entry, carried off by the camera, or a hard cut on a word. The tag first. |
+| Exit | How it leaves: by default a hard cut on a word (the channels' 93-99%); in reverse of its entry or carried off by the camera only when the brief says why. The tag first. *(amended (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md))* |
 | Eye out | Where the eye is at the end, and where the next shot's subject appears (within 25% of it, or a push from it). |
 | Sound | The landing or change sound, in a pause. |
 | Texture | The shot's texture placement (rules 20-26): **ground** (the ground carries the texture, the objects are flat), **object** (one textured hero on a quiet ground) or **ensemble** (several textured pieces on a textured ground, held by one badge shape), and which texture (a registered source or a TEX-008 kit item) and why it belongs to the subject. |
@@ -63,7 +63,7 @@ Plain cards, charts and pages get a one-line brief (where the eye starts and end
     left (rules/beat-routing.md, eye trace), or the cut is a push from that point.
 11. **Light agrees with the world.** A carried thing takes the world's light (LayerStage cast); a dark world gets a
     lit subject, never a flat cut-out pasted on top.
-12. **Calm version:** one move per shot, entrances 0.6-0.9 s, no overshoot, at most one world change every 2.5 s.
+12. **Calm version:** one move per shot, entrances 0.6-0.9 s, no overshoot, at most one world change every 2.5 s. *(Amended (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md): joins and motion follow CHANNEL_GRAMMAR "Joins and motion": hard cuts by default, a slow dissolve (0.8-2.2 s, 1-3 an act) to change worlds, a designed transition only on one of the act's 1-2 turns; marks pop in 3-6 frames or draw over 2-9 s; camera travel up to ~2% of the frame width a second on held grounds.)*
 
 ### Layering (study of compositing and parallax practice, 23 Nov 2026: `styles/LAYERING_STUDY_2026-11-23.md`)
 13. **Three planes, each with texture.** A layered shot has a far world, a mid plane or a second depth inside the
@@ -154,4 +154,4 @@ Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown are the r
 28. **Labels belong to the picture.** A name, place or question sits in the picture's own empty space (option O) or beside a print as plate data (option N) when that reads better than a chip; it never covers a face, page text or the subject.
 29. **Real beside drawn.** A drawing that must stay drawn is shown beside its real counterpart where one exists (option P), one part lit per beat.
 30. **Pages are evidence, drawn on lightly.** A phrase may leave its page for a chip on a leader, with one thin line drawing of the idea across the page (option Q); type never sits on the page's own lines.
-Caps raised for these (footage 30%, read pages 3, a stamp per item, blur grounds 5, continuations waived with a reason) are in STYLE_GUIDE; the checks stay in gate2-qa and ground-check.
+Caps raised for these (footage 30%, read pages 3, a stamp per item, blur grounds 5, continuations waived with a reason) are in STYLE_GUIDE; the checks stay in gate2-qa and ground-check. *(Amended (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md): the footage share is now the grammar's band, modern footage 11-41% of an act (shot-mix-check); gate2-qa's 30% cap is still in its code and needs changing by its owner; ground-check's "3 shots running" is a note only.)*
