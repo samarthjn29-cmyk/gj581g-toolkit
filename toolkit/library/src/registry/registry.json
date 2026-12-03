@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T15:16:23.328Z",
+ "generated": "2026-12-03T16:47:38.742Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4895,6 +4895,54 @@
    ],
    "status": "Active",
    "use": "Best use: TODAY footage/ground for WCL-E02 act 2 shot U (The long-wave and middle-wave ones ... sit side by side on the X chromosome.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-115": {
+   "id": "SRC-115",
+   "folder": "11_Sources",
+   "name": "CrossingNight_Pixabay132507",
+   "paths": [
+    "public/assets/sources/crossing_night_pixabay132507.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage for WCL-E02 act 2 G_lamps (Trains and ships were talking in colour.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-116": {
+   "id": "SRC-116",
+   "folder": "11_Sources",
+   "name": "SignalSunset_Pixabay365063",
+   "paths": [
+    "public/assets/sources/signal_sunset_pixabay365063.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage for WCL-E02 act 2 R_red (Every train driver reading those signal lamps did the same.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence; not a red or green signal (amber lamps only).",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-117": {
+   "id": "SRC-117",
+   "folder": "11_Sources",
+   "name": "CruiseNight_Pixabay224161",
+   "paths": [
+    "public/assets/sources/cruise_night_pixabay224161.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage for WCL-E02 act 2 G_lamps (Trains and ships were talking in colour.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence; not red/green navigation lights.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-118": {
+   "id": "SRC-118",
+   "folder": "11_Sources",
+   "name": "MicroscopeLab_Pixabay262189",
+   "paths": [
+    "public/assets/sources/microscope_lab_pixabay262189.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: TODAY footage for WCL-E02 act 2 U (The long-wave and middle-wave ones ... sit side by side on the X chromosome.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence; not the 1986 lab, not DNA sequencing or gel work.",
    "maxBeats": 2,
    "maxShare": null
   }
