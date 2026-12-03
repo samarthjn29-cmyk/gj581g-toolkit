@@ -211,7 +211,7 @@
   }
  },
  "measured_on": "2026-12-03",
- "max_age_days": 60,
+ "max_age_days": 35,
  "samples": {
   "videos": 12,
   "frames": 688,
