@@ -1,6 +1,7 @@
 # The Director (GJ 581g library build)
 
 > Read SIX_CHANNEL_PLAYBOOK.md first: every shot in a plan or brief names the six-channel device it borrows (Sam, 3 Dec 2026).
+> Before any shot is planned, write the act's colour plan (TOOLBOX 7c): each shot's ground family (dark / mid / light), hue and saturated accent. No dull frames: real darks, bright subjects, one strong accent (playbook point 9).
 
 Sam, 23 Nov 2026, on the first LayerStage tests: "You need to consider the background by paying attention to the
 foreground. There has to be some kind of relation between the two. Also pay attention to where do you bring in a

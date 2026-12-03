@@ -16,6 +16,7 @@ for r in range(H//300):
         if t.convert('L').getextrema()[1]>20: k+=1; t.save(f'/tmp/pf_tiles/t{k:02d}.png')
 PY
 python3 scripts/ground-flat-check.py /tmp/pf_tiles | grep -E "PLAIN|frames"; python3 scripts/ground-flat-check.py /tmp/pf_tiles | tail -1 | grep -q "^0 " || fail=1
-echo "== frame fill (WARN, Designer judges)"; python3 scripts/frame-fill-check.py /tmp/pf_tiles | grep -E "SPARSE|frames"
+echo "== colour and contrast (dull frames, act palette)"; python3 scripts/colour-range-check.py /tmp/pf_tiles | grep -E "FLAT|ONE-TONE|NO-ACCENT|ACT FAIL|dull frames" || true; python3 scripts/colour-range-check.py /tmp/pf_tiles >/dev/null || fail=1
+echo "== frame fill (FAIL on SPARSE, Sam 3 Dec)"; python3 scripts/frame-fill-check.py /tmp/pf_tiles | grep -E "SPARSE|frames"; python3 scripts/frame-fill-check.py /tmp/pf_tiles | grep -q SPARSE && fail=1
 echo "== six-channel table present"; test -s "$QA/six_channel_check.md" && ! grep -q "| FIX" "$QA/six_channel_check.md" || { echo "six_channel_check.md missing or has FIX rows"; fail=1; }
 echo; [ $fail = 0 ] && echo "PREFLIGHT PASS" || echo "PREFLIGHT FAIL"; exit $fail

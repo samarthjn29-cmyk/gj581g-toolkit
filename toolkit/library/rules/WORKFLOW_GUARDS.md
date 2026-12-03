@@ -24,6 +24,7 @@
 | Typed values into registry H/I (broke #REF!) | write A:G, J:K, W separately; never a range spanning H:I | registry writes |
 | Non-commercial licence image chosen | licence checked on the record page; NC never used | Gate 1 sources |
 | Look sheet sent before checks | preflight PASS required; Claude reviews against the playbook | producer |
+| Dull one-colour frames passed the texture-only ground check (3 Dec) | colour plan per act (TOOLBOX 7c) + colour-range-check.py in preflight; frame-fill SPARSE is now a FAIL | Director plan, preflight |
 
 ## Time and token rules (Sam, 3 Dec 2026: "Do all 8")
 1. **One session per gate.** Start each gate in a fresh session from the hand-off doc; write the hand-off before closing. Never run a session for days.

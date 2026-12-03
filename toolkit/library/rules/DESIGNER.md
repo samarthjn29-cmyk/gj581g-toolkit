@@ -47,6 +47,7 @@ the theme file (`src/themes/warmGraphite.ts` for LOK-009) and the earlier acts' 
 ## Six-channel alignment check (Sam, 3 Dec 2026: "We should check for this every time we create the look sheet")
 Every look sheet, at every gate and every revision, gets this check before Sam sees it. Compare each frame with how Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown would build it (studies in project styles/). Judge at look-sheet size. Write the result as a table in the act's qa folder (`six_channel_check.md`: shot, PASS / FIX, which item, the fix) and fix every FIX before the sheet goes to Sam; the Gate 2 card reports the counts.
 1. Ground built from the shot's own material; no plain colour (data only, with a grid or pattern).
+1b. Vivid, never dull (playbook point 9; Sam: "I don't think none of the 6 channels use dull colors"). Colour and contrast: the frame has real darks and lights and a saturated accent; it follows the act's colour plan; no beige-on-beige, green-on-green or pink haze (colour-range-check.py must pass, and by eye: a frame that looks muted or sepia is FIX even if the script passes).
 2. Frame filled: the subject at least ~60% of the height; no small items floating on empty space.
 3. Real source first; anything drawn is needed, tagged, and the act's drawn share is about 15% or less.
 4. No repeats: a picture in at most 2 shots of the act, no layout more than 3 times or twice in a row (the repeat check); returns show a new detail crop.

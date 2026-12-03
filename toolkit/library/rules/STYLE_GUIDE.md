@@ -1,5 +1,8 @@
 # Style guide: Where Colour Lives (LOK-009 Warm Graphite)
 
+> **Superseded in part (Sam, 3 Dec 2026, dull act 2 frames):** wherever this guide says to dim, soften, pale or tint a page, art plate or ground (lit phrase on a page dimmed ~40%, softened art 0.45-0.55, dim states in the warm family, theme tint over grounds), the result must still pass SIX_CHANNEL_PLAYBOOK point 9 and colour-range-check.py: real darks, clean brights, one saturated accent, no one-colour frame. The theme's cream tint never greys out an accent. When the two conflict, point 9 wins.
+
+
 The Designer's reference (rules/DESIGNER.md). Seeded 24 Nov 2026 from the theme file, the standing decisions on the
 board and the locked acts 1-2 and act 3 v5. Each later line carries its date and who settled it.
 
