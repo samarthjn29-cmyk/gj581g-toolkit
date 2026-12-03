@@ -29,6 +29,14 @@ the hero sound of each shot at hero level, textures under. Real-material foley f
 room tone. Its files have a `peakSec`: a cue starts that much before the visual hit; a file under -20 LUFS gets
 `volumeDb` raised by the difference so the cue level means the same as for the other kits.
 
+## Standing mix rules (Sam, 3 Dec 2026, from styles/SOUND_DESIGN_FOUR_CHANNELS_2026-12-03.md: "Fewer effects, Lighter bass, Silence at turns, Music-only endings")
+Measured on PolyMatter, Search Party, Phil Edwards and Howtown; applies to every act from WCL-E02 act 2 on. The reviewer FAILs a mix that breaks one.
+1. **Fewer effects:** 10-15 distinct sound effects a minute at most (they use 2-10; act 1 had 28), placed in the narration's pauses, never on top of a word unless it is the beat's hit. Soft pops count. Counted from the act file's `audio` cues.
+2. **Lighter bass:** the bed gets a -3 dB low shelf at 120 Hz (`mix-act-bed.py --bass-shelf`, on by default); our beds measured 523 Hz brightness against 870-1780 Hz for theirs.
+3. **Silence at the turn:** one full drop at the act's main turn (BUT / THEREFORE line), at most 2 s, in a pause, room tone kept under it (`--break A:B`), then the music returns or a new cue starts.
+4. **Music-only endings:** every act ends on 2-4 s of music alone after the last word, lifted at most +6 dB (`--lift T:6`); the episode's end up to 10 s. **The bed never runs short:** mix-act-bed.py stops when the bed is shorter than the act; extend it with `scripts/extend-bed.py` (a loop crossfaded at a matching bar, as late as possible). Act 1 of WCL-E02 ran 24 s without music before this guard.
+5. Kept as is: the bed under the voice at -22 to -27 dB (the pocket); Sam's breaths left as recorded with the bed steady through them.
+
 ## Output (`episodes_src/<EP>/gate3_<act>/SOUND_<clip>.md`)
 - A verdict line; MUST / SHOULD / TASTE with times and exact fixes (cue, seconds, dB).
 - **Listen list for Sam:** at most 5 timestamps, each with what to listen for ("does the riser feel earned at 1:40?",

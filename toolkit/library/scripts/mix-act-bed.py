@@ -15,7 +15,13 @@ usage: mix-act-bed.py ACT.mp4 VOICE.wav OUT.mp4 --bed BED.mp3 [--voice-at 0.8] [
   impact (SFX-025) is a cue in the act file at B.
 --sweep T[:DUR],...  MUS-011 BedFilterSweep (same study): at a transition the bed's lows (< 300 Hz) drop out by 24 dB
   for DUR s (default 0.4) from T-0.15 (60 ms down, 150 ms back up), so the wipe is heard as a breath; the voice is
-  never filtered (only the bed is touched)."""
+  never filtered (only the bed is touched).
+--lift T[:DB]  music-only ending (sound study 3 Dec 2026, Sam chose "Music-only endings"): after the last word at T the
+  bed rises DB (default +6, never more) with a 0.5 s ramp, so the act ends on 2-4 s of music alone.
+--bass-shelf DB  lighter bass (Sam chose "Lighter bass"): low shelf at 120 Hz on the bed only, default -3 dB; 0 = off.
+  Our beds measured 523 Hz brightness against 870-1780 Hz for the four channels.
+Bed length guard (act 1's bed ran out 24 s early, 3 Dec 2026): the run stops if the bed ends before the act; extend the
+  bed first (crossfade a loop at a matching bar, scripts/extend-bed.py)."""
 import sys, json, subprocess, argparse
 ap = argparse.ArgumentParser()
 ap.add_argument("act"); ap.add_argument("voice"); ap.add_argument("out")
@@ -24,6 +30,7 @@ ap.add_argument("--bed-from", type=float, default=0); ap.add_argument("--lufs", 
 ap.add_argument("--dip", default=""); ap.add_argument("--fade-in", type=float, default=2); ap.add_argument("--fade-out", type=float, default=3)
 ap.add_argument("--pocket", nargs="?", const="300:4000", default="300:4000"); ap.add_argument("--no-pocket", action="store_true"); ap.add_argument("--bed-only", default=None)
 ap.add_argument("--break", dest="brk", default=""); ap.add_argument("--sweep", default="")
+ap.add_argument("--lift", default=""); ap.add_argument("--bass-shelf", type=float, default=-3.0)
 ap.add_argument("--threshold", type=float, default=None)  # sidechain threshold (default 0.03 pocket / 0.05 full); lower = deeper duck (demo only)
 ap.add_argument("--ratio", type=float, default=None)  # duck ratio (default 4 with --pocket, 2 without); a big ratio exaggerates the effect for a demo
 a = ap.parse_args()
@@ -33,6 +40,9 @@ dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=d
 def lufs(args):
     o = subprocess.run(["ffmpeg", "-nostats", *args, "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
     return json.loads(o[o.rindex("{"):o.rindex("}") + 1])
+bed_len = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", a.bed], capture_output=True, text=True).stdout)
+if bed_len < a.bed_from + dur - 0.05:
+    sys.exit(f"BED TOO SHORT: bed {bed_len:.2f} s from {a.bed_from} < act {dur:.2f} s; extend it first (scripts/extend-bed.py)")
 L = float(lufs(["-ss", str(a.bed_from), "-t", str(dur), "-i", a.bed])["input_i"])
 gain = a.lufs - L
 dips = [tuple(map(float, d.split(":"))) for d in a.dip.split(",") if d]
@@ -52,10 +62,13 @@ lowvol = "1"
 for T, D in sweeps:  # lows -24 dB (0.063) from T-0.15 for D s: 60 ms down, 150 ms up
     s0, s1 = T - 0.15, T - 0.15 + D
     lowvol = f"({lowvol})*(1-0.937*min(1,max(0,min((t-{s0})/0.06,({s1 + 0.15}-t)/0.15))))"
+if a.lift:
+    q = a.lift.split(":"); T = float(q[0]); db = min(6.0, float(q[1]) if len(q) > 1 else 6.0); k = 10 ** (db / 20) - 1
+    vol = f"({vol})*(1+{k:.4f}*min(1,max(0,(t-{T})/0.5)))"
 vd = int(a.voice_at * 1000)
 fc = (
     f"[1:a]atrim={a.bed_from}:{a.bed_from+dur},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,volume={gain:.2f}dB,"
-    f"volume='{vol}':eval=frame,afade=t=in:d={a.fade_in},afade=t=out:st={dur-a.fade_out:.2f}:d={a.fade_out}[bed0];"
+    f"volume='{vol}':eval=frame," + (f"lowshelf=f=120:g={a.bass_shelf}," if a.bass_shelf else "") + f"afade=t=in:d={a.fade_in},afade=t=out:st={dur-a.fade_out:.2f}:d={a.fade_out}[bed0];"
     + (f"[bed0]acrossover=split=300:order=4th[swl][swh];[swl]volume='{lowvol}':eval=frame[swl2];[swl2][swh]amix=inputs=2:normalize=0[bed];"
        if sweeps else "[bed0]anull[bed];")
     + f"[2:a]adelay={vd}|{vd},aresample=48000,aformat=channel_layouts=stereo,apad[key];"
