@@ -3,7 +3,7 @@
 the bed is levelled to --lufs, sidechain-ducked under the narration, dipped where asked, faded at the act's ends,
 then the whole mix is levelled to -16 LUFS (two-pass loudnorm, TP -1.5).
 usage: mix-act-bed.py ACT.mp4 VOICE.wav OUT.mp4 --bed BED.mp3 [--voice-at 0.8] [--bed-from 0] [--lufs -33]
-       [--dip A:B,...] [--fade-in 2] [--fade-out 3] [--pocket [LO:HI]] [--bed-only OUT.wav]
+       [--dip A:B[:dB],...] [--fade-in 2] [--fade-out 3] [--pocket [LO:HI]] [--bed-only OUT.wav]
 --bed-from: seconds into the track where this act starts (the bed carries on across acts).
 --pocket: a frequency pocket instead of ducking the whole bed (22 Nov 2026, from the study of Chris Moran's "The VOX
   Sound Design System", analysis only: Audition's "make room for vocals" carves the voice's band out of the music and
@@ -46,10 +46,11 @@ if bed_len < a.bed_from + dur - 0.05:
 L = float(lufs(["-ss", str(a.bed_from), "-t", str(dur), "-i", a.bed])["input_i"])
 gain = a.lufs - L
 dips = [tuple(map(float, d.split(":"))) for d in a.dip.split(",") if d]
-# Dips: down 12 dB with 0.3 s ramps.
+# Dips: A:B[:dB] (default -12 dB) with 0.3 s ramps (per-dip depth, 3 Dec 2026: act music lists give -6/-8/-10).
 vol = "1"
-for s, e in dips:
-    vol = f"({vol})*(1-0.75*min(1,max(0,min((t-{s-0.3})/0.3,({e+0.3}-t)/0.3))))"
+for dp in dips:
+    s, e = dp[0], dp[1]; k = 1 - 10 ** ((dp[2] if len(dp) > 2 else -12) / 20)
+    vol = f"({vol})*(1-{k:.4f}*min(1,max(0,min((t-{s-0.3})/0.3,({e+0.3}-t)/0.3))))"
 breaks = [tuple(map(float, d.split(":"))) for d in a.brk.split(",") if d]
 for s_, e_ in breaks:  # near-silence inside [s_, e_]: gain 1 -> 0.0316 (-30 dB) with 40 ms ramps
     vol = f"({vol})*(1-0.9684*min(1,max(0,min((t-{s_})/0.04,({e_}-t)/0.04))))"

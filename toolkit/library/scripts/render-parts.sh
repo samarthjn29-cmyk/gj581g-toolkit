@@ -6,7 +6,7 @@
 #        scripts/render-parts.sh ACT.json OUTNAME 2000 --part N  renders only part N; --join joins existing parts)
 set -euo pipefail
 ACT=$1; NAME=$2; PER=${3:-2000}; MODE=${4:-all}; N=${5:-}
-TOTAL=$(python3 -c "import json;d=json.load(open('$ACT'));print(round(max(b.get('endSec',0) for b in d['beats'])*30))" 2>/dev/null || echo 0)
+TOTAL=$(python3 -c "import json;d=json.load(open('$ACT'));print(round(max(b.get('endSec',b.get('end',0)) for b in d['beats'])*30))" 2>/dev/null || echo 0)
 mkdir -p out
 parts=$(( (TOTAL + PER - 1) / PER ))
 render(){ s=$(( ($1-1)*PER )); e=$(( $1*PER-1 )); [ $e -ge $((TOTAL-1)) ] && e=$((TOTAL-1));
