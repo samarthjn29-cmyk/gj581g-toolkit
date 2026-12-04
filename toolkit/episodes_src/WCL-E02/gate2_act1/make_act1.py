@@ -64,11 +64,10 @@ HENRY202 = ("SRC-067", SRC + "henry1854_p202.jpg", [1600, 2804])
 # fresh clips, one use each in the episode (hunt of 4 Dec 2026, Pexels License): no picture here appears in act 2
 MANC = ("SRC-120", SRC + "manchester_aerial_pexels10883708.mp4")
 PIPETTE = ("SRC-121", SRC + "lab_pipette_hand_pexels8863360.mp4")
-LIQUIDS = ("SRC-122", SRC + "coloured_liquids_tubes_pexels9373589.mp4")
 LED = ("SRC-123", SRC + "led_matrix_closeup_pexels36305575.mp4")
 ROBOT = ("SRC-124", SRC + "machine_pipetting_vials_pexels8940765.mp4")
 TRAY = ("SRC-125", SRC + "tubes_tray_pexels8940760.mp4")
-JARS = ("SRC-126", SRC + "preserved_jars_pexels10643350.mp4")
+JARS = ("SRC-126", SRC + "preserved_jars_pexels10643350.mp4")  # Sam 4 Dec (Gate 2): kept; tighter crops on the lids went soft and sparse and still showed labels, so the caption changed instead
 PHONE = ("SRC-127", SRC + "phone_screen_hands_pexels6611950.mp4")
 GER_V = ("SRC-128", SRC + "pink_geranium_pexels29703775.mp4")
 # act 2's first frame (make_act2.py V_CARDS): drawn identically here so the join is exact
@@ -140,8 +139,8 @@ f1 = A.photo_stage(B(14, 15, 16), "F1_dalton", *DALTON, "the man himself, his 18
 say(f1, "John Dalton", word("john"), 120, 860, size=88)
 
 # ================================================================ F2 · THE PROMISE (38.79-43.33): the turn card, words on near-black (Search Party, Serbian fans, 17:37)
-f2 = A.footage_full(B(17, 18), "F2_promise", *LIQUIDS, clip_start=4.0, zoom=1.0, focus=(0.5, 0.5), shade={"side": "all", "amount": 0.55}, shotType="CRD",  # Designer 4 Dec: the white tubes need a near-black dim for the cream words (Search Party, Serbian fans, 17:37)
-                    why="the act's turn: words over darkened present-day footage (Search Party, Olympics, 0:08: 'SEPTEMBER 2017' over footage)")
+f2 = A.words_on_black(B(17, 18), "F2_promise", ground=INK_HELD((820, 420)), shotType="CRD",  # Sam 4 Dec (Gate 2): the promise on the plain near-black panel
+                      why="the act's turn: a card of words on near-black (Search Party, Serbian fans, 17:37)")
 T_REAL, T_COL = word("today"), word("color", 40.0)
 q1 = pquote(f2, [(150, 330, [("Today:", T_REAL)]), (150, 500, [("the", T_REAL + 0.6), ("real", word("real"), True), ("answer.", word("answer"), True)])], size=150, until=T_COL - 0.35)
 TC = T_COL - 0.2  # the whole line up at once, read as it is said (Vox shows the full quote)
@@ -274,8 +273,8 @@ credit(x_, "SIMULATION", None, 1790, 955, ink=INKD)
 y_ = A.footage_full(B(66, 67, 68, 69, 70), "Y_kept", *JARS, clip_start=5.4, rate=0.45, theme=FOREST, shade={"side": "bottom", "amount": 0.6, "reach": 0.5},
                    why="specimens kept in jars on a shelf today, present-day footage held 10 s while the camera travels along them (Howtown, Brain rot, 0:40; Search Party, Serbian fans, 0:08)")  # Designer 4 Dec: not a place (no Manchester museum), modern footage
 credit(y_, "TODAY · NOT DALTON'S EYES", None, 1800, 84, ink=INKD)  # Designer 4 Dec: held the whole shot (hard rule 2: stock jars under "the speck came from these")
-say(y_, "kept dried, in air", word("kept", 164.0), 120, 900, size=80, until=word("those", 170.8) - 0.8)  # leaves before the next line lands on its spot
-say(y_, "the speck came from these", word("those", 170.8), 120, 900, size=80)
+say(y_, "kept dried, in air", word("kept", 164.0), 120, 900, size=80, until=word("fragments", 168.5) - 0.8)  # leaves before the next line lands on its spot
+say(y_, "fragments survived", word("fragments", 168.5), 120, 900, size=80)  # Sam 4 Dec: not "came from these" over stock jars
 
 # ================================================================ AA · TWO GUESSES (174.02-181.25): the two guesses on near-black, each struck in turn (text; held layout with strikes)
 

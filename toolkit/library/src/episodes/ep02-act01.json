@@ -875,9 +875,8 @@
     "LOK-010",
     "MOT-013",
     "VIS-020",
-    "SRC-122",
-    "LOK-037",
-    "VIS-016",
+    "LOK-027",
+    "TEX-009",
     "TXT-025"
    ],
    "props": {
@@ -897,28 +896,33 @@
     ]
    ],
    "transitionIn": "cut",
-   "clean": true,
    "shotType": "CRD",
-   "shotTypeWhy": "the act's turn: words over darkened present-day footage (Search Party, Olympics, 0:08: 'SEPTEMBER 2017' over footage)",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own footage, full frame",
+   "shotTypeWhy": "the act's turn: a card of words on near-black (Search Party, Serbian fans, 17:37)",
    "ground": {
-    "kind": "footage",
-    "srcId": "SRC-122",
-    "file": "public/assets/sources/coloured_liquids_tubes_pexels9373589.mp4",
-    "size": [
-     1920,
-     1080
-    ],
-    "clipStartSec": 4.0,
-    "push": 0.02,
-    "shade": {
-     "side": "all",
-     "amount": 0.55
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      820,
+      420
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.07,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.22,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.2,
+     "major": 5
     }
    },
-   "themeId": "LOK-037",
-   "groundInTheme": true,
    "overlay": {
     "quotes": [
      {
@@ -2900,11 +2904,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 9.69
+      "untilSec": 7.63
      },
      {
-      "text": "the speck came from these",
-      "atSec": 10.49,
+      "text": "fragments survived",
+      "atSec": 8.43,
       "x": 120,
       "y": 900,
       "size": 80,
