@@ -80,12 +80,6 @@
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
-   "id": "SFX-025",
-   "atSec": 91.95,
-   "volumeDb": -20.0,
-   "file": "public/sfx/kit/mechanical/sub_impact_v1.wav"
-  },
-  {
    "id": "SFX-016",
    "atSec": 148.12,
    "volumeDb": -26.0,
@@ -1661,8 +1655,7 @@
     "SRC-070",
     "LOK-037",
     "VIS-016",
-    "TXT-025",
-    "SFX-025"
+    "TXT-025"
    ],
    "props": {
     "lines": [],
@@ -2651,6 +2644,10 @@
      {
       "atSec": 0,
       "y": 1310
+     },
+     {
+      "atSec": 6.35,
+      "y": 1262
      }
     ],
     "spot": {
@@ -3039,7 +3036,9 @@
          },
          {
           "text": "a",
-          "atSec": 2.32
+          "atSec": 2.32,
+          "accent": true,
+          "markSec": 2.72
          },
          {
           "text": "blue",
@@ -3065,7 +3064,9 @@
          },
          {
           "text": "no",
-          "atSec": 2.82
+          "atSec": 2.82,
+          "accent": true,
+          "markSec": 5.07
          },
          {
           "text": "red",

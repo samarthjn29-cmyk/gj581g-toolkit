@@ -206,7 +206,7 @@ mq["lines"][0]["words"][1]["markSec"] = round(word("found") - m["start"], 2)
 mq["markInk"] = "#FFF6EA"
 mq2 = pquote(m, [(150, 330, [("So", word("what", 95.4)), ("what", word("what", 95.4)), ("was", word("was", 96.0))]), (150, 560, [("missing?", word("was", 96.0), True)])], size=200, mark=SIGNAL)
 mq2["markInk"] = "#FFF6EA"
-cue("SFX-025", M_RED, -20.0, file="public/sfx/kit/mechanical/sub_impact_v1.wav")
+# Gate 3: the sub impact under "present." dropped (hit-check: no picture hit over the moving tray; SOUND.md fewer effects)
 
 # ================================================================ N · WRONG (99.28-104.78): Young's page again, the line struck in red (document; callback of H, a new crop)
 N_Y = 2590
@@ -257,7 +257,8 @@ cue("SFX-028", word("pocket") + 0.1, -26.0, file="public/sfx/kit/pixabay/glass_c
 
 # ================================================================ W1 · PELLUCID (150.38-154.79): the report's page fills the frame, the words lit (document)
 W_COLS = [190, 1660]
-w1 = A.page_full(B(62, 63, 64), "W1_pellucid", *HENRY202, W_COLS, [(0, 1310)], ground={"kind": "paper", "tone": "dark", "stock": "desk", "light": {"at": [960, 540], "size": 1150, "strength": 0.3}, "grain": 0.05}, highlights=[([271, 1286, 1155, 56], word("perfectly"))],
+# Gate 3 stillness (5.1 s hold): the page moves up on "no blue"
+w1 = A.page_full(B(62, 63, 64), "W1_pellucid", *HENRY202, W_COLS, [(0, 1310), (word("blue", 156.0), 1262)], ground={"kind": "paper", "tone": "dark", "stock": "desk", "light": {"at": [960, 540], "size": 1150, "strength": 0.3}, "grain": 0.05}, highlights=[([271, 1286, 1155, 56], word("perfectly"))],
                  spot=([267, 1284, 1159, 60], word("perfectly") - 0.3, 0.5))
 w1["props"]["covers"] = [{"box": [255, 255, 1340, 250]}]  # fact-check: the phrenology lines stay out of the frame
 w1["props"]["coverColor"] = "#E4D6AC"
@@ -283,8 +284,8 @@ say(y_, "fragments survived", word("fragments", 168.5), 120, 900, size=80)  # Sa
 aa = A.words_on_black(B(71, 72, 73), "AA_guesses", ground=INK_PANEL([820, 420], tex=PAPER_TEX_L, grain=0.07))  # Designer 4 Dec: the near-black panel carries its paper (ground-flat read it PLAIN once the words left the edge)
 TWO = word("two", 174.0); DG = word("dalton's", 176.0); YG = word("young's", 178.0)
 pquote(aa, [(150, 400, [("Two", TWO), ("famous", TWO)]), (150, 640, [("guesses.", TWO)])], size=190, until=DG - 0.3)
-gq = pquote(aa, [(100, 330, [("Dalton's:", DG), ("a", DG), ("blue", DG, True), ("fluid", DG, True)]),
-                 (100, 620, [("Young's:", DG + 0.5), ("no", DG + 0.5), ("red", DG + 0.5, True), ("fibres", DG + 0.5, True)])], size=162, mark=SIGNAL)  # Designer 4 Dec: 165 px ran "fibres" to x 1880, past title-safe; 162 px from x 100 ends ~1800, the words still fill the panel as Search Party's headline does
+gq = pquote(aa, [(100, 330, [("Dalton's:", DG), ("a", DG, True), ("blue", DG, True), ("fluid", DG, True)]),
+                 (100, 620, [("Young's:", DG + 0.5), ("no", DG + 0.5, True), ("red", DG + 0.5, True), ("fibres", DG + 0.5, True)])], size=162, mark=SIGNAL)  # Designer 4 Dec: 165 px ran "fibres" to x 1880, past title-safe; 162 px from x 100 ends ~1800, the words still fill the panel as Search Party's headline does
 for i_l, ln_ in enumerate(gq["lines"]):  # each guess marked out as it falls
     for w_ in ln_["words"]:
         if w_.get("accent"):
