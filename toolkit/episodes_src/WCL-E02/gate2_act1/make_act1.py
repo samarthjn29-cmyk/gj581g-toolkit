@@ -18,7 +18,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "kit"))
 from six_channel_kit import (Act, SRC, CREAM, INKD, SAFFRON, SIGNAL, ROSE, FOREST, GB, P, tm_xy, INK_PANEL, INK_HELD,
-                             FOREST_CARD, CREAM_SHEET)
+                             FOREST_CARD, CREAM_SHEET, PAPER_TEX_L)
 
 G1 = os.path.join(HERE, "..", "gate1_act1")
 LIB = os.path.join(HERE, "..", "..", "..", "library")
@@ -48,15 +48,11 @@ def page_xy(cols, y_at, pt):
 TWEEZERS = ("SRC-080", SRC + "lab_tweezers_petri_nci_unsplash.jpg", [2560, 1668])
 RICE = ("SRC-086", SRC + "rice_white_closeup_alchapar_unsplash.jpg", [2400, 1802])
 EYES = ("SRC-048", SRC + "eyes_kimbarovsky.jpg", [4096, 2730])
-CATHEDRAL = ("SRC-053", SRC + "manchestercathedral_pexels27893739.mp4")
-MICRO = ("SRC-118", SRC + "microscope_lab_pixabay262189.mp4")
-SUBPX = ("SRC-087", SRC + "screen_subpixels_maltsev_unsplash.jpg", [2560, 2560])
 DALTON = ("SRC-004", SRC + "dalton_turner1834.jpg", [996, 1230])
 YOUNG = ("SRC-068", SRC + "young1807_v2_p315.jpg", [2262, 3074])
 HOOPER = ("SRC-076", SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", [2338, 3050])
 PRISM = ("SRC-043", SRC + "prism_evies.jpg", [1920, 1282])
 LIBRARY = ("SRC-055", SRC + "manchestercentrallibrary_pexels12163709.mp4")
-GEL = ("SRC-109", SRC + "gel_pipette_pexels31767898.mp4")
 PLAN1794 = ("SRC-009", SRC + "manchester_plan_1794.jpg", [1920, 1280])
 GER_C = ("SRC-072", SRC + "geranium_cockley_unsplash.jpg", [2600, 1733])
 GER_S = ("SRC-013", SRC + "geranium_stang.jpg", [1920, 1280])
@@ -65,7 +61,16 @@ HENRY25 = ("SRC-007", SRC + "henry1854_p25.jpg", [2288, 4010])
 WGLASS = ("SRC-079", SRC + "watchglass_lab_nested_navpreet_ccbysa.jpg", [1084, 1123])
 WATCH = {"srcId": "SRC-075", "file": SRC + "pocketwatch_roskell1820_met199408_cutout.png", "size": [1007, 1371]}
 HENRY202 = ("SRC-067", SRC + "henry1854_p202.jpg", [1600, 2804])
-MUSEUM = ("SRC-119", SRC + "sim_museum_column_train_unsplash.jpg", [3840, 2560])
+# fresh clips, one use each in the episode (hunt of 4 Dec 2026, Pexels License): no picture here appears in act 2
+MANC = ("SRC-120", SRC + "manchester_aerial_pexels10883708.mp4")
+PIPETTE = ("SRC-121", SRC + "lab_pipette_hand_pexels8863360.mp4")
+LIQUIDS = ("SRC-122", SRC + "coloured_liquids_tubes_pexels9373589.mp4")
+LED = ("SRC-123", SRC + "led_matrix_closeup_pexels36305575.mp4")
+ROBOT = ("SRC-124", SRC + "machine_pipetting_vials_pexels8940765.mp4")
+TRAY = ("SRC-125", SRC + "tubes_tray_pexels8940760.mp4")
+JARS = ("SRC-126", SRC + "preserved_jars_pexels10643350.mp4")
+PHONE = ("SRC-127", SRC + "phone_screen_hands_pexels6611950.mp4")
+GER_V = ("SRC-128", SRC + "pink_geranium_pexels29703775.mp4")
 # act 2's first frame (make_act2.py V_CARDS): drawn identically here so the join is exact
 V_CARDS = [
     {"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "at": [300, 380], "w": 405, "rot": -1},
@@ -115,19 +120,18 @@ credit(b2, "TODAY · NOT DALTON'S EYE")
 
 # ================================================================ C · KEPT 150 YEARS (17.56-23.36): Manchester today, the years over it (data on footage; PolyMatter, New Car, 0:02)
 c = A.shot(B(8, 9), "C_years", "YearCounter", lambda r: {"from": 1844, "to": 1995, "unit": "", "countFromSec": r(word("kept")), "lockSec": r(word("150")) + 0.4, "startSec": -1},
-           uses=["VIS-018", CATHEDRAL[0]], themeId=FOREST, groundInTheme=True, clean=True, colors={"ink": SAFFRON},
-           ground={"kind": "footage", "srcId": CATHEDRAL[0], "file": CATHEDRAL[1], "size": [1920, 1080], "clipStartSec": 2.0, "shade": {"side": "all", "amount": 0.4}, "push": 0.02})
+           uses=["VIS-018", MANC[0]], themeId=FOREST, groundInTheme=True, clean=True, colors={"ink": SAFFRON},
+           ground={"kind": "footage", "srcId": MANC[0], "file": MANC[1], "size": [1920, 1080], "clipStartSec": 3.0, "shade": {"side": "all", "amount": 0.18}, "push": 0.02})
 credit(c, "MANCHESTER · TODAY")
 cue("SFX-026", word("kept") - 0.1, -25.0)
 
 # ================================================================ D · A VERY OLD GUESS (23.36-27.69): a microscope today (footage)
-d = A.footage_full(B(10, 11), "D_guess", *MICRO, clip_start=6.0)
-credit(d, "TODAY", None, 1800, 84)
+d = A.footage_plate(B(10, 11), "D_guess", *PIPETTE, clip_start=1.0, zoom=1.35, focus=0.3, focus_x=0.62)  # Designer 4 Dec: FootagePlate here frees a carrier for L_copies (same clip, same framing)
+credit(d, "TODAY", None, 1800, 84, ink=INKD)  # Designer 4 Dec: dark ink on the white lab (cream read under 2:1)
 
 # ================================================================ E · THE SCREEN (27.69-31.85): the real sub-pixels full frame
-e = A.photo_full(B(12, 13), "E_screen", *SUBPX, "FTM", "today's screen, its real sub-pixels full frame (a photo of the thing itself, as footage: PolyMatter, New Car, 0:46)",
-                 zoom=1.0, focus=(0.5, 0.12), push=0.03, theme=FOREST)  # the photo's dark smudge (lower middle) kept out of frame
-credit(e, "TODAY · A SCREEN, CLOSE UP", word("screen", 29.0), 1460, 420)
+e = A.footage_full(B(12, 13), "E_screen", *LED, clip_start=1.0, why="a glowing display today, its lights close up, full frame (PolyMatter, New Car, 0:46: the thing itself as footage)")
+credit(e, "TODAY · LIGHTS OF A DISPLAY, CLOSE UP", word("screen", 29.0), 1800, 84)
 
 # ================================================================ F1 · JOHN DALTON (31.85-38.79): the man, his 1834 print full frame (person; Phil Edwards, 90s, 8:54)
 F_Z, F_F = 1.0, (0.5, 0.30)
@@ -136,7 +140,7 @@ f1 = A.photo_stage(B(14, 15, 16), "F1_dalton", *DALTON, "the man himself, his 18
 say(f1, "John Dalton", word("john"), 120, 860, size=88)
 
 # ================================================================ F2 · THE PROMISE (38.79-43.33): the turn card, words on near-black (Search Party, Serbian fans, 17:37)
-f2 = A.footage_full(B(17, 18), "F2_promise", *MICRO, clip_start=18.0, zoom=1.6, focus=(0.3, 0.4), shade={"side": "all", "amount": 0.62}, shotType="CRD",
+f2 = A.footage_full(B(17, 18), "F2_promise", *LIQUIDS, clip_start=4.0, zoom=1.0, focus=(0.5, 0.5), shade={"side": "all", "amount": 0.55}, shotType="CRD",  # Designer 4 Dec: the white tubes need a near-black dim for the cream words (Search Party, Serbian fans, 17:37)
                     why="the act's turn: words over darkened present-day footage (Search Party, Olympics, 0:08: 'SEPTEMBER 2017' over footage)")
 T_REAL, T_COL = word("today"), word("color", 40.0)
 q1 = pquote(f2, [(150, 330, [("Today:", T_REAL)]), (150, 500, [("the", T_REAL + 0.6), ("real", word("real"), True), ("answer.", word("answer"), True)])], size=150, until=T_COL - 0.35)
@@ -182,15 +186,16 @@ pquote(j, [(140, 130, [("“…little", JQ), ("more", JQ), ("than", JQ), ("a", J
 
 
 # ================================================================ L · THE COPIES (75.67-86.37): gel work at a bench today, the question, then the copying (footage; Search Party, Serbian fans, 0:08)
-l = A.footage_plate(B(32, 33, 34, 35), "L_copies", *GEL, clip_start=0.0, rate=0.9, zoom=1.3, focus=0.55, focus_x=0.45)
+l = A.footage_full(B(32, 33, 34, 35), "L_copies", *ROBOT, clip_start=2.0, rate=0.9, shade={"side": "bottom", "amount": 0.62, "reach": 0.5},  # Designer 4 Dec: the caption sat on the white plate
+                   why="a pipetting machine at work today, full frame, the caption on a darkened lower edge (Search Party, Serbian fans, 0:08)")
 say(l, "So what did the speck say?", word("so", 75.5), 120, 860, size=72, until=word("team", 78.5) - 0.2)
 say(l, "copied, over and over", word("over", 82.0), 120, 860, size=72, until=word("enough") - 0.2)
 say(l, "until there was enough to read", word("enough"), 120, 860, size=72)
-credit(l, "TODAY · NOT THE 1995 LAB", None, 1800, 84)
+credit(l, "TODAY · NOT THE 1995 LAB", None, 1800, 84, ink=INKD)
 
 # ================================================================ M · WHAT THE SPECK SAID (86.37-99.28): one near-black panel held, the result in plain words (text; Search Party, Serbian fans, 17:37)
-m = A.footage_full(B(36, 37, 38, 39, 40), "M_result", *GEL, clip_start=0.0, rate=0.8, shade={"side": "all", "amount": 0.66}, uses=["SRC-074", "SRC-070"], shotType="DAT",
-                   why="the result as one value landing over its own darkened footage, gel work at a bench today (PolyMatter, New Car, 0:02-0:16)")
+m = A.footage_full(B(36, 37, 38, 39, 40), "M_result", *TRAY, clip_start=0.0, rate=0.44, shade={"side": "left", "amount": 0.62}, uses=["SRC-074", "SRC-070"], shotType="DAT",
+                   why="the result as one value landing over its own darkened footage, sample tubes racked at a bench today (PolyMatter, New Car, 0:02-0:16)")
 M_RED = word("red", 91.5)
 mq = pquote(m, [(150, 200, [("The", word("found")), ("“red”", word("found"), True)]), (150, 430, [("pigment", word("found")), ("gene:", word("found"))]),
                 (150, 670, [("present.", M_RED, True)])], "HUNT ET AL. · SCIENCE · 1995 · P. 985", (150, 900), size=210, mark=SIGNAL, until=word("what", 95.4) - 0.3)
@@ -266,36 +271,36 @@ x_ = A.shot(B(65), "X_drain", "EngravingPlate", lambda r: EYE_PLATE(r, -1, r(wor
 credit(x_, "SIMULATION", None, 1790, 955, ink=INKD)
 
 # ================================================================ Y · KEPT (160.59-170.78): a museum hall in Manchester today, held, the camera rising (place)
-y_ = A.photo_stage(B(66, 67, 68, 69, 70), "Y_kept", *MUSEUM, "a museum hall in Manchester today: where old things are kept", zoom=1.0, focus=(0.5, 0.4), pan=-120, push=0.03, theme=FOREST,
-                   shotType="PLC", shotTypeWhy="a place shown as itself, held 10 s while the camera travels (Search Party, Olympics, 8:02; PolyMatter, New Car, 9:50)",
-                   groundClass="FTG", groundClassWhy="the LayerStage world is SRC-119's own photo of the hall, full frame")
-say(y_, "he didn't throw them away", word("ransom", 161.5), 120, 900, size=88, until=word("kept", 164.0) - 0.3)
-say(y_, "kept dried, in air", word("kept", 164.0), 120, 900, size=80, until=word("fragments", 168.5) - 0.3)
-say(y_, "fragments survived", word("fragments", 168.5), 120, 900, size=80, until=word("those", 170.8) - 0.3)
+y_ = A.footage_full(B(66, 67, 68, 69, 70), "Y_kept", *JARS, clip_start=5.4, rate=0.45, theme=FOREST, shade={"side": "bottom", "amount": 0.6, "reach": 0.5},
+                   why="specimens kept in jars on a shelf today, present-day footage held 10 s while the camera travels along them (Howtown, Brain rot, 0:40; Search Party, Serbian fans, 0:08)")  # Designer 4 Dec: not a place (no Manchester museum), modern footage
+credit(y_, "TODAY · NOT DALTON'S EYES", None, 1800, 84, ink=INKD)  # Designer 4 Dec: held the whole shot (hard rule 2: stock jars under "the speck came from these")
+say(y_, "kept dried, in air", word("kept", 164.0), 120, 900, size=80, until=word("those", 170.8) - 0.8)  # leaves before the next line lands on its spot
 say(y_, "the speck came from these", word("those", 170.8), 120, 900, size=80)
 
 # ================================================================ AA · TWO GUESSES (174.02-181.25): the two guesses on near-black, each struck in turn (text; held layout with strikes)
 
-aa = A.objects_on_black(B(71, 72, 73), "AA_guesses", [
-    {"srcId": WGLASS[0], "file": WGLASS[1], "size": WGLASS[2], "at": [520, 470], "w": 740, "rot": -1.5, "atSec": None, "enter": {"kind": "setDown", "from": "left", "sec": 0.8}, "shape": "flat", "edge": 0},
-    {"srcId": TWEEZERS[0], "file": TWEEZERS[1], "size": TWEEZERS[2], "at": [1400, 470], "w": 860, "rot": 1.5, "atSec": None, "enter": {"kind": "setDown", "from": "right", "sec": 0.8}, "shape": "flat", "edge": 0}],
-    uses=[WGLASS[0], TWEEZERS[0]], shotType="OBJ", shotTypeWhy="the two things that ended the two guesses, big in windows on black (Howtown, Horses' toes, 11:42; Phil Edwards, 90s, 8:34)",
-    callback={"of": "U_glasses, A2_speck", "why": "PENDING: stock pictures, to be replaced by fresh ones (TOOLBOX 7)"})
-aa["props"]["objects"][0]["atSec"] = round(word("dalton's", 176.0) - aa["start"], 2)
-aa["props"]["objects"][1]["atSec"] = round(word("young's", 178.0) - aa["start"], 2)
-say(aa, "Two famous guesses.", word("two", 174.0), 960, 500, size=110, align="center", until=word("dalton's", 176.0) - 0.3)
-say(aa, "Dalton's: a blue fluid", word("dalton's", 176.0) + 0.3, 520, 905, size=56, align="center", ink="#7FA6FF")
-say(aa, "Young's: no red fibres", word("young's", 178.0) + 0.3, 1400, 905, size=56, align="center", ink="#FF6B5E")
+aa = A.words_on_black(B(71, 72, 73), "AA_guesses", ground=INK_PANEL([820, 420], tex=PAPER_TEX_L, grain=0.07))  # Designer 4 Dec: the near-black panel carries its paper (ground-flat read it PLAIN once the words left the edge)
+TWO = word("two", 174.0); DG = word("dalton's", 176.0); YG = word("young's", 178.0)
+pquote(aa, [(150, 400, [("Two", TWO), ("famous", TWO)]), (150, 640, [("guesses.", TWO)])], size=190, until=DG - 0.3)
+gq = pquote(aa, [(100, 330, [("Dalton's:", DG), ("a", DG), ("blue", DG, True), ("fluid", DG, True)]),
+                 (100, 620, [("Young's:", DG + 0.5), ("no", DG + 0.5), ("red", DG + 0.5, True), ("fibres", DG + 0.5, True)])], size=162, mark=SIGNAL)  # Designer 4 Dec: 165 px ran "fibres" to x 1880, past title-safe; 162 px from x 100 ends ~1800, the words still fill the panel as Search Party's headline does
+for i_l, ln_ in enumerate(gq["lines"]):  # each guess marked out as it falls
+    for w_ in ln_["words"]:
+        if w_.get("accent"):
+            w_["markSec"] = round((DG + 0.4 if i_l == 0 else YG + 0.4) - aa["start"], 2)
+gq["markInk"] = "#FFF6EA"
 cue("SFX-016", word("dalton's", 176.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
 cue("SFX-016", word("young's", 178.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
 
 # ================================================================ AB · THE REAL QUESTION (181.25-186.31): the geranium again, wide (callback of P)
-ab = A.photo_full(B(74, 75), "AB_question", *GER_C, "FTM", "P's flower again, wide (a different crop): the question over the thing itself",
-                  zoom=1.0, focus=(0.5, 0.5), travel=[14, 0], theme=ROSE, callback={"of": "P_flower", "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"})
-say(ab, "What was different", word("what", 183.0), 120, 120, size=88, lines=["about his eyes?"])
+ab = A.footage_full(B(74, 75), "AB_question", *GER_V, clip_start=0.0, rate=0.95, theme=ROSE,
+                     why="a pink geranium today moving in the air, the question over the thing itself (PolyMatter, New Car, 0:46)")
+say(ab, "What was", word("what", 183.0), 120, 120, size=88, lines=["different about", "his eyes?"])  # Designer 4 Dec: three lines, clear of the flower
 
 # ================================================================ AC · YOUR SCREEN (186.31-190.53): the sub-pixels again, closer (callback of E)
-ac = A.footage_plate(B(76, 77), "AC_screen", SUBPX[0], SUBPX[1], kind="image", size=SUBPX[2], crop=[1100, 1000, 1280, 720], push=0.03, callback={"of": "E_screen", "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"})
+ac = A.footage_plate(B(76, 77), "AC_screen", *PHONE, clip_start=3.0, zoom=1.15, focus=0.5, focus_x=0.5)
+acq = pquote(ac, [(120, 110, [("the", word("the", 188.0)), ("screen", word("screen", 188.0), True)]), (120, 250, [("you're", word("you're", 188.4)), ("watching", word("watching", 188.6))])], size=115, mark=SAFFRON)  # Designer 4 Dec: "watching" ran into the hand
+acq["markInk"] = "#1A1410"
 
 # ================================================================ V · THE WAIT (190.53-200.60): the four cards set down one by one; ends on act 2's first frame (objects on Forest)
 V_ENTRY = [word("catch"), word("answer", 192.0), word("fragments", 193.3), word("waiting")]

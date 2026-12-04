@@ -561,7 +561,7 @@
     "LOK-010",
     "MOT-013",
     "VIS-018",
-    "SRC-053",
+    "SRC-120",
     "LOK-037",
     "VIS-016",
     "TXT-010",
@@ -596,16 +596,16 @@
    },
    "ground": {
     "kind": "footage",
-    "srcId": "SRC-053",
-    "file": "public/assets/sources/manchestercathedral_pexels27893739.mp4",
+    "srcId": "SRC-120",
+    "file": "public/assets/sources/manchester_aerial_pexels10883708.mp4",
     "size": [
      1920,
      1080
     ],
-    "clipStartSec": 2.0,
+    "clipStartSec": 3.0,
     "shade": {
      "side": "all",
-     "amount": 0.4
+     "amount": 0.18
     },
     "push": 0.02
    },
@@ -632,21 +632,34 @@
    ],
    "start": 23.36,
    "end": 27.69,
-   "component": "SwatchRows",
+   "component": "FootagePlate",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-017",
-    "SRC-118",
-    "LOK-037",
     "VIS-016",
+    "SRC-121",
+    "LOK-037",
     "TXT-010"
    ],
    "props": {
-    "columns": [],
-    "rows": [],
-    "startSec": -1
+    "srcId": "SRC-121",
+    "file": "public/assets/sources/lab_pipette_hand_pexels8863360.mp4",
+    "kind": "video",
+    "size": [
+     1920,
+     1080
+    ],
+    "push": 0.02,
+    "warmth": [
+     0,
+     0
+    ],
+    "startSec": -1,
+    "clipStartSec": 1.0,
+    "zoom": 1.35,
+    "focus": 0.3,
+    "focusX": 0.62
    },
    "beatTimes": [
     [
@@ -661,24 +674,9 @@
     ]
    ],
    "transitionIn": "cut",
-   "clean": true,
-   "shotType": "FTM",
-   "shotTypeWhy": "present-day footage full frame (Search Party, Serbian fans, 0:08; PolyMatter, New Car, 0:46)",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own footage, full frame",
-   "ground": {
-    "kind": "footage",
-    "srcId": "SRC-118",
-    "file": "public/assets/sources/microscope_lab_pixabay262189.mp4",
-    "size": [
-     1920,
-     1080
-    ],
-    "clipStartSec": 6.0,
-    "push": 0.02
-   },
    "themeId": "LOK-037",
    "groundInTheme": true,
+   "clean": true,
    "overlay": {
     "labels": [
      {
@@ -688,7 +686,7 @@
       "y": 84,
       "size": 24,
       "plain": true,
-      "ink": "#F4EBDC",
+      "ink": "#1E1712",
       "align": "right"
      }
     ]
@@ -702,20 +700,21 @@
    ],
    "start": 27.69,
    "end": 31.85,
-   "component": "KineticLine",
+   "component": "SwatchRows",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-020",
-    "SRC-087",
+    "VIS-017",
+    "SRC-123",
     "LOK-037",
     "VIS-016",
     "TXT-010"
    ],
    "props": {
-    "lines": [],
-    "align": "left"
+    "columns": [],
+    "rows": [],
+    "startSec": -1
    },
    "beatTimes": [
     [
@@ -732,33 +731,29 @@
    "transitionIn": "cut",
    "clean": true,
    "shotType": "FTM",
-   "shotTypeWhy": "today's screen, its real sub-pixels full frame (a photo of the thing itself, as footage: PolyMatter, New Car, 0:46)",
+   "shotTypeWhy": "a glowing display today, its lights close up, full frame (PolyMatter, New Car, 0:46: the thing itself as footage)",
    "groundClass": "FTG",
-   "groundClassWhy": "the shot's own real picture, full frame",
+   "groundClassWhy": "the shot's own footage, full frame",
    "ground": {
-    "kind": "photo",
-    "srcId": "SRC-087",
-    "file": "public/assets/sources/screen_subpixels_maltsev_unsplash.jpg",
+    "kind": "footage",
+    "srcId": "SRC-123",
+    "file": "public/assets/sources/led_matrix_closeup_pexels36305575.mp4",
     "size": [
-     2560,
-     2560
+     1920,
+     1080
     ],
-    "zoom": 1.0,
-    "focus": [
-     0.5,
-     0.12
-    ],
-    "push": 0.03
+    "clipStartSec": 1.0,
+    "push": 0.02
    },
    "themeId": "LOK-037",
    "groundInTheme": true,
    "overlay": {
     "labels": [
      {
-      "text": "TODAY · A SCREEN, CLOSE UP",
+      "text": "TODAY · LIGHTS OF A DISPLAY, CLOSE UP",
       "atSec": 2.28,
-      "x": 1460,
-      "y": 420,
+      "x": 1800,
+      "y": 84,
       "size": 24,
       "plain": true,
       "ink": "#F4EBDC",
@@ -874,21 +869,20 @@
    ],
    "start": 38.79,
    "end": 43.33,
-   "component": "KeywordPanel",
+   "component": "KineticLine",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "TXT-024",
-    "SRC-118",
+    "VIS-020",
+    "SRC-122",
     "LOK-037",
     "VIS-016",
     "TXT-025"
    ],
    "props": {
-    "panel": {
-     "chips": []
-    }
+    "lines": [],
+    "align": "left"
    },
    "beatTimes": [
     [
@@ -910,22 +904,17 @@
    "groundClassWhy": "the shot's own footage, full frame",
    "ground": {
     "kind": "footage",
-    "srcId": "SRC-118",
-    "file": "public/assets/sources/microscope_lab_pixabay262189.mp4",
+    "srcId": "SRC-122",
+    "file": "public/assets/sources/coloured_liquids_tubes_pexels9373589.mp4",
     "size": [
      1920,
      1080
     ],
-    "clipStartSec": 18.0,
+    "clipStartSec": 4.0,
     "push": 0.02,
-    "zoom": 1.6,
-    "focus": [
-     0.3,
-     0.4
-    ],
     "shade": {
      "side": "all",
-     "amount": 0.62
+     "amount": 0.55
     }
    },
    "themeId": "LOK-037",
@@ -1235,12 +1224,12 @@
    ],
    "start": 55.4,
    "end": 65.65,
-   "component": "CutoutRig",
+   "component": "KeywordPanel",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-034",
+    "TXT-024",
     "SRC-076",
     "VIS-016",
     "TXT-010",
@@ -1248,8 +1237,9 @@
     "SFX-026"
    ],
    "props": {
-    "finish": "paper",
-    "objects": []
+    "panel": {
+     "chips": []
+    }
    },
    "beatTimes": [
     [
@@ -1390,21 +1380,20 @@
    ],
    "start": 65.65,
    "end": 75.67,
-   "component": "SwatchRows",
+   "component": "CutoutRig",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-017",
+    "VIS-034",
     "SRC-043",
     "LOK-036",
     "VIS-016",
     "TXT-025"
    ],
    "props": {
-    "columns": [],
-    "rows": [],
-    "startSec": -1
+    "finish": "paper",
+    "objects": []
    },
    "beatTimes": [
     [
@@ -1530,35 +1519,21 @@
    ],
    "start": 75.67,
    "end": 86.37,
-   "component": "FootagePlate",
+   "component": "SwatchRows",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-016",
-    "SRC-109",
+    "VIS-017",
+    "SRC-124",
     "LOK-037",
+    "VIS-016",
     "TXT-010"
    ],
    "props": {
-    "srcId": "SRC-109",
-    "file": "public/assets/sources/gel_pipette_pexels31767898.mp4",
-    "kind": "video",
-    "size": [
-     1920,
-     1080
-    ],
-    "push": 0.02,
-    "warmth": [
-     0,
-     0
-    ],
-    "startSec": -1,
-    "clipStartSec": 0.0,
-    "playbackRate": 0.9,
-    "zoom": 1.3,
-    "focus": 0.55,
-    "focusX": 0.45
+    "columns": [],
+    "rows": [],
+    "startSec": -1
    },
    "beatTimes": [
     [
@@ -1583,9 +1558,30 @@
     ]
    ],
    "transitionIn": "cut",
+   "clean": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "a pipetting machine at work today, full frame, the caption on a darkened lower edge (Search Party, Serbian fans, 0:08)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own footage, full frame",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-124",
+    "file": "public/assets/sources/machine_pipetting_vials_pexels8940765.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "clipStartSec": 2.0,
+    "push": 0.02,
+    "playbackRate": 0.9,
+    "shade": {
+     "side": "bottom",
+     "amount": 0.62,
+     "reach": 0.5
+    }
+   },
    "themeId": "LOK-037",
    "groundInTheme": true,
-   "clean": true,
    "overlay": {
     "labels": [
      {
@@ -1633,7 +1629,7 @@
       "y": 84,
       "size": 24,
       "plain": true,
-      "ink": "#F4EBDC",
+      "ink": "#1E1712",
       "align": "right"
      }
     ]
@@ -1656,7 +1652,7 @@
     "LOK-010",
     "MOT-013",
     "VIS-020",
-    "SRC-109",
+    "SRC-125",
     "SRC-074",
     "SRC-070",
     "LOK-037",
@@ -1698,23 +1694,23 @@
    "transitionIn": "cut",
    "clean": true,
    "shotType": "DAT",
-   "shotTypeWhy": "the result as one value landing over its own darkened footage, gel work at a bench today (PolyMatter, New Car, 0:02-0:16)",
+   "shotTypeWhy": "the result as one value landing over its own darkened footage, sample tubes racked at a bench today (PolyMatter, New Car, 0:02-0:16)",
    "groundClass": "FTG",
    "groundClassWhy": "the shot's own footage, full frame",
    "ground": {
     "kind": "footage",
-    "srcId": "SRC-109",
-    "file": "public/assets/sources/gel_pipette_pexels31767898.mp4",
+    "srcId": "SRC-125",
+    "file": "public/assets/sources/tubes_tray_pexels8940760.mp4",
     "size": [
      1920,
      1080
     ],
     "clipStartSec": 0.0,
     "push": 0.02,
-    "playbackRate": 0.8,
+    "playbackRate": 0.44,
     "shade": {
-     "side": "all",
-     "amount": 0.66
+     "side": "left",
+     "amount": 0.62
     }
    },
    "themeId": "LOK-037",
@@ -2814,43 +2810,20 @@
    ],
    "start": 160.59,
    "end": 174.02,
-   "component": "LayerStage",
+   "component": "CutoutRig",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-059",
-    "MOT-016",
-    "SRC-119",
+    "VIS-034",
+    "SRC-126",
     "LOK-037",
     "VIS-016",
     "TXT-010"
    ],
    "props": {
-    "worlds": [
-     {
-      "atSec": -1,
-      "srcId": "SRC-119",
-      "file": "public/assets/sources/sim_museum_column_train_unsplash.jpg",
-      "size": [
-       3840,
-       2560
-      ],
-      "kind": "image",
-      "zoom": 1.0,
-      "focus": [
-       0.5,
-       0.4
-      ],
-      "light": "none",
-      "why": "a museum hall in Manchester today: where old things are kept"
-     }
-    ],
-    "camera": {
-     "pan": -120,
-     "push": 0.03
-    },
-    "startSec": -1
+    "finish": "paper",
+    "objects": []
    },
    "beatTimes": [
     [
@@ -2881,41 +2854,40 @@
    ],
    "transitionIn": "cut",
    "clean": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "specimens kept in jars on a shelf today, present-day footage held 10 s while the camera travels along them (Howtown, Brain rot, 0:40; Search Party, Serbian fans, 0:08)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own footage, full frame",
    "ground": {
-    "kind": "photo",
-    "srcId": "SRC-119",
-    "file": "public/assets/sources/sim_museum_column_train_unsplash.jpg",
+    "kind": "footage",
+    "srcId": "SRC-126",
+    "file": "public/assets/sources/preserved_jars_pexels10643350.mp4",
     "size": [
-     3840,
-     2560
+     1920,
+     1080
     ],
-    "zoom": 1.0,
-    "focus": [
-     0.5,
-     0.4
-    ],
-    "push": 0.02
+    "clipStartSec": 5.4,
+    "push": 0.02,
+    "playbackRate": 0.45,
+    "shade": {
+     "side": "bottom",
+     "amount": 0.6,
+     "reach": 0.5
+    }
    },
    "themeId": "LOK-037",
    "groundInTheme": true,
-   "shotType": "PLC",
-   "shotTypeWhy": "a place shown as itself, held 10 s while the camera travels (Search Party, Olympics, 8:02; PolyMatter, New Car, 9:50)",
-   "groundClass": "FTG",
-   "groundClassWhy": "the LayerStage world is SRC-119's own photo of the hall, full frame",
    "overlay": {
     "labels": [
      {
-      "text": "he didn't throw them away",
-      "atSec": 1.38,
-      "x": 120,
-      "y": 900,
-      "size": 88,
+      "text": "TODAY · NOT DALTON'S EYES",
+      "atSec": 0.3,
+      "x": 1800,
+      "y": 84,
+      "size": 24,
       "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "left",
-      "halo": true,
-      "untilSec": 4.44
+      "ink": "#1E1712",
+      "align": "right"
      },
      {
       "text": "kept dried, in air",
@@ -2928,20 +2900,7 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 8.13
-     },
-     {
-      "text": "fragments survived",
-      "atSec": 8.43,
-      "x": 120,
-      "y": 900,
-      "size": 80,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "left",
-      "halo": true,
-      "untilSec": 10.19
+      "untilSec": 9.69
      },
      {
       "text": "the speck came from these",
@@ -2967,68 +2926,21 @@
    ],
    "start": 174.02,
    "end": 181.25,
-   "component": "ObjectEntrance",
+   "component": "SwatchRows",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-058",
-    "MOT-015",
-    "SRC-079",
-    "SRC-080",
+    "VIS-017",
     "LOK-027",
     "TEX-009",
-    "TXT-010",
+    "TXT-025",
     "SFX-016"
    ],
    "props": {
-    "startSec": -1,
-    "objects": [
-     {
-      "srcId": "SRC-079",
-      "file": "public/assets/sources/watchglass_lab_nested_navpreet_ccbysa.jpg",
-      "size": [
-       1084,
-       1123
-      ],
-      "at": [
-       520,
-       470
-      ],
-      "w": 740,
-      "rot": -1.5,
-      "atSec": 2.32,
-      "enter": {
-       "kind": "setDown",
-       "from": "left",
-       "sec": 0.8
-      },
-      "shape": "flat",
-      "edge": 0
-     },
-     {
-      "srcId": "SRC-080",
-      "file": "public/assets/sources/lab_tweezers_petri_nci_unsplash.jpg",
-      "size": [
-       2560,
-       1668
-      ],
-      "at": [
-       1400,
-       470
-      ],
-      "w": 860,
-      "rot": 1.5,
-      "atSec": 4.67,
-      "enter": {
-       "kind": "setDown",
-       "from": "right",
-       "sec": 0.8
-      },
-      "shape": "flat",
-      "edge": 0
-     }
-    ]
+    "columns": [],
+    "rows": [],
+    "startSec": -1
    },
    "beatTimes": [
     [
@@ -3048,17 +2960,19 @@
     ]
    ],
    "transitionIn": "cut",
+   "shotType": "TXT",
+   "shotTypeWhy": "words set large on a near-black panel, one phrase marked (Search Party, Serbian fans, 17:37)",
    "ground": {
     "kind": "paper",
     "tone": "dark",
     "stock": "ink",
     "light": {
      "at": [
-      1000,
-      440
+      820,
+      420
      ],
-     "size": 1300,
-     "strength": 0.35
+     "size": 1100,
+     "strength": 0.2
     },
     "grain": 0.07,
     "falloff": "rgba(0,0,0,0.6)",
@@ -3066,57 +2980,105 @@
      "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
      "strength": 0.22,
      "blend": "overlay"
-    },
-    "grid": {
-     "step": 24,
-     "opacity": 0.2,
-     "major": 5
     }
    },
-   "shotType": "OBJ",
-   "shotTypeWhy": "the two things that ended the two guesses, big in windows on black (Howtown, Horses' toes, 11:42; Phil Edwards, 90s, 8:34)",
-   "callback": {
-    "of": "U_glasses, A2_speck",
-    "why": "PENDING: stock pictures, to be replaced by fresh ones (TOOLBOX 7)"
-   },
    "overlay": {
-    "labels": [
+    "quotes": [
      {
-      "text": "Two famous guesses.",
-      "atSec": 0.3,
-      "x": 960,
-      "y": 500,
-      "size": 110,
       "plain": true,
-      "face": "headline",
       "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
+      "mark": "#F2B233",
+      "size": 190,
+      "sourceSize": 26,
+      "lines": [
+       {
+        "x": 150,
+        "y": 400,
+        "words": [
+         {
+          "text": "Two",
+          "atSec": 0.3
+         },
+         {
+          "text": "famous",
+          "atSec": 0.3
+         }
+        ]
+       },
+       {
+        "x": 150,
+        "y": 640,
+        "words": [
+         {
+          "text": "guesses.",
+          "atSec": 0.3
+         }
+        ]
+       }
+      ],
       "untilSec": 2.02
      },
      {
-      "text": "Dalton's: a blue fluid",
-      "atSec": 2.62,
-      "x": 520,
-      "y": 905,
-      "size": 56,
       "plain": true,
-      "face": "headline",
-      "ink": "#7FA6FF",
-      "align": "center",
-      "halo": true
-     },
-     {
-      "text": "Young's: no red fibres",
-      "atSec": 4.97,
-      "x": 1400,
-      "y": 905,
-      "size": 56,
-      "plain": true,
-      "face": "headline",
-      "ink": "#FF6B5E",
-      "align": "center",
-      "halo": true
+      "ink": "#F4EBDC",
+      "mark": "#E3241B",
+      "size": 162,
+      "sourceSize": 26,
+      "lines": [
+       {
+        "x": 100,
+        "y": 330,
+        "words": [
+         {
+          "text": "Dalton's:",
+          "atSec": 2.32
+         },
+         {
+          "text": "a",
+          "atSec": 2.32
+         },
+         {
+          "text": "blue",
+          "atSec": 2.32,
+          "accent": true,
+          "markSec": 2.72
+         },
+         {
+          "text": "fluid",
+          "atSec": 2.32,
+          "accent": true,
+          "markSec": 2.72
+         }
+        ]
+       },
+       {
+        "x": 100,
+        "y": 620,
+        "words": [
+         {
+          "text": "Young's:",
+          "atSec": 2.82
+         },
+         {
+          "text": "no",
+          "atSec": 2.82
+         },
+         {
+          "text": "red",
+          "atSec": 2.82,
+          "accent": true,
+          "markSec": 5.07
+         },
+         {
+          "text": "fibres",
+          "atSec": 2.82,
+          "accent": true,
+          "markSec": 5.07
+         }
+        ]
+       }
+      ],
+      "markInk": "#FFF6EA"
      }
     ]
    }
@@ -3129,20 +3091,20 @@
    ],
    "start": 181.25,
    "end": 186.31,
-   "component": "CutoutRig",
+   "component": "KineticLine",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-034",
-    "SRC-072",
+    "VIS-020",
+    "SRC-128",
     "LOK-036",
     "VIS-016",
     "TXT-010"
    ],
    "props": {
-    "finish": "paper",
-    "objects": []
+    "lines": [],
+    "align": "left"
    },
    "beatTimes": [
     [
@@ -3159,38 +3121,27 @@
    "transitionIn": "cut",
    "clean": true,
    "shotType": "FTM",
-   "shotTypeWhy": "P's flower again, wide (a different crop): the question over the thing itself",
+   "shotTypeWhy": "a pink geranium today moving in the air, the question over the thing itself (PolyMatter, New Car, 0:46)",
    "groundClass": "FTG",
-   "groundClassWhy": "the shot's own real picture, full frame",
+   "groundClassWhy": "the shot's own footage, full frame",
    "ground": {
-    "kind": "photo",
-    "srcId": "SRC-072",
-    "file": "public/assets/sources/geranium_cockley_unsplash.jpg",
+    "kind": "footage",
+    "srcId": "SRC-128",
+    "file": "public/assets/sources/pink_geranium_pexels29703775.mp4",
     "size": [
-     2600,
-     1733
+     1920,
+     1080
     ],
-    "zoom": 1.0,
-    "focus": [
-     0.5,
-     0.5
-    ],
+    "clipStartSec": 0.0,
     "push": 0.02,
-    "travel": [
-     14,
-     0
-    ]
+    "playbackRate": 0.95
    },
    "themeId": "LOK-036",
    "groundInTheme": true,
-   "callback": {
-    "of": "P_flower",
-    "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"
-   },
    "overlay": {
     "labels": [
      {
-      "text": "What was different",
+      "text": "What was",
       "atSec": 2.06,
       "x": 120,
       "y": 120,
@@ -3201,7 +3152,8 @@
       "align": "left",
       "halo": true,
       "lines": [
-       "about his eyes?"
+       "different about",
+       "his eyes?"
       ]
      }
     ]
@@ -3221,29 +3173,28 @@
     "LOK-010",
     "MOT-013",
     "VIS-016",
-    "SRC-087",
-    "LOK-037"
+    "SRC-127",
+    "LOK-037",
+    "TXT-025"
    ],
    "props": {
-    "srcId": "SRC-087",
-    "file": "public/assets/sources/screen_subpixels_maltsev_unsplash.jpg",
-    "kind": "image",
+    "srcId": "SRC-127",
+    "file": "public/assets/sources/phone_screen_hands_pexels6611950.mp4",
+    "kind": "video",
     "size": [
-     2560,
-     2560
+     1920,
+     1080
     ],
-    "push": 0.03,
+    "push": 0.02,
     "warmth": [
      0,
      0
     ],
     "startSec": -1,
-    "crop": [
-     1100,
-     1000,
-     1280,
-     720
-    ]
+    "clipStartSec": 3.0,
+    "zoom": 1.15,
+    "focus": 0.5,
+    "focusX": 0.5
    },
    "beatTimes": [
     [
@@ -3261,9 +3212,48 @@
    "themeId": "LOK-037",
    "groundInTheme": true,
    "clean": true,
-   "callback": {
-    "of": "E_screen",
-    "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"
+   "overlay": {
+    "quotes": [
+     {
+      "plain": true,
+      "ink": "#F4EBDC",
+      "mark": "#F2B233",
+      "size": 115,
+      "sourceSize": 26,
+      "lines": [
+       {
+        "x": 120,
+        "y": 110,
+        "words": [
+         {
+          "text": "the",
+          "atSec": 1.82
+         },
+         {
+          "text": "screen",
+          "atSec": 1.98,
+          "accent": true
+         }
+        ]
+       },
+       {
+        "x": 120,
+        "y": 250,
+        "words": [
+         {
+          "text": "you're",
+          "atSec": 2.22
+         },
+         {
+          "text": "watching",
+          "atSec": 2.44
+         }
+        ]
+       }
+      ],
+      "markInk": "#1A1410"
+     }
+    ]
    }
   },
   {

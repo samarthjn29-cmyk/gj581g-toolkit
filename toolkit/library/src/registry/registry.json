@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T17:18:02.029Z",
+ "generated": "2026-12-04T06:04:10.331Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4417,7 +4417,7 @@
    "paths": [
     "public/assets/sources/lab_tubes_dropper_mixkit17497.mp4"
    ],
-   "status": "Active",
+   "status": "Retired",
    "use": "Best use: see register. Limit: max 4 beats per episode.",
    "maxBeats": 4,
    "maxShare": null
@@ -4956,6 +4956,126 @@
    "status": "Active",
    "use": "Best use: the Science and Industry Museum, Manchester, today (where the Science Museum Group's Manchester museum is) - WCL-E02 act 2 D_record. Limit: max 2 shots per episode; tagged TODAY. Not for: the room where Dalton's eye is held (not shown), aviation subjects.",
    "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-120": {
+   "id": "SRC-120",
+   "folder": "11_Sources",
+   "name": "ManchesterAerial_Pexels10883708",
+   "paths": [
+    "public/assets/sources/manchester_aerial_pexels10883708.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: Manchester today under the years 1844-1995 (WCL-E02 act 1 C_years: data over its own footage). Limit: max 1 shot per episode (one use per episode, TOOLBOX 7); always tagged MANCHESTER · TODAY. Not for: period Manchester.",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-121": {
+   "id": "SRC-121",
+   "folder": "11_Sources",
+   "name": "LabPipetteHand_Pexels8863360",
+   "paths": [
+    "public/assets/sources/lab_pipette_hand_pexels8863360.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: a lab today where the old guess is about to be tested (WCL-E02 act 1 D_guess). Limit: max 1 shot per episode; tagged TODAY. Not for: the 1995 lab itself (say NOT THE 1995 LAB where implied).",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-122": {
+   "id": "SRC-122",
+   "folder": "11_Sources",
+   "name": "ColouredLiquidsTubes_Pexels9373589",
+   "paths": [
+    "public/assets/sources/coloured_liquids_tubes_pexels9373589.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: the act 1 turn card ('a colour your screen can't show you') over darkened colour footage (WCL-E02 act 1 F2_promise). Limit: max 1 shot per episode. Not for: a real experiment of the story.",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-123": {
+   "id": "SRC-123",
+   "folder": "11_Sources",
+   "name": "LEDMatrixCloseup_Pexels36305575",
+   "paths": [
+    "public/assets/sources/led_matrix_closeup_pexels36305575.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: 'the key to why is glowing on the screen in front of you' (WCL-E02 act 1 E_screen). Limit: max 1 shot per episode; tagged TODAY. Not for: claims about how a phone screen's sub-pixels are laid out.",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-124": {
+   "id": "SRC-124",
+   "folder": "11_Sources",
+   "name": "MachinePipettingVials_Pexels8940765",
+   "paths": [
+    "public/assets/sources/machine_pipetting_vials_pexels8940765.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: 'copied short stretches of the genes ... over and over' (WCL-E02 act 1 L_copies), tagged TODAY · NOT THE 1995 LAB. Limit: max 1 shot per episode. Not for: a claim that this is PCR in 1995.",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-125": {
+   "id": "SRC-125",
+   "folder": "11_Sources",
+   "name": "TubesTray_Pexels8940760",
+   "paths": [
+    "public/assets/sources/tubes_tray_pexels8940760.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: the result as one value over darkened footage (WCL-E02 act 1 M_result). Limit: max 1 shot per episode. Not for: the 1995 samples.",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-126": {
+   "id": "SRC-126",
+   "folder": "11_Sources",
+   "name": "PreservedJars_Pexels10643350",
+   "paths": [
+    "public/assets/sources/preserved_jars_pexels10643350.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: keeping specimens dried for a long time (WCL-E02 act 1 Y_kept), tagged TODAY · NOT DALTON'S EYES. Limit: max 1 shot per episode. Not for: where Dalton's remains are held (not shown).",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-127": {
+   "id": "SRC-127",
+   "folder": "11_Sources",
+   "name": "PhoneScreenHands_Pexels6611950",
+   "paths": [
+    "public/assets/sources/phone_screen_hands_pexels6611950.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: 'the screen you're watching right now' (WCL-E02 act 1 AC_screen). Limit: max 1 shot per episode. Not for: sub-pixel claims.",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-128": {
+   "id": "SRC-128",
+   "folder": "11_Sources",
+   "name": "PinkGeranium_Pexels29703775",
+   "paths": [
+    "public/assets/sources/pink_geranium_pexels29703775.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: the geranium returning as the open question (WCL-E02 act 1 AB_question). Limit: max 1 shot per episode. Not for: Dalton's own flower (a geranium of today).",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-129": {
+   "id": "SRC-129",
+   "folder": "11_Sources",
+   "name": "SampleTubeRack_Pexels8534426",
+   "paths": [
+    "public/assets/sources/sample_tube_rack_pexels8534426.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: the two struck guesses over darkened lab footage (WCL-E02 act 1 AA_guesses). Limit: max 1 shot per episode. Not for: Dalton's samples.",
+   "maxBeats": 1,
    "maxShare": null
   }
  }
