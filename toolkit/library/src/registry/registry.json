@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T06:29:20.439Z",
+ "generated": "2026-12-04T06:42:42.070Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -1399,8 +1399,8 @@
     "src/components/YearCounter.tsx"
    ],
    "status": "Active",
-   "use": "Best use: one big span of time said out loud (151 years). Limit: max 2 beats per episode. Not for: dates (DatelineTag) or small numbers.",
-   "maxBeats": 2,
+   "use": "Best use: one big span of time said out loud (151 years). Limit: max 4 beats per episode. Not for: dates (DatelineTag) or small numbers. (Raised to 4, Sam 4 Dec 2026: \"Raise the 11 limits\".)",
+   "maxBeats": 4,
    "maxShare": null
   },
   "VIS-019": {
@@ -1423,8 +1423,8 @@
     "src/components/KineticLine.tsx"
    ],
    "status": "Active",
-   "use": "Best use: a hinge question or one key label the viewer must keep (WHERE IS THE PINK?). Limit: max 12 beats per episode (raised from 6, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: repeating what the narration says word for word, or decoration.",
-   "maxBeats": 12,
+   "use": "Best use: a hinge question or one key label the viewer must keep (WHERE IS THE PINK?). Limit: max 18 beats per episode (raised from 6, Sam approved at WCL-E01 act 2 Gate 1, 22 Nov 2026). Not for: repeating what the narration says word for word, or decoration. (Raised to 18, Sam 4 Dec 2026: \"Raise the 11 limits\".)",
+   "maxBeats": 18,
    "maxShare": null
   },
   "TXT-011": {
@@ -2070,8 +2070,8 @@
     "public/sfx/kit/tactile/page_turn.wav"
    ],
    "status": "Active",
-   "use": "Best use: under a whoosh when the thing moving is paper (a collage scrap, a torn note, an archival page sliding), 8-10 dB under the hero; alone, quietly, when a page settles. Rotate the three files. Limit: max 18 beats per episode (raised to 18 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") across SFX-016 and SFX-028's paper files (raised from 10 at WCL-E01 act 1 v2 Gate 2, Sam approved 25 Nov 2026: \"Raise all (Recommended)\"); never on every collage piece (one per shot). Not for: text cards, diagrams, or a document arriving (SFX-006).",
-   "maxBeats": 18,
+   "use": "Best use: under a whoosh when the thing moving is paper (a collage scrap, a torn note, an archival page sliding), 8-10 dB under the hero; alone, quietly, when a page settles. Rotate the three files. Limit: max 32 beats per episode (raised to 18 at WCL-E01 act 6 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") across SFX-016 and SFX-028's paper files (raised from 10 at WCL-E01 act 1 v2 Gate 2, Sam approved 25 Nov 2026: \"Raise all (Recommended)\"); never on every collage piece (one per shot). Not for: text cards, diagrams, or a document arriving (SFX-006). (Raised to 32, Sam 4 Dec 2026: \"Raise the 11 limits\".)",
+   "maxBeats": 32,
    "maxShare": null
   },
   "SFX-017": {
@@ -4297,8 +4297,8 @@
     "public/assets/sources/pocketwatch_roskell1820_met199408.jpg"
    ],
    "status": "Active",
-   "use": "Limit: max 2 beats per episode.",
-   "maxBeats": 2,
+   "use": "Limit: max 4 beats per episode. (Raised to 4, Sam 4 Dec 2026: \"Raise the 11 limits\".)",
+   "maxBeats": 4,
    "maxShare": null
   },
   "NAR-008": {
@@ -4358,8 +4358,8 @@
     "public/assets/sources/watchglass_lab_nested_navpreet_ccbysa.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 3 beats per episode.",
-   "maxBeats": 3,
+   "use": "Best use: see register. Limit: max 4 beats per episode. (Raised to 4, Sam 4 Dec 2026: \"Raise the 11 limits\".)",
+   "maxBeats": 4,
    "maxShare": null
   },
   "SRC-080": {
@@ -4942,8 +4942,8 @@
     "public/assets/sources/microscope_lab_pixabay262189.mp4"
    ],
    "status": "Active",
-   "use": "Best use: TODAY footage for WCL-E02 act 2 U (The long-wave and middle-wave ones ... sit side by side on the X chromosome.). Limit: max 2 shots per episode; always tagged TODAY. Not for: period evidence; not the 1986 lab, not DNA sequencing or gel work.",
-   "maxBeats": 2,
+   "use": "Best use: TODAY footage for WCL-E02 act 2 U (The long-wave and middle-wave ones ... sit side by side on the X chromosome.). Limit: max 5 beats per episode (one shot); always tagged TODAY. Not for: period evidence; not the 1986 lab, not DNA sequencing or gel work. (Raised to 5, Sam 4 Dec 2026: \"Raise the 11 limits\".)",
+   "maxBeats": 5,
    "maxShare": null
   },
   "SRC-119": {
@@ -4966,8 +4966,8 @@
     "public/assets/sources/manchester_aerial_pexels10883708.mp4"
    ],
    "status": "Active",
-   "use": "Best use: Manchester today under the years 1844-1995 (WCL-E02 act 1 C_years: data over its own footage). Limit: max 1 shot per episode (one use per episode, TOOLBOX 7); always tagged MANCHESTER · TODAY. Not for: period Manchester.",
-   "maxBeats": 1,
+   "use": "Best use: Manchester today under the years 1844-1995 (WCL-E02 act 1 C_years: data over its own footage). Limit: max 2 beats per episode (one shot) (one use per episode, TOOLBOX 7); always tagged MANCHESTER · TODAY. Not for: period Manchester.",
+   "maxBeats": 2,
    "maxShare": null
   },
   "SRC-121": {
@@ -4978,8 +4978,8 @@
     "public/assets/sources/lab_pipette_hand_pexels8863360.mp4"
    ],
    "status": "Active",
-   "use": "Best use: a lab today where the old guess is about to be tested (WCL-E02 act 1 D_guess). Limit: max 1 shot per episode; tagged TODAY. Not for: the 1995 lab itself (say NOT THE 1995 LAB where implied).",
-   "maxBeats": 1,
+   "use": "Best use: a lab today where the old guess is about to be tested (WCL-E02 act 1 D_guess). Limit: max 2 beats per episode (one shot); tagged TODAY. Not for: the 1995 lab itself (say NOT THE 1995 LAB where implied).",
+   "maxBeats": 2,
    "maxShare": null
   },
   "SRC-122": {
@@ -4990,7 +4990,7 @@
     "public/assets/sources/coloured_liquids_tubes_pexels9373589.mp4"
    ],
    "status": "Active",
-   "use": "Best use: the act 1 turn card ('a colour your screen can't show you') over darkened colour footage (WCL-E02 act 1 F2_promise). Limit: max 1 shot per episode. Not for: a real experiment of the story.",
+   "use": "Best use: the act 1 turn card ('a colour your screen can't show you') over darkened colour footage (WCL-E02 act 1 F2_promise). Limit: max 1 shot per episode. Not for: a real experiment of the story. (Not used in act 1 after Gate 2, 4 Dec 2026: the card moved to the near-black panel; free for a later act.)",
    "maxBeats": 1,
    "maxShare": null
   },
@@ -5002,8 +5002,8 @@
     "public/assets/sources/led_matrix_closeup_pexels36305575.mp4"
    ],
    "status": "Active",
-   "use": "Best use: 'the key to why is glowing on the screen in front of you' (WCL-E02 act 1 E_screen). Limit: max 1 shot per episode; tagged TODAY. Not for: claims about how a phone screen's sub-pixels are laid out.",
-   "maxBeats": 1,
+   "use": "Best use: 'the key to why is glowing on the screen in front of you' (WCL-E02 act 1 E_screen). Limit: max 2 beats per episode (one shot); tagged TODAY. Not for: claims about how a phone screen's sub-pixels are laid out.",
+   "maxBeats": 2,
    "maxShare": null
   },
   "SRC-124": {
@@ -5014,8 +5014,8 @@
     "public/assets/sources/machine_pipetting_vials_pexels8940765.mp4"
    ],
    "status": "Active",
-   "use": "Best use: 'copied short stretches of the genes ... over and over' (WCL-E02 act 1 L_copies), tagged TODAY · NOT THE 1995 LAB. Limit: max 1 shot per episode. Not for: a claim that this is PCR in 1995.",
-   "maxBeats": 1,
+   "use": "Best use: 'copied short stretches of the genes ... over and over' (WCL-E02 act 1 L_copies), tagged TODAY · NOT THE 1995 LAB. Limit: max 4 beats per episode (one shot). Not for: a claim that this is PCR in 1995.",
+   "maxBeats": 4,
    "maxShare": null
   },
   "SRC-125": {
@@ -5026,8 +5026,8 @@
     "public/assets/sources/tubes_tray_pexels8940760.mp4"
    ],
    "status": "Active",
-   "use": "Best use: the result as one value over darkened footage (WCL-E02 act 1 M_result). Limit: max 1 shot per episode. Not for: the 1995 samples.",
-   "maxBeats": 1,
+   "use": "Best use: the result as one value over darkened footage (WCL-E02 act 1 M_result). Limit: max 5 beats per episode (one shot). Not for: the 1995 samples.",
+   "maxBeats": 5,
    "maxShare": null
   },
   "SRC-126": {
@@ -5038,8 +5038,8 @@
     "public/assets/sources/preserved_jars_pexels10643350.mp4"
    ],
    "status": "Active",
-   "use": "Best use: keeping specimens dried for a long time (WCL-E02 act 1 Y_kept), tagged TODAY · NOT DALTON'S EYES. Limit: max 1 shot per episode. Not for: where Dalton's remains are held (not shown).",
-   "maxBeats": 1,
+   "use": "Best use: keeping specimens dried for a long time (WCL-E02 act 1 Y_kept), tagged TODAY · NOT DALTON'S EYES. Limit: max 5 beats per episode (one shot). Not for: where Dalton's remains are held (not shown).",
+   "maxBeats": 5,
    "maxShare": null
   },
   "SRC-127": {
@@ -5050,8 +5050,8 @@
     "public/assets/sources/phone_screen_hands_pexels6611950.mp4"
    ],
    "status": "Active",
-   "use": "Best use: 'the screen you're watching right now' (WCL-E02 act 1 AC_screen). Limit: max 1 shot per episode. Not for: sub-pixel claims.",
-   "maxBeats": 1,
+   "use": "Best use: 'the screen you're watching right now' (WCL-E02 act 1 AC_screen). Limit: max 2 beats per episode (one shot). Not for: sub-pixel claims.",
+   "maxBeats": 2,
    "maxShare": null
   },
   "SRC-128": {
@@ -5062,8 +5062,8 @@
     "public/assets/sources/pink_geranium_pexels29703775.mp4"
    ],
    "status": "Active",
-   "use": "Best use: the geranium returning as the open question (WCL-E02 act 1 AB_question). Limit: max 1 shot per episode. Not for: Dalton's own flower (a geranium of today).",
-   "maxBeats": 1,
+   "use": "Best use: the geranium returning as the open question (WCL-E02 act 1 AB_question). Limit: max 2 beats per episode (one shot). Not for: Dalton's own flower (a geranium of today).",
+   "maxBeats": 2,
    "maxShare": null
   },
   "SRC-129": {

@@ -380,11 +380,11 @@ def flat(at, text, at_sec, px=64, ink=CREAM, until=None, font="headline"):
 # ================================================================ A · THE SHELF (0.00-6.62): act 1's four cards, then the 1854 account alone, big (Forest)
 # declutter: frame 0 keeps act 1's four cards (the subject) without their stamps and struck chips (act 1's V_wait needs
 # the same declutter for an exact join); the 1854 account glides to full height (a card at 30% of the frame)
-V_CARDS = [
-    {"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "at": [300, 380], "w": 405, "rot": -1},
-    {"srcId": "SRC-076", "file": SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", "size": [2338, 3050], "at": [715, 380], "w": 383, "rot": 1},
-    {"srcId": "SRC-067", "file": SRC + "henry1854_p198.jpg", "size": [1600, 2804], "at": [1070, 380], "w": 285, "rot": -1},
-    {"srcId": "SRC-082", "file": SRC + "lab_pipetting_robot_nci_unsplash.jpg", "size": [2560, 1707], "at": [1525, 380], "w": 600, "rot": 1}]
+V_CARDS = [  # Sam 4 Dec ("Scale up both"): cards 640 px tall (was 500), centred on the frame, overlapping a little like a desk spread
+    {"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "at": [310, 540], "w": 518, "rot": -1},
+    {"srcId": "SRC-076", "file": SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", "size": [2338, 3050], "at": [712, 540], "w": 491, "rot": 1},
+    {"srcId": "SRC-067", "file": SRC + "henry1854_p198.jpg", "size": [1600, 2804], "at": [1040, 540], "w": 365, "rot": -1},
+    {"srcId": "SRC-082", "file": SRC + "lab_pipetting_robot_nci_unsplash.jpg", "size": [2560, 1707], "at": [1492, 540], "w": 740, "rot": 1}]
 A_OFF = 2.55
 A_EXIT = {"SRC-004": ("left", 0.0), "SRC-076": ("left", 0.12), "SRC-082": ("right", 0.06)}
 A_MOVE = A_OFF + 0.5
@@ -394,7 +394,7 @@ a = shot(B(1, 2, 3), "A_shelf", "A", "ObjectEntrance", lambda r: {"startSec": -1
          **({"exit": {"atSec": r(A_OFF + A_EXIT[o["srcId"]][1]), "to": A_EXIT[o["srcId"]][0], "sec": 0.9}} if o["srcId"] in A_EXIT else {"move": {**A_TO, "atSec": r(A_MOVE)}})) for i, o in enumerate(V_CARDS)]},
     "cut", uses=["VIS-058", "MOT-015", "SRC-004", "SRC-076", "SRC-067", "SRC-082"], themeId=FOREST, groundInTheme=True, join="ep02-act01:V_wait",  # metadata only (4 Dec 2026, TOOLBOX 7): the frame shared across the act join
     ground={**FOREST_CARD([960, 400]), "dusk": {"atSec": round(A_OFF + 0.1, 2), "sec": 1.0, "color": "rgba(2,8,5,0.93)", "light": {"at": [620, 540], "size": 900, "strength": 0.3}}})
-credit(a, "TODAY · NOT THE 1995 LAB", -1.0, 1525, 600, until=A_OFF + 0.06, align="center")  # the stock lab photo's honesty line, while it is on screen
+credit(a, "TODAY · NOT THE 1995 LAB", -1.0, 1492, 825, until=A_OFF + 0.06, align="center")  # the stock lab photo's honesty line, while it is on screen
 say(a, "What would it take", word("question", 2.8), 1010, 410, size=84, lines=["to read them?"], halo=True)  # gap fix 6: in on "question", so it is whole by the look-sheet still; 84 px, haloed
 cue("SFX-016", A_OFF + 0.1, -28.0, file="public/sfx/kit/tactile/paper_move.wav")
 

@@ -61,6 +61,8 @@ HENRY25 = ("SRC-007", SRC + "henry1854_p25.jpg", [2288, 4010])
 WGLASS = ("SRC-079", SRC + "watchglass_lab_nested_navpreet_ccbysa.jpg", [1084, 1123])
 WATCH = {"srcId": "SRC-075", "file": SRC + "pocketwatch_roskell1820_met199408_cutout.png", "size": [1007, 1371]}
 HENRY202 = ("SRC-067", SRC + "henry1854_p202.jpg", [1600, 2804])
+# Sam 4 Dec ("Flatten map texture"): the clean base without the satellite-like grain; a faint coastal rise kept
+GB_FLAT = dict(GB, relief=dict(GB["relief"], grain=0.0, height=6, octaves=2))
 # fresh clips, one use each in the episode (hunt of 4 Dec 2026, Pexels License): no picture here appears in act 2
 MANC = ("SRC-120", SRC + "manchester_aerial_pexels10883708.mp4")
 PIPETTE = ("SRC-121", SRC + "lab_pipette_hand_pexels8863360.mp4")
@@ -71,11 +73,11 @@ JARS = ("SRC-126", SRC + "preserved_jars_pexels10643350.mp4")  # Sam 4 Dec (Gate
 PHONE = ("SRC-127", SRC + "phone_screen_hands_pexels6611950.mp4")
 GER_V = ("SRC-128", SRC + "pink_geranium_pexels29703775.mp4")
 # act 2's first frame (make_act2.py V_CARDS): drawn identically here so the join is exact
-V_CARDS = [
-    {"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "at": [300, 380], "w": 405, "rot": -1},
-    {"srcId": "SRC-076", "file": SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", "size": [2338, 3050], "at": [715, 380], "w": 383, "rot": 1},
-    {"srcId": "SRC-067", "file": SRC + "henry1854_p198.jpg", "size": [1600, 2804], "at": [1070, 380], "w": 285, "rot": -1},
-    {"srcId": "SRC-082", "file": SRC + "lab_pipetting_robot_nci_unsplash.jpg", "size": [2560, 1707], "at": [1525, 380], "w": 600, "rot": 1}]
+V_CARDS = [  # Sam 4 Dec ("Scale up both"): cards 640 px tall (was 500), centred on the frame, overlapping a little like a desk spread
+    {"srcId": "SRC-004", "file": SRC + "dalton_turner1834.jpg", "size": [996, 1230], "at": [310, 540], "w": 518, "rot": -1},
+    {"srcId": "SRC-076", "file": SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", "size": [2338, 3050], "at": [712, 540], "w": 491, "rot": 1},
+    {"srcId": "SRC-067", "file": SRC + "henry1854_p198.jpg", "size": [1600, 2804], "at": [1040, 540], "w": 365, "rot": -1},
+    {"srcId": "SRC-082", "file": SRC + "lab_pipetting_robot_nci_unsplash.jpg", "size": [2560, 1707], "at": [1492, 540], "w": 740, "rot": 1}]
 EYE_PLATE = lambda r, wash_in, wash_out=None: {"scene": "eye", "caption": False, "inkOnly": True, "labels": False, "startSec": -1,
     "paper": {"stain": 0.12, "edge": 0.3, "light": {"at": [990, 520], "size": 1000, "strength": 0.15}},
     "washes": {"coats": {"inSec": -1}, "lens": {"inSec": -1},
@@ -85,7 +87,7 @@ EYE_PLATE = lambda r, wash_in, wash_out=None: {"scene": "eye", "caption": False,
 # ================================================================ A1 · 1995, LONDON AND CAMBRIDGE (0.00-5.26): the clean map (map; Search Party, Olympics, 0:40)
 LON, CAM = P(GB, "london"), P(GB, "cambridge")
 A_CAM = {"center": [round((LON[0] + CAM[0]) / 2 - 40, 1), round((LON[1] + CAM[1]) / 2 + 10, 1)], "zoom": 2.2}
-a1 = A.map_shot(B(1, 2), "A1_map", [{"atSec": -1, **A_CAM}], themeId=FOREST, groundInTheme=True, pins=[
+a1 = A.map_shot(B(1, 2), "A1_map", [{"atSec": -1, **A_CAM}], base=GB_FLAT, themeId=FOREST, groundInTheme=True, pins=[
     {"at": LON, "atSec": word("london"), "accent": True, "drop": True},
     {"at": CAM, "atSec": word("cambridge"), "accent": True, "drop": True},
     A.flat([LON[0] + 70, LON[1] + 10], "London", word("london") + 0.1, px=64, until=word("david") - 0.1),
@@ -215,7 +217,7 @@ A.mark(n, "path", [0, 0], word("wrong", 100.0) - 0.1, d=f"M {pa[0]} {pa[1]} L {p
 # ================================================================ O · HOW DID IT GET TO 1995? (104.78-109.79): dissolve to Manchester in 1794, his town (archival map, full frame)
 MAN = P(GB, "manchester")
 O_CAM0, O_CAM1 = {"center": [MAN[0] + 160, MAN[1] + 40], "zoom": 3.4}, {"center": [MAN[0] + 60, MAN[1] + 10], "zoom": 4.4}
-o = A.map_shot(B(43, 44), "O_question", [{"atSec": -1, **O_CAM0}, {"atSec": 105.6, **O_CAM1, "sec": 2.0}], themeId=ROSE, groundInTheme=True, pins=[
+o = A.map_shot(B(43, 44), "O_question", [{"atSec": -1, **O_CAM0}, {"atSec": 105.6, **O_CAM1, "sec": 2.0}], base=GB_FLAT, themeId=ROSE, groundInTheme=True, pins=[
     {"at": MAN, "atSec": 105.2, "accent": True, "drop": True}, A.flat([MAN[0], MAN[1] - 14], "Manchester", 105.4, px=72)])
 say(o, "How did it", word("how"), 1150, 760, size=96, lines=["reach 1995?"])
 
@@ -314,7 +316,7 @@ v_s = v["start"]
 first = dict(objs[0][0], at=[960, 520], w=760, rot=0, atSec=round(objs[0][1] - v_s, 2), move={"at": V_CARDS[0]["at"], "w": V_CARDS[0]["w"], "rot": V_CARDS[0]["rot"], "sec": 1.0, "atSec": round(objs[1][1] - v_s - 0.9, 2)})
 v["props"]["objects"] = [first] + [dict(ob, atSec=round(at_ - v_s, 2)) for ob, at_ in objs[1:]]
 A.need(v, "SRC-004", "SRC-076", "SRC-067", "SRC-082")
-credit(v, "TODAY · NOT THE 1995 LAB", V_ENTRY[3] + 0.4, 1525, 600, align="center")  # act 2's A carries this line from its first frame
+credit(v, "TODAY · NOT THE 1995 LAB", V_ENTRY[3] + 0.4, 1492, 825, align="center")  # act 2's A carries this line from its first frame
 for at_ in V_ENTRY:
     cue("SFX-016", at_ + 0.7, -28.0, file="public/sfx/kit/tactile/paper_move.wav")
 
