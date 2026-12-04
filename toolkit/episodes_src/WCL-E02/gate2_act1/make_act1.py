@@ -85,7 +85,7 @@ a1 = A.map_shot(B(1, 2), "A1_map", [{"atSec": -1, **A_CAM}], themeId=FOREST, gro
     {"at": LON, "atSec": word("london"), "accent": True, "drop": True},
     {"at": CAM, "atSec": word("cambridge"), "accent": True, "drop": True},
     A.flat([LON[0] + 70, LON[1] + 10], "London", word("london") + 0.1, px=64, until=word("david") - 0.1),
-    A.flat([CAM[0] + 70, CAM[1] - 20], "Cambridge", word("cambridge") + 0.1, px=64, until=word("david") - 0.1)])
+    A.flat([CAM[0] + 70, CAM[1] + 10], "Cambridge", word("cambridge") + 0.1, px=64, until=word("david") - 0.1)])
 say(a1, "1995", 0.05, 120, 110, size=120, until=word("david") - 0.1)
 say(a1, "David Hunt, John Mollon", word("david"), 120, 880, size=64, lines=["and their team"])
 cue("SFX-026", word("london"), -26.0)
@@ -127,7 +127,7 @@ credit(d, "TODAY", None, 1800, 84)
 # ================================================================ E · THE SCREEN (27.69-31.85): the real sub-pixels full frame
 e = A.photo_full(B(12, 13), "E_screen", *SUBPX, "FTM", "today's screen, its real sub-pixels full frame (a photo of the thing itself, as footage: PolyMatter, New Car, 0:46)",
                  zoom=1.0, focus=(0.5, 0.12), push=0.03, theme=FOREST)  # the photo's dark smudge (lower middle) kept out of frame
-credit(e, "TODAY · A SCREEN, CLOSE UP", word("screen", 29.0))
+credit(e, "TODAY · A SCREEN, CLOSE UP", word("screen", 29.0), 1460, 420)
 
 # ================================================================ F1 · JOHN DALTON (31.85-38.79): the man, his 1834 print full frame (person; Phil Edwards, 90s, 8:54)
 F_Z, F_F = 1.0, (0.5, 0.30)
@@ -152,14 +152,14 @@ q2["markInk"] = "#FFF6EA"
 # ================================================================ G · DALTON'S GUESS (43.33-49.98): the blue fluid, simulated on the engraved eye (mechanism on paper; Howtown, Horses' toes, 6:20)
 g = A.shot(B(19, 20, 21), "G_blue", "EngravingPlate", lambda r: EYE_PLATE(r, r(word("tinted"))), uses=["VIS-078", "VIS-079", "VIS-081"], shotType="MEC",
            shotTypeWhy="one diagram held, built a piece per sentence: the eye, then the blue fluid (Howtown, Horses' toes, 6:20 on parchment)")
-say(g, "Dalton's guess:", word("dalton's"), 110, 90, size=64, ink=INKD, halo=False, lines=["a blue fluid (simulated)"])
+say(g, "Dalton's guess:", word("dalton's"), 170, 175, size=56, ink=INKD, halo=False, lines=["a blue fluid", "(simulated)"])
 cue("SFX-016", word("tinted"), -24.0, file="public/sfx/kit/tactile/pages_move.wav")
 
 # ================================================================ H · YOUNG'S PAGE (49.98-55.40): his 1807 page fills the frame, the phrase lit (document; Vox, History Can't Hide, 3:06)
 Y_COLS = [1040, 1960]
 h = A.page_full(B(22, 23), "H_young", *YOUNG, Y_COLS, [(0, 2560)], highlights=[([1093, 2598, 805, 44], word("much"))],
-                spot=([1080, 2595, 830, 52], word("much") - 0.3, 0.78))
-say(h, "Thomas Young, 1807", word("thomas"), 120, 860, size=72)  # on the dimmed page under the lit line
+                spot=([1080, 2595, 830, 52], word("much") - 0.3, 0.7))
+say(h, "Thomas Young, 1807", word("thomas"), 120, 980, size=72)  # on the dimmed page under the lit line
 
 # ================================================================ I · THE RETINA (55.40-65.65): Hooper's 1803 plate held, the back of the eye ringed, Young's words (mechanism in its world, on its page)
 I_COLS = [180, 2160]
@@ -168,9 +168,9 @@ I_Z, I_F = 1.0, (0.5, 0.74)
 i_ = A.photo_full(B(24, 25, 26, 27), "I_retina", *HOOPER, "DOC", "the real 1803 plate of the eye fills the frame, pushed in to the back of the eye, the one part ringed (Howtown, Brain rot, 1:14: the page fills the frame, one thing marked)",
                   zoom=I_Z, focus=I_F, push=0.0, travel=[0, 10], ground_class="PAGE", groundClassWhy="the plate's own page fills the frame (CHANNEL_GRAMMAR document: page fills the frame 49%)")
 A.pen(i_, "ring", photo_xy(HOOPER[2], I_Z, I_F, (1170, 2330)), word("retina"), r=230, ry=120, offSec=round(word("perceive") - 0.3 - i_["start"], 2))
-say(i_, "the retina", word("retina"), 120, 120, size=72, ink=INKD, halo=False, until=word("perceive") - 0.3)
-pquote(i_, [(120, 110, [("“…to", word("perceive") - 0.2), ("perceive", word("perceive"), True), ("red”", word("red", 61.0), True)])], "THOMAS YOUNG · 1807", (120, 230), size=80, ink=INKD, until=word("fair") - 0.3)
-say(i_, "Fair guess.", word("fair"), 120, 120, size=88, ink=INKD, halo=False)
+say(i_, "the retina", word("retina"), 1060, 900, size=72, ink=INKD, halo=False, until=word("perceive") - 0.3)
+pquote(i_, [(1060, 880, [("“…to", word("perceive") - 0.2), ("perceive", word("perceive"), True), ("red”", word("red", 61.0), True)])], "THOMAS YOUNG · 1807", (1060, 975), size=80, ink=INKD, until=word("fair") - 0.3)
+say(i_, "Fair guess.", word("fair"), 1060, 900, size=88, ink=INKD, halo=False)
 cue("SFX-026", word("retina"), -26.0)
 
 # ================================================================ J · THE PRISM (65.65-72.93): a prism's colours full frame, Dalton's words over it (quote over the photo it belongs to; PolyMatter, New Car, 10:32)
@@ -203,36 +203,36 @@ mq2["markInk"] = "#FFF6EA"
 cue("SFX-025", M_RED, -20.0, file="public/sfx/kit/mechanical/sub_impact_v1.wav")
 
 # ================================================================ N · WRONG (99.28-104.78): Young's page again, the line struck in red (document; callback of H, a new crop)
-N_Y = 2700
+N_Y = 2590
 n = A.page_full(B(41, 42), "N_wrong", *YOUNG, Y_COLS, [(0, N_Y)], callback=True, spot=([1080, 2690, 830, 50], 99.4, 0.5))
 pa, pb = page_xy(Y_COLS, N_Y, (1090, 2716)), page_xy(Y_COLS, N_Y, (1275, 2716))
-A.mark(n, "path", [0, 0], word("wrong", 100.0) - 0.1, d=f"M {pa[0]} {pa[1]} L {pb[0]} {pb[1]}", width=26, color=SIGNAL)
+A.mark(n, "path", [0, 0], word("wrong", 100.0) - 0.1, d=f"M {pa[0]} {pa[1]} L {pb[0]} {pb[1]}", width=8, color=SIGNAL)
 
 # ================================================================ O · HOW DID IT GET TO 1995? (104.78-109.79): dissolve to Manchester in 1794, his town (archival map, full frame)
 MAN = P(GB, "manchester")
-O_CAM0, O_CAM1 = {"center": [MAN[0] + 260, MAN[1] + 60], "zoom": 3.4}, {"center": [MAN[0] + 180, MAN[1] + 20], "zoom": 4.4}
+O_CAM0, O_CAM1 = {"center": [MAN[0] + 160, MAN[1] + 40], "zoom": 3.4}, {"center": [MAN[0] + 60, MAN[1] + 10], "zoom": 4.4}
 o = A.map_shot(B(43, 44), "O_question", [{"atSec": -1, **O_CAM0}, {"atSec": 105.6, **O_CAM1, "sec": 2.0}], themeId=ROSE, groundInTheme=True, pins=[
-    {"at": MAN, "atSec": 105.2, "accent": True, "drop": True}, A.flat([MAN[0] + 30, MAN[1] - 30], "Manchester", 105.4, px=72)])
+    {"at": MAN, "atSec": 105.2, "accent": True, "drop": True}, A.flat([MAN[0], MAN[1] - 14], "Manchester", 105.4, px=72)])
 say(o, "How did it", word("how"), 1150, 760, size=96, lines=["reach 1995?"])
 
 # ================================================================ P · THE GERANIUM, HELD (109.79-126.04): the flower today held 16 s, built by its lines (modern photo; PolyMatter, New Car, 0:46 one long hold)
 p = A.photo_full(B(45, 46, 47, 48, 49, 50, 51), "P_flower", *GER_C, "FTM", "the flower today, a present-day photo full frame, held while its colours are told (PolyMatter, New Car, 0:46; colour as data)",
                  zoom=1.2, focus=(0.42, 0.4), travel=[-12, 0], theme=ROSE)
 say(p, "a pink geranium", word("pink"), 120, 860, size=88, until=word("by", 117.0) - 0.3)
-say(p, "by day: almost sky-blue", word("sky"), 1150, 160, size=80, until=word("candlelight") - 0.3, ink=SKY)
-pquote(p, [(1150, 160, [("by", word("candlelight") - 0.2), ("candlelight:", word("candlelight"))]), (1150, 290, [("“what", word("what", 123.5)), ("I", word("i", 124.0)), ("called", word("called")), ("red”", word("red", 124.5), True)])],
-       "JOHN DALTON · 1798", (1150, 420), size=88, mark=RED)
+say(p, "by day: almost sky-blue", word("sky"), 120, 160, size=80, until=word("candlelight") - 0.3, ink=SKY)
+pquote(p, [(120, 160, [("by", word("candlelight") - 0.2), ("candlelight:", word("candlelight"))]), (120, 280, [("“what", word("what", 123.5)), ("I", word("i", 124.0)), ("called", word("called")), ("red”", word("red", 124.5), True)])],
+       "JOHN DALTON · 1798", (120, 380), size=80, mark=RED)
 
 # ================================================================ R · HE WANTED IT TESTED (126.04-130.44): Dalton in 1842, full frame (person)
 r_ = A.photo_stage(B(52, 53), "R_tested", *DALTON42, "the man himself in old age, his own 1842 engraving", zoom=1.0, focus=(0.5, 0.25), push=0.03,
                    shotType="PER", shotTypeWhy="the man himself in old age, his 1842 engraving full frame (Phil Edwards, 90s, 8:54)")
-say(r_, "a blue fluid?", word("blue", 126.5), 120, 760, size=120, ink="#2F6BFF", halo=False, until=word("wanted") - 0.4)
-say(r_, "He wanted", word("wanted") - 0.1, 120, 700, size=110, ink=SIGNAL, halo=False, lines=["it tested."])
+say(r_, "a blue fluid?", word("blue", 126.5), 120, 170, size=120, ink="#2F6BFF", halo=False, until=word("wanted") - 0.4)
+say(r_, "He wanted", word("wanted") - 0.1, 120, 200, size=110, ink=SIGNAL, halo=False, lines=["it tested."])
 
 # ================================================================ S · THE WISH, AND RANSOME (130.44-139.86): Henry's 1854 page held, the wish lit, then the doctor (document)
-S_COLS = [80, 1960]
+S_COLS = [0, 2060]
 s_ = A.page_full(B(54, 55, 56, 57), "S_ransome", *HENRY25, S_COLS, [(0, 1180), (word("doctor") - 0.5, 1240)],
-                 highlights=[([700, 1215, 1220, 66], word("asked")), ([104, 1300, 1000, 62], word("ransom", 137.0))],  # his wish, then the doctor
+                 highlights=[([104, 1215, 1820, 66], word("asked")), ([104, 1300, 1000, 62], word("ransom", 137.0))],  # his wish, then the doctor
                  spot=([100, 1128, 1830, 230], word("asked") - 0.2, 0.5))
 
 # ================================================================ U · WATCH-GLASSES (139.86-150.38): the glasses big under light on black, then a pocket watch of the 1820s beside them (objects; Howtown, Horses' toes, 11:42)
@@ -250,40 +250,40 @@ cue("SFX-016", U_WATCH + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav
 cue("SFX-028", word("pocket") + 0.1, -26.0, file="public/sfx/kit/pixabay/glass_clink_wine.wav")
 
 # ================================================================ W1 · PELLUCID (150.38-154.79): the report's page fills the frame, the words lit (document)
-W_COLS = [250, 1600]
+W_COLS = [190, 1660]
 w1 = A.page_full(B(62, 63, 64), "W1_pellucid", *HENRY202, W_COLS, [(0, 1310)], ground={"kind": "paper", "tone": "dark", "stock": "desk", "light": {"at": [960, 540], "size": 1150, "strength": 0.3}, "grain": 0.05}, highlights=[([271, 1286, 1155, 56], word("perfectly"))],
                  spot=([267, 1284, 1159, 60], word("perfectly") - 0.3, 0.5))
 w1["props"]["covers"] = [{"box": [255, 255, 1340, 250]}]  # fact-check: the phrenology lines stay out of the frame
 w1["props"]["coverColor"] = "#E4D6AC"
-w1["props"]["width"] = 1500  # the page on the desk, its edges showing
+
 cue("SFX-006", word("perfectly") - 0.2, -24.0)
 
 
 # ================================================================ X · THERE GOES THE GUESS (157.83-160.59): the simulated blue drains (callback of G)
 x_ = A.shot(B(65), "X_drain", "EngravingPlate", lambda r: EYE_PLATE(r, -1, r(word("goes"))), uses=["VIS-078", "VIS-079", "VIS-081"], shotType="MEC",
             shotTypeWhy="G's diagram again, the one part changing (the blue drains): one diagram held, built per sentence (Howtown, Horses' toes, 6:20)", callback=True)
-credit(x_, "SIMULATION", None, 1800, 980, ink=INKD)
+credit(x_, "SIMULATION", None, 1790, 955, ink=INKD)
 
 # ================================================================ Y · KEPT (160.59-170.78): a museum hall in Manchester today, held, the camera rising (place)
-y_ = A.photo_stage(B(66, 67, 68, 69, 70), "Y_kept", *MUSEUM, "a museum hall in Manchester today: where old things are kept", zoom=1.3, focus=(0.5, 0.4), pan=-120, push=0.03, theme=FOREST,
+y_ = A.photo_stage(B(66, 67, 68, 69, 70), "Y_kept", *MUSEUM, "a museum hall in Manchester today: where old things are kept", zoom=1.0, focus=(0.5, 0.4), pan=-120, push=0.03, theme=FOREST,
                    shotType="PLC", shotTypeWhy="a place shown as itself, held 10 s while the camera travels (Search Party, Olympics, 8:02; PolyMatter, New Car, 9:50)",
                    groundClass="FTG", groundClassWhy="the LayerStage world is SRC-119's own photo of the hall, full frame")
-say(y_, "he didn't throw them away", word("ransom", 161.5), 120, 860, size=88, ink=SAFFRON, until=word("kept", 164.0) - 0.3)
-say(y_, "kept dried, in air", word("kept", 164.0), 120, 860, size=80, ink=SAFFRON, until=word("fragments", 168.5) - 0.3)
-say(y_, "fragments survived", word("fragments", 168.5), 120, 860, size=80, ink=SAFFRON, until=word("those", 170.8) - 0.3)
-say(y_, "the speck came from these", word("those", 170.8), 120, 860, size=80, ink=SAFFRON)
+say(y_, "he didn't throw them away", word("ransom", 161.5), 120, 900, size=88, until=word("kept", 164.0) - 0.3)
+say(y_, "kept dried, in air", word("kept", 164.0), 120, 900, size=80, until=word("fragments", 168.5) - 0.3)
+say(y_, "fragments survived", word("fragments", 168.5), 120, 900, size=80, until=word("those", 170.8) - 0.3)
+say(y_, "the speck came from these", word("those", 170.8), 120, 900, size=80)
 
 # ================================================================ AA · TWO GUESSES (174.02-181.25): the two guesses on near-black, each struck in turn (text; held layout with strikes)
 
 aa = A.objects_on_black(B(71, 72, 73), "AA_guesses", [
-    {"srcId": WGLASS[0], "file": WGLASS[1], "size": WGLASS[2], "at": [520, 560], "w": 760, "rot": -1.5, "atSec": None, "enter": {"kind": "setDown", "from": "left", "sec": 0.8}, "shape": "flat", "edge": 0},
-    {"srcId": TWEEZERS[0], "file": TWEEZERS[1], "size": TWEEZERS[2], "at": [1400, 560], "w": 860, "rot": 1.5, "atSec": None, "enter": {"kind": "setDown", "from": "right", "sec": 0.8}, "shape": "flat", "edge": 0}],
+    {"srcId": WGLASS[0], "file": WGLASS[1], "size": WGLASS[2], "at": [520, 470], "w": 740, "rot": -1.5, "atSec": None, "enter": {"kind": "setDown", "from": "left", "sec": 0.8}, "shape": "flat", "edge": 0},
+    {"srcId": TWEEZERS[0], "file": TWEEZERS[1], "size": TWEEZERS[2], "at": [1400, 470], "w": 860, "rot": 1.5, "atSec": None, "enter": {"kind": "setDown", "from": "right", "sec": 0.8}, "shape": "flat", "edge": 0}],
     uses=[WGLASS[0], TWEEZERS[0]], shotType="OBJ", shotTypeWhy="the two things that ended the two guesses, big in windows on black (Howtown, Horses' toes, 11:42; Phil Edwards, 90s, 8:34)", callback=True)
 aa["props"]["objects"][0]["atSec"] = round(word("dalton's", 176.0) - aa["start"], 2)
 aa["props"]["objects"][1]["atSec"] = round(word("young's", 178.0) - aa["start"], 2)
 say(aa, "Two famous guesses.", word("two", 174.0), 960, 500, size=110, align="center", until=word("dalton's", 176.0) - 0.3)
-say(aa, "Dalton's: a blue fluid", word("dalton's", 176.0) + 0.3, 520, 950, size=56, align="center", ink="#7FA6FF")
-say(aa, "Young's: no red fibres", word("young's", 178.0) + 0.3, 1400, 950, size=56, align="center", ink="#FF6B5E")
+say(aa, "Dalton's: a blue fluid", word("dalton's", 176.0) + 0.3, 520, 905, size=56, align="center", ink="#7FA6FF")
+say(aa, "Young's: no red fibres", word("young's", 178.0) + 0.3, 1400, 905, size=56, align="center", ink="#FF6B5E")
 cue("SFX-016", word("dalton's", 176.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
 cue("SFX-016", word("young's", 178.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
 

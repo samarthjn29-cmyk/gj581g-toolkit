@@ -240,7 +240,7 @@
      {
       "at": [
        1758.0,
-       1882.0
+       1912.0
       ],
       "label": "Cambridge",
       "atSec": 3.0,
@@ -757,8 +757,8 @@
      {
       "text": "TODAY · A SCREEN, CLOSE UP",
       "atSec": 2.28,
-      "x": 1800,
-      "y": 950,
+      "x": 1460,
+      "y": 420,
       "size": 24,
       "plain": true,
       "ink": "#F4EBDC",
@@ -1117,15 +1117,16 @@
      {
       "text": "Dalton's guess:",
       "atSec": 0.3,
-      "x": 110,
-      "y": 90,
-      "size": 64,
+      "x": 170,
+      "y": 175,
+      "size": 56,
       "plain": true,
       "face": "headline",
       "ink": "#1E1712",
       "align": "left",
       "lines": [
-       "a blue fluid (simulated)"
+       "a blue fluid",
+       "(simulated)"
       ]
      }
     ]
@@ -1175,7 +1176,7 @@
       52
      ],
      "atSec": 2.0,
-     "dim": 0.78
+     "dim": 0.7
     },
     "fade": "none",
     "markColor": "rgba(255,196,0,0.85)",
@@ -1212,7 +1213,7 @@
       "text": "Thomas Young, 1807",
       "atSec": 0.92,
       "x": 120,
-      "y": 860,
+      "y": 980,
       "size": 72,
       "plain": true,
       "face": "headline",
@@ -1317,8 +1318,8 @@
      {
       "text": "the retina",
       "atSec": 3.34,
-      "x": 120,
-      "y": 120,
+      "x": 1060,
+      "y": 900,
       "size": 72,
       "plain": true,
       "face": "headline",
@@ -1329,8 +1330,8 @@
      {
       "text": "Fair guess.",
       "atSec": 9.32,
-      "x": 120,
-      "y": 120,
+      "x": 1060,
+      "y": 900,
       "size": 88,
       "plain": true,
       "face": "headline",
@@ -1347,8 +1348,8 @@
       "sourceSize": 26,
       "lines": [
        {
-        "x": 120,
-        "y": 110,
+        "x": 1060,
+        "y": 880,
         "words": [
          {
           "text": "“…to",
@@ -1370,8 +1371,8 @@
       "source": {
        "text": "THOMAS YOUNG · 1807",
        "atSec": 6.6,
-       "x": 120,
-       "y": 230
+       "x": 1060,
+       "y": 975
       },
       "untilSec": 9.02
      }
@@ -1853,7 +1854,7 @@
     "frames": [
      {
       "atSec": 0,
-      "y": 2700
+      "y": 2590
      }
     ],
     "spot": {
@@ -1895,8 +1896,8 @@
        0
       ],
       "atSec": 0.98,
-      "d": "M 104 573 L 490 573",
-      "width": 26,
+      "d": "M 104 803 L 490 803",
+      "width": 8,
       "color": "#E3241B",
       "offSec": 5.15
      }
@@ -1962,16 +1963,16 @@
      {
       "atSec": -1,
       "center": [
-       1700.5,
-       1740.7
+       1600.5,
+       1720.7
       ],
       "zoom": 3.4
      },
      {
       "atSec": 0.82,
       "center": [
-       1620.5,
-       1700.7
+       1500.5,
+       1690.7
       ],
       "zoom": 4.4,
       "sec": 2.0
@@ -1989,8 +1990,8 @@
      },
      {
       "at": [
-       1470.5,
-       1650.7
+       1440.5,
+       1666.7
       ],
       "label": "Manchester",
       "atSec": 0.62,
@@ -2154,7 +2155,7 @@
      {
       "text": "by day: almost sky-blue",
       "atSec": 10.0,
-      "x": 1150,
+      "x": 120,
       "y": 160,
       "size": 80,
       "plain": true,
@@ -2170,11 +2171,11 @@
       "plain": true,
       "ink": "#F4EBDC",
       "mark": "#E5432B",
-      "size": 88,
+      "size": 80,
       "sourceSize": 26,
       "lines": [
        {
-        "x": 1150,
+        "x": 120,
         "y": 160,
         "words": [
          {
@@ -2188,8 +2189,8 @@
         ]
        },
        {
-        "x": 1150,
-        "y": 290,
+        "x": 120,
+        "y": 280,
         "words": [
          {
           "text": "“what",
@@ -2214,8 +2215,8 @@
       "source": {
        "text": "JOHN DALTON · 1798",
        "atSec": 12.91,
-       "x": 1150,
-       "y": 420
+       "x": 120,
+       "y": 380
       }
      }
     ]
@@ -2303,7 +2304,7 @@
       "text": "a blue fluid?",
       "atSec": 1.06,
       "x": 120,
-      "y": 760,
+      "y": 170,
       "size": 120,
       "plain": true,
       "face": "headline",
@@ -2315,7 +2316,7 @@
       "text": "He wanted",
       "atSec": 3.58,
       "x": 120,
-      "y": 700,
+      "y": 200,
       "size": 110,
       "plain": true,
       "face": "headline",
@@ -2356,8 +2357,8 @@
     ],
     "mode": "spotlight",
     "cols": [
-     80,
-     1960
+     0,
+     2060
     ],
     "width": 1920,
     "frames": [
@@ -2385,9 +2386,9 @@
     "highlights": [
      {
       "box": [
-       700,
+       104,
        1215,
-       1220,
+       1820,
        66
       ],
       "atSec": 0.94
@@ -2639,10 +2640,10 @@
     ],
     "mode": "spotlight",
     "cols": [
-     250,
-     1600
+     190,
+     1660
     ],
-    "width": 1500,
+    "width": 1920,
     "frames": [
      {
       "atSec": 0,
@@ -2786,8 +2787,8 @@
      {
       "text": "SIMULATION",
       "atSec": 0.3,
-      "x": 1800,
-      "y": 980,
+      "x": 1790,
+      "y": 955,
       "size": 24,
       "plain": true,
       "ink": "#1E1712",
@@ -2830,7 +2831,7 @@
        2560
       ],
       "kind": "image",
-      "zoom": 1.3,
+      "zoom": 1.0,
       "focus": [
        0.5,
        0.4
@@ -2882,7 +2883,7 @@
      3840,
      2560
     ],
-    "zoom": 1.3,
+    "zoom": 1.0,
     "focus": [
      0.5,
      0.4
@@ -2901,11 +2902,11 @@
       "text": "he didn't throw them away",
       "atSec": 1.38,
       "x": 120,
-      "y": 860,
+      "y": 900,
       "size": 88,
       "plain": true,
       "face": "headline",
-      "ink": "#F2B233",
+      "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
       "untilSec": 4.44
@@ -2914,11 +2915,11 @@
       "text": "kept dried, in air",
       "atSec": 4.74,
       "x": 120,
-      "y": 860,
+      "y": 900,
       "size": 80,
       "plain": true,
       "face": "headline",
-      "ink": "#F2B233",
+      "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
       "untilSec": 8.13
@@ -2927,11 +2928,11 @@
       "text": "fragments survived",
       "atSec": 8.43,
       "x": 120,
-      "y": 860,
+      "y": 900,
       "size": 80,
       "plain": true,
       "face": "headline",
-      "ink": "#F2B233",
+      "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
       "untilSec": 10.19
@@ -2940,11 +2941,11 @@
       "text": "the speck came from these",
       "atSec": 10.49,
       "x": 120,
-      "y": 860,
+      "y": 900,
       "size": 80,
       "plain": true,
       "face": "headline",
-      "ink": "#F2B233",
+      "ink": "#F4EBDC",
       "align": "left",
       "halo": true
      }
@@ -2986,9 +2987,9 @@
       ],
       "at": [
        520,
-       560
+       470
       ],
-      "w": 760,
+      "w": 740,
       "rot": -1.5,
       "atSec": 2.32,
       "enter": {
@@ -3008,7 +3009,7 @@
       ],
       "at": [
        1400,
-       560
+       470
       ],
       "w": 860,
       "rot": 1.5,
@@ -3088,7 +3089,7 @@
       "text": "Dalton's: a blue fluid",
       "atSec": 2.62,
       "x": 520,
-      "y": 950,
+      "y": 905,
       "size": 56,
       "plain": true,
       "face": "headline",
@@ -3100,7 +3101,7 @@
       "text": "Young's: no red fibres",
       "atSec": 4.97,
       "x": 1400,
-      "y": 950,
+      "y": 905,
       "size": 56,
       "plain": true,
       "face": "headline",
