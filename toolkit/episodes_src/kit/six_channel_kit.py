@@ -84,6 +84,10 @@ class Act:
              "transitionIn": transitionIn}
         for k, v in kw.items():
             d[k] = v(r) if callable(v) else v
+        # TOOLBOX hard rule 7 (Sam, 4 Dec 2026): a repeat names the shot it returns to and the purpose only this asset serves
+        if "callback" in d:
+            cb = d["callback"]
+            assert isinstance(cb, dict) and cb.get("of") and len(cb.get("why", "")) >= 25, f"{sid}: callback needs {{of, why}} (why >= 25 chars); stock never repeats"
         if d.get("themeId"):
             self.need(d, d["themeId"])
         if "ground" in d:

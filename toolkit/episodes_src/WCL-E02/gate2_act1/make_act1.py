@@ -204,7 +204,7 @@ cue("SFX-025", M_RED, -20.0, file="public/sfx/kit/mechanical/sub_impact_v1.wav")
 
 # ================================================================ N · WRONG (99.28-104.78): Young's page again, the line struck in red (document; callback of H, a new crop)
 N_Y = 2590
-n = A.page_full(B(41, 42), "N_wrong", *YOUNG, Y_COLS, [(0, N_Y)], callback=True, spot=([1080, 2690, 830, 50], 99.4, 0.5))
+n = A.page_full(B(41, 42), "N_wrong", *YOUNG, Y_COLS, [(0, N_Y)], callback={"of": "H_young", "why": "the guess is struck on the very page that printed it: only Young's own line can be crossed out"}, spot=([1080, 2690, 830, 50], 99.4, 0.5))
 pa, pb = page_xy(Y_COLS, N_Y, (1090, 2716)), page_xy(Y_COLS, N_Y, (1275, 2716))
 A.mark(n, "path", [0, 0], word("wrong", 100.0) - 0.1, d=f"M {pa[0]} {pa[1]} L {pb[0]} {pb[1]}", width=8, color=SIGNAL)
 
@@ -261,7 +261,8 @@ cue("SFX-006", word("perfectly") - 0.2, -24.0)
 
 # ================================================================ X · THERE GOES THE GUESS (157.83-160.59): the simulated blue drains (callback of G)
 x_ = A.shot(B(65), "X_drain", "EngravingPlate", lambda r: EYE_PLATE(r, -1, r(word("goes"))), uses=["VIS-078", "VIS-079", "VIS-081"], shotType="MEC",
-            shotTypeWhy="G's diagram again, the one part changing (the blue drains): one diagram held, built per sentence (Howtown, Horses' toes, 6:20)", callback=True)
+            shotTypeWhy="G's diagram again, the one part changing (the blue drains): one diagram held, built per sentence (Howtown, Horses' toes, 6:20)",
+            callback={"of": "G_blue", "why": "the same simulated eye returns so its blue can drain: only G's own drawing shows Dalton's guess failing"})
 credit(x_, "SIMULATION", None, 1790, 955, ink=INKD)
 
 # ================================================================ Y · KEPT (160.59-170.78): a museum hall in Manchester today, held, the camera rising (place)
@@ -278,7 +279,8 @@ say(y_, "the speck came from these", word("those", 170.8), 120, 900, size=80)
 aa = A.objects_on_black(B(71, 72, 73), "AA_guesses", [
     {"srcId": WGLASS[0], "file": WGLASS[1], "size": WGLASS[2], "at": [520, 470], "w": 740, "rot": -1.5, "atSec": None, "enter": {"kind": "setDown", "from": "left", "sec": 0.8}, "shape": "flat", "edge": 0},
     {"srcId": TWEEZERS[0], "file": TWEEZERS[1], "size": TWEEZERS[2], "at": [1400, 470], "w": 860, "rot": 1.5, "atSec": None, "enter": {"kind": "setDown", "from": "right", "sec": 0.8}, "shape": "flat", "edge": 0}],
-    uses=[WGLASS[0], TWEEZERS[0]], shotType="OBJ", shotTypeWhy="the two things that ended the two guesses, big in windows on black (Howtown, Horses' toes, 11:42; Phil Edwards, 90s, 8:34)", callback=True)
+    uses=[WGLASS[0], TWEEZERS[0]], shotType="OBJ", shotTypeWhy="the two things that ended the two guesses, big in windows on black (Howtown, Horses' toes, 11:42; Phil Edwards, 90s, 8:34)",
+    callback={"of": "U_glasses, A2_speck", "why": "PENDING: stock pictures, to be replaced by fresh ones (TOOLBOX 7)"})
 aa["props"]["objects"][0]["atSec"] = round(word("dalton's", 176.0) - aa["start"], 2)
 aa["props"]["objects"][1]["atSec"] = round(word("young's", 178.0) - aa["start"], 2)
 say(aa, "Two famous guesses.", word("two", 174.0), 960, 500, size=110, align="center", until=word("dalton's", 176.0) - 0.3)
@@ -289,11 +291,11 @@ cue("SFX-016", word("young's", 178.0) + 0.6, -26.0, file="public/sfx/kit/tactile
 
 # ================================================================ AB · THE REAL QUESTION (181.25-186.31): the geranium again, wide (callback of P)
 ab = A.photo_full(B(74, 75), "AB_question", *GER_C, "FTM", "P's flower again, wide (a different crop): the question over the thing itself",
-                  zoom=1.0, focus=(0.5, 0.5), travel=[14, 0], theme=ROSE, callback=True)
+                  zoom=1.0, focus=(0.5, 0.5), travel=[14, 0], theme=ROSE, callback={"of": "P_flower", "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"})
 say(ab, "What was different", word("what", 183.0), 120, 120, size=88, lines=["about his eyes?"])
 
 # ================================================================ AC · YOUR SCREEN (186.31-190.53): the sub-pixels again, closer (callback of E)
-ac = A.footage_plate(B(76, 77), "AC_screen", SUBPX[0], SUBPX[1], kind="image", size=SUBPX[2], crop=[1100, 1000, 1280, 720], push=0.03, callback=True)
+ac = A.footage_plate(B(76, 77), "AC_screen", SUBPX[0], SUBPX[1], kind="image", size=SUBPX[2], crop=[1100, 1000, 1280, 720], push=0.03, callback={"of": "E_screen", "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"})
 
 # ================================================================ V · THE WAIT (190.53-200.60): the four cards set down one by one; ends on act 2's first frame (objects on Forest)
 V_ENTRY = [word("catch"), word("answer", 192.0), word("fragments", 193.3), word("waiting")]
@@ -301,7 +303,8 @@ objs = []
 for i_c, (o_, at_) in enumerate(zip(V_CARDS, V_ENTRY)):
     ob = dict(o_, atSec=None, enter={"kind": "setDown", "from": "bottom", "sec": 0.8}, shape="flat", edge=10)
     objs.append((ob, at_))
-v = A.objects_on_black(B(78, 79, 80, 81), "V_wait", [], hold=1.02, ground=FOREST_CARD([960, 400]), themeId=FOREST, groundInTheme=True,
+v = A.objects_on_black(B(78, 79, 80, 81), "V_wait", [], hold=1.02, ground=FOREST_CARD([960, 400]), themeId=FOREST, groundInTheme=True, join="ep02-act02:A_shelf",
+                       callback={"of": "F1_dalton, I_retina", "why": "the act's recap: the evidence set down together on the shelf, the exact frame act 2 opens on"},
                        shotType="OBJ", shotTypeWhy="the four things the act has shown, set down as objects on the dark card (Phil Edwards, 90s, 8:34; Howtown, Horses' toes, 11:42)")
 v_s = v["start"]
 first = dict(objs[0][0], at=[960, 520], w=760, rot=0, atSec=round(objs[0][1] - v_s, 2), move={"at": V_CARDS[0]["at"], "w": V_CARDS[0]["w"], "rot": V_CARDS[0]["rot"], "sec": 1.0, "atSec": round(objs[1][1] - v_s - 0.9, 2)})

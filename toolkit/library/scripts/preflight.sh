@@ -18,6 +18,7 @@ echo "== what sits on top of the picture, against the channels (CHANNEL_GRAMMAR 
 ov=$(python3 scripts/overlay-check.py "$ACT" $( [ -d "$QA/look_sheet_frames" ] && echo --frames "$QA/look_sheet_frames" )); orc=$?
 echo "$ov" | grep -E "^act:|^ACT|^FAIL|pixel helper|^overlay check"; [ $orc = 0 ] || fail=1
 echo "== repeats"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -E "WARN|Repeat check"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -qE ": 0 WARN$" || { echo "repeat check not clean"; fail=1; }  # ': 0 WARN$' (alignment audit 3 Dec: '0 WARN' also matched '10 WARN')
+echo "== repeats across the episode (Sam, 4 Dec 2026: repeat an asset only for a purpose only it can serve; stock never repeats)"; erc=$(python3 scripts/episode-repeat-check.py "$ACT"); [ $? = 0 ] || fail=1; echo "$erc" | grep -vE "^  INFO"
 echo "== grounds (look-sheet tiles)"; rm -rf /tmp/pf_tiles; mkdir -p /tmp/pf_tiles
 python3 - "$QA/look_sheet.jpg" <<'PY'
 import sys

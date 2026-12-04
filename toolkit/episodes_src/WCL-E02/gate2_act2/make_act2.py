@@ -392,7 +392,7 @@ A_TO = {"at": [620, 540], "w": 600, "rot": -1.5, "sec": 1.2}
 a = shot(B(1, 2, 3), "A_shelf", "A", "ObjectEntrance", lambda r: {"startSec": -1, "hold": 1.02, "objects": [
     dict(o, atSec=-6 + i * 0.1, enter={"kind": "setDown", "from": "bottom", "sec": 0.8}, shape="flat", edge=10,
          **({"exit": {"atSec": r(A_OFF + A_EXIT[o["srcId"]][1]), "to": A_EXIT[o["srcId"]][0], "sec": 0.9}} if o["srcId"] in A_EXIT else {"move": {**A_TO, "atSec": r(A_MOVE)}})) for i, o in enumerate(V_CARDS)]},
-    "cut", uses=["VIS-058", "MOT-015", "SRC-004", "SRC-076", "SRC-067", "SRC-082"], themeId=FOREST, groundInTheme=True,
+    "cut", uses=["VIS-058", "MOT-015", "SRC-004", "SRC-076", "SRC-067", "SRC-082"], themeId=FOREST, groundInTheme=True, join="ep02-act01:V_wait",  # metadata only (4 Dec 2026, TOOLBOX 7): the frame shared across the act join
     ground={**FOREST_CARD([960, 400]), "dusk": {"atSec": round(A_OFF + 0.1, 2), "sec": 1.0, "color": "rgba(2,8,5,0.93)", "light": {"at": [620, 540], "size": 900, "strength": 0.3}}})
 credit(a, "TODAY · NOT THE 1995 LAB", -1.0, 1525, 600, until=A_OFF + 0.06, align="center")  # the stock lab photo's honesty line, while it is on screen
 say(a, "What would it take", word("question", 2.8), 1010, 410, size=84, lines=["to read them?"], halo=True)  # gap fix 6: in on "question", so it is whole by the look-sheet still; 84 px, haloed
@@ -775,7 +775,8 @@ x_ = shot(B(66, 67, 68), "X_note", "X", "PageStage", lambda r: {
     "cols": [1040, 2000], "width": 1920, "frames": [{"atSec": 0, "y": 2450}, {"atSec": r(word("here's", 170.5)) - 0.2, "y": 2575}],
     "spot": {"box": [1245, 2546, 670, 64], "atSec": r(word("here's", 170.5)) - 0.1, "dim": 0.62},
     "highlights": [{"box": [1255, 2552, 650, 52], "atSec": r(word("has", 167.0))}],
-    "source": "", "fade": "none", "markColor": HIGHLIGHTER}, "cut", uses=["VIS-072", "SRC-068"])
+    "source": "", "fade": "none", "markColor": HIGHLIGHTER}, "cut", uses=["VIS-072", "SRC-068"],
+    callback={"of": "ep02-act01:H_young", "why": "the story returns to Young's own note for a different line (never observed by anatomists); only his page says it"})  # metadata only (4 Dec 2026)
 cue("SFX-006", 165.6, -24.0)
 
 # ================================================================ Y1 · THREE KINDS (172.59-178.46): the Royal Institution, 1809, full frame; the idea in words

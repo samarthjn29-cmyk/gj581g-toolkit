@@ -410,6 +410,7 @@
    "transitionIn": "cut",
    "themeId": "LOK-037",
    "groundInTheme": true,
+   "join": "ep02-act01:V_wait",
    "ground": {
     "kind": "paper",
     "tone": "dark",
@@ -3754,6 +3755,10 @@
     ]
    ],
    "transitionIn": "cut",
+   "callback": {
+    "of": "ep02-act01:H_young",
+    "why": "the story returns to Young's own note for a different line (never observed by anatomists); only his page says it"
+   },
    "edge": 0.6
   },
   {

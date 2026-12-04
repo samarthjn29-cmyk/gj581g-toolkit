@@ -1886,7 +1886,10 @@
    ],
    "transitionIn": "cut",
    "shotType": "DOC",
-   "callback": true,
+   "callback": {
+    "of": "H_young",
+    "why": "the guess is struck on the very page that printed it: only Young's own line can be crossed out"
+   },
    "overlay": {
     "marks": [
      {
@@ -2781,7 +2784,10 @@
    "transitionIn": "cut",
    "shotType": "MEC",
    "shotTypeWhy": "G's diagram again, the one part changing (the blue drains): one diagram held, built per sentence (Howtown, Horses' toes, 6:20)",
-   "callback": true,
+   "callback": {
+    "of": "G_blue",
+    "why": "the same simulated eye returns so its blue can drain: only G's own drawing shows Dalton's guess failing"
+   },
    "overlay": {
     "labels": [
      {
@@ -3069,7 +3075,10 @@
    },
    "shotType": "OBJ",
    "shotTypeWhy": "the two things that ended the two guesses, big in windows on black (Howtown, Horses' toes, 11:42; Phil Edwards, 90s, 8:34)",
-   "callback": true,
+   "callback": {
+    "of": "U_glasses, A2_speck",
+    "why": "PENDING: stock pictures, to be replaced by fresh ones (TOOLBOX 7)"
+   },
    "overlay": {
     "labels": [
      {
@@ -3174,7 +3183,10 @@
    },
    "themeId": "LOK-036",
    "groundInTheme": true,
-   "callback": true,
+   "callback": {
+    "of": "P_flower",
+    "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"
+   },
    "overlay": {
     "labels": [
      {
@@ -3249,7 +3261,10 @@
    "themeId": "LOK-037",
    "groundInTheme": true,
    "clean": true,
-   "callback": true
+   "callback": {
+    "of": "E_screen",
+    "why": "PENDING: stock, to be replaced by a fresh clip (TOOLBOX 7)"
+   }
   },
   {
    "id": "V_wait",
@@ -3419,6 +3434,11 @@
    },
    "themeId": "LOK-037",
    "groundInTheme": true,
+   "join": "ep02-act02:A_shelf",
+   "callback": {
+    "of": "F1_dalton, I_retina",
+    "why": "the act's recap: the evidence set down together on the shelf, the exact frame act 2 opens on"
+   },
    "shotType": "OBJ",
    "shotTypeWhy": "the four things the act has shown, set down as objects on the dark card (Phil Edwards, 90s, 8:34; Howtown, Horses' toes, 11:42)",
    "overlay": {

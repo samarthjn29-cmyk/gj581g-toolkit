@@ -124,6 +124,8 @@ What this means: the channels' frames hold a wide light-to-dark range (spread ab
 9. **Colour as the vivid channels use it:** real darks and lights, a strong accent in at least a quarter of frames, at most 15% dull frames. *(colour-range-check)*
 10. **Every shot has a reference pair:** the closest channel frame from section 1 is named, and the shot passes only if it would sit in that channel's video. *(DESIGNER.md reference pair; preflight requires the column)*
 
+11. **A picture is used once.** Sam's reading of the six channels (4 Dec 2026): they do not repeat their footage; a clip, photo or page appears once in a video unless the story returns to that very thing. *Not yet measured on the frame sample: the next monthly refresh counts repeated clips per video (same clip, any crop) and writes the measured rate here.* We hold one use per episode, a callback only for the same document, person, object or place with its reason, and never for stock. *(episode-repeat-check.py, preflight)*
+
 ## 4. How a builder uses this
 - Plan: for each shot pick its type, then copy the ground / middle / front of that type from section 1, naming the example it follows. Use the shot's own real material (our sources), never the channel's.
 - When the act's grammar check WARNs, the plan says which channel the act imitates there (e.g. "object 26%: Howtown, 31%").

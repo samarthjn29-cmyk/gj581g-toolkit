@@ -14,7 +14,7 @@ Our frames are built the way Vox, Johnny Harris, PolyMatter, Search Party, Phil 
 2. **Stills / look sheet:** `scripts/preflight.sh` measures the act against the grammar (ground mix and attested grounds, shot-type mix, colour) and the Designer writes `six_channel_check.md` with the reference pair per shot; PASS only if our frame would sit in that channel's video.
 3. **The render:** the same reference pairs on the moving cut, plus the channels' joins and motion (CHANNEL_GRAMMAR "Joins and motion": hard cuts by default, slow dissolves to change worlds, designed transitions only at act turns; held grounds that build every 2-5 s, camera travel up to ~2% of the frame width a second, marks that pop in 3-6 frames or draw over 2-9 s; marks leave before the cut, TOOLBOX hard rule 5). *(Rewritten (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md); was "one move per shot, entrances 0.6-0.9 s".)*
 
-## The ten grammar rules (full text and numbers in CHANNEL_GRAMMAR section 3)
+## The eleven grammar rules (full text and numbers in CHANNEL_GRAMMAR section 3)
 1. A document sits as the channels place it: the page fills the frame or lies on a real sheet or desk, crisp, one phrase marked.
 2. A place is its own footage or photo, full frame.
 3. Data is built on footage, cream paper, or a saturated field with a grid, one value per beat.
@@ -25,5 +25,6 @@ Our frames are built the way Vox, Johnny Harris, PolyMatter, Search Party, Phil 
 8. The act's shot types sit inside the channels' bands; at least 5 types.
 9. Colour as the vivid channels use it: real darks and lights, a strong accent in at least a quarter of frames, at most 15% dull frames.
 10. Every shot has a reference pair (the closest channel frame) and passes only if it would sit in that channel's video.
+11. A picture is used once per episode: a repeat only when the story returns to that very document, person, object or place, declared with its reason; stock never repeats (Sam, 4 Dec 2026; TOOLBOX hard rule 7, episode-repeat-check.py).
 
 Text stays crisp, never textured; honest tags; no on-screen credits; real sources first (TOOLBOX hard rules).
