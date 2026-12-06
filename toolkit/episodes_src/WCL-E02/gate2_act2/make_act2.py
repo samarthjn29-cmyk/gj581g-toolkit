@@ -25,13 +25,36 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 G1 = os.path.join(HERE, "..", "gate1_act2")
 LIB = os.path.join(HERE, "..", "..", "..", "library")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(LIB, "src", "episodes", "ep02-act02.json")
-ROWS = {r[0]: r for r in json.load(open(os.path.join(G1, "act2_rows.json")))}
-CUTS = {c[0]: c[4] for c in json.load(open(os.path.join(G1, "act2_cuts.json")))}
+# Sam re-recorded act 2 on 6 Dec 2026 (02_shelf_v2.mp3, NAR-011, trimmed 7.88-197.85 s of the take, used as recorded):
+# beats re-cut on the new words (gate1_act2/cut_beats.py); this shot list keeps its old beat numbers and time hints,
+# mapped through T (old trimmed take -> new, matched word by word; kit/retime.py).
+sys.path.insert(0, os.path.join(HERE, "..", "..", "kit"))
+from retime import build
+CUTS_L = json.load(open(os.path.join(G1, "act2_cuts.json")))
+ROWS = {c[0]: [c[0], "2", c[1], c[2]] for c in CUTS_L}
+CUTS = {c[0]: c[4] for c in CUTS_L}
 BEAT = {k: (float(r[2]), float(r[3])) for k, r in ROWS.items()}
-ACT_END = BEAT["E02-A2-77"][1]
-assert len(ROWS) == 77 and abs(ACT_END - 197.95) < 0.01
-VOICE_SEC = 197.98  # ffprobe of public/episodes/wcl-e02/02_shelf.mp3 (197.982 s)
-WORDS = [(t.strip(".,;?!\"'“”…").lower(), x, y) for t, x, y in json.load(open(os.path.join(G1, "act2_words_trimmed.json")))]
+ACT_END = max(v[1] for v in BEAT.values())
+VOICE_SEC = 190.01  # ffprobe of public/episodes/wcl-e02/02_shelf_v2.mp3
+W_NEW = json.load(open(os.path.join(G1, "act2_words_trimmed.json")))
+T = build(json.load(open(os.path.join(G1, "act2_words_trimmed_v1.json"))), W_NEW)
+OLD_BEAT = {r[0]: (float(r[2]), float(r[3])) for r in json.load(open(os.path.join(G1, "act2_rows_v1.json")))}
+_BOUNDS = sorted({v[0] for v in BEAT.values()} | {v[1] for v in BEAT.values()})
+WORDS = [(t.strip(".,;?!\"'“”…").lower(), x, y) for t, x, y in W_NEW]
+
+
+def _b_remap(*n):
+    s0, e0 = OLD_BEAT[f"E02-A2-{n[0]:02d}"][0], OLD_BEAT[f"E02-A2-{n[-1]:02d}"][1]
+    snap = lambda t: min(_BOUNDS, key=lambda b: abs(b - t))
+    s1, e1 = snap(T(s0)), snap(T(e0))
+    ids = sorted((k for k, (a, b) in BEAT.items() if s1 - 1e-6 <= a < e1 - 1e-6), key=lambda k: BEAT[k][0])
+    assert ids, f"old beats {n} map to no new beat"
+    return ids
+
+
+def BT(n, k):
+    """an old beat's start (k=0) or end (k=1), on the new take, snapped to the nearest new beat boundary"""
+    return min(_BOUNDS, key=lambda b: abs(b - T(OLD_BEAT[f"E02-A2-{n:02d}"][k])))
 
 
 def word(w, after=0.0, end=False):
@@ -43,7 +66,7 @@ def word(w, after=0.0, end=False):
 
 TRN = {"match": "TRN-015", "flood": "TRN-021", "morph": "TRN-009", "lens": "TRN-017", "draft": "TRN-002", "band": "TRN-011",
        "block": "TRN-012", "slide": "TRN-007", "tear": "TRN-026", "cut": "TRN-001", "rgb": "TRN-027", "leak": "TRN-024", "push": "TRN-006"}
-B = lambda *n: [f"E02-A2-{k:02d}" for k in n]
+B = _b_remap
 SRC = "public/assets/sources/"
 TEX = "public/assets/textures/texturelabs/"
 ROSE, FOREST = "LOK-036", "LOK-037"
@@ -355,7 +378,8 @@ def fit_sheet(b, pts, size):
     (sx, bx), (sy, by) = out
     return [round(bx, 1), round(by, 1), round(sx * size[0], 1), round(sy * size[1], 1)]
 # Britain and Ireland: slate sea, warm clay land (Rose Clay's own clay, quieter), cream coast; saturation kept for the story
-RELIEF = {"blur": 26, "grain": 0.5, "freq": 0.0038, "octaves": 5, "height": 24, "soften": 2.4, "azimuth": 225, "elevation": 50, "seed": 11, "shelfWidth": 30}  # gap fix 1: shading of the land shape (no elevation data, no imagery)
+RELIEF = {"blur": 26, "grain": 0.0, "freq": 0.0038, "octaves": 2, "height": 6,  # Sam 4 Dec ("Flatten map texture"), applied to act 2 on its 6 Dec re-render
+           "soften": 2.4, "azimuth": 225, "elevation": 50, "seed": 11, "shelfWidth": 30}  # gap fix 1: shading of the land shape (no elevation data, no imagery)
 GB = {"bbox": [-16, 47, 10, 62], "k": 6000, "land": "#B98B73", "sea": "#1E3A44", "coast": "#F1E2D0", "coastWidth": 1.2, "lake": "#1E3A44", "relief": {**RELIEF, "shelf": "#3F6E78"}}
 GB_SIZE = base_size(GB)
 # Sweden at night (M, N): deep navy sea, dark rust land (the night of the crash, toned down from the full rust)
@@ -395,7 +419,7 @@ a = shot(B(1, 2, 3), "A_shelf", "A", "ObjectEntrance", lambda r: {"startSec": -1
     "cut", uses=["VIS-058", "MOT-015", "SRC-004", "SRC-076", "SRC-067", "SRC-082"], themeId=FOREST, groundInTheme=True, join="ep02-act01:V_wait",  # metadata only (4 Dec 2026, TOOLBOX 7): the frame shared across the act join
     ground={**FOREST_CARD([960, 400]), "dusk": {"atSec": round(A_OFF + 0.1, 2), "sec": 1.0, "color": "rgba(2,8,5,0.93)", "light": {"at": [620, 540], "size": 900, "strength": 0.3}}})
 credit(a, "TODAY · NOT THE 1995 LAB", -1.0, 1492, 825, until=A_OFF + 0.06, align="center")  # the stock lab photo's honesty line, while it is on screen
-say(a, "What would it take", word("question", 2.8), 1010, 410, size=84, lines=["to read them?"], halo=True)  # gap fix 6: in on "question", so it is whole by the look-sheet still; 84 px, haloed
+say(a, "What would it take", word("question", T(2.8)), 1010, 410, size=84, lines=["to read them?"], halo=True)  # gap fix 6: in on "question", so it is whole by the look-sheet still; 84 px, haloed
 cue("SFX-016", A_OFF + 0.1, -28.0, file="public/sfx/kit/tactile/paper_move.wav")
 
 # ================================================================ B · THE KEEPERS (6.62-12.31): Manchester on the clean map (map)
@@ -407,14 +431,14 @@ b = shot(B(4, 5), "B_keepers", "B", "TravellingMap", lambda r: tmap(
     pins=[{"at": B_MAN, "atSec": 0.1, "accent": True, "drop": True}]),
     "cut", uses=["MAP-012", "SRC-110"])
 # gap fix 1: one bold label per beat, beside the pin (the pin sits at screen ~[920, 530] once the camera lands)
-mapsay(b, "Dalton Hall,", word("manchester", 7.5) - 0.1, 1000, 420, size=72, until=word("then", 9.0) - 0.6, lines=["a student hall"])  # Sam 6 Dec (clash): fully gone before the next name lands
-mapsay(b, "Manchester Literary", word("then", 9.0), 1000, 420, size=72, lines=["& Philosophical Society"])
+mapsay(b, "Dalton Hall,", word("manchester", T(7.5)) - 0.1, 1000, 420, size=72, until=word("then", T(9.0)) - 0.6, lines=["a student hall"])  # Sam 6 Dec (clash): fully gone before the next name lands
+mapsay(b, "Manchester Literary", word("then", T(9.0)), 1000, 420, size=72, lines=["& Philosophical Society"])
 cue("SFX-026", b["start"] + 0.2, -26.0)
-cue("SFX-026", word("then", 9.0), -26.0)
+cue("SFX-026", word("then", T(9.0)), -26.0)
 
 # ================================================================ C · AIR RAIDS (12.31-17.73): drawn, tagged ILLUSTRATION (no licensed raid photo)
 c = shot(B(6, 7), "C_raids", "C", "LinocutPlate", {"scene": "searchlights", "seed": 7, "startSec": -1, "night": True}, "cut", uses=["VIS-068"], shotType="TXT")
-say(c, "wartime air raids", word("wartime", 13.0), 120, 230, size=96)  # the words are the front, plain over the drawn plate (Howtown, Brain rot, 0:30)
+say(c, "wartime air raids", word("wartime", T(13.0)), 120, 230, size=96)  # the words are the front, plain over the drawn plate (Howtown, Brain rot, 0:30)
 credit(c, "ILLUSTRATION")
 
 # ================================================================ D · THE RECORD (17.73-21.13): the Science and Industry Museum, Manchester, today (place, full frame)
@@ -430,8 +454,8 @@ d = shot(B(8), "D_record", "D", "KeywordPanel", {"panel": {"chips": []}}, "cut",
          groundClass="FTG", groundClassWhy="the shot's own present-day photo of the place, full frame (not a period photo)",
          ground={"kind": "photo", **SIM, "zoom": 1.15, "focus": [0.5, 0.45], "push": 0.02, "travel": [0, 30]})
 # one thing on top (act median at most 1): the TODAY line is folded into the label's second line
-say(d, "Science and Industry Museum", word("science", 18.0) - 0.1, 120, 800, size=64, lines=["Manchester, today"], halo=True)
-cue("SFX-026", word("science", 18.0), -26.0)
+say(d, "Science and Industry Museum", word("science", T(18.0)) - 0.1, 120, 800, size=64, lines=["Manchester, today"], halo=True)
+cue("SFX-026", word("science", T(18.0)), -26.0)
 
 # ================================================================ E · OUT IN THE WORLD (21.13-25.56): Copley's 1861 Britain for the era, then the clean map; Manchester -> Edinburgh
 E_CAM1 = {"center": [round((B_MAN[0] + P(GB, "edinburgh")[0]) / 2 + 40, 1), round((B_MAN[1] + P(GB, "edinburgh")[1]) / 2 + 10, 1)], "zoom": 1.45}
@@ -443,7 +467,7 @@ e = shot(B(9, 10), "E_world", "E", "TravellingMap", lambda r: tmap(
     [{"atSec": -1, "center": E_CAM0, "zoom": E_CAM1["zoom"]}, {"atSec": r(word("world")) - 0.5, **E_CAM1, "sec": 1.8}],
     pins=[{"at": B_MAN, "atSec": -1, "accent": True}, {"at": E_EDI, "atSec": r(word("problem")) - 0.2, "accent": True, "drop": True},
           flat([round(E_EDI[0] + 190 / 1.45, 1), round(E_EDI[1] - 40 / 1.45, 1)], "EDINBURGH", r(word("problem")) + 0.2, px=60)],
-    routes=[{"points": [B_MAN, E_EDI], "atSec": r(word("turning", 23.0)) - 0.2, "sec": 1.6}],
+    routes=[{"points": [B_MAN, E_EDI], "atSec": r(word("turning", T(23.0))) - 0.2, "sec": 1.6}],
     sheet={"srcId": "SRC-103", "file": COPLEY["file"], "at": COPLEY_AT, "atSec": -1, "untilSec": r(word("world")) - 0.7, "opacity": 1, "lift": 0}),
     "cut", uses=["MAP-012", "MAP-015", "SRC-110", "SRC-103"])
 credit(e, "COPLEY'S RAILWAY MAP · 1861", e["start"] - 0.5, until=word("world") - 0.7)
@@ -452,28 +476,30 @@ cue("SFX-026", word("problem"), -26.0)
 # ================================================================ F · WILSON'S TITLE (25.56-38.95): the page fills the frame; the place and year, then the subtitle lit
 FK = 1920 / 2510
 F_Y0, F_Y1 = 1350, 1950
-F_MOVE = word("look", 31.5) - 0.2
+F_MOVE = word("look", T(31.5)) - 0.2
 f = shot(B(11, 12, 13, 14, 15, 16), "F_wilson", "F", "PageStage", lambda r: {
     "srcId": "SRC-088", "file": WILSON_T["file"], "imgSize": [2510, 4348], "mode": "spotlight",
     "cols": [0, 2510], "width": 1920, "frames": [{"atSec": 0, "y": F_Y0}, {"atSec": r(F_MOVE), "y": F_Y1}],
-    "spot": {"box": [250, 1968, 1900, 182], "atSec": r(word("subtitle", 32.0)), "dim": 0.3}, "fade": "none", "markColor": HIGHLIGHTER,
-    "highlights": [{"box": [270, 1978, 1866, 72], "atSec": r(word("danger", 33.0))}, {"box": [420, 2072, 1545, 72], "atSec": r(word("railway", 36.0))}],
+    "spot": {"box": [250, 1968, 1900, 182], "atSec": r(word("subtitle", T(32.0))), "dim": 0.3}, "fade": "none", "markColor": HIGHLIGHTER,
+    "highlights": [{"box": [270, 1978, 1866, 72], "atSec": r(word("danger", T(33.0)))}, {"box": [420, 2072, 1545, 72], "atSec": r(word("railway", T(36.0)))}],
     "source": ""}, "cut", uses=["VIS-072", "SRC-088"])
-say(f, "Edinburgh, 1855", word("edinburgh", 25.5), 120, 520, size=72, ink=INKD, until=F_MOVE - 0.1)  # in the page's own blank space left of "WITH"
-cue("SFX-006", 25.9, -24.0)
+say(f, "Edinburgh, 1855", word("edinburgh", T(25.5)), 120, 520, size=72, ink="#B8321E",  # accent on the one-tone page (colour gate, 6 Dec)
+    until=F_MOVE - 0.1)  # in the page's own blank space left of "WITH"
+cue("SFX-006", T(25.9), -24.0)
 
 # ================================================================ G · TALKING IN COLOUR (38.95-43.30): trains, then ships, today (footage pass, Sam's clips)
 # final Gate 2 pass: "Trains and" on the night level crossing's two red lamps flashing in turn (SRC-115: a railway
 # talking in light), then a cut inside the shot (R's ground + cutIn pattern) to the cruise ship at night on "ships"
 # (SRC-117), held 2 s, no push (its funnel logo is never pushed in on; a held 23.976 fps clip, not cut against 30 fps).
 # SRC-111 moves to R's red light (one red lamp idea per stretch, never two running)
-G_SHIPS = BEAT["E02-A2-18"][0]
+G_SHIPS = BT(18, 0)
 g = shot(B(17, 18), "G_lamps", "G", "FootagePlate",
          lambda r: {"srcId": "SRC-117", "file": SRC + "cruise_night_pixabay224161.mp4", "kind": "video", "size": [1920, 1080], "clipStartSec": 4.0,
                     "push": 0, "warmth": [0, 0], "startSec": r(G_SHIPS), "cutIn": True},
          "cut", uses=["VIS-016", "SRC-117", "SRC-115"], themeId=FOREST, groundInTheme=True, clean=True,
          ground={"kind": "footage", "srcId": "SRC-115", "file": SRC + "crossing_night_pixabay132507.mp4", "size": [1920, 1080], "clipStartSec": 1.0, "push": 0.02})
-credit(g, "TODAY")
+credit(g, "TODAY", None, until=word("trains", T(38.0)) - 0.6)  # leaves as the line lands (one thing on top)
+say(g, "trains and ships, talking in colour", word("trains", T(38.0)), 120, 150, size=72)  # frame fill (6 Dec): the line itself over the night lamps
 
 # ================================================================ H1 · THE WARNING (43.30-46.43): a signal today, small in its landscape, punched in (SRC-116)
 # final Gate 2 pass: "Wilson's warning was that not everyone heard the same thing": a railway signal as such (its lamps
@@ -487,16 +513,16 @@ credit(hw, "TODAY")
 
 # ================================================================ H · THE LETTER IN THE BOOK (46.43-50.67): Wilson's pages on the 1855 cream sheet; Maxwell's name lit
 CREAM_SHEET = {"kind": "paper", "tone": "dark", "stock": "cream", "tex": PAPER_TEX_L, "light": {"at": [960, 500], "size": 1250, "strength": 0.3}, "grain": 0.05, "falloff": "rgba(60,38,20,0.7)"}
-H_LET = 48.05 - 0.15
+H_LET = T(48.05) - 0.15
 P153_CROP = [400, 650, 1680, 2160]
 h = shot(B(20, 21), "H_letter", "H", "PageSpread", lambda r: {"startSec": -1, "pages": [
     {"srcId": "SRC-088", "file": WILSON_T["file"], "imgSize": WILSON_T["size"], "crop": [0, 300, 2510, 3700]},
     {"srcId": "SRC-089", "file": WILSON_L["file"], "imgSize": WILSON_L["size"], "crop": P153_CROP},
     {"srcId": "SRC-089", "file": SRC + "wilson1855_p159_maxwell_signed.jpg", "imgSize": [2478, 4333], "crop": [0, 300, 2478, 3700]}],
     "spreadSec": -1, "focus": {"index": 1, "atSec": r(H_LET), "scale": 1.4},
-    "highlights": [{"page": 1, "box": [470, 1340, 1340, 75], "atSec": r(word("james", 48.5))}], "source": ""},
+    "highlights": [{"page": 1, "box": [470, 1340, 1340, 75], "atSec": r(word("james", T(48.5)))}], "source": ""},
     "cut", uses=["VIS-045", "SRC-088", "SRC-089"], shotType="DOC", ground=CREAM_SHEET, colors={"ink": DARK_INK})
-cue("SFX-028", word("book", 47.2) - 0.1, -24.0, file="public/sfx/kit/pixabay/paper_sheet_v1.wav")
+cue("SFX-028", word("book", T(47.2)) - 0.1, -24.0, file="public/sfx/kit/pixabay/paper_sheet_v1.wav")
 
 # ================================================================ I · THE TOP (50.67-58.51): the physical disc demo, near grey, then the mix held big
 # Sam, 3 Dec 2026: "Physical disc demo", "Near grey": the top lies lit on its 1855 sheet at an angle, a soft shadow and its
@@ -507,14 +533,14 @@ cue("SFX-028", word("book", 47.2) - 0.1, -24.0, file="public/sfx/kit/pixabay/pap
 TOP_SECT = [{"color": "#E0442E", "share": 0.23, "from": 0.42}, {"color": "#1F9C6A", "share": 0.48, "from": 0.22}, {"color": "#2B3FA6", "share": 0.29, "from": 0.36}]
 I_DISC, I_R = (1230, 500), 300
 I_PLATE = {**PLATE6, "crop": [843, 1063, 1430, 697], "at": [430, 330], "w": 540, "rot": -1.5}
-I_PUSH = word("spin", 54.3) + 0.95  # the camera pushes in once the disc has mixed (0.8 s spin-up)
+I_PUSH = word("spin", T(54.3)) + 0.95  # the camera pushes in once the disc has mixed (0.8 s spin-up)
 i_ = shot(B(22, 23, 24), "I_top", "I", "SwatchRows", lambda r: {"columns": [], "rows": [], "startSec": -1, "disc": {
-    "at": list(I_DISC), "r": I_R, "sectors": TOP_SECT, "inSec": r(word("discs", 53.0)) - 1.6, "adjustSec": r(word("on", 53.8)),
-    "spin": {"atSec": r(word("spin", 54.3)) - 0.05, "upSec": 0.8, "rps": 60}, "tilt": 38, "sheen": True,
+    "at": list(I_DISC), "r": I_R, "sectors": TOP_SECT, "inSec": r(word("discs", T(53.0))) - 1.6, "adjustSec": r(word("on", T(53.8))),
+    "spin": {"atSec": r(word("spin", T(54.3))) - 0.05, "upSec": 0.8, "rps": 60}, "tilt": 38, "sheen": True,
     "push": {"atSec": r(I_PUSH), "scale": 1.55, "sec": 1.4},
-    "loose": [{"at": [200 + 250 * k_, 770], "r": 125, "color": sc_["color"], "atSec": r(word("discs", 53.0)) - 1.6 + 0.1 * k_} for k_, sc_ in enumerate(TOP_SECT)]}},
+    "loose": [{"at": [200 + 250 * k_, 770], "r": 125, "color": sc_["color"], "atSec": r(word("discs", T(53.0))) - 1.6 + 0.1 * k_} for k_, sc_ in enumerate(TOP_SECT)]}},
     "cut", uses=["VIS-017", "SRC-106"], shotType="MEC", colors={"ink": DARK_INK},
-    ground={**CREAM_SHEET, "sheets": [{**I_PLATE, "inSec": round(word("paper", 52.8) - 50.67, 2)}]})
+    ground={**CREAM_SHEET, "sheets": [{**I_PLATE, "inSec": round(word("paper", T(52.8)) - T(50.67), 2)}]})
 credit(i_, "SIMULATION · DISCS AFTER MAXWELL'S PLATE VI, 1855", None, 120, 960, align="left", ink=INKD)
 # gap fix 5 (Sam 3 Dec 2026): the surprise made visible: as the mix lands, the three colours and "= grey" side by side under
 # the spinning disc (red + green + blue = the grey on the disc). Drawn shapes, part of the demonstration (the same SIMULATION)
@@ -522,7 +548,7 @@ EQ_Y, EQ_R = 578, 42  # in the clear band between the plate and the loose discs,
 circ = lambda cx, cy, r_: f"M {cx - r_} {cy} A {r_} {r_} 0 1 0 {cx + r_} {cy} A {r_} {r_} 0 1 0 {cx - r_} {cy} Z"
 plus = lambda cx, cy, a_=20, t_=6: f"M {cx - a_} {cy - t_ / 2} h {2 * a_} v {t_} h {-2 * a_} Z M {cx - t_ / 2} {cy - a_} h {t_} v {2 * a_} h {-t_} Z"
 equals = lambda cx, cy, a_=22, t_=6: f"M {cx - a_} {cy - 12} h {2 * a_} v {t_} h {-2 * a_} Z M {cx - a_} {cy + 6} h {2 * a_} v {t_} h {-2 * a_} Z"
-EQ_T0 = word("spin", 54.3) + 0.1  # the three colours as it spins up; "= grey" as the disc lands on grey (0.8 s spin-up)
+EQ_T0 = word("spin", T(54.3)) + 0.1  # the three colours as it spins up; "= grey" as the disc lands on grey (0.8 s spin-up)
 s_i = i_["start"]
 eq = []
 for k_, sc_ in enumerate(TOP_SECT):
@@ -530,24 +556,24 @@ for k_, sc_ in enumerate(TOP_SECT):
     eq.append({"d": circ(cx_, EQ_Y, EQ_R), "atSec": round(EQ_T0 + 0.18 * k_ - s_i, 2), "sec": 0.3, "fill": sc_["color"], "stroke": "#FFF8EC", "width": 4})
     if k_ < 2:
         eq.append({"d": plus(cx_ + 75, EQ_Y), "atSec": round(EQ_T0 + 0.18 * k_ + 0.1 - s_i, 2), "sec": 0.2, "fill": INKD})
-eq.append({"d": equals(492, EQ_Y), "atSec": round(word("spin", 54.3) + 0.65 - s_i, 2), "sec": 0.2, "fill": INKD})
-eq.append({"d": circ(590, EQ_Y, EQ_R), "atSec": round(word("spin", 54.3) + 0.72 - s_i, 2), "sec": 0.3, "fill": "#787878", "stroke": "#FFF8EC", "width": 4})  # rgb 120: the disc's own mixed grey
+eq.append({"d": equals(492, EQ_Y), "atSec": round(word("spin", T(54.3)) + 0.65 - s_i, 2), "sec": 0.2, "fill": INKD})
+eq.append({"d": circ(590, EQ_Y, EQ_R), "atSec": round(word("spin", T(54.3)) + 0.72 - s_i, 2), "sec": 0.3, "fill": "#787878", "stroke": "#FFF8EC", "width": 4})  # rgb 120: the disc's own mixed grey
 ov(i_)["shapes"] = eq
 # (no word label: the act's median of things on top stays at 1; the equation is the drawn demonstration itself, and the
 # grey circle is the disc's own grey, rgb 120)
-cue("SFX-028", word("paper", 52.8) + 0.1, -26.0, file="public/sfx/kit/pixabay/paper_handle_v1.wav")
+cue("SFX-028", word("paper", T(52.8)) + 0.1, -26.0, file="public/sfx/kit/pixabay/paper_handle_v1.wav")
 
 # ================================================================ J · THE LIMIT (58.51-62.95): a model eye, big under light on the sheet; one line
 j = shot(B(25, 26), "J_limit", "J", "ObjectEntrance", lambda r: {"startSec": -1, "objects": [
     dict(EYE_MODEL, at=[960, 470], w=1200, rot=-1, atSec=-1, enter={"kind": "setDown", "from": "bottom", "sec": 0.8}, shape="flat", edge=0)]},
     "cut", uses=["VIS-058", "MOT-015", "SRC-047"], ground=BOLD_PAPER("prussian", [960, 470]))  # the object big on a bold blue paper (Howtown, Brain rot, 0:14: an object on a plain field)
-say(j, "It can't open up an eye.", word("open", 61.0) - 0.4, 960, 900, size=60, align="center")
+say(j, "It can't open up an eye.", word("open", T(61.0)) - 0.4, 960, 900, size=60, align="center")
 
 # ================================================================ K · MAXWELL TO TAIT (62.95-68.86): Aberdeen and Belfast on the clean map, the two portraits (Sam's taste call)
 K_ABD, K_BEL = P(GB, "aberdeen"), P(GB, "belfast")
 K_CAM = {"center": [round((K_ABD[0] + K_BEL[0]) / 2 - 55, 1), round((K_ABD[1] + K_BEL[1]) / 2 - 63, 1)], "zoom": 0.88}  # wider than E (1.45/0.88 = 1.65) and north-west of it
-K_WROTE = word("wrote", 63.5)
-K_TAIT = word("tate", 66.0) - 0.3
+K_WROTE = word("wrote", T(63.5))
+K_TAIT = word("tate", T(66.0)) - 0.3
 k = shot(B(27, 28), "K_tait", "K", "TravellingMap", lambda r: tmap([{"atSec": -1, **K_CAM}],
     routes=[{"points": [K_ABD, K_BEL], "atSec": r(K_WROTE) + 0.4, "sec": 1.4, "dashed": True}]),
     "cut", uses=["MAP-012", "SRC-110", "SRC-090", "SRC-092", "VIS-060"])
@@ -555,17 +581,17 @@ K_A, K_B = tm_xy(K_CAM, K_ABD, 0.5), tm_xy(K_CAM, K_BEL, 0.5)
 say(k, "1859", k["start"] + 0.1, 140, 120, size=110, until=K_WROTE + 0.4)
 ov(k)["stickers"] = [{**MAXWELL, "crop": [480, 680, 520, 520], "at": K_A, "w": 210, "atSec": round(K_WROTE - k["start"], 2), "badge": True, "edge": 0},
                      {**TAIT, "crop": [740, 400, 380, 380], "at": K_B, "w": 210, "atSec": round(K_TAIT - k["start"], 2), "badge": True, "edge": 0}]
-mapsay(k, "Maxwell, Aberdeen", K_WROTE, K_A[0] + 130, K_A[1] - 38, size=60, until=K_TAIT)
+mapsay(k, "Maxwell, Aberdeen", K_WROTE, K_A[0] + 130, K_A[1] - 38, size=60, until=K_TAIT, ink="#F2B33D")  # accent (colour gate, 6 Dec)
 mapsay(k, "P. G. Tait, Belfast", K_TAIT, K_B[0] - 130, K_B[1] - 38, size=60, align="right")
 cue("SFX-026", K_WROTE, -26.0)
 cue("SFX-026", K_TAIT + 0.1, -25.0)
 
 # ================================================================ L · THE LETTER'S WORDS (68.86-79.10): the quote large and clean on near-black, one phrase marked
 l = shot(B(29, 30, 31, 32), "L_quote", "L", "KeywordPanel", {"panel": {"chips": []}}, "cut", uses=["TXT-024"], ground=INK_PANEL([820, 420]))
-Q1 = spoken("“I have got a good specimen", 69.0)
+Q1 = spoken("“I have got a good specimen", T(69.0))
 Q2 = spoken("of colour blindness in my class.", Q1[-1][1])
 Q3 = spoken("I experimented on him yesterday.", Q2[-1][1])
-Q4 = spoken("He is absent today", 74.6)
+Q4 = spoken("He is absent today", T(74.6))
 Q5 = spoken("I hope not in fear of the top.”", Q4[-1][1])
 # the letter up whole (Vox shows the full quote and reads it), "good specimen of colour blindness" lit as it is said
 L_UP = l["start"] + 0.3
@@ -576,72 +602,72 @@ for ln_, ws_ in zip(lq["lines"][:2], (Q1, Q2)):
     for w_, (_, t_) in zip(ln_["words"], ws_):
         if w_.get("accent"):
             w_["markSec"] = round(t_ - l["start"], 2)
-cue("SFX-017", word("in", 77.4) + 0.05, -26.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
+cue("SFX-017", word("in", T(77.4)) + 0.05, -26.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
 
 # ================================================================ M · LAGERLUNDA (79.10-90.23): Johnston's 1870s Sweden for the era, the clean night map, the place, then the 1875 photo big
-M_IN = word("stopped", 79.5)
-SW_T0, SW_T1 = BEAT["E02-A2-33"][0], BEAT["E02-A2-40"][1]
+M_IN = word("stopped", T(79.5))
+SW_T0, SW_T1 = BT(33, 0), BT(40, 1)
 sw_frac = lambda t: (t - SW_T0) / (SW_T1 - SW_T0)
-SW_SPLIT = round(sw_frac(BEAT["E02-A2-37"][0]), 4)
+SW_SPLIT = round(sw_frac(BT(37, 0)), 4)
 SW_C = [round((P(SE, "uppsala")[0] + P(SE, "linkoping")[0]) / 2 - 40, 1), round((P(SE, "uppsala")[1] + P(SE, "linkoping")[1]) / 2 + 30, 1)]
 SW_Z = 1.7
 SW_G = {"kind": "map", **NE, "size": SE_SIZE, "base": SE, "center": SW_C, "zoom": SW_Z}
 def sw_xy(k_, t):
     z_ = SW_Z * (1 + 0.035 * sw_frac(t)); c_ = P(SE, k_)
     return [round(960 + (c_[0] - SW_C[0]) * z_), round(540 + (c_[1] - SW_C[1]) * z_)]
-M_PHOTO = word("two", 86.0) - 0.4
-M_SWEDEN = word("sweden", 82.0)
-M_REVEAL_OFF = round(M_SWEDEN - 0.5 - BEAT["E02-A2-33"][0], 2)
+M_PHOTO = word("two", T(86.0)) - 0.4
+M_SWEDEN = word("sweden", T(82.0))
+M_REVEAL_OFF = round(M_SWEDEN - 0.5 - BT(33, 0), 2)
 m = shot(B(33, 34, 35, 36), "M_wreck", "M", "CutoutRig", lambda r: {"finish": "paper", "lightFrom": "top-left", "round": 10,
     "objects": [dict(WRECK, at=[960, 470], w=1500, atSec=r(M_PHOTO), rest=0, **{"from": "bottom"})]},
     "block", transition={"color": "#16110E", "side": "left"}, uses=["VIS-034", "SRC-094", "SRC-110", "SRC-107"], shotType="MAP",
     ground={**SW_G, "span": [0, SW_SPLIT], "reveal": {"srcId": "SRC-107", "file": JOHNSTON["file"], "at": JOHNSTON_AT, "untilSec": M_REVEAL_OFF, "sec": 0.8},
-            "dimAtSec": round(M_PHOTO - 0.3 - BEAT["E02-A2-33"][0], 2)})
+            "dimAtSec": round(M_PHOTO - 0.3 - BT(33, 0), 2)})
 credit(m, "JOHNSTON'S MAP OF SWEDEN · 1870s", m["start"] + 0.3, until=M_SWEDEN - 0.5)
-M_LK = sw_xy("linkoping", 85.0)
-mapsay(m, "14–15 November 1875", M_SWEDEN, 140, 110, size=80, until=word("lagerlunda", 84.0) - 0.15)  # gap fix 6: in on "Sweden", 80 px haloed; leaves for the place label (one label per beat)
-mark(m, "ring", M_LK, word("lagerlunda", 84.0) - 0.1, r=40, color=SIGNAL, offSec=round(M_PHOTO - 0.2 - m["start"], 2))
-mapsay(m, "Lagerlunda, near Linköping", word("lagerlunda", 84.0), M_LK[0] + 70, M_LK[1] - 42, size=64, until=M_PHOTO - 0.2)
+M_LK = sw_xy("linkoping", T(85.0))
+mapsay(m, "14–15 November 1875", M_SWEDEN, 140, 110, size=80, until=word("lagerlunda", T(84.0)) - 0.15)  # gap fix 6: in on "Sweden", 80 px haloed; leaves for the place label (one label per beat)
+mark(m, "ring", M_LK, word("lagerlunda", T(84.0)) - 0.1, r=40, color=SIGNAL, offSec=round(M_PHOTO - 0.2 - m["start"], 2))
+mapsay(m, "Lagerlunda, near Linköping", word("lagerlunda", T(84.0)), M_LK[0] + 70, M_LK[1] - 42, size=64, until=M_PHOTO - 0.2)
 credit(m, "LAGERLUNDA · 1875", M_PHOTO + 0.8, 1710, 905, size=34)
-say(m, "Nine killed", word("nine", 88.0), 960, 880, size=72, align="center")
-cue("SFX-024", 79.02, -22.0, file="public/sfx/kit/whoosh/air_swish_v3.wav")  # the act's turn (block wipe): its one designed join keeps its sound
-cue("SFX-026", word("lagerlunda", 84.0), -26.0)
+say(m, "Nine killed", word("nine", T(88.0)), 960, 880, size=72, align="center")
+cue("SFX-024", T(79.02), -22.0, file="public/sfx/kit/whoosh/air_swish_v3.wav")  # the act's turn (block wipe): its one designed join keeps its sound
+cue("SFX-026", word("lagerlunda", T(84.0)), -26.0)
 cue("SFX-003", M_PHOTO + 0.3, -22.0)
 
 # ================================================================ N · HOLMGREN'S CLAIM (90.23-100.33): the claim on the same night map, held (map)
 # Holmgren's own photo as a badge at Uppsala; a dashed line (a claim, never tested) to the ring at Lagerlunda; the words in turn
 N_G = {**SW_G, "span": [SW_SPLIT, 1]}
-N_UP, N_LK = sw_xy("uppsala", 92.0), sw_xy("linkoping", 95.0)
+N_UP, N_LK = sw_xy("uppsala", T(92.0)), sw_xy("linkoping", T(95.0))
 n = shot(B(37, 38, 39, 40), "N_holmgren", "N", "SwatchRows", {"columns": [], "rows": [], "startSec": -1},
     "cut", uses=["VIS-017", "SRC-095", "SRC-110", "VIS-060"], shotType="MAP", ground=N_G)
 ov(n)["stickers"] = [{**HOLMGREN, "crop": [430, 320, 760, 760], "at": N_UP, "w": 200, "atSec": 0.05, "badge": True, "edge": 0}]
-mapsay(n, "Frithiof Holmgren, Uppsala", n["start"] + 0.2, N_UP[0] - 125, N_UP[1] - 40, size=60, until=word("blamed", 91.0) - 0.3, align="right")
+mapsay(n, "Frithiof Holmgren, Uppsala", n["start"] + 0.2, N_UP[0] - 125, N_UP[1] - 40, size=60, until=word("blamed", T(91.0)) - 0.3, align="right")
 dash = lambda p0, p1, nseg=9: " ".join(f"M {p0[0] + (p1[0] - p0[0]) * k / nseg:.0f} {p0[1] + (p1[1] - p0[1]) * k / nseg:.0f} L {p0[0] + (p1[0] - p0[0]) * (k + 0.55) / nseg:.0f} {p0[1] + (p1[1] - p0[1]) * (k + 0.55) / nseg:.0f}" for k in range(nseg))
-PEN(n, "path", [0, 0], word("blamed", 91.0) + 0.2, d=dash([N_UP[0] - 40, N_UP[1] + 90], [N_LK[0] + 30, N_LK[1] - 40]), width=6, color=SIGNAL)
-mark(n, "ring", N_LK, word("blamed", 91.0) + 1.0, r=40, color=SIGNAL)
-mapsay(n, "blamed: colour blindness", word("blamed", 91.0) + 0.1, N_LK[0] + 84, N_LK[1] - 44, size=64, until=word("driver", 93.0) - 0.8)  # each label is gone (0.75 s un-wipe) before the next lands
-mapsay(n, "the driver, or his oiler", word("driver", 93.0), N_LK[0] + 84, N_LK[1] - 44, size=64, until=word("both", 96.5) - 0.8)
-mapsay(n, "both had died", word("both", 96.5), N_LK[0] + 84, N_LK[1] - 44, size=64, until=word("neither", 97.5) - 0.1)
-mapsay(n, "Neither was ever tested.", word("neither", 97.5), 140, 860, size=76)
-cue("SFX-026", word("blamed", 91.0) + 0.2, -26.0)
-cue("SFX-026", word("neither", 97.5), -26.0)
+PEN(n, "path", [0, 0], word("blamed", T(91.0)) + 0.2, d=dash([N_UP[0] - 40, N_UP[1] + 90], [N_LK[0] + 30, N_LK[1] - 40]), width=6, color=SIGNAL)
+mark(n, "ring", N_LK, word("blamed", T(91.0)) + 1.0, r=40, color=SIGNAL)
+mapsay(n, "blamed: colour blindness", word("blamed", T(91.0)) + 0.1, N_LK[0] + 84, N_LK[1] - 44, size=64, until=word("driver", T(93.0)) - 0.8)  # each label is gone (0.75 s un-wipe) before the next lands
+mapsay(n, "the driver, or his oiler", word("driver", T(93.0)), N_LK[0] + 84, N_LK[1] - 44, size=64, until=word("both", T(96.5)) - 0.8)
+mapsay(n, "both had died", word("both", T(96.5)), N_LK[0] + 84, N_LK[1] - 44, size=64, until=word("neither", T(97.5)) - 0.1)
+mapsay(n, "Neither was ever tested.", word("neither", T(97.5)), 140, 860, size=76)
+cue("SFX-026", word("blamed", T(91.0)) + 0.2, -26.0)
+cue("SFX-026", word("neither", T(97.5)), -26.0)
 
 # ================================================================ O · THE WOOLS (100.33-105.74): his book, his wool plate, a wool table, big in windows on black
-O_BOOK = word("testing", 100.0) - 0.1
-O_PLATE = word("holmgren's", 102.5) - 0.7
-O_WOOL = word("coloured", 104.0) - 0.35
+O_BOOK = word("testing", T(100.0)) - 0.1
+O_PLATE = word("holmgren's", T(102.5)) - 0.7
+O_WOOL = word("coloured", T(104.0)) - 0.35
 o_ = shot(B(41, 42), "O_wools", "O", "ObjectEntrance", lambda r: {"startSec": -1, "objects": [
     dict(HOLM_T, at=[330, 540], w=500, rot=-1.5, atSec=r(O_BOOK), enter={"kind": "setDown", "from": "bottom", "sec": 0.8}, shape="flat", edge=0),
     dict(HOLM_P, at=[960, 530], w=590, rot=1.0, atSec=r(O_PLATE), enter={"kind": "slide", "from": "bottom", "sec": 0.8}, shape="flat", edge=0),
     dict(WOOLS, at=[1590, 520], w=520, rot=-1, atSec=r(O_WOOL), enter={"kind": "slide", "from": "right", "sec": 0.7}, shape="flat", edge=0)]},
     "cut", uses=["VIS-058", "MOT-015", "SRC-096", "SRC-097"], ground=INK_HELD)
 credit(o_, "A WOOL TEST TABLE · LONDON · 1884", O_WOOL + 0.75, 1590, 935, align="center")
-cue("SFX-016", 100.3, -24.0, file="public/sfx/kit/tactile/pages_move.wav")
+cue("SFX-016", T(100.3), -24.0, file="public/sfx/kit/tactile/pages_move.wav")
 cue("SFX-028", round(O_WOOL + 0.6, 2), -26.0, file="public/sfx/kit/pixabay/paper_handle_v1.wav")
 
 # ================================================================ P · A MUCH LATER LOOK (105.74-111.14): the 2012 words large on near-black, "alone" marked
 p_ = shot(B(43, 44), "P_2012", "P", "CutoutRig", {"finish": "paper", "objects": []}, "cut", uses=["VIS-034", "SRC-098"], shotType="TXT", ground=INK_HELD)
-P_ALONE = word("alone", 109.5)
+P_ALONE = word("alone", T(109.5))
 PQ = [(w_, p_["start"] + 0.3) for w_ in "“…cannot be attributed to color blindness alone.”".split()]  # the quote up whole, read as it is said; "alone" lit when said
 pq = pquote(p_, [(150, 220, PQ[:3]), (150, 370, [(w_, t_, w_ in ("color", "blindness")) for w_, t_ in PQ[3:6]]), (150, 520, [(PQ[6][0], PQ[6][1], True)])],
             "MOLLON & CAVONIUS · SURVEY OF OPHTHALMOLOGY · 2012", (150, 720), size=120, mark=SIGNAL)
@@ -660,31 +686,29 @@ q = shot(B(45, 46, 47), "Q_stakes", "Q", "KineticLine", {"lines": [], "align": "
          themeId=FOREST, groundInTheme=True, clean=True, shotType="FTM",
          ground={"kind": "footage", "srcId": "SRC-112", "file": SRC + "train_cabin_front_pexels36777744.mp4", "size": [1920, 1080], "clipStartSec": 14.0,
                  "shade": {"side": "bottom", "amount": 0.6, "reach": 58}, "push": 0.02})
-Q_PEOPLE = word("people", 115.0)
-Q2_AT = word("anymore", 114.0, end=True) - 0.1
-q1 = pquote(q, [(140, 700, [("Colour blindness", 111.6)]), (140, 860, [("wasn't", 111.6), ("a", 111.6, True), ("curiosity", 111.6, True), ("anymore.", 111.6, True)])], size=120, until=Q2_AT - 0.55)
+Q_PEOPLE = word("people", T(115.0))
+Q2_AT = word("anymore", T(114.0), end=True) - 0.1
+q1 = pquote(q, [(140, 700, [("Colour blindness", T(111.6))]), (140, 860, [("wasn't", T(111.6)), ("a", T(111.6), True), ("curiosity", T(111.6), True), ("anymore.", T(111.6), True)])], size=120, until=Q2_AT - 0.55)
 for ln_ in q1["lines"][1:]:
     for w_ in ln_["words"]:
         if w_.get("accent"):
-            w_["markSec"] = round(word("curiosity", 113.0) - 0.3 - q["start"], 2)
+            w_["markSec"] = round(word("curiosity", T(113.0)) - 0.3 - q["start"], 2)
 q2 = pquote(q, [(140, 700, [("People believed", Q2_AT)]), (140, 860, [("it", Q2_AT, True), ("could", Q2_AT, True), ("cost", Q2_AT, True), ("lives.", Q2_AT, True)])], size=120, mark=SIGNAL)
 q2["markInk"] = "#FFF6EA"
 for ln_ in q2["lines"][1:]:
     for w_ in ln_["words"]:
         w_["markSec"] = round(Q2_AT - q["start"], 2)
 credit(q, "TODAY", None, 1800, 84)
-cue("SFX-026", word("cost", 116.0), -25.0)
+cue("SFX-026", word("cost", T(116.0)), -25.0)
 
 # ================================================================ R · A RED LIGHT (117.86-126.83): a red signal today, then a signal by the line on "every train driver" (Forest, clean)
 # final Gate 2 pass: the KL red signal (SRC-111, from G) for "a red light", pushed toward the lamp; on "every train driver
 # reading those signal lamps" a cut inside the shot to the signal at sunset (SRC-116, amber only: a signal as such),
 # tighter than H1's framing (the cab's view moved to Q)
-R_EVERY = word("every", 123.0) - 0.05
-r_ = shot(B(48, 49, 50), "R_red", "R", "FootagePlate",
-          lambda r: {"srcId": "SRC-116", "file": SRC + "signal_sunset_pixabay365063.mp4", "kind": "video", "size": [1920, 1080], "clipStartSec": 20.0,
-                     "push": 0.02, "warmth": [0, 0], "zoom": 1.9, "focusX": 0.66, "focus": 0.42, "startSec": r(R_EVERY), "cutIn": True},
-          "cut", uses=["VIS-016", "SRC-116", "SRC-111"], themeId=FOREST, groundInTheme=True, clean=True,
-          ground={"kind": "footage", "srcId": "SRC-111", "file": SRC + "klmonorail_signal_pexels38272667.mp4", "size": [1920, 1080], "clipStartSec": 2.0, "zoom": 1.35, "focus": [0.22, 0.5], "push": 0.02})
+R_EVERY = word("every", T(123.0)) - 0.05
+r_ = shot(B(48, 49, 50), "R_red", "R", "FootagePlate", {"srcId": "SRC-111", "file": SRC + "klmonorail_signal_pexels38272667.mp4", "kind": "video", "size": [1920, 1080], "clipStartSec": 2.0, "push": 0.03, "warmth": [0, 0], "zoom": 1.35, "focusX": 0.22, "focus": 0.5, "startSec": -1},  # Sam 6 Dec (one use per episode): the in-shot cut to SRC-116 (H_warning's clip) removed; the KL red signal holds the shot
+          "cut", uses=["SRC-111"], shotType="FTM", shotTypeWhy="a red signal today, full frame (PolyMatter, New Car, 0:46: the thing itself as footage)", themeId=FOREST, groundInTheme=True, clean=True,
+          ground={"kind": "footage", "srcId": "SRC-111", "file": SRC + "klmonorail_signal_pexels38272667.mp4", "size": [1920, 1080], "clipStartSec": 2.0, "zoom": 1.35, "focus": [0.22, 0.5], "push": 0.03})
 credit(r_, "TODAY")
 
 # ================================================================ S · STILL SITTING THERE (126.83-134.23): Manchester today from the air (Forest)
@@ -694,7 +718,7 @@ s_ = shot(B(51, 52, 53), "S_rail", "S", "CutoutRig", {"finish": "paper", "object
 credit(s_, "MANCHESTER · TODAY")
 
 # ================================================================ T · 1986 (134.23-139.91): the years run on to 1986 over gene work at a bench today (data on footage)
-T_1986 = word("1986", 134.3)
+T_1986 = word("1986", T(134.3))
 t_ = shot(B(54, 55), "T_1986", "T", "YearCounter", lambda r: {"from": 1875, "to": 1986, "unit": "", "countFromSec": 0.05, "lockSec": r(T_1986) + 0.5, "startSec": -1},
     "cut", uses=["VIS-018", "SRC-109"], themeId=FOREST, groundInTheme=True, clean=True, ground=GEL_G(1.0, 0.45))
 credit(t_, "NATHANS ET AL. · SCIENCE · 1986  ·  LAB FOOTAGE: TODAY", t_["start"] + 0.6)
@@ -717,12 +741,12 @@ X_CX, C7_CX = 640, 1560
 X_CEN = round(CH_TOP + 0.39 * (CH_BOT - CH_TOP))
 C7_CEN = round(CH_TOP + 0.38 * (CH_BOT - CH_TOP))
 CHROM, BANDS_G = "#E9E3D6", "#9A9286"
-U_SIDE = word("side", 143.5)
-U_CH = word("changes", 148.5)
-U_THREE = word("three", 146.0)
+U_SIDE = word("side", T(143.5))
+U_CH = word("changes", T(148.5))
+U_THREE = word("three", T(146.0))
 # gap fix 3 (Sam 3 Dec 2026): no face behind the diagram: the gel bench from T held on under U (one ground across T-U,
 # the clip running on at half speed), darker so the chromosomes own the frame (SRC-114 no longer used)
-U_CLIP = round(1.0 + (BEAT["E02-A2-56"][0] - BEAT["E02-A2-54"][0]) * GEL_RATE, 2)
+U_CLIP = round(1.0 + (BT(56, 0) - BT(54, 0)) * GEL_RATE, 2)
 u = shot(B(56, 57, 58, 59, 60), "U_genes", "U", "KeywordPanel", {"panel": {"chips": []}},
          "cut", uses=["TXT-024", "SRC-099"], shotType="MEC", themeId=FOREST, groundInTheme=True, clean=True,
          ground={"kind": "footage", "srcId": "SRC-118", "file": SRC + "microscope_lab_pixabay262189.mp4", "size": [1920, 1080], "clipStartSec": 2.0, "playbackRate": 0.6,
@@ -736,25 +760,25 @@ for cx, cen, decor in ((X_CX, X_CEN, (0.12, 0.22, 0.3, 0.52, 0.62, 0.72)), (C7_C
         shapes.append({"d": band(cx, y_, y_ + 18, inset=3), "atSec": -1.0, "fill": BANDS_G})
 XL = (744, 784); XM = (788, 828); C7S = (744, 784)
 s0 = u["start"]
-shapes.append({"d": band(X_CX, *XL), "atSec": round(word("long", 139.9) - s0, 2), "sec": 0.4, "fill": GENE["L"], "glow": True})
-shapes.append({"d": band(X_CX, *XM), "atSec": round(word("middle", 140.5) - s0, 2), "sec": 0.4, "fill": GENE["M"], "glow": True})
+shapes.append({"d": band(X_CX, *XL), "atSec": round(word("long", T(139.9)) - s0, 2), "sec": 0.4, "fill": GENE["L"], "glow": True})
+shapes.append({"d": band(X_CX, *XM), "atSec": round(word("middle", T(140.5)) - s0, 2), "sec": 0.4, "fill": GENE["M"], "glow": True})
 shapes.append({"d": band(C7_CX, *C7S), "atSec": round(U_THREE - s0, 2), "sec": 0.4, "fill": GENE["S"], "glow": True})
 ov(u)["shapes"] = shapes
 UX = X_CX + CH_GAP / 2 + CH_W + 30
-say(u, "long-wave, “red”", word("long", 139.9), UX, 726, size=46, until=word("middle", 140.5) - 0.45, ink=GENE["L"])
-say(u, "middle-wave, “green”", word("middle", 140.5), UX, 786, size=46, until=U_SIDE - 0.6, ink="#4FD072")  # Sam 6 Dec (clash)
+say(u, "long-wave, “red”", word("long", T(139.9)), UX, 726, size=46, until=word("middle", T(140.5)) - 0.45, ink=GENE["L"])
+say(u, "middle-wave, “green”", word("middle", T(140.5)), UX, 786, size=46, until=U_SIDE - 0.6, ink="#4FD072")  # Sam 6 Dec (clash)
 say(u, "side by side on the X", U_SIDE, UX, 750, size=46, until=U_THREE - 0.45)
 say(u, "three pigments", U_THREE, C7_CX, 92, size=56, until=U_CH - 0.45, align="center")
 say(u, "changes in this pair: red-green colour blindness", U_CH, 150, 950, size=46)
 credit(u, "ILLUSTRATION · LAB FOOTAGE: TODAY", None, 1800, 1030)  # Sam 6 Dec (clash): off the "three pigments" line
-cue("SFX-026", word("long", 139.9), -26.0)
+cue("SFX-026", word("long", T(139.9)), -26.0)
 cue("SFX-026", U_CH, -26.0)
 
 # ================================================================ V · A WAY IN (152.24-159.16): an eye test today (SRC-113), the question
 v = shot(B(61, 62, 63), "V_question", "V", "FootagePlate", {"srcId": "SRC-113", "file": SRC + "optometrist_phoropter_pexels39995341.mp4", "kind": "video", "size": [1920, 1080],
     "clipStartSec": 0.0, "playbackRate": 0.8, "push": 0.02, "warmth": [0, 0], "dim": 0.18, "startSec": -1}, "cut", uses=["VIS-016", "SRC-113"], themeId=FOREST, clean=True)
 credit(v, "TODAY")
-say(v, "To test what, exactly?", word("test", 157.0) - 0.1, 140, 860, size=76)
+say(v, "To test what, exactly?", word("test", T(157.0)) - 0.1, 140, 860, size=76)
 
 # ================================================================ W · THOMAS YOUNG (159.16-165.37): his 1840 print fills the frame; his name in its dark drapery
 # (component swap, gap fixes v2: W's print as a LayerStage world, so KineticLine is free for Y1 within the repeat check's 3 uses)
@@ -762,9 +786,9 @@ w_ = shot(B(64, 65), "W_young", "W", "LayerStage", lambda r: {"worlds": [{"atSec
     "why": "the man himself: Young's 1840 print, full frame, as he is named"}], "camera": {"pan": -24, "push": 0.02}, "startSec": -1},
           "cut", uses=["VIS-059", "MOT-016", "SRC-100"], shotType="PER",
           ground={"kind": "photo", **YOUNG, "zoom": 1.15, "focus": [0.5, 0.31], "push": 0.02})
-say(w_, "Thomas Young", word("thomas", 161.5), 1190, 150, size=64, until=word("careful", 164.0) - 0.15, lines=["engraving, 1840"])
-say(w_, "careful", word("careful", 164.0), 1200, 420, size=84, ink=SAFFRON)
-cue("SFX-026", word("thomas", 161.5), -25.0)
+say(w_, "Thomas Young", word("thomas", T(161.5)), 1190, 150, size=64, until=word("careful", T(164.0)) - 0.15, lines=["engraving, 1840"])
+say(w_, "careful", word("careful", T(164.0)), 1200, 420, size=84, ink=SAFFRON)
+cue("SFX-026", word("thomas", T(161.5)), -25.0)
 
 # ================================================================ X · YOUNG'S NOTE (165.37-172.59): one held page, the phrase lit, then everything else dims to it
 # gap fix 2 (Sam 3 Dec 2026): X1 and X2 merged into one held page (the channels' documents are ~8% of frames): the page
@@ -772,12 +796,12 @@ cue("SFX-026", word("thomas", 161.5), -25.0)
 # and the lit phrase holds (Vox, History Can't Hide, 3:06: one line marked on the page that fills the frame)
 x_ = shot(B(66, 67, 68), "X_note", "X", "PageStage", lambda r: {
     "srcId": "SRC-068", "file": Y315, "imgSize": [2262, 3074], "mode": "spotlight",
-    "cols": [1040, 2000], "width": 1920, "frames": [{"atSec": 0, "y": 2450}, {"atSec": r(word("here's", 170.5)) - 0.2, "y": 2575}],
-    "spot": {"box": [1245, 2546, 670, 64], "atSec": r(word("here's", 170.5)) - 0.1, "dim": 0.62},
-    "highlights": [{"box": [1255, 2552, 650, 52], "atSec": r(word("has", 167.0))}],
+    "cols": [1040, 2000], "width": 1920, "frames": [{"atSec": 0, "y": 2450}, {"atSec": r(word("here's", T(170.5))) - 0.2, "y": 2575}],
+    "spot": {"box": [1245, 2546, 670, 64], "atSec": r(word("here's", T(170.5))) - 0.1, "dim": 0.62},
+    "highlights": [{"box": [1255, 2552, 650, 52], "atSec": r(word("has", T(167.0)))}],
     "source": "", "fade": "none", "markColor": HIGHLIGHTER}, "cut", uses=["VIS-072", "SRC-068"],
     callback={"of": "ep02-act01:H_young", "why": "the story returns to Young's own note for a different line (never observed by anatomists); only his page says it"})  # metadata only (4 Dec 2026)
-cue("SFX-006", 165.6, -24.0)
+cue("SFX-006", T(165.6), -24.0)
 
 # ================================================================ Y1 · THREE KINDS (172.59-178.46): the Royal Institution, 1809, full frame; the idea in words
 # gap fix 2: Young's line on a picture, not another page: Rowlandson & Pugin's Royal Institution (SRC-108, where Young was
@@ -786,23 +810,23 @@ cue("SFX-006", 165.6, -24.0)
 # Y1 takes beats 69-70; beat 71 goes to Young's own lecture page (Y2)
 RI_G = {"kind": "photo", **RI1809, "zoom": 1.14, "focus": [0.5, 0.42], "shade": {"side": "top", "amount": 0.78, "reach": 0.55}, "push": 0.02, "travel": [-14, 0]}
 y1 = shot(B(69, 70), "Y1_three", "Y", "KineticLine", {"lines": [], "align": "left"}, "cut", uses=["VIS-020", "SRC-108"], shotType="FTA", groundClass="FTG", ground=RI_G)
-YQ1 = spoken("each spot of your eye has", 174.4)
+YQ1 = spoken("each spot of your eye has", T(174.4))
 YQ2 = [(w_, t_, w_ in ("three", "kinds")) for w_, t_ in spoken("just three kinds", YQ1[-1][1])]
 YQ3 = spoken("of light-sensitive particle.", YQ2[-1][1])
 yq = pquote(y1, [(130, 80, YQ1), (130, 200, YQ2), (130, 320, YQ3)], size=92)
 for ln_ in yq["lines"]:
     for w_ in ln_["words"]:
         if w_.get("accent"):
-            w_["markSec"] = round(word("three", 176.0) - y1["start"], 2)
+            w_["markSec"] = round(word("three", T(176.0)) - y1["start"], 2)
 credit(y1, "THE ROYAL INSTITUTION · LONDON · 1809", y1["start"] + 0.3, 1800, 990)
-cue("SFX-026", word("three", 176.0), -25.0)
+cue("SFX-026", word("three", T(176.0)), -25.0)
 
 # ================================================================ Y2 · THE MAN (178.46-181.39): Young's own 1801 lecture, its title page; his name lit
 # "He's the man who made that idea famous": the Bakerian Lecture's head, "By Thomas Young" lit (SRC-006 p. 12, the paper
 # whose p. 21 holds the three-particle idea)
 y2 = shot(B(71), "Y2_man", "Y", "PageStage", lambda r: {
     "srcId": "SRC-006", "file": SRC + "young1802_p12.jpg", "imgSize": [1400, 1823], "mode": "spotlight", "cols": [330, 1230], "width": 1920, "frames": [{"atSec": 0, "y": 430}],
-    "highlights": [{"box": [455, 388, 195, 34], "atSec": r(word("man", 179.0)) - 0.1}],
+    "highlights": [{"box": [455, 388, 195, 34], "atSec": r(word("man", T(179.0))) - 0.1}],
     "source": "", "fade": "none", "markColor": HIGHLIGHTER}, "cut", uses=["VIS-072", "SRC-006"])
 
 # ================================================================ Z · THE KEY (181.39-186.67): Manchester today, where the fragments are (Forest)
@@ -813,12 +837,12 @@ credit(z, "MANCHESTER · TODAY")
 
 # ================================================================ ZA · THE IRONY (186.67-194.95): the man himself, his print; one line at a time; the turn
 ZA_G = {"kind": "photo", **YOUNG, "zoom": 1.6, "focus": [0.395, 0.314], "shade": {"side": "left", "amount": 0.82, "reach": 0.72}, "push": 0.02}
-ZA_PROVE = word("prove", 193.0) - 0.3
+ZA_PROVE = word("prove", T(193.0)) - 0.3
 za = shot(B(74, 75, 76), "ZA_irony", "ZA", "KineticLine", lambda r: {"place": {"x": 140, "y": 380, "w": 900, "size": 72, "gap": 40}, "lines": [
-    {"text": YOUNG_LABEL, "atSec": r(187.1), "untilSec": r(word("man", 188.5)) - 0.15, "strike": {"atSec": r(187.1) + 0.05, "sec": 0.3, "greyTo": "#BBA999"}}]},
+    {"text": YOUNG_LABEL, "atSec": r(T(187.1)), "untilSec": r(word("man", T(188.5))) - 0.15, "strike": {"atSec": r(T(187.1)) + 0.05, "sec": 0.3, "greyTo": "#BBA999"}}]},
     "cut", uses=["VIS-020"], shotType="PER", colors=CREAM_INK, ground=ZA_G)
-ZA_MAN = word("man", 188.5)
-ZA_THE = 192.01  # "...is the man those fragments would prove wrong": the second panel on "the"
+ZA_MAN = word("man", T(188.5))
+ZA_THE = T(192.01)  # "...is the man those fragments would prove wrong": the second panel on "the"
 za1 = pquote(za, [(120, 360, [("his", ZA_MAN, True), ("idea", ZA_MAN, True)]), (120, 490, [("unlocks", ZA_MAN, True), ("them", ZA_MAN, True)])], size=112, until=ZA_THE - 0.6)
 for ln_ in za1["lines"]:
     for w_ in ln_["words"]:
@@ -827,21 +851,24 @@ za2 = pquote(za, [(120, 330, [("the man those", ZA_THE)]), (120, 460, [("fragmen
 za2["markInk"] = "#FFF6EA"
 for w_ in za2["lines"][2]["words"]:
     if w_.get("accent"):
-        w_["markSec"] = round(192.8 - za["start"], 2)
+        w_["markSec"] = round(T(192.8) - za["start"], 2)
 need(za, "SRC-100", "TXT-020")
-ZA_HIT = word("wrong", 193.5, end=True) + 0.15
+ZA_HIT = word("wrong", T(193.5), end=True) + 0.15
 za["hitSec"] = round(ZA_HIT - za["start"], 2)
-cue("SFX-026", word("unlocks", 189.5), -25.0)
+cue("SFX-026", word("unlocks", T(189.5)), -25.0)
 cue("SFX-005", ZA_HIT, -22.0)
 
 # ================================================================ ZB · THE SCREEN (194.95-197.95): the real sub-pixels full frame; act 3 opens here (Forest, clean)
 zb = shot(B(77), "ZB_screen", "ZB", "SwatchRows", {"columns": [], "rows": [], "startSec": -1},
           "rgb", uses=["VIS-017", "SRC-087"], themeId=FOREST, groundInTheme=True, clean=True, shotType="FTM", groundClass="FTG",
           ground={"kind": "photo", "srcId": "SRC-087", "file": SUBPX, "size": [2560, 2560], "zoom": 1.0, "focus": [0.5, 0.5], "push": 0.02})
-credit(zb, "TODAY · A SCREEN, CLOSE UP", 195.3)
-cue("SFX-020", 194.9, -24.0, file="public/sfx/kit/whoosh/low_whoosh_v2.wav")  # the closing hand-off's designed join (rgb)
+credit(zb, "TODAY · A SCREEN, CLOSE UP", T(195.3))
+cue("SFX-020", T(194.9), -24.0, file="public/sfx/kit/whoosh/low_whoosh_v2.wav")  # the closing hand-off's designed join (rgb)
 
 # ---- colour gate (TOOLBOX 7c): real darks at the frame's edge on the pale pages and city footage; the overlay stays crisp above it
+# Sam 6 Dec 2026 (one use per episode): the two returns inside act 2 name their purpose
+h["callback"] = {"of": "F_wilson", "why": "Maxwell's letter is printed inside Wilson's own 1855 book; its title page shows whose book the letter is in"}
+za["callback"] = {"of": "W_young", "why": "the irony line is about Young himself, the man whose idea unlocks the fragments; only his own portrait says who"}
 EDGE = {"F_wilson": 0.72, "Y2_man": 0.72, "ZA_irony": 0.6, "X_note": 0.6}
 for x in shots:
     if x["id"] in EDGE:
@@ -904,7 +931,7 @@ for x in shots:
 for i, x in enumerate(shots):
     if i:
         assert abs(x["start"] - shots[i - 1]["end"]) < 1e-6, x["id"]
-assert abs(shots[-1]["end"] - ACT_END) < 1e-6 and sum(len(x["beats"]) for x in shots) == 77
+assert abs(shots[-1]["end"] - ACT_END) < 1e-6 and sum(len(x["beats"]) for x in shots) == len(ROWS)
 
 # ---- sounds (act 1's rules: pops never twice on one frame, the three variants rotate)
 POP = "public/sfx/kit/tactile/soft_pop_v{}.wav"
@@ -928,18 +955,18 @@ for c_ in audio:
 # ---- music (mixed at Gate 3 by scripts/mix-act-bed.py)
 music = [{"id": "MUS-021", "at": 0.0, "until": ACT_END, "shots": "A-ZB", "underVoiceDb": "pocket", "fadeInSec": 1.2,
           "note": "Uneasy Silence under the whole act, in the pocket under the voice. The join breath is act 1's 2.54 s music-alone tail (198.06-200.60 of act 1, MUS-020) handing to this bed, which fades in over 1.2 s under act 1's last frame; the voice starts at 0.17 s."},
-         {"dip": [32.2, 38.9], "db": -6, "why": "Wilson's subtitle read as a quote"},
-         {"dip": [68.9, 79.0], "db": -6, "why": "Maxwell's letter, read word for word (the comic peak needs the room)"},
-         {"dip": [87.0, 90.2], "db": -10, "why": "'Nine people are killed': near silence"},
-         {"dip": [107.9, 111.0], "db": -6, "why": "the 2012 quote"},
-         {"dip": [166.6, 172.6], "db": -8, "why": "Young's note, then 'Here's the part that gets me' on stillness (the held page, X)"},
-         {"id": "MUS-011", "at": 21.13, "shots": "D->E block", "note": "bed filter sweep"},
-         {"id": "MUS-011", "at": 79.10, "shots": "L->M block", "note": "bed filter sweep; the bed thins into M"}]
+         {"dip": [T(32.2), T(38.9)], "db": -6, "why": "Wilson's subtitle read as a quote"},
+         {"dip": [T(68.9), T(79.0)], "db": -6, "why": "Maxwell's letter, read word for word (the comic peak needs the room)"},
+         {"dip": [T(87.0), T(90.2)], "db": -10, "why": "'Nine people are killed': near silence"},
+         {"dip": [T(107.9), T(111.0)], "db": -6, "why": "the 2012 quote"},
+         {"dip": [T(166.6), T(172.6)], "db": -8, "why": "Young's note, then 'Here's the part that gets me' on stillness (the held page, X)"},
+         {"id": "MUS-011", "at": T(21.13), "shots": "D->E block", "note": "bed filter sweep"},
+         {"id": "MUS-011", "at": T(79.10), "shots": "L->M block", "note": "bed filter sweep; the bed thins into M"}]
 
 act = {"finish": {}, "motionBlur": 6, "episodeId": "WCL-E02-act02", "themeId": ROSE,
        "lift": {"id": "LOK-038", "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"},
        "note": "Act 2 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 3 Dec 2026. Built by episodes_src/WCL-E02/gate2_act2/make_act2.py from act2_rows.json + director/ep02-act02_plan.md + the on-screen fact-check. Narration 02_shelf.mp3 (take v3, 197.98 s); NAR-009 registered 3 Dec 2026.",
-       "voice": {"id": "NAR-009", "file": "public/episodes/wcl-e02/02_shelf.mp3", "atSec": 0.0, "tailSec": round(ACT_END - VOICE_SEC, 2), "fadeOutSec": 0.03,
+       "voice": {"id": "NAR-011", "file": "public/episodes/wcl-e02/02_shelf_v2.mp3", "atSec": 0.0, "tailSec": round(ACT_END - VOICE_SEC, 2), "fadeOutSec": 0.03,
                         "note": "Register NAR-009 (12_Narration, WCL-E02_Act2_Narration, public/episodes/wcl-e02/02_shelf.mp3, act 2 only), then move this block to `voice`. The act ends 0.03 s before the file does."},
        "music": music, "audio": audio, "beats": shots}
 # Sam 3 Dec 2026: every overlay mark leaves before its shot ends

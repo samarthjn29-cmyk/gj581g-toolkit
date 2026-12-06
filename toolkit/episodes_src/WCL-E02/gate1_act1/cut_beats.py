@@ -7,9 +7,16 @@ fixes to words (cut 0.30 s before the word, the plan's own shot-start convention
 the hit at 90.85 exactly; P's 'A watch-glass is' at 0.10 s before the word, the only layout that fits 2.0-3.5 s)."""
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-W = json.load(open("../voice/01_fragments_paced160_words.json"))
+import sys
+sys.path.insert(0, "../../kit")
+W_OLD = json.load(open("../voice/01_fragments_paced160_words.json"))
 TAIL = 2.5
-END = round(198.10 + TAIL, 2)
+# Sam re-recorded act 1 (6 Dec 2026, 01_fragments_v2.mp3, used as recorded): the plan times below are on the old paced
+# take; retime.build maps each onto the new take by matched words.
+W = json.load(open("../voice/01_fragments_v2_words.json"))
+from retime import build
+T = build(W_OLD, W)
+END = round(W[-1][2] + 0.04 + TAIL, 2)
 bonus = lambda w: 1.0 if w.rstrip('"”').endswith((".", "?", "!")) else (0.3 if w.endswith((",", ";", ":")) else 0.0)
 cands = [(round((W[i][2] + W[i + 1][1]) / 2, 2), W[i + 1][1] - W[i][2] + bonus(W[i][0])) for i in range(len(W) - 1)]
 # shot starts (plan section 4)
@@ -24,6 +31,8 @@ def inshot(t, off):
         return t
     prev_end = max(b for w, a, b in W if b <= t + 1e-6)
     return round(max(t - off, prev_end), 2)
+SHOTS = [(k, T(t)) for k, t in SHOTS]
+INSHOT = [(T(t), o) for t, o in INSHOT]
 req = sorted({t for _, t in SHOTS[1:]} | {inshot(t, o) for t, o in INSHOT})
 def segment(t0, t1, last=False):
     pts = [(t0, 0.0)] + [c for c in cands if t0 + 1.9 < c[0] < t1 - 1.9] + [(t1, 0.0)]
@@ -36,6 +45,14 @@ def segment(t0, t1, last=False):
             best[k] = max(opts)
     k = len(pts) - 1
     if k not in best:
+        if 2.0 <= t1 - t0 <= 4.0:  # new take (6 Dec 2026): a stretch too short to split keeps one beat up to 4.0 s
+            print(f"NOTE one {t1 - t0:.2f} s beat {t0}-{t1} (too short to split into two 2.0 s beats)")
+            return [t1]
+        mids = [(abs(c - (t0 + t1) / 2), c) for c, _ in cands if t0 + 1.85 <= c <= t1 - 1.85]
+        if mids and t1 - t0 <= 7.0:  # new take: no pause-scored layout, so the word gap nearest the middle
+            c = min(mids)[1]
+            print(f"NOTE cut at {c} (nearest word gap to the middle of {t0}-{t1})")
+            return [c, t1]
         raise SystemExit(f"no 2.0-3.5 s layout between {t0} and {t1}")
     out = []
     while k is not None:

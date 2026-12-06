@@ -60,7 +60,25 @@ class Act:
         self.reserved = {}  # component -> uses still to come in explicit shots later in the act (counted against the cap)  # word() searches from the latest shot's start unless `after` is given
 
     def B(self, *n):
+        if getattr(self, "remap", None):
+            return self._b_remap(n)
         return [f"{self.prefix}-{k:02d}" for k in n]
+
+    def retake(self, old_rows, T):
+        """Sam re-recorded the narration (6 Dec 2026): the generator keeps its old beat numbers and word-search hints;
+        B() maps an old beat span through T (old take s -> new take s) to the new beats whose start lies inside it,
+        each boundary snapped to the nearest new beat boundary; word(w, after) maps `after` through T."""
+        self.remap = ({r[0]: (float(r[2]), float(r[3])) for r in old_rows}, T)
+        self._bounds = sorted({v[0] for v in self.BEAT.values()} | {v[1] for v in self.BEAT.values()})
+
+    def _b_remap(self, n):
+        old, T = self.remap
+        s0, e0 = old[f"{self.prefix}-{n[0]:02d}"][0], old[f"{self.prefix}-{n[-1]:02d}"][1]
+        snap = lambda t: min(self._bounds, key=lambda b: abs(b - t))
+        s1, e1 = snap(T(s0)), snap(T(e0))
+        ids = sorted((k for k, (a, b) in self.BEAT.items() if s1 - 1e-6 <= a < e1 - 1e-6), key=lambda k: self.BEAT[k][0])
+        assert ids, f"old beats {n} ({s0}-{e0}) map to no new beat ({s1}-{e1}); merge this shot with a neighbour"
+        return ids
 
     def word(self, w, after=None, end=False):
         if after is None:

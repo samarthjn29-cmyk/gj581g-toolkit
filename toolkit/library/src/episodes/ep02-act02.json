@@ -9,10 +9,10 @@
  },
  "note": "Act 2 of WCL-E02 'Where Colour Lives' episode 2. Gate 1 approved by Sam 3 Dec 2026. Built by episodes_src/WCL-E02/gate2_act2/make_act2.py from act2_rows.json + director/ep02-act02_plan.md + the on-screen fact-check. Narration 02_shelf.mp3 (take v3, 197.98 s); NAR-009 registered 3 Dec 2026.",
  "voice": {
-  "id": "NAR-009",
-  "file": "public/episodes/wcl-e02/02_shelf.mp3",
+  "id": "NAR-011",
+  "file": "public/episodes/wcl-e02/02_shelf_v2.mp3",
   "atSec": 0.0,
-  "tailSec": -0.03,
+  "tailSec": -0.04,
   "fadeOutSec": 0.03,
   "note": "Register NAR-009 (12_Narration, WCL-E02_Act2_Narration, public/episodes/wcl-e02/02_shelf.mp3, act 2 only), then move this block to `voice`. The act ends 0.03 s before the file does."
  },
@@ -20,7 +20,7 @@
   {
    "id": "MUS-021",
    "at": 0.0,
-   "until": 197.95,
+   "until": 189.97,
    "shots": "A-ZB",
    "underVoiceDb": "pocket",
    "fadeInSec": 1.2,
@@ -28,53 +28,53 @@
   },
   {
    "dip": [
-    32.2,
-    38.9
+    32.46,
+    38.74
    ],
    "db": -6,
    "why": "Wilson's subtitle read as a quote"
   },
   {
    "dip": [
-    68.9,
-    79.0
+    67.82,
+    76.6
    ],
    "db": -6,
    "why": "Maxwell's letter, read word for word (the comic peak needs the room)"
   },
   {
    "dip": [
-    87.0,
-    90.2
+    83.91,
+    87.09
    ],
    "db": -10,
    "why": "'Nine people are killed': near silence"
   },
   {
    "dip": [
-    107.9,
-    111.0
+    103.95,
+    106.78
    ],
    "db": -6,
    "why": "the 2012 quote"
   },
   {
    "dip": [
-    166.6,
-    172.6
+    159.79,
+    165.93
    ],
    "db": -8,
    "why": "Young's note, then 'Here's the part that gets me' on stillness (the held page, X)"
   },
   {
    "id": "MUS-011",
-   "at": 21.13,
+   "at": 21.3,
    "shots": "D->E block",
    "note": "bed filter sweep"
   },
   {
    "id": "MUS-011",
-   "at": 79.1,
+   "at": 76.67,
    "shots": "L->M block",
    "note": "bed filter sweep; the bed thins into M"
   }
@@ -88,159 +88,159 @@
   },
   {
    "id": "SFX-026",
-   "atSec": 6.82,
+   "atSec": 6.83,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 10.27,
+   "atSec": 10.52,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 19.19,
+   "atSec": 19.36,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 24.73,
+   "atSec": 24.86,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-006",
-   "atSec": 25.9,
+   "atSec": 25.81,
    "volumeDb": -24.0
   },
   {
    "id": "SFX-028",
-   "atSec": 47.37,
+   "atSec": 46.66,
    "volumeDb": -24.0,
    "file": "public/sfx/kit/pixabay/paper_sheet_v1.wav"
   },
   {
    "id": "SFX-028",
-   "atSec": 52.97,
+   "atSec": 52.18,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/pixabay/paper_handle_v1.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 64.55,
+   "atSec": 63.34,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-017",
-   "atSec": 77.76,
+   "atSec": 75.39,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/pencil_stroke.wav"
   },
   {
    "id": "SFX-024",
-   "atSec": 79.02,
+   "atSec": 76.62,
    "volumeDb": -22.0,
    "file": "public/sfx/kit/whoosh/air_swish_v3.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 84.91,
+   "atSec": 82.02,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-003",
-   "atSec": 86.07,
+   "atSec": 83.06,
    "volumeDb": -22.0
   },
   {
    "id": "SFX-026",
-   "atSec": 92.71,
+   "atSec": 89.78,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 98.45,
+   "atSec": 95.46,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-016",
-   "atSec": 100.3,
+   "atSec": 96.83,
    "volumeDb": -24.0,
    "file": "public/sfx/kit/tactile/pages_move.wav"
   },
   {
    "id": "SFX-028",
-   "atSec": 104.92,
+   "atSec": 101.39,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/pixabay/paper_handle_v1.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 110.47,
+   "atSec": 106.36,
    "volumeDb": -25.0,
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 116.47,
+   "atSec": 111.82,
    "volumeDb": -25.0,
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 135.07,
+   "atSec": 128.54,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 140.31,
+   "atSec": 133.78,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 149.07,
+   "atSec": 142.46,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 162.03,
+   "atSec": 155.7,
    "volumeDb": -25.0,
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-006",
-   "atSec": 165.6,
+   "atSec": 158.76,
    "volumeDb": -24.0
   },
   {
    "id": "SFX-026",
-   "atSec": 176.27,
+   "atSec": 169.28,
    "volumeDb": -25.0,
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-026",
-   "atSec": 189.65,
+   "atSec": 182.04,
    "volumeDb": -25.0,
    "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-005",
-   "atSec": 194.52,
+   "atSec": 186.67,
    "volumeDb": -22.0
   },
   {
    "id": "SFX-020",
-   "atSec": 194.9,
+   "atSec": 186.9,
    "volumeDb": -24.0,
    "file": "public/sfx/kit/whoosh/low_whoosh_v2.wav"
   }
@@ -254,7 +254,7 @@
     "E02-A2-03"
    ],
    "start": 0.0,
-   "end": 6.62,
+   "end": 6.63,
    "component": "ObjectEntrance",
    "assets": [
     "TRN-001",
@@ -394,17 +394,17 @@
     [
      "E02-A2-01",
      0.0,
-     2.49
+     2.32
     ],
     [
      "E02-A2-02",
-     2.49,
-     4.57
+     2.32,
+     4.56
     ],
     [
      "E02-A2-03",
-     4.57,
-     6.62
+     4.56,
+     6.63
     ]
    ],
    "transitionIn": "cut",
@@ -452,7 +452,7 @@
      },
      {
       "text": "What would it take",
-      "atSec": 3.07,
+      "atSec": 3.2,
       "x": 1010,
       "y": 410,
       "size": 84,
@@ -475,8 +475,8 @@
     "E02-A2-04",
     "E02-A2-05"
    ],
-   "start": 6.62,
-   "end": 12.31,
+   "start": 6.63,
+   "end": 12.66,
    "component": "TravellingMap",
    "assets": [
     "TRN-001",
@@ -509,10 +509,10 @@
      "lake": "#1E3A44",
      "relief": {
       "blur": 26,
-      "grain": 0.5,
+      "grain": 0.0,
       "freq": 0.0038,
-      "octaves": 5,
-      "height": 24,
+      "octaves": 2,
+      "height": 6,
       "soften": 2.4,
       "azimuth": 225,
       "elevation": 50,
@@ -558,13 +558,13 @@
    "beatTimes": [
     [
      "E02-A2-04",
-     6.62,
-     9.75
+     6.63,
+     9.92
     ],
     [
      "E02-A2-05",
-     9.75,
-     12.31
+     9.92,
+     12.66
     ]
    ],
    "transitionIn": "cut",
@@ -572,7 +572,7 @@
     "labels": [
      {
       "text": "Dalton Hall,",
-      "atSec": 0.91,
+      "atSec": 0.75,
       "x": 1000,
       "y": 420,
       "size": 72,
@@ -584,11 +584,11 @@
       "lines": [
        "a student hall"
       ],
-      "untilSec": 3.05
+      "untilSec": 3.29
      },
      {
       "text": "Manchester Literary",
-      "atSec": 3.65,
+      "atSec": 3.89,
       "x": 1000,
       "y": 420,
       "size": 72,
@@ -610,8 +610,8 @@
     "E02-A2-06",
     "E02-A2-07"
    ],
-   "start": 12.31,
-   "end": 17.73,
+   "start": 12.66,
+   "end": 18.17,
    "component": "LinocutPlate",
    "assets": [
     "TRN-001",
@@ -629,13 +629,13 @@
    "beatTimes": [
     [
      "E02-A2-06",
-     12.31,
-     14.95
+     12.66,
+     15.39
     ],
     [
      "E02-A2-07",
-     14.95,
-     17.73
+     15.39,
+     18.17
     ]
    ],
    "transitionIn": "cut",
@@ -644,7 +644,7 @@
     "labels": [
      {
       "text": "wartime air raids",
-      "atSec": 1.4,
+      "atSec": 1.34,
       "x": 120,
       "y": 230,
       "size": 96,
@@ -672,8 +672,8 @@
    "beats": [
     "E02-A2-08"
    ],
-   "start": 17.73,
-   "end": 21.13,
+   "start": 18.17,
+   "end": 21.3,
    "component": "KeywordPanel",
    "assets": [
     "TRN-001",
@@ -694,8 +694,8 @@
    "beatTimes": [
     [
      "E02-A2-08",
-     17.73,
-     21.13
+     18.17,
+     21.3
     ]
    ],
    "transitionIn": "cut",
@@ -729,7 +729,7 @@
     "labels": [
      {
       "text": "Science and Industry Museum",
-      "atSec": 1.36,
+      "atSec": 1.09,
       "x": 120,
       "y": 800,
       "size": 64,
@@ -751,8 +751,8 @@
     "E02-A2-09",
     "E02-A2-10"
    ],
-   "start": 21.13,
-   "end": 25.56,
+   "start": 21.3,
+   "end": 25.57,
    "component": "TravellingMap",
    "assets": [
     "TRN-001",
@@ -787,10 +787,10 @@
      "lake": "#1E3A44",
      "relief": {
       "blur": 26,
-      "grain": 0.5,
+      "grain": 0.0,
       "freq": 0.0038,
-      "octaves": 5,
-      "height": 24,
+      "octaves": 2,
+      "height": 6,
       "soften": 2.4,
       "azimuth": 225,
       "elevation": 50,
@@ -810,7 +810,7 @@
       "zoom": 1.45
      },
      {
-      "atSec": 0.72,
+      "atSec": 0.6599999999999999,
       "center": [
        1431.1,
        1466.6
@@ -833,7 +833,7 @@
        1341.7,
        1232.4
       ],
-      "atSec": 3.4,
+      "atSec": 3.36,
       "accent": true,
       "drop": true
      },
@@ -843,7 +843,7 @@
        1204.8
       ],
       "label": "EDINBURGH",
-      "atSec": 3.8000000000000003,
+      "atSec": 3.7600000000000002,
       "flat": true,
       "flatPx": 60,
       "flatInk": "#F4EBDC",
@@ -863,7 +863,7 @@
         1232.4
        ]
       ],
-      "atSec": 2.5,
+      "atSec": 2.52,
       "sec": 1.6
      }
     ],
@@ -878,7 +878,7 @@
       1200.3
      ],
      "atSec": -1,
-     "untilSec": 0.52,
+     "untilSec": 0.45999999999999996,
      "opacity": 1,
      "lift": 0
     }
@@ -886,13 +886,13 @@
    "beatTimes": [
     [
      "E02-A2-09",
-     21.13,
-     23.19
+     21.3,
+     23.34
     ],
     [
      "E02-A2-10",
-     23.19,
-     25.56
+     23.34,
+     25.57
     ]
    ],
    "transitionIn": "cut",
@@ -907,7 +907,7 @@
       "plain": true,
       "ink": "#F4EBDC",
       "align": "right",
-      "untilSec": 0.52
+      "untilSec": 0.46
      }
     ]
    }
@@ -919,11 +919,10 @@
     "E02-A2-12",
     "E02-A2-13",
     "E02-A2-14",
-    "E02-A2-15",
-    "E02-A2-16"
+    "E02-A2-15"
    ],
-   "start": 25.56,
-   "end": 38.95,
+   "start": 25.57,
+   "end": 38.83,
    "component": "PageStage",
    "assets": [
     "TRN-001",
@@ -953,7 +952,7 @@
       "y": 1350
      },
      {
-      "atSec": 6.71,
+      "atSec": 6.89,
       "y": 1950
      }
     ],
@@ -964,7 +963,7 @@
       1900,
       182
      ],
-     "atSec": 7.49,
+     "atSec": 7.53,
      "dim": 0.3
     },
     "fade": "none",
@@ -977,7 +976,7 @@
        1866,
        72
       ],
-      "atSec": 8.71
+      "atSec": 8.57
      },
      {
       "box": [
@@ -986,7 +985,7 @@
        1545,
        72
       ],
-      "atSec": 11.05
+      "atSec": 10.95
      }
     ],
     "source": ""
@@ -994,33 +993,28 @@
    "beatTimes": [
     [
      "E02-A2-11",
-     25.56,
-     27.92
+     25.57,
+     27.89
     ],
     [
      "E02-A2-12",
-     27.92,
-     29.97
+     27.89,
+     31.34
     ],
     [
      "E02-A2-13",
-     29.97,
-     32.0
+     31.34,
+     33.83
     ],
     [
      "E02-A2-14",
-     32.0,
-     34.27
+     33.83,
+     36.52
     ],
     [
      "E02-A2-15",
-     34.27,
-     36.61
-    ],
-    [
-     "E02-A2-16",
-     36.61,
-     38.95
+     36.52,
+     38.83
     ]
    ],
    "transitionIn": "cut",
@@ -1028,15 +1022,15 @@
     "labels": [
      {
       "text": "Edinburgh, 1855",
-      "atSec": 0.49,
+      "atSec": 0.35,
       "x": 120,
       "y": 520,
       "size": 72,
       "plain": true,
       "face": "headline",
-      "ink": "#1E1712",
+      "ink": "#B8321E",
       "align": "left",
-      "untilSec": 6.61
+      "untilSec": 6.79
      }
     ]
    },
@@ -1045,11 +1039,10 @@
   {
    "id": "G_lamps",
    "beats": [
-    "E02-A2-17",
-    "E02-A2-18"
+    "E02-A2-16"
    ],
-   "start": 38.95,
-   "end": 43.3,
+   "start": 38.83,
+   "end": 42.69,
    "component": "FootagePlate",
    "assets": [
     "TRN-001",
@@ -1075,19 +1068,14 @@
      0,
      0
     ],
-    "startSec": 2.34,
+    "startSec": 3.86,
     "cutIn": true
    },
    "beatTimes": [
     [
-     "E02-A2-17",
-     38.95,
-     41.29
-    ],
-    [
-     "E02-A2-18",
-     41.29,
-     43.3
+     "E02-A2-16",
+     38.83,
+     42.69
     ]
    ],
    "transitionIn": "cut",
@@ -1115,7 +1103,19 @@
       "size": 24,
       "plain": true,
       "ink": "#F4EBDC",
-      "align": "right"
+      "align": "right",
+      "untilSec": 0.91
+     },
+     {
+      "text": "trains and ships, talking in colour",
+      "atSec": 1.51,
+      "x": 120,
+      "y": 150,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left"
      }
     ]
    }
@@ -1123,10 +1123,10 @@
   {
    "id": "H_warning",
    "beats": [
-    "E02-A2-19"
+    "E02-A2-17"
    ],
-   "start": 43.3,
-   "end": 46.43,
+   "start": 42.69,
+   "end": 45.78,
    "component": "LayerStage",
    "assets": [
     "TRN-001",
@@ -1167,9 +1167,9 @@
    },
    "beatTimes": [
     [
-     "E02-A2-19",
-     43.3,
-     46.43
+     "E02-A2-17",
+     42.69,
+     45.78
     ]
    ],
    "transitionIn": "cut",
@@ -1197,11 +1197,10 @@
   {
    "id": "H_letter",
    "beats": [
-    "E02-A2-20",
-    "E02-A2-21"
+    "E02-A2-18"
    ],
-   "start": 46.43,
-   "end": 50.67,
+   "start": 45.78,
+   "end": 49.18,
    "component": "PageSpread",
    "assets": [
     "TRN-001",
@@ -1263,7 +1262,7 @@
     "spreadSec": -1,
     "focus": {
      "index": 1,
-     "atSec": 1.47,
+     "atSec": 1.41,
      "scale": 1.4
     },
     "highlights": [
@@ -1275,21 +1274,16 @@
        1340,
        75
       ],
-      "atSec": 2.78
+      "atSec": 2.68
      }
     ],
     "source": ""
    },
    "beatTimes": [
     [
-     "E02-A2-20",
-     46.43,
-     48.53
-    ],
-    [
-     "E02-A2-21",
-     48.53,
-     50.67
+     "E02-A2-18",
+     45.78,
+     49.18
     ]
    ],
    "transitionIn": "cut",
@@ -1317,17 +1311,21 @@
    "colors": {
     "ink": "#2A1F14"
    },
+   "callback": {
+    "of": "F_wilson",
+    "why": "Maxwell's letter is printed inside Wilson's own 1855 book; its title page shows whose book the letter is in"
+   },
    "shotTypeWhy": "Wilson's 1855 book, its pages on the cream sheet, Maxwell's name lit (Vox, History Can't Hide, 0:02: the document on paper)"
   },
   {
    "id": "I_top",
    "beats": [
-    "E02-A2-22",
-    "E02-A2-23",
-    "E02-A2-24"
+    "E02-A2-19",
+    "E02-A2-20",
+    "E02-A2-21"
    ],
-   "start": 50.67,
-   "end": 58.51,
+   "start": 49.18,
+   "end": 57.55,
    "component": "SwatchRows",
    "assets": [
     "TRN-001",
@@ -1367,17 +1365,17 @@
        "from": 0.36
       }
      ],
-     "inSec": 0.94,
-     "adjustSec": 3.2,
+     "inSec": 1.6400000000000001,
+     "adjustSec": 3.94,
      "spin": {
-      "atSec": 3.77,
+      "atSec": 4.59,
       "upSec": 0.8,
       "rps": 60
      },
      "tilt": 38,
      "sheen": true,
      "push": {
-      "atSec": 4.77,
+      "atSec": 5.59,
       "scale": 1.55,
       "sec": 1.4
      },
@@ -1389,7 +1387,7 @@
        ],
        "r": 125,
        "color": "#E0442E",
-       "atSec": 0.94
+       "atSec": 1.6400000000000001
       },
       {
        "at": [
@@ -1398,7 +1396,7 @@
        ],
        "r": 125,
        "color": "#1F9C6A",
-       "atSec": 1.04
+       "atSec": 1.7400000000000002
       },
       {
        "at": [
@@ -1407,26 +1405,26 @@
        ],
        "r": 125,
        "color": "#2B3FA6",
-       "atSec": 1.14
+       "atSec": 1.84
       }
      ]
     }
    },
    "beatTimes": [
     [
-     "E02-A2-22",
-     50.67,
-     54.07
+     "E02-A2-19",
+     49.18,
+     51.72
     ],
     [
-     "E02-A2-23",
-     54.07,
-     56.27
+     "E02-A2-20",
+     51.72,
+     54.28
     ],
     [
-     "E02-A2-24",
-     56.27,
-     58.51
+     "E02-A2-21",
+     54.28,
+     57.55
     ]
    ],
    "transitionIn": "cut",
@@ -1473,7 +1471,7 @@
       ],
       "w": 540,
       "rot": -1.5,
-      "inSec": 2.2
+      "inSec": 2.42
      }
     ]
    },
@@ -1493,7 +1491,7 @@
     "shapes": [
      {
       "d": "M 68 578 A 42 42 0 1 0 152 578 A 42 42 0 1 0 68 578 Z",
-      "atSec": 3.92,
+      "atSec": 4.74,
       "sec": 0.3,
       "fill": "#E0442E",
       "stroke": "#FFF8EC",
@@ -1501,13 +1499,13 @@
      },
      {
       "d": "M 165 575.0 h 40 v 6 h -40 Z M 182.0 558 h 6 v 40 h -6 Z",
-      "atSec": 4.02,
+      "atSec": 4.84,
       "sec": 0.2,
       "fill": "#1E1712"
      },
      {
       "d": "M 218 578 A 42 42 0 1 0 302 578 A 42 42 0 1 0 218 578 Z",
-      "atSec": 4.1,
+      "atSec": 4.92,
       "sec": 0.3,
       "fill": "#1F9C6A",
       "stroke": "#FFF8EC",
@@ -1515,13 +1513,13 @@
      },
      {
       "d": "M 315 575.0 h 40 v 6 h -40 Z M 332.0 558 h 6 v 40 h -6 Z",
-      "atSec": 4.2,
+      "atSec": 5.02,
       "sec": 0.2,
       "fill": "#1E1712"
      },
      {
       "d": "M 368 578 A 42 42 0 1 0 452 578 A 42 42 0 1 0 368 578 Z",
-      "atSec": 4.28,
+      "atSec": 5.1,
       "sec": 0.3,
       "fill": "#2B3FA6",
       "stroke": "#FFF8EC",
@@ -1529,13 +1527,13 @@
      },
      {
       "d": "M 470 566 h 44 v 6 h -44 Z M 470 584 h 44 v 6 h -44 Z",
-      "atSec": 4.47,
+      "atSec": 5.29,
       "sec": 0.2,
       "fill": "#1E1712"
      },
      {
       "d": "M 548 578 A 42 42 0 1 0 632 578 A 42 42 0 1 0 548 578 Z",
-      "atSec": 4.54,
+      "atSec": 5.36,
       "sec": 0.3,
       "fill": "#787878",
       "stroke": "#FFF8EC",
@@ -1548,11 +1546,11 @@
   {
    "id": "J_limit",
    "beats": [
-    "E02-A2-25",
-    "E02-A2-26"
+    "E02-A2-22",
+    "E02-A2-23"
    ],
-   "start": 58.51,
-   "end": 62.95,
+   "start": 57.55,
+   "end": 61.63,
    "component": "ObjectEntrance",
    "assets": [
     "TRN-001",
@@ -1594,14 +1592,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-25",
-     58.51,
-     60.83
+     "E02-A2-22",
+     57.55,
+     59.78
     ],
     [
-     "E02-A2-26",
-     60.83,
-     62.95
+     "E02-A2-23",
+     59.78,
+     61.63
     ]
    ],
    "transitionIn": "cut",
@@ -1629,7 +1627,7 @@
     "labels": [
      {
       "text": "It can't open up an eye.",
-      "atSec": 2.8,
+      "atSec": 2.57,
       "x": 960,
       "y": 900,
       "size": 60,
@@ -1644,11 +1642,11 @@
   {
    "id": "K_tait",
    "beats": [
-    "E02-A2-27",
-    "E02-A2-28"
+    "E02-A2-24",
+    "E02-A2-25"
    ],
-   "start": 62.95,
-   "end": 68.86,
+   "start": 61.63,
+   "end": 67.78,
    "component": "TravellingMap",
    "assets": [
     "TRN-001",
@@ -1684,10 +1682,10 @@
      "lake": "#1E3A44",
      "relief": {
       "blur": 26,
-      "grain": 0.5,
+      "grain": 0.0,
       "freq": 0.0038,
-      "octaves": 5,
-      "height": 24,
+      "octaves": 2,
+      "height": 6,
       "soften": 2.4,
       "azimuth": 225,
       "elevation": 50,
@@ -1720,7 +1718,7 @@
         1481.7
        ]
       ],
-      "atSec": 2.0,
+      "atSec": 2.11,
       "sec": 1.4,
       "dashed": true
      }
@@ -1729,14 +1727,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-27",
-     62.95,
-     65.9
+     "E02-A2-24",
+     61.63,
+     64.72
     ],
     [
-     "E02-A2-28",
-     65.9,
-     68.86
+     "E02-A2-25",
+     64.72,
+     67.78
     ]
    ],
    "transitionIn": "cut",
@@ -1752,24 +1750,24 @@
       "face": "headline",
       "ink": "#F4EBDC",
       "align": "left",
-      "untilSec": 2.0
+      "untilSec": 2.11
      },
      {
       "text": "Maxwell, Aberdeen",
-      "atSec": 1.6,
+      "atSec": 1.71,
       "x": 1317,
       "y": 346,
       "size": 60,
       "plain": true,
       "face": "headline",
-      "ink": "#F4EBDC",
+      "ink": "#F2B33D",
       "align": "left",
       "halo": true,
-      "untilSec": 3.9
+      "untilSec": 4.13
      },
      {
       "text": "P. G. Tait, Belfast",
-      "atSec": 3.9,
+      "atSec": 4.13,
       "x": 700,
       "y": 770,
       "size": 60,
@@ -1799,7 +1797,7 @@
        384
       ],
       "w": 210,
-      "atSec": 1.6,
+      "atSec": 1.71,
       "badge": true,
       "edge": 0
      },
@@ -1821,7 +1819,7 @@
        808
       ],
       "w": 210,
-      "atSec": 3.9,
+      "atSec": 4.13,
       "badge": true,
       "edge": 0
      }
@@ -1831,13 +1829,12 @@
   {
    "id": "L_quote",
    "beats": [
-    "E02-A2-29",
-    "E02-A2-30",
-    "E02-A2-31",
-    "E02-A2-32"
+    "E02-A2-26",
+    "E02-A2-27",
+    "E02-A2-28"
    ],
-   "start": 68.86,
-   "end": 79.1,
+   "start": 67.78,
+   "end": 76.67,
    "component": "KeywordPanel",
    "assets": [
     "TRN-001",
@@ -1856,24 +1853,19 @@
    },
    "beatTimes": [
     [
-     "E02-A2-29",
-     68.86,
-     72.34
+     "E02-A2-26",
+     67.78,
+     70.99
     ],
     [
-     "E02-A2-30",
-     72.34,
-     74.62
+     "E02-A2-27",
+     70.99,
+     74.47
     ],
     [
-     "E02-A2-31",
-     74.62,
+     "E02-A2-28",
+     74.47,
      76.67
-    ],
-    [
-     "E02-A2-32",
-     76.67,
-     79.1
     ]
    ],
    "transitionIn": "cut",
@@ -1925,13 +1917,13 @@
           "text": "good",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 1.23
+          "markSec": 0.84
          },
          {
           "text": "specimen",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 1.45
+          "markSec": 1.0
          }
         ]
        },
@@ -1943,19 +1935,19 @@
           "text": "of",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 1.91
+          "markSec": 1.48
          },
          {
           "text": "colour",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 2.19
+          "markSec": 1.74
          },
          {
           "text": "blindness",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 2.31
+          "markSec": 1.92
          },
          {
           "text": "in",
@@ -2071,13 +2063,13 @@
   {
    "id": "M_wreck",
    "beats": [
-    "E02-A2-33",
-    "E02-A2-34",
-    "E02-A2-35",
-    "E02-A2-36"
+    "E02-A2-29",
+    "E02-A2-30",
+    "E02-A2-31",
+    "E02-A2-32"
    ],
-   "start": 79.1,
-   "end": 90.23,
+   "start": 76.67,
+   "end": 87.11,
    "component": "CutoutRig",
    "assets": [
     "TRN-012",
@@ -2110,7 +2102,7 @@
        470
       ],
       "w": 1500,
-      "atSec": 6.67,
+      "atSec": 6.09,
       "rest": 0,
       "from": "bottom"
      }
@@ -2118,24 +2110,24 @@
    },
    "beatTimes": [
     [
-     "E02-A2-33",
-     79.1,
+     "E02-A2-29",
+     76.67,
+     79.97
+    ],
+    [
+     "E02-A2-30",
+     79.97,
      82.02
     ],
     [
-     "E02-A2-34",
+     "E02-A2-31",
      82.02,
-     84.05
+     84.76
     ],
     [
-     "E02-A2-35",
-     84.05,
-     87.13
-    ],
-    [
-     "E02-A2-36",
-     87.13,
-     90.23
+     "E02-A2-32",
+     84.76,
+     87.11
     ]
    ],
    "transitionIn": "block",
@@ -2167,10 +2159,10 @@
      "lake": "#0C1622",
      "relief": {
       "blur": 26,
-      "grain": 0.5,
+      "grain": 0.0,
       "freq": 0.0038,
-      "octaves": 5,
-      "height": 24,
+      "octaves": 2,
+      "height": 6,
       "soften": 2.4,
       "azimuth": 225,
       "elevation": 50,
@@ -2186,7 +2178,7 @@
     "zoom": 1.7,
     "span": [
      0,
-     0.5243
+     0.5171
     ],
     "reveal": {
      "srcId": "SRC-107",
@@ -2197,10 +2189,10 @@
       3723.9,
       4221.5
      ],
-     "untilSec": 2.83,
+     "untilSec": 1.59,
      "sec": 0.8
     },
-    "dimAtSec": 6.37
+    "dimAtSec": 5.79
    },
    "overlay": {
     "labels": [
@@ -2213,11 +2205,11 @@
       "plain": true,
       "ink": "#F4EBDC",
       "align": "right",
-      "untilSec": 2.83
+      "untilSec": 1.59
      },
      {
       "text": "14–15 November 1875",
-      "atSec": 3.33,
+      "atSec": 2.09,
       "x": 140,
       "y": 110,
       "size": 80,
@@ -2226,11 +2218,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 5.66
+      "untilSec": 5.2
      },
      {
       "text": "Lagerlunda, near Linköping",
-      "atSec": 5.81,
+      "atSec": 5.35,
       "x": 917,
       "y": 700,
       "size": 64,
@@ -2239,11 +2231,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 6.47
+      "untilSec": 5.89
      },
      {
       "text": "LAGERLUNDA · 1875",
-      "atSec": 7.47,
+      "atSec": 6.89,
       "x": 1710,
       "y": 905,
       "size": 34,
@@ -2253,7 +2245,7 @@
      },
      {
       "text": "Nine killed",
-      "atSec": 9.67,
+      "atSec": 8.95,
       "x": 960,
       "y": 880,
       "size": 72,
@@ -2270,10 +2262,10 @@
        847,
        742
       ],
-      "atSec": 5.71,
+      "atSec": 5.25,
       "r": 40,
       "color": "#E3241B",
-      "offSec": 6.47,
+      "offSec": 5.89,
       "pop": 4
      }
     ]
@@ -2284,13 +2276,13 @@
   {
    "id": "N_holmgren",
    "beats": [
-    "E02-A2-37",
-    "E02-A2-38",
-    "E02-A2-39",
-    "E02-A2-40"
+    "E02-A2-33",
+    "E02-A2-34",
+    "E02-A2-35",
+    "E02-A2-36"
    ],
-   "start": 90.23,
-   "end": 100.33,
+   "start": 87.11,
+   "end": 96.86,
    "component": "SwatchRows",
    "assets": [
     "TRN-001",
@@ -2312,24 +2304,24 @@
    },
    "beatTimes": [
     [
-     "E02-A2-37",
-     90.23,
-     93.73
+     "E02-A2-33",
+     87.11,
+     89.43
     ],
     [
-     "E02-A2-38",
-     93.73,
-     95.77
+     "E02-A2-34",
+     89.43,
+     91.72
     ],
     [
-     "E02-A2-39",
-     95.77,
-     97.98
+     "E02-A2-35",
+     91.72,
+     93.84
     ],
     [
-     "E02-A2-40",
-     97.98,
-     100.33
+     "E02-A2-36",
+     93.84,
+     96.86
     ]
    ],
    "transitionIn": "cut",
@@ -2357,10 +2349,10 @@
      "lake": "#0C1622",
      "relief": {
       "blur": 26,
-      "grain": 0.5,
+      "grain": 0.0,
       "freq": 0.0038,
-      "octaves": 5,
-      "height": 24,
+      "octaves": 2,
+      "height": 6,
       "soften": 2.4,
       "azimuth": 225,
       "elevation": 50,
@@ -2375,7 +2367,7 @@
     ],
     "zoom": 1.7,
     "span": [
-     0.5243,
+     0.5171,
      1
     ]
    },
@@ -2416,11 +2408,11 @@
       "ink": "#F4EBDC",
       "align": "right",
       "halo": true,
-      "untilSec": 1.98
+      "untilSec": 2.17
      },
      {
       "text": "blamed: colour blindness",
-      "atSec": 2.38,
+      "atSec": 2.57,
       "x": 929,
       "y": 701,
       "size": 64,
@@ -2429,11 +2421,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 3.38
+      "untilSec": 3.45
      },
      {
       "text": "the driver, or his oiler",
-      "atSec": 4.18,
+      "atSec": 4.25,
       "x": 929,
       "y": 701,
       "size": 64,
@@ -2442,11 +2434,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 5.92
+      "untilSec": 6.17
      },
      {
       "text": "both had died",
-      "atSec": 6.72,
+      "atSec": 6.97,
       "x": 929,
       "y": 701,
       "size": 64,
@@ -2455,11 +2447,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 8.12
+      "untilSec": 8.25
      },
      {
       "text": "Neither was ever tested.",
-      "atSec": 8.22,
+      "atSec": 8.35,
       "x": 140,
       "y": 860,
       "size": 76,
@@ -2477,13 +2469,13 @@
        0,
        0
       ],
-      "atSec": 2.48,
+      "atSec": 2.67,
       "pen": true,
       "d": "M 1173 321 L 1155 344 M 1140 364 L 1122 387 M 1107 406 L 1089 430 M 1074 449 L 1055 472 M 1041 492 L 1022 515 M 1007 534 L 989 558 M 974 577 L 956 600 M 941 620 L 923 643 M 908 662 L 890 686",
       "width": 6,
       "color": "#E3241B",
       "drawSec": 2.0,
-      "offSec": 9.75
+      "offSec": 9.4
      },
      {
       "kind": "ring",
@@ -2491,11 +2483,11 @@
        845,
        745
       ],
-      "atSec": 3.28,
+      "atSec": 3.47,
       "r": 40,
       "color": "#E3241B",
       "pop": 4,
-      "offSec": 9.75
+      "offSec": 9.4
      }
     ]
    },
@@ -2504,11 +2496,11 @@
   {
    "id": "O_wools",
    "beats": [
-    "E02-A2-41",
-    "E02-A2-42"
+    "E02-A2-37",
+    "E02-A2-38"
    ],
-   "start": 100.33,
-   "end": 105.74,
+   "start": 96.86,
+   "end": 102.03,
    "component": "ObjectEntrance",
    "assets": [
     "TRN-001",
@@ -2539,7 +2531,7 @@
       ],
       "w": 500,
       "rot": -1.5,
-      "atSec": 0.18,
+      "atSec": 0.16,
       "enter": {
        "kind": "setDown",
        "from": "bottom",
@@ -2561,7 +2553,7 @@
       ],
       "w": 590,
       "rot": 1.0,
-      "atSec": 2.12,
+      "atSec": 1.96,
       "enter": {
        "kind": "slide",
        "from": "bottom",
@@ -2583,7 +2575,7 @@
       ],
       "w": 520,
       "rot": -1,
-      "atSec": 3.99,
+      "atSec": 3.93,
       "enter": {
        "kind": "slide",
        "from": "right",
@@ -2596,14 +2588,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-41",
-     100.33,
-     102.96
+     "E02-A2-37",
+     96.86,
+     99.32
     ],
     [
-     "E02-A2-42",
-     102.96,
-     105.74
+     "E02-A2-38",
+     99.32,
+     102.03
     ]
    ],
    "transitionIn": "cut",
@@ -2636,7 +2628,7 @@
     "labels": [
      {
       "text": "A WOOL TEST TABLE · LONDON · 1884",
-      "atSec": 4.74,
+      "atSec": 4.68,
       "x": 1590,
       "y": 935,
       "size": 24,
@@ -2650,11 +2642,11 @@
   {
    "id": "P_2012",
    "beats": [
-    "E02-A2-43",
-    "E02-A2-44"
+    "E02-A2-39",
+    "E02-A2-40"
    ],
-   "start": 105.74,
-   "end": 111.14,
+   "start": 102.03,
+   "end": 106.78,
    "component": "CutoutRig",
    "assets": [
     "TRN-001",
@@ -2673,14 +2665,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-43",
-     105.74,
-     109.13
+     "E02-A2-39",
+     102.03,
+     104.58
     ],
     [
-     "E02-A2-44",
-     109.13,
-     111.14
+     "E02-A2-40",
+     104.58,
+     106.78
     ]
    ],
    "transitionIn": "cut",
@@ -2787,12 +2779,11 @@
   {
    "id": "Q_stakes",
    "beats": [
-    "E02-A2-45",
-    "E02-A2-46",
-    "E02-A2-47"
+    "E02-A2-41",
+    "E02-A2-42"
    ],
-   "start": 111.14,
-   "end": 117.86,
+   "start": 106.78,
+   "end": 113.03,
    "component": "KineticLine",
    "assets": [
     "TRN-001",
@@ -2812,19 +2803,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-45",
-     111.14,
-     113.17
+     "E02-A2-41",
+     106.78,
+     109.9
     ],
     [
-     "E02-A2-46",
-     113.17,
-     115.53
-    ],
-    [
-     "E02-A2-47",
-     115.53,
-     117.86
+     "E02-A2-42",
+     109.9,
+     113.03
     ]
    ],
    "transitionIn": "cut",
@@ -2869,7 +2855,7 @@
         "words": [
          {
           "text": "Colour blindness",
-          "atSec": 0.46
+          "atSec": 0.4
          }
         ]
        },
@@ -2879,30 +2865,30 @@
         "words": [
          {
           "text": "wasn't",
-          "atSec": 0.46
+          "atSec": 0.4
          },
          {
           "text": "a",
-          "atSec": 0.46,
+          "atSec": 0.4,
           "accent": true,
-          "markSec": 2.53
+          "markSec": 2.3
          },
          {
           "text": "curiosity",
-          "atSec": 0.46,
+          "atSec": 0.4,
           "accent": true,
-          "markSec": 2.53
+          "markSec": 2.3
          },
          {
           "text": "anymore.",
-          "atSec": 0.46,
+          "atSec": 0.4,
           "accent": true,
-          "markSec": 2.53
+          "markSec": 2.3
          }
         ]
        }
       ],
-      "untilSec": 3.1
+      "untilSec": 2.93
      },
      {
       "plain": true,
@@ -2917,7 +2903,7 @@
         "words": [
          {
           "text": "People believed",
-          "atSec": 3.65
+          "atSec": 3.48
          }
         ]
        },
@@ -2927,27 +2913,27 @@
         "words": [
          {
           "text": "it",
-          "atSec": 3.65,
+          "atSec": 3.48,
           "accent": true,
-          "markSec": 3.65
+          "markSec": 3.48
          },
          {
           "text": "could",
-          "atSec": 3.65,
+          "atSec": 3.48,
           "accent": true,
-          "markSec": 3.65
+          "markSec": 3.48
          },
          {
           "text": "cost",
-          "atSec": 3.65,
+          "atSec": 3.48,
           "accent": true,
-          "markSec": 3.65
+          "markSec": 3.48
          },
          {
           "text": "lives.",
-          "atSec": 3.65,
+          "atSec": 3.48,
           "accent": true,
-          "markSec": 3.65
+          "markSec": 3.48
          }
         ]
        }
@@ -2973,61 +2959,61 @@
   {
    "id": "R_red",
    "beats": [
-    "E02-A2-48",
-    "E02-A2-49",
-    "E02-A2-50"
+    "E02-A2-43",
+    "E02-A2-44",
+    "E02-A2-45"
    ],
-   "start": 117.86,
-   "end": 126.83,
+   "start": 113.03,
+   "end": 121.36,
    "component": "FootagePlate",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-016",
-    "SRC-116",
     "SRC-111",
     "LOK-037",
+    "VIS-016",
     "TXT-010"
    ],
    "props": {
-    "srcId": "SRC-116",
-    "file": "public/assets/sources/signal_sunset_pixabay365063.mp4",
+    "srcId": "SRC-111",
+    "file": "public/assets/sources/klmonorail_signal_pexels38272667.mp4",
     "kind": "video",
     "size": [
      1920,
      1080
     ],
-    "clipStartSec": 20.0,
-    "push": 0.02,
+    "clipStartSec": 2.0,
+    "push": 0.03,
     "warmth": [
      0,
      0
     ],
-    "zoom": 1.9,
-    "focusX": 0.66,
-    "focus": 0.42,
-    "startSec": 5.64,
-    "cutIn": true
+    "zoom": 1.35,
+    "focusX": 0.22,
+    "focus": 0.5,
+    "startSec": -1
    },
    "beatTimes": [
     [
-     "E02-A2-48",
-     117.86,
-     121.13
+     "E02-A2-43",
+     113.03,
+     115.58
     ],
     [
-     "E02-A2-49",
-     121.13,
-     124.63
+     "E02-A2-44",
+     115.58,
+     117.96
     ],
     [
-     "E02-A2-50",
-     124.63,
-     126.83
+     "E02-A2-45",
+     117.96,
+     121.36
     ]
    ],
    "transitionIn": "cut",
+   "shotType": "FTM",
+   "shotTypeWhy": "a red signal today, full frame (PolyMatter, New Car, 0:46: the thing itself as footage)",
    "themeId": "LOK-037",
    "groundInTheme": true,
    "clean": true,
@@ -3045,7 +3031,7 @@
      0.22,
      0.5
     ],
-    "push": 0.02
+    "push": 0.03
    },
    "overlay": {
     "labels": [
@@ -3065,12 +3051,11 @@
   {
    "id": "S_rail",
    "beats": [
-    "E02-A2-51",
-    "E02-A2-52",
-    "E02-A2-53"
+    "E02-A2-46",
+    "E02-A2-47"
    ],
-   "start": 126.83,
-   "end": 134.23,
+   "start": 121.36,
+   "end": 127.72,
    "component": "CutoutRig",
    "assets": [
     "TRN-001",
@@ -3087,19 +3072,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-51",
-     126.83,
-     130.09
+     "E02-A2-46",
+     121.36,
+     124.82
     ],
     [
-     "E02-A2-52",
-     130.09,
-     132.2
-    ],
-    [
-     "E02-A2-53",
-     132.2,
-     134.23
+     "E02-A2-47",
+     124.82,
+     127.72
     ]
    ],
    "transitionIn": "cut",
@@ -3137,11 +3117,11 @@
   {
    "id": "T_1986",
    "beats": [
-    "E02-A2-54",
-    "E02-A2-55"
+    "E02-A2-48",
+    "E02-A2-49"
    ],
-   "start": 134.23,
-   "end": 139.91,
+   "start": 127.72,
+   "end": 133.2,
    "component": "YearCounter",
    "assets": [
     "TRN-001",
@@ -3159,19 +3139,19 @@
     "to": 1986,
     "unit": "",
     "countFromSec": 0.05,
-    "lockSec": 0.8400000000000001,
+    "lockSec": 0.8200000000000001,
     "startSec": -1
    },
    "beatTimes": [
     [
-     "E02-A2-54",
-     134.23,
-     137.61
+     "E02-A2-48",
+     127.72,
+     131.14
     ],
     [
-     "E02-A2-55",
-     137.61,
-     139.91
+     "E02-A2-49",
+     131.14,
+     133.2
     ]
    ],
    "transitionIn": "cut",
@@ -3212,14 +3192,14 @@
   {
    "id": "U_genes",
    "beats": [
-    "E02-A2-56",
-    "E02-A2-57",
-    "E02-A2-58",
-    "E02-A2-59",
-    "E02-A2-60"
+    "E02-A2-50",
+    "E02-A2-51",
+    "E02-A2-52",
+    "E02-A2-53",
+    "E02-A2-54"
    ],
-   "start": 139.91,
-   "end": 152.24,
+   "start": 133.2,
+   "end": 146.36,
    "component": "KeywordPanel",
    "assets": [
     "TRN-001",
@@ -3240,29 +3220,29 @@
    },
    "beatTimes": [
     [
-     "E02-A2-56",
-     139.91,
-     141.97
+     "E02-A2-50",
+     133.2,
+     136.66
     ],
     [
-     "E02-A2-57",
-     141.97,
-     144.05
+     "E02-A2-51",
+     136.66,
+     139.73
     ],
     [
-     "E02-A2-58",
-     144.05,
-     146.37
+     "E02-A2-52",
+     139.73,
+     141.76
     ],
     [
-     "E02-A2-59",
-     146.37,
-     148.81
+     "E02-A2-53",
+     141.76,
+     144.0
     ],
     [
-     "E02-A2-60",
-     148.81,
-     152.24
+     "E02-A2-54",
+     144.0,
+     146.36
     ]
    ],
    "transitionIn": "cut",
@@ -3383,21 +3363,21 @@
      },
      {
       "d": "M 517.0 744 h 116 v 40 h -116 Z M 647.0 744 h 116 v 40 h -116 Z",
-      "atSec": 0.4,
+      "atSec": 0.58,
       "sec": 0.4,
       "fill": "#E8372C",
       "glow": true
      },
      {
       "d": "M 517.0 788 h 116 v 40 h -116 Z M 647.0 788 h 116 v 40 h -116 Z",
-      "atSec": 1.12,
+      "atSec": 1.38,
       "sec": 0.4,
       "fill": "#2DB34E",
       "glow": true
      },
      {
       "d": "M 1437.0 744 h 116 v 40 h -116 Z M 1567.0 744 h 116 v 40 h -116 Z",
-      "atSec": 6.78,
+      "atSec": 6.88,
       "sec": 0.4,
       "fill": "#2F6BFF",
       "glow": true
@@ -3406,7 +3386,7 @@
     "labels": [
      {
       "text": "long-wave, “red”",
-      "atSec": 0.4,
+      "atSec": 0.58,
       "x": 793.0,
       "y": 726,
       "size": 46,
@@ -3414,11 +3394,11 @@
       "face": "headline",
       "ink": "#E8372C",
       "align": "left",
-      "untilSec": 0.67
+      "untilSec": 0.93
      },
      {
       "text": "middle-wave, “green”",
-      "atSec": 1.12,
+      "atSec": 1.38,
       "x": 793.0,
       "y": 786,
       "size": 46,
@@ -3426,11 +3406,11 @@
       "face": "headline",
       "ink": "#4FD072",
       "align": "left",
-      "untilSec": 3.54
+      "untilSec": 3.68
      },
      {
       "text": "side by side on the X",
-      "atSec": 4.14,
+      "atSec": 4.28,
       "x": 793.0,
       "y": 750,
       "size": 46,
@@ -3438,11 +3418,11 @@
       "face": "headline",
       "ink": "#F4EBDC",
       "align": "left",
-      "untilSec": 6.33
+      "untilSec": 6.43
      },
      {
       "text": "three pigments",
-      "atSec": 6.78,
+      "atSec": 6.88,
       "x": 1560,
       "y": 92,
       "size": 56,
@@ -3450,11 +3430,11 @@
       "face": "headline",
       "ink": "#F4EBDC",
       "align": "center",
-      "untilSec": 8.71
+      "untilSec": 8.81
      },
      {
       "text": "changes in this pair: red-green colour blindness",
-      "atSec": 9.16,
+      "atSec": 9.26,
       "x": 150,
       "y": 950,
       "size": 46,
@@ -3480,12 +3460,11 @@
   {
    "id": "V_question",
    "beats": [
-    "E02-A2-61",
-    "E02-A2-62",
-    "E02-A2-63"
+    "E02-A2-55",
+    "E02-A2-56"
    ],
-   "start": 152.24,
-   "end": 159.16,
+   "start": 146.36,
+   "end": 152.61,
    "component": "FootagePlate",
    "assets": [
     "TRN-001",
@@ -3516,19 +3495,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-61",
-     152.24,
-     154.71
+     "E02-A2-55",
+     146.36,
+     149.58
     ],
     [
-     "E02-A2-62",
-     154.71,
-     157.01
-    ],
-    [
-     "E02-A2-63",
-     157.01,
-     159.16
+     "E02-A2-56",
+     149.58,
+     152.61
     ]
    ],
    "transitionIn": "cut",
@@ -3548,7 +3522,7 @@
      },
      {
       "text": "To test what, exactly?",
-      "atSec": 5.07,
+      "atSec": 4.34,
       "x": 140,
       "y": 860,
       "size": 76,
@@ -3563,11 +3537,11 @@
   {
    "id": "W_young",
    "beats": [
-    "E02-A2-64",
-    "E02-A2-65"
+    "E02-A2-57",
+    "E02-A2-58"
    ],
-   "start": 159.16,
-   "end": 165.37,
+   "start": 152.61,
+   "end": 158.72,
    "component": "LayerStage",
    "assets": [
     "TRN-001",
@@ -3608,14 +3582,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-64",
-     159.16,
-     162.31
+     "E02-A2-57",
+     152.61,
+     155.41
     ],
     [
-     "E02-A2-65",
-     162.31,
-     165.37
+     "E02-A2-58",
+     155.41,
+     158.72
     ]
    ],
    "transitionIn": "cut",
@@ -3643,7 +3617,7 @@
     "labels": [
      {
       "text": "Thomas Young",
-      "atSec": 2.87,
+      "atSec": 3.09,
       "x": 1190,
       "y": 150,
       "size": 64,
@@ -3654,11 +3628,11 @@
       "lines": [
        "engraving, 1840"
       ],
-      "untilSec": 5.4
+      "untilSec": 5.52
      },
      {
       "text": "careful",
-      "atSec": 5.55,
+      "atSec": 5.67,
       "x": 1200,
       "y": 420,
       "size": 84,
@@ -3674,12 +3648,12 @@
   {
    "id": "X_note",
    "beats": [
-    "E02-A2-66",
-    "E02-A2-67",
-    "E02-A2-68"
+    "E02-A2-59",
+    "E02-A2-60",
+    "E02-A2-61"
    ],
-   "start": 165.37,
-   "end": 172.59,
+   "start": 158.72,
+   "end": 165.92,
    "component": "PageStage",
    "assets": [
     "TRN-001",
@@ -3708,7 +3682,7 @@
       "y": 2450
      },
      {
-      "atSec": 5.18,
+      "atSec": 5.28,
       "y": 2575
      }
     ],
@@ -3719,7 +3693,7 @@
       670,
       64
      ],
-     "atSec": 5.28,
+     "atSec": 5.380000000000001,
      "dim": 0.62
     },
     "highlights": [
@@ -3730,7 +3704,7 @@
        650,
        52
       ],
-      "atSec": 2.28
+      "atSec": 2.44
      }
     ],
     "source": "",
@@ -3739,19 +3713,19 @@
    },
    "beatTimes": [
     [
-     "E02-A2-66",
-     165.37,
-     168.31
+     "E02-A2-59",
+     158.72,
+     161.52
     ],
     [
-     "E02-A2-67",
-     168.31,
-     170.32
+     "E02-A2-60",
+     161.52,
+     163.85
     ],
     [
-     "E02-A2-68",
-     170.32,
-     172.59
+     "E02-A2-61",
+     163.85,
+     165.92
     ]
    ],
    "transitionIn": "cut",
@@ -3764,11 +3738,11 @@
   {
    "id": "Y1_three",
    "beats": [
-    "E02-A2-69",
-    "E02-A2-70"
+    "E02-A2-62",
+    "E02-A2-63"
    ],
-   "start": 172.59,
-   "end": 178.46,
+   "start": 165.92,
+   "end": 171.52,
    "component": "KineticLine",
    "assets": [
     "TRN-001",
@@ -3787,14 +3761,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-69",
-     172.59,
-     175.97
+     "E02-A2-62",
+     165.92,
+     169.28
     ],
     [
-     "E02-A2-70",
-     175.97,
-     178.46
+     "E02-A2-63",
+     169.28,
+     171.52
     ]
    ],
    "transitionIn": "cut",
@@ -3839,27 +3813,27 @@
         "words": [
          {
           "text": "each",
-          "atSec": 1.9
+          "atSec": 1.66
          },
          {
           "text": "spot",
-          "atSec": 2.28
+          "atSec": 1.96
          },
          {
           "text": "of",
-          "atSec": 2.6
+          "atSec": 2.28
          },
          {
           "text": "your",
-          "atSec": 2.76
+          "atSec": 2.44
          },
          {
           "text": "eye",
-          "atSec": 2.92
+          "atSec": 2.6
          },
          {
           "text": "has",
-          "atSec": 3.12
+          "atSec": 2.82
          }
         ]
        },
@@ -3869,19 +3843,19 @@
         "words": [
          {
           "text": "just",
-          "atSec": 3.38
+          "atSec": 3.1
          },
          {
           "text": "three",
-          "atSec": 3.68,
+          "atSec": 3.36,
           "accent": true,
-          "markSec": 3.68
+          "markSec": 3.36
          },
          {
           "text": "kinds",
-          "atSec": 4.08,
+          "atSec": 3.7,
           "accent": true,
-          "markSec": 3.68
+          "markSec": 3.36
          }
         ]
        },
@@ -3891,15 +3865,15 @@
         "words": [
          {
           "text": "of",
-          "atSec": 4.46
+          "atSec": 4.04
          },
          {
           "text": "light-sensitive",
-          "atSec": 4.58
+          "atSec": 4.16
          },
          {
           "text": "particle.",
-          "atSec": 5.18
+          "atSec": 4.8
          }
         ]
        }
@@ -3925,10 +3899,10 @@
   {
    "id": "Y2_man",
    "beats": [
-    "E02-A2-71"
+    "E02-A2-64"
    ],
-   "start": 178.46,
-   "end": 181.39,
+   "start": 171.52,
+   "end": 174.15,
    "component": "PageStage",
    "assets": [
     "TRN-001",
@@ -3964,7 +3938,7 @@
        195,
        34
       ],
-      "atSec": 0.7100000000000001
+      "atSec": 0.6
      }
     ],
     "source": "",
@@ -3973,9 +3947,9 @@
    },
    "beatTimes": [
     [
-     "E02-A2-71",
-     178.46,
-     181.39
+     "E02-A2-64",
+     171.52,
+     174.15
     ]
    ],
    "transitionIn": "cut",
@@ -3984,11 +3958,11 @@
   {
    "id": "Z_key",
    "beats": [
-    "E02-A2-72",
-    "E02-A2-73"
+    "E02-A2-65",
+    "E02-A2-66"
    ],
-   "start": 181.39,
-   "end": 186.67,
+   "start": 174.15,
+   "end": 179.17,
    "component": "LayerStage",
    "assets": [
     "TRN-001",
@@ -4024,14 +3998,14 @@
    },
    "beatTimes": [
     [
-     "E02-A2-72",
-     181.39,
-     184.51
+     "E02-A2-65",
+     174.15,
+     177.02
     ],
     [
-     "E02-A2-73",
-     184.51,
-     186.67
+     "E02-A2-66",
+     177.02,
+     179.17
     ]
    ],
    "transitionIn": "cut",
@@ -4057,12 +4031,12 @@
   {
    "id": "ZA_irony",
    "beats": [
-    "E02-A2-74",
-    "E02-A2-75",
-    "E02-A2-76"
+    "E02-A2-67",
+    "E02-A2-68",
+    "E02-A2-69"
    ],
-   "start": 186.67,
-   "end": 194.95,
+   "start": 179.17,
+   "end": 186.94,
    "component": "KineticLine",
    "assets": [
     "TRN-001",
@@ -4088,10 +4062,10 @@
     "lines": [
      {
       "text": "Young: no “red” fibres",
-      "atSec": 0.43,
-      "untilSec": 1.9100000000000001,
+      "atSec": 0.46,
+      "untilSec": 1.88,
       "strike": {
-       "atSec": 0.48,
+       "atSec": 0.51,
        "sec": 0.3,
        "greyTo": "#BBA999"
       }
@@ -4100,19 +4074,19 @@
    },
    "beatTimes": [
     [
-     "E02-A2-74",
-     186.67,
-     189.65
+     "E02-A2-67",
+     179.17,
+     181.7
     ],
     [
-     "E02-A2-75",
-     189.65,
-     192.75
+     "E02-A2-68",
+     181.7,
+     183.73
     ],
     [
-     "E02-A2-76",
-     192.75,
-     194.95
+     "E02-A2-69",
+     183.73,
+     186.94
     ]
    ],
    "transitionIn": "cut",
@@ -4158,15 +4132,15 @@
         "words": [
          {
           "text": "his",
-          "atSec": 2.06,
+          "atSec": 2.03,
           "accent": true,
-          "markSec": 2.06
+          "markSec": 2.03
          },
          {
           "text": "idea",
-          "atSec": 2.06,
+          "atSec": 2.03,
           "accent": true,
-          "markSec": 2.06
+          "markSec": 2.03
          }
         ]
        },
@@ -4176,20 +4150,20 @@
         "words": [
          {
           "text": "unlocks",
-          "atSec": 2.06,
+          "atSec": 2.03,
           "accent": true,
-          "markSec": 2.06
+          "markSec": 2.03
          },
          {
           "text": "them",
-          "atSec": 2.06,
+          "atSec": 2.03,
           "accent": true,
-          "markSec": 2.06
+          "markSec": 2.03
          }
         ]
        }
       ],
-      "untilSec": 4.74
+      "untilSec": 4.67
      },
      {
       "plain": true,
@@ -4204,7 +4178,7 @@
         "words": [
          {
           "text": "the man those",
-          "atSec": 5.34
+          "atSec": 5.27
          }
         ]
        },
@@ -4214,7 +4188,7 @@
         "words": [
          {
           "text": "fragments",
-          "atSec": 5.34
+          "atSec": 5.27
          }
         ]
        },
@@ -4224,21 +4198,21 @@
         "words": [
          {
           "text": "would",
-          "atSec": 5.34,
+          "atSec": 5.27,
           "accent": true,
-          "markSec": 6.13
+          "markSec": 5.99
          },
          {
           "text": "prove",
-          "atSec": 5.34,
+          "atSec": 5.27,
           "accent": true,
-          "markSec": 6.13
+          "markSec": 5.99
          },
          {
           "text": "wrong",
-          "atSec": 5.34,
+          "atSec": 5.27,
           "accent": true,
-          "markSec": 6.13
+          "markSec": 5.99
          }
         ]
        }
@@ -4247,17 +4221,21 @@
      }
     ]
    },
-   "hitSec": 7.85,
+   "hitSec": 7.5,
+   "callback": {
+    "of": "W_young",
+    "why": "the irony line is about Young himself, the man whose idea unlocks the fragments; only his own portrait says who"
+   },
    "edge": 0.6,
    "shotTypeWhy": "the man himself full frame, his 1840 print, the struck guess beside him (Phil Edwards, 90s, 8:54)"
   },
   {
    "id": "ZB_screen",
    "beats": [
-    "E02-A2-77"
+    "E02-A2-70"
    ],
-   "start": 194.95,
-   "end": 197.95,
+   "start": 186.94,
+   "end": 189.97,
    "component": "SwatchRows",
    "assets": [
     "TRN-027",
@@ -4276,9 +4254,9 @@
    },
    "beatTimes": [
     [
-     "E02-A2-77",
-     194.95,
-     197.95
+     "E02-A2-70",
+     186.94,
+     189.97
     ]
    ],
    "transitionIn": "rgb",
@@ -4306,7 +4284,7 @@
     "labels": [
      {
       "text": "TODAY · A SCREEN, CLOSE UP",
-      "atSec": 0.35,
+      "atSec": 0.25,
       "x": 1800,
       "y": 950,
       "size": 24,

@@ -9,560 +9,504 @@
  [
   "E02-A1-02",
   2.9,
-  5.26,
-  "Cambridge, among them David Hunt and",
+  5.99,
+  "Cambridge, among them David Hunt and John Mollen,",
   "A"
  ],
  [
   "E02-A1-03",
-  5.26,
-  7.48,
-  "John Moland, publishes what a speck of",
+  5.99,
+  9.21,
+  "publishes what a speck of dried tissue told them.",
   "A"
  ],
  [
   "E02-A1-04",
-  7.48,
-  9.62,
-  "dried tissue told them.",
-  "A"
- ],
- [
-  "E02-A1-05",
-  9.62,
-  11.87,
+  9.21,
+  11.48,
   "It's no bigger than about a millimeter,",
   "B"
  ],
  [
+  "E02-A1-05",
+  11.48,
+  14.01,
+  "smaller than a grain of rice in your kitchen,",
+  "B"
+ ],
+ [
   "E02-A1-06",
-  11.87,
-  14.64,
-  "smaller than a grain of rice in your kitchen, and",
+  14.01,
+  17.12,
+  "and it used to be part of a man's eye.",
   "B"
  ],
  [
   "E02-A1-07",
-  14.64,
-  17.56,
-  "it used to be part of a man's eye.",
-  "B"
- ],
- [
-  "E02-A1-08",
-  17.56,
-  20.58,
+  17.12,
+  20.17,
   "What was left of this man's eyes has been kept dried,",
   "C"
  ],
  [
+  "E02-A1-08",
+  20.17,
+  22.86,
+  "in air, for about 150 years.",
+  "C"
+ ],
+ [
   "E02-A1-09",
-  20.58,
-  23.36,
-  "in air, for about 150 years,",
+  22.86,
+  26.0,
+  "And it's about to prove a very old guess",
   "C"
  ],
  [
   "E02-A1-10",
-  23.36,
-  25.54,
-  "and it's about to prove a very old",
+  26.0,
+  28.16,
+  "about his eyes wrong.",
   "C"
  ],
  [
   "E02-A1-11",
-  25.54,
-  27.69,
-  "guess about his eyes wrong.",
+  28.16,
+  32.02,
+  "And the key to why is glowing on the screen in front of you.",
   "C"
  ],
  [
   "E02-A1-12",
-  27.69,
-  29.69,
-  "And the key to why is glowing",
-  "C"
+  32.02,
+  35.46,
+  "The man is John Dalton. For a long time,",
+  "D"
  ],
  [
   "E02-A1-13",
-  29.69,
-  31.85,
-  "on the screen in front of you.",
-  "C"
+  35.46,
+  38.15,
+  "people thought they knew what was wrong with his eyes.",
+  "D"
  ],
  [
   "E02-A1-14",
-  31.85,
-  34.04,
-  "The man is John Dalton.",
+  38.15,
+  40.25,
+  "Today, the real answer.",
   "D"
  ],
  [
   "E02-A1-15",
-  34.04,
-  36.58,
-  "For a long time, people thought they knew what",
+  40.25,
+  43.54,
+  "And a color your screen can't even show you.",
   "D"
  ],
  [
   "E02-A1-16",
-  36.58,
-  38.79,
-  "was wrong with his eyes. Today,",
-  "D"
+  43.54,
+  46.8,
+  "Dalton's own guess? The fluid inside his eyeball",
+  "E"
  ],
  [
   "E02-A1-17",
-  38.79,
-  41.29,
-  "the real answer, and a color your screen",
-  "D"
+  46.8,
+  49.42,
+  "was tinted blue, filtering out the red.",
+  "E"
  ],
  [
   "E02-A1-18",
-  41.29,
-  43.33,
-  "can't even show you.",
-  "D"
+  49.42,
+  52.74,
+  "But the scientist Thomas Young said it was much more",
+  "F"
  ],
  [
   "E02-A1-19",
-  43.33,
-  45.7,
-  "Dalton's own guess? The fluid",
-  "E"
+  52.74,
+  55.17,
+  "simple to suppose something else.",
+  "F"
  ],
  [
   "E02-A1-20",
-  45.7,
-  47.84,
-  "inside his eyeball was tinted blue,",
-  "E"
+  55.17,
+  58.64,
+  "Dalton, Young thought, was missing the fibers in the retina,",
+  "G"
  ],
  [
   "E02-A1-21",
-  47.84,
-  49.98,
-  "filtering out the red.",
-  "E"
+  58.64,
+  61.73,
+  "the back of the eye, meant to perceive red.",
+  "G"
  ],
  [
   "E02-A1-22",
-  49.98,
-  53.24,
-  "But the scientist Thomas Young said it was much more simple",
-  "F"
+  61.73,
+  64.05,
+  "And honestly, fair guess.",
+  "G"
  ],
  [
   "E02-A1-23",
-  53.24,
-  55.4,
-  "to suppose something else.",
-  "F"
+  64.05,
+  66.94,
+  "Dalton himself said the red end of a rainbow from a",
+  "H"
  ],
  [
   "E02-A1-24",
-  55.4,
-  58.32,
-  "Dalton, Young thought, was missing the fibers",
-  "G"
+  66.94,
+  69.06,
+  "prism looked like little more than a",
+  "H"
  ],
  [
   "E02-A1-25",
-  58.32,
-  60.42,
-  "in the retina, the back of the eye,",
-  "G"
+  69.06,
+  71.23,
+  "shade or defect of light.",
+  "H"
  ],
  [
   "E02-A1-26",
-  60.42,
-  63.27,
-  "meant to perceive red. And",
-  "G"
- ],
- [
-  "E02-A1-27",
-  63.27,
-  65.65,
-  "honestly, fair guess.",
-  "G"
- ],
- [
-  "E02-A1-28",
-  65.65,
-  68.79,
-  "Dalton himself said the red end of a rainbow from a prism",
-  "H"
- ],
- [
-  "E02-A1-29",
-  68.79,
-  70.81,
-  "looked like little more than a shade",
-  "H"
- ],
- [
-  "E02-A1-30",
-  70.81,
-  72.93,
-  "or defect of light.",
-  "H"
- ],
- [
-  "E02-A1-31",
-  72.93,
-  75.67,
+  71.23,
+  73.57,
   "Most people since Young went with it.",
   "I"
  ],
  [
-  "E02-A1-32",
-  75.67,
-  78.55,
-  "So what did the speck actually say?",
+  "E02-A1-27",
+  73.57,
+  75.66,
+  "So what did the spec actually say?",
   "J"
  ],
  [
-  "E02-A1-33",
-  78.55,
-  82.01,
-  "The team copied short stretches of the genes that build the eye's color",
+  "E02-A1-28",
+  75.66,
+  78.18,
+  "The team copied short stretches of the",
   "J"
  ],
  [
-  "E02-A1-34",
-  82.01,
-  84.15,
-  "pigments, over and over,",
+  "E02-A1-29",
+  78.18,
+  80.37,
+  "genes that build the eye's color pigments,",
   "J"
  ],
  [
-  "E02-A1-35",
-  84.15,
-  86.37,
-  "until there was enough to read.",
+  "E02-A1-30",
+  80.37,
+  83.62,
+  "over and over until there was enough to read.",
   "J"
  ],
  [
-  "E02-A1-36",
-  86.37,
-  88.57,
+  "E02-A1-31",
+  83.62,
+  85.88,
   "They found the gene for one pigment,",
   "J"
  ],
  [
-  "E02-A1-37",
-  88.57,
-  90.85,
+  "E02-A1-32",
+  85.88,
+  88.08,
   "the one Young said was missing.",
   "J"
  ],
  [
-  "E02-A1-38",
-  90.85,
-  93.81,
+  "E02-A1-33",
+  88.08,
+  90.62,
   "The red one was there.",
   "J"
  ],
  [
-  "E02-A1-39",
-  93.81,
-  96.33,
-  "So if the red one was there, what",
+  "E02-A1-34",
+  90.62,
+  92.73,
+  "So if the red one was there,",
   "J"
  ],
  [
-  "E02-A1-40",
-  96.33,
-  99.28,
-  "was missing? We'll get there.",
+  "E02-A1-35",
+  92.73,
+  95.71,
+  "what was missing? We'll get there.",
   "J"
  ],
  [
-  "E02-A1-41",
-  99.28,
-  102.61,
-  "Young had picked the wrong one. The guess most people had",
+  "E02-A1-36",
+  95.71,
+  98.12,
+  "Young had picked the wrong one. The guess",
   "K"
  ],
  [
-  "E02-A1-42",
-  102.61,
-  104.78,
-  "trusted was wrong.",
+  "E02-A1-37",
+  98.12,
+  100.3,
+  "most people had trusted was wrong.",
   "K"
  ],
  [
-  "E02-A1-43",
-  104.78,
-  107.78,
+  "E02-A1-38",
+  100.3,
+  103.72,
   "But hang on, how does a piece of a man's eye",
   "L"
  ],
  [
-  "E02-A1-44",
-  107.78,
-  109.79,
+  "E02-A1-39",
+  103.72,
+  106.09,
   "even make it to 1995?",
   "L"
  ],
  [
-  "E02-A1-45",
-  109.79,
-  112.35,
-  "That story starts with a flower, a pink",
+  "E02-A1-40",
+  106.09,
+  108.27,
+  "That story starts with a flower,",
   "L"
  ],
  [
-  "E02-A1-46",
-  112.35,
-  114.57,
-  "geranium, nothing rare, the kind you've",
+  "E02-A1-41",
+  108.27,
+  110.75,
+  "a pink geranium, nothing rare,",
   "L"
  ],
  [
-  "E02-A1-47",
-  114.57,
-  116.71,
-  "probably walked past this week.",
+  "E02-A1-42",
+  110.75,
+  113.33,
+  "the kind you've probably walked past this week.",
   "L"
  ],
  [
-  "E02-A1-48",
-  116.71,
-  118.83,
+  "E02-A1-43",
+  113.33,
+  115.42,
   "By day, to him, it looked",
   "L"
  ],
  [
-  "E02-A1-49",
-  118.83,
-  120.86,
+  "E02-A1-44",
+  115.42,
+  117.58,
   "almost exactly sky blue.",
   "L"
  ],
  [
-  "E02-A1-50",
-  120.86,
-  123.12,
+  "E02-A1-45",
+  117.58,
+  119.81,
   "By candlelight, in his words,",
   "L"
  ],
  [
-  "E02-A1-51",
-  123.12,
-  126.04,
+  "E02-A1-46",
+  119.81,
+  122.62,
   "it became what I called red.",
   "L"
  ],
  [
-  "E02-A1-52",
-  126.04,
-  128.22,
+  "E02-A1-47",
+  122.62,
+  124.74,
   "Dalton guessed a blue fluid in his eyes",
   "M"
  ],
  [
-  "E02-A1-53",
-  128.22,
-  130.44,
-  "was to blame, and he wanted that",
+  "E02-A1-48",
+  124.74,
+  126.82,
+  "was to blame, and he wanted that tested.",
   "M"
  ],
  [
-  "E02-A1-54",
-  130.44,
-  132.72,
-  "So he asked for his own eyes to be",
+  "E02-A1-49",
+  126.82,
+  129.64,
+  "So, he asked for his own eyes to be",
   "N"
  ],
  [
-  "E02-A1-55",
-  132.72,
-  135.04,
+  "E02-A1-50",
+  129.64,
+  131.95,
   "examined, after he died.",
   "N"
  ],
  [
-  "E02-A1-56",
-  135.04,
-  137.34,
+  "E02-A1-51",
+  131.95,
+  134.24,
   "When he died, his doctor, Joseph",
   "O"
  ],
  [
-  "E02-A1-57",
-  137.34,
-  139.86,
+  "E02-A1-52",
+  134.24,
+  136.58,
   "Ransom, did exactly that.",
   "O"
  ],
  [
-  "E02-A1-58",
-  139.86,
-  141.94,
-  "Ransom collected the fluids of one eye",
+  "E02-A1-53",
+  136.58,
+  140.17,
+  "Ransom collected the fluids of one eye into watch glasses.",
   "P"
  ],
  [
-  "E02-A1-59",
-  141.94,
-  144.08,
-  "into watch glasses.",
-  "P"
- ],
- [
-  "E02-A1-60",
-  144.08,
-  147.44,
+  "E02-A1-54",
+  140.17,
+  143.58,
   "A watch glass is a small, shallow, curved glass dish,",
   "P"
  ],
  [
-  "E02-A1-61",
-  147.44,
-  150.38,
+  "E02-A1-55",
+  143.58,
+  146.28,
   "like the glass over a pocket watch's face.",
   "P"
  ],
  [
-  "E02-A1-62",
-  150.38,
-  152.62,
+  "E02-A1-56",
+  146.28,
+  148.96,
   "And the fluids were clear, perfectly",
   "Q"
  ],
  [
-  "E02-A1-63",
-  152.62,
-  154.79,
-  "pellucid, the report says.",
+  "E02-A1-57",
+  148.96,
+  150.94,
+  "pellucid, the report says,",
   "Q"
  ],
  [
-  "E02-A1-64",
-  154.79,
-  157.83,
-  "Basically, see -through, no blue.",
+  "E02-A1-58",
+  150.94,
+  153.84,
+  "basically see -through, no blue.",
   "R"
  ],
  [
-  "E02-A1-65",
-  157.83,
-  160.59,
+  "E02-A1-59",
+  153.84,
+  155.94,
   "Well, there goes Dalton's guess.",
   "R"
  ],
  [
-  "E02-A1-66",
-  160.59,
-  163.71,
+  "E02-A1-60",
+  155.94,
+  159.9,
   "But here's the thing, Ransom didn't throw the eyes away.",
   "S"
  ],
  [
-  "E02-A1-67",
-  163.71,
-  166.27,
-  "He kept them dried,",
+  "E02-A1-61",
+  159.9,
+  162.29,
+  "He kept them dried, in air,",
   "S"
  ],
  [
-  "E02-A1-68",
-  166.27,
-  168.49,
-  "in air, not in any fluid.",
+  "E02-A1-62",
+  162.29,
+  165.72,
+  "not in any fluid. And fragments survived.",
   "S"
  ],
  [
-  "E02-A1-69",
-  168.49,
-  170.78,
-  "And fragments survived.",
-  "S"
- ],
- [
-  "E02-A1-70",
-  170.78,
-  174.02,
+  "E02-A1-63",
+  165.72,
+  168.32,
   "Those are the fragments that spec came from.",
   "T"
  ],
  [
-  "E02-A1-71",
-  174.02,
-  177.0,
-  "Two famous guesses. Dalton's fell",
+  "E02-A1-64",
+  168.32,
+  171.66,
+  "Two famous guesses. Dalton's fell to a",
   "T"
  ],
  [
-  "E02-A1-72",
-  177.0,
-  179.15,
-  "to a watch glass. Young's",
+  "E02-A1-65",
+  171.66,
+  175.08,
+  "watch glass, Young's fell to a spec of DNA.",
   "T"
  ],
  [
-  "E02-A1-73",
-  179.15,
-  181.25,
-  "fell to a speck of DNA.",
-  "T"
- ],
- [
-  "E02-A1-74",
-  181.25,
-  184.25,
-  "Which leaves the real question, what was actually",
+  "E02-A1-66",
+  175.08,
+  177.66,
+  "Which leaves the real question, what was",
   "U"
  ],
  [
-  "E02-A1-75",
-  184.25,
-  186.31,
-  "different about his eyes?",
+  "E02-A1-67",
+  177.66,
+  179.68,
+  "actually different about his eyes?",
   "U"
  ],
  [
-  "E02-A1-76",
-  186.31,
-  188.53,
-  "And why is the answer hiding in the screen",
+  "E02-A1-68",
+  179.68,
+  181.76,
+  "And why is the answer hiding in",
   "U"
  ],
  [
-  "E02-A1-77",
-  188.53,
-  190.53,
-  "you're watching right now?",
+  "E02-A1-69",
+  181.76,
+  183.89,
+  "the screen you're watching right now?",
   "U"
  ],
  [
-  "E02-A1-78",
-  190.53,
-  193.24,
+  "E02-A1-70",
+  183.89,
+  186.3,
   "The catch? That answer sat in those",
   "V"
  ],
  [
-  "E02-A1-79",
-  193.24,
-  195.32,
+  "E02-A1-71",
+  186.3,
+  188.42,
   "dried fragments for about 150",
   "V"
  ],
  [
-  "E02-A1-80",
-  195.32,
-  197.64,
+  "E02-A1-72",
+  188.42,
+  190.82,
   "years, waiting for a way to read",
   "V"
  ],
  [
-  "E02-A1-81",
-  197.64,
-  200.6,
+  "E02-A1-73",
+  190.82,
+  193.56,
   "it.",
   "V"
  ]

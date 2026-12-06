@@ -23,13 +23,21 @@ from six_channel_kit import (Act, SRC, CREAM, INKD, SAFFRON, SIGNAL, ROSE, FORES
 G1 = os.path.join(HERE, "..", "gate1_act1")
 LIB = os.path.join(HERE, "..", "..", "..", "library")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(LIB, "src", "episodes", "ep02-act01.json")
-ROWS = json.load(open(os.path.join(G1, "act1_rows.json")))
-A = Act(ROWS, json.load(open(os.path.join(HERE, "..", "voice", "01_fragments_paced160_words.json"))), "E02-A1")
+# Sam re-recorded act 1 on 6 Dec 2026 (01_fragments_v2.mp3, used as recorded, NAR-010): beats re-cut on the new words
+# (gate1_act1/cut_beats.py -> act1_cuts.json); the shot list below keeps its old beat numbers and time hints, mapped
+# through T (old paced take -> new take, matched word by word; kit/retime.py).
+sys.path.insert(0, os.path.join(HERE, "..", "..", "kit"))
+from retime import build
+W_OLD = json.load(open(os.path.join(HERE, "..", "voice", "01_fragments_paced160_words.json")))
+W_NEW = json.load(open(os.path.join(HERE, "..", "voice", "01_fragments_v2_words.json")))
+T = build(W_OLD, W_NEW)
+ROWS = [[b[0], "1", b[1], b[2]] for b in json.load(open(os.path.join(G1, "act1_cuts.json")))]
+A = Act(ROWS, W_NEW, "E02-A1")
+A.retake(json.load(open(os.path.join(G1, "act1_rows_paced160.json"))), T)
 B, word, say, credit, pquote, cue = A.B, A.word, A.say, A.credit, A.pquote, A.cue
 A.reserved = {}  # (ObjectEntrance and KineticLine are no longer carriers)
-ACT_END = A.BEAT["E02-A1-81"][1]
-assert len(ROWS) == 81 and abs(ACT_END - 200.60) < 0.01
-VOICE_SEC = 198.06
+ACT_END = max(v[1] for v in A.BEAT.values())
+VOICE_SEC = 191.22  # 01_fragments_v2.mp3 length (last word ends 191.02)
 SKY, RED = "#86B5E8", "#E5432B"  # Dalton's reported colours (1798), data colours
 
 def photo_xy(size, zoom, focus, pt):
@@ -133,7 +141,7 @@ credit(d, "TODAY", None, 1800, 84, ink=INKD)  # Designer 4 Dec: dark ink on the 
 
 # ================================================================ E · THE SCREEN (27.69-31.85): the real sub-pixels full frame
 e = A.footage_full(B(12, 13), "E_screen", *LED, clip_start=1.0, why="a glowing display today, its lights close up, full frame (PolyMatter, New Car, 0:46: the thing itself as footage)")
-credit(e, "TODAY · LIGHTS OF A DISPLAY, CLOSE UP", word("screen", 29.0), 1800, 84)
+credit(e, "TODAY · LIGHTS OF A DISPLAY, CLOSE UP", word("screen", T(29.0)), 1800, 84)
 
 # ================================================================ F1 · JOHN DALTON (31.85-38.79): the man, his 1834 print full frame (person; Phil Edwards, 90s, 8:54)
 F_Z, F_F = 1.0, (0.5, 0.30)
@@ -144,7 +152,7 @@ say(f1, "John Dalton", word("john"), 120, 860, size=88, ink=SAFFRON)  # accent: 
 # ================================================================ F2 · THE PROMISE (38.79-43.33): the turn card, words on near-black (Search Party, Serbian fans, 17:37)
 f2 = A.words_on_black(B(17, 18), "F2_promise", ground=INK_HELD((820, 420)), shotType="CRD",  # Sam 4 Dec (Gate 2): the promise on the plain near-black panel
                       why="the act's turn: a card of words on near-black (Search Party, Serbian fans, 17:37)")
-T_REAL, T_COL = word("today"), word("color", 40.0)
+T_REAL, T_COL = word("today"), word("color", T(40.0))
 q1 = pquote(f2, [(150, 330, [("Today:", T_REAL)]), (150, 500, [("the", T_REAL + 0.6), ("real", word("real"), True), ("answer.", word("answer"), True)])], size=150, until=T_COL - 0.35)
 TC = T_COL - 0.2  # the whole line up at once, read as it is said (Vox shows the full quote)
 q2 = pquote(f2, [(150, 260, [("A", TC), ("colour", TC)]), (150, 440, [("your", TC), ("screen", TC)]), (150, 640, [("can't", TC, True), ("show", TC, True), ("you.", TC, True)])], size=170, mark=SIGNAL)
@@ -175,7 +183,7 @@ i_ = A.photo_full(B(24, 25, 26, 27), "I_retina", *HOOPER, "DOC", "the real 1803 
                   zoom=I_Z, focus=I_F, push=0.0, travel=[0, 10], ground_class="PAGE", groundClassWhy="the plate's own page fills the frame (CHANNEL_GRAMMAR document: page fills the frame 49%)")
 A.pen(i_, "ring", photo_xy(HOOPER[2], I_Z, I_F, (1170, 2330)), word("retina"), r=230, ry=120, offSec=round(word("perceive") - 0.3 - i_["start"], 2))
 say(i_, "the retina", word("retina"), 1060, 900, size=72, ink=INKD, halo=False, until=word("perceive") - 0.3)
-pquote(i_, [(1060, 880, [("“…to", word("perceive") - 0.2), ("perceive", word("perceive"), True), ("red”", word("red", 61.0), True)])], "THOMAS YOUNG · 1807", (1060, 975), size=80, ink=INKD, until=word("fair") - 0.3)
+pquote(i_, [(1060, 880, [("“…to", word("perceive") - 0.2), ("perceive", word("perceive"), True), ("red”", word("red", T(61.0)), True)])], "THOMAS YOUNG · 1807", (1060, 975), size=80, ink=INKD, until=word("fair") - 0.3)
 say(i_, "Fair guess.", word("fair"), 1060, 900, size=88, ink=INKD, halo=False)
 cue("SFX-026", word("retina"), -26.0)
 
@@ -183,29 +191,29 @@ cue("SFX-026", word("retina"), -26.0)
 j = A.photo_full(B(28, 29, 30, 31), "J_prism", *PRISM, "FTM", "a present-day photo of a prism throwing its colours, full frame; Dalton's words over the picture they belong to (PolyMatter, New Car, 10:32)",
                  zoom=1.35, focus=(0.5, 0.42), push=0.03, theme=ROSE)
 JQ = word("little")
-pquote(j, [(140, 130, [("“…little", JQ), ("more", JQ), ("than", JQ), ("a", JQ), ("shade,", word("shade"), True)]), (140, 250, [("or", word("or", 70.5)), ("defect", word("defect")), ("of", word("of", 71.3)), ("light”", word("light"))])],
+pquote(j, [(140, 130, [("“…little", JQ), ("more", JQ), ("than", JQ), ("a", JQ), ("shade,", word("shade"), True)]), (140, 250, [("or", word("or", T(70.5))), ("defect", word("defect")), ("of", word("of", T(71.3))), ("light”", word("light"))])],
        "JOHN DALTON · 1798", (140, 960), size=88)
 
 
 # ================================================================ L · THE COPIES (75.67-86.37): gel work at a bench today, the question, then the copying (footage; Search Party, Serbian fans, 0:08)
 l = A.footage_full(B(32, 33, 34, 35), "L_copies", *ROBOT, clip_start=2.0, rate=0.9, shade={"side": "bottom", "amount": 0.62, "reach": 0.5},  # Designer 4 Dec: the caption sat on the white plate
                    why="a pipetting machine at work today, full frame, the caption on a darkened lower edge (Search Party, Serbian fans, 0:08)")
-say(l, "So what did the speck say?", word("so", 75.5), 120, 860, size=72, until=word("team", 78.5) - 0.2)
-say(l, "copied, over and over", word("over", 82.0), 120, 860, size=72, until=word("enough") - 0.2, ink=SAFFRON)  # accent (Sam 6 Dec)
+say(l, "So what did the speck say?", word("so", T(75.5)), 120, 860, size=72, until=word("team", T(78.5)) - 0.2)
+say(l, "copied, over and over", word("over", T(82.0)), 120, 860, size=72, until=word("enough") - 0.2, ink=SAFFRON)  # accent (Sam 6 Dec)
 say(l, "until there was enough to read", word("enough"), 120, 860, size=72)
 credit(l, "TODAY · NOT THE 1995 LAB", None, 1800, 84, ink=INKD)
 
 # ================================================================ M · WHAT THE SPECK SAID (86.37-99.28): one near-black panel held, the result in plain words (text; Search Party, Serbian fans, 17:37)
 m = A.footage_full(B(36, 37, 38, 39, 40), "M_result", *TRAY, clip_start=0.0, rate=0.44, shade={"side": "left", "amount": 0.62}, uses=["SRC-074", "SRC-070"], shotType="DAT",
                    why="the result as one value landing over its own darkened footage, sample tubes racked at a bench today (PolyMatter, New Car, 0:02-0:16)")
-M_RED = word("red", 91.5)
+M_RED = word("red", T(91.5))
 mq = pquote(m, [(150, 200, [("The", word("found")), ("“red”", word("found"), True)]), (150, 430, [("pigment", word("found")), ("gene:", word("found"))]),
-                (150, 670, [("present.", M_RED, True)])], "HUNT ET AL. · SCIENCE · 1995 · P. 985", (150, 900), size=210, mark=SIGNAL, until=word("what", 95.4) - 0.3)
+                (150, 670, [("present.", M_RED, True)])], "HUNT ET AL. · SCIENCE · 1995 · P. 985", (150, 900), size=210, mark=SIGNAL, until=word("what", T(95.4)) - 0.3)
 for w_ in mq["lines"][2]["words"]:
     w_["markSec"] = round(M_RED - m["start"], 2)
 mq["lines"][0]["words"][1]["markSec"] = round(word("found") - m["start"], 2)
 mq["markInk"] = "#FFF6EA"
-mq2 = pquote(m, [(150, 330, [("So", word("what", 95.4)), ("what", word("what", 95.4)), ("was", word("was", 96.0))]), (150, 560, [("missing?", word("was", 96.0), True)])], size=200, mark=SIGNAL)
+mq2 = pquote(m, [(150, 330, [("So", word("what", T(95.4))), ("what", word("what", T(95.4))), ("was", word("was", T(96.0)))]), (150, 560, [("missing?", word("was", T(96.0)), True)])], size=200, mark=SIGNAL)
 mq2["markInk"] = "#FFF6EA"
 # Gate 3: the sub impact under "present." dropped (hit-check: no picture hit over the moving tray; SOUND.md fewer effects)
 
@@ -213,44 +221,44 @@ mq2["markInk"] = "#FFF6EA"
 N_Y = 2590
 n = A.page_full(B(41, 42), "N_wrong", *YOUNG, Y_COLS, [(0, N_Y)], callback={"of": "H_young", "why": "the guess is struck on the very page that printed it: only Young's own line can be crossed out"}, spot=([1080, 2690, 830, 50], 99.4, 0.5))
 pa, pb = page_xy(Y_COLS, N_Y, (1090, 2716)), page_xy(Y_COLS, N_Y, (1275, 2716))
-A.mark(n, "path", [0, 0], word("wrong", 100.0) - 0.1, d=f"M {pa[0]} {pa[1]} L {pb[0]} {pb[1]}", width=8, color=SIGNAL)
+A.mark(n, "path", [0, 0], word("wrong", T(100.0)) - 0.1, d=f"M {pa[0]} {pa[1]} L {pb[0]} {pb[1]}", width=8, color=SIGNAL)
 
 # ================================================================ O · HOW DID IT GET TO 1995? (104.78-109.79): dissolve to Manchester in 1794, his town (archival map, full frame)
 MAN = P(GB, "manchester")
 O_CAM0, O_CAM1 = {"center": [MAN[0] + 160, MAN[1] + 40], "zoom": 3.4}, {"center": [MAN[0] + 60, MAN[1] + 10], "zoom": 4.4}
-o = A.map_shot(B(43, 44), "O_question", [{"atSec": -1, **O_CAM0}, {"atSec": 105.6, **O_CAM1, "sec": 2.0}], base=GB_FLAT, themeId=ROSE, groundInTheme=True, pins=[
-    {"at": MAN, "atSec": 105.2, "accent": True, "drop": True}, A.flat([MAN[0], MAN[1] - 14], "Manchester", 105.4, px=72)])
+o = A.map_shot(B(43, 44), "O_question", [{"atSec": -1, **O_CAM0}, {"atSec": T(105.6), **O_CAM1, "sec": 2.0}], base=GB_FLAT, themeId=ROSE, groundInTheme=True, pins=[
+    {"at": MAN, "atSec": T(105.2), "accent": True, "drop": True}, A.flat([MAN[0], MAN[1] - 14], "Manchester", T(105.4), px=72)])
 say(o, "How did it", word("how"), 1150, 760, size=96, lines=["reach 1995?"])
 
 # ================================================================ P · THE GERANIUM, HELD (109.79-126.04): the flower today held 16 s, built by its lines (modern photo; PolyMatter, New Car, 0:46 one long hold)
 p = A.photo_full(B(45, 46, 47, 48, 49, 50, 51), "P_flower", *GER_C, "FTM", "the flower today, a present-day photo full frame, held while its colours are told (PolyMatter, New Car, 0:46; colour as data)",
                  zoom=1.2, focus=(0.42, 0.4), travel=[-12, 0], theme=ROSE)
-say(p, "a pink geranium", word("pink"), 120, 860, size=88, until=word("by", 117.0) - 0.3)
-say(p, "by day: almost sky-blue", word("day", 117.0), 120, 160, size=80, until=word("candlelight") - 0.3, ink=SKY)
-pquote(p, [(120, 160, [("by", word("candlelight") - 0.2), ("candlelight:", word("candlelight"))]), (120, 280, [("“what", word("what", 123.5)), ("I", word("i", 124.0)), ("called", word("called")), ("red”", word("red", 124.5), True)])],
+say(p, "a pink geranium", word("pink"), 120, 860, size=88, until=word("by", T(117.0)) - 0.3)
+say(p, "by day: almost sky-blue", word("day", T(117.0)), 120, 160, size=80, until=word("candlelight") - 0.3, ink=SKY)
+pquote(p, [(120, 160, [("by", word("candlelight") - 0.2), ("candlelight:", word("candlelight"))]), (120, 280, [("“what", word("what", T(123.5))), ("I", word("i", T(124.0))), ("called", word("called")), ("red”", word("red", T(124.5)), True)])],
        "JOHN DALTON · 1798", (120, 380), size=80, mark=RED)
 
 # ================================================================ R · HE WANTED IT TESTED (126.04-130.44): Dalton in 1842, full frame (person)
 r_ = A.photo_stage(B(52, 53), "R_tested", *DALTON42, "the man himself in old age, his own 1842 engraving", zoom=1.0, focus=(0.5, 0.25), push=0.03,
                    shotType="PER", shotTypeWhy="the man himself in old age, his 1842 engraving full frame (Phil Edwards, 90s, 8:54)")
-say(r_, "a blue fluid?", word("blue", 126.5), 120, 170, size=120, ink="#2F6BFF", halo=False, until=word("wanted") - 0.4)
+say(r_, "a blue fluid?", word("blue", T(126.5)), 120, 170, size=120, ink="#2F6BFF", halo=False, until=word("wanted") - 0.4)
 say(r_, "He wanted", word("wanted") - 0.1, 120, 200, size=110, ink=SIGNAL, halo=False, lines=["it tested."])
 
 # ================================================================ S · THE WISH, AND RANSOME (130.44-139.86): Henry's 1854 page held, the wish lit, then the doctor (document)
 S_COLS = [0, 2060]
 s_ = A.page_full(B(54, 55, 56, 57), "S_ransome", *HENRY25, S_COLS, [(0, 1180), (word("doctor") - 0.5, 1240)],
-                 highlights=[([104, 1215, 1820, 66], word("asked")), ([104, 1300, 1000, 62], word("ransom", 137.0))],  # his wish, then the doctor
+                 highlights=[([104, 1215, 1820, 66], word("asked")), ([104, 1300, 1000, 62], word("ransom", T(137.0)))],  # his wish, then the doctor
                  spot=([100, 1128, 1830, 230], word("asked") - 0.2, 0.5))
 
 # ================================================================ U · WATCH-GLASSES (139.86-150.38): the glasses big under light on black, then a pocket watch of the 1820s beside them (objects; Howtown, Horses' toes, 11:42)
-U_WATCH = word("like", 147.5) - 0.2
+U_WATCH = word("like", T(147.5)) - 0.2
 u = A.objects_on_black(B(58, 59, 60, 61), "U_glasses", [
     {"srcId": WGLASS[0], "file": WGLASS[1], "size": WGLASS[2], "at": [700, 540], "w": 760, "rot": 0, "atSec": -1, "enter": {"kind": "setDown", "from": "bottom", "sec": 0.8}, "shape": "flat", "edge": 0,
      "move": {"at": [560, 560], "w": 760, "rot": -1.5, "sec": 1.0, "atSec": None}},
     dict(WATCH, at=[1380, 560], w=620, rot=2, atSec=None, enter={"kind": "setDown", "from": "right", "sec": 0.8}, shape="flat", edge=0)], uses=["SRC-079", "SRC-075"])
 u["props"]["objects"][0]["move"]["atSec"] = round(U_WATCH - 1.1 - u["start"], 2)
 u["props"]["objects"][1]["atSec"] = round(U_WATCH - u["start"], 2)
-say(u, "watch-glasses", word("watch", 142.0), 1150, 300, size=88, until=word("small") - 0.3)
+say(u, "watch-glasses", word("watch", T(142.0)), 1150, 300, size=88, until=word("small") - 0.3)
 say(u, "small, shallow,", word("small"), 1150, 300, size=80, until=U_WATCH - 1.2, lines=["curved glass"])
 A.pen(u, "ring", [1380, 650], word("pocket"), r=220, ry=220)
 cue("SFX-016", U_WATCH + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
@@ -259,7 +267,7 @@ cue("SFX-028", word("pocket") + 0.1, -26.0, file="public/sfx/kit/pixabay/glass_c
 # ================================================================ W1 · PELLUCID (150.38-154.79): the report's page fills the frame, the words lit (document)
 W_COLS = [190, 1660]
 # Gate 3 stillness (5.1 s hold): the page moves up on "no blue"
-w1 = A.page_full(B(62, 63, 64), "W1_pellucid", *HENRY202, W_COLS, [(0, 1310), (word("blue", 156.0), 1262)], ground={"kind": "paper", "tone": "dark", "stock": "desk", "light": {"at": [960, 540], "size": 1150, "strength": 0.3}, "grain": 0.05}, highlights=[([271, 1286, 1155, 56], word("perfectly"))],
+w1 = A.page_full(B(62, 63, 64), "W1_pellucid", *HENRY202, W_COLS, [(0, 1310), (word("blue", T(156.0)), 1262)], ground={"kind": "paper", "tone": "dark", "stock": "desk", "light": {"at": [960, 540], "size": 1150, "strength": 0.3}, "grain": 0.05}, highlights=[([271, 1286, 1155, 56], word("perfectly"))],
                  spot=([267, 1284, 1159, 60], word("perfectly") - 0.3, 0.5))
 w1["props"]["covers"] = [{"box": [255, 255, 1340, 250]}]  # fact-check: the phrenology lines stay out of the frame
 w1["props"]["coverColor"] = "#E4D6AC"
@@ -277,13 +285,13 @@ credit(x_, "SIMULATION", None, 1790, 955, ink=INKD)
 y_ = A.footage_full(B(66, 67, 68, 69, 70), "Y_kept", *JARS, clip_start=5.4, rate=0.45, theme=FOREST, shade={"side": "bottom", "amount": 0.6, "reach": 0.5},
                    why="specimens kept in jars on a shelf today, present-day footage held 10 s while the camera travels along them (Howtown, Brain rot, 0:40; Search Party, Serbian fans, 0:08)")  # Designer 4 Dec: not a place (no Manchester museum), modern footage
 credit(y_, "TODAY · NOT DALTON'S EYES", None, 1800, 84, ink=INKD)  # Designer 4 Dec: held the whole shot (hard rule 2: stock jars under "the speck came from these")
-say(y_, "kept dried, in air", word("kept", 164.0), 120, 900, size=80, until=word("fragments", 168.5) - 0.8)  # leaves before the next line lands on its spot
-say(y_, "fragments survived", word("fragments", 168.5), 120, 900, size=80)  # Sam 4 Dec: not "came from these" over stock jars
+say(y_, "kept dried, in air", word("kept", T(164.0)), 120, 900, size=80, until=word("fragments", T(168.5)) - 0.8)  # leaves before the next line lands on its spot
+say(y_, "fragments survived", word("fragments", T(168.5)), 120, 900, size=80)  # Sam 4 Dec: not "came from these" over stock jars
 
 # ================================================================ AA · TWO GUESSES (174.02-181.25): the two guesses on near-black, each struck in turn (text; held layout with strikes)
 
 aa = A.words_on_black(B(71, 72, 73), "AA_guesses", ground=INK_PANEL([820, 420], tex=PAPER_TEX_L, grain=0.07))  # Designer 4 Dec: the near-black panel carries its paper (ground-flat read it PLAIN once the words left the edge)
-TWO = word("two", 174.0); DG = word("dalton's", 176.0); YG = word("young's", 178.0)
+TWO = word("two", T(174.0)); DG = word("dalton's", T(176.0)); YG = word("young's", T(178.0))
 pquote(aa, [(150, 400, [("Two", TWO), ("famous", TWO)]), (150, 640, [("guesses.", TWO)])], size=190, until=DG - 0.3)
 gq = pquote(aa, [(100, 330, [("Dalton's:", DG), ("a", DG, True), ("blue", DG, True), ("fluid", DG, True)]),
                  (100, 620, [("Young's:", DG + 0.5), ("no", DG + 0.5, True), ("red", DG + 0.5, True), ("fibres", DG + 0.5, True)])], size=162, mark=SIGNAL)  # Designer 4 Dec: 165 px ran "fibres" to x 1880, past title-safe; 162 px from x 100 ends ~1800, the words still fill the panel as Search Party's headline does
@@ -292,21 +300,21 @@ for i_l, ln_ in enumerate(gq["lines"]):  # each guess marked out as it falls
         if w_.get("accent"):
             w_["markSec"] = round((DG + 0.4 if i_l == 0 else YG + 0.4) - aa["start"], 2)
 gq["markInk"] = "#FFF6EA"  # AA keeps the box: as an underline its frame read NO-ACCENT (dull gate); the box sits above the black-card band (WARN only)
-cue("SFX-016", word("dalton's", 176.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
-cue("SFX-016", word("young's", 178.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
+cue("SFX-016", word("dalton's", T(176.0)) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
+cue("SFX-016", word("young's", T(178.0)) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
 
 # ================================================================ AB · THE REAL QUESTION (181.25-186.31): the geranium again, wide (callback of P)
 ab = A.footage_full(B(74, 75), "AB_question", *GER_V, clip_start=0.0, rate=0.95, theme=ROSE,
                      why="a pink geranium today moving in the air, the question over the thing itself (PolyMatter, New Car, 0:46)")
-say(ab, "What was", word("what", 183.0), 120, 120, size=88, lines=["different about", "his eyes?"])  # Designer 4 Dec: three lines, clear of the flower
+say(ab, "What was", word("what", T(183.0)), 120, 120, size=88, lines=["different about", "his eyes?"])  # Designer 4 Dec: three lines, clear of the flower
 
 # ================================================================ AC · YOUR SCREEN (186.31-190.53): the sub-pixels again, closer (callback of E)
 ac = A.footage_plate(B(76, 77), "AC_screen", *PHONE, clip_start=3.0, zoom=1.15, focus=0.5, focus_x=0.5)
-acq = pquote(ac, [(120, 110, [("the", word("the", 188.0)), ("screen", word("screen", 188.0), True)]), (120, 250, [("you're", word("you're", 188.4)), ("watching", word("watching", 188.6))])], size=115, mark=SAFFRON)  # Designer 4 Dec: "watching" ran into the hand
+acq = pquote(ac, [(120, 110, [("the", word("the", T(188.0))), ("screen", word("screen", T(188.0)), True)]), (120, 250, [("you're", word("you're", T(188.4))), ("watching", word("watching", T(188.6)))])], size=115, mark=SAFFRON)  # Designer 4 Dec: "watching" ran into the hand
 acq["markInk"] = "#1A1410"
 
 # ================================================================ V · THE WAIT (190.53-200.60): the four cards set down one by one; ends on act 2's first frame (objects on Forest)
-V_ENTRY = [word("catch"), word("answer", 192.0), word("fragments", 193.3), word("waiting")]
+V_ENTRY = [word("catch"), word("answer", T(192.0)), word("fragments", T(193.3)), word("waiting")]
 objs = []
 for i_c, (o_, at_) in enumerate(zip(V_CARDS, V_ENTRY)):
     ob = dict(o_, atSec=None, enter={"kind": "setDown", "from": "bottom", "sec": 0.8}, shape="flat", edge=10)
@@ -329,18 +337,18 @@ for x in A.shots:
             x["props"]["markColor"] = "rgba(255,196,0,0.4)"  # Sam 6 Dec: softer highlighter (pages 43-63 vs channels 6-33)
 
 # ---------------------------------------------------------------- joins: hard cuts; one dissolve (to 1794); one turn card (the promise)
-A.finish({"F2_promise": ("cut", True), "O_question": ("dissolve", False, {"durSec": 1.2})}, 81, ACT_END)
+A.finish({"F2_promise": ("cut", True), "O_question": ("dissolve", False, {"durSec": 1.2})}, len(ROWS), ACT_END)
 audio = A.audio()
 music = [{"id": "MUS-020", "at": 0.0, "until": ACT_END, "shots": "A1-V", "underVoiceDb": "pocket",
           "note": "Quiet Wonder (Sam's pick, 2 Dec 2026) under the whole act; extended with scripts/extend-bed.py as in v4 so it runs past 200.6 s; music alone after the last word (198.06-200.60)"},
-         {"dip": [91.6, 94.0], "db": -10, "why": "'The red one was there': near silence"},
-         {"dip": [123.6, 125.0], "db": -6, "why": "'what I called red'"},
-         {"dip": [151.9, 154.0], "db": -6, "why": "'perfectly pellucid'"},
-         {"id": "MUS-011", "at": 104.78, "shots": "N->O dissolve", "note": "bed filter sweep into 1794"}]
+         {"dip": [T(91.6), T(94.0)], "db": -10, "why": "'The red one was there': near silence"},
+         {"dip": [T(123.6), T(125.0)], "db": -6, "why": "'what I called red'"},
+         {"dip": [T(151.9), T(154.0)], "db": -6, "why": "'perfectly pellucid'"},
+         {"id": "MUS-011", "at": T(104.78), "shots": "N->O dissolve", "note": "bed filter sweep into 1794"}]
 act = {"finish": {}, "motionBlur": 6, "episodeId": "WCL-E02-act01", "themeId": ROSE,
        "lift": {"id": "LOK-038", "mode": "warm on Rose Clay, full on plates, soft on Forest (Gate 3, toolkit/media/lift_finish.sh)"},
-       "note": "Act 1 of WCL-E02, made afresh (v6, 4 Dec 2026) from the six-channel kit. Gate 1 approved 2 Dec 2026; narration NAR-008 01_fragments_paced160 (198.06 s) + 2.54 s music tail.",
-       "voice": {"id": "NAR-008", "atSec": 0.0, "tailSec": round(ACT_END - VOICE_SEC, 2), "fadeOutSec": 0.03},
+       "note": "Act 1 of WCL-E02, made afresh (v6, 4 Dec 2026) from the six-channel kit. Gate 1 approved 2 Dec 2026; narration NAR-010 01_fragments_v2 (Sam re-recorded 6 Dec 2026, used as recorded) + music tail.",
+       "voice": {"id": "NAR-010", "file": "public/episodes/wcl-e02/01_fragments_v2.mp3", "atSec": 0.0, "tailSec": round(ACT_END - VOICE_SEC, 2), "fadeOutSec": 0.03},
        "music": music, "audio": audio, "beats": A.shots}
 json.dump(act, open(OUT, "w"), indent=1, ensure_ascii=False)
 print(len(A.shots), "shots,", sum(len(x["beats"]) for x in A.shots), "beats,", A.shots[-1]["end"], "s;", len(audio), "sounds ->", OUT)

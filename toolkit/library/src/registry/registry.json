@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T06:42:42.070Z",
+ "generated": "2026-12-06T05:38:52.209Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4308,7 +4308,7 @@
    "paths": [
     "public/episodes/wcl-e02/01_fragments_paced160.mp3"
    ],
-   "status": "Active",
+   "status": "Retired",
    "use": "Limit: act 1 only.",
    "maxBeats": null,
    "maxShare": null
@@ -4732,7 +4732,7 @@
    "paths": [
     "public/episodes/wcl-e02/02_shelf.mp3"
    ],
-   "status": "Active",
+   "status": "Retired",
    "use": "Best use: WCL-E02 act 2 voice. Limit: act 2 only.",
    "maxBeats": null,
    "maxShare": null
@@ -5088,6 +5088,30 @@
    "status": "Retired",
    "use": "Best use: human remains kept in jars for a long time (WCL-E02 act 1 Y_kept), tagged TODAY · NOT DALTON'S EYES. Limit: max 1 shot per episode. Not for: where Dalton's remains are held (not shown); any shot implying these are Dalton's.",
    "maxBeats": 1,
+   "maxShare": null
+  },
+  "NAR-010": {
+   "id": "NAR-010",
+   "folder": "12_Narration",
+   "name": "WCL-E02_Act1_Narration_v2",
+   "paths": [
+    "public/episodes/wcl-e02/01_fragments_v2.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 1 voice. Limit: act 1 only.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "NAR-011": {
+   "id": "NAR-011",
+   "folder": "12_Narration",
+   "name": "WCL-E02_Act2_Narration_v2",
+   "paths": [
+    "public/episodes/wcl-e02/02_shelf_v2.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 2 voice. Limit: act 2 only.",
+   "maxBeats": null,
    "maxShare": null
   }
  }

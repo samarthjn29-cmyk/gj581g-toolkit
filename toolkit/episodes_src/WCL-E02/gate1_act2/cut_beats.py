@@ -7,9 +7,17 @@ Forced cuts: every shot start of the six-channel shot plan (act2_rows notes / ac
 the pause before the shot's first word; in-shot changes are placed by the generator on words, not forced here."""
 import json, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-TRIM = 7.45
-W = [[w, round(a - TRIM, 2), round(b - TRIM, 2)] for w, a, b in json.load(open("../voice/02_shelf_words.json")) if a >= TRIM - 1e-6]
-END = 197.95  # Sam 3 Dec 2026: last sentence "And it starts on the screen in front of you." cut (act 3 opens on it); take 02_shelf_v3
+import sys
+sys.path.insert(0, "../../kit")
+from retime import build
+# Sam re-recorded act 2 on 6 Dec 2026 (02_shelf_v2.mp3, same settings as act 1's 01_fragments_v2, used as recorded):
+# trimmed at 7.88 s (silence after act 1's run-up line) to 197.85 s (silence before the cut last sentence, which act 3
+# opens on). The plan's search-from times below are on the old trimmed take; T maps them by matched words.
+W_OLD = json.load(open("act2_words_trimmed_v1.json"))
+TRIM = 7.88
+W = [[w, round(a - TRIM, 2), round(b - TRIM, 2)] for w, a, b in json.load(open("../voice/02_shelf_v2_words.json")) if a >= TRIM - 1e-6 and b <= 197.85 + 1e-6]
+T = build(W_OLD, W)
+END = round(197.85 - TRIM, 2)
 bonus = lambda w: 1.0 if w.rstrip('"”').endswith((".", "?", "!")) else (0.3 if w.endswith((",", ";", ":")) else 0.0)
 cands = [(round((W[i][2] + W[i + 1][1]) / 2, 2), W[i + 1][1] - W[i][2] + bonus(W[i][0])) for i in range(len(W) - 1)]
 
@@ -31,7 +39,8 @@ SHOTS = [("A", None, 0), ("B", "First", 6.5), ("C", "They", 12.0), ("D", "Today"
          ("Z", "And", 181.5), ("ZA", "Which", 187.0), ("ZB", "First", 195.0)]
 # E: 0.07 s earlier; K: 0.17 s later, inside the 62.41-63.15 pause, so 58.51-62.95 splits in two;
 # E 0.07 s earlier than the pause middle (still inside the 20.85-21.55 pause) so 21.13-25.56 splits into two beats
-NUDGE = {"E": 21.13, "K": 62.95}
+NUDGE = {}  # the old take's nudges do not carry over to the new take
+SHOTS = [(s, w, T(t) - 0.6) for s, w, t in SHOTS]
 STARTS = [("A", 0.0)] + [(s, NUDGE.get(s, before(w, t))) for s, w, t in SHOTS[1:]]
 
 
@@ -45,6 +54,14 @@ def segment(t0, t1):
             best[k] = max(opts)
     k = len(pts) - 1
     if k not in best:
+        if 2.0 <= t1 - t0 <= 4.0:  # new take (6 Dec 2026): too short to split keeps one beat up to 4.0 s
+            print(f"NOTE one {t1 - t0:.2f} s beat {t0}-{t1}")
+            return [t1]
+        mids = [(abs(c - (t0 + t1) / 2), c) for c, _ in cands if t0 + 1.85 <= c <= t1 - 1.85]
+        if mids and t1 - t0 <= 7.0:
+            c = min(mids)[1]
+            print(f"NOTE cut at {c} (word gap nearest the middle of {t0}-{t1})")
+            return [c, t1]
         raise SystemExit(f"no 2.0-3.5 s layout between {t0} and {t1}")
     out = []
     while k is not None:
