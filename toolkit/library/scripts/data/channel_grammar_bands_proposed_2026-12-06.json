@@ -1,0 +1,453 @@
+{
+ "source": "channel_frames_2026-12-06.csv: 1318 frames every 2 s from 16 videos of the six channels (talking heads removed: 1033); frames from uploads after 2025-12-06 weighted double. PROPOSED, not adopted.",
+ "rule": "PASS inside pooled +/-15 points; WARN outside it but inside one channel's own range (name the channel you imitate); FAIL outside both.",
+ "family": {
+  "PICTURE": {
+   "pooled": 68.7,
+   "lo": 53.7,
+   "hi": 83.7,
+   "ch_min": 38.5,
+   "ch_max": 92.8
+  },
+  "PAPER": {
+   "pooled": 19.8,
+   "lo": 4.8,
+   "hi": 34.8,
+   "ch_min": 0.0,
+   "ch_max": 52.1
+  },
+  "FIELD": {
+   "pooled": 4.1,
+   "lo": 0,
+   "hi": 19.1,
+   "ch_min": 0.0,
+   "ch_max": 11.1
+  },
+  "BLACK": {
+   "pooled": 7.3,
+   "lo": 0,
+   "hi": 22.3,
+   "ch_min": 0.0,
+   "ch_max": 15.3
+  }
+ },
+ "shot": {
+  "DOC": {
+   "pooled": 8.2,
+   "lo": 0,
+   "hi": 23.2,
+   "ch_min": 0.3,
+   "ch_max": 18.8
+  },
+  "PER": {
+   "pooled": 3.7,
+   "lo": 0,
+   "hi": 18.7,
+   "ch_min": 0.0,
+   "ch_max": 8.8
+  },
+  "PLC": {
+   "pooled": 12.8,
+   "lo": 0,
+   "hi": 27.8,
+   "ch_min": 1.1,
+   "ch_max": 34.3
+  },
+  "MAP": {
+   "pooled": 4.9,
+   "lo": 0,
+   "hi": 19.9,
+   "ch_min": 0.0,
+   "ch_max": 9.4
+  },
+  "DAT": {
+   "pooled": 7.7,
+   "lo": 0,
+   "hi": 22.7,
+   "ch_min": 0.0,
+   "ch_max": 22.4
+  },
+  "TXT": {
+   "pooled": 3.9,
+   "lo": 0,
+   "hi": 18.9,
+   "ch_min": 0.0,
+   "ch_max": 12.5
+  },
+  "MEC": {
+   "pooled": 7.9,
+   "lo": 0,
+   "hi": 22.9,
+   "ch_min": 0.0,
+   "ch_max": 22.2
+  },
+  "OBJ": {
+   "pooled": 9.7,
+   "lo": 0,
+   "hi": 24.7,
+   "ch_min": 0.0,
+   "ch_max": 30.6
+  },
+  "FTM": {
+   "pooled": 32.9,
+   "lo": 17.9,
+   "hi": 47.9,
+   "ch_min": 1.7,
+   "ch_max": 52.0
+  },
+  "FTA": {
+   "pooled": 6.6,
+   "lo": 0,
+   "hi": 21.6,
+   "ch_min": 0.0,
+   "ch_max": 18.8
+  },
+  "CRD": {
+   "pooled": 1.7,
+   "lo": 0,
+   "hi": 16.7,
+   "ch_min": 0.0,
+   "ch_max": 4.4
+  }
+ },
+ "attested": {
+  "DOC": {
+   "ART": 3.6,
+   "BLK": 3.6,
+   "COL": 1.8,
+   "FTG": 8.1,
+   "PAGE": 64.9,
+   "PAPER": 18.0
+  },
+  "PER": {
+   "COL": 5.7,
+   "FTG": 71.4,
+   "PAPER": 14.3,
+   "PHO": 8.6
+  },
+  "PLC": {
+   "FTG": 99.2,
+   "SAT": 0.8
+  },
+  "MAP": {
+   "BLK": 1.2,
+   "MAP": 31.4,
+   "SAT": 67.4
+  },
+  "DAT": {
+   "BLK": 1.5,
+   "FTG": 23.4,
+   "GRID": 16.8,
+   "PAPER": 58.4
+  },
+  "TXT": {
+   "ART": 8.7,
+   "BLK": 39.1,
+   "PAGE": 17.4,
+   "PAPER": 34.8
+  },
+  "MEC": {
+   "ART": 5.3,
+   "BLK": 3.5,
+   "FLAT": 5.3,
+   "FTG": 12.4,
+   "PAPER": 38.9,
+   "SAT": 34.5
+  },
+  "OBJ": {
+   "ART": 28.0,
+   "BLK": 27.1,
+   "COL": 5.6,
+   "FLAT": 10.3,
+   "FTG": 7.5,
+   "PAPER": 17.8,
+   "PHO": 3.7
+  },
+  "FTM": {
+   "COL": 4.4,
+   "FTG": 92.6,
+   "PAPER": 3.0
+  },
+  "FTA": {
+   "BLK": 19.2,
+   "FTG": 80.8
+  },
+  "CRD": {
+   "ART": 25.6,
+   "BLK": 46.2,
+   "COL": 10.3,
+   "FTG": 17.9
+  }
+ },
+ "accent_share": {
+  "pooled": 29.2,
+  "our_min": 25
+ },
+ "grounds_per_minute": {
+  "pooled": 3.8,
+  "ch_min": 0.9,
+  "ch_max": 6.4,
+  "note": "ground changes a minute, talking heads removed, last-12-month uploads weighted double: Vox 4.2, Johnny Harris 3.4, PolyMatter 0.9, Search Party 1.9, Phil Edwards 6.4, Howtown 6.2"
+ },
+ "field_run_max_shots": 1,
+ "attested_study": {
+  "PER": {
+   "BLR": "SP2 3:28 archival photo on a rounded card over a blurred copy of itself (POLYMATTER_SEARCHPARTY study)",
+   "FLAT": "Howtown HT2 0:06 photo cards with a white mat on slate blue (PHILEDWARDS_HOWTOWN study)",
+   "PAPER": "Howtown interview cards on warm paper, HT1 11:14 (PHILEDWARDS_HOWTOWN study; frames HT2 714-746)"
+  },
+  "FTA": {
+   "BLR": "SP2 3:28 archival photo card over its own blur"
+  },
+  "OBJ": {
+   "BLR": "PM1 10:15 Honda Fit cut-out over a blurred real photo",
+   "GRID": "PE3 0:21, 4:08 real objects in a blue glow on a black grid"
+  },
+  "TXT": {
+   "BLR": "PM1 10:32 list over the defocused photo",
+   "FTG": "SP1 0:09 date line over news footage; PE1 0:33 pull-quote over the host",
+   "PAPER": "Vox: keyword and quote cards on cream paper (VOX_TEXTURE study)"
+  },
+  "DOC": {
+   "FLAT": "Howtown HT2 0:06, 9:05 pages on framed cards on slate blue (one channel only)",
+   "COL": "HT1 72 s page on a collage of the other sources",
+   "ART": "Howtown, Brain rot, 1:08-1:10: a book page over a painting (4.9% of document frames)"
+  },
+  "DAT": {
+   "BLK": "SP1 6:46, 7:25 charts in a rounded panel on near-black"
+  },
+  "MEC": {
+   "BLK": "PE3 spotlight disc on the black grid; JH nukes 122-136 s",
+   "FLAT": "Howtown HT1 6-10 s test diagram on flat slate blue",
+   "ART": "HT1 22-24 s brain drawing on a dark textured plate"
+  },
+  "MAP": {
+   "BLK": "JH nukes 114 s map inside a screen on black"
+  }
+ },
+ "measured_on": "2026-12-06",
+ "max_age_days": 35,
+ "samples": {
+  "videos": 16,
+  "frames": 1318,
+  "weighted_cutoff": "2025-12-06",
+  "per_channel": {
+   "Vox": {
+    "videos": 3,
+    "frames": 408,
+    "non_host": 281
+   },
+   "Johnny Harris": {
+    "videos": 5,
+    "frames": 461,
+    "non_host": 362
+   },
+   "PolyMatter": {
+    "videos": 2,
+    "frames": 134,
+    "non_host": 134
+   },
+   "Search Party": {
+    "videos": 2,
+    "frames": 136,
+    "non_host": 108
+   },
+   "Phil Edwards": {
+    "videos": 2,
+    "frames": 86,
+    "non_host": 76
+   },
+   "Howtown": {
+    "videos": 2,
+    "frames": 93,
+    "non_host": 72
+   }
+  },
+  "thin": [
+   "Phil Edwards: 2 videos, 76 non-host frames (now the thinnest)",
+   "Howtown: 2 videos, 72 non-host frames",
+   "PolyMatter, Search Party, Phil Edwards, Howtown: no long upload since 3 Dec 2026, so no new frames this month"
+  ],
+  "thin_cleared": [
+   "Vox: 3 videos (was 1)",
+   "Johnny Harris: 5 videos incl. two full documentaries (was weighted to one 3D cold open)"
+  ],
+  "coder_note": "Strong accent is by eye; this month's 4 new videos coded 14-21% accent against 39-57% for the 3 Dec coding of the same channels, so part of the accent move is coder drift. Recalibrate before adopting the accent number."
+ },
+ "motion": {
+  "hard_cut_share_min": 0.75,
+  "join_kinds_max": 4,
+  "designed_per_30s_max": 1,
+  "dissolve_sec": [
+   0.8,
+   2.2
+  ],
+  "dissolves_per_act_max": 3,
+  "held_ground_sec_min": 10,
+  "still_frames_share": [
+   0.22,
+   0.47
+  ],
+  "camera_travel_frame_width_per_sec_max": 0.02,
+  "pop_frames": [
+   3,
+   6
+  ],
+  "draw_sec": [
+   2,
+   9
+  ],
+  "turn_card_sec": [
+   3,
+   5
+  ],
+  "bursts_per_act_max": 1,
+  "flashes_per_act_max": 1,
+  "source": "MOTION_TRANSITIONS_SIX_CHANNELS_2026-12-03"
+ },
+ "status": "PROPOSED by the monthly refresh; channel_grammar_bands.json stays in force until Sam approves.",
+ "by_channel": {
+  "family": {
+   "Vox": {
+    "PICTURE": 68.0,
+    "PAPER": 31.7,
+    "FIELD": 0.0,
+    "BLACK": 0.4
+   },
+   "Johnny Harris": {
+    "PICTURE": 92.8,
+    "PAPER": 0.0,
+    "FIELD": 0.0,
+    "BLACK": 7.2
+   },
+   "PolyMatter": {
+    "PICTURE": 92.5,
+    "PAPER": 1.0,
+    "FIELD": 6.5,
+    "BLACK": 0.0
+   },
+   "Search Party": {
+    "PICTURE": 76.2,
+    "PAPER": 5.0,
+    "FIELD": 6.2,
+    "BLACK": 12.5
+   },
+   "Phil Edwards": {
+    "PICTURE": 38.5,
+    "PAPER": 52.1,
+    "FIELD": 0.9,
+    "BLACK": 8.5
+   },
+   "Howtown": {
+    "PICTURE": 44.4,
+    "PAPER": 29.2,
+    "FIELD": 11.1,
+    "BLACK": 15.3
+   }
+  },
+  "shot": {
+   "Vox": {
+    "DOC": 10.0,
+    "PER": 5.7,
+    "PLC": 1.1,
+    "MAP": 0.4,
+    "DAT": 13.5,
+    "TXT": 2.8,
+    "MEC": 0.7,
+    "OBJ": 0.4,
+    "FTM": 52.0,
+    "FTA": 12.8,
+    "CRD": 0.7
+   },
+   "Johnny Harris": {
+    "DOC": 0.3,
+    "PER": 2.8,
+    "PLC": 25.9,
+    "MAP": 8.2,
+    "DAT": 0.0,
+    "TXT": 0.0,
+    "MEC": 9.2,
+    "OBJ": 5.5,
+    "FTM": 40.0,
+    "FTA": 3.8,
+    "CRD": 4.4
+   },
+   "PolyMatter": {
+    "DOC": 2.5,
+    "PER": 0.0,
+    "PLC": 34.3,
+    "MAP": 4.0,
+    "DAT": 22.4,
+    "TXT": 0.0,
+    "MEC": 0.0,
+    "OBJ": 1.0,
+    "FTM": 35.8,
+    "FTA": 0.0,
+    "CRD": 0.0
+   },
+   "Search Party": {
+    "DOC": 3.8,
+    "PER": 8.8,
+    "PLC": 7.5,
+    "MAP": 9.4,
+    "DAT": 7.5,
+    "TXT": 12.5,
+    "MEC": 0.0,
+    "OBJ": 0.0,
+    "FTM": 45.6,
+    "FTA": 4.4,
+    "CRD": 0.6
+   },
+   "Phil Edwards": {
+    "DOC": 18.8,
+    "PER": 5.1,
+    "PLC": 5.1,
+    "MAP": 7.7,
+    "DAT": 0.0,
+    "TXT": 5.1,
+    "MEC": 15.4,
+    "OBJ": 20.5,
+    "FTM": 1.7,
+    "FTA": 18.8,
+    "CRD": 1.7
+   },
+   "Howtown": {
+    "DOC": 13.9,
+    "PER": 0.0,
+    "PLC": 2.8,
+    "MAP": 0.0,
+    "DAT": 2.8,
+    "TXT": 2.8,
+    "MEC": 22.2,
+    "OBJ": 30.6,
+    "FTM": 22.2,
+    "FTA": 0.0,
+    "CRD": 2.8
+   }
+  },
+  "accent": {
+   "Vox": 24.0,
+   "Johnny Harris": 21.1,
+   "PolyMatter": 27.9,
+   "Search Party": 58.8,
+   "Phil Edwards": 21.9,
+   "Howtown": 21.5
+  },
+  "host": {
+   "Vox": 31.1,
+   "Johnny Harris": 22.1,
+   "PolyMatter": 0.0,
+   "Search Party": 21.6,
+   "Phil Edwards": 8.6,
+   "Howtown": 22.6
+  },
+  "grounds_per_minute": {
+   "Vox": 4.16,
+   "Johnny Harris": 3.43,
+   "PolyMatter": 0.9,
+   "Search Party": 1.88,
+   "Phil Edwards": 6.41,
+   "Howtown": 6.25
+  }
+ }
+}
