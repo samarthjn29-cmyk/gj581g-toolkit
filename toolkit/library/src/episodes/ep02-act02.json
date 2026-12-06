@@ -584,7 +584,7 @@
       "lines": [
        "a student hall"
       ],
-      "untilSec": 3.55
+      "untilSec": 3.05
      },
      {
       "text": "Manchester Literary",
@@ -3426,7 +3426,7 @@
       "face": "headline",
       "ink": "#4FD072",
       "align": "left",
-      "untilSec": 3.69
+      "untilSec": 3.54
      },
      {
       "text": "side by side on the X",
@@ -3467,7 +3467,7 @@
       "text": "ILLUSTRATION · LAB FOOTAGE: TODAY",
       "atSec": 0.3,
       "x": 1800,
-      "y": 60,
+      "y": 1030,
       "size": 24,
       "plain": true,
       "ink": "#F4EBDC",

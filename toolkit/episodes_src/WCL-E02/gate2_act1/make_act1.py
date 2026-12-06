@@ -86,22 +86,23 @@ EYE_PLATE = lambda r, wash_in, wash_out=None: {"scene": "eye", "caption": False,
 
 # ================================================================ A1 · 1995, LONDON AND CAMBRIDGE (0.00-5.26): the clean map (map; Search Party, Olympics, 0:40)
 LON, CAM = P(GB, "london"), P(GB, "cambridge")
-A_CAM = {"center": [round((LON[0] + CAM[0]) / 2 - 40, 1), round((LON[1] + CAM[1]) / 2 + 10, 1)], "zoom": 2.2}
-a1 = A.map_shot(B(1, 2), "A1_map", [{"atSec": -1, **A_CAM}], base=GB_FLAT, themeId=FOREST, groundInTheme=True, pins=[
+A_CAM = {"center": [round((LON[0] + CAM[0]) / 2 - 40, 1), round((LON[1] + CAM[1]) / 2 + 30, 1)], "zoom": 2.0}
+A_WIDE = {"center": [1500, 1720], "zoom": 0.95}  # Sam 6 Dec ("Can we improve the map in the first frame?"): open on Britain whole, so the place reads, then push in
+a1 = A.map_shot(B(1, 2, 3), "A1_map", [{"atSec": -1, **A_WIDE}, {"atSec": word("team") - 0.1, **A_CAM, "sec": 1.8}], base=GB_FLAT, themeId=FOREST, groundInTheme=True, pins=[
     {"at": LON, "atSec": word("london"), "accent": True, "drop": True},
     {"at": CAM, "atSec": word("cambridge"), "accent": True, "drop": True},
-    A.flat([LON[0] + 70, LON[1] + 10], "London", word("london") + 0.1, px=64, until=word("david") - 0.1),
-    A.flat([CAM[0] + 70, CAM[1] + 10], "Cambridge", word("cambridge") + 0.1, px=64, until=word("david") - 0.1)])
-say(a1, "1995", 0.05, 120, 110, size=120, until=word("david") - 0.1)
-say(a1, "David Hunt, John Mollon", word("david"), 120, 880, size=64, lines=["and their team"])
+    A.flat([LON[0] + 80, LON[1] + 2], "London", word("london") + 0.1, px=78),
+    A.flat([CAM[0] + 112, CAM[1] + 2], "Cambridge", word("cambridge") + 0.1, px=78)])
+say(a1, "1995", 0.05, 120, 110, size=120, until=word("among") - 0.75)  # leaves before the names land (overlay band)
+say(a1, "David Hunt, John Mollon", word("among") - 0.2, 120, 860, size=72, lines=["and their team"])  # Sam 6 Dec: in earlier, held about 3.8 s (was 1 s)
 cue("SFX-026", word("london"), -26.0)
 cue("SFX-026", word("david"), -26.0)
 
 # ================================================================ A2 · THE SPECK (5.26-9.62): tweezers over a dish today, the speck ringed (modern photo; PolyMatter, New Car, 0:46)
 A2_Z, A2_F = 1.25, (0.42, 0.62)
-a2 = A.photo_full(B(3, 4), "A2_speck", *TWEEZERS, "FTM", "a present-day lab photo full frame (tweezers over a dish), the speck ringed once (PolyMatter, New Car, 9:50: one marker on the thing)",
+a2 = A.photo_full(B(4), "A2_speck", *TWEEZERS, "FTM", "a present-day lab photo full frame (tweezers over a dish), the speck ringed once (PolyMatter, New Car, 9:50: one marker on the thing)",
                   zoom=A2_Z, focus=A2_F, theme=FOREST)
-A.pen(a2, "ring", [1010, 300], word("speck"), r=190, ry=95)  # on the specks under the tweezers (checked on the 7.88 s still)
+A.pen(a2, "ring", [1010, 300], a2["start"] + 0.25, r=190, ry=95)  # on "dried tissue" (A1 now holds the names to 7.48, Sam 6 Dec); on the specks under the tweezers (checked on the 7.88 s still)
 credit(a2, "TODAY · NOT THE 1995 LAB")
 
 # ================================================================ B1 · A MILLIMETRE (9.62-14.64): the speck drawn to scale on real rice (object on its tabletop; Phil Edwards, Street View, 0:04)
@@ -225,7 +226,7 @@ say(o, "How did it", word("how"), 1150, 760, size=96, lines=["reach 1995?"])
 p = A.photo_full(B(45, 46, 47, 48, 49, 50, 51), "P_flower", *GER_C, "FTM", "the flower today, a present-day photo full frame, held while its colours are told (PolyMatter, New Car, 0:46; colour as data)",
                  zoom=1.2, focus=(0.42, 0.4), travel=[-12, 0], theme=ROSE)
 say(p, "a pink geranium", word("pink"), 120, 860, size=88, until=word("by", 117.0) - 0.3)
-say(p, "by day: almost sky-blue", word("sky"), 120, 160, size=80, until=word("candlelight") - 0.3, ink=SKY)
+say(p, "by day: almost sky-blue", word("day", 117.0), 120, 160, size=80, until=word("candlelight") - 0.3, ink=SKY)
 pquote(p, [(120, 160, [("by", word("candlelight") - 0.2), ("candlelight:", word("candlelight"))]), (120, 280, [("“what", word("what", 123.5)), ("I", word("i", 124.0)), ("called", word("called")), ("red”", word("red", 124.5), True)])],
        "JOHN DALTON · 1798", (120, 380), size=80, mark=RED)
 

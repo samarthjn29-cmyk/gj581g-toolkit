@@ -407,7 +407,7 @@ b = shot(B(4, 5), "B_keepers", "B", "TravellingMap", lambda r: tmap(
     pins=[{"at": B_MAN, "atSec": 0.1, "accent": True, "drop": True}]),
     "cut", uses=["MAP-012", "SRC-110"])
 # gap fix 1: one bold label per beat, beside the pin (the pin sits at screen ~[920, 530] once the camera lands)
-mapsay(b, "Dalton Hall,", word("manchester", 7.5) - 0.1, 1000, 420, size=72, until=word("then", 9.0) - 0.1, lines=["a student hall"])
+mapsay(b, "Dalton Hall,", word("manchester", 7.5) - 0.1, 1000, 420, size=72, until=word("then", 9.0) - 0.6, lines=["a student hall"])  # Sam 6 Dec (clash): fully gone before the next name lands
 mapsay(b, "Manchester Literary", word("then", 9.0), 1000, 420, size=72, lines=["& Philosophical Society"])
 cue("SFX-026", b["start"] + 0.2, -26.0)
 cue("SFX-026", word("then", 9.0), -26.0)
@@ -742,11 +742,11 @@ shapes.append({"d": band(C7_CX, *C7S), "atSec": round(U_THREE - s0, 2), "sec": 0
 ov(u)["shapes"] = shapes
 UX = X_CX + CH_GAP / 2 + CH_W + 30
 say(u, "long-wave, “red”", word("long", 139.9), UX, 726, size=46, until=word("middle", 140.5) - 0.45, ink=GENE["L"])
-say(u, "middle-wave, “green”", word("middle", 140.5), UX, 786, size=46, until=U_SIDE - 0.45, ink="#4FD072")
+say(u, "middle-wave, “green”", word("middle", 140.5), UX, 786, size=46, until=U_SIDE - 0.6, ink="#4FD072")  # Sam 6 Dec (clash)
 say(u, "side by side on the X", U_SIDE, UX, 750, size=46, until=U_THREE - 0.45)
 say(u, "three pigments", U_THREE, C7_CX, 92, size=56, until=U_CH - 0.45, align="center")
 say(u, "changes in this pair: red-green colour blindness", U_CH, 150, 950, size=46)
-credit(u, "ILLUSTRATION · LAB FOOTAGE: TODAY", None, 1800, 60)
+credit(u, "ILLUSTRATION · LAB FOOTAGE: TODAY", None, 1800, 1030)  # Sam 6 Dec (clash): off the "three pigments" line
 cue("SFX-026", word("long", 139.9), -26.0)
 cue("SFX-026", U_CH, -26.0)
 

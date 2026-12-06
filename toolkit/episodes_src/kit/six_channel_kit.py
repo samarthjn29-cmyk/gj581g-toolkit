@@ -289,6 +289,26 @@ class Act:
             for o in (x.get("props") or {}).get("objects", []):
                 for mk_ in o.get("marks", []):
                     mk_.setdefault("offSec", round(x["end"] - x["start"] - 0.35, 2))
+        self._handover()
+
+    def _handover(self, exit_sec=0.5, gap=0.05, min_read=1.0):
+        """Sam, 6 Dec 2026 ("the characters clash with each other ... Make sure this doesn't happen again"): a text that
+        lands where an earlier text sits waits until that one has fully un-wiped. The earlier text's untilSec is pulled to
+        (later atSec - exit - gap); if that leaves it under min_read on screen, the build stops so the layout is changed.
+        Same estimate as library/scripts/text-clash-check.py (run in preflight)."""
+        import importlib.util, os
+        spec = importlib.util.spec_from_file_location("tcc", os.path.join(os.path.dirname(__file__), "../../library/scripts/text_clash.py"))
+        tcc = importlib.util.module_from_spec(spec); spec.loader.exec_module(tcc)
+        for x in self.shots:
+            for _ in range(6):
+                pairs = tcc.clashes(x, exit_sec)
+                if not pairs:
+                    break
+                for a_, b_ in pairs:
+                    first, later = (a_, b_) if a_["at"] <= b_["at"] else (b_, a_)
+                    new_until = round(later["at"] - exit_sec - gap, 2)
+                    assert new_until - first["at"] >= min_read, f"{x['id']}: '{first['name']}' would be on screen under {min_read} s before '{later['name']}' lands on its spot; move one of them"
+                    first["owner"]["untilSec"] = min(first["owner"].get("untilSec", 1e9), new_until)
 
     def audio(self):
         POP = "public/sfx/kit/tactile/soft_pop_v{}.wav"

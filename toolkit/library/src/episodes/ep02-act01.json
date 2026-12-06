@@ -138,10 +138,11 @@
    "id": "A1_map",
    "beats": [
     "E02-A1-01",
-    "E02-A1-02"
+    "E02-A1-02",
+    "E02-A1-03"
    ],
    "start": 0.0,
-   "end": 5.26,
+   "end": 7.48,
    "component": "TravellingMap",
    "assets": [
     "TRN-001",
@@ -192,10 +193,19 @@
      {
       "atSec": -1,
       "center": [
-       1635.0,
-       1971.2
+       1500,
+       1720
       ],
-      "zoom": 2.2
+      "zoom": 0.95
+     },
+     {
+      "atSec": 1.8,
+      "center": [
+       1635.0,
+       1991.2
+      ],
+      "zoom": 2.0,
+      "sec": 1.8
      }
     ],
     "pins": [
@@ -219,31 +229,29 @@
      },
      {
       "at": [
-       1732.1,
-       2030.3
+       1742.1,
+       2022.3
       ],
       "label": "London",
       "atSec": 2.42,
       "flat": true,
-      "flatPx": 64,
+      "flatPx": 78,
       "flatInk": "#F4EBDC",
       "flatFont": "headline",
-      "flatHalo": true,
-      "untilSec": 4.2
+      "flatHalo": true
      },
      {
       "at": [
-       1758.0,
-       1912.0
+       1800.0,
+       1904.0
       ],
       "label": "Cambridge",
       "atSec": 3.0,
       "flat": true,
-      "flatPx": 64,
+      "flatPx": 78,
       "flatInk": "#F4EBDC",
       "flatFont": "headline",
-      "flatHalo": true,
-      "untilSec": 4.2
+      "flatHalo": true
      }
     ],
     "routes": [],
@@ -259,6 +267,11 @@
      "E02-A1-02",
      2.9,
      5.26
+    ],
+    [
+     "E02-A1-03",
+     5.26,
+     7.48
     ]
    ],
    "transitionIn": "cut",
@@ -277,14 +290,14 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 4.2
+      "untilSec": 3.13
      },
      {
       "text": "David Hunt, John Mollon",
-      "atSec": 4.3,
+      "atSec": 3.68,
       "x": 120,
-      "y": 880,
-      "size": 64,
+      "y": 860,
+      "size": 72,
       "plain": true,
       "face": "headline",
       "ink": "#F4EBDC",
@@ -300,10 +313,9 @@
   {
    "id": "A2_speck",
    "beats": [
-    "E02-A1-03",
     "E02-A1-04"
    ],
-   "start": 5.26,
+   "start": 7.48,
    "end": 9.62,
    "component": "KeywordPanel",
    "assets": [
@@ -322,11 +334,6 @@
     }
    },
    "beatTimes": [
-    [
-     "E02-A1-03",
-     5.26,
-     7.48
-    ],
     [
      "E02-A1-04",
      7.48,
@@ -364,12 +371,12 @@
        1010,
        300
       ],
-      "atSec": 1.86,
+      "atSec": 0.25,
       "pen": true,
       "r": 190,
       "ry": 95,
       "pop": 4,
-      "offSec": 4.01
+      "offSec": 1.79
      }
     ],
     "labels": [
@@ -959,7 +966,7 @@
         ]
        }
       ],
-      "untilSec": 1.39
+      "untilSec": 0.99
      },
      {
       "plain": true,
@@ -1313,7 +1320,7 @@
       "face": "headline",
       "ink": "#1E1712",
       "align": "left",
-      "untilSec": 5.46
+      "untilSec": 5.01
      },
      {
       "text": "Fair guess.",
@@ -1362,7 +1369,7 @@
        "x": 1060,
        "y": 975
       },
-      "untilSec": 9.02
+      "untilSec": 8.77
      }
     ]
    },
@@ -1606,7 +1613,7 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 9.0
+      "untilSec": 8.65
      },
      {
       "text": "until there was enough to read",
@@ -1770,7 +1777,7 @@
        "x": 150,
        "y": 900
       },
-      "untilSec": 8.96,
+      "untilSec": 8.71,
       "markInk": "#FFF6EA"
      },
      {
@@ -2150,7 +2157,7 @@
      },
      {
       "text": "by day: almost sky-blue",
-      "atSec": 10.0,
+      "atSec": 7.36,
       "x": 120,
       "y": 160,
       "size": 80,
@@ -2159,7 +2166,7 @@
       "ink": "#86B5E8",
       "align": "left",
       "halo": true,
-      "untilSec": 11.31
+      "untilSec": 10.86
      }
     ],
     "quotes": [
@@ -2306,7 +2313,7 @@
       "face": "headline",
       "ink": "#2F6BFF",
       "align": "left",
-      "untilSec": 3.28
+      "untilSec": 3.03
      },
      {
       "text": "He wanted",
@@ -2572,7 +2579,7 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 5.0
+      "untilSec": 4.75
      },
      {
       "text": "small, shallow,",
@@ -3017,7 +3024,7 @@
         ]
        }
       ],
-      "untilSec": 2.02
+      "untilSec": 1.77
      },
      {
       "plain": true,
