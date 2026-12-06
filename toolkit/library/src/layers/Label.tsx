@@ -35,6 +35,12 @@ export type LabelSpec = {
   // halo (WCL-E02 act 2 "Fix the gaps", 3 Dec 2026): a plain label set bold on a busy map or picture with a dark halo
   // round the letters, so it reads at high contrast without a box (Johnny Harris's one big map label)
   halo?: boolean;
+  // device (Sam, 6 Dec 2026, gap study "Names, dates, maps"): the channels' fixed devices, one look each.
+  // "name": a person's name in a slash chip at the lower left (CHANNEL_GRAMMAR person row): the name in the headline
+  // serif on an accent block cut on a slant, one role/date line under it in small mono on a dark strip.
+  // "date": a date or place stamp, mono caps on a dark strip with an accent bar at its left edge.
+  device?: "name" | "date";
+  deviceColor?: string;
 };
 
 export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
@@ -72,6 +78,32 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
   const plainInk = spec.ink ?? t.colors.ink;
   const hx = plainInk.replace("#", "");
   const light = !!spec.plain && hx.length >= 6 && (parseInt(hx.slice(0, 2), 16) * 0.3 + parseInt(hx.slice(2, 4), 16) * 0.59 + parseInt(hx.slice(4, 6), 16) * 0.11) > 140;
+  if (spec.device === "name" || spec.device === "date") {
+    const acc = spec.deviceColor ?? t.colors.accent;
+    const wipe = interpolate(frame, [sec(spec.atSec, fps), sec(spec.atSec + 0.45, fps)], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: SLOW_OUT });
+    const gone = (1 - out) * 100;
+    const clip = `inset(-6px ${(100 - wipe).toFixed(1)}% -6px ${gone.toFixed(1)}%)`;
+    if (spec.device === "date") {
+      return (
+        <div style={{ position: "absolute", left: x, top: y, transform: `translateX(${tx})`, clipPath: clip, display: "flex", alignItems: "stretch" }}>
+          <div style={{ width: 8, background: acc }} />
+          <div style={{ background: "rgba(12,12,12,0.78)", color: "#F4EBDC", fontFamily: t.fonts.mono, fontSize: spec.size ?? 30, letterSpacing: 3, padding: "10px 18px", whiteSpace: "nowrap" }}>{spec.text}</div>
+        </div>
+      );
+    }
+    const fsN = spec.size ?? 56;
+    return (
+      <div style={{ position: "absolute", left: x, top: y, transform: `translateX(${tx})`, clipPath: clip }}>
+        <div style={{ position: "relative", display: "inline-block", padding: `${Math.round(fsN * 0.18)}px ${Math.round(fsN * 0.55)}px ${Math.round(fsN * 0.14)}px ${Math.round(fsN * 0.35)}px` }}>
+          <div style={{ position: "absolute", inset: 0, background: acc, transform: "skewX(-12deg)", transformOrigin: "0 100%", boxShadow: "0 6px 18px rgba(0,0,0,0.35)" }} />
+          <span style={{ position: "relative", fontFamily: t.fonts.headline, fontWeight: t.fonts.headlineWeight, fontSize: fsN, color: "#16110E", whiteSpace: "nowrap" }}>{spec.text}</span>
+        </div>
+        {(spec.lines ?? []).map((l, i) => (
+          <div key={i} style={{ display: "table", marginTop: 4, background: "rgba(12,12,12,0.8)", color: "#F4EBDC", fontFamily: t.fonts.mono, fontSize: Math.round(fsN * 0.48), letterSpacing: 2, padding: "6px 14px", textTransform: "uppercase", whiteSpace: "nowrap" }}>{l}</div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div
       style={{

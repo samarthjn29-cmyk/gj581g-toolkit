@@ -148,6 +148,23 @@ class Act:
             spec["untilSec"] = until
         self._label(d, text, at, x, y, spec)
 
+    # ---- the channels' fixed devices (Sam, 6 Dec 2026, gap study: "Names, dates, maps") -------------------------
+    # CHANNEL_GRAMMAR person row: "a name in a slash chip or pill at the lower left"; place/date: "a date stamp, a big
+    # place name". One look per kind, used every time that kind of information appears (devices-check in preflight).
+    def name_chip(self, d, name, role=None, at=None, until=None, x=120, y=880, look="modern"):
+        """a person's name (and one role/date line) in a pill at the lower left: every named person on screen"""
+        spec = {"size": 46, "plain": False, "look": look, "device": "name", **({"lines": [role]} if role else {})}
+        if until is not None:
+            spec["untilSec"] = until
+        self._label(d, name, at if at is not None else d["start"] + 0.3, x, y, spec)
+
+    def date_stamp(self, d, text, at=None, until=None, x=120, y=96, look="modern"):
+        """a date / place stamp (e.g. "MANCHESTER · 1844") in a small chip at the top left: every era or place change"""
+        spec = {"size": 30, "plain": False, "look": look, "device": "date"}
+        if until is not None:
+            spec["untilSec"] = until
+        self._label(d, text.upper(), at if at is not None else d["start"] + 0.2, x, y, spec)
+
     def credit(self, d, text, at=None, x=1800, y=950, until=None, align="right", ink=CREAM, size=24):
         """the shot's one plain credit / honesty line (mono 24 px): TODAY, ILLUSTRATION, SIMULATION, a source-date"""
         spec = {"size": size, "plain": True, "ink": ink, "align": align}
@@ -263,9 +280,19 @@ class Act:
                 p["untilSec"] = round(p["untilSec"] - s, 2)
         routes2 = [{**r_, "atSec": round(r_["atSec"] - s, 2)} for r_ in routes]
         props = {**NE, "size": base_size(base), "base": base, "startSec": -0.6, "cams": cams2, "pins": pins2, "routes": routes2, "lag": 0.25}
+        if kw.pop("satellite", False):  # Sam 6 Dec 2026 (gap study, "Names, dates, maps"): NASA Blue Marble reprojected onto the GB base's space
+            assert base is GB or base.get("bbox") == GB["bbox"], "the satellite ground is cut for the GB base only"
+            props.pop("base"); props.update({"srcId": "SRC-050", "file": "public/assets/maps/gb_bluemarble_mercator_k6000_x2.jpg"})
+            uses = ["SRC-050"] + [u for u in uses if u != "SRC-110"]
+            sat = True
+        else:
+            sat = False
         if sheet:
             props["sheet"] = sheet
-        return self.shot(beats, sid, "TravellingMap", props, uses=["MAP-012", "SRC-110"] + list(uses), **kw)
+        d = self.shot(beats, sid, "TravellingMap", props, uses=["MAP-012"] + ([] if sat else ["SRC-110"]) + list(uses), **kw)
+        if sat and d["end"] - d["start"] > 3:
+            self.credit(d, "SATELLITE COMPOSITE · TODAY")
+        return d
 
     @staticmethod
     def flat(at, text, at_sec, px=64, ink=CREAM, until=None):

@@ -28,3 +28,6 @@ Our frames are built the way Vox, Johnny Harris, PolyMatter, Search Party, Phil 
 11. A picture is used once per episode: a repeat only when the story returns to that very document, person, object or place, declared with its reason; stock never repeats (Sam, 4 Dec 2026; TOOLBOX hard rule 7, episode-repeat-check.py).
 
 Text stays crisp, never textured; honest tags; no on-screen credits; real sources first (TOOLBOX hard rules).
+
+## Specific, named, placed (gap study, 6 Dec 2026)
+The channels' frames are this story's own things: the named person with a name chip, the year on a date stamp, the place on a satellite ground, archive before stock. Ours fell short most on generic stock (act 1 43%, act 2 27% against their ~10%). Rules and checks: TOOLBOX "Names, dates, maps, stock"; preflight runs specificity-check, footage-res-check and devices-check. Acts 1-2 of WCL-E02 are locked and get the retrofit after act 3 (Sam: "Later, after act 3").
