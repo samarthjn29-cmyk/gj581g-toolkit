@@ -34,7 +34,7 @@ def render(out, sec, ca, cb, sectors=12):
         img = img * (1 - hub) + hub * np.array([0.5, 0.5, 0.5], np.float32)
         img = soft_tonemap(img * vig) + grain(img.shape, 0.006, f)
         v.write(img); theta += w / FPS
-        if f == n - 1: to_png(img, os.path.splitext(out)[0] + ".png")
+        if f == n - 1: to_png(img, os.path.join("/tmp", os.path.splitext(os.path.basename(out))[0] + "_settled.png"))  # never beside the video in public/ (registry guard, 6 Dec 2026)
         if f == int(1.0 * FPS) - 1: to_png(img, os.path.splitext(out)[0] + "_rest.png")
     v.close(); log("wrote", out)
 

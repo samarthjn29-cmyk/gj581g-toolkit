@@ -39,7 +39,20 @@ def grain(shape, amount=0.012, seed=0):
 
 def to_png(lin, path, g=0.0):
     a = lin2srgb(lin)
-    Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).save(path, quality=95)
+    im = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)); im.save(path, quality=95)
+    edge_check(im, path)
+
+def edge_check(im, name=""):
+    """the plain-ground measure of scripts/ground-flat-check.py on a plate's settled frame, before it is registered
+    (6 Dec 2026: the three-lights wall failed it only after a 6-minute still run). Leave headroom: the act adds shade."""
+    from PIL import ImageFilter
+    g = im.convert("L").resize((480, 270)); a = np.asarray(g, float); m = np.zeros_like(a, bool); b = 40
+    m[:b, :] = m[-b:, :] = m[:, :b] = m[:, -b:] = True
+    sm = np.asarray(g.resize((96, 54)), float); ms = np.zeros_like(sm, bool); ms[:8, :] = ms[-8:, :] = ms[:, :8] = ms[:, -8:] = True
+    spread = sm[ms].std(); tex = np.abs(a - np.asarray(g.filter(ImageFilter.GaussianBlur(3)), float))[m].mean()
+    flag = "PLAIN" if (tex < 1.0) or (spread < 9 and tex < 2.2) else ("THIN" if tex < 1.3 else "ok")
+    log(f"edge check {flag}: spread {spread:.1f} texture {tex:.2f} (PLAIN fails gate2-qa; THIN may fail once shaded) {name}")
+    return flag
 
 class VideoOut:
     """frames (linear float arrays) -> h264 mp4, 1920x1080, 30 fps, yuv420p, tagged bt709"""

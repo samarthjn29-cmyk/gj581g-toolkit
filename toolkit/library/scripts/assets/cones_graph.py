@@ -19,18 +19,20 @@ def render(out, sec):
     rows = [r for r in D if 400 <= r[0] <= 700]; X0, X1, YB, YT = 240, 1680, 840, 240
     pk = [max(r[i] for r in rows) for i in (1, 2, 3)]
     pts = {k: [(X0 + (r[0] - 400) / 300 * (X1 - X0), YB - r[i] / pk[i - 1] * (YB - YT)) for r in rows] for k, i in (("L", 1), ("M", 2), ("S", 3))}
-    ink = {"S": (46, 70, 200), "M": (30, 150, 70), "L": (205, 40, 35)}; order = [("S", 0.8, 4.2), ("M", 4.0, 7.4), ("L", 7.2, 10.6)]
+    ink = {"S": (46, 70, 200), "M": (30, 150, 70), "L": (205, 40, 35)}; order = [("L", 0.8, 4.2), ("M", 4.0, 7.4), ("S", 7.2, 10.6)]   # long, middle, short: the order the narration names them (6 Dec 2026)
     base = paper_grid(); n = int(sec * FPS); v = VideoOut(out); SS = 2
     axis = ImageDraw.Draw(base, "RGBA"); axis.line([(X0, YB), (X1 + 20, YB)], fill=(30, 30, 30, 230), width=5); axis.line([(X0, YB), (X0, YT - 30)], fill=(30, 30, 30, 230), width=5)
     for f in range(n):
         t = f / FPS; im = base.copy(); big = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
         for name, a, b in order:
             k = ease((t - a) / (b - a)); m = int(len(pts[name]) * k)
+            if m >= 2:   # a soft wash under each curve: the colour carries the frame (colour gate, Gate 2 6 Dec 2026: the bare graph read FLAT)
+                bd.polygon([(x * SS, y * SS) for x, y in pts[name][:m]] + [(pts[name][m - 1][0] * SS, YB * SS), (pts[name][0][0] * SS, YB * SS)], fill=ink[name] + (70,))
             if m >= 2: bd.line([(x * SS, y * SS) for x, y in pts[name][:m]], fill=ink[name] + (235,), width=11 * SS, joint="curve")
         layer = big.resize((W, H), Image.LANCZOS); im.paste(layer, (0, 0), layer)
         a = srgb2lin(np.asarray(im.convert("RGB"), np.float32) / 255)
         a = soft_tonemap(a * vignette(0.25)) + grain(a.shape, 0.004, f); v.write(a)
-        if f == n - 1: to_png(a, os.path.splitext(out)[0] + ".png")
+        if f == n - 1: to_png(a, os.path.join("/tmp", os.path.splitext(os.path.basename(out))[0] + "_settled.png"))
     v.close(); log("wrote", out)
 
 if __name__ == "__main__":

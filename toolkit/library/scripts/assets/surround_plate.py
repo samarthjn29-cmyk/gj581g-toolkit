@@ -28,7 +28,7 @@ def render(out, sec):
         img = img * (1 - strip) + G * strip
         img = soft_tonemap(img * vig * 1.05) + grain(img.shape, 0.005, f)
         v.write(img)
-        if f == n - 1: to_png(img, os.path.splitext(out)[0] + ".png")
+        if f == n - 1: to_png(img, os.path.join("/tmp", os.path.splitext(os.path.basename(out))[0] + "_settled.png"))  # never beside the video in public/ (registry guard, 6 Dec 2026)
     v.close(); log("wrote", out)
 
 if __name__ == "__main__":

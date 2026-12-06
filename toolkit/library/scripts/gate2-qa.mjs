@@ -186,6 +186,11 @@ checks.push(
 const reg = spawnSync("node", ["scripts/registry-check.mjs", actFile], { encoding: "utf8" });
 checks.push("--- registry guard", reg.stdout.trim());
 if (reg.status !== 0) crit.push("registry guard failed (see above)");
+if (args.includes("--plan-only")) {  // plan-check.sh (6 Dec 2026): every check that needs no still, in seconds, before a 6-minute still run
+  const v = crit.length ? "FAIL" : "PLAN PASS";
+  console.log([...checks, "--- critical", ...(crit.length ? crit.map((c) => `  - ${c}`) : ["  none"]), "--- warnings", ...(warn.length ? warn.map((w) => `  - ${w}`) : ["  none"]), `Result: ${v}`].join("\n"));
+  process.exit(crit.length ? 1 : 0);
+}
 
 // ---- stills at each beat's midpoint, strict registry mode
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts") });

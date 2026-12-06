@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T14:02:00.910Z",
+ "generated": "2026-12-06T16:17:43.932Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4793,7 +4793,8 @@
    "folder": "11_Sources",
    "name": "RoyalInstitution_Rowlandson_Pugin1809_Met744854",
    "paths": [
-    "public/assets/sources/royalinstitution_rowlandson_pugin1809_met744854.jpg"
+    "public/assets/sources/royalinstitution_rowlandson_pugin1809_met744854.jpg",
+    "public/assets/sources/royalinstitution_rowlandson_pugin1809_met744854_graded.jpg"
    ],
    "status": "Active",
    "use": "Best use: ground behind X2 (Young's lifted words) in WCL-E02 act 2 (toned Prussian, darkened 50%) and Young beats in act 3. Limit: max 2 beats per act, max 3 per episode; label THE ROYAL INSTITUTION · LONDON · 1809. Not for: foreground evidence of Young's lecture theatre (the plate shows the library room).",
@@ -5146,7 +5147,8 @@
    "folder": "11_Sources",
    "name": "Werner1821_Greens_Getty_IA",
    "paths": [
-    "public/assets/sources/werner1821_greens_getty_ia.jpg"
+    "public/assets/sources/werner1821_greens_getty_ia.jpg",
+    "public/assets/sources/werner1821_greens_getty_ia_graded.jpg"
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-05..07, with SRC-131/132/134. Limit: max 2 beats per episode. Not for: grounds under text.",
@@ -5170,7 +5172,8 @@
    "folder": "11_Sources",
    "name": "Young1807_Lectures_v1_p440_IA",
    "paths": [
-    "public/assets/sources/young1807_v1_p440_ia.jpg"
+    "public/assets/sources/young1807_v1_p440_ia.jpg",
+    "public/assets/sources/young1807_v1_p440_ia_graded.jpg"
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-10 and a3-16, the page full frame with one phrase marked per beat (also the screen recording of this page). Limit: max 3 beats per episode. Not for: Young's 1802 red-yellow-blue (that is SRC-006).",
@@ -5182,7 +5185,8 @@
    "folder": "11_Sources",
    "name": "Young1807_Lectures_v1_PlateXXIX_IA",
    "paths": [
-    "public/assets/sources/young1807_v1_plate29_ia.jpg"
+    "public/assets/sources/young1807_v1_plate29_ia.jpg",
+    "public/assets/sources/young1807_v1_plate29_ia_graded.jpg"
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3, the plate full frame then Fig. 427 and Figs. 423-426 as held builds (a3-09..11, a3-28). Limit: max 5 beats per episode (raised from 4, Sam 6 Dec 2026). Not for: Maxwell's top (SRC-091/106).",
@@ -5194,7 +5198,8 @@
    "folder": "11_Sources",
    "name": "Maxwell1860_PhilTrans_PlateI_IA",
    "paths": [
-    "public/assets/sources/maxwell1860_philtrans_plate1_ia.jpg"
+    "public/assets/sources/maxwell1860_philtrans_plate1_ia.jpg",
+    "public/assets/sources/maxwell1860_philtrans_plate1_ia_graded.jpg"
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-19 (Fig. 1-3) and a3-23..27 (Figs. 6-7), the page full frame then a lifted figure. Limit: max 4 beats per episode. Not for: modern cone curves (SRC-028).",
@@ -5246,6 +5251,152 @@
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3 voice. Limit: act 3 only.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-141": {
+   "id": "SRC-141",
+   "folder": "11_Sources",
+   "name": "Made_LightThree_Wall",
+   "paths": [
+    "public/assets/sources/made_light_three_wall.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 G2_three and I_check, full frame under a few big words. Limit: 2 shots per episode; no label on the lights except one phrase. Not for: any other act's explainer; not a photo, say 'light' never 'filmed'.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-142": {
+   "id": "SRC-142",
+   "folder": "11_Sources",
+   "name": "Made_LightYellow_Wall",
+   "paths": [
+    "public/assets/sources/made_light_yellow_wall.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 J_yellow (and B/V payoff), full frame with one word. Limit: 2 shots per episode. Not for: the 'identical' shot (use SRC-143).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-143": {
+   "id": "SRC-143",
+   "folder": "11_Sources",
+   "name": "Made_LightMatch_Wall",
+   "paths": [
+    "public/assets/sources/made_light_match_wall.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 M_identical, full frame, two words. Limit: 1 shot per episode; says 'to a typical eye' in the narration. Not for: claiming it is a camera shot.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-144": {
+   "id": "SRC-144",
+   "folder": "11_Sources",
+   "name": "Made_DiscSpin_Desk",
+   "paths": [
+    "public/assets/sources/made_disc_spin_desk.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 T_discs, full frame, one label. Limit: 1 shot per episode. Not for: a second demonstration in the same act.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-145": {
+   "id": "SRC-145",
+   "folder": "11_Sources",
+   "name": "Made_SurroundCards",
+   "paths": [
+    "public/assets/sources/made_surround_cards.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 U_footnote, full frame, one label. Limit: 1 shot per episode. Not for: claiming the two greys differ (they are identical).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-146": {
+   "id": "SRC-146",
+   "folder": "11_Sources",
+   "name": "Made_ConeCurves_GraphPaper",
+   "paths": [
+    "public/assets/sources/made_cone_curves_graph_paper.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 Q3_curves, full frame, curve names as the narration says them. Limit: 1 shot per episode. Not for: a different observer's curves (these are 2-degree).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-147": {
+   "id": "SRC-147",
+   "folder": "11_Sources",
+   "name": "Made_SolarSpectrum_Fraunhofer",
+   "paths": [
+    "public/assets/sources/made_solar_spectrum_fraunhofer.png",
+    "public/assets/sources/made_solar_spectrum_wall.png"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 Q2_waves, full frame, wavelength words only. Limit: 1 shot per episode; stand-in until a real spectrum photo is gathered. Not for: any claim that it is a photograph.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-148": {
+   "id": "SRC-148",
+   "folder": "11_Sources",
+   "name": "Foedisch1875_EyeSection_Wellcome",
+   "paths": [
+    "public/assets/sources/foedisch1875_eye_section_wellcome.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 O_label, full frame with at most two thin labels. Limit: 2 shots per episode. Not for: modern anatomy claims; it is an 1875 drawing.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-149": {
+   "id": "SRC-149",
+   "folder": "11_Sources",
+   "name": "Foedisch1875_RetinaStructure_Wellcome",
+   "paths": [
+    "public/assets/sources/foedisch1875_retina_structure_wellcome.jpg",
+    "public/assets/sources/foedisch1875_retina_structure_wellcome_graded.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 S_numbers and F_detectors, a crop pushed in on the rod and cone layer. Limit: 2 shots per episode. Not for: showing three cone types (the 1875 drawing predates that).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-150": {
+   "id": "SRC-150",
+   "folder": "11_Sources",
+   "name": "CVRL_StockmanSharpe_2deg_ConeFundamentals_Data",
+   "paths": [
+    "public/assets/data/cvrl_cones_2deg.json"
+   ],
+   "status": "Active",
+   "use": "Best use: the data behind SRC-146 and the S_numbers values (0.97 / 0.65 / 0.00). Limit: data only, never on screen as a table. Not for: a different field size (these are 2-degree).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-151": {
+   "id": "SRC-151",
+   "folder": "11_Sources",
+   "name": "Made_SubpixelYellow_Screen",
+   "paths": [
+    "public/assets/sources/made_subpixel_yellow_screen.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 V_phone, full frame, one caption. Limit: 1 shot per episode. Not for: K_pixels (real stock macro stays there).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-152": {
+   "id": "SRC-152",
+   "folder": "11_Sources",
+   "name": "Made_WallPlain_Concrete",
+   "paths": [
+    "public/assets/sources/made_wall_plain_concrete.png"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 B_yellow, full frame under the emoji stickers. Limit: 1 shot per episode. Not for: a demonstration by itself.",
    "maxBeats": null,
    "maxShare": null
   }

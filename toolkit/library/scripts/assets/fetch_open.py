@@ -55,7 +55,12 @@ def main():
         os.makedirs(a.stage, exist_ok=True); mf = os.path.join(a.stage, "manifest.json"); M = json.load(open(mf)) if os.path.exists(mf) else []
         for h in hits:
             fn = re.sub(r"[^A-Za-z0-9._-]", "_", h["id"]).rsplit(".", 1)[0][:60] + ".jpg"; path = os.path.join(a.stage, fn)
-            try: open(path, "wb").write(get(h["file_url"], binary=True))
+            try:
+                data = get(h["file_url"], binary=True)
+                # only a real picture is saved (6 Dec 2026: a Commons 429 page was saved as .jpg and committed)
+                if len(data) < 20000 or not (data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n" or data[:4] in (b"II*\x00", b"MM\x00*")):
+                    raise RuntimeError(f"not a picture ({len(data)} bytes, starts {data[:12]!r})")
+                open(path, "wb").write(data)
             except Exception as e: print("skip", h["title"][:50], e); continue
             M.append({**h, "file": path}); print("saved", path); time.sleep(2)
         json.dump(M, open(mf, "w"), indent=1)

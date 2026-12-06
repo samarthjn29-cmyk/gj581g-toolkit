@@ -49,6 +49,13 @@ def tm_xy(cam, pt, frac=0.5):
     return [round(960 + (pt[0] - cam["center"][0]) * z), round(540 + (pt[1] - cam["center"][1]) * z)]
 
 
+def _limits(sid, push=0.0, stage_zoom=None):
+    """the gate2-qa limits, enforced when the shot is made (WCL-E02 act 3 Gate 2, 6 Dec 2026: push 0.05 and a LayerStage
+    zoom of 1.8 were found only by a 6-minute still run): calm push <= 0.03, LayerStage world zoom <= 1.5"""
+    assert push <= 0.03, f"{sid}: push {push} > 0.03 (calm push, CHANNEL_GRAMMAR motion)"
+    assert stage_zoom is None or stage_zoom <= 1.5, f"{sid}: LayerStage zoom {stage_zoom} > 1.5"
+
+
 class Act:
     def __init__(self, rows, words, prefix, beats_total=None):
         self.ROWS = {r[0]: r for r in rows}
@@ -143,6 +150,8 @@ class Act:
     def say(self, d, text, at, x, y, size=60, until=None, ink=CREAM, align="left", halo=True, **o):
         """words plain on the picture (headline serif, >= 40 px; a soft halo keeps them 4.5:1). One thing on top."""
         assert size >= 40, f"{d['id']}: '{text}' {size} px is under reading size (2.0% caps)"
+        calm = o.pop("calm", False)  # plain words with no halo only where the picture behind them is calm (graph paper, a clear wall):
+        assert halo or calm or not o.get("plain", True), f"{d['id']}: '{text}' plain with halo=False needs calm=True (a clear area behind it) or a chip (plain=False); WCL-E02 act 3 S_numbers was lost in lithograph lines"
         spec = {"size": size, "plain": True, "face": "headline", "ink": ink, "align": align, **({"halo": True} if halo else {}), **o}
         if until is not None:
             spec["untilSec"] = until
@@ -158,9 +167,9 @@ class Act:
             spec["untilSec"] = until
         self._label(d, name, at if at is not None else d["start"] + 0.3, x, y, spec)
 
-    def date_stamp(self, d, text, at=None, until=None, x=120, y=96, look="modern"):
+    def date_stamp(self, d, text, at=None, until=None, x=120, y=96, look="modern", size=30):
         """a date / place stamp (e.g. "MANCHESTER · 1844") in a small chip at the top left: every era or place change"""
-        spec = {"size": 30, "plain": False, "look": look, "device": "date"}
+        spec = {"size": size, "plain": False, "look": look, "device": "date"}
         if until is not None:
             spec["untilSec"] = until
         self._label(d, text.upper(), at if at is not None else d["start"] + 0.2, x, y, spec)
@@ -213,6 +222,7 @@ class Act:
 
     def footage_plate(self, beats, sid, src, file, kind="video", size=(1920, 1080), clip_start=0.0, rate=1.0, zoom=1.0, focus=0.5, focus_x=0.5, crop=None, push=0.02, uses=(), theme=FOREST, **kw):
         """FootagePlate draws its own clip or photo full frame (modern footage: Search Party, Serbian fans, 0:08)"""
+        _limits(sid, push=push)
         p = {"srcId": src, "file": file, "kind": kind, "size": list(size), "push": push, "warmth": [0, 0], "startSec": -1}
         if kind == "video":
             p.update({"clipStartSec": clip_start, **({"playbackRate": rate} if rate != 1.0 else {}), **({"zoom": zoom, "focus": focus, "focusX": focus_x} if zoom != 1.0 else {})})
@@ -222,6 +232,7 @@ class Act:
 
     def photo_stage(self, beats, sid, src, file, size, why, zoom=1.15, focus=(0.5, 0.5), pan=0, push=0.02, uses=(), theme=None, **kw):
         """LayerStage draws one real picture full frame with a slow camera (a person's own print: Phil Edwards, 90s, 8:54)"""
+        _limits(sid, push=push, stage_zoom=zoom)
         p = {"worlds": [{"atSec": -1, "srcId": src, "file": file, "size": list(size), "kind": "image", "zoom": zoom, "focus": list(focus), "light": "none", "why": why}],
              "camera": {"pan": pan, "push": push}, "startSec": -1}
         g = {"kind": "photo", "srcId": src, "file": file, "size": list(size), "zoom": zoom, "focus": list(focus), "push": 0.02}  # the same picture under it (act 2 W_young): the ground the checks read
@@ -231,6 +242,7 @@ class Act:
         """a real photo full frame, nothing on it by default. shotType PLC (place, Search Party Olympics 8:02), PER (a
         person's own picture, Phil Edwards 90s 8:54), FTM (a modern photo of the thing, PolyMatter New Car 0:46), FTA
         (archive full frame, Phil Edwards 90s 15:57), OBJ (an object on its real tabletop, Phil Edwards Street View 0:04)"""
+        _limits(sid, push=push)
         g = {"kind": "photo", "srcId": src, "file": file, "size": size, "zoom": zoom, "focus": list(focus), "push": push}
         if travel:
             g["travel"] = travel
@@ -241,6 +253,7 @@ class Act:
 
     def footage_full(self, beats, sid, src, file, clip_start=0.0, rate=1.0, zoom=1.0, focus=(0.5, 0.5), shade=None, push=0.02, uses=(), theme=FOREST, shotType="FTM", why="present-day footage full frame (Search Party, Serbian fans, 0:08; PolyMatter, New Car, 0:46)", **kw):
         """present-day footage full frame (FTM: 26% pooled, band 11-41). Words, when needed, plain over it."""
+        _limits(sid, push=push)
         g = {"kind": "footage", "srcId": src, "file": file, "size": [1920, 1080], "clipStartSec": clip_start, "push": push}
         if rate != 1.0:
             g["playbackRate"] = rate
