@@ -933,24 +933,24 @@
         "words": [
          {
           "text": "the",
-          "atSec": 0.93
+          "atSec": 1.01
          },
          {
           "text": "real",
-          "atSec": 1.15,
+          "atSec": 1.01,
           "accent": true,
           "markSec": 1.15
          },
          {
           "text": "answer.",
-          "atSec": 1.39,
+          "atSec": 1.01,
           "accent": true,
           "markSec": 1.39
          }
         ]
        }
       ],
-      "untilSec": 1.96
+      "untilSec": 2.16
      },
      {
       "plain": true,
@@ -965,11 +965,11 @@
         "words": [
          {
           "text": "A",
-          "atSec": 2.51
+          "atSec": 2.71
          },
          {
           "text": "colour",
-          "atSec": 2.51
+          "atSec": 2.71
          }
         ]
        },
@@ -979,11 +979,11 @@
         "words": [
          {
           "text": "your",
-          "atSec": 2.51
+          "atSec": 2.71
          },
          {
           "text": "screen",
-          "atSec": 2.51
+          "atSec": 2.71
          }
         ]
        },
@@ -993,19 +993,19 @@
         "words": [
          {
           "text": "can't",
-          "atSec": 2.51,
+          "atSec": 2.71,
           "accent": true,
           "markSec": 2.71
          },
          {
           "text": "show",
-          "atSec": 2.51,
+          "atSec": 2.71,
           "accent": true,
           "markSec": 2.71
          },
          {
           "text": "you.",
-          "atSec": 2.51,
+          "atSec": 2.71,
           "accent": true,
           "markSec": 2.71
          }

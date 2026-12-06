@@ -154,14 +154,15 @@ say(f1, "John Dalton", word("john"), 120, 860, size=88, ink=SAFFRON, until=word(
 f2 = A.words_on_black(B(17, 18), "F2_promise", ground=INK_HELD((820, 420)), shotType="CRD",  # Sam 4 Dec (Gate 2): the promise on the plain near-black panel
                       why="the act's turn: a card of words on near-black (Search Party, Serbian fans, 17:37)")
 T_REAL, T_COL = word("today"), word("color", T(40.0))
-q1 = pquote(f2, [(150, 330, [("Today:", T_REAL)]), (150, 500, [("the", T_REAL + 0.6), ("real", word("real"), True), ("answer.", word("answer"), True)])], size=150, until=T_COL - 0.35)
-TC = T_COL - 0.2  # the whole line up at once, read as it is said (Vox shows the full quote)
+# Sam 6 Dec (Gate 3, "Hold it longer"): the whole second line up on "the", the next card on "colour"
+q1 = pquote(f2, [(150, 330, [("Today:", T_REAL)]), (150, 500, [("the", word("the", T_REAL)), ("real", word("the", T_REAL), True), ("answer.", word("the", T_REAL), True)])], size=150, until=T_COL - 0.35)
+TC = T_COL  # Sam 6 Dec (Gate 3): "Hold it longer": the second card lands on "colour"  # the whole line up at once, read as it is said (Vox shows the full quote)
 q2 = pquote(f2, [(150, 260, [("A", TC), ("colour", TC)]), (150, 440, [("your", TC), ("screen", TC)]), (150, 640, [("can't", TC, True), ("show", TC, True), ("you.", TC, True)])], size=170, mark=SIGNAL)
 for q_ in (q1, q2):
     for ln_ in q_["lines"]:
         for w_ in ln_["words"]:
             if w_.get("accent"):
-                w_["markSec"] = round(T_COL - f2["start"], 2) if q_ is q2 else w_["atSec"]  # Designer 6 Dec: "real", "answer" marked on their own words (were marked at "the", before they showed)
+                w_["markSec"] = round(T_COL - f2["start"], 2) if q_ is q2 else round(word(w_["text"].strip(".").lower(), T_REAL) - f2["start"], 2)  # Designer 6 Dec: "real", "answer" marked on their own words (were marked at "the", before they showed)
 q2["markInk"] = "#1E1712"; q2["mark"] = SKY  # Sam 6 Dec: a full highlighter over the words (the half band read as a mistake); sky blue keeps it off the warm panel
 
 # ================================================================ G · DALTON'S GUESS (43.33-49.98): the blue fluid, simulated on the engraved eye (mechanism on paper; Howtown, Horses' toes, 6:20)
