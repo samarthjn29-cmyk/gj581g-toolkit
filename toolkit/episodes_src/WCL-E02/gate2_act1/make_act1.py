@@ -162,7 +162,7 @@ for q_ in (q1, q2):
         for w_ in ln_["words"]:
             if w_.get("accent"):
                 w_["markSec"] = round(T_COL - f2["start"], 2) if q_ is q2 else w_["atSec"]  # Designer 6 Dec: "real", "answer" marked on their own words (were marked at "the", before they showed)
-q2["markInk"] = "#FFF6EA"; q2["markStyle"] = "under"; q2["mark"] = SKY  # Sam 6 Dec: an underline, not a box (channels' black cards 4-36% accent)
+q2["markInk"] = "#1E1712"; q2["mark"] = SKY  # Sam 6 Dec: a full highlighter over the words (the half band read as a mistake); sky blue keeps it off the warm panel
 
 # ================================================================ G · DALTON'S GUESS (43.33-49.98): the blue fluid, simulated on the engraved eye (mechanism on paper; Howtown, Horses' toes, 6:20)
 g = A.shot(B(19, 20, 21), "G_blue", "EngravingPlate", lambda r: EYE_PLATE(r, r(word("tinted"))), uses=["VIS-078", "VIS-079", "VIS-081"], shotType="MEC",
@@ -184,7 +184,7 @@ i_ = A.photo_full(B(24, 25, 26, 27), "I_retina", *HOOPER, "DOC", "the real 1803 
                   zoom=I_Z, focus=I_F, push=0.0, travel=[0, 10], ground_class="PAGE", groundClassWhy="the plate's own page fills the frame (CHANNEL_GRAMMAR document: page fills the frame 49%)")
 A.pen(i_, "ring", photo_xy(HOOPER[2], I_Z, I_F, (1170, 2330)), word("retina"), r=230, ry=120, offSec=round(word("perceive") - 0.3 - i_["start"], 2))
 say(i_, "the retina", word("retina"), 1060, 900, size=72, ink=INKD, halo=False, until=word("perceive") - 0.3)
-pquote(i_, [(1060, 880, [("“…to", word("perceive") - 0.2), ("perceive", word("perceive"), True), ("red”", word("red", T(61.0)), True)])], "THOMAS YOUNG · 1807", (1060, 975), size=80, ink=INKD, until=word("fair") - 0.3)
+pquote(i_, [(1060, 858, [("“…to", word("perceive") - 0.2), ("perceive", word("perceive"), True), ("red”", word("red", T(61.0)), True)])], "THOMAS YOUNG · 1807", (1060, 975), size=80, ink=INKD, until=word("fair") - 0.3)
 say(i_, "Fair guess.", word("fair"), 1060, 900, size=88, ink=INKD, halo=False)
 cue("SFX-026", word("retina"), -26.0)
 
@@ -209,7 +209,7 @@ m = A.footage_full(B(36, 37, 38, 39, 40), "M_result", *TRAY, clip_start=0.0, rat
                    why="the result as one value landing over its own darkened footage, sample tubes racked at a bench today (PolyMatter, New Car, 0:02-0:16)")
 M_RED = word("red", T(91.5))
 mq = pquote(m, [(150, 200, [("The", word("found")), ("“red”", word("found"), True)]), (150, 430, [("pigment", word("found")), ("gene:", word("found"))]),
-                (150, 670, [("present.", M_RED, True)])], "HUNT ET AL. · SCIENCE · 1995 · P. 985", (150, 900), size=210, mark=SIGNAL, until=word("what", T(95.4)) - 0.3)
+                (150, 670, [("present.", M_RED, True)])], "HUNT ET AL. · SCIENCE · 1995 · P. 985", (150, 978), size=210, mark=SIGNAL, until=word("what", T(95.4)) - 0.3)
 for w_ in mq["lines"][2]["words"]:
     w_["markSec"] = round(M_RED - m["start"], 2)
 mq["lines"][0]["words"][1]["markSec"] = round(word("found") - m["start"], 2)

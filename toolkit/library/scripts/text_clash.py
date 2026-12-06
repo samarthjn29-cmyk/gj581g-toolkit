@@ -10,9 +10,9 @@ than 0.04 s and the boxes overlap (6% side slack). Exit: quotes, labels and chip
 
 def _box(x, y, size, lines, align="left"):
     w = max(len(t) for t in lines) * 0.56 * size
-    h = 1.25 * size * len(lines)
+    h = 1.3 * size * len(lines)  # measured 6 Dec 2026 on a rendered quote: the mark band runs y+0.15 size to y+1.19 size
     x0 = x - w if align == "right" else (x - w / 2 if align == "center" else x)
-    return (x0, y - 0.25 * size, x0 + w, y - 0.25 * size + h)
+    return (x0, y - 0.1 * size, x0 + w, y - 0.1 * size + h)
 
 
 def items(shot, exit_sec=0.5):
@@ -49,8 +49,8 @@ def clashes(shot, exit_sec=0.5):
     for i in range(len(its)):
         for j in range(i + 1, len(its)):
             a, b = its[i], its[j]
-            if a["owner"] is b["owner"]:
-                continue
+            if a["owner"] is b["owner"] and not (a["name"].startswith("quote source") or b["name"].startswith("quote source")):
+                continue  # lines of one quote are laid out together; its source line is checked against them (Sam, 6 Dec: the source under "present.")
             a0, b0 = a.get("line_at", a["at"]), b.get("line_at", b["at"])
             if min(a["end"], b["end"]) - max(a0, b0) > 0.04 and _hit(a["box"], b["box"]):
                 pairs.append((a, b))

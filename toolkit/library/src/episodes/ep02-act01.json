@@ -1012,8 +1012,7 @@
         ]
        }
       ],
-      "markInk": "#FFF6EA",
-      "markStyle": "under"
+      "markInk": "#1E1712"
      }
     ]
    },
@@ -1317,7 +1316,7 @@
       "lines": [
        {
         "x": 1060,
-        "y": 880,
+        "y": 858,
         "words": [
          {
           "text": "“…to",
@@ -1748,7 +1747,7 @@
        "text": "HUNT ET AL. · SCIENCE · 1995 · P. 985",
        "atSec": 1.94,
        "x": 150,
-       "y": 900
+       "y": 978
       },
       "untilSec": 8.83,
       "markInk": "#FFF6EA"
