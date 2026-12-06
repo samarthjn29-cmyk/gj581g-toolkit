@@ -40,7 +40,7 @@ the register's list of Active and Planned devices (`src/registry/registry.json`:
 - **Where:** which act and line it serves, and why there (the story reason, not only "it looks cool").
 - **Seen in:** the reference (channel, video, time stamp, or the source in print), studied for analysis only and never copied.
 - **New for us?** Yes, or "a new use of <ID>".
-- **Fit:** it must keep the series rules. That means honesty tags; no invented quotes or likenesses; a vivid art set of 4-5
+- **Fit:** it must keep the series rules. That means honesty in the narration (on-screen honesty tags dropped, 6 Dec 2026); no invented quotes or likenesses; a vivid art set of 4-5
   styles, each used richly within its act (2 Dec 2026); demonstrations built in the studio, since Sam does not film (2 Dec 2026);
   calm pace limits; and the measured rulebook (`CHANNEL_GRAMMAR.md`, 3 Dec 2026): every idea names the shot type and ground it uses from the grammar, drawn art stays within about 15% of an act, joins are hard cuts with dissolves only to change worlds and designed transitions only on an act turn, at most one burst and one flash an act. An idea that needs a designed transition between ordinary shots, an art plate as a default ground or a colour-paper ground is out of bounds *(added (alignment audit 3 Dec 2026, ALIGNMENT_AUDIT_2026-12-03.md))*.
 - **Cost:** S (props on an existing component), M (a new option or a scene), L (a new component), with a guess in hours.

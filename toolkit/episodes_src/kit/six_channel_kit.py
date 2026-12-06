@@ -291,7 +291,7 @@ class Act:
             props["sheet"] = sheet
         d = self.shot(beats, sid, "TravellingMap", props, uses=["MAP-012"] + ([] if sat else ["SRC-110"]) + list(uses), **kw)
         if sat and d["end"] - d["start"] > 3:
-            self.credit(d, "SATELLITE COMPOSITE · TODAY")
+            self.credit(d, "SATELLITE COMPOSITE")
         return d
 
     @staticmethod

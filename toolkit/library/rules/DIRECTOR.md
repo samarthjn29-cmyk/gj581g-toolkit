@@ -32,7 +32,7 @@ Plain cards, charts and pages get a one-line brief (where the eye starts and end
 | Subject | The one thing the viewer must look at. |
 | Shot type and reference pair | The shot type (CHANNEL_GRAMMAR section 1) and the channel frame it follows (channel, video, time); its ground is one the channels use for that type. |
 | World and why | Each background and the one-line relation to the subject: **same place, same time, same idea, or the change itself** (the geranium by day and by candle). A world with no relation is not used. Generic stock (a sky, a texture) only when the line is about that thing. |
-| Period honesty | A modern clip or photo behind a period object carries a TODAY tag, or the world is a period picture (a print, painting, map or page of the time). Film did not exist before the late 1880s: no "period footage" for earlier times. |
+| Period honesty | A modern clip or photo behind a period object is named as today in the narration (no on-screen TODAY tag since 6 Dec 2026), or the world is a period picture (a print, painting, map or page of the time). Film did not exist before the late 1880s: no "period footage" for earlier times. |
 | Entry | Where the subject comes in, from which side, and why that side (where the eye already is, where the story comes from). |
 | Path and landing | Where it travels and where it lands (a third of the frame, a named place on the map), and what that landing means. |
 | Scale | Any size change and its motive (it becomes a detail in a bigger picture; we go into it). |
@@ -81,8 +81,8 @@ Plain cards, charts and pages get a one-line brief (where the eye starts and end
     these). Halos from the old background, a light direction that disagrees, or a saturation jump are notes.
 18. **Moves stay small and eased.** One pan or push of a few per cent, eased in and out, all planes the same
     direction; the big moves are the carried thing's own, with a destination (rule 6).
-19. **Stylised is fine when it is honest.** A layered picture is a made picture: ILLUSTRATION, SIMULATION or
-    RECOLOURED tags where the meaning could be taken as a record.
+19. **Stylised is fine when it is honest.** A layered picture is a made picture: the narration says so where the meaning could be taken as a
+    record; on screen only a drawn reconstruction carries one small RECONSTRUCTION tag (Sam, 6 Dec 2026, blind-panel study: "Drop most honesty tags"; yardstick-check.py).
 
 ### Texture placement (Vox and Johnny Harris texture studies, 24 Nov 2026: `styles/VOX_TEXTURE_STUDY_2026-11-24.md`, `styles/JOHNNY_HARRIS_TEXTURE_STUDY_2026-11-24.md`; Sam: "G + M rules")
 20. **Each shot has one texture placement,** named in its brief (or set by the frame review for shots without one):

@@ -20,7 +20,8 @@ echo "$ov" | grep -E "^act:|^ACT|^FAIL|pixel helper|^overlay check"; [ $orc = 0 
 echo "== repeats"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -E "WARN|Repeat check"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -qE ": 0 WARN$" || { echo "repeat check not clean"; fail=1; }  # ': 0 WARN$' (alignment audit 3 Dec: '0 WARN' also matched '10 WARN')
 echo "== repeats across the episode (Sam, 4 Dec 2026: repeat an asset only for a purpose only it can serve; stock never repeats)"; erc=$(python3 scripts/episode-repeat-check.py "$ACT"); [ $? = 0 ] || fail=1; echo "$erc" | grep -vE "^  INFO"
 echo "== texts sharing a spot (Sam, 6 Dec 2026: \"the characters clash with each other\"; exits included)"; python3 scripts/text-clash-check.py "$ACT" || fail=1
-echo "== picture specificity (Sam, 6 Dec 2026: generic stock at most 10% of an act; gap study)"; python3 scripts/specificity-check.py "$ACT" || fail=1
+echo "== picture specificity (Sam, 6 Dec 2026: generic stock at most 20% of an act, never under a caption; blind-panel study)"; python3 scripts/specificity-check.py "$ACT" || fail=1
+echo "== yardstick (Sam, 6 Dec 2026: no honesty tags, one sentence caption per 30 s, no questions on screen, layered maps)"; python3 scripts/yardstick-check.py "$ACT" || fail=1
 echo "== footage resolution (Sam, 6 Dec 2026: 1080p+ for anything that fills the frame)"; python3 scripts/footage-res-check.py "$ACT" | grep -v "^WARN" || true; python3 scripts/footage-res-check.py "$ACT" >/dev/null || fail=1
 echo "== the channels' devices (Sam, 6 Dec 2026: a person's name in the name chip)"; python3 scripts/devices-check.py "$ACT" || fail=1
 echo "== grounds (look-sheet tiles)"; rm -rf /tmp/pf_tiles; mkdir -p /tmp/pf_tiles
