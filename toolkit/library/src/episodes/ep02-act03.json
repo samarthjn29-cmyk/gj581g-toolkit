@@ -304,14 +304,15 @@
     ],
     "labels": [
      {
-      "text": "THOMAS YOUNG",
+      "text": "Thomas Young",
       "atSec": 0.64,
       "x": 120,
       "y": 880,
       "size": 46,
       "plain": false,
       "look": "period",
-      "device": "name"
+      "device": "name",
+      "deviceStyle": "slash"
      }
     ]
    }
@@ -337,9 +338,8 @@
     "VIS-017",
     "VIS-020",
     "LOK-037",
-    "VIS-016",
-    "SRC-152",
-    "TXT-010",
+    "LOK-027",
+    "TEX-009",
     "SFX-026",
     "SFX-006"
    ],
@@ -438,60 +438,35 @@
    ],
    "transitionIn": "cut",
    "ground": {
-    "kind": "photo",
-    "srcId": "SRC-152",
-    "file": "public/assets/sources/made_wall_plain_concrete.png",
-    "size": [
-     1920,
-     1080
-    ],
-    "zoom": 1.0,
-    "focus": [
-     0.5,
-     0.5
-    ],
-    "push": 0.02,
-    "shade": {
-     "side": "bottom",
-     "amount": 0.55,
-     "reach": 0.5
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      1000,
+      440
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.07,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.22,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.2,
+     "major": 5
     }
    },
    "themeId": "LOK-037",
-   "groundInTheme": true,
-   "groundClass": "PAPER",
-   "groundClassWhy": "a concrete tabletop seen from above; the emoji are set down on it with their shadows (Phil Edwards, Street View, 0:04: objects on their real tabletop)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the emoji big on near-black (Phil Edwards, 90s, 8:34; blind panel 6 Dec 2026: the grey wall read as ours)",
    "shotType": "OBJ",
-   "shotTypeWhy": "three real emoji set down on a phone screen, one at a time (Phil Edwards, Street View, 0:04; Howtown objects)",
-   "overlay": {
-    "labels": [
-     {
-      "text": "YELLOW",
-      "atSec": 0.75,
-      "x": 960,
-      "y": 840,
-      "size": 72,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "untilSec": 2.87
-     },
-     {
-      "text": "KEEP THAT YELLOW",
-      "atSec": 7.89,
-      "x": 960,
-      "y": 860,
-      "size": 84,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ]
-   }
+   "shotTypeWhy": "three real emoji set down on a phone screen, one at a time (Phil Edwards, Street View, 0:04; Howtown objects)"
   },
   {
    "id": "D_werner",
@@ -510,7 +485,6 @@
     "SRC-131",
     "LOK-036",
     "LOK-027",
-    "TXT-010",
     "TRN-030",
     "SFX-006"
    ],
@@ -598,21 +572,6 @@
     },
     "grain": 0.05
    },
-   "overlay": {
-    "labels": [
-     {
-      "text": "1821",
-      "atSec": 0.2,
-      "x": 120,
-      "y": 96,
-      "size": 34,
-      "plain": false,
-      "look": "period",
-      "device": "date",
-      "untilSec": 4.03
-     }
-    ]
-   },
    "transition": {
     "durSec": 1.2
    }
@@ -630,10 +589,9 @@
     "LOK-010",
     "MOT-013",
     "TXT-024",
-    "SRC-133",
-    "LOK-036",
+    "SRC-153",
+    "LOK-037",
     "VIS-016",
-    "TXT-010",
     "SFX-026"
    ],
    "props": {
@@ -650,59 +608,27 @@
    ],
    "transitionIn": "cut",
    "clean": true,
-   "shotType": "DOC",
-   "shotTypeWhy": "Werner's own plate of greens pushed in on one tiny swatch (Phil Edwards plate; Howtown lit phrase)",
+   "shotType": "FTM",
+   "shotTypeWhy": "a real macro photograph of an eye, pushed in on the pupil: the one spot (PolyMatter, New Car, 0:46: the real thing full frame)",
    "groundClass": "FTG",
    "groundClassWhy": "the shot's own real picture, full frame",
    "ground": {
     "kind": "photo",
-    "srcId": "SRC-133",
-    "file": "public/assets/sources/werner1821_greens_getty_ia_graded.jpg",
+    "srcId": "SRC-153",
+    "file": "public/assets/sources/eye_iris_macro_mattming_ccby.jpg",
     "size": [
-     2725,
-     4426
+     3840,
+     2078
     ],
-    "zoom": 2.6,
+    "zoom": 1.25,
     "focus": [
-     0.3,
-     0.3
+     0.4,
+     0.48
     ],
     "push": 0.03
    },
-   "themeId": "LOK-036",
-   "groundInTheme": true,
-   "overlay": {
-    "marks": [
-     {
-      "kind": "ring",
-      "at": [
-       960,
-       440
-      ],
-      "atSec": 0.64,
-      "pen": true,
-      "r": 120,
-      "ry": 90,
-      "pop": 4,
-      "offSec": 3.13
-     }
-    ],
-    "labels": [
-     {
-      "text": "ONE TINY SPOT",
-      "atSec": 0.74,
-      "x": 960,
-      "y": 900,
-      "size": 72,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "untilSec": 3.18
-     }
-    ]
-   }
+   "themeId": "LOK-037",
+   "groundInTheme": true
   },
   {
    "id": "F_detectors",
@@ -720,10 +646,9 @@
     "LOK-010",
     "MOT-013",
     "VIS-034",
-    "SRC-149",
+    "SRC-154",
     "LOK-037",
     "VIS-016",
-    "TXT-010",
     "SFX-026"
    ],
    "props": {
@@ -754,88 +679,67 @@
    ],
    "transitionIn": "cut",
    "clean": true,
-   "shotType": "MEC",
-   "shotTypeWhy": "a real 1875 lithograph of the retina's cell layers, full frame, pushed in on the rods and cones (PolyMatter, New Car, 0:46; Phil Edwards, 90s, 15:57)",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own real picture, full frame",
+   "shotType": "OBJ",
+   "shotTypeWhy": "a real paper colour chart on its own desk, the chips the line names ringed in turn (Phil Edwards, Street View, 0:04: the object itself; Vox, History Can't Hide, 3:06: one ring)",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the chart lying on its own desk, the sheet filling the frame (Phil Edwards, Street View, 0:04)",
    "ground": {
     "kind": "photo",
-    "srcId": "SRC-149",
-    "file": "public/assets/sources/foedisch1875_retina_structure_wellcome_graded.jpg",
+    "srcId": "SRC-154",
+    "file": "public/assets/sources/colour_chart_setpaper_kouji_ccby.jpg",
     "size": [
-     2400,
-     1909
+     3840,
+     2880
     ],
-    "zoom": 1.5,
+    "zoom": 1.83,
     "focus": [
-     0.62,
-     0.22
+     0.612,
+     0.267
     ],
-    "push": 0.03,
-    "travel": [
-     0,
-     16
-    ],
-    "shade": {
-     "side": "bottom",
-     "amount": 0.55,
-     "reach": 0.45
-    }
+    "push": 0.03
    },
    "themeId": "LOK-037",
    "groundInTheme": true,
    "overlay": {
-    "labels": [
+    "marks": [
      {
-      "text": "YELLOW",
+      "kind": "ring",
+      "at": [
+       1522,
+       614
+      ],
       "atSec": 3.7,
-      "x": 380,
-      "y": 900,
-      "size": 64,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F2D21B",
-      "align": "left",
-      "halo": true,
-      "untilSec": 4.46
+      "pen": true,
+      "r": 150,
+      "ry": 135,
+      "offSec": 4.46,
+      "pop": 4
      },
      {
-      "text": "ORANGE",
+      "kind": "ring",
+      "at": [
+       262,
+       411
+      ],
       "atSec": 4.56,
-      "x": 760,
-      "y": 900,
-      "size": 64,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F08A24",
-      "align": "left",
-      "halo": true,
-      "untilSec": 6.16
+      "pen": true,
+      "r": 150,
+      "ry": 135,
+      "offSec": 6.16,
+      "pop": 4
      },
      {
-      "text": "TEAL",
+      "kind": "ring",
+      "at": [
+       735,
+       719
+      ],
       "atSec": 6.26,
-      "x": 1140,
-      "y": 900,
-      "size": 64,
-      "plain": true,
-      "face": "headline",
-      "ink": "#2FB6A8",
-      "align": "left",
-      "halo": true,
-      "untilSec": 7.6
-     },
-     {
-      "text": "A LOT",
-      "atSec": 7.7,
-      "x": 1500,
-      "y": 900,
-      "size": 64,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "left",
-      "halo": true
+      "pen": true,
+      "r": 150,
+      "ry": 135,
+      "offSec": 7.6,
+      "pop": 4
      }
     ]
    }
@@ -844,10 +748,11 @@
    "id": "G1_room",
    "beats": [
     "E02-A3-15",
-    "E02-A3-16"
+    "E02-A3-16",
+    "E02-A3-17"
    ],
    "start": 37.46,
-   "end": 41.78,
+   "end": 43.98,
    "component": "SwatchRows",
    "assets": [
     "TRN-001",
@@ -875,6 +780,11 @@
      "E02-A3-16",
      39.7,
      41.78
+    ],
+    [
+     "E02-A3-17",
+     41.78,
+     43.98
     ]
    ],
    "transitionIn": "cut",
@@ -907,92 +817,13 @@
    "overlay": {
     "labels": [
      {
-      "text": "THOMAS YOUNG",
-      "atSec": 0.32,
-      "x": 120,
-      "y": 880,
-      "size": 46,
-      "plain": false,
-      "look": "period",
-      "device": "name"
-     },
-     {
-      "text": "THE ROYAL INSTITUTION · LONDON · 1809",
-      "atSec": 0.5,
-      "x": 1800,
-      "y": 970,
-      "size": 32,
-      "plain": true,
-      "ink": "#F4EBDC",
-      "align": "right"
-     }
-    ]
-   }
-  },
-  {
-   "id": "G2_three",
-   "beats": [
-    "E02-A3-17"
-   ],
-   "start": 41.78,
-   "end": 43.98,
-   "component": "KineticLine",
-   "assets": [
-    "TRN-001",
-    "LOK-010",
-    "MOT-013",
-    "VIS-020",
-    "SRC-141",
-    "LOK-036",
-    "VIS-016",
-    "TXT-010",
-    "SFX-026"
-   ],
-   "props": {
-    "lines": [],
-    "align": "left"
-   },
-   "beatTimes": [
-    [
-     "E02-A3-17",
-     41.78,
-     43.98
-    ]
-   ],
-   "transitionIn": "cut",
-   "clean": true,
-   "shotType": "FTM",
-   "shotTypeWhy": "three coloured lights overlapping on a real wall texture, made in linear light (physically correct simulation; PolyMatter, New Car, 0:46)",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own footage, full frame",
-   "ground": {
-    "kind": "footage",
-    "srcId": "SRC-141",
-    "file": "public/assets/sources/made_light_three_wall.mp4",
-    "size": [
-     1920,
-     1080
-    ],
-    "clipStartSec": 5.0,
-    "push": 0.02,
-    "shade": {
-     "side": "bottom",
-     "amount": 0.45,
-     "reach": 0.4
-    }
-   },
-   "themeId": "LOK-036",
-   "groundInTheme": true,
-   "overlay": {
-    "labels": [
-     {
-      "text": "JUST THREE",
-      "atSec": 1.5,
+      "text": "Just three.",
+      "atSec": 5.82,
       "x": 960,
-      "y": 860,
-      "size": 130,
+      "y": 850,
+      "size": 84,
       "plain": true,
-      "face": "headline",
+      "face": "sans",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true
@@ -1020,7 +851,6 @@
     "LOK-027",
     "SRC-135",
     "VIS-060",
-    "TXT-010",
     "SFX-006"
    ],
    "props": {
@@ -1181,29 +1011,6 @@
       "sec": 0.5,
       "fill": "#7A4FD0"
      }
-    ],
-    "labels": [
-     {
-      "text": "1802",
-      "atSec": 1.04,
-      "x": 120,
-      "y": 96,
-      "size": 34,
-      "plain": false,
-      "look": "period",
-      "device": "date",
-      "untilSec": 2.19
-     },
-     {
-      "text": "1807",
-      "atSec": 2.74,
-      "x": 120,
-      "y": 96,
-      "size": 34,
-      "plain": false,
-      "look": "period",
-      "device": "date"
-     }
     ]
    }
   },
@@ -1215,22 +1022,20 @@
    ],
    "start": 51.44,
    "end": 57.48,
-   "component": "KeywordPanel",
+   "component": "KineticLine",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "TXT-024",
+    "VIS-020",
     "SRC-141",
     "LOK-037",
     "VIS-016",
-    "TXT-010",
     "SFX-026"
    ],
    "props": {
-    "panel": {
-     "chips": []
-    }
+    "lines": [],
+    "align": "left"
    },
    "beatTimes": [
     [
@@ -1247,7 +1052,7 @@
    "transitionIn": "cut",
    "clean": true,
    "shotType": "FTM",
-   "shotTypeWhy": "the same three lights held while the line asks for proof (made plate; Vox, kinetic line over a picture)",
+   "shotTypeWhy": "three coloured lights coming up and overlapping on a real wall while the line asks for proof (made plate, linear light; PolyMatter, New Car, 0:46)",
    "groundClass": "FTG",
    "groundClassWhy": "the shot's own footage, full frame",
    "ground": {
@@ -1258,7 +1063,7 @@
      1920,
      1080
     ],
-    "clipStartSec": 1.6,
+    "clipStartSec": 1.5,
     "push": 0.02,
     "shade": {
      "side": "bottom",
@@ -1267,40 +1072,7 @@
     }
    },
    "themeId": "LOK-037",
-   "groundInTheme": true,
-   "callback": {
-    "of": "G2_three",
-    "why": "the same three lights the viewer saw come up, now held: only this plate shows that three lights make every other colour"
-   },
-   "overlay": {
-    "labels": [
-     {
-      "text": "THREE FOR EVERYTHING",
-      "atSec": 1.04,
-      "x": 960,
-      "y": 900,
-      "size": 96,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "untilSec": 4.81
-     },
-     {
-      "text": "CHECK IT",
-      "atSec": 5.36,
-      "x": 960,
-      "y": 900,
-      "size": 120,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ]
-   }
+   "groundInTheme": true
   },
   {
    "id": "J_yellow",
@@ -1309,22 +1081,22 @@
    ],
    "start": 57.48,
    "end": 60.78,
-   "component": "CutoutRig",
+   "component": "KeywordPanel",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-034",
-    "SRC-142",
+    "TXT-024",
+    "SRC-144",
     "LOK-037",
     "VIS-016",
-    "TXT-010",
     "SFX-024",
     "SFX-020"
    ],
    "props": {
-    "finish": "paper",
-    "objects": []
+    "panel": {
+     "chips": []
+    }
    },
    "beatTimes": [
     [
@@ -1336,18 +1108,18 @@
    "transitionIn": "cut",
    "clean": true,
    "shotType": "FTM",
-   "shotTypeWhy": "the red and green pools adding to yellow on a wall, the move into the macro (made plate; PolyMatter)",
+   "shotTypeWhy": "a red and green disc spun up on a desk until its colours blend to yellow, the move into the macro (made plate, frames averaged in linear light; Phil Edwards, 90s, 15:57)",
    "groundClass": "FTG",
    "groundClassWhy": "the shot's own footage, full frame",
    "ground": {
     "kind": "footage",
-    "srcId": "SRC-142",
-    "file": "public/assets/sources/made_light_yellow_wall.mp4",
+    "srcId": "SRC-144",
+    "file": "public/assets/sources/made_disc_spin_desk.mp4",
     "size": [
      1920,
      1080
     ],
-    "clipStartSec": 4.4,
+    "clipStartSec": 0.9,
     "push": 0.02,
     "shade": {
      "side": "bottom",
@@ -1356,27 +1128,7 @@
     }
    },
    "themeId": "LOK-037",
-   "groundInTheme": true,
-   "callback": {
-    "of": "B_yellow",
-    "why": "the yellow the viewer was told to keep in mind returns: only that yellow is the payoff"
-   },
-   "overlay": {
-    "labels": [
-     {
-      "text": "YOUR YELLOW",
-      "atSec": 0.56,
-      "x": 960,
-      "y": 900,
-      "size": 120,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ]
-   }
+   "groundInTheme": true
   },
   {
    "id": "K_pixels",
@@ -1390,22 +1142,20 @@
    ],
    "start": 60.78,
    "end": 75.79,
-   "component": "SwatchRows",
+   "component": "CutoutRig",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-017",
+    "VIS-034",
     "SRC-017",
     "LOK-037",
     "VIS-016",
-    "TXT-010",
     "TRN-022"
    ],
    "props": {
-    "columns": [],
-    "rows": [],
-    "startSec": -1
+    "finish": "paper",
+    "objects": []
    },
    "beatTimes": [
     [
@@ -1465,59 +1215,6 @@
    "themeId": "LOK-037",
    "groundInTheme": true,
    "overlay": {
-    "labels": [
-     {
-      "text": "RED",
-      "atSec": 10.76,
-      "x": 560,
-      "y": 760,
-      "size": 72,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "left",
-      "halo": true,
-      "untilSec": 11.27
-     },
-     {
-      "text": "GREEN",
-      "atSec": 11.42,
-      "x": 960,
-      "y": 760,
-      "size": 72,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "left",
-      "halo": true,
-      "untilSec": 11.97
-     },
-     {
-      "text": "BLUE",
-      "atSec": 12.12,
-      "x": 1360,
-      "y": 760,
-      "size": 72,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "left",
-      "halo": true,
-      "untilSec": 13.48
-     },
-     {
-      "text": "YELLOW",
-      "atSec": 14.52,
-      "x": 960,
-      "y": 760,
-      "size": 100,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F2D21B",
-      "align": "center",
-      "halo": true
-     }
-    ],
     "marks": [
      {
       "kind": "path",
@@ -1560,7 +1257,6 @@
     "SRC-135",
     "LOK-036",
     "LOK-027",
-    "TXT-010",
     "SFX-005",
     "SFX-006"
    ],
@@ -1642,20 +1338,6 @@
      "strength": 0.3
     },
     "grain": 0.05
-   },
-   "overlay": {
-    "labels": [
-     {
-      "text": "1807",
-      "atSec": 2.25,
-      "x": 120,
-      "y": 96,
-      "size": 34,
-      "plain": false,
-      "look": "period",
-      "device": "date"
-     }
-    ]
    }
   },
   {
@@ -1728,39 +1410,39 @@
    "overlay": {
     "labels": [
      {
-      "text": "RED + GREEN LIGHT",
+      "text": "Red + green light",
       "atSec": 0.64,
       "x": 640,
-      "y": 880,
-      "size": 52,
+      "y": 870,
+      "size": 56,
       "plain": true,
-      "face": "headline",
+      "face": "sans",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true,
       "untilSec": 5.13
      },
      {
-      "text": "PURE YELLOW LIGHT",
+      "text": "Pure yellow light",
       "atSec": 6.6,
       "x": 1280,
-      "y": 880,
-      "size": 52,
+      "y": 870,
+      "size": 56,
       "plain": true,
-      "face": "headline",
+      "face": "sans",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true,
       "untilSec": 5.48
      },
      {
-      "text": "IDENTICAL",
+      "text": "Identical.",
       "atSec": 5.68,
       "x": 960,
-      "y": 880,
-      "size": 100,
+      "y": 850,
+      "size": 84,
       "plain": true,
-      "face": "headline",
+      "face": "sans",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true
@@ -1777,21 +1459,21 @@
    ],
    "start": 91.67,
    "end": 98.84,
-   "component": "KineticLine",
+   "component": "SwatchRows",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-020",
-    "SRC-137",
+    "VIS-017",
+    "SRC-156",
     "LOK-036",
     "VIS-016",
-    "TXT-010",
     "SFX-026"
    ],
    "props": {
-    "lines": [],
-    "align": "left"
+    "columns": [],
+    "rows": [],
+    "startSec": -1
    },
    "beatTimes": [
     [
@@ -1812,51 +1494,27 @@
    ],
    "transitionIn": "cut",
    "clean": true,
-   "shotType": "FTA",
-   "shotTypeWhy": "Maxwell's own Plate I full frame, the prisms and the box (Phil Edwards, 90s, 15:57; Howtown)",
+   "shotType": "FTM",
+   "shotTypeWhy": "a real prism's spectrum on a wall, full frame: what a prism does that the eye cannot (Search Party / PolyMatter: the real thing full frame)",
    "groundClass": "FTG",
    "groundClassWhy": "the shot's own real picture, full frame",
    "ground": {
     "kind": "photo",
-    "srcId": "SRC-137",
-    "file": "public/assets/sources/maxwell1860_philtrans_plate1_ia_graded.jpg",
+    "srcId": "SRC-156",
+    "file": "public/assets/sources/prism_light_on_wall_aligatorigiganti_cc0_graded.jpg",
     "size": [
-     2205,
-     3200
+     1920,
+     1848
     ],
     "zoom": 1.0,
     "focus": [
      0.5,
-     0.45
+     0.5
     ],
     "push": 0.03
    },
    "themeId": "LOK-036",
-   "groundInTheme": true,
-   "overlay": {
-    "labels": [
-     {
-      "text": "JAMES CLERK MAXWELL",
-      "atSec": 0.23,
-      "x": 120,
-      "y": 880,
-      "size": 46,
-      "plain": false,
-      "look": "period",
-      "device": "name"
-     },
-     {
-      "text": "1860",
-      "atSec": 0.53,
-      "x": 120,
-      "y": 96,
-      "size": 34,
-      "plain": false,
-      "look": "period",
-      "device": "date"
-     }
-    ]
-   }
+   "groundInTheme": true
   },
   {
    "id": "O_label",
@@ -1875,8 +1533,7 @@
     "MOT-016",
     "SRC-148",
     "LOK-036",
-    "VIS-016",
-    "TXT-010"
+    "VIS-016"
    ],
    "props": {
     "worlds": [
@@ -1938,23 +1595,7 @@
    "shotType": "MEC",
    "groundClass": "FTG",
    "groundClassWhy": "the shot's own real picture, full frame",
-   "shotTypeWhy": "the eye drawn in section on a real 1875 lithograph, two lines over it (Vox eye diagram)",
-   "overlay": {
-    "labels": [
-     {
-      "text": "CHEAPER · CLEVERER",
-      "atSec": 3.26,
-      "x": 960,
-      "y": 880,
-      "size": 84,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ]
-   }
+   "shotTypeWhy": "the eye drawn in section on a real 1875 lithograph, two lines over it (Vox eye diagram)"
   },
   {
    "id": "P_cones",
@@ -1965,23 +1606,21 @@
    ],
    "start": 103.85,
    "end": 110.52,
-   "component": "KeywordPanel",
+   "component": "KineticLine",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "TXT-024",
+    "VIS-020",
     "SRC-139",
     "LOK-037",
     "VIS-016",
-    "TXT-010",
     "TRN-030",
     "SFX-026"
    ],
    "props": {
-    "panel": {
-     "chips": []
-    }
+    "lines": [],
+    "align": "left"
    },
    "beatTimes": [
     [
@@ -2023,32 +1662,6 @@
    },
    "themeId": "LOK-037",
    "groundInTheme": true,
-   "overlay": {
-    "labels": [
-     {
-      "text": "SABESAN ET AL. · PLOS ONE · 2015",
-      "atSec": 0.4,
-      "x": 120,
-      "y": 880,
-      "size": 46,
-      "plain": false,
-      "look": "modern",
-      "device": "name"
-     },
-     {
-      "text": "CONES",
-      "atSec": 5.83,
-      "x": 1500,
-      "y": 900,
-      "size": 72,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ]
-   },
    "transition": {
     "durSec": 1.2
    }
@@ -2149,41 +1762,28 @@
    "overlay": {
     "labels": [
      {
-      "text": "NAMED BY THE LIGHT",
-      "atSec": 0.58,
-      "x": 960,
-      "y": 120,
-      "size": 80,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "untilSec": 4.0
-     },
-     {
-      "text": "LONG",
+      "text": "Long waves",
       "atSec": 4.3,
-      "x": 300,
-      "y": 880,
-      "size": 64,
+      "x": 1620,
+      "y": 870,
+      "size": 60,
       "plain": true,
-      "face": "headline",
+      "face": "sans",
       "ink": "#F4EBDC",
-      "align": "left",
+      "align": "right",
       "halo": true,
       "untilSec": 4.68
      },
      {
-      "text": "SHORT",
+      "text": "Short waves",
       "atSec": 4.88,
-      "x": 1500,
-      "y": 880,
-      "size": 64,
+      "x": 300,
+      "y": 870,
+      "size": 60,
       "plain": true,
-      "face": "headline",
+      "face": "sans",
       "ink": "#F4EBDC",
-      "align": "right",
+      "align": "left",
       "halo": true
      }
     ]
@@ -2253,33 +1853,46 @@
    "groundInTheme": true,
    "clean": true,
    "shotType": "DAT",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own plate, full frame",
-   "shotTypeWhy": "the three cone curves drawn in turn from the real Stockman and Sharpe table on graph paper (made plate; PolyMatter chart)",
+   "groundClass": "GRID",
+   "groundClassWhy": "a dark colour field with a faint grid: data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F; PolyMatter)",
+   "shotTypeWhy": "the three cone curves drawn in turn from the real Stockman and Sharpe table on a dark chart (made plate; PolyMatter chart)",
    "overlay": {
     "labels": [
      {
-      "text": "L · M · S",
-      "atSec": 0.24,
-      "x": 960,
-      "y": 900,
-      "size": 60,
+      "text": "S",
+      "atSec": 8.6,
+      "x": 456,
+      "y": 130,
+      "size": 64,
       "plain": true,
-      "face": "headline",
-      "ink": "#1E1712",
+      "face": "sans",
+      "ink": "#5A82FF",
       "align": "center",
-      "untilSec": 7.09
+      "halo": true
      },
      {
-      "text": "NICKNAMES",
-      "atSec": 7.64,
-      "x": 960,
-      "y": 900,
-      "size": 72,
+      "text": "M",
+      "atSec": 6.25,
+      "x": 880,
+      "y": 130,
+      "size": 64,
       "plain": true,
-      "face": "headline",
-      "ink": "#1E1712",
-      "align": "center"
+      "face": "sans",
+      "ink": "#3CD26E",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "L",
+      "atSec": 2.97,
+      "x": 1100,
+      "y": 130,
+      "size": 64,
+      "plain": true,
+      "face": "sans",
+      "ink": "#FF5446",
+      "align": "center",
+      "halo": true
      }
     ]
    }
@@ -2297,44 +1910,22 @@
    ],
    "start": 132.33,
    "end": 148.68,
-   "component": "LayerStage",
+   "component": "KeywordPanel",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-059",
-    "MOT-016",
-    "SRC-149",
-    "LOK-037",
+    "TXT-024",
+    "SRC-155",
+    "LOK-009",
     "VIS-016",
     "TXT-010",
     "SFX-005"
    ],
    "props": {
-    "worlds": [
-     {
-      "atSec": -1,
-      "srcId": "SRC-149",
-      "file": "public/assets/sources/foedisch1875_retina_structure_wellcome_graded.jpg",
-      "size": [
-       2400,
-       1909
-      ],
-      "kind": "image",
-      "zoom": 1.5,
-      "focus": [
-       0.3,
-       0.45
-      ],
-      "light": "none",
-      "why": "the real 1875 lithograph of the retina, a slow push to one spot while three numbers come up (PolyMatter held build; Phil Edwards, 90s, 15:57)"
-     }
-    ],
-    "camera": {
-     "pan": 0,
-     "push": 0.03
-    },
-    "startSec": -1
+    "panel": {
+     "chips": []
+    }
    },
    "beatTimes": [
     [
@@ -2375,69 +1966,68 @@
    ],
    "transitionIn": "cut",
    "clean": true,
+   "shotType": "DAT",
+   "shotTypeWhy": "the same three cone curves read at one wavelength (580 nm): where the line crosses each curve is one of the three numbers (PolyMatter held build: one chart, the number lands on it)",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the reading drawn on graph paper: paper is 34% of the channels' chart frames (CHANNEL_GRAMMAR table F); a change of ground from Q3's dark field",
    "ground": {
     "kind": "photo",
-    "srcId": "SRC-149",
-    "file": "public/assets/sources/foedisch1875_retina_structure_wellcome_graded.jpg",
+    "srcId": "SRC-155",
+    "file": "public/assets/sources/made_cone_curves_read580.png",
     "size": [
-     2400,
-     1909
+     1920,
+     1080
     ],
-    "zoom": 1.5,
+    "zoom": 1.0,
     "focus": [
-     0.3,
-     0.45
+     0.5,
+     0.5
     ],
     "push": 0.02
    },
-   "themeId": "LOK-037",
+   "themeId": "LOK-009",
    "groundInTheme": true,
-   "shotType": "MEC",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own real picture, full frame",
-   "shotTypeWhy": "the real 1875 lithograph of the retina, pushed to one spot while three numbers come up (PolyMatter held build)",
    "callback": {
-    "of": "F_detectors",
-    "why": "the same retina lithograph the viewer saw as a field of detectors, now pushed to one spot: only this plate shows the receptor layer the numbers come from"
+    "of": "Q3_curves",
+    "why": "the curves the viewer just met, now read at one light: only these curves give the three numbers"
    },
    "overlay": {
     "labels": [
      {
-      "text": "THE WHOLE TRICK",
-      "atSec": 2.15,
-      "x": 960,
-      "y": 140,
-      "size": 72,
-      "plain": false,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "look": "modern",
-      "untilSec": 5.87
-     },
-     {
-      "text": "0.97 · 0.65 · 0.00",
-      "atSec": 6.47,
-      "x": 960,
-      "y": 860,
+      "text": "0.97",
+      "atSec": 9.05,
+      "x": 1430,
+      "y": 220,
       "size": 84,
-      "plain": false,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "look": "modern"
+      "plain": true,
+      "face": "sans",
+      "ink": "#C8281F",
+      "align": "left",
+      "halo": true
      },
      {
-      "text": "STOCKMAN & SHARPE 2000 · 2° CONE FUNDAMENTALS",
-      "atSec": 6.77,
-      "x": 1800,
-      "y": 980,
-      "size": 32,
+      "text": "0.65",
+      "atSec": 10.13,
+      "x": 1430,
+      "y": 340,
+      "size": 84,
       "plain": true,
-      "ink": "#1E1712",
-      "align": "right"
+      "face": "sans",
+      "ink": "#1E8C46",
+      "align": "left",
+      "halo": true
+     },
+     {
+      "text": "0.00",
+      "atSec": 11.23,
+      "x": 1430,
+      "y": 460,
+      "size": 84,
+      "plain": true,
+      "face": "sans",
+      "ink": "#2E46C8",
+      "align": "left",
+      "halo": true
      }
     ]
    }
@@ -2460,7 +2050,6 @@
     "SRC-136",
     "LOK-036",
     "VIS-016",
-    "TXT-010",
     "SFX-026"
    ],
    "props": {
@@ -2510,20 +2099,6 @@
    "callback": {
     "of": "H_mind",
     "why": "the same Plate XXIX the viewer saw him read, now pushed to the spinning-disc figures on it: only this plate shows his own disc test"
-   },
-   "overlay": {
-    "labels": [
-     {
-      "text": "YOUNG · 1807 · PLATE XXIX",
-      "atSec": 0.4,
-      "x": 120,
-      "y": 880,
-      "size": 46,
-      "plain": false,
-      "look": "period",
-      "device": "name"
-     }
-    ]
    }
   },
   {
@@ -2544,8 +2119,7 @@
     "MOT-013",
     "VIS-016",
     "SRC-145",
-    "LOK-037",
-    "TXT-010"
+    "LOK-037"
    ],
    "props": {
     "srcId": "SRC-145",
@@ -2598,23 +2172,7 @@
    "shotType": "DAT",
    "groundClass": "FTG",
    "groundClassWhy": "the shot's own plate, full frame",
-   "shotTypeWhy": "one identical grey square in a warm and a cool surround, true grey values (made plate; Vox)",
-   "overlay": {
-    "labels": [
-     {
-      "text": "ONE HONEST FOOTNOTE",
-      "atSec": 1.6,
-      "x": 960,
-      "y": 890,
-      "size": 76,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ]
-   }
+   "shotTypeWhy": "one identical grey square in a warm and a cool surround, true grey values (made plate; Vox)"
   },
   {
    "id": "V_phone",
@@ -2636,7 +2194,6 @@
     "SRC-151",
     "LOK-037",
     "VIS-016",
-    "TXT-010",
     "SFX-026"
    ],
    "props": {
@@ -2694,36 +2251,7 @@
     }
    },
    "themeId": "LOK-037",
-   "groundInTheme": true,
-   "overlay": {
-    "labels": [
-     {
-      "text": "LOOK AT YOUR SCREEN",
-      "atSec": 0.32,
-      "x": 960,
-      "y": 900,
-      "size": 80,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "untilSec": 3.54
-     },
-     {
-      "text": "NICELY DONE, PHONE",
-      "atSec": 11.86,
-      "x": 960,
-      "y": 900,
-      "size": 80,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ]
-   }
+   "groundInTheme": true
   },
   {
    "id": "W_dalton",
@@ -2838,7 +2366,7 @@
     ],
     "labels": [
      {
-      "text": "JOHN DALTON · 1834",
+      "text": "John Dalton",
       "atSec": 1.61,
       "x": 120,
       "y": 880,
@@ -2846,19 +2374,8 @@
       "plain": false,
       "look": "period",
       "device": "name",
-      "untilSec": 8.66
-     },
-     {
-      "text": "NOT YOUNG'S PICK",
-      "atSec": 8.81,
-      "x": 1440,
-      "y": 420,
-      "size": 48,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
+      "untilSec": 8.66,
+      "deviceStyle": "slash"
      }
     ],
     "shapes": [

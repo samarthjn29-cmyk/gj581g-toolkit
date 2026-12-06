@@ -60,7 +60,15 @@ for a, b in zip(fams, fams[1:]):
 n = max(len(files), 1)
 act_fail = []
 if len(bands) < 3: act_fail.append(f"only {sorted(bands)} brightness bands (need dark, mid and light)")
-if worst > 3: act_fail.append(f"{worst} frames in a row share one colour family (max 3)")
+# run length in SECONDS (Sam, 6 Dec 2026 late, "recalibrate on full-size channel frames"): on 713 full-size frames of 7 channel
+# videos (REFLIB VX4 VX5 SP3 SP5 PM4 PE4 HT3, 8 s apart) the longest one-family run is 16-56 s, median 24 s. --spacing S gives
+# the seconds between our tiles (look sheet: act length / tiles); without it the old 3-tile rule stands.
+sp = float(sys.argv[sys.argv.index("--spacing") + 1]) if "--spacing" in sys.argv else None
+if sp:
+    secs = (worst - 1) * sp
+    if secs > 56: act_fail.append(f"one colour family runs {secs:.0f} s ({worst} tiles; channels 16-56 s, median 24 s)")
+    elif secs > 24: print(f"ACT WARN: one colour family runs {secs:.0f} s ({worst} tiles; channels median 24 s, longest 56 s)")
+elif worst > 3: act_fail.append(f"{worst} frames in a row share one colour family (max 3)")
 if accents / n < 0.25: act_fail.append(f"accent colour in {accents}/{n} frames (need 25%)")
 if bad / n > 0.15: act_fail.append(f"{bad}/{n} frames dull ({100*bad//n}%; the vivid channels 6-22%, gate 15%)")
 for m in act_fail: print("ACT FAIL:", m)

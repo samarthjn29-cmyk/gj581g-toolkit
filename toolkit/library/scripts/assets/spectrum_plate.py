@@ -14,7 +14,7 @@ def cmf(l):
     y = 0.821 * g(l, 568.8, 46.9, 40.5) + 0.286 * g(l, 530.9, 16.3, 31.1)
     z = 1.217 * g(l, 437.0, 11.8, 36.0) + 0.681 * g(l, 459.0, 26.0, 13.8)
     return x, y, z
-def render(out, wall=False):
+def render(out, wall=False, smooth=False):
     l = L0 + np.arange(W) / (W - 1) * (L1 - L0); x, y, z = cmf(l)
     M = np.array([[3.2406, -1.5372, -0.4986], [-0.9689, 1.8758, 0.0415], [0.0557, -0.2040, 1.0570]], np.float32)
     rgb = np.clip(np.stack([x, y, z], 1) @ M.T, 0, None)                      # linear sRGB of each wavelength
@@ -25,10 +25,11 @@ def render(out, wall=False):
     if wall:   # the spectrum cast by a prism onto the cracked wall of the light plates (WCL-E02 act 3 Q2; the bare band read SPARSE)
         w = texture("Texturelabs_Concrete_198M.jpg"); lw = w.mean(axis=2, keepdims=True); lw = (lw - lw.min()) / (lw.max() - lw.min())
         alb = np.clip(0.30 + 0.42 * lw + 1.38 * (lw - lw.mean()), 0.02, 1) * np.array([0.93, 0.92, 0.90], np.float32)
+        if smooth: alb = smooth_wall()   # --smooth: a plain painted wall (blind panel 6 Dec 2026)
         yy = np.linspace(-1, 1, H, dtype=np.float32)[:, None, None]; band = np.exp(-(np.abs(yy / 0.42) ** 6))
-        img = alb * (0.16 + 2.2 * img * band) * vignette(0.45)
+        img = alb * ((0.05 if smooth else 0.16) + 2.2 * img * band) * vignette(0.45)
         img = soft_tonemap(img) + grain(img.shape, 0.006, 1); to_png(img, out); log("wrote", out); return
     yy = np.linspace(-1, 1, H, dtype=np.float32)[:, None, None]; img = img * (1 - 0.55 * np.abs(yy) ** 3.0) + 0.012           # slit-edge falloff, a little scatter
     tex = texture("Texturelabs_Grunge_353M.jpg", mono=True); img = img * (0.93 + 0.14 * tex)                       # film/sensor mottling from a registered texture
     img = soft_tonemap(img * 0.95) + grain(img.shape, 0.006, 1); to_png(img, out); log("wrote", out)
-if __name__ == "__main__": render(sys.argv[1], wall="--wall" in sys.argv)
+if __name__ == "__main__": render(sys.argv[1], wall="--wall" in sys.argv, smooth="--smooth" in sys.argv)

@@ -18,11 +18,20 @@ def same_path(p):
     im = Image.open(p).convert("RGB"); w, h = im.size; th = int(w * rh / rw)
     if th <= h: im = im.crop((0, (h - th) // 2, w, (h - th) // 2 + th))
     im = im.resize((rw, rh), Image.LANCZOS); b = io.BytesIO(); im.save(b, "JPEG", quality=80); return Image.open(b).convert("RGB")
-ours = [x[2] for x in json.load(open(os.path.join(qa, "look_sheet_frames", "index.json")))]
+if "--ours" in sys.argv:
+    od = sys.argv[sys.argv.index("--ours") + 1]; ours = sorted(glob.glob(os.path.join(od, "*.jpg")) + glob.glob(os.path.join(od, "*.png")))
+else:
+    ours = [x[2] for x in json.load(open(os.path.join(qa, "look_sheet_frames", "index.json")))]
+by_video = {}
+for r in refs: by_video.setdefault(os.path.basename(r).rsplit("_", 1)[0], []).append(r)
+def three_refs():
+    if "--mixed" in sys.argv: return random.sample(refs, 3)
+    v = random.choice([k for k, x in by_video.items() if len(x) >= 9]); x = sorted(by_video[v]); k = len(x) // 3
+    return [random.choice(x[i * k:(i + 1) * k]) for i in range(3)]   # one video, spread through it
 picks = random.sample(ours, N) if len(ours) >= N else [random.choice(ours) for _ in range(N)]
 os.makedirs(out, exist_ok=True); key = {}
 for i, o in enumerate(picks):
-    fr = random.sample(refs, 3) + [o]; random.shuffle(fr); W, H = rw * 4, rh * 4
+    fr = three_refs() + [o]; random.shuffle(fr); W, H = rw * 4, rh * 4
     s = Image.new("RGB", (W * 2 + 10, H * 2 + 10), "white")
     for j, p in enumerate(fr):
         s.paste((same_path(p) if p == o else Image.open(p).convert("RGB")).resize((W, H), Image.LANCZOS), ((j % 2) * (W + 10), (j // 2) * (H + 10)))

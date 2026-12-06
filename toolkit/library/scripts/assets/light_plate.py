@@ -15,10 +15,11 @@ def pool(cx, cy, r, soft=3.2):
     y, x = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot(x - cx, y - cy) / r
     return (np.exp(-(d ** soft))).astype(np.float32)[..., None]   # near-flat core, soft edge: a torch on a wall
 
-def render(kind, sec, out):
+def render(kind, sec, out, smooth=False):
     wall = texture("Texturelabs_Concrete_198M.jpg", gain=1.0)
     l = wall.mean(axis=2, keepdims=True); l = (l - l.min()) / (l.max() - l.min())
-    rel = RELIEF.get(kind, 0.42); albedo = (0.30 + 0.42 * l + (rel - 0.42) * (l - l.mean())) * np.array([0.93, 0.92, 0.90], np.float32)     # a warm-grey wall, relief from the texture
+    rel = RELIEF.get(kind, 0.42); albedo = (0.30 + 0.42 * l + (rel - 0.42) * (l - l.mean())) * np.array([0.93, 0.92, 0.90], np.float32)
+    if smooth: albedo = smooth_wall()   # --smooth: a plain painted wall in a dark room (blind panel 6 Dec 2026)     # a warm-grey wall, relief from the texture
     vig = vignette(0.45); n = int(sec * FPS); v = VideoOut(out)
     for f in range(n):
         t = f / (n - 1)
@@ -41,15 +42,15 @@ def render(kind, sec, out):
             on = ease(t / 0.2); m = ease((t - 0.35) / 0.4)
             E = (on * pool(600 + (840 - 600) * m, 520, 300) * np.array(LIGHTS["red"], np.float32)
                  + on * pool(1320 + (1080 - 1320) * m, 520, 300) * np.array(LIGHTS["green"], np.float32))
-        img = albedo * (AMB.get(kind, 0.05) + 1.5 * E)               # a dim room: the wall is nearly dark until a light reaches it
+        img = albedo * ((0.06 if smooth else AMB.get(kind, 0.05)) + 1.5 * E)               # a dim room: the wall is nearly dark until a light reaches it
         img = soft_tonemap(img * vig) + grain(img.shape, 0.006, f)
         v.write(img)
         if f == n - 1: to_png(img, os.path.join("/tmp", os.path.splitext(os.path.basename(out))[0] + "_settled.png"))  # never beside the video in public/ (registry guard, 6 Dec 2026)
     v.close(); log("wrote", out)
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=["three", "yellow", "match", "wall"]); ap.add_argument("out"); ap.add_argument("--sec", type=float, default=8)
+    ap = argparse.ArgumentParser(); ap.add_argument("kind", choices=["three", "yellow", "match", "wall"]); ap.add_argument("out"); ap.add_argument("--sec", type=float, default=8); ap.add_argument("--smooth", action="store_true")
     a = ap.parse_args()
     if a.kind == "wall" and a.out.endswith(".png"):   # one still: render one frame and keep the settled PNG as the output
         render("wall", 1 / FPS * 2, "/tmp/wall_tmp.mp4"); import shutil; shutil.copy("/tmp/wall_tmp_settled.png", a.out)
-    else: render(a.kind, a.sec, a.out)
+    else: render(a.kind, a.sec, a.out, a.smooth)

@@ -3,6 +3,8 @@ import { interpolate, interpolateColors, useCurrentFrame, useVideoConfig } from 
 import { useTheme } from "../themes";
 import { exit, lock, rise, sec, SLOW_OUT } from "../motion";
 import { tagLook, type ChipLook } from "./Chips";
+import { ensureFonts } from "../fonts";
+import { useRegistryMode } from "../registry";
 
 // A small mono label (TXT-010 style) that locks on its word, and may later move and shrink to a corner.
 // Used inside components (it is not a beat visual of its own). Positions are frame pixels.
@@ -29,7 +31,8 @@ export type LabelSpec = {
   // accent rule at its left edge (N, the plate-data caption beside a real print). Never textured (DIRECTOR rule 21).
   plain?: boolean;
   ink?: string;
-  face?: "mono" | "serif" | "headline"; // headline (declutter, 3 Dec 2026): the theme headline serif, upright: the act's one reading face
+  face?: "mono" | "serif" | "headline" | "sans"; // sans (WCL-E02 act 3 Gate 2, Sam 6 Dec 2026): the channels' bold sans caption, Archivo 800 (TXT-001)
+  // // headline (declutter, 3 Dec 2026): the theme headline serif, upright: the act's one reading face
   rule?: boolean;
   look?: ChipLook; // the act's own tag look (WCL-E02 act 2): chip labels only, never plain ones
   // halo (WCL-E02 act 2 "Fix the gaps", 3 Dec 2026): a plain label set bold on a busy map or picture with a dark halo
@@ -41,10 +44,15 @@ export type LabelSpec = {
   // "date": a date or place stamp, mono caps on a dark strip with an accent bar at its left edge.
   device?: "name" | "date";
   deviceColor?: string;
+  // deviceStyle "slash" (Sam, 6 Dec 2026 late, "quieter" name chip; the blind panel named the yellow block as a tell):
+  // Search Party's "/ Name" chip (Serbian fans, 1:10): the name in the caption sans, white, after an accent slash, on a
+  // dark translucent strip. "block" (default) is the accent block cut on a slant.
+  deviceStyle?: "block" | "slash";
 };
 
 export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
   const t = useTheme();
+  const regMode = useRegistryMode();
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = lock(frame, fps, spec.atSec);
@@ -75,6 +83,8 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
   const fs = spec.size ?? 32;
   const serif = spec.face === "serif";
   const head = spec.face === "headline";
+  const sans = spec.face === "sans";
+  if (sans) ensureFonts(["TXT-001"], regMode);
   const plainInk = spec.ink ?? t.colors.ink;
   const hx = plainInk.replace("#", "");
   const light = !!spec.plain && hx.length >= 6 && (parseInt(hx.slice(0, 2), 16) * 0.3 + parseInt(hx.slice(2, 4), 16) * 0.59 + parseInt(hx.slice(4, 6), 16) * 0.11) > 140;
@@ -92,6 +102,17 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
       );
     }
     const fsN = spec.size ?? 56;
+    if (spec.deviceStyle === "slash") {
+      ensureFonts(["TXT-001"], regMode);
+      return (
+        <div style={{ position: "absolute", left: x, top: y, transform: `translateX(${tx})`, clipPath: clip }}>
+          <div style={{ display: "inline-flex", alignItems: "baseline", gap: Math.round(fsN * 0.3), background: "rgba(10,10,12,0.62)", padding: `${Math.round(fsN * 0.16)}px ${Math.round(fsN * 0.42)}px` }}>
+            <span style={{ fontFamily: "Archivo", fontWeight: 800, fontSize: fsN, color: acc }}>/</span>
+            <span style={{ fontFamily: "Archivo", fontWeight: 800, fontSize: fsN, letterSpacing: "0.01em", color: "#F7F5F0", whiteSpace: "nowrap" }}>{spec.text}</span>
+          </div>
+        </div>
+      );
+    }
     return (
       <div style={{ position: "absolute", left: x, top: y, transform: `translateX(${tx})`, clipPath: clip }}>
         <div style={{ position: "relative", display: "inline-block", padding: `${Math.round(fsN * 0.18)}px ${Math.round(fsN * 0.55)}px ${Math.round(fsN * 0.14)}px ${Math.round(fsN * 0.35)}px` }}>
@@ -119,11 +140,11 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
               : "0% 0%",
         opacity: r.opacity * Math.min(1, out * 2.5),
         clipPath: out < 1 ? `inset(-4px -4px -4px ${((1 - out) * 100).toFixed(1)}%)` : undefined,
-        fontFamily: head ? t.fonts.headline : serif ? t.fonts.serif : t.fonts.mono,
-        fontWeight: head ? t.fonts.headlineWeight : undefined,
+        fontFamily: sans ? "Archivo, sans-serif" : head ? t.fonts.headline : serif ? t.fonts.serif : t.fonts.mono,
+        fontWeight: sans ? 800 : head ? t.fonts.headlineWeight : undefined,
         fontStyle: serif ? "italic" : undefined,
         fontSize: spec.size ?? 32,
-        letterSpacing: serif || head ? 0 : 2,
+        letterSpacing: sans ? "0.02em" : serif || head ? 0 : 2,
         lineHeight: spec.plain ? 1.35 : undefined,
         color: spec.plain ? plainInk : spec.settle
           ? interpolateColors(frame, [sec(spec.atSec + 0.5, fps), sec(spec.atSec + 1.1, fps)], [t.colors.accent, t.colors.ink])

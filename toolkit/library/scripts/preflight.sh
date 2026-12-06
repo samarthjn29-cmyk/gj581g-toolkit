@@ -36,9 +36,9 @@ for r in range(H//300):
         t=im.crop((c*cw,r*300,c*cw+cw,r*300+270))
         if t.convert('L').getextrema()[1]>20: k+=1; t.save(f'/tmp/pf_tiles/t{k:02d}.png')
 PY
-python3 scripts/ground-flat-check.py /tmp/pf_tiles | grep -E "PLAIN|frames"; python3 scripts/ground-flat-check.py /tmp/pf_tiles | tail -1 | grep -q "^0 " || fail=1
-echo "== colour and contrast (dull frames, act palette)"; python3 scripts/colour-range-check.py /tmp/pf_tiles | grep -E "FLAT|ONE-TONE|NO-ACCENT|ACT FAIL|dull frames" || true; python3 scripts/colour-range-check.py /tmp/pf_tiles >/dev/null || fail=1
-echo "== frame fill (FAIL on SPARSE, Sam 3 Dec)"; python3 scripts/frame-fill-check.py /tmp/pf_tiles | grep -E "SPARSE|frames"; python3 scripts/frame-fill-check.py /tmp/pf_tiles 2>/dev/null | grep -q SPARSE && fail=1
+python3 scripts/ground-flat-check.py /tmp/pf_tiles | grep -E "PLAIN|frames|ACT"; python3 scripts/ground-flat-check.py /tmp/pf_tiles >/dev/null || fail=1   # act rate against the channels (6 Dec 2026 late)
+echo "== colour and contrast (dull frames, act palette)"; SP=$(python3 -c "import json,sys;a=json.load(open(sys.argv[1]));b=a['beats'];import glob;n=len(glob.glob('/tmp/pf_tiles/*.png')) or 1;print(round((b[-1]['start']+b[-1]['dur'] if 'dur' in b[-1] else b[-1].get('end',204))/n,2))" "$ACT" 2>/dev/null || echo 6); python3 scripts/colour-range-check.py /tmp/pf_tiles --spacing $SP | grep -E "FLAT|ONE-TONE|NO-ACCENT|ACT FAIL|ACT WARN|dull frames" || true; python3 scripts/colour-range-check.py /tmp/pf_tiles --spacing $SP >/dev/null || fail=1   # run in seconds against the channels (6 Dec 2026 late)
+echo "== frame fill (FAIL on SPARSE, Sam 3 Dec)"; python3 scripts/frame-fill-check.py /tmp/pf_tiles | grep -E "SPARSE|frames|ACT"; python3 scripts/frame-fill-check.py /tmp/pf_tiles >/dev/null 2>&1 || fail=1   # act rate against the channels (6 Dec 2026 late)
 echo "== six-channel table with reference pairs (DESIGNER.md)"; if test -s "$QA/six_channel_check.md" && ! grep -q "| FIX" "$QA/six_channel_check.md"; then
   grep -qi "reference" "$QA/six_channel_check.md" || { echo "six_channel_check.md has no reference-pair column (closest channel frame per shot, CHANNEL_GRAMMAR examples)"; fail=1; }
 else echo "six_channel_check.md missing or has FIX rows"; fail=1; fi

@@ -66,3 +66,11 @@ class VideoOut:
 
 def ease(t): t = float(np.clip(t, 0, 1)); return t * t * (3 - 2 * t)
 def log(*a): print(*a, file=sys.stderr, flush=True)
+
+
+def smooth_wall(name="Texturelabs_Concrete_198M.jpg", sigma=48, depth=0.10):
+    """a smooth painted wall's albedo (0..1, one channel): only the texture's broad unevenness survives, no cracks.
+    WCL-E02 act 3 Gate 2 blind panel (6 Dec 2026): the cracked concrete under the lights was a tell ("grunge-wall backdrops")."""
+    from scipy.ndimage import gaussian_filter
+    l = texture(name).mean(axis=2); l = gaussian_filter(l, sigma); l = (l - l.min()) / (l.max() - l.min() + 1e-6)
+    return (0.62 + depth * (l - 0.5)).astype(np.float32)[..., None] * np.array([0.95, 0.94, 0.92], np.float32)

@@ -16,4 +16,11 @@ for f in sorted(glob.glob(os.path.join(d,'*.jpg'))+glob.glob(os.path.join(d,'*.p
     spread=small[ms].std(); tex=np.abs(a-np.asarray(im.filter(ImageFilter.GaussianBlur(3)),float))[m].mean()
     flag='PLAIN' if (tex<1.0) or (spread<SP and tex<TX) else 'ok'  # a vignette alone gives spread, not material
     bad+=flag=='PLAIN'; print(f"{flag:5} spread {spread:5.1f} texture {tex:4.2f}  {os.path.basename(f)}")
+n=len(sorted(glob.glob(os.path.join(d,'*.jpg'))+glob.glob(os.path.join(d,'*.png')))) or 1
 print(f"{bad} plain-ground frames")
+# act gate measured on the channels (Sam, 6 Dec 2026 late: "recalibrate on full-size channel frames"): this same check on
+# 713 full-size frames of 7 channel videos (REFLIB VX4 VX5 SP3 SP5 PM4 PE4 HT3, scaled to our 480x270 tiles) flags
+# 11% pooled, 0-29% by video (Howtown HT3 29%, Search Party SP3 21%). PASS up to the pooled 11%, WARN up to one video's 29%.
+r=100*bad/n; v='PASS' if r<=11 else 'WARN' if r<=29 else 'FAIL'
+print(f"ACT {v}: {bad}/{n} plain ({r:.0f}%; channels pooled 11%, 0-29% by video)")
+sys.exit(1 if v=='FAIL' else 0)

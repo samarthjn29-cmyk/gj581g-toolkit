@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T16:17:43.932Z",
+ "generated": "2026-12-06T18:13:02.452Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5397,6 +5397,55 @@
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3 B_yellow, full frame under the emoji stickers. Limit: 1 shot per episode. Not for: a demonstration by itself.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-153": {
+   "id": "SRC-153",
+   "folder": "11_Sources",
+   "name": "Eye_IrisMacro_MattMing",
+   "paths": [
+    "public/assets/sources/eye_iris_macro_mattming_ccby.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 E_spot, full frame, pushed to the pupil for 'one tiny spot in your eye'. Limit: 1 shot per episode. Not for: under a caption it does not match.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-154": {
+   "id": "SRC-154",
+   "folder": "11_Sources",
+   "name": "ColourChart_Setpaper_Kouji",
+   "paths": [
+    "public/assets/sources/colour_chart_setpaper_kouji_ccby.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 F_detectors, pushed in on the chips, the colours the line names ringed. Limit: 1 shot per episode. Not for: the brand name in frame.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-155": {
+   "id": "SRC-155",
+   "folder": "11_Sources",
+   "name": "Made_ConeCurves_Read580",
+   "paths": [
+    "public/assets/sources/made_cone_curves_read580.png"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 S_numbers, full frame with the three numbers. Limit: 1 shot per episode. Not for: a wavelength other than 580 nm.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-156": {
+   "id": "SRC-156",
+   "folder": "11_Sources",
+   "name": "PrismLight_OnWall_Aligatorigiganti",
+   "paths": [
+    "public/assets/sources/prism_light_on_wall_aligatorigiganti_cc0.jpg",
+    "public/assets/sources/prism_light_on_wall_aligatorigiganti_cc0_graded.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 N_maxwell, full frame, 'a prism can split the mix'. Limit: 1 shot per episode. Not for: a claim about Maxwell's own apparatus.",
    "maxBeats": null,
    "maxShare": null
   }
