@@ -101,8 +101,8 @@ a1 = A.map_shot(B(1, 2, 3), "A1_map", [{"atSec": -1, **A_WIDE}, {"atSec": word("
     {"at": CAM, "atSec": word("cambridge"), "accent": True, "drop": True},
     A.flat([LON[0] + 80, LON[1] + 2], "London", word("london") + 0.1, px=78),
     A.flat([CAM[0] + 112, CAM[1] + 2], "Cambridge", word("cambridge") + 0.1, px=78)])
-say(a1, "1995", 0.05, 120, 110, size=120, until=word("among") - 0.75)  # leaves before the names land (overlay band)
-say(a1, "David Hunt, John Mollon", word("among") - 0.2, 120, 860, size=72, lines=["and their team"])  # Sam 6 Dec: in earlier, held about 3.8 s (was 1 s)
+say(a1, "1995", 0.05, 120, 110, size=120, until=word("among") - 0.9)  # leaves before the names land (overlay band); Designer 6 Dec: 0.15 s earlier so the names get 2.5 s
+say(a1, "David Hunt, John Mollon", word("among") - 0.35, 120, 860, size=72, lines=["and their team"])  # Sam 6 Dec: in earlier, held about 3.8 s (was 1 s)
 cue("SFX-026", word("london"), -26.0)
 cue("SFX-026", word("david"), -26.0)
 
@@ -110,7 +110,8 @@ cue("SFX-026", word("david"), -26.0)
 A2_Z, A2_F = 1.25, (0.42, 0.62)
 a2 = A.photo_full(B(4), "A2_speck", *TWEEZERS, "FTM", "a present-day lab photo full frame (tweezers over a dish), the speck ringed once (PolyMatter, New Car, 9:50: one marker on the thing)",
                   zoom=A2_Z, focus=A2_F, theme=FOREST)
-A.pen(a2, "ring", [1010, 300], a2["start"] + 0.25, r=190, ry=95)  # on "dried tissue" (A1 now holds the names to 7.48, Sam 6 Dec); on the specks under the tweezers (checked on the 7.88 s still)
+A.pen(a2, "ring", [1010, 300], word("speck") - 0.05, r=190, ry=95)  # Designer 6 Dec: on "speck" (the re-time had it on "publishes", 0.85 s early)
+#  # on "dried tissue" (A1 now holds the names to 7.48, Sam 6 Dec); on the specks under the tweezers (checked on the 7.88 s still)
 credit(a2, "TODAY · NOT THE 1995 LAB")
 
 # ================================================================ B1 · A MILLIMETRE (9.62-14.64): the speck drawn to scale on real rice (object on its tabletop; Phil Edwards, Street View, 0:04)
@@ -147,7 +148,7 @@ credit(e, "TODAY · LIGHTS OF A DISPLAY, CLOSE UP", word("screen", T(29.0)), 180
 F_Z, F_F = 1.0, (0.5, 0.30)
 f1 = A.photo_stage(B(14, 15, 16), "F1_dalton", *DALTON, "the man himself, his 1834 print full frame", zoom=F_Z, focus=F_F, pan=0, push=0.03,
                    shotType="PER", shotTypeWhy="the man himself, his 1834 print full frame (Phil Edwards, 90s, 8:54-8:58: a period picture of one person)")
-say(f1, "John Dalton", word("john"), 120, 860, size=88, ink=SAFFRON)  # accent: channels 15-73 (Sam 6 Dec)
+say(f1, "John Dalton", word("john"), 120, 860, size=88, ink=SAFFRON, until=word("knew") - 0.3)  # Designer 6 Dec: leaves on "they knew" (the face alone, name held 2.9 s), so the 6.1 s hold changes inside 5 s  # accent: channels 15-73 (Sam 6 Dec)
 
 # ================================================================ F2 · THE PROMISE (38.79-43.33): the turn card, words on near-black (Search Party, Serbian fans, 17:37)
 f2 = A.words_on_black(B(17, 18), "F2_promise", ground=INK_HELD((820, 420)), shotType="CRD",  # Sam 4 Dec (Gate 2): the promise on the plain near-black panel
@@ -160,7 +161,7 @@ for q_ in (q1, q2):
     for ln_ in q_["lines"]:
         for w_ in ln_["words"]:
             if w_.get("accent"):
-                w_["markSec"] = round(T_COL - f2["start"], 2) if q_ is q2 else ln_["words"][0]["atSec"]
+                w_["markSec"] = round(T_COL - f2["start"], 2) if q_ is q2 else w_["atSec"]  # Designer 6 Dec: "real", "answer" marked on their own words (were marked at "the", before they showed)
 q2["markInk"] = "#FFF6EA"; q2["markStyle"] = "under"; q2["mark"] = SKY  # Sam 6 Dec: an underline, not a box (channels' black cards 4-36% accent)
 
 # ================================================================ G · DALTON'S GUESS (43.33-49.98): the blue fluid, simulated on the engraved eye (mechanism on paper; Howtown, Horses' toes, 6:20)

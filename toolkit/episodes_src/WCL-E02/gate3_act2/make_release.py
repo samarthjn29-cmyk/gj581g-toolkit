@@ -12,7 +12,7 @@ import json, re, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 LIB = "../../../library"
-END = 197.95
+END = 189.97  # 6 Dec 2026 re-record (02_shelf_v2), trimmed
 
 lines = []
 for row in open("../gate1_act2/act2_lines_timed.md"):
@@ -20,7 +20,7 @@ for row in open("../gate1_act2/act2_lines_timed.md"):
     if m:
         lines.append((m.group(1), float(m.group(2)), float(m.group(3)), m.group(4)))
 NUM = {"eighteen fifty-five": "1855", "Nineteen eighty-six": "1986"}
-FIX = {"First then,": "First, then,"}
+FIX = {"First then,": "First, then,", " And it starts on the screen in front of you.": ""}  # 6 Dec: the cut last sentence is not in this act
 
 
 def clean(t):

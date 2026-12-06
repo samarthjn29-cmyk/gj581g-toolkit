@@ -248,19 +248,22 @@ export const PageSpread: React.FC<PageSpreadProps> = ({
             </div>
           );
         })}
-        <div
-          style={{
-            fontFamily: t.fonts.mono,
-            fontSize: 22,
-            letterSpacing: 1.2,
-            color: t.colors.secondary,
-            background: t.colors.chip,
-            padding: "6px 12px",
-            borderRadius: 4,
-          }}
-        >
-          {source}
-        </div>
+        {/* Designer 6 Dec 2026: an empty `source` draws no chip (as PageStage); it drew an empty pill on WCL-E02 act 2 H_letter */}
+        {source ? (
+          <div
+            style={{
+              fontFamily: t.fonts.mono,
+              fontSize: 22,
+              letterSpacing: 1.2,
+              color: t.colors.secondary,
+              background: t.colors.chip,
+              padding: "6px 12px",
+              borderRadius: 4,
+            }}
+          >
+            {source}
+          </div>
+        ) : null}
       </div>
       {tag ? <DatelineTag {...tag} /> : null}
     </AbsoluteFill>

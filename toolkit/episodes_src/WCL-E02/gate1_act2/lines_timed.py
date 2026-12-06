@@ -8,8 +8,11 @@ L = [l for l in S["lines"] if l["scene"] == 2]
 W = json.load(open("act2_words_trimmed.json"))
 norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
 LAST = {"a2-06": "blindness", "a2-24": "pigments"}
+import json as _j
+_last_id = [l["id"] for l in L][-1]
+LAST[_last_id] = "idea"  # 6 Dec 2026 take: the act ends after "idea." (act 3 opens on the cut last sentence)
 i = 0
-out = ["# WCL-E02 act 2: lines with times (02_shelf.mp3 trimmed, 200.28 s; word times = untrimmed - 7.45 s)", "",
+out = ["# WCL-E02 act 2: lines with times (02_shelf_v2.mp3, Sam 6 Dec 2026 re-record, trimmed 7.88-197.85 s of the take)", "",
        "| id | start s | end s | spoken | src | planned picture (script) |", "|---|---|---|---|---|---|"]
 for l in L:
     last = LAST.get(l["id"], norm(l["text"].split()[-1]))

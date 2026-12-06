@@ -431,14 +431,14 @@ b = shot(B(4, 5), "B_keepers", "B", "TravellingMap", lambda r: tmap(
     pins=[{"at": B_MAN, "atSec": 0.1, "accent": True, "drop": True}]),
     "cut", uses=["MAP-012", "SRC-110"])
 # gap fix 1: one bold label per beat, beside the pin (the pin sits at screen ~[920, 530] once the camera lands)
-mapsay(b, "Dalton Hall,", word("manchester", T(7.5)) - 0.1, 1000, 420, size=72, until=word("then", T(9.0)) - 0.6, lines=["a student hall"])  # Sam 6 Dec (clash): fully gone before the next name lands
-mapsay(b, "Manchester Literary", word("then", T(9.0)), 1000, 420, size=72, lines=["& Philosophical Society"])
+mapsay(b, "Dalton Hall,", word("manchester", T(7.5)) - 0.1, 1000, 420, size=72, until=word("then", T(9.0)) - 0.45, lines=["a student hall"])  # Sam 6 Dec (clash): fully gone before the next name lands
+mapsay(b, "Manchester Literary", word("then", T(9.0)) - 0.4, 1000, 640, size=72, lines=["& Philosophical Society"])  # Designer 6 Dec: its own spot below, in on "them. Then", so the name holds 2.5 s (Sam 6 Dec: names stay longer)
 cue("SFX-026", b["start"] + 0.2, -26.0)
 cue("SFX-026", word("then", T(9.0)), -26.0)
 
 # ================================================================ C · AIR RAIDS (12.31-17.73): drawn, tagged ILLUSTRATION (no licensed raid photo)
 c = shot(B(6, 7), "C_raids", "C", "LinocutPlate", {"scene": "searchlights", "seed": 7, "startSec": -1, "night": True}, "cut", uses=["VIS-068"], shotType="TXT")
-say(c, "wartime air raids", word("wartime", T(13.0)), 120, 230, size=96)  # the words are the front, plain over the drawn plate (Howtown, Brain rot, 0:30)
+say(c, "wartime", word("wartime", T(13.0)), 110, 200, size=92, lines=["air raids"])  # Designer 6 Dec: two lines in the dark sky left of the beams ("air raids" sat on the cream beam)  # the words are the front, plain over the drawn plate (Howtown, Brain rot, 0:30)
 credit(c, "ILLUSTRATION")
 
 # ================================================================ D · THE RECORD (17.73-21.13): the Science and Industry Museum, Manchester, today (place, full frame)
@@ -484,7 +484,8 @@ f = shot(B(11, 12, 13, 14, 15, 16), "F_wilson", "F", "PageStage", lambda r: {
     "highlights": [{"box": [270, 1978, 1866, 72], "atSec": r(word("danger", T(33.0)))}, {"box": [420, 2072, 1545, 72], "atSec": r(word("railway", T(36.0)))}],
     "source": ""}, "cut", uses=["VIS-072", "SRC-088"])
 say(f, "Edinburgh, 1855", word("edinburgh", T(25.5)), 120, 520, size=72, ink="#B8321E",  # accent on the one-tone page (colour gate, 6 Dec)
-    until=F_MOVE - 0.1)  # in the page's own blank space left of "WITH"
+    until=word("george", T(27.5)) - 0.65)  # in the page's own blank space left of "WITH"; Designer 6 Dec: leaves for the author's name
+say(f, "George Wilson", word("george", T(27.5)), 120, 520, size=72, ink="#B8321E", until=F_MOVE - 0.1)  # Designer 6 Dec: the author named on his word; the held title page changed nothing for 6.4 s after the re-time
 cue("SFX-006", T(25.9), -24.0)
 
 # ================================================================ G · TALKING IN COLOUR (38.95-43.30): trains, then ships, today (footage pass, Sam's clips)
@@ -492,7 +493,7 @@ cue("SFX-006", T(25.9), -24.0)
 # talking in light), then a cut inside the shot (R's ground + cutIn pattern) to the cruise ship at night on "ships"
 # (SRC-117), held 2 s, no push (its funnel logo is never pushed in on; a held 23.976 fps clip, not cut against 30 fps).
 # SRC-111 moves to R's red light (one red lamp idea per stretch, never two running)
-G_SHIPS = BT(18, 0)
+G_SHIPS = word("ships", T(40.5)) - 0.05  # Designer 6 Dec: on "ships" (BT(18, 0) snapped to the shot's end after the re-time, so the ship never showed)
 g = shot(B(17, 18), "G_lamps", "G", "FootagePlate",
          lambda r: {"srcId": "SRC-117", "file": SRC + "cruise_night_pixabay224161.mp4", "kind": "video", "size": [1920, 1080], "clipStartSec": 4.0,
                     "push": 0, "warmth": [0, 0], "startSec": r(G_SHIPS), "cutIn": True},
@@ -573,15 +574,16 @@ say(j, "It can't open up an eye.", word("open", T(61.0)) - 0.4, 960, 900, size=6
 K_ABD, K_BEL = P(GB, "aberdeen"), P(GB, "belfast")
 K_CAM = {"center": [round((K_ABD[0] + K_BEL[0]) / 2 - 55, 1), round((K_ABD[1] + K_BEL[1]) / 2 - 63, 1)], "zoom": 0.88}  # wider than E (1.45/0.88 = 1.65) and north-west of it
 K_WROTE = word("wrote", T(63.5))
-K_TAIT = word("tate", T(66.0)) - 0.3
+K_TAIT = word("p", T(65.3)) - 0.1  # Designer 6 Dec: in on "P. G." (was "Tate" - 0.3), so the name holds 2.5 s
+K_MAX = word("maxwell", T(63.0)) - 0.35  # Designer 6 Dec: Maxwell named on his own word, held 2.5 s
 k = shot(B(27, 28), "K_tait", "K", "TravellingMap", lambda r: tmap([{"atSec": -1, **K_CAM}],
     routes=[{"points": [K_ABD, K_BEL], "atSec": r(K_WROTE) + 0.4, "sec": 1.4, "dashed": True}]),
     "cut", uses=["MAP-012", "SRC-110", "SRC-090", "SRC-092", "VIS-060"])
 K_A, K_B = tm_xy(K_CAM, K_ABD, 0.5), tm_xy(K_CAM, K_BEL, 0.5)
 say(k, "1859", k["start"] + 0.1, 140, 120, size=110, until=K_WROTE + 0.4)
-ov(k)["stickers"] = [{**MAXWELL, "crop": [480, 680, 520, 520], "at": K_A, "w": 210, "atSec": round(K_WROTE - k["start"], 2), "badge": True, "edge": 0},
+ov(k)["stickers"] = [{**MAXWELL, "crop": [480, 680, 520, 520], "at": K_A, "w": 210, "atSec": round(K_MAX - k["start"], 2), "badge": True, "edge": 0},
                      {**TAIT, "crop": [740, 400, 380, 380], "at": K_B, "w": 210, "atSec": round(K_TAIT - k["start"], 2), "badge": True, "edge": 0}]
-mapsay(k, "Maxwell, Aberdeen", K_WROTE, K_A[0] + 130, K_A[1] - 38, size=60, until=K_TAIT, ink="#F2B33D")  # accent (colour gate, 6 Dec)
+mapsay(k, "Maxwell, Aberdeen", K_MAX, K_A[0] + 130, K_A[1] - 38, size=60, until=K_TAIT, ink="#F2B33D")  # Designer 6 Dec: held 2.5 s (was 2.4); hands over to Tait (5 things on top failed the overlay check)  # accent (colour gate, 6 Dec)
 mapsay(k, "P. G. Tait, Belfast", K_TAIT, K_B[0] - 130, K_B[1] - 38, size=60, align="right")
 cue("SFX-026", K_WROTE, -26.0)
 cue("SFX-026", K_TAIT + 0.1, -25.0)
@@ -596,13 +598,15 @@ Q5 = spoken("I hope not in fear of the top.”", Q4[-1][1])
 # the letter up whole (Vox shows the full quote and reads it), "good specimen of colour blindness" lit as it is said
 L_UP = l["start"] + 0.3
 mk = lambda ws, keys: [(w_, L_UP, w_.strip("“.,").lower() in keys) for w_, t_ in ws]
+# Designer 6 Dec: the last two sentences land on "He is absent" (the 7 s hold had no change after 1.9 s)
 lq = pquote(l, [(150, 110, mk(Q1, {"good", "specimen"})), (150, 225, mk(Q2, {"of", "colour", "blindness"})), (150, 340, mk(Q3, set())),
-           (150, 520, mk(Q4, set())), (150, 635, mk(Q5, set()))], "MAXWELL TO P. G. TAIT · 1859", (150, 820), size=88)
+           (150, 520, [(w_, Q4[0][1], False) for w_, t_ in Q4]), (150, 635, [(w_, Q4[0][1], False) for w_, t_ in Q5])], "MAXWELL TO P. G. TAIT · 1859", (150, 820), size=88)
 for ln_, ws_ in zip(lq["lines"][:2], (Q1, Q2)):
     for w_, (_, t_) in zip(ln_["words"], ws_):
         if w_.get("accent"):
             w_["markSec"] = round(t_ - l["start"], 2)
-cue("SFX-017", word("in", T(77.4)) + 0.05, -26.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
+# Gate 3 prep 6 Dec (Designer): no drawn mark under it any more after the re-time; dropped
+# cue("SFX-017", word("in", T(77.4)) + 0.05, -26.0, file="public/sfx/kit/tactile/pencil_stroke.wav")
 
 # ================================================================ M · LAGERLUNDA (79.10-90.23): Johnston's 1870s Sweden for the era, the clean night map, the place, then the 1875 photo big
 M_IN = word("stopped", T(79.5))
@@ -615,7 +619,8 @@ SW_G = {"kind": "map", **NE, "size": SE_SIZE, "base": SE, "center": SW_C, "zoom"
 def sw_xy(k_, t):
     z_ = SW_Z * (1 + 0.035 * sw_frac(t)); c_ = P(SE, k_)
     return [round(960 + (c_[0] - SW_C[0]) * z_), round(540 + (c_[1] - SW_C[1]) * z_)]
-M_PHOTO = word("two", T(86.0)) - 0.4
+M_PHOTO = word("collide", T(86.5)) - 0.3  # Designer 6 Dec: the photo on "collide" (was "Two" - 0.4), so the place name reads 2.5 s
+M_NEAR = word("near", T(83.0)) - 0.05
 M_SWEDEN = word("sweden", T(82.0))
 M_REVEAL_OFF = round(M_SWEDEN - 0.5 - BT(33, 0), 2)
 m = shot(B(33, 34, 35, 36), "M_wreck", "M", "CutoutRig", lambda r: {"finish": "paper", "lightFrom": "top-left", "round": 10,
@@ -625,9 +630,9 @@ m = shot(B(33, 34, 35, 36), "M_wreck", "M", "CutoutRig", lambda r: {"finish": "p
             "dimAtSec": round(M_PHOTO - 0.3 - BT(33, 0), 2)})
 credit(m, "JOHNSTON'S MAP OF SWEDEN · 1870s", m["start"] + 0.3, until=M_SWEDEN - 0.5)
 M_LK = sw_xy("linkoping", T(85.0))
-mapsay(m, "14–15 November 1875", M_SWEDEN, 140, 110, size=80, until=word("lagerlunda", T(84.0)) - 0.15)  # gap fix 6: in on "Sweden", 80 px haloed; leaves for the place label (one label per beat)
-mark(m, "ring", M_LK, word("lagerlunda", T(84.0)) - 0.1, r=40, color=SIGNAL, offSec=round(M_PHOTO - 0.2 - m["start"], 2))
-mapsay(m, "Lagerlunda, near Linköping", word("lagerlunda", T(84.0)), M_LK[0] + 70, M_LK[1] - 42, size=64, until=M_PHOTO - 0.2)
+mapsay(m, "14–15 November 1875", M_SWEDEN, 140, 110, size=80, until=M_NEAR - 0.1)  # gap fix 6: in on "Sweden", 80 px haloed; leaves for the place label (one label per beat)
+mark(m, "ring", M_LK, M_NEAR, r=40, color=SIGNAL, offSec=round(M_PHOTO - 0.2 - m["start"], 2))
+mapsay(m, "Lagerlunda, near Linköping", M_NEAR, M_LK[0] + 70, M_LK[1] - 42, size=64, until=M_PHOTO - 0.2)
 credit(m, "LAGERLUNDA · 1875", M_PHOTO + 0.8, 1710, 905, size=34)
 say(m, "Nine killed", word("nine", T(88.0)), 960, 880, size=72, align="center")
 cue("SFX-024", T(79.02), -22.0, file="public/sfx/kit/whoosh/air_swish_v3.wav")  # the act's turn (block wipe): its one designed join keeps its sound
@@ -641,7 +646,7 @@ N_UP, N_LK = sw_xy("uppsala", T(92.0)), sw_xy("linkoping", T(95.0))
 n = shot(B(37, 38, 39, 40), "N_holmgren", "N", "SwatchRows", {"columns": [], "rows": [], "startSec": -1},
     "cut", uses=["VIS-017", "SRC-095", "SRC-110", "VIS-060"], shotType="MAP", ground=N_G)
 ov(n)["stickers"] = [{**HOLMGREN, "crop": [430, 320, 760, 760], "at": N_UP, "w": 200, "atSec": 0.05, "badge": True, "edge": 0}]
-mapsay(n, "Frithiof Holmgren, Uppsala", n["start"] + 0.2, N_UP[0] - 125, N_UP[1] - 40, size=60, until=word("blamed", T(91.0)) - 0.3, align="right")
+mapsay(n, "Frithiof Holmgren, Uppsala", n["start"] + 0.2, N_UP[0] - 125, N_UP[1] - 40, size=60, until=word("blamed", T(91.0)) + 0.7, align="right")  # Designer 6 Dec: held 2.5 s+ (was 2.0); its own spot, clear of the Lagerlunda labels
 dash = lambda p0, p1, nseg=9: " ".join(f"M {p0[0] + (p1[0] - p0[0]) * k / nseg:.0f} {p0[1] + (p1[1] - p0[1]) * k / nseg:.0f} L {p0[0] + (p1[0] - p0[0]) * (k + 0.55) / nseg:.0f} {p0[1] + (p1[1] - p0[1]) * (k + 0.55) / nseg:.0f}" for k in range(nseg))
 PEN(n, "path", [0, 0], word("blamed", T(91.0)) + 0.2, d=dash([N_UP[0] - 40, N_UP[1] + 90], [N_LK[0] + 30, N_LK[1] - 40]), width=6, color=SIGNAL)
 mark(n, "ring", N_LK, word("blamed", T(91.0)) + 1.0, r=40, color=SIGNAL)
@@ -674,7 +679,7 @@ pq = pquote(p_, [(150, 220, PQ[:3]), (150, 370, [(w_, t_, w_ in ("color", "blind
 for ln_ in pq["lines"]:
     for w_ in ln_["words"]:
         if w_.get("accent"):
-            w_["markSec"] = round(p_["start"] + 0.9 - p_["start"], 2)
+            w_["markSec"] = round(word("cannot", T(104.0)) - 0.1 - p_["start"], 2)  # Designer 6 Dec: lit as the quoted words begin ("cannot"; was 0.9 s in, before the voice reached the quote)
 pq["markInk"] = "#FFF6EA"
 cue("SFX-026", P_ALONE + 0.1, -25.0)
 
@@ -687,7 +692,7 @@ q = shot(B(45, 46, 47), "Q_stakes", "Q", "KineticLine", {"lines": [], "align": "
          ground={"kind": "footage", "srcId": "SRC-112", "file": SRC + "train_cabin_front_pexels36777744.mp4", "size": [1920, 1080], "clipStartSec": 14.0,
                  "shade": {"side": "bottom", "amount": 0.6, "reach": 58}, "push": 0.02})
 Q_PEOPLE = word("people", T(115.0))
-Q2_AT = word("anymore", T(114.0), end=True) - 0.1
+Q2_AT = word("people", T(115.0)) - 0.1  # Designer 6 Dec: the second caption on "People" (was before it, so the first left before "anymore" was said)
 q1 = pquote(q, [(140, 700, [("Colour blindness", T(111.6))]), (140, 860, [("wasn't", T(111.6)), ("a", T(111.6), True), ("curiosity", T(111.6), True), ("anymore.", T(111.6), True)])], size=120, until=Q2_AT - 0.55)
 for ln_ in q1["lines"][1:]:
     for w_ in ln_["words"]:
@@ -697,7 +702,7 @@ q2 = pquote(q, [(140, 700, [("People believed", Q2_AT)]), (140, 860, [("it", Q2_
 q2["markInk"] = "#FFF6EA"
 for ln_ in q2["lines"][1:]:
     for w_ in ln_["words"]:
-        w_["markSec"] = round(Q2_AT - q["start"], 2)
+        w_["markSec"] = round(word("could", T(115.5)) - 0.1 - q["start"], 2)  # Designer 6 Dec: lit on "could cost lives"
 credit(q, "TODAY", None, 1800, 84)
 cue("SFX-026", word("cost", T(116.0)), -25.0)
 
@@ -765,8 +770,7 @@ shapes.append({"d": band(X_CX, *XM), "atSec": round(word("middle", T(140.5)) - s
 shapes.append({"d": band(C7_CX, *C7S), "atSec": round(U_THREE - s0, 2), "sec": 0.4, "fill": GENE["S"], "glow": True})
 ov(u)["shapes"] = shapes
 UX = X_CX + CH_GAP / 2 + CH_W + 30
-say(u, "long-wave, “red”", word("long", T(139.9)), UX, 726, size=46, until=word("middle", T(140.5)) - 0.45, ink=GENE["L"])
-say(u, "middle-wave, “green”", word("middle", T(140.5)), UX, 786, size=46, until=U_SIDE - 0.6, ink="#4FD072")  # Sam 6 Dec (clash)
+say(u, "long- and middle-wave:", word("long", T(139.9)), UX, 726, size=46, until=U_SIDE - 0.6, lines=["“red” and “green”"])  # Designer 6 Dec: one label for the pair (the red one was 0.35 s on screen; two labels + the tag made 3 on top); the bands carry the colours
 say(u, "side by side on the X", U_SIDE, UX, 750, size=46, until=U_THREE - 0.45)
 say(u, "three pigments", U_THREE, C7_CX, 92, size=56, until=U_CH - 0.45, align="center")
 say(u, "changes in this pair: red-green colour blindness", U_CH, 150, 950, size=46)
@@ -786,8 +790,9 @@ w_ = shot(B(64, 65), "W_young", "W", "LayerStage", lambda r: {"worlds": [{"atSec
     "why": "the man himself: Young's 1840 print, full frame, as he is named"}], "camera": {"pan": -24, "push": 0.02}, "startSec": -1},
           "cut", uses=["VIS-059", "MOT-016", "SRC-100"], shotType="PER",
           ground={"kind": "photo", **YOUNG, "zoom": 1.15, "focus": [0.5, 0.31], "push": 0.02})
-say(w_, "Thomas Young", word("thomas", T(161.5)), 1190, 150, size=64, until=word("careful", T(164.0)) - 0.15, lines=["engraving, 1840"])
-say(w_, "careful", word("careful", T(164.0)), 1200, 420, size=84, ink=SAFFRON)
+say(w_, "Thomas Young", word("thomas", T(161.5)) - 0.1, 1120, 150, size=64, until=word("careful", T(164.0)) - 0.15, lines=["engraving, 1840"])  # Designer 6 Dec: in 0.1 s earlier, held 2.5 s (was 2.4); one thing on top at a time (act median)
+say(w_, "careful", word("careful", T(164.0)), 1120, 420,  # Designer 6 Dec: both 70 px left: "1840" crossed the print's right edge onto the dark band
+    size=84, ink=SAFFRON)
 cue("SFX-026", word("thomas", T(161.5)), -25.0)
 
 # ================================================================ X · YOUNG'S NOTE (165.37-172.59): one held page, the phrase lit, then everything else dims to it

@@ -134,12 +134,6 @@
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
-   "id": "SFX-017",
-   "atSec": 75.39,
-   "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/pencil_stroke.wav"
-  },
-  {
    "id": "SFX-024",
    "atSec": 76.62,
    "volumeDb": -22.0,
@@ -153,7 +147,7 @@
   },
   {
    "id": "SFX-003",
-   "atSec": 83.06,
+   "atSec": 84.04,
    "volumeDb": -22.0
   },
   {
@@ -584,13 +578,13 @@
       "lines": [
        "a student hall"
       ],
-      "untilSec": 3.29
+      "untilSec": 3.44
      },
      {
       "text": "Manchester Literary",
-      "atSec": 3.89,
+      "atSec": 3.49,
       "x": 1000,
-      "y": 420,
+      "y": 640,
       "size": 72,
       "plain": true,
       "face": "headline",
@@ -643,15 +637,18 @@
    "overlay": {
     "labels": [
      {
-      "text": "wartime air raids",
+      "text": "wartime",
       "atSec": 1.34,
-      "x": 120,
-      "y": 230,
-      "size": 96,
+      "x": 110,
+      "y": 200,
+      "size": 92,
       "plain": true,
       "face": "headline",
       "ink": "#F4EBDC",
-      "align": "left"
+      "align": "left",
+      "lines": [
+       "air raids"
+      ]
      },
      {
       "text": "ILLUSTRATION",
@@ -1030,6 +1027,18 @@
       "face": "headline",
       "ink": "#B8321E",
       "align": "left",
+      "untilSec": 2.02
+     },
+     {
+      "text": "George Wilson",
+      "atSec": 2.67,
+      "x": 120,
+      "y": 520,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#B8321E",
+      "align": "left",
       "untilSec": 6.79
      }
     ]
@@ -1068,7 +1077,7 @@
      0,
      0
     ],
-    "startSec": 3.86,
+    "startSec": 2.0,
     "cutIn": true
    },
    "beatTimes": [
@@ -1754,7 +1763,7 @@
      },
      {
       "text": "Maxwell, Aberdeen",
-      "atSec": 1.71,
+      "atSec": 1.06,
       "x": 1317,
       "y": 346,
       "size": 60,
@@ -1763,11 +1772,11 @@
       "ink": "#F2B33D",
       "align": "left",
       "halo": true,
-      "untilSec": 4.13
+      "untilSec": 3.63
      },
      {
       "text": "P. G. Tait, Belfast",
-      "atSec": 4.13,
+      "atSec": 3.63,
       "x": 700,
       "y": 770,
       "size": 60,
@@ -1797,7 +1806,7 @@
        384
       ],
       "w": 210,
-      "atSec": 1.71,
+      "atSec": 1.06,
       "badge": true,
       "edge": 0
      },
@@ -1819,7 +1828,7 @@
        808
       ],
       "w": 210,
-      "atSec": 4.13,
+      "atSec": 3.63,
       "badge": true,
       "edge": 0
      }
@@ -1843,7 +1852,6 @@
     "TXT-024",
     "LOK-027",
     "TXT-025",
-    "SFX-017",
     "SFX-024"
    ],
    "props": {
@@ -1995,19 +2003,19 @@
         "words": [
          {
           "text": "He",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "is",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "absent",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "today",
-          "atSec": 0.3
+          "atSec": 5.4
          }
         ]
        },
@@ -2017,42 +2025,42 @@
         "words": [
          {
           "text": "I",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "hope",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "not",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "in",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "fear",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "of",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "the",
-          "atSec": 0.3
+          "atSec": 5.4
          },
          {
           "text": "top.”",
-          "atSec": 0.3
+          "atSec": 5.4
          }
         ]
        }
       ],
       "source": {
        "text": "MAXWELL TO P. G. TAIT · 1859",
-       "atSec": 0.6,
+       "atSec": 1.8,
        "x": 150,
        "y": 820
       }
@@ -2102,7 +2110,7 @@
        470
       ],
       "w": 1500,
-      "atSec": 6.09,
+      "atSec": 7.07,
       "rest": 0,
       "from": "bottom"
      }
@@ -2192,7 +2200,7 @@
      "untilSec": 1.59,
      "sec": 0.8
     },
-    "dimAtSec": 5.79
+    "dimAtSec": 6.77
    },
    "overlay": {
     "labels": [
@@ -2218,11 +2226,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 5.2
+      "untilSec": 4.22
      },
      {
       "text": "Lagerlunda, near Linköping",
-      "atSec": 5.35,
+      "atSec": 4.32,
       "x": 917,
       "y": 700,
       "size": 64,
@@ -2231,11 +2239,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 5.89
+      "untilSec": 6.87
      },
      {
       "text": "LAGERLUNDA · 1875",
-      "atSec": 6.89,
+      "atSec": 7.87,
       "x": 1710,
       "y": 905,
       "size": 34,
@@ -2262,10 +2270,10 @@
        847,
        742
       ],
-      "atSec": 5.25,
+      "atSec": 4.32,
       "r": 40,
       "color": "#E3241B",
-      "offSec": 5.89,
+      "offSec": 6.87,
       "pop": 4
      }
     ]
@@ -2408,7 +2416,7 @@
       "ink": "#F4EBDC",
       "align": "right",
       "halo": true,
-      "untilSec": 2.17
+      "untilSec": 3.17
      },
      {
       "text": "blamed: colour blindness",
@@ -2741,13 +2749,13 @@
           "text": "color",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 0.9
+          "markSec": 1.91
          },
          {
           "text": "blindness",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 0.9
+          "markSec": 1.91
          }
         ]
        },
@@ -2759,7 +2767,7 @@
           "text": "alone.”",
           "atSec": 0.3,
           "accent": true,
-          "markSec": 0.9
+          "markSec": 1.91
          }
         ]
        }
@@ -2888,7 +2896,7 @@
         ]
        }
       ],
-      "untilSec": 2.93
+      "untilSec": 3.35
      },
      {
       "plain": true,
@@ -2903,7 +2911,7 @@
         "words": [
          {
           "text": "People believed",
-          "atSec": 3.48
+          "atSec": 3.9
          }
         ]
        },
@@ -2913,27 +2921,27 @@
         "words": [
          {
           "text": "it",
-          "atSec": 3.48,
+          "atSec": 3.9,
           "accent": true,
-          "markSec": 3.48
+          "markSec": 4.78
          },
          {
           "text": "could",
-          "atSec": 3.48,
+          "atSec": 3.9,
           "accent": true,
-          "markSec": 3.48
+          "markSec": 4.78
          },
          {
           "text": "cost",
-          "atSec": 3.48,
+          "atSec": 3.9,
           "accent": true,
-          "markSec": 3.48
+          "markSec": 4.78
          },
          {
           "text": "lives.",
-          "atSec": 3.48,
+          "atSec": 3.9,
           "accent": true,
-          "markSec": 3.48
+          "markSec": 4.78
          }
         ]
        }
@@ -3385,27 +3393,18 @@
     ],
     "labels": [
      {
-      "text": "long-wave, “red”",
+      "text": "long- and middle-wave:",
       "atSec": 0.58,
       "x": 793.0,
       "y": 726,
       "size": 46,
       "plain": true,
       "face": "headline",
-      "ink": "#E8372C",
+      "ink": "#F4EBDC",
       "align": "left",
-      "untilSec": 0.93
-     },
-     {
-      "text": "middle-wave, “green”",
-      "atSec": 1.38,
-      "x": 793.0,
-      "y": 786,
-      "size": 46,
-      "plain": true,
-      "face": "headline",
-      "ink": "#4FD072",
-      "align": "left",
+      "lines": [
+       "“red” and “green”"
+      ],
       "untilSec": 3.68
      },
      {
@@ -3617,8 +3616,8 @@
     "labels": [
      {
       "text": "Thomas Young",
-      "atSec": 3.09,
-      "x": 1190,
+      "atSec": 2.99,
+      "x": 1120,
       "y": 150,
       "size": 64,
       "plain": true,
@@ -3633,7 +3632,7 @@
      {
       "text": "careful",
       "atSec": 5.67,
-      "x": 1200,
+      "x": 1120,
       "y": 420,
       "size": 84,
       "plain": true,

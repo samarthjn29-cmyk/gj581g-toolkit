@@ -285,11 +285,11 @@
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true,
-      "untilSec": 3.07
+      "untilSec": 2.92
      },
      {
       "text": "David Hunt, John Mollon",
-      "atSec": 3.62,
+      "atSec": 3.47,
       "x": 120,
       "y": 860,
       "size": 72,
@@ -366,7 +366,7 @@
        1010,
        300
       ],
-      "atSec": 0.25,
+      "atSec": 1.04,
       "pen": true,
       "r": 190,
       "ry": 95,
@@ -840,7 +840,8 @@
       "face": "headline",
       "ink": "#F2B233",
       "align": "left",
-      "halo": true
+      "halo": true,
+      "untilSec": 3.94
      }
     ]
    }
@@ -938,13 +939,13 @@
           "text": "real",
           "atSec": 1.15,
           "accent": true,
-          "markSec": 0.93
+          "markSec": 1.15
          },
          {
           "text": "answer.",
           "atSec": 1.39,
           "accent": true,
-          "markSec": 0.93
+          "markSec": 1.39
          }
         ]
        }
