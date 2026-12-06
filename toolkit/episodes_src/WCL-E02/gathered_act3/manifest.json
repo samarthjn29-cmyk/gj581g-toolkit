@@ -1,0 +1,52 @@
+[
+ {
+  "id": "bn5ttgm8",
+  "title": "Section of the eye. Colour lithograph by F. Foedisch, 1875.",
+  "licence": "pdm",
+  "author": "Wellcome Collection",
+  "page": "https://wellcomecollection.org/works/yt2cpdgn",
+  "file_url": "https://iiif.wellcomecollection.org/image/V0048031/full/!2400,2400/0/default.jpg",
+  "source": "Wellcome Collection",
+  "file": "episodes_src/WCL-E02/gathered_act3/bn5ttgm8.jpg"
+ },
+ {
+  "id": "cyhbvwc7",
+  "title": "The eye: section of the ciliary body, cornea and lens. Colour lithograph by F. Foedisch, 1875.",
+  "licence": "pdm",
+  "author": "Wellcome Collection",
+  "page": "https://wellcomecollection.org/works/cgrm2k79",
+  "file_url": "https://iiif.wellcomecollection.org/image/V0008895/full/!2400,2400/0/default.jpg",
+  "source": "Wellcome Collection",
+  "file": "episodes_src/WCL-E02/gathered_act3/cyhbvwc7.jpg"
+ },
+ {
+  "id": "kunsy2cq",
+  "title": "Anatomical section of the brain showing the optic chiasma. Colour lithograph by F. Foedisch,  1875.",
+  "licence": "pdm",
+  "author": "Wellcome Collection",
+  "page": "https://wellcomecollection.org/works/qhch66bf",
+  "file_url": "https://iiif.wellcomecollection.org/image/V0048032/full/!2400,2400/0/default.jpg",
+  "source": "Wellcome Collection",
+  "file": "episodes_src/WCL-E02/gathered_act3/kunsy2cq.jpg"
+ },
+ {
+  "id": "jadkysf9",
+  "title": "The eye: five diagrams showing the microscopic structure of the retina. Lithograph by F. Foedisch, 1875.",
+  "licence": "pdm",
+  "author": "Wellcome Collection",
+  "page": "https://wellcomecollection.org/works/m9bkqts4",
+  "file_url": "https://iiif.wellcomecollection.org/image/V0008896/full/!2400,2400/0/default.jpg",
+  "source": "Wellcome Collection",
+  "file": "episodes_src/WCL-E02/gathered_act3/jadkysf9.jpg"
+ },
+ {
+  "id": "b48zsbuk",
+  "title": "The ear: three diagrams showing the microscopic structure of ampulla of the semicircular canals. Colour lithograph by F. Foedisch, ca. 1875.",
+  "licence": "pdm",
+  "author": "Wellcome Collection",
+  "page": "https://wellcomecollection.org/works/pvx25vdf",
+  "file_url": "https://iiif.wellcomecollection.org/image/V0008899/full/!2400,2400/0/default.jpg",
+  "source": "Wellcome Collection",
+  "file": "episodes_src/WCL-E02/gathered_act3/b48zsbuk.jpg"
+ }
+]
