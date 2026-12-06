@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T12:57:59.394Z",
+ "generated": "2026-12-06T13:28:09.028Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5181,8 +5181,8 @@
     "public/assets/sources/young1807_v1_plate29_ia.jpg"
    ],
    "status": "Spec Ready",
-   "use": "Best use: WCL-E02 act 3, the plate full frame then Fig. 427 and Figs. 423-426 as held builds (a3-09..11, a3-28). Limit: max 4 beats per episode. Not for: Maxwell's top (SRC-091/106).",
-   "maxBeats": 4,
+   "use": "Best use: WCL-E02 act 3, the plate full frame then Fig. 427 and Figs. 423-426 as held builds (a3-09..11, a3-28). Limit: max 5 beats per episode (raised from 4, Sam 6 Dec 2026). Not for: Maxwell's top (SRC-091/106).",
+   "maxBeats": 5,
    "maxShare": null
   },
   "SRC-137": {
@@ -5229,8 +5229,8 @@
     "public/assets/sources/noto_emoji_2026/"
    ],
    "status": "Spec Ready",
-   "use": "Best use: WCL-E02 act 3 a3-02 and a3-32 (the viewer's own yellow), on a phone-screen layout. Limit: max 3 beats per episode. Not for: brand logos or app icons.",
-   "maxBeats": 3,
+   "use": "Best use: WCL-E02 act 3 a3-02 and a3-32 (the viewer's own yellow), on a phone-screen layout; emoji stickers approved by Sam 6 Dec 2026 for this use. Limit: max 4 beats per episode (raised from 3, Sam 6 Dec 2026). Not for: brand logos or app icons.",
+   "maxBeats": 4,
    "maxShare": null
   },
   "NAR-012": {
