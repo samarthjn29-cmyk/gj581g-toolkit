@@ -94,7 +94,7 @@ for k_, (f_, at_, x_) in enumerate([("emoji_u1f34c.png", BAN, 470), ("emoji_u1f4
     objs.append({"srcId": "SRC-140", "file": EMOJI + f_, "size": emoji_size(f_), "at": [x_, 520], "w": 780, "rot": [-3, 2, -2][k_], "atSec": None,
                  "enter": {"kind": "setDown", "from": "top", "sec": 0.7}, "shape": "solid", "illustrative": False})
 # the emoji are stickers on the same kind of wall the lights later fall on (reference pairs: the channels never set objects on a grid field)
-b = A.objects_on_black(B(4, 5, 6, 7), "B_yellow", objs, uses=["SRC-140", "VIS-017", "VIS-020"], themeId=FOREST,
+b = A.objects_on_black(B(4, 5, 6, 7), "B_yellow", objs, uses=["SRC-140", "VIS-017", "VIS-020"], themeId=GRAPHITE,
                        groundClass="BLK", groundClassWhy="the emoji big on near-black (Phil Edwards, 90s, 8:34; blind panel 6 Dec 2026: the grey wall read as ours)",
                        shotType="OBJ", shotTypeWhy="three real emoji set down on a phone screen, one at a time (Phil Edwards, Street View, 0:04; Howtown objects)")
 for o_, at_ in zip(b["props"]["objects"], [BAN, NOTE_, WARN_]):
@@ -219,7 +219,7 @@ pass  # blind panel 6 Dec 2026 (24/24 found): words plain and rare, as the chann
 # the plate runs 390 nm (left, violet) to 700 nm (right, red): long waves sit under the red, short under the violet (the first build had them the wrong way round)
 say(Q2, "Long waves", word("longer"), 1620, 870, size=60, until=word("shorter") - 0.2, align="right")
 say(Q2, "Short waves", word("shorter"), 300, 870, size=60)
-Q3 = A.footage_plate(B(48, 49, 50, 51), "Q3_curves", CONES[0], CONES[1], clip_start=0.0, rate=0.9, theme=GRAPHITE, push=0.0, shotType="DAT", groundClass="GRID", groundClassWhy="a dark colour field with a faint grid: data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F; PolyMatter)",
+Q3 = A.footage_plate(B(48, 49, 50, 51), "Q3_curves", CONES[0], CONES[1], clip_start=0.0, rate=0.9, theme=GRAPHITE, push=0.0, shotType="DAT", groundClass="GRID", groundClassWhy="the episode's one made-graphic ground (LOK-009 charcoal, faint grid): data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F); Howtown Dog vision and Vox Color names hold one dark ground for their colour graphics",
                      shotTypeWhy="the three cone curves drawn in turn from the real Stockman and Sharpe table on a dark chart (made plate; PolyMatter chart)")
 say(Q3, "S", Q3["start"] + 8.6, 456, 130, size=64, align="center", ink="#5A82FF")
 say(Q3, "M", Q3["start"] + 6.25, 880, 130, size=64, align="center", ink="#3CD26E")
@@ -227,10 +227,10 @@ say(Q3, "L", Q3["start"] + 2.97, 1100, 130, size=64, align="center", ink="#FF544
 
 # ================================================================ S · THREE NUMBERS (132.33-148.68): the whole trick, one spot of the real retina lithograph
 S_ = A.photo_full(B(52, 53, 54, 55, 56, 57, 58), "S_numbers", *READ580, "DAT", "the same three cone curves read at one wavelength (580 nm): where the line crosses each curve is one of the three numbers (PolyMatter held build: one chart, the number lands on it)", zoom=1.0, focus=(0.5, 0.5), push=0.02, theme=GRAPHITE,
-                 ground_class="PAPER", groundClassWhy="the reading drawn on graph paper: paper is 34% of the channels' chart frames (CHANNEL_GRAMMAR table F); a change of ground from Q3's dark field", callback={"of": "Q3_curves", "why": "the curves the viewer just met, now read at one light: only these curves give the three numbers"})
-say(S_, "0.97", word("l", 141.0), 1430, 220, size=84, ink="#C8281F")   # numbers 5-16% of frame height (PolyMatter, College, 0:02), stacked in the clear top right, each in its curve's colour; each label lands as its curve reaches its peak (Q3)
-say(S_, "0.65", word("m", 142.0), 1430, 340, size=84, ink="#1E8C46")
-say(S_, "0.00", word("s", 143.0), 1430, 460, size=84, ink="#2E46C8")
+                 ground_class="GRID", groundClassWhy="the episode's one made-graphic ground, charcoal with a faint grid, held from Q3 as Vox holds charcoal for every graphic (Color names, about 1:00-2:00; look system 7 Dec 2026)", callback={"of": "Q3_curves", "why": "the curves the viewer just met, now read at one light: only these curves give the three numbers"})
+say(S_, "0.97", word("l", 141.0), 1430, 220, size=84, ink="#FF604E")   # numbers 5-16% of frame height (PolyMatter, College, 0:02), stacked in the clear top right, each in its curve's colour; each label lands as its curve reaches its peak (Q3)
+say(S_, "0.65", word("m", 142.0), 1430, 340, size=84, ink="#46D678")
+say(S_, "0.00", word("s", 143.0), 1430, 460, size=84, ink="#628CFF")
 cue("SFX-005", word("numbers", 137.0) + 0.1, -22.0)
 
 # ================================================================ T · YOUNG DID IT WITH DISCS (148.68-156.78): Plate XXIX's spinning discs, two centuries earlier

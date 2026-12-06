@@ -16,7 +16,7 @@ os.chdir(LIB)
 G = r"G:\My Drive\Video Reference Library"
 UP = "/mnt/user-data/uploads"
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
-act = open(args[0]).read() if args else ""
+act = "\n".join(open(a).read() for a in args)   # every act given (7 Dec 2026: only the first was read)
 install = "--install" in sys.argv
 need = sorted(set(re.findall(r'"(public/[^"]+\.(?:jpg|jpeg|png|mp4|webp|mp3|wav|flac|woff2))"', act)))
 miss = [f for f in need if not os.path.exists(f)]
@@ -39,7 +39,7 @@ for f in miss:
         unresolved.append((f, "not mapped"))
 if not install:
     paths = [d for _, d in stage] + [f"{G}\\8_Textures\\TEX-009_TexturelabsPaperWorldKit\\TEX-009_TexturelabsPaperWorldKit.zip", f"{G}\\REF_frames.zip"]
-    print("STAGE THESE IN ONE device_stage_files CALL (<= 50 files):")
+    print("STAGE THESE IN ONE device_stage_files CALL (<= 50 files; if a video is not found, its Drive copy may end in _720p):")
     print(json.dumps(paths, indent=1))
     print("\nNEEDS A FOLDER GRANT OR A LOOK (audio; not needed for stills):")
     for f, w in unresolved: print("  ", f, "->", w)
@@ -47,7 +47,8 @@ if not install:
     sys.exit(0)
 n = 0
 for dst, d in stage:
-    src = glob.glob(f"{UP}/11_Sources/{os.path.basename(d.replace(chr(92), '/'))}")
+    b = os.path.basename(d.replace(chr(92), '/')); r, e = os.path.splitext(b)
+    src = glob.glob(f"{UP}/11_Sources/{b}") or glob.glob(f"{UP}/11_Sources/{r}_720p{e}")   # some Drive copies carry _720p (7 Dec 2026)
     if src: os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(src[0], dst); n += 1
 for z, to in [(f"{UP}/Video Reference Library/8_Textures/TEX-009_TexturelabsPaperWorldKit/TEX-009_TexturelabsPaperWorldKit.zip", "public/assets/textures/texturelabs"),
               (f"{UP}/Video Reference Library/REF_frames.zip", "/home/claude/reflib")]:

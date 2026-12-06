@@ -337,7 +337,7 @@
     "SRC-140",
     "VIS-017",
     "VIS-020",
-    "LOK-037",
+    "LOK-009",
     "LOK-027",
     "TEX-009",
     "SFX-026",
@@ -462,7 +462,7 @@
      "major": 5
     }
    },
-   "themeId": "LOK-037",
+   "themeId": "LOK-009",
    "groundClass": "BLK",
    "groundClassWhy": "the emoji big on near-black (Phil Edwards, 90s, 8:34; blind panel 6 Dec 2026: the grey wall read as ours)",
    "shotType": "OBJ",
@@ -1854,7 +1854,7 @@
    "clean": true,
    "shotType": "DAT",
    "groundClass": "GRID",
-   "groundClassWhy": "a dark colour field with a faint grid: data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F; PolyMatter)",
+   "groundClassWhy": "the episode's one made-graphic ground (LOK-009 charcoal, faint grid): data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F); Howtown Dog vision and Vox Color names hold one dark ground for their colour graphics",
    "shotTypeWhy": "the three cone curves drawn in turn from the real Stockman and Sharpe table on a dark chart (made plate; PolyMatter chart)",
    "overlay": {
     "labels": [
@@ -1968,8 +1968,8 @@
    "clean": true,
    "shotType": "DAT",
    "shotTypeWhy": "the same three cone curves read at one wavelength (580 nm): where the line crosses each curve is one of the three numbers (PolyMatter held build: one chart, the number lands on it)",
-   "groundClass": "PAPER",
-   "groundClassWhy": "the reading drawn on graph paper: paper is 34% of the channels' chart frames (CHANNEL_GRAMMAR table F); a change of ground from Q3's dark field",
+   "groundClass": "GRID",
+   "groundClassWhy": "the episode's one made-graphic ground, charcoal with a faint grid, held from Q3 as Vox holds charcoal for every graphic (Color names, about 1:00-2:00; look system 7 Dec 2026)",
    "ground": {
     "kind": "photo",
     "srcId": "SRC-155",
@@ -2001,7 +2001,7 @@
       "size": 84,
       "plain": true,
       "face": "sans",
-      "ink": "#C8281F",
+      "ink": "#FF604E",
       "align": "left",
       "halo": true
      },
@@ -2013,7 +2013,7 @@
       "size": 84,
       "plain": true,
       "face": "sans",
-      "ink": "#1E8C46",
+      "ink": "#46D678",
       "align": "left",
       "halo": true
      },
@@ -2025,7 +2025,7 @@
       "size": 84,
       "plain": true,
       "face": "sans",
-      "ink": "#2E46C8",
+      "ink": "#628CFF",
       "align": "left",
       "halo": true
      }

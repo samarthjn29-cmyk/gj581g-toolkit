@@ -16,7 +16,7 @@ def paper_grid():
 
 def dark_grid():
     """PolyMatter's chart ground: near-black navy, a faint grid (WCL-E02 act 3 blind panel, 6 Dec 2026: graph paper read as ours)"""
-    im = Image.new("RGB", (W, H), (16, 20, 28)); d = ImageDraw.Draw(im, "RGBA"); step = 120
+    im = Image.new("RGB", (W, H), (47, 45, 44)); d = ImageDraw.Draw(im, "RGBA"); step = 120   # LOK-009 Warm Graphite canvas #2F2D2C: the episode's one made-graphic ground (look system, 7 Dec 2026; was navy (16,20,28))
     for i in range(0, W + step, step): d.line([(i, 0), (i, H)], fill=(255, 255, 255, 14), width=2)
     for j in range(0, H + step, step): d.line([(0, j), (W, j)], fill=(255, 255, 255, 14), width=2)
     return im
@@ -27,7 +27,7 @@ def render(out, sec, wash=70, dark=False, read=None):
     pk = [max(r[i] for r in rows) for i in (1, 2, 3)]
     pts = {k: [(X0 + (r[0] - 400) / 300 * (X1 - X0), YB - r[i] / pk[i - 1] * (YB - YT)) for r in rows] for k, i in (("L", 1), ("M", 2), ("S", 3))}
     ink = {"S": (46, 70, 200), "M": (30, 150, 70), "L": (205, 40, 35)}
-    if dark: ink = {"S": (90, 130, 255), "M": (60, 210, 110), "L": (255, 84, 70)}; order = [("L", 0.8, 4.2), ("M", 4.0, 7.4), ("S", 7.2, 10.6)]   # long, middle, short: the order the narration names them (6 Dec 2026)
+    if dark: ink = {"S": (98, 140, 255), "M": (70, 214, 120), "L": (255, 96, 78)}; order = [("L", 0.8, 4.2), ("M", 4.0, 7.4), ("S", 7.2, 10.6)]   # long, middle, short: the order the narration names them (6 Dec 2026)
     base = dark_grid() if dark else paper_grid(); n = int(sec * FPS); SS = 2; ax = (200, 205, 215, 220) if dark else (30, 30, 30, 230)
     axis = ImageDraw.Draw(base, "RGBA"); axis.line([(X0, YB), (X1 + 20, YB)], fill=ax, width=5); axis.line([(X0, YB), (X0, YT - 30)], fill=ax, width=5)
     if read:   # one still: all three curves, a reading line at READ nm and a dot where it crosses each curve (act 3 S: the three numbers)
