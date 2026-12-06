@@ -1,0 +1,32 @@
+trial_01 D 4 Generic stock shelf of jars with a serif lower-third caption and a tiny mono "TODAY · NOT DALTON'S EYES" disclaimer tag; the picture admits it is not the real subject
+trial_02 E 4 Same tell: lab stock shot plus a centred serif rhetorical caption ("So what did the speck say?") and a half-legible mono "TODAY · NOT THE..." tag
+trial_03 C 4 Old-book page with a flat yellow rectangle highlight; competent but plain, and on topic for the Dalton story the other suspect frames share
+trial_04 E 3 Plain flat UK map with a lone serif date "1995"; no labels, texture or motion cue, looks like a placeholder next to richer maps
+trial_05 E 4 Engraved portrait behind a three-line serif sentence with a red highlight bar; caption-as-graphic carries the frame, not the picture
+trial_06 D 5 Three flat images fanned out on a green felt board plus the "TODAY · NOT THE 1995 LAB" mono disclaimer; collage reads as slideshow
+trial_07 A 3 Plain petri dish photo pasted square on a brown grid with no label, light or depth; least specific and least finished frame
+trial_08 F 5 Same smooth tan/teal map style with a single serif "Manchester" label and a dot; very sparse
+trial_09 B 5 Stock lab hands behind big serif text with red highlight boxes and a mono citation footer; the typography does all the work
+trial_10 D 4 Generic flat illustrated skyline with searchlights and a mono "ILLUSTRATION" tag; disclaimer-style labelling again
+trial_11 A 5 Almost empty beige vignette with only a tiny mono "SIMULATION · DISCS AFTER MAXWELL'S PLATE VI, 1855" caption; nothing to look at
+trial_12 F 4 Stock phone-in-hands shot with a serif word "the screen" floating in the corner; generic picture, caption tries to make it specific
+trial_13 C 5 Same tan map with serif place names and a serif lower-third naming researchers; consistent but sparse house style
+trial_14 D 5 Same orange/teal map, ringed dot and serif label "Lagerlunda, near Linköping"; text-label-on-flat-map formula
+trial_15 A 5 Same stock jar shelf with the "TODAY · NOT DALTON'S EYES" mono tag; footage openly not of the subject
+trial_16 B 5 Same orange map with serif "blamed: colour blindness" caption and a circular portrait on a red dashed line; caption-driven
+trial_17 B 5 Clean but textbook-flat eye diagram on parchment with serif "Dalton's guess ... (simulated)"; another self-labelled simulation
+trial_18 F 5 Same orange Sweden map with circular portrait and dashed line, no caption this time; recognisable template
+trial_19 F 5 Stock prism rainbow with serif pull quote, yellow highlight and mono "JOHN DALTON · 1798" credit; stock image dressed with type
+trial_20 F 4 Generic Google-Earth-style city aerial with a near-invisible mono "MANCHESTER · TODAY" tag; untreated, unspecific
+trial_21 A 4 Stock rail signal photo with a tiny mono "TODAY" tag; picture stands in for the story rather than showing it
+trial_22 F 5 Same flat tan UK map with lone serif "1859"; repeats the sparse date-on-map card
+trial_23 B 5 Same Manchester map with a serif question "How did it reach 1995?" as the only content
+trial_24 B 5 Stock lab tubes behind serif "So what was missing?" with red highlight; same caption-over-stock formula
+
+PATTERNS
+- The newcomer's biggest giveaway was its own type system used the same way every time: a warm serif for captions and questions, red or yellow highlight bars, and a tiny spaced mono tag in a corner. When one frame in six has serif text laid over the picture, it is nearly always the newcomer's.
+- Disclaimer tags ("TODAY · NOT DALTON'S EYES", "NOT THE 1995 LAB", "SIMULATION", "ILLUSTRATION", "(simulated)") admit that the picture is not the real thing. Established channels either show the actual object or document, or don't label the stand-in at all.
+- Generic stock footage (lab hands and tubes, jar shelves, a phone in hands, a rail signal, a city aerial, a prism) is made to look specific with a caption. Established frames are specific in the picture itself: real archive photos, newspaper scans with their real grain, named people, on-location footage, a screen recording of the actual source.
+- The newcomer's maps are flat two-tone shapes (tan land, teal sea) with one serif label or a lone date and little else. Established maps carry more: texture or satellite relief, several labelled layers, portraits tied to places, timelines, consistent branded chips (Vox, PolyMatter, Search Party style).
+- Its frames are sparse and have a single job, like one caption or one dot, sometimes with an almost empty frame. Established frames are denser and layered: an object in its context, depth, grain or vignette, presenter or browser chrome, many pieces of data at once.
+- Established channels also look consistent within themselves: the same chip and label shape, the same palette, a logo or bug, real typefaces matched to the topic. Their roughness feels authentic (handheld sharpie on graph paper, a browser with a facecam). The newcomer's polish feels templated, not reported.
