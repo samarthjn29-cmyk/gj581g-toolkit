@@ -44,6 +44,7 @@ export type QuotePanel = {
   ink?: string;
   mark?: string; // the marked phrase's band colour (default the theme accent)
   markInk?: string; // the marked words' colour (default: dark ink on the band)
+  markStyle?: "band" | "under"; // under (Sam, 6 Dec 2026: accents toward the channels' 4-36% on black cards): a thick underline in the mark colour, words stay in ink
   sourceSize?: number;
 };
 
@@ -165,8 +166,8 @@ const PlainQuote: React.FC<{ panel: QuotePanel }> = ({ panel }) => {
             const next = ln.words[wi + 1];
             const band = w.accent ? interpolate(frame, [sec((w.markSec ?? w.atSec) + 0.1, fps), sec((w.markSec ?? w.atSec) + 0.45, fps)], [0, 1], { ...clamp, easing: SLOW_OUT }) : 0;
             return (
-              <span key={wi} style={{ position: "relative", display: "inline-block", opacity: p, transform: `translateY(${((1 - p) * 8).toFixed(1)}px)`, paddingRight: next ? size * 0.26 : 0, color: w.accent && band > 0.5 ? panel.markInk ?? "#1E1712" : ink, textShadow: w.accent && band > 0.5 ? "none" : undefined }}>
-                {w.accent ? <span style={{ position: "absolute", left: -size * 0.06, right: next && next.accent ? 0 : -size * 0.06, top: "8%", bottom: "2%", background: panel.mark ?? L.accent, transformOrigin: "0 50%", transform: `scaleX(${band.toFixed(3)})` }} /> : null}
+              <span key={wi} style={{ position: "relative", display: "inline-block", opacity: p, transform: `translateY(${((1 - p) * 8).toFixed(1)}px)`, paddingRight: next ? size * 0.26 : 0, color: w.accent && band > 0.5 && panel.markStyle !== "under" ? panel.markInk ?? "#1E1712" : ink, textShadow: w.accent && band > 0.5 && panel.markStyle !== "under" ? "none" : undefined }}>
+                {w.accent ? <span style={{ position: "absolute", left: -size * 0.06, right: next && next.accent ? 0 : -size * 0.06, top: panel.markStyle === "under" ? "58%" : "8%", bottom: panel.markStyle === "under" ? "-2%" : "2%", background: panel.mark ?? L.accent, transformOrigin: "0 50%", transform: `scaleX(${band.toFixed(3)})` }} /> : null}
                 <span style={{ position: "relative" }}>{w.text}</span>
               </span>
             );

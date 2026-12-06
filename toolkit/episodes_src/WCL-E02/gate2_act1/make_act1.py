@@ -113,7 +113,7 @@ MM = round(230 * max(1920 / 2400, 1080 / 1802) * B_Z / 6.5, 1)  # a grain is ~23
 SPECK = [1220, 470]
 dot = lambda c, rr: f"M {c[0] - rr} {c[1]} a {rr} {rr} 0 1 0 {2 * rr} 0 a {rr} {rr} 0 1 0 {-2 * rr} 0"
 A.mark(b1, "path", [0, 0], word("bigger") - 0.1, d=dot(SPECK, 1), width=MM, color="#5A2E1C")
-say(b1, "about 1 mm", word("millimeter") - 0.2, SPECK[0] + 50, SPECK[1] - 30, size=60, ink=INKD, halo=False, lines=["(drawn to scale)"])
+say(b1, "about 1 mm", word("millimeter") - 0.2, SPECK[0] + 50, SPECK[1] - 30, size=60, ink=SIGNAL, halo=False, lines=["(drawn to scale)"])  # accent: channels 11-63 (Sam 6 Dec)
 
 # ================================================================ B2 · A MAN'S EYE (14.64-17.56): an eye today, close (modern photo)
 B2_Z, B2_F = 2.0, (0.30, 0.36)
@@ -139,7 +139,7 @@ credit(e, "TODAY · LIGHTS OF A DISPLAY, CLOSE UP", word("screen", 29.0), 1800, 
 F_Z, F_F = 1.0, (0.5, 0.30)
 f1 = A.photo_stage(B(14, 15, 16), "F1_dalton", *DALTON, "the man himself, his 1834 print full frame", zoom=F_Z, focus=F_F, pan=0, push=0.03,
                    shotType="PER", shotTypeWhy="the man himself, his 1834 print full frame (Phil Edwards, 90s, 8:54-8:58: a period picture of one person)")
-say(f1, "John Dalton", word("john"), 120, 860, size=88)
+say(f1, "John Dalton", word("john"), 120, 860, size=88, ink=SAFFRON)  # accent: channels 15-73 (Sam 6 Dec)
 
 # ================================================================ F2 · THE PROMISE (38.79-43.33): the turn card, words on near-black (Search Party, Serbian fans, 17:37)
 f2 = A.words_on_black(B(17, 18), "F2_promise", ground=INK_HELD((820, 420)), shotType="CRD",  # Sam 4 Dec (Gate 2): the promise on the plain near-black panel
@@ -153,7 +153,7 @@ for q_ in (q1, q2):
         for w_ in ln_["words"]:
             if w_.get("accent"):
                 w_["markSec"] = round(T_COL - f2["start"], 2) if q_ is q2 else ln_["words"][0]["atSec"]
-q2["markInk"] = "#FFF6EA"
+q2["markInk"] = "#FFF6EA"; q2["markStyle"] = "under"; q2["mark"] = SKY  # Sam 6 Dec: an underline, not a box (channels' black cards 4-36% accent)
 
 # ================================================================ G · DALTON'S GUESS (43.33-49.98): the blue fluid, simulated on the engraved eye (mechanism on paper; Howtown, Horses' toes, 6:20)
 g = A.shot(B(19, 20, 21), "G_blue", "EngravingPlate", lambda r: EYE_PLATE(r, r(word("tinted"))), uses=["VIS-078", "VIS-079", "VIS-081"], shotType="MEC",
@@ -191,7 +191,7 @@ pquote(j, [(140, 130, [("“…little", JQ), ("more", JQ), ("than", JQ), ("a", J
 l = A.footage_full(B(32, 33, 34, 35), "L_copies", *ROBOT, clip_start=2.0, rate=0.9, shade={"side": "bottom", "amount": 0.62, "reach": 0.5},  # Designer 4 Dec: the caption sat on the white plate
                    why="a pipetting machine at work today, full frame, the caption on a darkened lower edge (Search Party, Serbian fans, 0:08)")
 say(l, "So what did the speck say?", word("so", 75.5), 120, 860, size=72, until=word("team", 78.5) - 0.2)
-say(l, "copied, over and over", word("over", 82.0), 120, 860, size=72, until=word("enough") - 0.2)
+say(l, "copied, over and over", word("over", 82.0), 120, 860, size=72, until=word("enough") - 0.2, ink=SAFFRON)  # accent (Sam 6 Dec)
 say(l, "until there was enough to read", word("enough"), 120, 860, size=72)
 credit(l, "TODAY · NOT THE 1995 LAB", None, 1800, 84, ink=INKD)
 
@@ -291,7 +291,7 @@ for i_l, ln_ in enumerate(gq["lines"]):  # each guess marked out as it falls
     for w_ in ln_["words"]:
         if w_.get("accent"):
             w_["markSec"] = round((DG + 0.4 if i_l == 0 else YG + 0.4) - aa["start"], 2)
-gq["markInk"] = "#FFF6EA"
+gq["markInk"] = "#FFF6EA"  # AA keeps the box: as an underline its frame read NO-ACCENT (dull gate); the box sits above the black-card band (WARN only)
 cue("SFX-016", word("dalton's", 176.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
 cue("SFX-016", word("young's", 178.0) + 0.6, -26.0, file="public/sfx/kit/tactile/paper_move.wav")
 
@@ -326,7 +326,7 @@ for x in A.shots:
     if x["component"] == "PageStage" or x["id"] in ("I_retina", "R_tested"):
         x["edge"] = 0.72
         if x["component"] == "PageStage":
-            x["props"]["markColor"] = "rgba(255,196,0,0.85)"
+            x["props"]["markColor"] = "rgba(255,196,0,0.4)"  # Sam 6 Dec: softer highlighter (pages 43-63 vs channels 6-33)
 
 # ---------------------------------------------------------------- joins: hard cuts; one dissolve (to 1794); one turn card (the promise)
 A.finish({"F2_promise": ("cut", True), "O_question": ("dissolve", False, {"durSec": 1.2})}, 81, ACT_END)

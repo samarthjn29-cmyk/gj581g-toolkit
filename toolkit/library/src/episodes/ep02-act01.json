@@ -475,7 +475,7 @@
       "size": 60,
       "plain": true,
       "face": "headline",
-      "ink": "#1E1712",
+      "ink": "#E3241B",
       "align": "left",
       "lines": [
        "(drawn to scale)"
@@ -855,7 +855,7 @@
       "size": 88,
       "plain": true,
       "face": "headline",
-      "ink": "#F4EBDC",
+      "ink": "#F2B233",
       "align": "left",
       "halo": true
      }
@@ -971,7 +971,7 @@
      {
       "plain": true,
       "ink": "#F4EBDC",
-      "mark": "#E3241B",
+      "mark": "#86B5E8",
       "size": 170,
       "sourceSize": 26,
       "lines": [
@@ -1028,7 +1028,8 @@
         ]
        }
       ],
-      "markInk": "#FFF6EA"
+      "markInk": "#FFF6EA",
+      "markStyle": "under"
      }
     ]
    },
@@ -1173,7 +1174,7 @@
      "dim": 0.7
     },
     "fade": "none",
-    "markColor": "rgba(255,196,0,0.85)",
+    "markColor": "rgba(255,196,0,0.4)",
     "highlights": [
      {
       "box": [
@@ -1610,7 +1611,7 @@
       "size": 72,
       "plain": true,
       "face": "headline",
-      "ink": "#F4EBDC",
+      "ink": "#F2B233",
       "align": "left",
       "halo": true,
       "untilSec": 8.65
@@ -1868,7 +1869,7 @@
      "dim": 0.5
     },
     "fade": "none",
-    "markColor": "rgba(255,196,0,0.85)",
+    "markColor": "rgba(255,196,0,0.4)",
     "highlights": [],
     "source": ""
    },
@@ -2385,7 +2386,7 @@
      "dim": 0.5
     },
     "fade": "none",
-    "markColor": "rgba(255,196,0,0.85)",
+    "markColor": "rgba(255,196,0,0.4)",
     "highlights": [
      {
       "box": [
@@ -2668,7 +2669,7 @@
      "dim": 0.5
     },
     "fade": "none",
-    "markColor": "rgba(255,196,0,0.85)",
+    "markColor": "rgba(255,196,0,0.4)",
     "highlights": [
      {
       "box": [
