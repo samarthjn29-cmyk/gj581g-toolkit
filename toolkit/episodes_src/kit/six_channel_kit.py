@@ -25,7 +25,7 @@ PAPER_TEX_L = {"file": TEX + "Texturelabs_Paper_373M.jpg", "strength": 0.22, "bl
 ROSE, FOREST = "LOK-036", "LOK-037"
 KEEP = ["LOK-010", "MOT-013"]
 TRN = {"cut": "TRN-001", "dissolve": "TRN-030", "match": "TRN-015", "block": "TRN-012", "rgb": "TRN-027", "band": "TRN-011",
-       "push": "TRN-006", "lens": "TRN-017", "slide": "TRN-007", "leak": "TRN-024", "tear": "TRN-026", "flood": "TRN-021"}
+       "push": "TRN-006", "lens": "TRN-017", "slide": "TRN-007", "leak": "TRN-024", "tear": "TRN-026", "flood": "TRN-021", "dive": "TRN-022"}
 
 # ---- grounds the grammar attests (CHANNEL_GRAMMAR section 1)
 INK_PANEL = lambda at, **kw: {"kind": "paper", "tone": "dark", "stock": "ink", "light": {"at": at, "size": 1100, "strength": 0.2}, "grain": 0.05, "falloff": "rgba(0,0,0,0.6)", **kw}  # BLK: words on near-black (Search Party, Serbian fans, 17:37)

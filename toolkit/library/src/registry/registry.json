@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T13:28:09.028Z",
+ "generated": "2026-12-06T14:02:00.910Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -1127,7 +1127,8 @@
    "name": "Geranium_Stang",
    "paths": [
     "public/assets/sources/geranium_stang.jpg",
-    "public/assets/sources/geranium_stang_flowerhead_cutout.png"
+    "public/assets/sources/geranium_stang_flowerhead_cutout.png",
+    "public/assets/sources/geranium_stang_flowerhead_cutout_full.png"
    ],
    "status": "Active",
    "use": "Best use: Dalton's geranium (the flower he names in his paper). Limit: max 33 beats per episode (raised to 33 at WCL-E01 act 7 Gate 1, Sam 30 Nov 2026: \"Raise all (Recommended)\") (raised from 10 at WCL-E01 act 2 Gate 1, to 27 at act 5 Gate 1, to 30 at act 1 v2 Gate 2, Sam approved 25 Nov 2026: \"Raise all (Recommended)\"). Not for: generic flowers. Licence CC BY-SA 4.0: shown unaltered except grade and the credited cut-out, credited.",
@@ -2838,7 +2839,8 @@
    "paths": [
     "src/components/FocusMatchCut.tsx",
     "public/assets/joins/act4_end_215.66.jpg",
-    "public/assets/joins/act5_end_166.34.jpg"
+    "public/assets/joins/act5_end_166.34.jpg",
+    "public/assets/joins/act6_end_184.36.jpg"
    ],
    "status": "Active",
    "use": "Best use: a scene change where the next picture relates to a point in the last one (a word to its page, a map to its town, a face to its portrait). Limit: max 1 in 3 scene changes in an act; never two in a row; 0.5-0.8 s; with its swish (SFX-024) in a pause.",
@@ -3347,7 +3349,8 @@
    "name": "EyeModel_Wellcome_L0058734",
    "paths": [
     "public/assets/sources/eye_model_wellcome_L0058734.jpg",
-    "public/assets/sources/eye_model_wellcome_cutout.png"
+    "public/assets/sources/eye_model_wellcome_cutout.png",
+    "public/assets/sources/eye_model_wellcome_cutout_full.png"
    ],
    "status": "Active",
    "use": "Best use: 'the only way to check the jelly is to open an eye' (WCL-E01 act 3, VIS-061 object, tagged A MODEL OF AN EYE · WELLCOME COLLECTION; no date on screen: the record says only 'possibly 19th century'). Limit: max 3 beats per episode; never presented as Dalton's eye or as an examination; credit always on screen or in the description. Not for: anatomy claims, or acts 6-7's real examination.",
@@ -4354,7 +4357,8 @@
    "folder": "11_Sources",
    "name": "WatchGlasses_Lab_Navpreet_Commons",
    "paths": [
-    "public/assets/sources/watchglass_lab_nested_navpreet_ccbysa.jpg"
+    "public/assets/sources/watchglass_lab_nested_navpreet_ccbysa.jpg",
+    "public/assets/sources/watchglass_lab_nested_navpreet_ccbysa_cutout.png"
    ],
    "status": "Active",
    "use": "Best use: see register. Limit: max 4 beats per episode. (Raised to 4, Sam 4 Dec 2026: \"Raise the 11 limits\".)",
@@ -5120,7 +5124,7 @@
    "paths": [
     "public/assets/sources/werner1821_yellows_getty_ia.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3, the yellow swatches as the page full frame or a card over its blur (a3-03, a3-05..08). Limit: max 3 beats per episode; one Werner plate on screen at a time. Not for: a stand-in for Dalton's own colour words (his list is SRC-002).",
    "maxBeats": 3,
    "maxShare": null
@@ -5132,7 +5136,7 @@
    "paths": [
     "public/assets/sources/werner1821_blues_getty_ia.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-05..07 as one of up to four Werner plates in one held build. Limit: max 2 beats per episode. Not for: grounds under text.",
    "maxBeats": 2,
    "maxShare": null
@@ -5144,7 +5148,7 @@
    "paths": [
     "public/assets/sources/werner1821_greens_getty_ia.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-05..07, with SRC-131/132/134. Limit: max 2 beats per episode. Not for: grounds under text.",
    "maxBeats": 2,
    "maxShare": null
@@ -5156,7 +5160,7 @@
    "paths": [
     "public/assets/sources/werner1821_reds_getty_ia.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-05..07, with SRC-131..133. Limit: max 2 beats per episode. Not for: grounds under text.",
    "maxBeats": 2,
    "maxShare": null
@@ -5168,7 +5172,7 @@
    "paths": [
     "public/assets/sources/young1807_v1_p440_ia.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-10 and a3-16, the page full frame with one phrase marked per beat (also the screen recording of this page). Limit: max 3 beats per episode. Not for: Young's 1802 red-yellow-blue (that is SRC-006).",
    "maxBeats": 3,
    "maxShare": null
@@ -5180,7 +5184,7 @@
    "paths": [
     "public/assets/sources/young1807_v1_plate29_ia.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3, the plate full frame then Fig. 427 and Figs. 423-426 as held builds (a3-09..11, a3-28). Limit: max 5 beats per episode (raised from 4, Sam 6 Dec 2026). Not for: Maxwell's top (SRC-091/106).",
    "maxBeats": 5,
    "maxShare": null
@@ -5192,7 +5196,7 @@
    "paths": [
     "public/assets/sources/maxwell1860_philtrans_plate1_ia.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-19 (Fig. 1-3) and a3-23..27 (Figs. 6-7), the page full frame then a lifted figure. Limit: max 4 beats per episode. Not for: modern cone curves (SRC-028).",
    "maxBeats": 4,
    "maxShare": null
@@ -5216,7 +5220,7 @@
    "paths": [
     "public/assets/sources/sabesan2015_plosone_fig2_conemosaics.jpg"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-21..24, the figure on its page, one normal mosaic lifted to a card (max ~2x). Limit: max 3 beats per episode. Not for: Dalton's missing cone; the protanope panel.",
    "maxBeats": 3,
    "maxShare": null
@@ -5228,7 +5232,7 @@
    "paths": [
     "public/assets/sources/noto_emoji_2026/"
    ],
-   "status": "Spec Ready",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 3 a3-02 and a3-32 (the viewer's own yellow), on a phone-screen layout; emoji stickers approved by Sam 6 Dec 2026 for this use. Limit: max 4 beats per episode (raised from 3, Sam 6 Dec 2026). Not for: brand logos or app icons.",
    "maxBeats": 4,
    "maxShare": null

@@ -1,0 +1,3377 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E02-act03",
+ "themeId": "LOK-036",
+ "lift": {
+  "id": "LOK-038",
+  "mode": "warm on Rose Clay, full on plates, soft on Forest"
+ },
+ "note": "Act 3 of WCL-E02 'Three numbers'. Gate 1 approved 6 Dec 2026; narration NAR-012 03_numbers.",
+ "voice": {
+  "id": "NAR-012",
+  "file": "public/episodes/wcl-e02/03_numbers.mp3",
+  "atSec": 0.0,
+  "tailSec": 0.02,
+  "fadeOutSec": 0.03
+ },
+ "music": [
+  {
+   "id": "MUS-022",
+   "at": 0.0,
+   "until": 204.12,
+   "shots": "A-X",
+   "underVoiceDb": "pocket",
+   "note": "extended to 204.12 s with scripts/extend-bed.py"
+  },
+  {
+   "id": "MUS-011",
+   "at": 61.74,
+   "shots": "K",
+   "note": "filter sweep into the macro"
+  }
+ ],
+ "audio": [
+  {
+   "id": "SFX-026",
+   "atSec": 0.64,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 9.6,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 10.94,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 12.24,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 17.74,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 24.42,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 28.8,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 37.78,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 43.28,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 44.08,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 52.48,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 60.18,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 60.58,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 75.8,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 75.89,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 80.94,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 91.97,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 104.15,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 138.9,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 148.98,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 171.78,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 184.35,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 191.82,
+   "volumeDb": -22.0
+  }
+ ],
+ "beats": [
+  {
+   "id": "A_problem",
+   "beats": [
+    "E02-A3-01",
+    "E02-A3-02",
+    "E02-A3-03"
+   ],
+   "start": 0.0,
+   "end": 6.71,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-087",
+    "SRC-100",
+    "VIS-060",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "worlds": [
+     {
+      "atSec": -2.5,
+      "srcId": "SRC-087",
+      "file": "public/assets/sources/screen_subpixels_maltsev_unsplash.jpg",
+      "size": [
+       2560,
+       2560
+      ],
+      "kind": "image",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "act 2's last frame, held for an instant: the screen the viewer is looking at"
+     },
+     {
+      "atSec": 0.33999999999999997,
+      "srcId": "SRC-100",
+      "file": "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg",
+      "size": [
+       1600,
+       2214
+      ],
+      "kind": "image",
+      "zoom": 1.5,
+      "focus": [
+       0.5,
+       0.3
+      ],
+      "light": "none",
+      "change": "dissolve",
+      "sec": 0.8,
+      "blur": 4,
+      "dim": 0.3,
+      "why": "the man himself: the world changes from a screen today to 1802 (a change of world, one slow dissolve)"
+     }
+    ],
+    "camera": {
+     "pan": 0,
+     "push": 0.02
+    },
+    "startSec": -2.5
+   },
+   "beatTimes": [
+    [
+     "E02-A3-01",
+     0.0,
+     2.04
+    ],
+    [
+     "E02-A3-02",
+     2.04,
+     4.58
+    ],
+    [
+     "E02-A3-03",
+     4.58,
+     6.71
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "clean": true,
+   "shotType": "PER",
+   "shotTypeWhy": "Young's own stipple portrait as a card over its blur (Phil Edwards, 90s, 8:54; Search Party portrait badge)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the portrait's own blurred picture behind the card",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-100",
+    "file": "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg",
+    "size": [
+     1600,
+     2214
+    ],
+    "zoom": 1.9,
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "push": 0.02
+   },
+   "join": "ep02-act02:ZB_screen",
+   "callback": {
+    "of": "act 2 W_young / ZA_irony",
+    "why": "the same man, new problem: Young's own portrait is the one picture that says whose problem this is"
+   },
+   "overlay": {
+    "stickers": [
+     {
+      "srcId": "SRC-100",
+      "file": "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg",
+      "size": [
+       1600,
+       2214
+      ],
+      "at": [
+       1330,
+       540
+      ],
+      "w": 640,
+      "atSec": 0.44,
+      "tilt": 1.5,
+      "crop": [
+       150,
+       150,
+       1300,
+       1800
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "THOMAS YOUNG",
+      "atSec": 0.64,
+      "x": 120,
+      "y": 880,
+      "size": 46,
+      "plain": false,
+      "look": "period",
+      "device": "name"
+     },
+     {
+      "text": "1802",
+      "atSec": 0.94,
+      "x": 120,
+      "y": 96,
+      "size": 30,
+      "plain": false,
+      "look": "period",
+      "device": "date"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B_yellow",
+   "beats": [
+    "E02-A3-04",
+    "E02-A3-05",
+    "E02-A3-06",
+    "E02-A3-07"
+   ],
+   "start": 6.71,
+   "end": 17.64,
+   "component": "ObjectEntrance",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-058",
+    "MOT-015",
+    "SRC-140",
+    "VIS-017",
+    "VIS-020",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026",
+    "SFX-006"
+   ],
+   "props": {
+    "startSec": -1,
+    "objects": [
+     {
+      "srcId": "SRC-140",
+      "file": "public/assets/sources/noto_emoji_2026/emoji_u1f34c.png",
+      "size": [
+       512,
+       512
+      ],
+      "at": [
+       600,
+       540
+      ],
+      "w": 300,
+      "rot": -3,
+      "atSec": 2.27,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid",
+      "illustrative": false
+     },
+     {
+      "srcId": "SRC-140",
+      "file": "public/assets/sources/noto_emoji_2026/emoji_u1f4d2.png",
+      "size": [
+       512,
+       512
+      ],
+      "at": [
+       960,
+       540
+      ],
+      "w": 300,
+      "rot": 2,
+      "atSec": 3.61,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid",
+      "illustrative": false
+     },
+     {
+      "srcId": "SRC-140",
+      "file": "public/assets/sources/noto_emoji_2026/emoji_u26a0.png",
+      "size": [
+       512,
+       512
+      ],
+      "at": [
+       1320,
+       540
+      ],
+      "w": 300,
+      "rot": -2,
+      "atSec": 4.91,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid",
+      "illustrative": false
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A3-04",
+     6.71,
+     9.94
+    ],
+    [
+     "E02-A3-05",
+     9.94,
+     13.21
+    ],
+    [
+     "E02-A3-06",
+     13.21,
+     15.38
+    ],
+    [
+     "E02-A3-07",
+     15.38,
+     17.64
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      460
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.08,
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "OBJ",
+   "shotTypeWhy": "three real emoji set down on a phone screen, one at a time (Phil Edwards, Street View, 0:04; Howtown objects)",
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 360 150 H 1560 Q 1620 150 1620 210 V 870 Q 1620 930 1560 930 H 360 Q 300 930 300 870 V 210 Q 300 150 360 150 Z",
+      "atSec": 0.1,
+      "sec": 1.0,
+      "stroke": "#CFE6D6",
+      "width": 5
+     },
+     {
+      "d": "M 1514 190 H 1576 Q 1590 190 1590 204 V 266 Q 1590 280 1576 280 H 1514 Q 1500 280 1500 266 V 204 Q 1500 190 1514 190 Z",
+      "atSec": 7.39,
+      "sec": 0.6,
+      "fill": "#F2D21B"
+     }
+    ],
+    "labels": [
+     {
+      "text": "YELLOW",
+      "atSec": 0.75,
+      "x": 960,
+      "y": 840,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 2.87
+     },
+     {
+      "text": "KEEP THAT YELLOW",
+      "atSec": 7.89,
+      "x": 960,
+      "y": 860,
+      "size": 84,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "D_werner",
+   "beats": [
+    "E02-A3-08",
+    "E02-A3-09"
+   ],
+   "start": 17.64,
+   "end": 23.78,
+   "component": "PageStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-131",
+    "LOK-036",
+    "LOK-027",
+    "TXT-010",
+    "TRN-030",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-131",
+    "file": "public/assets/sources/werner1821_yellows_getty_ia.jpg",
+    "imgSize": [
+     2725,
+     4426
+    ],
+    "mode": "spotlight",
+    "cols": [
+     180,
+     1800
+    ],
+    "width": 1920,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 1150
+     }
+    ],
+    "spot": {
+     "box": [
+      300,
+      880,
+      1420,
+      1330
+     ],
+     "atSec": 3.88,
+     "dim": 0.45
+    },
+    "fade": "none",
+    "markColor": "rgba(255,196,0,0.4)",
+    "highlights": [
+     {
+      "box": [
+       335,
+       905,
+       215,
+       130
+      ],
+      "atSec": 4.18
+     },
+     {
+      "box": [
+       335,
+       1175,
+       215,
+       130
+      ],
+      "atSec": 4.63
+     },
+     {
+      "box": [
+       335,
+       1995,
+       215,
+       130
+      ],
+      "atSec": 5.08
+     }
+    ],
+    "source": ""
+   },
+   "beatTimes": [
+    [
+     "E02-A3-08",
+     17.64,
+     20.88
+    ],
+    [
+     "E02-A3-09",
+     20.88,
+     23.78
+    ]
+   ],
+   "transitionIn": "dissolve",
+   "shotType": "DOC",
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "shotTypeWhy": "Werner's own plate of yellows fills the frame on a paper desk, three names lit (Phil Edwards plate; Howtown lit phrase)",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1150,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "1821",
+      "atSec": 2.54,
+      "x": 120,
+      "y": 96,
+      "size": 30,
+      "plain": false,
+      "look": "period",
+      "device": "date"
+     },
+     {
+      "text": "WERNER · NOMENCLATURE OF COLOURS",
+      "atSec": 0.4,
+      "x": 1800,
+      "y": 1000,
+      "size": 24,
+      "plain": true,
+      "ink": "#1E1712",
+      "align": "right"
+     }
+    ]
+   },
+   "transition": {
+    "durSec": 1.2
+   }
+  },
+  {
+   "id": "E_spot",
+   "beats": [
+    "E02-A3-10"
+   ],
+   "start": 23.78,
+   "end": 27.26,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-131",
+    "SRC-132",
+    "SRC-133",
+    "SRC-134",
+    "VIS-060",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A3-10",
+     23.78,
+     27.26
+    ]
+   ],
+   "transitionIn": "cut",
+   "shotType": "DOC",
+   "shotTypeWhy": "the four plates held as one collage, each page whole (Johnny Harris collage)",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.08,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "overlay": {
+    "stickers": [
+     {
+      "srcId": "SRC-131",
+      "file": "public/assets/sources/werner1821_yellows_getty_ia.jpg",
+      "size": [
+       2725,
+       4426
+      ],
+      "at": [
+       700,
+       300
+      ],
+      "w": 440,
+      "atSec": 0.1,
+      "tilt": 0,
+      "edge": 4,
+      "crop": [
+       215,
+       640,
+       1320,
+       1560
+      ]
+     },
+     {
+      "srcId": "SRC-132",
+      "file": "public/assets/sources/werner1821_blues_getty_ia.jpg",
+      "size": [
+       2725,
+       4426
+      ],
+      "at": [
+       1220,
+       300
+      ],
+      "w": 440,
+      "atSec": 0.75,
+      "tilt": 0,
+      "edge": 4,
+      "crop": [
+       215,
+       640,
+       1320,
+       1560
+      ]
+     },
+     {
+      "srcId": "SRC-133",
+      "file": "public/assets/sources/werner1821_greens_getty_ia.jpg",
+      "size": [
+       2725,
+       4426
+      ],
+      "at": [
+       700,
+       820
+      ],
+      "w": 440,
+      "atSec": 1.4,
+      "tilt": 0,
+      "edge": 4,
+      "crop": [
+       215,
+       640,
+       1320,
+       1560
+      ]
+     },
+     {
+      "srcId": "SRC-134",
+      "file": "public/assets/sources/werner1821_reds_getty_ia.jpg",
+      "size": [
+       2725,
+       4426
+      ],
+      "at": [
+       1220,
+       820
+      ],
+      "w": 440,
+      "atSec": 2.05,
+      "tilt": 0,
+      "edge": 4,
+      "crop": [
+       215,
+       640,
+       1320,
+       1560
+      ]
+     }
+    ],
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       600,
+       150
+      ],
+      "atSec": 0.64,
+      "pen": true,
+      "r": 46,
+      "ry": 36,
+      "pop": 4,
+      "offSec": 3.13
+     }
+    ],
+    "labels": [
+     {
+      "text": "ONE TINY SPOT",
+      "atSec": 0.74,
+      "x": 1480,
+      "y": 560,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "untilSec": 3.08
+     }
+    ]
+   }
+  },
+  {
+   "id": "F_detectors",
+   "beats": [
+    "E02-A3-11",
+    "E02-A3-12",
+    "E02-A3-13",
+    "E02-A3-14"
+   ],
+   "start": 27.26,
+   "end": 37.46,
+   "component": "ScaleField",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-024",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "phases": [
+     {
+      "atSec": -1,
+      "total": 12,
+      "cols": 12,
+      "lit": 3,
+      "litAtSec": 3.7,
+      "seed": 3
+     },
+     {
+      "atSec": 7.199999999999999,
+      "total": 600,
+      "cols": 40,
+      "lit": 600,
+      "litAtSec": 7.6,
+      "seed": 5
+     }
+    ],
+    "lines": [],
+    "source": "ONE DETECTOR FOR EVERY COLOUR",
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A3-11",
+     27.26,
+     30.45
+    ],
+    [
+     "E02-A3-12",
+     30.45,
+     32.46
+    ],
+    [
+     "E02-A3-13",
+     32.46,
+     35.2
+    ],
+    [
+     "E02-A3-14",
+     35.2,
+     37.46
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.08,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "MEC",
+   "shotTypeWhy": "a diagram held and built in steps: a few detectors, then the crowd (PolyMatter diagram)",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "YELLOW",
+      "atSec": 3.7,
+      "x": 380,
+      "y": 820,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F2D21B",
+      "align": "left",
+      "halo": true
+     },
+     {
+      "text": "ORANGE",
+      "atSec": 4.56,
+      "x": 760,
+      "y": 820,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F08A24",
+      "align": "left",
+      "halo": true
+     },
+     {
+      "text": "TEAL",
+      "atSec": 6.26,
+      "x": 1140,
+      "y": 820,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#2FB6A8",
+      "align": "left",
+      "halo": true
+     },
+     {
+      "text": "A LOT",
+      "atSec": 7.7,
+      "x": 1500,
+      "y": 820,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "G1_room",
+   "beats": [
+    "E02-A3-15",
+    "E02-A3-16"
+   ],
+   "start": 37.46,
+   "end": 41.78,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-108",
+    "LOK-036",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": []
+   },
+   "beatTimes": [
+    [
+     "E02-A3-15",
+     37.46,
+     39.7
+    ],
+    [
+     "E02-A3-16",
+     39.7,
+     41.78
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "shotType": "FTA",
+   "shotTypeWhy": "an archival print of the room where Young lectured, full frame (Phil Edwards, 90s, 15:57; Howtown ground)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real picture, full frame",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-108",
+    "file": "public/assets/sources/royalinstitution_rowlandson_pugin1809_met744854.jpg",
+    "size": [
+     3211,
+     2737
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "callback": {
+    "of": "act 2 Y1_three",
+    "why": "the story returns to the very room where Young said three; act 2 only set his idea over its ceiling, here the room is the ground under his name"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "THOMAS YOUNG",
+      "atSec": 0.32,
+      "x": 120,
+      "y": 880,
+      "size": 46,
+      "plain": false,
+      "look": "period",
+      "device": "name"
+     },
+     {
+      "text": "THE ROYAL INSTITUTION · LONDON · 1809",
+      "atSec": 0.5,
+      "x": 1800,
+      "y": 1000,
+      "size": 24,
+      "plain": true,
+      "ink": "#F4EBDC",
+      "align": "right"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G2_three",
+   "beats": [
+    "E02-A3-17"
+   ],
+   "start": 41.78,
+   "end": 43.98,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "VIS-060",
+    "LOK-036",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "E02-A3-17",
+     41.78,
+     43.98
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.08,
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "CRD",
+   "shotTypeWhy": "a card of words with three marks, the act's idea at a glance (Vox kinetic line)",
+   "clean": true,
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 550 360 A 90 90 0 1 0 730 360 A 90 90 0 1 0 550 360 Z",
+      "atSec": 0.2,
+      "sec": 0.5,
+      "fill": "#E5432B",
+      "glow": true
+     },
+     {
+      "d": "M 870 360 A 90 90 0 1 0 1050 360 A 90 90 0 1 0 870 360 Z",
+      "atSec": 0.45,
+      "sec": 0.5,
+      "fill": "#3E9A45",
+      "glow": true
+     },
+     {
+      "d": "M 1190 360 A 90 90 0 1 0 1370 360 A 90 90 0 1 0 1190 360 Z",
+      "atSec": 0.7,
+      "sec": 0.5,
+      "fill": "#7A4FD0",
+      "glow": true
+     }
+    ],
+    "labels": [
+     {
+      "text": "JUST THREE",
+      "atSec": 1.5,
+      "x": 960,
+      "y": 700,
+      "size": 130,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "H_mind",
+   "beats": [
+    "E02-A3-18",
+    "E02-A3-19",
+    "E02-A3-20"
+   ],
+   "start": 43.98,
+   "end": 51.44,
+   "component": "PageStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-136",
+    "LOK-036",
+    "LOK-027",
+    "SRC-135",
+    "VIS-060",
+    "TXT-010",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-136",
+    "file": "public/assets/sources/young1807_v1_plate29_ia.jpg",
+    "imgSize": [
+     2340,
+     3086
+    ],
+    "mode": "pan",
+    "cols": [
+     0,
+     2340
+    ],
+    "width": 1920,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 1150
+     }
+    ],
+    "fade": "none",
+    "markColor": "rgba(255,210,0,0.62)",
+    "highlights": [],
+    "source": ""
+   },
+   "beatTimes": [
+    [
+     "E02-A3-18",
+     43.98,
+     46.54
+    ],
+    [
+     "E02-A3-19",
+     46.54,
+     48.77
+    ],
+    [
+     "E02-A3-20",
+     48.77,
+     51.44
+    ]
+   ],
+   "transitionIn": "cut",
+   "shotType": "DOC",
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "shotTypeWhy": "Young's own Plate XXIX fills the frame on a paper desk; his p. 440 and Fig. 427 lift as cards (Phil Edwards plate data; Howtown lit phrase)",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1150,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "stickers": [
+     {
+      "srcId": "SRC-135",
+      "file": "public/assets/sources/young1807_v1_p440_ia.jpg",
+      "size": [
+       2248,
+       3080
+      ],
+      "at": [
+       960,
+       540
+      ],
+      "w": 800,
+      "atSec": 2.74,
+      "tilt": 0.8,
+      "crop": [
+       260,
+       1560,
+       1760,
+       640
+      ],
+      "untilSec": 4.96,
+      "highlights": [
+       {
+        "box": [
+         800,
+         120,
+         600,
+         66
+        ],
+        "atSec": 3.84
+       }
+      ]
+     },
+     {
+      "srcId": "SRC-136",
+      "file": "public/assets/sources/young1807_v1_plate29_ia.jpg",
+      "size": [
+       2340,
+       3086
+      ],
+      "at": [
+       960,
+       540
+      ],
+      "w": 900,
+      "atSec": 5.16,
+      "tilt": -0.5,
+      "crop": [
+       150,
+       1300,
+       2040,
+       1500
+      ],
+      "edge": 4
+     }
+    ],
+    "shapes": [
+     {
+      "d": "M 130 880 H 220 Q 230 880 230 890 V 940 Q 230 950 220 950 H 130 Q 120 950 120 940 V 890 Q 120 880 130 880 Z",
+      "atSec": 1.04,
+      "sec": 0.5,
+      "fill": "#E5432B",
+      "untilSec": 2.64
+     },
+     {
+      "d": "M 260 880 H 350 Q 360 880 360 890 V 940 Q 360 950 350 950 H 260 Q 250 950 250 940 V 890 Q 250 880 260 880 Z",
+      "atSec": 1.29,
+      "sec": 0.5,
+      "fill": "#E8C21B",
+      "untilSec": 2.64
+     },
+     {
+      "d": "M 390 880 H 480 Q 490 880 490 890 V 940 Q 490 950 480 950 H 390 Q 380 950 380 940 V 890 Q 380 880 390 880 Z",
+      "atSec": 1.54,
+      "sec": 0.5,
+      "fill": "#2B5FD0",
+      "untilSec": 2.64
+     },
+     {
+      "d": "M 130 880 H 220 Q 230 880 230 890 V 940 Q 230 950 220 950 H 130 Q 120 950 120 940 V 890 Q 120 880 130 880 Z",
+      "atSec": 5.16,
+      "sec": 0.5,
+      "fill": "#E5432B"
+     },
+     {
+      "d": "M 260 880 H 350 Q 360 880 360 890 V 940 Q 360 950 350 950 H 260 Q 250 950 250 940 V 890 Q 250 880 260 880 Z",
+      "atSec": 5.36,
+      "sec": 0.5,
+      "fill": "#3E9A45"
+     },
+     {
+      "d": "M 390 880 H 480 Q 490 880 490 890 V 940 Q 490 950 480 950 H 390 Q 380 950 380 940 V 890 Q 380 880 390 880 Z",
+      "atSec": 5.56,
+      "sec": 0.5,
+      "fill": "#7A4FD0"
+     }
+    ],
+    "labels": [
+     {
+      "text": "1802",
+      "atSec": 1.04,
+      "x": 120,
+      "y": 96,
+      "size": 30,
+      "plain": false,
+      "look": "period",
+      "device": "date",
+      "untilSec": 2.19
+     },
+     {
+      "text": "1807",
+      "atSec": 2.74,
+      "x": 120,
+      "y": 96,
+      "size": 30,
+      "plain": false,
+      "look": "period",
+      "device": "date"
+     }
+    ]
+   }
+  },
+  {
+   "id": "I_check",
+   "beats": [
+    "E02-A3-21",
+    "E02-A3-22"
+   ],
+   "start": 51.44,
+   "end": 57.48,
+   "component": "SwatchRows",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-017",
+    "VIS-020",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "columns": [
+     "RED",
+     "GREEN",
+     "VIOLET"
+    ],
+    "startSec": -1,
+    "rows": [
+     {
+      "atSec": -1,
+      "cells": [
+       {
+        "color": "#E5432B",
+        "atSec": -1,
+        "fillSec": -1
+       },
+       {
+        "color": "#3E9A45",
+        "atSec": -1,
+        "fillSec": -1
+       },
+       {
+        "color": "#7A4FD0",
+        "atSec": -1,
+        "fillSec": -1
+       }
+      ]
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A3-21",
+     51.44,
+     54.66
+    ],
+    [
+     "E02-A3-22",
+     54.66,
+     57.48
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      420
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.08,
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "TXT",
+   "shotTypeWhy": "Young's three swatches held while the line asks for proof (Vox kinetic line)",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "THREE FOR EVERYTHING",
+      "atSec": 1.04,
+      "x": 960,
+      "y": 220,
+      "size": 96,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 4.81
+     },
+     {
+      "text": "CHECK IT",
+      "atSec": 5.36,
+      "x": 960,
+      "y": 220,
+      "size": 120,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "J_yellow",
+   "beats": [
+    "E02-A3-23"
+   ],
+   "start": 57.48,
+   "end": 60.78,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-024",
+    "SFX-020"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "E02-A3-23",
+     57.48,
+     60.78
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.08,
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "CRD",
+   "shotTypeWhy": "one yellow swatch growing to fill the frame, the move into the macro (PolyMatter)",
+   "clean": true,
+   "callback": {
+    "of": "B_yellow",
+    "why": "the yellow the viewer was told to keep in mind returns: only that swatch is the payoff"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 1514 190 H 1576 Q 1590 190 1590 204 V 266 Q 1590 280 1576 280 H 1514 Q 1500 280 1500 266 V 204 Q 1500 190 1514 190 Z",
+      "atSec": 0.0,
+      "sec": 0.3,
+      "fill": "#F2D21B"
+     },
+     {
+      "d": "M 0 0 H 1920 Q 1920 0 1920 0 V 1080 Q 1920 1080 1920 1080 H 0 Q 0 1080 0 1080 V 0 Q 0 0 0 0 Z",
+      "atSec": 0.3,
+      "sec": 2.0,
+      "fill": "#F2D21B"
+     }
+    ],
+    "labels": [
+     {
+      "text": "YOUR YELLOW",
+      "atSec": 0.56,
+      "x": 960,
+      "y": 700,
+      "size": 120,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "K_pixels",
+   "beats": [
+    "E02-A3-24",
+    "E02-A3-25",
+    "E02-A3-26",
+    "E02-A3-27",
+    "E02-A3-28",
+    "E02-A3-29"
+   ],
+   "start": 60.78,
+   "end": 75.79,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-017",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010",
+    "TRN-022"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A3-24",
+     60.78,
+     63.36
+    ],
+    [
+     "E02-A3-25",
+     63.36,
+     66.67
+    ],
+    [
+     "E02-A3-26",
+     66.67,
+     68.9
+    ],
+    [
+     "E02-A3-27",
+     68.9,
+     71.24
+    ],
+    [
+     "E02-A3-28",
+     71.24,
+     73.68
+    ],
+    [
+     "E02-A3-29",
+     73.68,
+     75.79
+    ]
+   ],
+   "transitionIn": "dive",
+   "clean": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "the real red, green and blue dots of a screen under a magnifier, full frame (Vox macro; PolyMatter, New Car, 0:46)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own footage, full frame",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-017",
+    "file": "public/assets/sources/rgb_pixels_mixkit258.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "clipStartSec": 0.0,
+    "push": 0.03,
+    "playbackRate": 0.6,
+    "shade": {
+     "side": "bottom",
+     "amount": 0.4,
+     "reach": 0.4
+    }
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       560,
+       540
+      ],
+      "atSec": 10.76,
+      "pen": true,
+      "r": 70,
+      "ry": 70,
+      "color": "#E5432B",
+      "pop": 4,
+      "offSec": 14.66
+     },
+     {
+      "kind": "ring",
+      "at": [
+       960,
+       540
+      ],
+      "atSec": 11.42,
+      "pen": true,
+      "r": 70,
+      "ry": 70,
+      "color": "#3E9A45",
+      "pop": 4,
+      "offSec": 14.66
+     },
+     {
+      "kind": "ring",
+      "at": [
+       1360,
+       540
+      ],
+      "atSec": 12.12,
+      "pen": true,
+      "r": 70,
+      "ry": 70,
+      "color": "#2B5FD0",
+      "pop": 4,
+      "offSec": 14.66
+     },
+     {
+      "kind": "path",
+      "at": [
+       0,
+       0
+      ],
+      "atSec": 14.97,
+      "d": "M 640 750 L 1280 700",
+      "width": 10,
+      "color": "#E3241B",
+      "pen": true,
+      "offSec": 14.66
+     }
+    ],
+    "labels": [
+     {
+      "text": "RED",
+      "atSec": 10.76,
+      "x": 560,
+      "y": 760,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "untilSec": 11.27
+     },
+     {
+      "text": "GREEN",
+      "atSec": 11.42,
+      "x": 960,
+      "y": 760,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "untilSec": 11.97
+     },
+     {
+      "text": "BLUE",
+      "atSec": 12.12,
+      "x": 1360,
+      "y": 760,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "untilSec": 13.48
+     },
+     {
+      "text": "YELLOW",
+      "atSec": 14.52,
+      "x": 960,
+      "y": 760,
+      "size": 100,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F2D21B",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   },
+   "turn": true,
+   "transition": {
+    "focus": [
+     960,
+     540
+    ],
+    "r0": 40
+   }
+  },
+  {
+   "id": "L_yellow",
+   "beats": [
+    "E02-A3-30",
+    "E02-A3-31"
+   ],
+   "start": 75.79,
+   "end": 80.5,
+   "component": "PageStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-135",
+    "LOK-036",
+    "LOK-027",
+    "TXT-010",
+    "SFX-005",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-135",
+    "file": "public/assets/sources/young1807_v1_p440_ia.jpg",
+    "imgSize": [
+     2248,
+     3080
+    ],
+    "mode": "spotlight",
+    "cols": [
+     330,
+     1960
+    ],
+    "width": 1920,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 1745
+     }
+    ],
+    "spot": {
+     "box": [
+      700,
+      1740,
+      700,
+      70
+     ],
+     "atSec": 1.95,
+     "dim": 0.5
+    },
+    "fade": "none",
+    "markColor": "rgba(255,196,0,0.4)",
+    "highlights": [
+     {
+      "box": [
+       707,
+       1748,
+       644,
+       55
+      ],
+      "atSec": 2.25
+     }
+    ],
+    "source": ""
+   },
+   "beatTimes": [
+    [
+     "E02-A3-30",
+     75.79,
+     78.22
+    ],
+    [
+     "E02-A3-31",
+     78.22,
+     80.5
+    ]
+   ],
+   "transitionIn": "cut",
+   "shotType": "DOC",
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "callback": {
+    "of": "H_mind",
+    "why": "the page that names red, green and violet also says in one line that yellow is red plus green: the very same page, read on"
+   },
+   "shotTypeWhy": "the same p. 440, a different crop, the sentence read on (Howtown lit phrase)",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1150,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "1807",
+      "atSec": 2.25,
+      "x": 120,
+      "y": 96,
+      "size": 30,
+      "plain": false,
+      "look": "period",
+      "device": "date"
+     }
+    ]
+   }
+  },
+  {
+   "id": "M_identical",
+   "beats": [
+    "E02-A3-32",
+    "E02-A3-33",
+    "E02-A3-34",
+    "E02-A3-35"
+   ],
+   "start": 80.5,
+   "end": 91.67,
+   "component": "SpectrumStrip",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-014",
+    "VIS-008",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "fromNm": 540,
+    "toNm": 640,
+    "startSec": -1,
+    "title": "",
+    "markers": []
+   },
+   "beatTimes": [
+    [
+     "E02-A3-32",
+     80.5,
+     82.51
+    ],
+    [
+     "E02-A3-33",
+     82.51,
+     85.84
+    ],
+    [
+     "E02-A3-34",
+     85.84,
+     88.53
+    ],
+    [
+     "E02-A3-35",
+     88.53,
+     91.67
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      460
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.08,
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "DAT",
+   "shotTypeWhy": "two squares side by side on a held layout, the pair that match (Vox side by side)",
+   "clean": true,
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 324 260 H 796 Q 820 260 820 284 V 756 Q 820 780 796 780 H 324 Q 300 780 300 756 V 284 Q 300 260 324 260 Z",
+      "atSec": 0.44,
+      "sec": 0.6,
+      "fill": "#E5432B"
+     },
+     {
+      "d": "M 560 260 H 820 Q 820 260 820 260 V 780 Q 820 780 820 780 H 560 Q 560 780 560 780 V 260 Q 560 260 560 260 Z",
+      "atSec": 0.74,
+      "sec": 0.6,
+      "fill": "#3E9A45"
+     },
+     {
+      "d": "M 1124 260 H 1596 Q 1620 260 1620 284 V 756 Q 1620 780 1596 780 H 1124 Q 1100 780 1100 756 V 284 Q 1100 260 1124 260 Z",
+      "atSec": 6.4,
+      "sec": 0.6,
+      "fill": "#F6D81D"
+     }
+    ],
+    "labels": [
+     {
+      "text": "RED + GREEN LIGHT",
+      "atSec": 0.64,
+      "x": 560,
+      "y": 850,
+      "size": 52,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 5.48
+     },
+     {
+      "text": "PURE YELLOW LIGHT",
+      "atSec": 6.6,
+      "x": 1360,
+      "y": 850,
+      "size": 52,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 5.48
+     },
+     {
+      "text": "IDENTICAL",
+      "atSec": 5.68,
+      "x": 960,
+      "y": 940,
+      "size": 100,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "N_maxwell",
+   "beats": [
+    "E02-A3-36",
+    "E02-A3-37",
+    "E02-A3-38"
+   ],
+   "start": 91.67,
+   "end": 98.84,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-137",
+    "LOK-036",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": []
+   },
+   "beatTimes": [
+    [
+     "E02-A3-36",
+     91.67,
+     94.58
+    ],
+    [
+     "E02-A3-37",
+     94.58,
+     96.68
+    ],
+    [
+     "E02-A3-38",
+     96.68,
+     98.84
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "shotType": "FTA",
+   "shotTypeWhy": "Maxwell's own Plate I full frame, the prisms and the box (Phil Edwards, 90s, 15:57; Howtown)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real picture, full frame",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-137",
+    "file": "public/assets/sources/maxwell1860_philtrans_plate1_ia.jpg",
+    "size": [
+     2205,
+     3200
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "push": 0.03
+   },
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "JAMES CLERK MAXWELL",
+      "atSec": 0.23,
+      "x": 120,
+      "y": 880,
+      "size": 46,
+      "plain": false,
+      "look": "period",
+      "device": "name"
+     },
+     {
+      "text": "1860",
+      "atSec": 0.53,
+      "x": 120,
+      "y": 96,
+      "size": 30,
+      "plain": false,
+      "look": "period",
+      "device": "date"
+     }
+    ]
+   }
+  },
+  {
+   "id": "O_label",
+   "beats": [
+    "E02-A3-39",
+    "E02-A3-40"
+   ],
+   "start": 98.84,
+   "end": 103.85,
+   "component": "EyeDiagram",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-019",
+    "VIS-020",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010"
+   ],
+   "props": {
+    "mode": "section",
+    "startSec": -1,
+    "labels": []
+   },
+   "beatTimes": [
+    [
+     "E02-A3-39",
+     98.84,
+     101.21
+    ],
+    [
+     "E02-A3-40",
+     101.21,
+     103.85
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.08,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "MEC",
+   "shotTypeWhy": "the eye drawn from the side, the line over it (Vox)",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "CHEAPER · CLEVERER",
+      "atSec": 3.26,
+      "x": 960,
+      "y": 900,
+      "size": 84,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "P_cones",
+   "beats": [
+    "E02-A3-41",
+    "E02-A3-42",
+    "E02-A3-43"
+   ],
+   "start": 103.85,
+   "end": 110.52,
+   "component": "SwatchRows",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-017",
+    "SRC-139",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010",
+    "TRN-030",
+    "SFX-026"
+   ],
+   "props": {
+    "columns": [],
+    "rows": [],
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A3-41",
+     103.85,
+     106.04
+    ],
+    [
+     "E02-A3-42",
+     106.04,
+     108.46
+    ],
+    [
+     "E02-A3-43",
+     108.46,
+     110.52
+    ]
+   ],
+   "transitionIn": "dissolve",
+   "clean": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "the real figure of a normal eye's cone mosaic, full frame (Howtown figure; PolyMatter, New Car, 0:46)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real picture, full frame",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-139",
+    "file": "public/assets/sources/sabesan2015_plosone_fig2_conemosaics.jpg",
+    "size": [
+     2250,
+     1537
+    ],
+    "zoom": 1.55,
+    "focus": [
+     0.28,
+     0.72
+    ],
+    "push": 0.03
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "SABESAN ET AL. · PLOS ONE · 2015",
+      "atSec": 0.4,
+      "x": 120,
+      "y": 880,
+      "size": 46,
+      "plain": false,
+      "look": "modern",
+      "device": "name"
+     },
+     {
+      "text": "CONES",
+      "atSec": 5.83,
+      "x": 1500,
+      "y": 900,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   },
+   "transition": {
+    "durSec": 1.2
+   }
+  },
+  {
+   "id": "Q1_names",
+   "beats": [
+    "E02-A3-44"
+   ],
+   "start": 110.52,
+   "end": 113.31,
+   "component": "ConeTrio",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-012",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010"
+   ],
+   "props": {
+    "preset": "normal",
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A3-44",
+     110.52,
+     113.31
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.08,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "DAT",
+   "shotTypeWhy": "three round lights, the three kinds of cone (PolyMatter diagram)",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "NAMED BY THE LIGHT",
+      "atSec": 0.58,
+      "x": 960,
+      "y": 180,
+      "size": 80,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q2_waves",
+   "beats": [
+    "E02-A3-45",
+    "E02-A3-46",
+    "E02-A3-47"
+   ],
+   "start": 113.31,
+   "end": 120.92,
+   "component": "SpectrumStrip",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-014",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010"
+   ],
+   "props": {
+    "fromNm": 390,
+    "toNm": 700,
+    "startSec": -1,
+    "title": "",
+    "markers": []
+   },
+   "beatTimes": [
+    [
+     "E02-A3-45",
+     113.31,
+     115.93
+    ],
+    [
+     "E02-A3-46",
+     115.93,
+     117.97
+    ],
+    [
+     "E02-A3-47",
+     117.97,
+     120.92
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.08,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "DAT",
+   "shotTypeWhy": "the rainbow as a strip, long waves to short (PolyMatter diagram)",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "LONG",
+      "atSec": 1.51,
+      "x": 300,
+      "y": 720,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "untilSec": 1.89
+     },
+     {
+      "text": "SHORT",
+      "atSec": 2.09,
+      "x": 1500,
+      "y": 720,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "right",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q3_curves",
+   "beats": [
+    "E02-A3-48",
+    "E02-A3-49",
+    "E02-A3-50",
+    "E02-A3-51"
+   ],
+   "start": 120.92,
+   "end": 132.33,
+   "component": "ConeCurveChart",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-013",
+    "SRC-028",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010"
+   ],
+   "props": {
+    "title": "",
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A3-48",
+     120.92,
+     124.26
+    ],
+    [
+     "E02-A3-49",
+     124.26,
+     126.67
+    ],
+    [
+     "E02-A3-50",
+     126.67,
+     129.24
+    ],
+    [
+     "E02-A3-51",
+     129.24,
+     132.33
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.08,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "DAT",
+   "shotTypeWhy": "the three cone curves drawn in turn, each a broad overlapping band (PolyMatter chart)",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "L · M · S",
+      "atSec": 0.24,
+      "x": 960,
+      "y": 1000,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 7.09
+     },
+     {
+      "text": "NICKNAMES",
+      "atSec": 7.64,
+      "x": 960,
+      "y": 1000,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S_numbers",
+   "beats": [
+    "E02-A3-52",
+    "E02-A3-53",
+    "E02-A3-54",
+    "E02-A3-55",
+    "E02-A3-56",
+    "E02-A3-57",
+    "E02-A3-58"
+   ],
+   "start": 132.33,
+   "end": 148.68,
+   "component": "MechanismStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-074",
+    "SRC-028",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-005"
+   ],
+   "props": {
+    "runs": [
+     {
+      "atSec": 2.95,
+      "inputs": [
+       {
+        "color": "#E8B020",
+        "wavelength": 78
+       }
+      ],
+      "fire": [
+       0.97,
+       0.65,
+       0.0
+      ],
+      "result": "#F2D21B",
+      "resultLabel": ""
+     }
+    ],
+    "runSec": 6.0,
+    "title": "ONE SPOT OF RETINA",
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A3-52",
+     132.33,
+     135.08
+    ],
+    [
+     "E02-A3-53",
+     135.08,
+     137.36
+    ],
+    [
+     "E02-A3-54",
+     137.36,
+     139.52
+    ],
+    [
+     "E02-A3-55",
+     139.52,
+     142.16
+    ],
+    [
+     "E02-A3-56",
+     142.16,
+     144.49
+    ],
+    [
+     "E02-A3-57",
+     144.49,
+     146.58
+    ],
+    [
+     "E02-A3-58",
+     146.58,
+     148.68
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "ink",
+    "light": {
+     "at": [
+      960,
+      520
+     ],
+     "size": 1300,
+     "strength": 0.35
+    },
+    "grain": 0.08,
+    "falloff": "rgba(0,0,0,0.6)",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "shotType": "MEC",
+   "shotTypeWhy": "one drawn stage held while the light comes in and three numbers appear (PolyMatter held build)",
+   "clean": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "THE WHOLE TRICK",
+      "atSec": 2.15,
+      "x": 960,
+      "y": 90,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 5.87
+     },
+     {
+      "text": "0.97 · 0.65 · 0.00",
+      "atSec": 6.47,
+      "x": 1170,
+      "y": 830,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "STOCKMAN & SHARPE 2000 · 2° CONE FUNDAMENTALS",
+      "atSec": 6.77,
+      "x": 1800,
+      "y": 1030,
+      "size": 24,
+      "plain": true,
+      "ink": "#F4EBDC",
+      "align": "right"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T_discs",
+   "beats": [
+    "E02-A3-59",
+    "E02-A3-60",
+    "E02-A3-61"
+   ],
+   "start": 148.68,
+   "end": 156.78,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-136",
+    "LOK-036",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A3-59",
+     148.68,
+     151.06
+    ],
+    [
+     "E02-A3-60",
+     151.06,
+     153.34
+    ],
+    [
+     "E02-A3-61",
+     153.34,
+     156.78
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "shotType": "FTA",
+   "shotTypeWhy": "Young's own Plate XXIX full frame, pushed to the spinning-disc figures (Phil Edwards, 90s, 15:57)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real picture, full frame",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-136",
+    "file": "public/assets/sources/young1807_v1_plate29_ia.jpg",
+    "size": [
+     2340,
+     3086
+    ],
+    "zoom": 1.6,
+    "focus": [
+     0.5,
+     0.78
+    ],
+    "push": 0.03
+   },
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "callback": {
+    "of": "H_mind",
+    "why": "the same Plate XXIX the viewer saw him read, now pushed to the spinning-disc figures on it: only this plate shows his own disc test"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "YOUNG · 1807 · PLATE XXIX",
+      "atSec": 0.4,
+      "x": 120,
+      "y": 880,
+      "size": 46,
+      "plain": false,
+      "look": "period",
+      "device": "name"
+     }
+    ]
+   }
+  },
+  {
+   "id": "U_footnote",
+   "beats": [
+    "E02-A3-62",
+    "E02-A3-63",
+    "E02-A3-64",
+    "E02-A3-65",
+    "E02-A3-66"
+   ],
+   "start": 156.78,
+   "end": 170.84,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "VIS-008",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "E02-A3-62",
+     156.78,
+     159.11
+    ],
+    [
+     "E02-A3-63",
+     159.11,
+     162.2
+    ],
+    [
+     "E02-A3-64",
+     162.2,
+     164.61
+    ],
+    [
+     "E02-A3-65",
+     164.61,
+     167.66
+    ],
+    [
+     "E02-A3-66",
+     167.66,
+     170.84
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "cream",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
+     "strength": 0.3,
+     "blend": "multiply"
+    },
+    "light": {
+     "at": [
+      960,
+      500
+     ],
+     "size": 1250,
+     "strength": 0.3
+    },
+    "grain": 0.08,
+    "falloff": "rgba(60,38,20,0.7)",
+    "grid": {
+     "step": 24,
+     "opacity": 0.2,
+     "major": 5
+    }
+   },
+   "shotType": "DAT",
+   "shotTypeWhy": "one grey square in a warm and a cool surround (Vox)",
+   "clean": true,
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 320 260 H 780 Q 800 260 800 280 V 740 Q 800 760 780 760 H 320 Q 300 760 300 740 V 280 Q 300 260 320 260 Z",
+      "atSec": 4.68,
+      "sec": 0.6,
+      "fill": "#D8B888"
+     },
+     {
+      "d": "M 1140 260 H 1600 Q 1620 260 1620 280 V 740 Q 1620 760 1600 760 H 1140 Q 1120 760 1120 740 V 280 Q 1120 260 1140 260 Z",
+      "atSec": 4.88,
+      "sec": 0.6,
+      "fill": "#A9C4D8"
+     },
+     {
+      "d": "M 458 410 H 642 Q 650 410 650 418 V 602 Q 650 610 642 610 H 458 Q 450 610 450 602 V 418 Q 450 410 458 410 Z",
+      "atSec": 5.18,
+      "sec": 0.5,
+      "fill": "#8A8A8A"
+     },
+     {
+      "d": "M 1278 410 H 1462 Q 1470 410 1470 418 V 602 Q 1470 610 1462 610 H 1278 Q 1270 610 1270 602 V 418 Q 1270 410 1278 410 Z",
+      "atSec": 5.38,
+      "sec": 0.5,
+      "fill": "#8A8A8A"
+     }
+    ],
+    "labels": [
+     {
+      "text": "ONE HONEST FOOTNOTE",
+      "atSec": 1.6,
+      "x": 960,
+      "y": 900,
+      "size": 76,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "V_phone",
+   "beats": [
+    "E02-A3-67",
+    "E02-A3-68",
+    "E02-A3-69",
+    "E02-A3-70",
+    "E02-A3-71"
+   ],
+   "start": 170.84,
+   "end": 184.15,
+   "component": "ObjectEntrance",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-058",
+    "MOT-015",
+    "SRC-140",
+    "VIS-017",
+    "LOK-037",
+    "LOK-027",
+    "TEX-009",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "startSec": -1,
+    "objects": [
+     {
+      "srcId": "SRC-140",
+      "file": "public/assets/sources/noto_emoji_2026/emoji_u1f34c.png",
+      "size": [
+       512,
+       512
+      ],
+      "at": [
+       700,
+       540
+      ],
+      "w": 360,
+      "rot": -3,
+      "atSec": 0.32,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A3-67",
+     170.84,
+     174.02
+    ],
+    [
+     "E02-A3-68",
+     174.02,
+     176.82
+    ],
+    [
+     "E02-A3-69",
+     176.82,
+     178.91
+    ],
+    [
+     "E02-A3-70",
+     178.91,
+     181.52
+    ],
+    [
+     "E02-A3-71",
+     181.52,
+     184.15
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "tex": {
+     "file": "public/assets/textures/texturelabs/Texturelabs_Grunge_352M.jpg",
+     "strength": 0.3,
+     "blend": "overlay"
+    },
+    "light": {
+     "at": [
+      960,
+      460
+     ],
+     "size": 1100,
+     "strength": 0.3
+    },
+    "grain": 0.08,
+    "grid": {
+     "step": 24,
+     "opacity": 0.24,
+     "major": 4
+    }
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "OBJ",
+   "shotTypeWhy": "the phone layout again, its yellow splitting into red and green (Phil Edwards objects)",
+   "callback": {
+    "of": "B_yellow",
+    "why": "the same banana and yellow the viewer was told to keep in mind: this is its payoff"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 360 150 H 1560 Q 1620 150 1620 210 V 870 Q 1620 930 1560 930 H 360 Q 300 930 300 870 V 210 Q 300 150 360 150 Z",
+      "atSec": 0.1,
+      "sec": 1.0,
+      "stroke": "#CFE6D6",
+      "width": 5
+     },
+     {
+      "d": "M 1164 330 H 1316 Q 1330 330 1330 344 V 676 Q 1330 690 1316 690 H 1164 Q 1150 690 1150 676 V 344 Q 1150 330 1164 330 Z",
+      "atSec": 3.84,
+      "sec": 0.6,
+      "fill": "#E5432B"
+     },
+     {
+      "d": "M 1364 330 H 1516 Q 1530 330 1530 344 V 676 Q 1530 690 1516 690 H 1364 Q 1350 690 1350 676 V 344 Q 1350 330 1364 330 Z",
+      "atSec": 4.14,
+      "sec": 0.6,
+      "fill": "#3E9A45"
+     }
+    ],
+    "labels": [
+     {
+      "text": "LOOK AT YOUR SCREEN",
+      "atSec": 0.32,
+      "x": 960,
+      "y": 830,
+      "size": 80,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 3.54
+     },
+     {
+      "text": "NICELY DONE, PHONE",
+      "atSec": 11.86,
+      "x": 960,
+      "y": 830,
+      "size": 80,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "W_dalton",
+   "beats": [
+    "E02-A3-72",
+    "E02-A3-73",
+    "E02-A3-74",
+    "E02-A3-75",
+    "E02-A3-76",
+    "E02-A3-77"
+   ],
+   "start": 184.15,
+   "end": 199.95,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "VIS-060",
+    "SRC-004",
+    "SRC-100",
+    "VIS-012",
+    "LOK-036",
+    "VIS-016",
+    "TXT-010",
+    "TRN-015",
+    "SFX-024",
+    "SFX-005"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "E02-A3-72",
+     184.15,
+     186.48
+    ],
+    [
+     "E02-A3-73",
+     186.48,
+     189.21
+    ],
+    [
+     "E02-A3-74",
+     189.21,
+     192.02
+    ],
+    [
+     "E02-A3-75",
+     192.02,
+     194.37
+    ],
+    [
+     "E02-A3-76",
+     194.37,
+     197.23
+    ],
+    [
+     "E02-A3-77",
+     197.23,
+     199.95
+    ]
+   ],
+   "transitionIn": "match",
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "shotType": "PER",
+   "shotTypeWhy": "the man himself as a card over his own blurred print (Search Party badge; Phil Edwards portrait)",
+   "clean": true,
+   "groundClass": "FTG",
+   "groundClassWhy": "his print blurred behind the card",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-004",
+    "file": "public/assets/sources/dalton_turner1834.jpg",
+    "size": [
+     996,
+     1230
+    ],
+    "zoom": 2.0,
+    "focus": [
+     0.5,
+     0.3
+    ],
+    "push": 0.02
+   },
+   "callback": {
+    "of": "act 1 F1_dalton",
+    "why": "the question returns to the man himself; only his own print says whose eyes the speck came from"
+   },
+   "overlay": {
+    "stickers": [
+     {
+      "srcId": "SRC-004",
+      "file": "public/assets/sources/dalton_turner1834.jpg",
+      "size": [
+       996,
+       1230
+      ],
+      "at": [
+       560,
+       540
+      ],
+      "w": 600,
+      "atSec": 0.1,
+      "tilt": 1.0,
+      "edge": 6
+     },
+     {
+      "srcId": "SRC-100",
+      "file": "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg",
+      "size": [
+       1600,
+       2214
+      ],
+      "at": [
+       1500,
+       250
+      ],
+      "w": 220,
+      "atSec": 8.81,
+      "badge": true,
+      "crop": [
+       250,
+       150,
+       1100,
+       1100
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "JOHN DALTON · 1834",
+      "atSec": 1.61,
+      "x": 120,
+      "y": 880,
+      "size": 46,
+      "plain": false,
+      "look": "period",
+      "device": "name"
+     },
+     {
+      "text": "NOT YOUNG'S PICK",
+      "atSec": 8.81,
+      "x": 1500,
+      "y": 420,
+      "size": 48,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ],
+    "shapes": [
+     {
+      "d": "M 940 640 A 80 80 0 1 0 1100 640 A 80 80 0 1 0 940 640 Z",
+      "atSec": 2.69,
+      "sec": 0.5,
+      "fill": "#E5432B"
+     },
+     {
+      "d": "M 1180 640 A 80 80 0 1 0 1340 640 A 80 80 0 1 0 1180 640 Z",
+      "atSec": 2.94,
+      "sec": 0.5,
+      "fill": "#3E9A45",
+      "untilSec": 8.57
+     },
+     {
+      "d": "M 1420 640 A 80 80 0 1 0 1580 640 A 80 80 0 1 0 1420 640 Z",
+      "atSec": 3.19,
+      "sec": 0.5,
+      "fill": "#2B5FD0"
+     }
+    ]
+   },
+   "turn": true
+  },
+  {
+   "id": "X_speck",
+   "beats": [
+    "E02-A3-78",
+    "E02-A3-79"
+   ],
+   "start": 199.95,
+   "end": 204.12,
+   "component": "EngravingPlate",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-078",
+    "VIS-079",
+    "LOK-009"
+   ],
+   "props": {
+    "scene": "speck",
+    "caption": false,
+    "labels": false,
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A3-78",
+     199.95,
+     201.98
+    ],
+    [
+     "E02-A3-79",
+     201.98,
+     204.12
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "the speck plate, one slow push (Howtown)",
+   "clean": true,
+   "callback": {
+    "of": "act 1 G_blue",
+    "why": "the speck is the one thing Dalton left behind: it is the answer the question asks about"
+   }
+  }
+ ]
+}
