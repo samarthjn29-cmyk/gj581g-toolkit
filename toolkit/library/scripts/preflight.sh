@@ -21,6 +21,7 @@ echo "== repeats"; node scripts/repeat-check.mjs "$ACT" 2>/dev/null | grep -E "W
 echo "== repeats across the episode (Sam, 4 Dec 2026: repeat an asset only for a purpose only it can serve; stock never repeats)"; erc=$(python3 scripts/episode-repeat-check.py "$ACT"); [ $? = 0 ] || fail=1; echo "$erc" | grep -vE "^  INFO"
 echo "== texts sharing a spot (Sam, 6 Dec 2026: \"the characters clash with each other\"; exits included)"; python3 scripts/text-clash-check.py "$ACT" || fail=1
 echo "== title-safe (WCL-E02 act 3 Gate 2, 6 Dec 2026: captions ran off the bottom edge; every text inside x 96-1824, y 54-1026)"; python3 scripts/title-safe-check.py "$ACT" || fail=1
+echo "== marks off the cards (Sam, Gate 2 6 Dec 2026: \"Red dot is also coming on Dalton's photo\")"; python3 scripts/card-overlap-check.py "$ACT" || fail=1
 echo "== picture specificity (Sam, 6 Dec 2026: generic stock at most 20% of an act, never under a caption; blind-panel study)"; python3 scripts/specificity-check.py "$ACT" || fail=1
 echo "== yardstick (Sam, 6 Dec 2026: no honesty tags, one sentence caption per 30 s, no questions on screen, layered maps)"; python3 scripts/yardstick-check.py "$ACT" || fail=1
 echo "== footage resolution (Sam, 6 Dec 2026: 1080p+ for anything that fills the frame)"; python3 scripts/footage-res-check.py "$ACT" | grep -v "^WARN" || true; python3 scripts/footage-res-check.py "$ACT" >/dev/null || fail=1

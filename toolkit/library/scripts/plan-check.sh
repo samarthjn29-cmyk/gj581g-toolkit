@@ -6,7 +6,7 @@
 # make_act*.py change and fix to PLAN PASS before gate2-qa / look-sheet / preflight (WORKFLOW_GUARDS "Plan before stills").
 set -u; ACT=$1; fail=0
 echo "== gate2-qa, checks without stills"; node scripts/gate2-qa.mjs "$ACT" --plan-only 2>/dev/null | sed -n '/--- critical/,$p'; node scripts/gate2-qa.mjs "$ACT" --plan-only >/dev/null 2>&1 || fail=1
-for c in marks-check.py ground-mix-check.py shot-mix-check.py motion-check.py overlay-check.py episode-repeat-check.py text-clash-check.py title-safe-check.py specificity-check.py yardstick-check.py footage-res-check.py devices-check.py; do
+for c in marks-check.py ground-mix-check.py shot-mix-check.py motion-check.py overlay-check.py episode-repeat-check.py text-clash-check.py title-safe-check.py card-overlap-check.py specificity-check.py yardstick-check.py footage-res-check.py devices-check.py; do
   out=$(python3 scripts/$c "$ACT" 2>&1); rc=$?
   if [ $rc != 0 ]; then fail=1; echo "== $c FAIL"; echo "$out" | grep -E "FAIL|OUTSIDE|CLASH|WARN|^  " | head -12; else echo "== $c ok"; fi
 done

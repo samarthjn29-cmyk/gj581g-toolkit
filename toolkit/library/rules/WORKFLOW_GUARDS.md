@@ -44,6 +44,7 @@
 | Downloads saved as .jpg that were HTML error pages (Wikimedia Commons HTTP 429), committed as a picture | after any download: check the file's magic bytes and size (`file`, `identify`) before it is registered; on 429 stop after two tries and use a stand-in, disclosed to Sam | sources |
 
 | The first blind panel put our 1920 px renders beside the 192x84 study crops, upscaled: "crisp, uncompressed" was itself a tell (Gate 2, 6 Dec 2026) | `scripts/blind-panel-trials.py QA_DIR OUT_DIR` puts every frame through the same crop, size and JPEG path and keeps the key out of the judge's folder; judge briefed as a blind judge, only the trial images | panel |
+| Cone dots placed by hand over Dalton's photo card (Sam, Gate 2 6 Dec 2026: "Red dot is also coming on Dalton's photo") | `card-overlap-check.py` (FAIL when a shape comes within 16 px of a sticker card unless marked `on: card`) in plan-check and preflight; W dots moved to x 1240-1640 | plan-check, preflight |
 
 ## Plan before stills (6 Dec 2026)
 Order for every act build or fix: make_act*.py -> `bash scripts/plan-check.sh ACT.json` until PLAN PASS -> `node scripts/still-beats.mjs ACT.json SHOT,...` for the shots changed -> one full `gate2-qa.mjs` -> look-sheet -> reference-pairs -> six_channel_check.md -> `preflight.sh` PASS -> blind panel -> Sam. A full still run that fails on something plan-check reads is a process failure (LESSONS).

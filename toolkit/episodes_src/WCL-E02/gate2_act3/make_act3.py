@@ -269,12 +269,12 @@ W_ = A.shot(B(72, 73, 74, 75, 76, 77), "W_dalton", "KineticLine", {"lines": [], 
 A.ov(W_)["stickers"] = [{"srcId": "SRC-004", "file": DALTON[1], "size": DALTON[2], "at": [560, 540], "w": 860, "atSec": 0.1, "tilt": 1.0, "edge": 6}]
 A.name_chip(W_, "JOHN DALTON · 1834", None, word("dalton", 184.0) + 0.1, until=word("not", 192.0) - 0.15, look="period")
 shW = A.ov(W_).setdefault("shapes", [])
-for k_, (cx_, col_) in enumerate([(1020, RED), (1260, GREEN), (1500, BLUE)]):
+for k_, (cx_, col_) in enumerate([(1240, RED), (1440, GREEN), (1640, BLUE)]):   # clear of the card (Sam, Gate 2 6 Dec 2026: "Red dot is also coming on Dalton's photo"; card-overlap-check)
     shW.append({"d": circ(cx_, 640, 80), "atSec": round(word("three", 186.5) - W_["start"] + 0.25 * k_, 2), "sec": 0.5, "fill": col_, "untilSec": round(word("never") + 1.0 - W_["start"], 2) if k_ == 1 else None})
 for s_ in shW:
     if s_.get("untilSec") is None:
         s_.pop("untilSec", None)
-say(W_, "NOT YOUNG'S PICK", word("not", 192.0), 1500, 420, size=48, align="center")
+say(W_, "NOT YOUNG'S PICK", word("not", 192.0), 1440, 420, size=48, align="center")
 say(W_, "TWO?", word("two", 197.0), 1200, 860, size=120, align="center") if False else None
 cue("SFX-024", W_["start"] + 0.2, -24.0)
 cue("SFX-005", word("never") + 0.1, -22.0)
