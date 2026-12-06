@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T10:43:58.418Z",
+ "generated": "2026-12-06T12:57:59.394Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -46,7 +46,7 @@
     "src/components/ParallaxCutout.tsx"
    ],
    "status": "Active",
-   "use": "Best use: the first appearance of a named person or a hero subject. Limit: max 8 beats per episode. Not for: repeating a portrait already shown. (exception: WCL-E02 act 1 repeats Dalton's portrait once)",
+   "use": "Best use: the first appearance of a named person or a hero subject. Limit: max 8 beats per episode. Not for: repeating a portrait already shown (exception: WCL-E02 act 1 repeats Dalton's portrait once, shots D and N; Sam, 2 Dec 2026, Gate 1: \"Approve all\").",
    "maxBeats": 8,
    "maxShare": null
   },
@@ -1375,7 +1375,7 @@
     "src/components/FootagePlate.tsx"
    ],
    "status": "Active",
-   "use": "Best use: a real clip or photo that sets a scene or fills the frame as the shot's own ground. Limit: max 100 beats per episode (raised from 30, Sam 3 Dec 2026); max 40% of runtime as foreground footage/montage. Not for: documents or a named person's first appearance.",
+   "use": "Best use: a real clip or photo that sets a scene or fills the frame as the shot's own ground (a place, people today, an instrument, a period photo), with its dateline or label; the six channels' most common ground (47% of their frames, CHANNEL_GRAMMAR 3 Dec 2026). Limit: max 100 beats per episode (raised from 30, Sam 3 Dec 2026 at WCL-E02 act 2 Gate 2: \"Raise to 100 (Recommended)\"; acts 1-2 had used all 30); max 40% of runtime as foreground footage/montage (grounds counted under the grammar's picture-ground band instead). Not for: documents (they sit on their own page or a desk) or a named person's first appearance (ParallaxCutout).",
    "maxBeats": 100,
    "maxShare": 40
   },
@@ -1664,7 +1664,7 @@
     "src/layers/LineBoil.tsx"
    ],
    "status": "Active",
-   "use": "Best use: our own line drawings (map pins and rings, routes, connectors, hatched period drawings). Limit: max 20 beats per episode; amplitude <= 2 px. Not for: text, photos, real scans or data charts.",
+   "use": "Best use: our own line drawings (map pins and rings, routes, connectors, hatched period drawings). Limit: max 20 beats per episode (raised from 16, Sam, 2 Dec 2026, WCL-E02 Gate 1: \"Approve all\"); amplitude <= 2 px. Not for: text, photos, real scans or data charts.",
    "maxBeats": 20,
    "maxShare": null
   },
@@ -1676,7 +1676,7 @@
     "src/layers/EngravingHatch.tsx"
    ],
    "status": "Active",
-   "use": "Best use: drawn period objects and scenes (a diary, a room, instruments). Limit: max 60 beats per episode. Not for: modern scenes, photos, real scans or text.",
+   "use": "Best use: drawn period objects and scenes (a diary, a room, instruments), and the whole engraving world of an engraving act. Limit: max 60 beats per episode (raised from 10, Sam, 2 Dec 2026, WCL-E02 Gate 1: \"Approve all\"). Not for: modern scenes, photos, real scans or text.",
    "maxBeats": 60,
    "maxShare": null
   },
@@ -3389,7 +3389,7 @@
     "public/assets/maps/gb_bluemarble_mercator_k6000_x2.jpg"
    ],
    "status": "Active",
-   "use": "Best use: the globe inside MAP-013, and the satellite ground of TravellingMap maps of Britain (gb_bluemarble_mercator_k6000_x2.jpg). Limit: present-day maps; tagged SATELLITE COMPOSITE · TODAY when held over 3 s.",
+   "use": "Best use: (1) the globe and the close view of the British Isles inside MAP-013 EarthFlyIn; (2) from 6 Dec 2026 (Sam, gap study: \"Names, dates, maps\"), the satellite ground of TravellingMap maps of Britain and Ireland: gb_bluemarble_mercator_k6000_x2.jpg, reprojected to the GB base map's Mercator space (bbox -16..10 E, 47..62 N, k 6000, drawn at 2x), darkened 18%. Limit: maps of the present day or where the land itself is the point; a period map story keeps the period sheet; always tagged SATELLITE COMPOSITE · TODAY on screen when held over 3 s; never presented as a photo of a day or of the period; credit NASA Earth Observatory / Blue Marble Next Generation in the description.",
    "maxBeats": null,
    "maxShare": null
   },
@@ -4126,7 +4126,7 @@
     "no image)"
    ],
    "status": "Active",
-   "use": "Best use: the 1995 answer named as a citation (WCL-E01 act 7 E2 tease; episode 2 where the paper is told). Limit: max 8 beats per episode. Not for: quoting the paper's text or figures (copyright).",
+   "use": "Best use: the 1995 answer named as a citation (WCL-E01 act 7 E2 tease; episode 2 where the paper is told). Limit: max 8 beats per episode (raised from 4, Sam, 2 Dec 2026, WCL-E02 Gate 1: \"Approve all\"). Not for: quoting the paper's text or figures (copyright; the one quoted line is SRC-074).",
    "maxBeats": 8,
    "maxShare": null
   },
@@ -4243,11 +4243,10 @@
    "folder": "1_Visuals",
    "name": "EngravingPlate_SpeckScene",
    "paths": [
-    "src/components/EngravingPlate.tsx",
-    "src/components/engraving/speck.tsx"
+    "src/components/EngravingPlate.tsx (scene speck)"
    ],
    "status": "Active",
-   "use": "Limit: max 25 beats per episode.",
+   "use": "Best use: the opening and turn of WCL-E02 act 1 (the 1995 speck, the copies, the gene slots). Limit: max 25 beats per episode, act 1 only unless a later act calls back to it. Not for: showing which pigment was missing before act 4.",
    "maxBeats": 25,
    "maxShare": null
   },
@@ -4256,11 +4255,10 @@
    "folder": "1_Visuals",
    "name": "EngravingPlate_GeraniumScene",
    "paths": [
-    "src/components/EngravingPlate.tsx",
-    "src/components/engraving/geranium.tsx"
+    "src/components/EngravingPlate.tsx (scene geranium)"
    ],
    "status": "Active",
-   "use": "Limit: max 12 beats per episode.",
+   "use": "Best use: Dalton's geranium by day and by candle in an engraving act (WCL-E02 act 1). Limit: max 12 beats per episode. Not for: the SIMULATED demonstration (that uses the real photo, act 5).",
    "maxBeats": 12,
    "maxShare": null
   },
@@ -4269,13 +4267,10 @@
    "folder": "1_Visuals",
    "name": "EngravingPlate_WashesFlapsStudy",
    "paths": [
-    "src/components/EngravingPlate.tsx",
-    "src/components/engraving/core.tsx",
-    "src/components/engraving/eye.tsx",
-    "src/components/engraving/study.tsx"
+    "src/components/EngravingPlate.tsx (options)"
    ],
    "status": "Active",
-   "use": "Limit: max 55 beats per episode.",
+   "use": "Best use: the engraving world's moving parts (washes, flaps, the study wall, the night shelf). Limit: as VIS-078's plates; max 55 beats per episode. Not for: evidence pages being read (soften to 0.5 or keep out of the reading area).",
    "maxBeats": 55,
    "maxShare": null
   },
@@ -4283,9 +4278,12 @@
    "id": "SRC-074",
    "folder": "11_Sources",
    "name": "Hunt1995_Science_p985_quote",
-   "paths": [],
+   "paths": [
+    "(text only",
+    "no image)"
+   ],
    "status": "Active",
-   "use": "Limit: max 8 beats per episode.",
+   "use": "Best use: the one place the 1995 paper's own words are shown (WCL-E02 act 1 J, act 4 reveal). Limit: max 8 beats per episode; one short line only. Not for: page images or more than one sentence.",
    "maxBeats": 8,
    "maxShare": null
   },
@@ -4310,14 +4308,14 @@
     "public/episodes/wcl-e02/01_fragments_paced160.mp3"
    ],
    "status": "Retired",
-   "use": "Limit: act 1 only.",
+   "use": "Best use: WCL-E02 act 1's voice track. Limit: act 1 only (no beat cap: it is the act's narration).",
    "maxBeats": null,
    "maxShare": null
   },
   "SRC-076": {
    "id": "SRC-076",
    "folder": "11_Sources",
-   "name": "eye_section_kirtland_hooper1803_wellcome",
+   "name": "EyeSection_Kirtland_Hooper1803_Wellcome",
    "paths": [
     "public/assets/sources/eye_section_kirtland_hooper1803_wellcome.jpg",
     "public/assets/sources/eye_diagram_hooper1803_fullsheet_key_wellcome.jpg"
@@ -4330,31 +4328,31 @@
   "SRC-077": {
    "id": "SRC-077",
    "folder": "11_Sources",
-   "name": "dalton_stephenson1842_litphil_wellcome",
+   "name": "Dalton_Stephenson1842_LitPhil_Wellcome",
    "paths": [
     "public/assets/sources/dalton_stephenson1842_litphil_wellcome.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 6 beats per episode.",
+   "use": "Best use: Dalton in 1842-44 shots. Limit: max 6 beats per episode.",
    "maxBeats": 6,
    "maxShare": null
   },
   "SRC-078": {
    "id": "SRC-078",
    "folder": "11_Sources",
-   "name": "manchester_royal_institution_winkles_wellcome",
+   "name": "RoyalInstitution_Manchester_Winkles_Wellcome",
    "paths": [
     "public/assets/sources/manchester_royal_institution_winkles_wellcome.jpg"
    ],
    "status": "Planned",
-   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "use": "Best use: one period Manchester street beat. Limit: max 3 beats per episode. Not for: standing in for the Lit & Phil.",
    "maxBeats": 3,
    "maxShare": null
   },
   "SRC-079": {
    "id": "SRC-079",
    "folder": "11_Sources",
-   "name": "watchglass_lab_nested_navpreet_ccbysa",
+   "name": "WatchGlasses_Lab_Navpreet_Commons",
    "paths": [
     "public/assets/sources/watchglass_lab_nested_navpreet_ccbysa.jpg"
    ],
@@ -4366,31 +4364,31 @@
   "SRC-080": {
    "id": "SRC-080",
    "folder": "11_Sources",
-   "name": "lab_tweezers_petri_nci_unsplash",
+   "name": "LabTweezersPetri_NCI_Unsplash",
    "paths": [
     "public/assets/sources/lab_tweezers_petri_nci_unsplash.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "use": "Best use: the 1995 speck as modern work. Limit: max 4 beats per episode; TODAY tag.",
    "maxBeats": 4,
    "maxShare": null
   },
   "SRC-081": {
    "id": "SRC-081",
    "folder": "11_Sources",
-   "name": "lab_multichannel_pipette_cdc_unsplash",
+   "name": "LabMultichannelPipette_CDC_Unsplash",
    "paths": [
     "public/assets/sources/lab_multichannel_pipette_cdc_unsplash.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "use": "Best use: copying/sampling beats. Limit: max 3 beats per episode; TODAY tag.",
    "maxBeats": 3,
    "maxShare": null
   },
   "SRC-082": {
    "id": "SRC-082",
    "folder": "11_Sources",
-   "name": "lab_pipetting_robot_nci_unsplash",
+   "name": "LabPipettingRobot_NCI_Unsplash",
    "paths": [
     "public/assets/sources/lab_pipetting_robot_nci_unsplash.jpg"
    ],
@@ -4402,60 +4400,60 @@
   "SRC-083": {
    "id": "SRC-083",
    "folder": "11_Sources",
-   "name": "lab_microscope_sampletubes_mixkit4733",
+   "name": "LabMicroscopeSampleTubes_Mixkit4733",
    "paths": [
     "public/assets/sources/lab_microscope_sampletubes_mixkit4733.mp4"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "use": "Best use: modern lab under narration about 1995 work. Limit: max 4 beats per episode; TODAY tag.",
    "maxBeats": 4,
    "maxShare": null
   },
   "SRC-084": {
    "id": "SRC-084",
    "folder": "11_Sources",
-   "name": "lab_tubes_dropper_mixkit17497",
+   "name": "LabTubesDropper_Mixkit17497",
    "paths": [
     "public/assets/sources/lab_tubes_dropper_mixkit17497.mp4"
    ],
    "status": "Retired",
-   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "use": "Best use: copies stacking. Limit: max 4 beats per episode; TODAY tag.",
    "maxBeats": 4,
    "maxShare": null
   },
   "SRC-085": {
    "id": "SRC-085",
    "folder": "11_Sources",
-   "name": "lab_drops_tube_mixkit17456",
+   "name": "LabDropsTube_Mixkit17456",
    "paths": [
     "public/assets/sources/lab_drops_tube_mixkit17456.mp4"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "use": "Best use: a single sample drop. Limit: max 3 beats per episode; TODAY tag.",
    "maxBeats": 3,
    "maxShare": null
   },
   "SRC-086": {
    "id": "SRC-086",
    "folder": "11_Sources",
-   "name": "rice_white_closeup_alchapar_unsplash",
+   "name": "RiceWhiteCloseup_Alchapar_Unsplash",
    "paths": [
     "public/assets/sources/rice_white_closeup_alchapar_unsplash.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 3 beats per episode.",
+   "use": "Best use: the rice-size comparison. Limit: max 3 beats per episode.",
    "maxBeats": 3,
    "maxShare": null
   },
   "SRC-087": {
    "id": "SRC-087",
    "folder": "11_Sources",
-   "name": "screen_subpixels_maltsev_unsplash",
+   "name": "ScreenSubpixels_Maltsev_Unsplash",
    "paths": [
     "public/assets/sources/screen_subpixels_maltsev_unsplash.jpg"
    ],
    "status": "Active",
-   "use": "Best use: see register. Limit: max 4 beats per episode.",
+   "use": "Best use: screen sub-pixel beats. Limit: max 4 beats per episode; TODAY tag.",
    "maxBeats": 4,
    "maxShare": null
   },
@@ -4818,7 +4816,7 @@
     "public/assets/sources/bradshaw1854_manchester_salford_map_commons.jpg"
    ],
    "status": "Active",
-   "use": "Best use: ground under S (the timeline rail) and V (callback, wider crop) in WCL-E02 act 2 (toned mustard, darkened; slow drift). Limit: max 2 beats per act, max 6 per episode; label MANCHESTER · 1854. Not for: identifying a building on it unless fact-checked.",
+   "use": "Best use: ground under S (the timeline rail) and V (callback, wider crop) in WCL-E02 act 2 (toned mustard, darkened; slow drift). Limit: max 2 beats per act, max 6 per episode; label MANCHESTER · 1854. Not for: identifying a building on it (e.g. the Lit & Phil) unless fact-checked.",
    "maxBeats": null,
    "maxShare": null
   },
@@ -4827,10 +4825,10 @@
    "folder": "4_Transitions",
    "name": "Dissolve",
    "paths": [
-    "src/episodes/Episode.tsx (transitionIn \"dissolve\")"
+    "src/episodes/Episode.tsx (transitionIn \"dissolve\", transition.durSec)"
    ],
    "status": "Active",
-   "use": "Best use: a change of world or era. Limit: 1-3 per act; 0.8-2.2 s; never inside a scene. Not for: act turns that need a card.",
+   "use": "Best use: a change of world or era (period to today, one place to another), as PolyMatter and Howtown do. Limit: 1-3 per act; 0.8-2.2 s; never inside a scene (hard cut there). Not for: act turns that need a card, or a sound-led hit.",
    "maxBeats": null,
    "maxShare": null
   },
@@ -5112,6 +5110,138 @@
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 2 voice. Limit: act 2 only.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-131": {
+   "id": "SRC-131",
+   "folder": "11_Sources",
+   "name": "Werner1821_Yellows_Getty_IA",
+   "paths": [
+    "public/assets/sources/werner1821_yellows_getty_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3, the yellow swatches as the page full frame or a card over its blur (a3-03, a3-05..08). Limit: max 3 beats per episode; one Werner plate on screen at a time. Not for: a stand-in for Dalton's own colour words (his list is SRC-002).",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-132": {
+   "id": "SRC-132",
+   "folder": "11_Sources",
+   "name": "Werner1821_Blues_Getty_IA",
+   "paths": [
+    "public/assets/sources/werner1821_blues_getty_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-05..07 as one of up to four Werner plates in one held build. Limit: max 2 beats per episode. Not for: grounds under text.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-133": {
+   "id": "SRC-133",
+   "folder": "11_Sources",
+   "name": "Werner1821_Greens_Getty_IA",
+   "paths": [
+    "public/assets/sources/werner1821_greens_getty_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-05..07, with SRC-131/132/134. Limit: max 2 beats per episode. Not for: grounds under text.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-134": {
+   "id": "SRC-134",
+   "folder": "11_Sources",
+   "name": "Werner1821_Reds_Getty_IA",
+   "paths": [
+    "public/assets/sources/werner1821_reds_getty_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-05..07, with SRC-131..133. Limit: max 2 beats per episode. Not for: grounds under text.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-135": {
+   "id": "SRC-135",
+   "folder": "11_Sources",
+   "name": "Young1807_Lectures_v1_p440_IA",
+   "paths": [
+    "public/assets/sources/young1807_v1_p440_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-10 and a3-16, the page full frame with one phrase marked per beat (also the screen recording of this page). Limit: max 3 beats per episode. Not for: Young's 1802 red-yellow-blue (that is SRC-006).",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-136": {
+   "id": "SRC-136",
+   "folder": "11_Sources",
+   "name": "Young1807_Lectures_v1_PlateXXIX_IA",
+   "paths": [
+    "public/assets/sources/young1807_v1_plate29_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3, the plate full frame then Fig. 427 and Figs. 423-426 as held builds (a3-09..11, a3-28). Limit: max 4 beats per episode. Not for: Maxwell's top (SRC-091/106).",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-137": {
+   "id": "SRC-137",
+   "folder": "11_Sources",
+   "name": "Maxwell1860_PhilTrans_PlateI_IA",
+   "paths": [
+    "public/assets/sources/maxwell1860_philtrans_plate1_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-19 (Fig. 1-3) and a3-23..27 (Figs. 6-7), the page full frame then a lifted figure. Limit: max 4 beats per episode. Not for: modern cone curves (SRC-028).",
+   "maxBeats": 4,
+   "maxShare": null
+  },
+  "SRC-138": {
+   "id": "SRC-138",
+   "folder": "11_Sources",
+   "name": "Maxwell1860_PhilTrans_TitlePage_IA",
+   "paths": [
+    "public/assets/sources/maxwell1860_philtrans_p57_ia.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-19, the title lines marked. Limit: max 1 beat per episode. Not for: a ground under other text.",
+   "maxBeats": 1,
+   "maxShare": null
+  },
+  "SRC-139": {
+   "id": "SRC-139",
+   "folder": "11_Sources",
+   "name": "Sabesan2015_PLOSONE_Fig2_ConeMosaics",
+   "paths": [
+    "public/assets/sources/sabesan2015_plosone_fig2_conemosaics.jpg"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-21..24, the figure on its page, one normal mosaic lifted to a card (max ~2x). Limit: max 3 beats per episode. Not for: Dalton's missing cone; the protanope panel.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-140": {
+   "id": "SRC-140",
+   "folder": "11_Sources",
+   "name": "NotoEmoji_YellowSet_Apache2",
+   "paths": [
+    "public/assets/sources/noto_emoji_2026/"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: WCL-E02 act 3 a3-02 and a3-32 (the viewer's own yellow), on a phone-screen layout. Limit: max 3 beats per episode. Not for: brand logos or app icons.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "NAR-012": {
+   "id": "NAR-012",
+   "folder": "12_Narration",
+   "name": "WCL-E02_Act3_Narration",
+   "paths": [
+    "public/episodes/wcl-e02/03_numbers.mp3"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 voice. Limit: act 3 only.",
    "maxBeats": null,
    "maxShare": null
   }

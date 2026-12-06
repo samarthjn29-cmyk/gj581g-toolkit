@@ -1,0 +1,555 @@
+[
+ [
+  "E02-A3-01",
+  0.0,
+  2.04,
+  "Thomas Young had a problem.",
+  "A"
+ ],
+ [
+  "E02-A3-02",
+  2.04,
+  4.58,
+  "And the strange part is, you can check his answer",
+  "A"
+ ],
+ [
+  "E02-A3-03",
+  4.58,
+  6.71,
+  "right now, right where you're sitting.",
+  "A"
+ ],
+ [
+  "E02-A3-04",
+  6.71,
+  9.94,
+  "Find something yellow on your screen. A banana emoji,",
+  "B"
+ ],
+ [
+  "E02-A3-05",
+  9.94,
+  13.21,
+  "a sticky note icon, a warning sign, anything.",
+  "B"
+ ],
+ [
+  "E02-A3-06",
+  13.21,
+  15.38,
+  "Yellow, right? Keep that yellow in",
+  "B"
+ ],
+ [
+  "E02-A3-07",
+  15.38,
+  17.64,
+  "mind, it's about to get strange.",
+  "B"
+ ],
+ [
+  "E02-A3-08",
+  17.64,
+  20.88,
+  "Here's what Young was up against. There are countless colors",
+  "D"
+ ],
+ [
+  "E02-A3-09",
+  20.88,
+  23.78,
+  "out there, every shade of every flower.",
+  "D"
+ ],
+ [
+  "E02-A3-10",
+  23.78,
+  27.26,
+  "So how does one tiny spot in your eye tell them all apart?",
+  "E"
+ ],
+ [
+  "E02-A3-11",
+  27.26,
+  30.45,
+  "The obvious answer? A detector for every color.",
+  "F"
+ ],
+ [
+  "E02-A3-12",
+  30.45,
+  32.46,
+  "One for yellow, one for orange,",
+  "F"
+ ],
+ [
+  "E02-A3-13",
+  32.46,
+  35.2,
+  "one for that exact teal. That's a lot of",
+  "F"
+ ],
+ [
+  "E02-A3-14",
+  35.2,
+  37.46,
+  "detectors. For one spot.",
+  "F"
+ ],
+ [
+  "E02-A3-15",
+  37.46,
+  39.7,
+  "Young went the other way. A small",
+  "G"
+ ],
+ [
+  "E02-A3-16",
+  39.7,
+  41.78,
+  "number of kinds of sensitive particle at",
+  "G"
+ ],
+ [
+  "E02-A3-17",
+  41.78,
+  43.98,
+  "each point of the retina. Just three.",
+  "G"
+ ],
+ [
+  "E02-A3-18",
+  43.98,
+  46.54,
+  "At first he picked red, yellow and blue.",
+  "H"
+ ],
+ [
+  "E02-A3-19",
+  46.54,
+  48.77,
+  "Later, red, green and violet.",
+  "H"
+ ],
+ [
+  "E02-A3-20",
+  48.77,
+  51.44,
+  "He changed his mind. Scientists do that.",
+  "H"
+ ],
+ [
+  "E02-A3-21",
+  51.44,
+  54.66,
+  "Three? For everything? Sounds like a cheat.",
+  "I"
+ ],
+ [
+  "E02-A3-22",
+  54.66,
+  57.48,
+  "So don't take his word for it. Check it.",
+  "I"
+ ],
+ [
+  "E02-A3-23",
+  57.48,
+  60.78,
+  "Remember the yellow on your screen? This is where it pays off.",
+  "J"
+ ],
+ [
+  "E02-A3-24",
+  60.78,
+  63.36,
+  "Now imagine getting closer than your eyes allow.",
+  "K"
+ ],
+ [
+  "E02-A3-25",
+  63.36,
+  66.67,
+  "Under a strong magnifier, it looks something like this.",
+  "K"
+ ],
+ [
+  "E02-A3-26",
+  66.67,
+  68.9,
+  "Your phone screen almost certainly has",
+  "K"
+ ],
+ [
+  "E02-A3-27",
+  68.9,
+  71.24,
+  "tiny dots in just three colors.",
+  "K"
+ ],
+ [
+  "E02-A3-28",
+  71.24,
+  73.68,
+  "Red, green, blue.",
+  "K"
+ ],
+ [
+  "E02-A3-29",
+  73.68,
+  75.79,
+  "Not one of them is yellow.",
+  "K"
+ ],
+ [
+  "E02-A3-30",
+  75.79,
+  78.22,
+  "Then where's the yellow coming from? It's red",
+  "L"
+ ],
+ [
+  "E02-A3-31",
+  78.22,
+  80.5,
+  "light plus green light. That's it.",
+  "L"
+ ],
+ [
+  "E02-A3-32",
+  80.5,
+  82.51,
+  "And get this. To a typical eye,",
+  "M"
+ ],
+ [
+  "E02-A3-33",
+  82.51,
+  85.84,
+  "the right mix of red and green light can look identical.",
+  "M"
+ ],
+ [
+  "E02-A3-34",
+  85.84,
+  88.53,
+  "Identical to the pure yellow of a rainbow.",
+  "M"
+ ],
+ [
+  "E02-A3-35",
+  88.53,
+  91.67,
+  "Side by side, most people couldn't tell which is which.",
+  "M"
+ ],
+ [
+  "E02-A3-36",
+  91.67,
+  94.58,
+  "Maxwell, the spinning top man, pointed out the one",
+  "N"
+ ],
+ [
+  "E02-A3-37",
+  94.58,
+  96.68,
+  "difference. A prism can split",
+  "N"
+ ],
+ [
+  "E02-A3-38",
+  96.68,
+  98.84,
+  "the mix. Your eye can't.",
+  "N"
+ ],
+ [
+  "E02-A3-39",
+  98.84,
+  101.21,
+  "Your eye isn't reading the light like a label.",
+  "O"
+ ],
+ [
+  "E02-A3-40",
+  101.21,
+  103.85,
+  "It's doing something cheaper and cleverer.",
+  "O"
+ ],
+ [
+  "E02-A3-41",
+  103.85,
+  106.04,
+  "Today we know what Young's three are.",
+  "P"
+ ],
+ [
+  "E02-A3-42",
+  106.04,
+  108.46,
+  "Three kinds of light -sensitive cell in the back of",
+  "P"
+ ],
+ [
+  "E02-A3-43",
+  108.46,
+  110.52,
+  "your eye. They're called cones.",
+  "P"
+ ],
+ [
+  "E02-A3-44",
+  110.52,
+  113.31,
+  "Each is named by the light it responds to most.",
+  "Q"
+ ],
+ [
+  "E02-A3-45",
+  113.31,
+  115.93,
+  "Light comes in waves, longer and shorter,",
+  "Q"
+ ],
+ [
+  "E02-A3-46",
+  115.93,
+  117.97,
+  "right across the rainbow. So,",
+  "Q"
+ ],
+ [
+  "E02-A3-47",
+  117.97,
+  120.92,
+  "long wave, middle wave and shortwave cones.",
+  "Q"
+ ],
+ [
+  "E02-A3-48",
+  120.92,
+  124.26,
+  "L, M and S. And each one answers a",
+  "Q"
+ ],
+ [
+  "E02-A3-49",
+  124.26,
+  126.67,
+  "broad band of light, overlapping its neighbors.",
+  "Q"
+ ],
+ [
+  "E02-A3-50",
+  126.67,
+  129.24,
+  "Not one color each. The nicknames,",
+  "Q"
+ ],
+ [
+  "E02-A3-51",
+  129.24,
+  132.33,
+  "red, green and blue, just that. Nicknames.",
+  "Q"
+ ],
+ [
+  "E02-A3-52",
+  132.33,
+  135.08,
+  "Stay with me because this is the whole trick.",
+  "S"
+ ],
+ [
+  "E02-A3-53",
+  135.08,
+  137.36,
+  "Whatever light lands on one spot of your retina",
+  "S"
+ ],
+ [
+  "E02-A3-54",
+  137.36,
+  139.52,
+  "gets boiled down to three numbers.",
+  "S"
+ ],
+ [
+  "E02-A3-55",
+  139.52,
+  142.16,
+  "How strongly that light excites your L cones,",
+  "S"
+ ],
+ [
+  "E02-A3-56",
+  142.16,
+  144.49,
+  "your M cones, your S cones.",
+  "S"
+ ],
+ [
+  "E02-A3-57",
+  144.49,
+  146.58,
+  "Two lights that give the same three numbers",
+  "S"
+ ],
+ [
+  "E02-A3-58",
+  146.58,
+  148.68,
+  "look identical side by side.",
+  "S"
+ ],
+ [
+  "E02-A3-59",
+  148.68,
+  151.06,
+  "That's the trick your screen plays. Different",
+  "T"
+ ],
+ [
+  "E02-A3-60",
+  151.06,
+  153.34,
+  "light mixed just right,",
+  "T"
+ ],
+ [
+  "E02-A3-61",
+  153.34,
+  156.78,
+  "same three numbers. Your eye can't tell.",
+  "T"
+ ],
+ [
+  "E02-A3-62",
+  156.78,
+  159.11,
+  "Now, one honest footnote.",
+  "U"
+ ],
+ [
+  "E02-A3-63",
+  159.11,
+  162.2,
+  "What you see also depends on what's around it",
+  "U"
+ ],
+ [
+  "E02-A3-64",
+  162.2,
+  164.61,
+  "and on what you just looked at.",
+  "U"
+ ],
+ [
+  "E02-A3-65",
+  164.61,
+  167.66,
+  "We'll come back to that near the end. But for one",
+  "U"
+ ],
+ [
+  "E02-A3-66",
+  167.66,
+  170.84,
+  "spot, at one moment, three numbers.",
+  "U"
+ ],
+ [
+  "E02-A3-67",
+  170.84,
+  174.02,
+  "Look at your screen again. That yellow is almost",
+  "V"
+ ],
+ [
+  "E02-A3-68",
+  174.02,
+  176.82,
+  "certainly red and green dots mixed to",
+  "V"
+ ],
+ [
+  "E02-A3-69",
+  176.82,
+  178.91,
+  "land on the right three numbers.",
+  "V"
+ ],
+ [
+  "E02-A3-70",
+  178.91,
+  181.52,
+  "Your phone's been pulling this on you all",
+  "V"
+ ],
+ [
+  "E02-A3-71",
+  181.52,
+  184.15,
+  "day. Nicely done, phone.",
+  "V"
+ ],
+ [
+  "E02-A3-72",
+  184.15,
+  186.48,
+  "Which brings us back to Dalton.",
+  "W"
+ ],
+ [
+  "E02-A3-73",
+  186.48,
+  189.21,
+  "Three kinds of cone, three numbers.",
+  "W"
+ ],
+ [
+  "E02-A3-74",
+  189.21,
+  192.02,
+  "And the spec says one of his three was simply never",
+  "W"
+ ],
+ [
+  "E02-A3-75",
+  192.02,
+  194.37,
+  "there. Not the one Young picked.",
+  "W"
+ ],
+ [
+  "E02-A3-76",
+  194.37,
+  197.23,
+  "If three numbers can fake a rainbow's yellow,",
+  "W"
+ ],
+ [
+  "E02-A3-77",
+  197.23,
+  199.95,
+  "what happens to a world built from only two?",
+  "W"
+ ],
+ [
+  "E02-A3-78",
+  199.95,
+  201.98,
+  "And how on earth could anyone",
+  "X"
+ ],
+ [
+  "E02-A3-79",
+  201.98,
+  204.12,
+  "be sure of that from a spec?",
+  "X"
+ ]
+]
