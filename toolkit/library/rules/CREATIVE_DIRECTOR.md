@@ -20,6 +20,15 @@ the register's list of Active and Planned devices (`src/registry/registry.json`:
 2. **Weekly sweep:** a scheduled task, Mondays. It looks outward for new techniques and adds the best 5 to `CREATIVE_IDEAS.md`
    as "Pitched (weekly)". Sam sees a short summary. Nothing is built from a sweep until an episode's idea pack picks it up
    and Sam says yes.
+   **Craft lane (Sam, 7 Dec 2026: "Weekly outward craft sweep", after asking why moving-diagram Shorts were not suggested
+   earlier):** every sweep also brings ONE craft technique from outside the six guiding channels, judged against our
+   standard, in this rotation by ISO week number modulo 4: 0 working diagrams (code-built mechanisms, instrument-style
+   process diagrams, 3D teardowns, synced picture + graph), 1 motion and camera, 2 sound, 3 storytelling and script craft.
+   Look beyond explainer channels: Shorts and reels of motion designers and creative coders, tool demos (Remotion,
+   Three.js, Manim, Excalidraw, After Effects), data-journalism graphics. Each pick names: what the viewer gets, the exact
+   source link, how we would build it in our studio (Remotion / Three.js / Manim / Blender on Sam's Mac), cost S/M/L,
+   and a 10-20 s sample idea; logged as "Pitched (weekly craft)". The six channels stay the standard to meet or beat;
+   this lane is how we find what they do not do.
 3. **On request:** when Sam asks "make it more creative" or a reviewer says a part feels flat.
 
 ## Where it looks (wide, then deep)
