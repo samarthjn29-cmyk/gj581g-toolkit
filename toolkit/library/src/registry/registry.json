@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T09:43:28.087Z",
+ "generated": "2026-12-07T11:25:22.507Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -4103,8 +4103,8 @@
     "public/assets/sources/young1807_v2_p315.jpg"
    ],
    "status": "Active",
-   "use": "Best use: Young's 1807 guess that Dalton lacked the red-sensing fibres (WCL-E01 act 7 B2; episode 2 when Young's guess is tested). Limit: max 8 beats per episode (raised: Sam 3 Dec 2026, act 1 as built). Not for: Young's three-colour idea itself (that is SRC-006 p. 21).",
-   "maxBeats": 8,
+   "use": "Best use: Young's 1807 guess that Dalton lacked the red-sensing fibres (WCL-E01 act 7 B2; episode 2 when Young's guess is tested). Limit: max 11 beats per episode (raised from 8: Sam 7 Dec 2026, WCL-E02 act 4 Gate 1). Not for: Young's three-colour idea itself (that is SRC-006 p. 21).",
+   "maxBeats": 11,
    "maxShare": null
   },
   "SRC-069": {
@@ -4129,8 +4129,8 @@
     "no image)"
    ],
    "status": "Active",
-   "use": "Best use: the 1995 answer named as a citation (WCL-E01 act 7 E2 tease; episode 2 where the paper is told). Limit: max 8 beats per episode (raised from 4, Sam, 2 Dec 2026, WCL-E02 Gate 1: \"Approve all\"). Not for: quoting the paper's text or figures (copyright; the one quoted line is SRC-074).",
-   "maxBeats": 8,
+   "use": "Best use: the 1995 answer named as a citation (WCL-E01 act 7 E2 tease; episode 2 where the paper is told). Limit: max 11 beats per episode (raised from 8: Sam 7 Dec 2026, WCL-E02 act 4 Gate 1). Not for: quoting the paper's text or figures (copyright; the one quoted line is SRC-074).",
+   "maxBeats": 11,
    "maxShare": null
   },
   "SRC-071": {
@@ -5509,6 +5509,18 @@
    "status": "Active",
    "use": "Best use: the 1844 (or any pre-1900) scenes, on the foley of the first shots after a cut from the present day (a watch tick, a page, a step, a glass), so the ear hears the century change; the present-day scenes stay dry. Limit: foley only, never the narration or the music bed; max 1 room change per act, on a hard cut between centuries; one room per episode unless the story moves house; max 12 beats per episode. Not for: naming the room on screen as the real room of the story (it is a room of the time), or sounds without a physical source in the shot.",
    "maxBeats": 12,
+   "maxShare": null
+  },
+  "SRC-161": {
+   "id": "SRC-161",
+   "folder": "11_Sources",
+   "name": "Twemoji_Flat_Act4_2026",
+   "paths": [
+    "public/assets/sources/twemoji_flat_act4/"
+   ],
+   "status": "Planned",
+   "use": "Best use: WCL-E02 act 4's flat icons on the near-black ground. Limit: max 40 beats per episode (Sam 7 Dec 2026, act 4 Gate 1: 40 beats as built). Not for: real objects or people; never under a quote.",
+   "maxBeats": 40,
    "maxShare": null
   }
  }
