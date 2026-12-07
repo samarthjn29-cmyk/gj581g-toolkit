@@ -96,7 +96,7 @@ E2-02 DNA extracted from his preserved eye tissue showed Dalton was a deuteranop
       so-called "green") pigment.
 E2-03 This contradicts Thomas Young's belief that Dalton was missing the long-wave ("red") one. (Abstract: "it
       contradicts Thomas Young's belief that Dalton was a protanope".) "Long tradition held" Young's view.
-E2-04 Young's 1807 note (quote above). Context: Young first noted Dalton's blue-humour idea "has not been observed
+E2-04 Young's 1807 note (quote above). Context: Young first noted Dalton's blue-humour idea "has never been observed
       by anatomists".
 E2-05 About 150 years between the 1844 examination and the 1995 paper (151 on screen, "1844 to 1995").
 E2-06 1844: Ransome (Dalton's doctor) collected the fluids of one eye into watch-glasses: "perfectly pellucid"

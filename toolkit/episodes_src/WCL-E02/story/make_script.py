@@ -7,7 +7,7 @@ tags, src (claim IDs or 'reflection'), pic (picture note). Rebuild after any edi
 """
 import re, json, sys, os
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.environ.get('SCRIPT_DIR') or os.path.dirname(os.path.abspath(__file__))  # SCRIPT_DIR: build from a scratch copy
 TITLES = {}
 lines = []
 for n in range(1, 8):
@@ -21,9 +21,12 @@ for n in range(1, 8):
         if not m:
             continue
         lid, say, src, pic = (x.strip() for x in m.groups())
+        who = 'narrator'
+        if say.lower().startswith('(voice 2)'):  # T1 (7 Dec 2026): a historical quote read by a second voice
+            who, say = 'voice2', say[len('(voice 2)'):].strip()
         tags = re.findall(r'\[([^\]]+)\]', say)
         text = re.sub(r'\s+', ' ', re.sub(r'\[[^\]]*\]', '', say)).strip()
-        row = dict(id=lid, scene=n, who='narrator', text=text, say=say, tags=tags,
+        row = dict(id=lid, scene=n, who=who, text=text, say=say, tags=tags,
                    tag=f'[{tags[0]}]' if tags and 'pause' not in tags[0] else '', src=src, pic=pic)
         if n > 1 and not any(l['scene'] == n for l in lines):
             row['bridge'] = True  # each act's first line is its hand-off; checked by the Story Editor at each join
