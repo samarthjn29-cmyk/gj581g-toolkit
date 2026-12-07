@@ -24,11 +24,14 @@ miss = [f for f in need if not os.path.exists(f)]
 _r = json.load(open("src/registry/registry.json"))["assets"]
 registry = list(_r.values()) if isinstance(_r, dict) else _r
 by_path = {p: e["id"] for e in registry for p in e.get("paths", [])}
+names = json.load(open("scripts/data/drive_names.json")) if os.path.exists("scripts/data/drive_names.json") else {}
 stage, unresolved = [], []
 for f in miss:
     i = by_path.get(f)
     if f.startswith("public/assets/sources/") and i and i.startswith("SRC-"):
-        stage.append((f, f"{G}\\11_Sources\\{i}_{os.path.basename(f)}"))
+        # the CURRENT Drive copy: a re-render is saved on Drive under a new name (never overwritten), and close-step.py
+        # records it in drive_names.json; without the map the old copy would be fetched silently (7 Dec 2026)
+        stage.append((f, f"{G}\\11_Sources\\{names[f]['drive'] if f in names else i + '_' + os.path.basename(f)}"))
     elif f.startswith("public/episodes/") or (i or "").startswith("NAR-"):
         unresolved.append((f, f"12_Narration (find {i})"))
     elif f.startswith("public/music/") or (i or "").startswith("MUS-"):
@@ -38,6 +41,7 @@ for f in miss:
     else:
         unresolved.append((f, "not mapped"))
 if not install:
+    os.system("python3 scripts/close-step.py pending")   # unfinished Drive copies or register writes from last session
     paths = [d for _, d in stage] + [f"{G}\\8_Textures\\TEX-009_TexturelabsPaperWorldKit\\TEX-009_TexturelabsPaperWorldKit.zip", f"{G}\\REF_frames.zip"]
     print("STAGE THESE IN ONE device_stage_files CALL (<= 50 files; if a video is not found, its Drive copy may end in _720p):")
     print(json.dumps(paths, indent=1))

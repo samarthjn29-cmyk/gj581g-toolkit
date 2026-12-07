@@ -1,0 +1,110 @@
+{
+ "public/assets/sources/colour_chart_setpaper_kouji_ccby.jpg": {
+  "drive": "SRC-154_colour_chart_setpaper_kouji_ccby.jpg",
+  "sha1": "43018e1534ff2ca96430b4142865b13ca620c8c5"
+ },
+ "public/assets/sources/dalton_turner1834.jpg": {
+  "drive": "SRC-004_dalton_turner1834.jpg",
+  "sha1": "029f0402624afeaf8977b7040f0f4b02aaab2828"
+ },
+ "public/assets/sources/eye_iris_macro_mattming_ccby.jpg": {
+  "drive": "SRC-153_eye_iris_macro_mattming_ccby.jpg",
+  "sha1": "ec165d511ced7d00f00c746351ef3ebc6654813a"
+ },
+ "public/assets/sources/foedisch1875_eye_section_wellcome.jpg": {
+  "drive": "SRC-148_foedisch1875_eye_section_wellcome.jpg",
+  "sha1": "31c188a467177db5d2c02b9f5551150459663e0e"
+ },
+ "public/assets/sources/made_cone_curves_graph_paper.mp4": {
+  "drive": "SRC-146_made_cone_curves_neutral.mp4",
+  "sha1": "dd2b9831d2a6a57c71a2612d178d668d0a718f1e"
+ },
+ "public/assets/sources/made_cone_curves_read580.png": {
+  "drive": "SRC-155_made_cone_curves_read580_neutral.png",
+  "sha1": "8e843793808702d28444f4316343e0af7c8101fc"
+ },
+ "public/assets/sources/made_disc_spin_desk.mp4": {
+  "drive": "SRC-144_made_disc_spin_neutral.mp4",
+  "sha1": "e20c22e5c68d4a6f523a6c6f0b85f1e127f13782"
+ },
+ "public/assets/sources/made_flat_lights_match.mp4": {
+  "drive": "SRC-159_made_flat_lights_match.mp4",
+  "sha1": "8b6ce3adf97b29394db6d273f6efbb8397f29b09"
+ },
+ "public/assets/sources/made_flat_lights_three.mp4": {
+  "drive": "SRC-158_made_flat_lights_three.mp4",
+  "sha1": "89abbd75a2dc723b13eeae41b47d49d1116eb5ce"
+ },
+ "public/assets/sources/made_ground_nearblack.png": {
+  "drive": "SRC-160_made_ground_nearblack.png",
+  "sha1": "cfd0292808788fadb26238e8de744fb3c7ba3221"
+ },
+ "public/assets/sources/made_light_match_wall.mp4": {
+  "drive": "SRC-143_made_light_match_wall_smooth.mp4",
+  "sha1": "60a04aff9a939168834b1eba9ae9f90f5e396eca"
+ },
+ "public/assets/sources/made_light_three_wall.mp4": {
+  "drive": "SRC-141_made_light_three_wall_smooth.mp4",
+  "sha1": "071c33ef45a00024e5375c162a56cf2d7b7f7723"
+ },
+ "public/assets/sources/made_solar_spectrum_wall.png": {
+  "drive": "SRC-147_made_solar_spectrum_wall_smooth.png",
+  "sha1": "26e586a3c7f923580e644d79082bf83d761068f2"
+ },
+ "public/assets/sources/made_subpixel_yellow_screen.mp4": {
+  "drive": "SRC-151_made_subpixel_yellow_screen.mp4",
+  "sha1": "776a36d64a498836c8ebbf39601d407eb51122dd"
+ },
+ "public/assets/sources/made_surround_cards.mp4": {
+  "drive": "SRC-145_made_surround_cards_neutral.mp4",
+  "sha1": "ffd51ac853fd94336d7c59cd7ba8dcb11d1d77ea"
+ },
+ "public/assets/sources/prism_light_on_wall_aligatorigiganti_cc0_graded.jpg": {
+  "drive": "SRC-156_prism_light_on_wall_aligatorigiganti_cc0_graded.jpg",
+  "sha1": "c82ac080d716e050da05dd682f02c170a5e5c693"
+ },
+ "public/assets/sources/rgb_pixels_mixkit258.mp4": {
+  "drive": "SRC-017_rgb_pixels_mixkit258.mp4",
+  "sha1": "41adc0196337fcbcb033d963693d7bbd92d2a6d4"
+ },
+ "public/assets/sources/royalinstitution_rowlandson_pugin1809_met744854_graded.jpg": {
+  "drive": "SRC-108_royalinstitution_rowlandson_pugin1809_met744854_graded.jpg",
+  "sha1": "72cd18d9c9c6aec290ad4d59daaf754f58ef5701"
+ },
+ "public/assets/sources/sabesan2015_plosone_fig2_conemosaics.jpg": {
+  "drive": "SRC-139_sabesan2015_plosone_fig2_conemosaics.jpg",
+  "sha1": "0feebe0be6b4decc4ff18221a37c9f6e7ddecc84"
+ },
+ "public/assets/sources/screen_subpixels_maltsev_unsplash.jpg": {
+  "drive": "SRC-087_screen_subpixels_maltsev_unsplash.jpg",
+  "sha1": "11dd0d5bad96e410c860cdcc41bea4be9c0cf3a9"
+ },
+ "public/assets/sources/twemoji_flat_2026/": {
+  "drive": "SRC-157_twemoji_flat_2026.zip",
+  "sha1": "9f15e7dd4fbdb44d704d2e9dca7638888e481a6f"
+ },
+ "public/assets/sources/werner1821_yellows_getty_ia.jpg": {
+  "drive": "SRC-131_werner1821_yellows_getty_ia.jpg",
+  "sha1": "a468ec9cd71d4dcdc227c713f94d0a3b1d80cce8"
+ },
+ "public/assets/sources/young1807_v1_p440_ia.jpg": {
+  "drive": "SRC-135_young1807_v1_p440_ia.jpg",
+  "sha1": "da8839f2bc184017e5a62b5e23672c98261b8ad5"
+ },
+ "public/assets/sources/young1807_v1_p440_ia_graded.jpg": {
+  "drive": "SRC-135_young1807_v1_p440_ia_graded.jpg",
+  "sha1": "e835c105f4165515b6e4112693bd11ec4ce158b4"
+ },
+ "public/assets/sources/young1807_v1_plate29_ia.jpg": {
+  "drive": "SRC-136_young1807_v1_plate29_ia.jpg",
+  "sha1": "735d7eda3cddc86566e84357c73c71005a9dbdd3"
+ },
+ "public/assets/sources/young1807_v1_plate29_ia_graded.jpg": {
+  "drive": "SRC-136_young1807_v1_plate29_ia_graded.jpg",
+  "sha1": "cbd021f2678e0f4aa5259b757d6166cece1ff4cd"
+ },
+ "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg": {
+  "drive": "SRC-100_young_thomson1840_lawrence_wellcome.jpg",
+  "sha1": "9ca6ecfb24abf64321614b41b32062b073b7f9d9"
+ }
+}
