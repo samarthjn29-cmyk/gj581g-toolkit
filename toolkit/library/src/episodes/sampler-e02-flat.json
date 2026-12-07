@@ -1,0 +1,771 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E02-flat-sampler",
+ "themeId": "LOK-009",
+ "lift": {
+  "id": "LOK-038",
+  "mode": "soft"
+ },
+ "note": "Act 4 flat editorial collage sampler, 7 Dec 2026",
+ "voice": {
+  "id": "NAR-013",
+  "file": "public/episodes/wcl-e02/04_flat_sampler.wav",
+  "atSec": 0.0,
+  "tailSec": 0.3,
+  "fadeOutSec": 0.03
+ },
+ "music": [],
+ "audio": [],
+ "beats": [
+  {
+   "id": "D_retina",
+   "beats": [
+    "FS-01",
+    "FS-02",
+    "FS-03"
+   ],
+   "start": 0.0,
+   "end": 7.26,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-162",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-162",
+      "file": "public/assets/sources/retina_fundus_cdc_phil20465.jpg",
+      "size": [
+       2457,
+       2005
+      ],
+      "kind": "image",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.48
+      ],
+      "light": "none",
+      "why": "the real retina full frame"
+     }
+    ],
+    "camera": {
+     "pan": 0,
+     "push": 0.03
+    },
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "FS-01",
+     0.0,
+     2.67
+    ],
+    [
+     "FS-02",
+     2.67,
+     4.83
+    ],
+    [
+     "FS-03",
+     4.83,
+     7.26
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-162",
+    "file": "public/assets/sources/retina_fundus_cdc_phil20465.jpg",
+    "size": [
+     2457,
+     2005
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.48
+    ],
+    "push": 0.02
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "real thing full frame",
+   "groundClass": "FTG",
+   "groundClassWhy": "its own photograph",
+   "overlay": {
+    "labels": [
+     {
+      "text": "Retina",
+      "atSec": 4.34,
+      "x": 120,
+      "y": 900,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true
+     }
+    ],
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       700,
+       470
+      ],
+      "atSec": 6.4,
+      "pen": true,
+      "r": 210,
+      "ry": 190,
+      "pop": 4,
+      "offSec": 6.91
+     }
+    ]
+   }
+  },
+  {
+   "id": "E1_tiny",
+   "beats": [
+    "FS-04",
+    "FS-05"
+   ],
+   "start": 7.26,
+   "end": 13.13,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "FS-04",
+     7.26,
+     10.58
+    ],
+    [
+     "FS-05",
+     10.58,
+     13.13
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "DNA as one flat drawn object, big then a speck",
+   "groundClass": "BLK",
+   "groundClassWhy": "the one made-graphic ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 310.0 470.0 L 326.2 499.3 L 342.5 527.4 L 358.8 553.3 L 375.0 576.1 L 391.2 594.7 L 407.5 608.6 L 423.8 617.1 L 440.0 620.0 L 456.2 617.1 L 472.5 608.6 L 488.8 594.7 L 505.0 576.1 L 521.2 553.3 L 537.5 527.4 L 553.8 499.3 L 570.0 470.0 L 586.2 440.7 L 602.5 412.6 L 618.8 386.7 L 635.0 363.9 L 651.2 345.3 L 667.5 331.4 L 683.8 322.9 L 700.0 320.0 L 716.2 322.9 L 732.5 331.4 L 748.8 345.3 L 765.0 363.9 L 781.2 386.7 L 797.5 412.6 L 813.8 440.7 L 830.0 470.0 L 846.2 499.3 L 862.5 527.4 L 878.8 553.3 L 895.0 576.1 L 911.2 594.7 L 927.5 608.6 L 943.8 617.1 L 960.0 620.0 L 976.2 617.1 L 992.5 608.6 L 1008.8 594.7 L 1025.0 576.1 L 1041.2 553.3 L 1057.5 527.4 L 1073.8 499.3 L 1090.0 470.0 L 1106.2 440.7 L 1122.5 412.6 L 1138.8 386.7 L 1155.0 363.9 L 1171.2 345.3 L 1187.5 331.4 L 1203.8 322.9 L 1220.0 320.0 L 1236.2 322.9 L 1252.5 331.4 L 1268.8 345.3 L 1285.0 363.9 L 1301.2 386.7 L 1317.5 412.6 L 1333.8 440.7 L 1350.0 470.0 L 1366.2 499.3 L 1382.5 527.4 L 1398.8 553.3 L 1415.0 576.1 L 1431.2 594.7 L 1447.5 608.6 L 1463.8 617.1 L 1480.0 620.0 L 1496.2 617.1 L 1512.5 608.6 L 1528.8 594.7 L 1545.0 576.1 L 1561.2 553.3 L 1577.5 527.4 L 1593.8 499.3 L 1610.0 470.0",
+      "atSec": 0.58,
+      "sec": 0.8,
+      "stroke": "#F4EBDC",
+      "width": 34,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 310.0 470.0 L 326.2 440.7 L 342.5 412.6 L 358.8 386.7 L 375.0 363.9 L 391.2 345.3 L 407.5 331.4 L 423.8 322.9 L 440.0 320.0 L 456.2 322.9 L 472.5 331.4 L 488.8 345.3 L 505.0 363.9 L 521.2 386.7 L 537.5 412.6 L 553.8 440.7 L 570.0 470.0 L 586.2 499.3 L 602.5 527.4 L 618.8 553.3 L 635.0 576.1 L 651.2 594.7 L 667.5 608.6 L 683.8 617.1 L 700.0 620.0 L 716.2 617.1 L 732.5 608.6 L 748.8 594.7 L 765.0 576.1 L 781.2 553.3 L 797.5 527.4 L 813.8 499.3 L 830.0 470.0 L 846.2 440.7 L 862.5 412.6 L 878.8 386.7 L 895.0 363.9 L 911.2 345.3 L 927.5 331.4 L 943.8 322.9 L 960.0 320.0 L 976.2 322.9 L 992.5 331.4 L 1008.8 345.3 L 1025.0 363.9 L 1041.2 386.7 L 1057.5 412.6 L 1073.8 440.7 L 1090.0 470.0 L 1106.2 499.3 L 1122.5 527.4 L 1138.8 553.3 L 1155.0 576.1 L 1171.2 594.7 L 1187.5 608.6 L 1203.8 617.1 L 1220.0 620.0 L 1236.2 617.1 L 1252.5 608.6 L 1268.8 594.7 L 1285.0 576.1 L 1301.2 553.3 L 1317.5 527.4 L 1333.8 499.3 L 1350.0 470.0 L 1366.2 440.7 L 1382.5 412.6 L 1398.8 386.7 L 1415.0 363.9 L 1431.2 345.3 L 1447.5 331.4 L 1463.8 322.9 L 1480.0 320.0 L 1496.2 322.9 L 1512.5 331.4 L 1528.8 345.3 L 1545.0 363.9 L 1561.2 386.7 L 1577.5 412.6 L 1593.8 440.7 L 1610.0 470.0",
+      "atSec": 0.58,
+      "sec": 0.8,
+      "stroke": "#F2B233",
+      "width": 34,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 351 417 L 351 523",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 432 339 L 432 601",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 513 393 L 513 547",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 594 444 L 594 496",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 676 344 L 676 596",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 757 372 L 757 568",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 838 473 L 838 467",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 919 356 L 919 584",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1001 356 L 1001 584",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1082 473 L 1082 467",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1163 372 L 1163 568",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1244 344 L 1244 596",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1326 444 L 1326 496",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1407 393 L 1407 547",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1488 339 L 1488 601",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 1569 417 L 1569 523",
+      "atSec": 0.98,
+      "sec": 0.4,
+      "stroke": "#8C8478",
+      "width": 12,
+      "untilSec": 4.45
+     },
+     {
+      "d": "M 900.0 470.0 L 904.0 477.0 L 908.0 482.1 L 912.0 484.0 L 916.0 482.1 L 920.0 477.0 L 924.0 470.0 L 928.0 463.0 L 932.0 457.9 L 936.0 456.0 L 940.0 457.9 L 944.0 463.0 L 948.0 470.0 L 952.0 477.0 L 956.0 482.1 L 960.0 484.0 L 964.0 482.1 L 968.0 477.0 L 972.0 470.0 L 976.0 463.0 L 980.0 457.9 L 984.0 456.0 L 988.0 457.9 L 992.0 463.0 L 996.0 470.0 L 1000.0 477.0 L 1004.0 482.1 L 1008.0 484.0 L 1012.0 482.1 L 1016.0 477.0 L 1020.0 470.0",
+      "atSec": 4.5,
+      "sec": 0.3,
+      "stroke": "#F4EBDC",
+      "width": 6
+     },
+     {
+      "d": "M 900.0 470.0 L 904.0 463.0 L 908.0 457.9 L 912.0 456.0 L 916.0 457.9 L 920.0 463.0 L 924.0 470.0 L 928.0 477.0 L 932.0 482.1 L 936.0 484.0 L 940.0 482.1 L 944.0 477.0 L 948.0 470.0 L 952.0 463.0 L 956.0 457.9 L 960.0 456.0 L 964.0 457.9 L 968.0 463.0 L 972.0 470.0 L 976.0 477.0 L 980.0 482.1 L 984.0 484.0 L 988.0 482.1 L 992.0 477.0 L 996.0 470.0 L 1000.0 463.0 L 1004.0 457.9 L 1008.0 456.0 L 1012.0 457.9 L 1016.0 463.0 L 1020.0 470.0",
+      "atSec": 4.5,
+      "sec": 0.3,
+      "stroke": "#F2B233",
+      "width": 6
+     },
+     {
+      "d": "M 840 470 A 120 120 0 1 0 1080 470 A 120 120 0 1 0 840 470 Z",
+      "atSec": 4.8,
+      "sec": 0.5,
+      "stroke": "#F2B233",
+      "width": 8
+     }
+    ],
+    "labels": [
+     {
+      "text": "A tiny amount of DNA",
+      "atSec": 4.5,
+      "x": 960,
+      "y": 800,
+      "size": 88,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "E2_lab",
+   "beats": [
+    "FS-06",
+    "FS-07"
+   ],
+   "start": 13.13,
+   "end": 18.42,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-166",
+    "LOK-037",
+    "VIS-016",
+    "TRN-030"
+   ],
+   "props": {
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-166",
+      "file": "public/assets/sources/lab_instrument_strips_pexels31767911.mp4",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "video",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "tube strips into a lab instrument",
+      "clipStartSec": 8.5
+     }
+    ],
+    "camera": {
+     "pan": 0,
+     "push": 0.0
+    },
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "FS-06",
+     13.13,
+     15.22
+    ],
+    [
+     "FS-07",
+     15.22,
+     18.42
+    ]
+   ],
+   "transitionIn": "dissolve",
+   "clean": true,
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-166",
+    "file": "public/assets/sources/lab_instrument_strips_pexels31767911.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0,
+    "clipStartSec": 8.5
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "present-day footage",
+   "groundClass": "FTG",
+   "groundClassWhy": "its own footage",
+   "transition": {
+    "durSec": 1.2
+   }
+  },
+  {
+   "id": "E3_copies",
+   "beats": [
+    "FS-08"
+   ],
+   "start": 18.42,
+   "end": 21.85,
+   "component": "DataViz",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-083",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016"
+   ],
+   "props": {
+    "mode": "curve",
+    "area": 0.4,
+    "steps": 20,
+    "startAtSec": 0.27999999999999997,
+    "endAtSec": 2.4,
+    "unit": "copies of one stretch of DNA",
+    "finalLabel": "Millions",
+    "finalAtSec": 2.1
+   },
+   "beatTimes": [
+    [
+     "FS-08",
+     18.42,
+     21.85
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "growth curve",
+   "groundClass": "BLK",
+   "groundClassWhy": "made ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true
+  },
+  {
+   "id": "F_copier",
+   "beats": [
+    "FS-09",
+    "FS-10"
+   ],
+   "start": 21.85,
+   "end": 26.67,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": []
+   },
+   "beatTimes": [
+    [
+     "FS-09",
+     21.85,
+     24.62
+    ],
+    [
+     "FS-10",
+     24.62,
+     26.67
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "the analogy's two objects drawn flat, set down big",
+   "groundClass": "BLK",
+   "groundClassWhy": "the one made-graphic ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 260 380 H 880 Q 920 380 920 420 V 640 Q 920 680 880 680 H 260 Q 220 680 220 640 V 420 Q 220 380 260 380 Z",
+      "atSec": 0.77,
+      "sec": 0.5,
+      "fill": "#F4EBDC"
+     },
+     {
+      "d": "M 324 300 H 816 Q 840 300 840 324 V 376 Q 840 400 816 400 H 324 Q 300 400 300 376 V 324 Q 300 300 324 300 Z",
+      "atSec": 0.77,
+      "sec": 0.5,
+      "fill": "#CFC6B8"
+     },
+     {
+      "d": "M 328 560 H 812 Q 820 560 820 568 V 578 Q 820 586 812 586 H 328 Q 320 586 320 578 V 568 Q 320 560 328 560 Z",
+      "atSec": 0.77,
+      "sec": 0.5,
+      "fill": "#1A1A1B"
+     },
+     {
+      "d": "M 788 440 H 832 Q 840 440 840 448 V 462 Q 840 470 832 470 H 788 Q 780 470 780 462 V 448 Q 780 440 788 440 Z",
+      "atSec": 0.77,
+      "sec": 0.5,
+      "fill": "#F2B233"
+     },
+     {
+      "d": "M 386 600 H 754 Q 760 600 760 606 V 824 Q 760 830 754 830 H 386 Q 380 830 380 824 V 606 Q 380 600 386 600 Z",
+      "atSec": 1.47,
+      "sec": 0.6,
+      "fill": "#FFFFFF"
+     },
+     {
+      "d": "M 424 660 H 716 Q 720 660 720 664 V 670 Q 720 674 716 674 H 424 Q 420 674 420 670 V 664 Q 420 660 424 660 Z",
+      "atSec": 1.87,
+      "sec": 0.3,
+      "fill": "#F2B233"
+     },
+     {
+      "d": "M 1188 250 H 1732 Q 1740 250 1740 258 V 296 Q 1740 304 1732 304 H 1188 Q 1180 304 1180 296 V 258 Q 1180 250 1188 250 Z",
+      "atSec": 3.59,
+      "sec": 0.35,
+      "fill": "#E6DCCB"
+     },
+     {
+      "d": "M 1188 312 H 1732 Q 1740 312 1740 320 V 358 Q 1740 366 1732 366 H 1188 Q 1180 366 1180 358 V 320 Q 1180 312 1188 312 Z",
+      "atSec": 3.64,
+      "sec": 0.35,
+      "fill": "#F4EBDC"
+     },
+     {
+      "d": "M 1188 374 H 1732 Q 1740 374 1740 382 V 420 Q 1740 428 1732 428 H 1188 Q 1180 428 1180 420 V 382 Q 1180 374 1188 374 Z",
+      "atSec": 3.69,
+      "sec": 0.35,
+      "fill": "#E6DCCB"
+     },
+     {
+      "d": "M 1188 436 H 1732 Q 1740 436 1740 444 V 482 Q 1740 490 1732 490 H 1188 Q 1180 490 1180 482 V 444 Q 1180 436 1188 436 Z",
+      "atSec": 3.74,
+      "sec": 0.35,
+      "fill": "#F4EBDC"
+     },
+     {
+      "d": "M 1188 498 H 1732 Q 1740 498 1740 506 V 544 Q 1740 552 1732 552 H 1188 Q 1180 552 1180 544 V 506 Q 1180 498 1188 498 Z",
+      "atSec": 3.79,
+      "sec": 0.35,
+      "fill": "#E6DCCB"
+     },
+     {
+      "d": "M 1188 560 H 1732 Q 1740 560 1740 568 V 606 Q 1740 614 1732 614 H 1188 Q 1180 614 1180 606 V 568 Q 1180 560 1188 560 Z",
+      "atSec": 3.84,
+      "sec": 0.35,
+      "fill": "#F4EBDC"
+     },
+     {
+      "d": "M 1188 622 H 1732 Q 1740 622 1740 630 V 668 Q 1740 676 1732 676 H 1188 Q 1180 676 1180 668 V 630 Q 1180 622 1188 622 Z",
+      "atSec": 3.89,
+      "sec": 0.35,
+      "fill": "#E6DCCB"
+     },
+     {
+      "d": "M 1188 684 H 1732 Q 1740 684 1740 692 V 730 Q 1740 738 1732 738 H 1188 Q 1180 738 1180 730 V 692 Q 1180 684 1188 684 Z",
+      "atSec": 3.94,
+      "sec": 0.35,
+      "fill": "#F4EBDC"
+     },
+     {
+      "d": "M 1188 746 H 1732 Q 1740 746 1740 754 V 792 Q 1740 800 1732 800 H 1188 Q 1180 800 1180 792 V 754 Q 1180 746 1188 746 Z",
+      "atSec": 3.99,
+      "sec": 0.35,
+      "fill": "#E6DCCB"
+     },
+     {
+      "d": "M 1160 240 H 1180 Q 1190 240 1190 250 V 800 Q 1190 810 1180 810 H 1160 Q 1150 810 1150 800 V 250 Q 1150 240 1160 240 Z",
+      "atSec": 3.59,
+      "sec": 0.4,
+      "fill": "#F2B233"
+     },
+     {
+      "d": "M 1234 518 H 1646 Q 1650 518 1650 522 V 528 Q 1650 532 1646 532 H 1234 Q 1230 532 1230 528 V 522 Q 1230 518 1234 518 Z",
+      "atSec": 1.87,
+      "sec": 0.3,
+      "fill": "#F2B233"
+     }
+    ],
+    "labels": [
+     {
+      "text": "One line of a very long book",
+      "atSec": 2.93,
+      "x": 960,
+      "y": 930,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "G_know",
+   "beats": [
+    "FS-11",
+    "FS-12"
+   ],
+   "start": 26.67,
+   "end": 31.45,
+   "component": "WhatWeKnow",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-054",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016"
+   ],
+   "props": {
+    "title": "WHOSE DNA",
+    "style": "board",
+    "field": "#F2B233",
+    "newPerReturn": 1,
+    "startSec": -0.6,
+    "lines": [
+     {
+      "text": "Taken from inside the eye",
+      "atSec": 0.5
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "FS-11",
+     26.67,
+     29.14
+    ],
+    [
+     "FS-12",
+     29.14,
+     31.45
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "TXT",
+   "shotTypeWhy": "the list",
+   "groundClass": "BLK",
+   "groundClassWhy": "colour field",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true
+  }
+ ]
+}
