@@ -24,8 +24,14 @@ W_NEW = json.load(open(os.path.join(HERE, "..", "voice", "03_numbers_words.json"
 ROWS = [[r[0], "3", r[2], r[3]] for r in json.load(open(os.path.join(G1, "act3_rows.json")))]
 A = Act(ROWS, W_NEW, "E02-A3")
 B, word, credit, pquote, cue = A.B, A.word, A.credit, A.pquote, A.cue
-# Sam, Gate 2 6 Dec 2026: "channel-style sans, smaller, fewer; names stay in the name chip". Every plain caption is set in the sans (Archivo 800).
-say = lambda d, text, at, x, y, size=52, **o: A.say(d, text, at, x, y, size=size, **{"face": "sans", **o})
+# Sam, 7 Dec 2026: "Use serif." One face for the whole episode (look system, project styles/E02_LOOK_SYSTEM_2026-12-07.md):
+# every caption in the headline serif, as acts 1-2 (was the Archivo sans from the 6 Dec Gate 2 notes).
+say = lambda d, text, at, x, y, size=52, **o: A.say(d, text, at, x, y, size=size, **{"face": "headline", **o})
+SAFFRON = "#F2B233"
+# a person's name: the name device (CHANNEL_GRAMMAR person row; devices-check) as Search Party's "/ Name" strip, in the
+# episode's headline serif (Label deviceStyle "slash"); acts 1-2 set names as plain saffron serif and lack the device (pre-existing)
+def name(d, text, at, until=None):
+    A.name_chip(d, text, None, at, look="period", **({"until": until} if until else {})); A.ov(d)["labels"][-1]["deviceStyle"] = "slash"; A.ov(d)["labels"][-1]["size"] = 56
 A.reserved = {}
 ACT_END = max(v[1] for v in A.BEAT.values())
 VOICE_SEC = 204.10
@@ -61,7 +67,7 @@ PRISM = ("SRC-156", SRC + "prism_light_on_wall_aligatorigiganti_cc0_graded.jpg",
 SPECT = ("SRC-147", SRC + "made_solar_spectrum_wall.png", [1920, 1080])   # the spectrum cast on the light plates' wall (Gate 2 6 Dec 2026)
 EYESEC = ("SRC-148", SRC + "foedisch1875_eye_section_wellcome.jpg", [1749, 2400])
 RETINA = ("SRC-149", SRC + "foedisch1875_retina_structure_wellcome.jpg", [2400, 1909])
-EMOJI = SRC + "noto_emoji_2026/"
+EMOJI = SRC + "twemoji_flat_2026/"   # flat Twemoji (SRC-157, CC BY 4.0), was Noto's shaded set: the same-topic panel named the glossy 3D emoji (Sam, 7 Dec 2026: point 2)
 NOTO = {"banana": ("emoji_u1f34c.png", "banana"), "note": ("emoji_u1f4d2.png", "note"), "warn": ("emoji_u26a0.png", "warn")}
 
 def emoji_size(f):
@@ -82,7 +88,7 @@ a = A.shot(B(1, 2, 3), "A_problem", "LayerStage", lambda r: {"worlds": [
     join="ep02-act02:ZB_screen",
     callback={"of": "act 2 W_young / ZA_irony", "why": "the same man, new problem: Young's own portrait is the one picture that says whose problem this is"})
 A.ov(a)["stickers"] = [{"srcId": "SRC-100", "file": YOUNG_P[1], "size": YOUNG_P[2], "at": [1330, 540], "w": 640, "atSec": round(A0 - a["start"], 2), "tilt": 1.5, "crop": [150, 150, 1300, 1800]}]
-A.name_chip(a, "Thomas Young", None, A0 + 0.2, look="period"); A.ov(a)["labels"][-1]["deviceStyle"] = "slash"   # quieter name chip (Sam, 6 Dec 2026 late; Search Party "/ Name")
+name(a, "Thomas Young", A0 + 0.2)   # the episode's name device (acts 1-2), 7 Dec 2026
 cue("SFX-026", A0 + 0.2, -26.0)
 
 # ================================================================ B · YOUR YELLOW (6.71-17.64): three real emoji on a phone screen, one yellow forms from them
@@ -90,11 +96,11 @@ Y_AT = word("yellow", 6.5)
 BAN, NOTE_, WARN_ = word("banana"), word("sticky", 9.0), word("warning")
 KEEP_AT = word("keep", 13.0)
 objs = []
-for k_, (f_, at_, x_) in enumerate([("emoji_u1f34c.png", BAN, 470), ("emoji_u1f4d2.png", NOTE_, 960), ("emoji_u26a0.png", WARN_, 1450)]):
-    objs.append({"srcId": "SRC-140", "file": EMOJI + f_, "size": emoji_size(f_), "at": [x_, 520], "w": 780, "rot": [-3, 2, -2][k_], "atSec": None,
+for k_, (f_, at_, x_) in enumerate([("emoji_u1f34c.png", BAN, 420), ("emoji_u1f4d2.png", NOTE_, 960), ("emoji_u26a0.png", WARN_, 1500)]):
+    objs.append({"srcId": "SRC-157", "file": EMOJI + f_, "size": emoji_size(f_), "at": [x_, 520], "w": 560, "rot": [-3, 2, -2][k_], "atSec": None,
                  "enter": {"kind": "setDown", "from": "top", "sec": 0.7}, "shape": "solid", "illustrative": False})
 # the emoji are stickers on the same kind of wall the lights later fall on (reference pairs: the channels never set objects on a grid field)
-b = A.objects_on_black(B(4, 5, 6, 7), "B_yellow", objs, uses=["SRC-140", "VIS-017", "VIS-020"], themeId=GRAPHITE,
+b = A.objects_on_black(B(4, 5, 6, 7), "B_yellow", objs, uses=["SRC-157", "VIS-017", "VIS-020"], themeId=GRAPHITE,
                        groundClass="BLK", groundClassWhy="the emoji big on near-black (Phil Edwards, 90s, 8:34; blind panel 6 Dec 2026: the grey wall read as ours)",
                        shotType="OBJ", shotTypeWhy="three real emoji set down on a phone screen, one at a time (Phil Edwards, Street View, 0:04; Howtown objects)")
 for o_, at_ in zip(b["props"]["objects"], [BAN, NOTE_, WARN_]):
@@ -256,7 +262,7 @@ W_ = A.shot(B(72, 73, 74, 75, 76, 77), "W_dalton", "KineticLine", {"lines": [], 
             ground={"kind": "photo", "srcId": "SRC-004", "file": DALTON[1], "size": DALTON[2], "zoom": 2.0, "focus": [0.5, 0.3], "push": 0.02},
             callback={"of": "act 1 F1_dalton", "why": "the question returns to the man himself; only his own print says whose eyes the speck came from"})
 A.ov(W_)["stickers"] = [{"srcId": "SRC-004", "file": DALTON[1], "size": DALTON[2], "at": [560, 540], "w": 860, "atSec": 0.1, "tilt": 1.0, "edge": 6}]
-A.name_chip(W_, "John Dalton", None, word("dalton", 184.0) + 0.1, until=word("not", 192.0) - 0.15, look="period"); A.ov(W_)["labels"][-1]["deviceStyle"] = "slash"
+name(W_, "John Dalton", word("dalton", 184.0) + 0.1, until=word("not", 192.0) - 0.15)
 shW = A.ov(W_).setdefault("shapes", [])
 for k_, (cx_, col_) in enumerate([(1240, RED), (1440, GREEN), (1640, BLUE)]):   # clear of the card (Sam, Gate 2 6 Dec 2026: "Red dot is also coming on Dalton's photo"; card-overlap-check)
     shW.append({"d": circ(cx_, 640, 80), "atSec": round(word("three", 186.5) - W_["start"] + 0.25 * k_, 2), "sec": 0.5, "fill": col_, "untilSec": round(word("never") + 1.0 - W_["start"], 2) if k_ == 1 else None})

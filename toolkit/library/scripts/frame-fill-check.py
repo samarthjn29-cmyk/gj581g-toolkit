@@ -22,7 +22,8 @@ for f in sorted(glob.glob(os.path.join(sys.argv[1],'*.jpg'))+glob.glob(os.path.j
 n=len(sorted(glob.glob(os.path.join(sys.argv[1],'*.jpg'))+glob.glob(os.path.join(sys.argv[1],'*.png')))) or 1
 print(f"{bad} sparse frames")
 # act gate measured on the channels (Sam, 6 Dec 2026 late): this check on 713 full-size channel frames at our tile size
-# flags 12% pooled, 0-28% by video (Howtown HT3 28%, Search Party SP3 20%). PASS up to 12%, WARN up to 28%, FAIL above.
+# flags 12% pooled, 0-28% by video (Howtown HT3 28%, Search Party SP3 20%); same-topic Vox VX6 Color names 27%, Howtown HT6 14%
+# (7 Dec 2026). PASS up to 12%, WARN up to 28%, FAIL above.
 r=100*bad/n; v='PASS' if r<=12 else 'WARN' if r<=28 else 'FAIL'
 print(f"ACT {v}: {bad}/{n} sparse ({r:.0f}%; channels pooled 12%, 0-28% by video)")
 sys.exit(1 if v=='FAIL' else 0)

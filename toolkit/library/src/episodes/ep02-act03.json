@@ -308,7 +308,7 @@
       "atSec": 0.64,
       "x": 120,
       "y": 880,
-      "size": 46,
+      "size": 56,
       "plain": false,
       "look": "period",
       "device": "name",
@@ -334,7 +334,7 @@
     "MOT-013",
     "VIS-058",
     "MOT-015",
-    "SRC-140",
+    "SRC-157",
     "VIS-017",
     "VIS-020",
     "LOK-009",
@@ -347,17 +347,17 @@
     "startSec": -1,
     "objects": [
      {
-      "srcId": "SRC-140",
-      "file": "public/assets/sources/noto_emoji_2026/emoji_u1f34c.png",
+      "srcId": "SRC-157",
+      "file": "public/assets/sources/twemoji_flat_2026/emoji_u1f34c.png",
       "size": [
-       512,
-       512
+       1024,
+       1024
       ],
       "at": [
-       470,
+       420,
        520
       ],
-      "w": 780,
+      "w": 560,
       "rot": -3,
       "atSec": 2.27,
       "enter": {
@@ -369,17 +369,17 @@
       "illustrative": false
      },
      {
-      "srcId": "SRC-140",
-      "file": "public/assets/sources/noto_emoji_2026/emoji_u1f4d2.png",
+      "srcId": "SRC-157",
+      "file": "public/assets/sources/twemoji_flat_2026/emoji_u1f4d2.png",
       "size": [
-       512,
-       512
+       1024,
+       1024
       ],
       "at": [
        960,
        520
       ],
-      "w": 780,
+      "w": 560,
       "rot": 2,
       "atSec": 3.61,
       "enter": {
@@ -391,17 +391,17 @@
       "illustrative": false
      },
      {
-      "srcId": "SRC-140",
-      "file": "public/assets/sources/noto_emoji_2026/emoji_u26a0.png",
+      "srcId": "SRC-157",
+      "file": "public/assets/sources/twemoji_flat_2026/emoji_u26a0.png",
       "size": [
-       512,
-       512
+       1024,
+       1024
       ],
       "at": [
-       1450,
+       1500,
        520
       ],
-      "w": 780,
+      "w": 560,
       "rot": -2,
       "atSec": 4.91,
       "enter": {
@@ -823,7 +823,7 @@
       "y": 850,
       "size": 84,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true
@@ -1416,7 +1416,7 @@
       "y": 870,
       "size": 56,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true,
@@ -1429,7 +1429,7 @@
       "y": 870,
       "size": 56,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true,
@@ -1442,7 +1442,7 @@
       "y": 850,
       "size": 84,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true
@@ -1768,7 +1768,7 @@
       "y": 870,
       "size": 60,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#F4EBDC",
       "align": "right",
       "halo": true,
@@ -1781,7 +1781,7 @@
       "y": 870,
       "size": 60,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#F4EBDC",
       "align": "left",
       "halo": true
@@ -1865,7 +1865,7 @@
       "y": 130,
       "size": 64,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#5A82FF",
       "align": "center",
       "halo": true
@@ -1877,7 +1877,7 @@
       "y": 130,
       "size": 64,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#3CD26E",
       "align": "center",
       "halo": true
@@ -1889,7 +1889,7 @@
       "y": 130,
       "size": 64,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#FF5446",
       "align": "center",
       "halo": true
@@ -2000,7 +2000,7 @@
       "y": 220,
       "size": 84,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#FF604E",
       "align": "left",
       "halo": true
@@ -2012,7 +2012,7 @@
       "y": 340,
       "size": 84,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#46D678",
       "align": "left",
       "halo": true
@@ -2024,7 +2024,7 @@
       "y": 460,
       "size": 84,
       "plain": true,
-      "face": "sans",
+      "face": "headline",
       "ink": "#628CFF",
       "align": "left",
       "halo": true
@@ -2370,7 +2370,7 @@
       "atSec": 1.61,
       "x": 120,
       "y": 880,
-      "size": 46,
+      "size": 56,
       "plain": false,
       "look": "period",
       "device": "name",

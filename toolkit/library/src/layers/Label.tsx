@@ -45,7 +45,7 @@ export type LabelSpec = {
   device?: "name" | "date";
   deviceColor?: string;
   // deviceStyle "slash" (Sam, 6 Dec 2026 late, "quieter" name chip; the blind panel named the yellow block as a tell):
-  // Search Party's "/ Name" chip (Serbian fans, 1:10): the name in the caption sans, white, after an accent slash, on a
+  // Search Party's "/ Name" chip (Serbian fans, 1:10): the name in the headline serif, white, after an accent slash, on a
   // dark translucent strip. "block" (default) is the accent block cut on a slant.
   deviceStyle?: "block" | "slash";
 };
@@ -102,13 +102,12 @@ export const Label: React.FC<{ spec: LabelSpec }> = ({ spec }) => {
       );
     }
     const fsN = spec.size ?? 56;
-    if (spec.deviceStyle === "slash") {
-      ensureFonts(["TXT-001"], regMode);
+    if (spec.deviceStyle === "slash") {   // in the episode's headline serif (Sam, 7 Dec 2026: "Use serif")
       return (
         <div style={{ position: "absolute", left: x, top: y, transform: `translateX(${tx})`, clipPath: clip }}>
           <div style={{ display: "inline-flex", alignItems: "baseline", gap: Math.round(fsN * 0.3), background: "rgba(10,10,12,0.62)", padding: `${Math.round(fsN * 0.16)}px ${Math.round(fsN * 0.42)}px` }}>
-            <span style={{ fontFamily: "Archivo", fontWeight: 800, fontSize: fsN, color: acc }}>/</span>
-            <span style={{ fontFamily: "Archivo", fontWeight: 800, fontSize: fsN, letterSpacing: "0.01em", color: "#F7F5F0", whiteSpace: "nowrap" }}>{spec.text}</span>
+            <span style={{ fontFamily: t.fonts.headline, fontWeight: t.fonts.headlineWeight, fontSize: fsN, color: acc }}>/</span>
+            <span style={{ fontFamily: t.fonts.headline, fontWeight: t.fonts.headlineWeight, fontSize: fsN, color: "#F7F5F0", whiteSpace: "nowrap" }}>{spec.text}</span>
           </div>
         </div>
       );

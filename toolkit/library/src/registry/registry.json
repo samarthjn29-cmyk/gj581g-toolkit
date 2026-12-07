@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T18:13:02.452Z",
+ "generated": "2026-12-07T00:46:36.421Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5446,6 +5446,18 @@
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3 N_maxwell, full frame, 'a prism can split the mix'. Limit: 1 shot per episode. Not for: a claim about Maxwell's own apparatus.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-157": {
+   "id": "SRC-157",
+   "folder": "11_Sources",
+   "name": "Twemoji_Flat_2026",
+   "paths": [
+    "public/assets/sources/twemoji_flat_2026/"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 B_yellow, the three yellow things on the screen, big on the episode's charcoal. Limit: 4 beats per episode (as SRC-140). Not for: anything that should read as a real object.",
    "maxBeats": null,
    "maxShare": null
   }
