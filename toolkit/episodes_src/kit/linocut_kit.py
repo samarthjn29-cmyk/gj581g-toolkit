@@ -1,0 +1,168 @@
+"""The linocut kit (LOK-039 Linocut Press; Sam, 7 Dec 2026: "Start the linocut from here itself and start building the
+necessary resources to push it for future videos."). Rules: library/rules/LINOCUT_STYLE.md. A LinoAct is the six-channel
+Act with the linocut's defaults, so an act generator assembles shots from recipes instead of improvising the look:
+
+    from linocut_kit import LinoAct
+    A = LinoAct(rows, words, "E02-A4")
+    A.paper_ground()                       # the one ground (cream paper)
+    A.evidence(B(1, 2), "D_retina", "SRC-162", src_file, why, colour=True, exhibit="THE RETINA · PHOTOGRAPH")
+    A.sweep(B(3), "D_carve", "SRC-162", src_file, at=word("back"), why="the photo becomes its carving")
+    A.plate(B(4), "E1_dna", drawn_png, why, shotType="MEC")      # our drawing, printed flat
+    A.mark(shot, "ring", (x, y), at, r=200)                       # saffron, carved
+    A.know(B(5), "G_know", "WHAT WE KNOW", lines)                 # the list on the paper
+    A.sound("roller", at)                                         # the press's own sounds, SFX-030
+
+Honesty (style sheet section 2): evidence() prints a REAL picture through `linocut.py ink` (every pixel keeps its place
+and tone order); carve/plate are our explanation and are never labelled as evidence. sweep() shows the real print first
+and carves it on screen. Exhibit labels name what the picture is (and a date), never a credit (credits go in the
+description: Sam, "No credits on screen")."""
+import hashlib, os, subprocess
+from six_channel_kit import Act, INKD
+
+THEME = "LOK-039"
+PRESS = "VIS-084"           # the linocut press (scripts/assets/linocut.py) as a registered tool
+PRINTS = "SRC-167"         # every print the press makes (11_Sources; the real source rides in the ground)
+SOUND = "SFX-030"           # LinoPress sound kit (scripts/lino-sfx.py)
+LIB = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "library"))
+OUT = "public/assets/sources/linocut/press/"   # every printed / carved file of every act lands here (hash-named)
+PAPER = "public/assets/sources/linocut/paper.jpg"
+SAFF = "#E8A92A"
+SFX = {"gouge": ("gouge_cut", 3, -16), "roller": ("ink_roller", 2, -18), "lift": ("paper_lift", 2, -18),
+       "set": ("paper_set", 2, -14), "thump": ("press_thump", 1, -12)}
+
+
+def press(mode, src, *flags):
+    """run the press once per (mode, source, flags): the output is named by a hash, so a rerun never re-prints and a
+    changed source never overwrites an earlier print (Drive copies are never overwritten)"""
+    key = hashlib.sha1((mode + "|" + " ".join(flags) + "|").encode() + open(os.path.join(LIB, src), "rb").read()).hexdigest()[:10]
+    ext = ".mp4" if mode == "sweep" else ".jpg"
+    out = OUT + f"{os.path.splitext(os.path.basename(src))[0]}_{mode}_{key}{ext}"
+    if not os.path.exists(os.path.join(LIB, out)):
+        os.makedirs(os.path.join(LIB, OUT), exist_ok=True)
+        subprocess.run(["python3", "scripts/assets/linocut.py", mode, src, out, *flags], cwd=LIB, check=True)
+    return out
+
+
+# The act file for a linocut act: "themeId": "LOK-039" and no LiftFinish (LOK-038 adds a contrast curve and vignette
+# that would grade the paper); preflight switches to lino-check.py on LOK-039.
+ACT_HEADER = {"themeId": THEME, "motionBlur": 6}
+
+
+class LinoAct(Act):
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.reserved = getattr(self, "reserved", {})
+        self._sfx_n = {}
+
+    # ---- grounds
+    @staticmethod
+    def paper_ground():
+        return {"kind": "photo", "srcId": PRINTS, "file": PAPER, "size": [1920, 1080], "zoom": 1.0, "focus": [0.5, 0.5], "push": 0.0}
+
+    def _stage(self, beats, sid, file, src, why, kind="image", push=0.02, shotType="FTM", ground_class="FTG", clip_start=0.0, uses=(), real=None, **kw):
+        w = {"atSec": -1, "srcId": PRINTS if file.startswith(OUT) else src, "file": file, "size": [1920, 1080], "kind": kind, "zoom": 1.0, "focus": [0.5, 0.5], "light": "none", "why": why}
+        # the ground the checks read: for evidence, the registered REAL file the print was made from (the screen shows
+        # its print, the world above); for plates, the plate itself
+        g = {"kind": "footage" if (real or file).endswith(".mp4") else "photo", "srcId": src, "file": real or file, "size": [1920, 1080], "push": push, **({"printed": file} if real else {})}
+        if kind == "video":
+            w["clipStartSec"] = g["clipStartSec"] = clip_start
+        return self.shot(beats, sid, "LayerStage", {"startSec": -1, "camera": {"pan": 0, "push": push}, "worlds": [w]},
+                         uses=["VIS-059", "MOT-016", PRESS, PRINTS, src] + list(uses), clean=True, themeId=THEME, groundInTheme=True,
+                         shotType=shotType, shotTypeWhy=why, groundClass=ground_class, groundClassWhy=kw.pop("groundClassWhy", why), ground=g, **kw)
+
+    # ---- recipes
+    def evidence(self, beats, sid, src, file, why, colour=False, exhibit=None, push=0.03, shotType="FTM", sound="roller", registered=None, **kw):
+        """a REAL photo printed in the channel's ink (linocut.py ink; --colour where colour is the point). 16:9 input."""
+        printed = press("ink", file, *(["--colour"] if colour else []))
+        d = self._stage(beats, sid, printed, src, why, push=push, shotType=shotType, real=registered or file, **kw)
+        d["linoColour"] = colour
+        if exhibit:
+            self.exhibit(d, exhibit)
+        if sound:
+            self.sound(sound, d["start"] + 0.05)
+        return d
+
+    def evidence_clip(self, beats, sid, src, file, why, clip_start=0.0, exhibit=None, shotType="FTM", sound=None, **kw):
+        """real footage printed in the ink (linocut.py inkclip): present-day footage on the channel's paper"""
+        need = round(self.BEAT[beats[-1]][1] - self.BEAT[beats[0]][0] + 1.0, 1)
+        key = hashlib.sha1(f"{file}|{clip_start}|{need}".encode()).hexdigest()[:10]
+        out = OUT + f"{os.path.splitext(os.path.basename(file))[0]}_inkclip_{key}.mp4"
+        if not os.path.exists(os.path.join(LIB, out)):
+            os.makedirs(os.path.join(LIB, OUT), exist_ok=True)
+            subprocess.run(["python3", "scripts/assets/linocut.py", "inkclip", file, out, "--ss", str(clip_start), "--t", str(need)], cwd=LIB, check=True)
+        d = self._stage(beats, sid, out, src, why, kind="video", push=0.0, shotType=shotType, real=file, clip_start=clip_start, **kw)
+        if exhibit:
+            self.exhibit(d, exhibit)
+        if sound:
+            self.sound(sound, d["start"] + 0.05)
+        return d
+
+    def sweep(self, beats, sid, src, file, at, why, colour=False, sec=1.4, exhibit=None, registered=None, **kw):
+        """registered: the source's registered file when `file` is a 16:9 working crop of it"""
+        """the signature move: the real print is carved into its linocut twin along a gouged edge, starting at `at`
+        (on the line that explains the photo). At most once an act (style sheet section 4)."""
+        assert not any(x.get("linoSweep") for x in self.shots), f"{sid}: the carve sweep is used once an act"
+        fl = ["--colour"] if colour else []
+        a, b = press("ink", file, *fl), press("carve", file, *fl)
+        s, e = self.BEAT[beats[0]][0], self.BEAT[beats[-1]][1]
+        lead, hold = round(at - s, 2), round(e - at - sec + 0.5, 2)
+        assert lead >= 0.6 and hold >= 0.8, f"{sid}: the sweep needs >= 0.6 s of the print before it and >= 0.8 s of the carving after"
+        key = hashlib.sha1(f"{a}|{b}|{sec}|{lead}|{hold}".encode()).hexdigest()[:10]
+        clip = OUT + f"{sid}_sweep_{key}.mp4"
+        if not os.path.exists(os.path.join(LIB, clip)):
+            subprocess.run(["python3", "scripts/assets/linocut.py", "sweep", a, b, clip, "--sec", str(sec), "--lead", str(lead), "--hold", str(hold)], cwd=LIB, check=True)
+        d = self._stage(beats, sid, clip, src, why, kind="video", push=0.0, uses=["MOT-017"], real=registered or file, **kw)
+        d["linoColour"] = colour
+        d["linoSweep"] = {"atSec": round(lead, 2), "sec": sec}
+        if exhibit:
+            self.exhibit(d, exhibit, until=at - 0.1)
+        self.sound("gouge", at + 0.1, db=-14, dur=sec)
+        self.sound("thump", at + sec - 0.05)
+        return d
+
+    def plate(self, beats, sid, drawn, why, shotType="MEC", mode="flat", colour=False, cuts=1.0, src=PRINTS, push=0.02, sound="set", **kw):
+        """our own drawing (ink / saffron / white shapes, 1920x1080 png) printed as a linocut plate; or mode='carve' on a
+        public-domain engraving / Firefly still (src = its own ID). Never presented as evidence."""
+        out = press(mode, drawn, *(["--colour"] if colour else []), *(["--cuts", str(cuts)] if cuts != 1.0 else []))
+        # a plate is a full-frame picture with words over it: one of the kit's empty carriers (rotated, never twice in a
+        # row, max 3 an act: repeat-check) over the plate as the ground, as photo_full does
+        comp, props, ids = self._carrier()
+        g = {"kind": "photo", "srcId": src, "file": out, "size": [1920, 1080], "zoom": 1.0, "focus": [0.5, 0.5], "push": push}
+        d = self.shot(beats, sid, comp, props, uses=ids + [PRESS, PRINTS] + ([src] if src != PRINTS else []), clean=True, themeId=THEME, groundInTheme=True, shotType=shotType, shotTypeWhy=why,
+                      groundClass="PAPER", groundClassWhy="the linocut paper: the one ground", ground=g, **kw)
+        if colour:
+            d["linoColour"] = True   # lino-check: its second block carries the subject's own colours
+        if sound:
+            self.sound(sound, d["start"] + 0.05)
+        return d
+
+    def know(self, beats, sid, title, lines, newPerReturn=1, start=-0.6, **kw):
+        """'What we know' set on the paper (WhatWeKnow board style, the paper colour as its field)"""
+        return self.shot(beats, sid, "WhatWeKnow", {"title": title, "style": "board", "field": "paper", "newPerReturn": newPerReturn, "numSize": 32, "startSec": start, "lines": lines},
+                         uses=["VIS-054", THEME], themeId=THEME, shotType="TXT", shotTypeWhy="the case list on the paper",
+                         groundClass="PAPER", groundClassWhy="the linocut paper: the one ground", ground=self.paper_ground(), groundInTheme=True, clean=True, **kw)
+
+    # ---- what sits on top
+    def say(self, d, text, at, x, y, size=64, ink=INKD, halo=False, **o):
+        o.setdefault("calm", True)
+        return super().say(d, text, at, x, y, size=size, ink=ink, halo=halo, **o)
+
+    def exhibit(self, d, text, at=None, until=None):
+        """mono caps exhibit label, lower left: what a real picture is (and its date). Not a credit."""
+        import re
+        assert not any(w in text.upper() for w in ("PEXELS", "UNSPLASH", "COMMONS", "CDC", "LICENCE", "LICENSE", "©", "PHOTO BY")), f"{d['id']}: exhibit names what it is, credits go in the description"
+        # yardstick-check's honesty-tag words (Sam, 6 Dec 2026: "Drop most honesty tags"; honesty goes in the narration)
+        assert not re.search(r"\bTODAY\b|\bNOT (THE|DALTON|HIS|HER|A|AN)\b|SIMULAT|ILLUSTRATION", text, re.I), f"{d['id']}: '{text}' is an honesty tag, not an exhibit label"
+        self.credit(d, text.upper(), at=at, until=until, x=120, y=990, align="left", ink=INKD)
+
+    def mark(self, sh, kind, at, at_sec, sound=True, **kw):
+        """a saffron mark, carved (rough edge, no glow), drawn on with the gouge sound"""
+        Act.mark(self, sh, kind, at, at_sec, pen=True, carved=True, **kw)
+        if sound:
+            self.sound("gouge", at_sec)
+
+    def sound(self, kind, at, db=None, **extra):
+        """the press's own sounds (SFX-030), variants rotated so no two in a row are the same file"""
+        stem, nv, d0 = SFX[kind]
+        i = self._sfx_n.get(kind, 0); self._sfx_n[kind] = i + 1
+        self.cue(SOUND, at, d0 if db is None else db, file=f"public/sfx/kit/linocut/{stem}_v{i % nv + 1}.wav", **extra)

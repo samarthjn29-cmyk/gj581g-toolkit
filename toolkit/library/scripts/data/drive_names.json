@@ -106,5 +106,9 @@
  "public/assets/sources/young_thomson1840_lawrence_wellcome.jpg": {
   "drive": "SRC-100_young_thomson1840_lawrence_wellcome.jpg",
   "sha1": "9ca6ecfb24abf64321614b41b32062b073b7f9d9"
+ },
+ "public/assets/sources/linocut/paper.jpg": {
+  "drive": "SRC-167_linocut_paper_v3_20261207.jpg",
+  "sha1": "6a2baf03ad2648074d2eb59a882baf505e9e1aea"
  }
 }

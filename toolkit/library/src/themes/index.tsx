@@ -7,9 +7,10 @@ import { useAsset, useRegistryMode } from "../registry";
 import { ensureFonts } from "../fonts";
 
 import { roseClay, forest } from "./twoTone";
+import { linocutPress } from "./linocutPress";
 export type { Theme };
 // One file per Theme_Library row in use. A theme may change from video to video; the episode overview records the pick.
-export const THEMES: Record<string, Theme> = { "LOK-009": warmGraphite, "LOK-001": archivalDesk, "LOK-033": studioCream, "LOK-034": cobaltStudio, "LOK-035": skyLilac, "LOK-036": roseClay, "LOK-037": forest };
+export const THEMES: Record<string, Theme> = { "LOK-009": warmGraphite, "LOK-001": archivalDesk, "LOK-033": studioCream, "LOK-034": cobaltStudio, "LOK-035": skyLilac, "LOK-036": roseClay, "LOK-037": forest, "LOK-039": linocutPress };
 export const DEFAULT_THEME = "LOK-009";
 
 const ThemeContext = createContext<Theme>(warmGraphite);

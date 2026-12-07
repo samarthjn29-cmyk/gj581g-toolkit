@@ -7,6 +7,9 @@
 set -u; ACT=$1; fail=0
 echo "== gate2-qa, checks without stills"; node scripts/gate2-qa.mjs "$ACT" --plan-only 2>/dev/null | sed -n '/--- critical/,$p'; node scripts/gate2-qa.mjs "$ACT" --plan-only >/dev/null 2>&1 || fail=1
 for c in marks-check.py ground-mix-check.py shot-mix-check.py motion-check.py overlay-check.py episode-repeat-check.py text-clash-check.py title-safe-check.py card-overlap-check.py specificity-check.py yardstick-check.py footage-res-check.py devices-check.py look-system-check.py; do
+  # linocut act (LOK-039): the ground-mix and shot-mix bands were measured on the six channels' non-paper frames; the
+  # style sheet (LINOCUT_STYLE.md section 6, Sam 7 Dec 2026) judges a paper act without them: lino-check + Designer
+  if [ "$c" = ground-mix-check.py ] || [ "$c" = shot-mix-check.py ]; then python3 -c "import json,sys;a=json.load(open(sys.argv[1]));sys.exit(0 if a.get('themeId')=='LOK-039' else 1)" "$ACT" && { echo "== $c skipped (linocut act, LINOCUT_STYLE.md 6)"; continue; }; fi
   out=$(python3 scripts/$c "$ACT" 2>&1); rc=$?
   if [ $rc != 0 ]; then fail=1; echo "== $c FAIL"; echo "$out" | grep -E "FAIL|OUTSIDE|CLASH|WARN|^  " | head -12; else echo "== $c ok"; fi
 done

@@ -37,16 +37,32 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
 - Marks are carved: rings and underlines in saffron with rough edges.
 - "What we know" is set on the paper (WhatWeKnow `style: board`, `field: #EFE6D2`).
 
-## 5. Sound (to build)
-A small kit, our sound signature: gouge cut (a mark), ink roller (a print appears), paper lift / set down (a print lands
-or leaves), press thump (a turn). Recorded or synthesised once, registered as SFX, used under about 1 in 3 cuts.
+## 5. Sound (built 7 Dec 2026: SFX-030 LinoPress)
+Our sound signature, own synthesis (`scripts/lino-sfx.py`, levelled -20 LUFS): gouge_cut v1-v3 (a carved mark drawing on;
+under the carve sweep), ink_roller v1-v2 (a print appears), paper_lift v1-v2 (a print leaves), paper_set v1-v2 (a print
+lands), press_thump v1 (a turn; the sweep's end). Files in `public/sfx/kit/linocut/` (Drive: Video Reference Library
+6_Sounds). Under about 1 in 3 cuts; never two within 0.4 s; press thump at most 2 an act. `LinoAct.sound()` rotates variants.
 
-## 6. Checks
-The colour and fill checks were calibrated on dark, colourful frames. On cream paper they misfire ("dull", "plain").
-Until they are re-measured for paper (planned), a linocut act is judged by: look-system (paper ground everywhere, inks
-only), look-repeat, overlay, title-safe, footage-res, and a Designer pass against this sheet. Real pages and photos are
-exempt from the dull share (Sam, 7 Dec 2026).
+## 6. Checks (built 7 Dec 2026)
+The colour and fill checks were calibrated on dark, colourful frames; on cream paper they misfire ("dull", "plain").
+A LOK-039 act switches automatically (plan-check.sh, preflight.sh): ground-mix and shot-mix bands are skipped, and
+`scripts/lino-check.py` replaces the dull / plain / sparse gates, per look-sheet frame: INKS (made frames 97%+ in paper /
+key ink / saffron, or the shot's own colour block), PAPER (made frames' border is the paper), INKED (6%+ printed),
+VALUE (luma spread 0.45+), SAFFRON (12% at most). A frame whose point is smallness carries `linoSparse` with its reason.
+Thresholds are provisional: re-measure on the first approved linocut act. Everything else still runs (marks, motion,
+overlay, repeats, look-repeat, text clash, title-safe, footage-res, devices), plus a Designer pass against this sheet.
+Real pages and photos are exempt from the dull share (Sam, 7 Dec 2026).
 
-## 7. Tools
-- `library/scripts/assets/linocut.py`: paper | ink [--colour] | carve [--colour] | flat [--cuts] | sweep.
-- Samplers: `episodes_src/WCL-E02/lino_sampler/` (assets and act file pattern).
+## 7. Tools (session A, 7 Dec 2026)
+- **Press** `library/scripts/assets/linocut.py` (VIS-084): paper | ink [--colour] | inkclip (real footage printed) |
+  carve [--colour] [--cuts] | flat [--cuts] | sweep [--lead --hold]. v3 cuts: single tapered gouge strokes along the
+  forms (flick cuts at block edges, clearing cuts inside, chatter ridges in cleared paper), firm chipped edges.
+- **Theme** LOK-039 Linocut Press (`src/themes/linocutPress.ts`): paper canvas, ink type, saffron pen, print-ink cone
+  colours, no grain / vignette. Act header `linocut_kit.ACT_HEADER` (no LiftFinish).
+- **Kit** `episodes_src/kit/linocut_kit.py`, `LinoAct(Act)`: evidence (photo printed), evidence_clip (footage printed),
+  sweep (MOT-017, once an act), plate (our drawing, flat or carved, on rotating carriers), know (list on the paper),
+  say (ink, no halo), exhibit (what it is; refuses credits and honesty-tag words), mark (saffron, carved, with the gouge
+  sound), sound (SFX-030). Prints land hash-named in `public/assets/sources/linocut/press/` under SRC-167; the real
+  source rides in each shot's ground, so checks and credits trace it.
+- Carved marks: `carved: true` on a pen mark (ShotOverlay): chipped edge, 10 px, no glow. WhatWeKnow `field: "paper"`.
+- Test: `episodes_src/WCL-E02/lino_sampler/make_lino_kit_test.py` (act 4 window 17.41-48.86 s, built only from the kit).

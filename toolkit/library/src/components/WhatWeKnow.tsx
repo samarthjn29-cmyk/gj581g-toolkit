@@ -21,7 +21,7 @@ export type WhatWeKnowProps = {
   side?: "left" | "right";
   startSec?: number;
   newPerReturn?: number;
-  field?: string; // board only: a full-frame colour field under the list (Search Party / PolyMatter colour fields); ink turns dark
+  field?: string; // "paper" (LOK-039, 7 Dec 2026): no field of its own, dark ink straight on the shot's paper ground. board only: a full-frame colour field under the list (Search Party / PolyMatter colour fields); ink turns dark
   style?: "card" | "board"; // board (Sam, 7 Dec 2026, act 4 Gate 2: "why our note writing style is same as previously used?"): no ruled paper; the list set large and upright on the shot's own ground, saffron numbers, filling the frame
   numSize?: number; // WCL-E02 act 4 Gate 2 (7 Dec 2026): line numbers at 32 px read at the channels' 2.0% text floor (default 24 keeps acts 1-2 as locked) // WCL-E02 act 1 Gate 2 v2 (2 Dec 2026): lines written on their words in this return (default 1; the list's first showing may write up to 3)
 };
@@ -62,7 +62,7 @@ export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", 
     const row = Math.min(190, 760 / Math.max(lines.length, 1));
     const ink = field ? "#1E1712" : "#F4EBDC", mark = field ? "#1E1712" : "#F2B233";   // saffron ink on a dark ground (Evidence Desk, 7 Dec 2026)
     return (
-      <AbsoluteFill style={{ opacity: pIn, background: field ?? "transparent" }}>
+      <AbsoluteFill style={{ opacity: pIn, background: field && field !== "paper" ? field : "transparent" }}>
         <div style={{ position: "absolute", left: 160, top: 96, fontFamily: t.fonts.mono, fontSize: 34, letterSpacing: 8, color: mark }}>{title}</div>
         <div style={{ position: "absolute", left: 160, top: 150, width: 1600 * pIn, height: 4, background: mark, opacity: 0.85 }} />
         {lines.map((l, i) => {

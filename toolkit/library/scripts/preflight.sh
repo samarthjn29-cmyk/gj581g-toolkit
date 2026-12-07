@@ -11,8 +11,11 @@ age=(datetime.date.today()-m).days
 print(f"channel grammar measured {m} ({age} days ago; refresh due after {d.get('max_age_days',60)})" + ("  WARN: STALE - run the grammar refresh before Gate 2 sign-off" if age>d.get('max_age_days',60) else ""))
 PY
 echo "== marks leave before the cut"; python3 scripts/marks-check.py "$ACT" || fail=1
+LINOACT=$(python3 -c "import json,sys;print(1 if json.load(open(sys.argv[1])).get('themeId')=='LOK-039' else 0)" "$ACT")
+if [ "$LINOACT" = 1 ]; then echo "== ground mix and shot mix: skipped on a linocut act (LINOCUT_STYLE.md section 6; judged by the paper gate and the Designer)"; else
 echo "== what is behind the subject, against the channels (CHANNEL_GRAMMAR tables C, D, F)"; python3 scripts/ground-mix-check.py "$ACT" | grep -E "FAIL|WARN|% of screen|ground mix|^overrides" || true; python3 scripts/ground-mix-check.py "$ACT" >/dev/null || fail=1
 echo "== shot-type mix, against the channels (CHANNEL_GRAMMAR table B)"; python3 scripts/shot-mix-check.py "$ACT" | grep -E "^(WARN|FAIL):|shot mix|drawn scene|overrides" || true; python3 scripts/shot-mix-check.py "$ACT" >/dev/null || fail=1
+fi
 echo "== joins and motion (motion study 3 Dec)"; python3 scripts/motion-check.py "$ACT" | grep -E "^joins|FAIL|WARN" ; python3 scripts/motion-check.py "$ACT" >/dev/null || fail=1
 echo "== what sits on top of the picture, against the channels (CHANNEL_GRAMMAR 'What sits on top')"
 ov=$(python3 scripts/overlay-check.py "$ACT" $( [ -d "$QA/look_sheet_frames" ] && echo --frames "$QA/look_sheet_frames" )); orc=$?
@@ -38,9 +41,14 @@ for r in range(H//300):
         t=im.crop((c*cw,r*300,c*cw+cw,r*300+270))
         if t.convert('L').getextrema()[1]>20: k+=1; t.save(f'/tmp/pf_tiles/t{k:02d}.png')
 PY
-python3 scripts/ground-flat-check.py /tmp/pf_tiles | grep -E "PLAIN|frames|ACT"; python3 scripts/ground-flat-check.py /tmp/pf_tiles >/dev/null || fail=1   # act rate against the channels (6 Dec 2026 late)
-echo "== colour and contrast (dull frames, act palette)"; SP=$(python3 -c "import json,sys;a=json.load(open(sys.argv[1]));b=a['beats'];import glob;n=len(glob.glob('/tmp/pf_tiles/*.png')) or 1;print(round((b[-1]['start']+b[-1]['dur'] if 'dur' in b[-1] else b[-1].get('end',204))/n,2))" "$ACT" 2>/dev/null || echo 6); EX=$(python3 scripts/dull-exempt-tiles.py "$ACT" "$QA" /tmp/pf_tiles); python3 scripts/colour-range-check.py /tmp/pf_tiles --spacing $SP ${EX:+--exempt $EX} | grep -E "FLAT|ONE-TONE|NO-ACCENT|ACT FAIL|ACT WARN|dull frames" || true; python3 scripts/colour-range-check.py /tmp/pf_tiles --spacing $SP ${EX:+--exempt $EX} >/dev/null || fail=1   # real pages/photos exempt from the dull share (Sam, 7 Dec 2026)   # run in seconds against the channels (6 Dec 2026 late)
-echo "== frame fill (FAIL on SPARSE, Sam 3 Dec)"; python3 scripts/frame-fill-check.py /tmp/pf_tiles | grep -E "SPARSE|frames|ACT"; python3 scripts/frame-fill-check.py /tmp/pf_tiles >/dev/null 2>&1 || fail=1   # act rate against the channels (6 Dec 2026 late)
+LINO=$(python3 -c "import json,sys;a=json.load(open(sys.argv[1]));print(1 if a.get('themeId')=='LOK-039' or any(b.get('themeId')=='LOK-039' for b in a['beats'][1:]) else 0)" "$ACT")
+if [ "$LINO" = 1 ]; then   # linocut act (LOK-039, LINOCUT_STYLE.md section 6): the dark-frame dull/plain/sparse gates misfire on paper
+  echo "== linocut paper gate (inks only, paper ground, inked, value range, saffron share)"; python3 scripts/lino-check.py "$ACT" "$QA" | grep -E "FAIL|WARN|lino check"; python3 scripts/lino-check.py "$ACT" "$QA" >/dev/null || fail=1
+else
+  python3 scripts/ground-flat-check.py /tmp/pf_tiles | grep -E "PLAIN|frames|ACT"; python3 scripts/ground-flat-check.py /tmp/pf_tiles >/dev/null || fail=1   # act rate against the channels (6 Dec 2026 late)
+  echo "== colour and contrast (dull frames, act palette)"; SP=$(python3 -c "import json,sys;a=json.load(open(sys.argv[1]));b=a['beats'];import glob;n=len(glob.glob('/tmp/pf_tiles/*.png')) or 1;print(round((b[-1]['start']+b[-1]['dur'] if 'dur' in b[-1] else b[-1].get('end',204))/n,2))" "$ACT" 2>/dev/null || echo 6); EX=$(python3 scripts/dull-exempt-tiles.py "$ACT" "$QA" /tmp/pf_tiles); python3 scripts/colour-range-check.py /tmp/pf_tiles --spacing $SP ${EX:+--exempt $EX} | grep -E "FLAT|ONE-TONE|NO-ACCENT|ACT FAIL|ACT WARN|dull frames" || true; python3 scripts/colour-range-check.py /tmp/pf_tiles --spacing $SP ${EX:+--exempt $EX} >/dev/null || fail=1   # real pages/photos exempt from the dull share (Sam, 7 Dec 2026)   # run in seconds against the channels (6 Dec 2026 late)
+  echo "== frame fill (FAIL on SPARSE, Sam 3 Dec)"; python3 scripts/frame-fill-check.py /tmp/pf_tiles | grep -E "SPARSE|frames|ACT"; python3 scripts/frame-fill-check.py /tmp/pf_tiles >/dev/null 2>&1 || fail=1   # act rate against the channels (6 Dec 2026 late)
+fi
 echo "== six-channel table with reference pairs (DESIGNER.md)"; if test -s "$QA/six_channel_check.md" && ! grep -q "| FIX" "$QA/six_channel_check.md"; then
   grep -qi "reference" "$QA/six_channel_check.md" || { echo "six_channel_check.md has no reference-pair column (closest channel frame per shot, CHANNEL_GRAMMAR examples)"; fail=1; }
 else echo "six_channel_check.md missing or has FIX rows"; fail=1; fi

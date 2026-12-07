@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T14:20:17.259Z",
+ "generated": "2026-12-07T14:52:45.664Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5568,7 +5568,8 @@
     "public/episodes/wcl-e02/04_dataviz_sampler.wav",
     "public/episodes/wcl-e02/04_flat_sampler.wav",
     "public/episodes/wcl-e02/04_desk_sampler.wav",
-    "public/episodes/wcl-e02/04_lino_sampler.wav"
+    "public/episodes/wcl-e02/04_lino_sampler.wav",
+    "public/episodes/wcl-e02/04_lino_kit_test.wav"
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 4 only. Limit: one act; private.",
@@ -5628,7 +5629,7 @@
   "SRC-167": {
    "id": "SRC-167",
    "folder": "11_Sources",
-   "name": "LinocutPress_Made_2026",
+   "name": "LinocutPress_Prints",
    "paths": [
     "public/assets/sources/linocut/paper.jpg",
     "public/assets/sources/linocut/retina_ink.jpg",
@@ -5637,10 +5638,63 @@
     "public/assets/sources/linocut/helix_tiny.jpg",
     "public/assets/sources/linocut/copier.jpg",
     "public/assets/sources/linocut/curve.jpg",
-    "public/assets/sources/linocut/lab_ink.mp4"
+    "public/assets/sources/linocut/lab_ink.mp4",
+    "public/assets/sources/linocut/press/"
    ],
    "status": "Active",
-   "use": "Best use: WCL-E02 linocut style sampler only. Limit: sampler. Not for: an act until Sam adopts the style.",
+   "use": "Best use: the prints of every linocut act (evidence printed in ink, carvings, plates, sweeps), as the world picture of a LinoAct shot; the real source rides in the same shot's ground. Limit: each print file once per episode unless the shot carries a callback; a print of real evidence never edited beyond the press's ink/colour pass. Not for: standing in for the real source's ID in credits (credits name the real source).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "LOK-039": {
+   "id": "LOK-039",
+   "folder": "5_Look_and_Color",
+   "name": "LinocutPress",
+   "paths": [
+    "src/themes/linocutPress.ts",
+    "public/assets/sources/linocut/paper.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: every shot of a linocut act (WCL-E02 act 4 on, later videos). Limit: theme rows have no beat cap; with it, real evidence goes through linocut.py ink, our drawings through flat, carvings never as evidence. Not for: acts 1-3 of WCL-E02 (locked in LOK-009).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "VIS-084": {
+   "id": "VIS-084",
+   "folder": "1_Visuals",
+   "name": "LinocutPressTool",
+   "paths": [
+    "scripts/assets/linocut.py",
+    "episodes_src/kit/linocut_kit.py"
+   ],
+   "status": "Active",
+   "use": "Best use: every picture of a linocut act passes through it once (real first, then engravings carved, then our drawings flat, Firefly carved last). Limit: carve/flat are never labelled as evidence; a carving is shown after or beside the real picture it comes from. Not for: real pages and documents (they keep their own paper, only toned).",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MOT-017": {
+   "id": "MOT-017",
+   "folder": "3_Motion",
+   "name": "CarveSweep",
+   "paths": [
+    "scripts/assets/linocut.py (sweep)",
+    "episodes_src/kit/linocut_kit.py (LinoAct.sweep)"
+   ],
+   "status": "Active",
+   "use": "Best use: the line that explains a real photo: proof, then explanation. Limit: max 1 per act (the kit asserts it), max 4 per episode; >= 0.6 s of the print before and >= 0.8 s of the carving after. Not for: drawings (nothing real to prove), or replacing a designed transition between shots.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SFX-030": {
+   "id": "SFX-030",
+   "folder": "6_Sounds",
+   "name": "LinoPress",
+   "paths": [
+    "public/sfx/kit/linocut/",
+    "scripts/lino-sfx.py"
+   ],
+   "status": "Active",
+   "use": "Best use: small sounds of the press under about 1 in 3 cuts of a linocut act, on the action they name. Limit: never two kit sounds within 0.4 s; never over a stressed spoken word; press_thump max 2 per act; max 30 cues per act. Not for: acts in other looks.",
    "maxBeats": null,
    "maxShare": null
   }

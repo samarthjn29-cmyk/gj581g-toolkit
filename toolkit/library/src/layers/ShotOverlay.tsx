@@ -33,7 +33,7 @@ import { DatelineTag, type DatelineTagProps } from "../components/DatelineTag";
 // "blue", "green", "red" underlined in blue, green and red). Never the theme accent.
 // pop / drawSec (motion study 3 Dec 2026, CHANNEL_GRAMMAR "Joins and motion" rule 4): a small mark pops on in 3-6 frames with no
 // overshoot (pop: frames, default 4); a line, route or underline draws on over drawSec (2-9 s)
-export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout" | "path"; atSec: number; pop?: number | boolean; drawSec?: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; offSec?: number; dim?: readonly [number, number, number, number]; text?: string; d?: string; width?: number; color?: string };
+export type OverlayMark = { kind: "ring" | "leader" | "underline" | "arrow" | "lit" | "callout" | "path"; atSec: number; pop?: number | boolean; drawSec?: number; at: readonly [number, number]; r?: number; ry?: number; to?: readonly [number, number]; pen?: boolean; offSec?: number; dim?: readonly [number, number, number, number]; text?: string; d?: string; width?: number; color?: string; carved?: boolean };
 // shapes (colour pass, 3 Dec 2026; WCL-E02 act 2 U): one drawn diagram held and built a piece per sentence (explaining
 // science), drawn where no real picture can show the thing (tag it ILLUSTRATION). Each shape is an SVG path in frame px:
 // its outline draws on over `sec` (default 0.6 s) from atSec, then its fill comes up over 0.4 s; `glow` gives a soft
@@ -96,6 +96,13 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
   const { fps } = useVideoConfig();
   return (
     <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
+      {/* carved (LOK-039 linocut, 7 Dec 2026): the mark cut, not drawn: a broken, chipped edge, no glow */}
+      <defs>
+        <filter id="lino-carved" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves={2} seed={7} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale={7} xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
       {marks.map((m, i) => {
         // offSec (3 Dec 2026, Sam: the ring "moves on to the next scene"): the mark leaves before the cut
         const q = m.offSec === undefined ? 1 : Math.min(1, Math.max(0, (m.offSec - frame / fps) / 0.3));
@@ -159,8 +166,8 @@ const Marks: React.FC<{ marks: OverlayMark[] }> = ({ marks }) => {
             return <path d={`M ${hx - s * Math.cos(ang - 0.45)} ${hy - s * Math.sin(ang - 0.45)} L ${hx} ${hy} L ${hx - s * Math.cos(ang + 0.45)} ${hy - s * Math.sin(ang + 0.45)}`} fill="none" stroke={pen} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />;
           })() : null;
           return (
-            <g key={i} opacity={0.92}>
-              <path d={d} fill="none" stroke={pen} strokeWidth={6.5} strokeLinecap="round" strokeLinejoin="round" pathLength={L} strokeDasharray={L} strokeDashoffset={L * (1 - e)} />
+            <g key={i} opacity={m.carved ? 1 : 0.92} filter={m.carved ? "url(#lino-carved)" : undefined}>
+              <path d={d} fill="none" stroke={pen} strokeWidth={m.carved ? 10 : 6.5} strokeLinecap="round" strokeLinejoin="round" pathLength={L} strokeDasharray={L} strokeDashoffset={L * (1 - e)} />
               {head}
             </g>
           );
