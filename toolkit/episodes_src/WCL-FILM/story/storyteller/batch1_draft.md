@@ -24,8 +24,8 @@ f0-14 | It starts with a flower. | | E2:a1-18a | The geranium block alone, centr
 
 **Feeling:** shock to wonder. Peak: f0-11 (the colour five people say no one had seen).
 **Anchor:** f0-05 (the viewer's guess, paid in ch3 f3-10).
-**Words:** 171 (budget 170, range 162-179).
-**Counts:** questions 1 (f0-05; 0.94/min, WARN, see note); reversals 0; jokes 0; named people 1 (Dalton). Ransome is held back
+**Words:** 171 (budget 170, range 162-179). Echo 7%.
+**Counts:** questions 1 (f0-05; 0.90/min, WARN, see note); reversals 0; jokes 0; named people 1 (Dalton). Ransome is held back
 to ch3 so ch0 stays at one name.
 
 ---
@@ -73,8 +73,8 @@ f1-37 | But a blue tint only explains colours if we know what colour is. And on 
 **Feeling:** curiosity. Peak: f1-10 "His brother, Jonathan."
 **Anchor:** f1-18 ("Maybe someone you know. Maybe you."); f1-02 (a flower you've walked past).
 **Plant:** f1-04 the weather diary (pays off f3-03).
-**Words:** 636 (budget 635, range 603-667).
-**Counts:** questions 2 (f1-08, f1-35; 0.50/min PASS, one in last 3 lines); reversals 1 (f1-37; 0.25/min); jokes 1 (f1-16;
+**Words:** 650 (budget 635, range 603-667). Echo 11%.
+**Counts:** questions 2 (f1-08, f1-35; 0.49/min PASS, one in last 3 lines); reversals 1 (f1-37; 0.25/min); jokes 1 (f1-16;
 0.25/min); named people 3 (Dalton, Jonathan, Newton; allowed 3).
 
 ---
@@ -105,13 +105,13 @@ f2-21 | And candlelight has far less blue in it than daylight. So by candle, Dal
 f2-22 | So the colour isn't in the flower. Or in the light. It happens where the light meets whoever is looking. | | E1:a5-05 | Case board: "flower" and "light" get a carved tick each.
 f2-23 | Two down, three to go. | | reflection (case board, U5) | Board: two ticks, three slots open.
 f2-24 | Which means Dalton's blue-jelly idea is still standing. A tint inside the eye would change which rays arrive. | | E1:a5-11, E1:a5-12 | Hinge (THEREFORE). The cut-away eye returns; blue hatching in the jelly.
-f2-25 | And how do you check the jelly inside an eye? Someone has to open it. And Dalton only has two. | | E1:a5-13, E1:a3-13 | Two carved eyes, closed. Last line lands dry, untagged.
+f2-25 | And how do you check that? Someone has to open one up. And Dalton only has two. | | E1:a5-13, E1:a3-13 | Two carved eyes, closed. Last line lands dry, untagged.
 
 **Feeling:** wonder. Peak: f2-13 "It's sorting them."
 **Anchor:** f2-15 (the little rainbow on your wall).
 **Cut as told:** the seven colours and music; Hooke. Also dropped "page ninety" to keep one key number (his age).
-**Words:** 413 (budget 415, range 394-436).
-**Counts:** questions 1 (f2-25, in last 3 lines; 0.39/min); reversals 1 (f2-19; 0.39/min); jokes 1 (f2-10; 0.39/min); named
+**Words:** 429 (budget 415, range 394-436). Echo 12%.
+**Counts:** questions 1 (f2-25, in last 3 lines; 0.37/min); reversals 1 (f2-19; 0.37/min); jokes 1 (f2-10; 0.37/min); named
 people 2 (Newton, Dalton; allowed 2).
 
 ---
@@ -148,7 +148,7 @@ f3-26 | Ransome's guess about the sensing part is a good one. But in eighteen fo
 **Feeling:** surprise. Peak: f3-13 "as great as ever".
 **Anchor:** f3-10 (your guess from the opening, paid).
 **Callbacks:** f3-03 diary (new fact: the last entry), f3-10/f3-11 the window (new fact: what he saw).
-**Words:** 480 (budget 475, range 451-499).
+**Words:** 477 (budget 475, range 451-499). Echo 8%.
 **Counts:** questions 1 (f3-10; 0.33/min); reversals 1 (f3-26; 0.33/min); jokes 1 (f3-23; 0.33/min); named people 2 (Dalton,
 Ransome; allowed 2). Brewster left unnamed (f3-16) to stay inside R4.
 
@@ -178,8 +178,8 @@ f4-19 | Someone needed a way in. And the way in was an idea one man had made fam
 
 **Feeling:** unease. Peak: f4-17 "People believed it could cost lives."
 **Anchor:** f4-16 (your red light).
-**Words:** 268 (budget 265, range 252-278).
-**Counts:** questions 1 (f4-18, in last 3 lines; 0.60/min, at the limit); reversals 0; jokes 0 (the Maxwell letter is funny
+**Words:** 277 (budget 265, range 252-278). Echo 0%.
+**Counts:** questions 1 (f4-18, in last 3 lines; 0.57/min); reversals 0; jokes 0 (the Maxwell letter is funny
 on its own, left untagged); named people 1 (Maxwell; allowed 1). Wilson, Holmgren, Tait and Young are described by role
 only, see note.
 
@@ -198,8 +198,9 @@ only, see note.
   years"; ch3 has Dalton's age plus "tens of thousands" (texture, not a key number).
 - **Bridges** (all different): f1-01 "So, here's the story."; f2-01 "Which takes us back a long way."; f3-01 "Which
   brings us back to Manchester."; f4-01 "Meanwhile, out in the world".
-- **Metrics:** run via a temporary JSON copy with a people roster (story_metrics.py and repeat_check.py); results in
-  the handback note.
+- **Metrics:** story_metrics.py (roster: Dalton, Jonathan, Newton, Ransome, Maxwell) and repeat_check.py run on a
+  temporary JSON copy in /tmp: 0 FAIL; one WARN (ch0 questions); echo 7/11/12/8/0%. No callbacks tagged yet; candidates
+  for a `callback` tag: f3-03 (diary), f3-10/f3-11 (window), f2-21 (candle).
 
 ## Requests (facts wanted, not in the allowed list)
 

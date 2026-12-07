@@ -1,0 +1,295 @@
+# Rows to check (291)
+
+Apply toolkit/story/FACTCHECK_CHECKLIST.md to each. Give: line | verdict (OK / no claim / FIX / OVERSTATED / WRONG) | evidence | replacement.
+
+- **f0-02** (narration): A surgeon cuts the back off a dead man's eye.
+- **f0-03** (narration): He holds it up, like a tiny window. And looks through it, at something scarlet.
+- **f0-04** (narration): The dead man asked him to.
+- **f0-05** (narration): Make your guess. Does the scarlet still look scarlet to him?
+- **f0-06** (narration): Pin it somewhere. You'll need it later.
+- **f0-07** (narration): The dead man is John Dalton.
+- **f0-08** (narration): To him, a pink flower looked almost sky-blue by day. He wanted to know why.
+- **f0-09** (narration): So badly that he gave his eyes to science to find out.
+- **f0-10** (narration): He never found out. But his eyes held the real answer all along, in what was left of them, for about a hundred and fifty years.
+- **f0-11** (narration): And that answer leads somewhere he could never have pictured. To a colour that five people say no one had seen before.
+- **f0-12** (narration): So here's what this film is really about. Where the colour you see is actually made.
+- **f0-13** (narration): We'll test five suspects. The flower. The light. The eye. And two more you carry around with you. Then we'll get to the answer.
+- **f0-14** (narration): It starts with a flower.
+- **f1-01** (narration): So, here's the story. Kendal, in the north of England. An autumn evening, seventeen ninety-two.
+- **f1-02** (narration): A young teacher named John Dalton is looking at a flower by candlelight. A geranium. Nothing rare. The kind you've probably walked past this week.
+- **f1-03** (narration): Quick picture of him. He's a Quaker. Plain clothes, plain words. And he writes everything down.
+- **f1-04** (narration): For more than fifty years, he'll keep a diary of the weather. Every single day.
+- **f1-05** (narration): By day, this flower has always looked to him almost exactly sky-blue.
+- **f1-06** (narration): Tonight, by the candle, it's different. In his own words, it is "astonishingly changed". It's now what he calls red.
+- **f1-07** (narration): He takes it for granted that everyone will see the same change. So he asks around.
+- **f1-08** (narration): So who's right about this flower?
+- **f1-09** (narration): His friends say it looks much the same by candle as by day. Only one person sees what Dalton sees.
+- **f1-10** (narration): His brother, Jonathan.
+- **f1-11** (narration): John wrote that his brother "saw it in the same light as myself".
+- **f1-12** (narration): There's another story about those two. It comes from a biography written long after John died, so it may have grown in the telling.
+- **f1-13** (narration): John passes a shop window in Kendal and buys his mother a pair of stockings. To him, a sensible dark colour.
+- **f1-14** (narration): His mother opens the present and says, "They're as red as a cherry, John!"
+- **f1-15** (narration): Both sons just see dark.
+- **f1-16** (narration): Two grown men, one pair of stockings, and a mother who is quite sure she's right.
+- **f1-17** (narration): And here's the thing. They aren't rare. About eight in a hundred men of European descent have some trouble telling certain reds and greens apart.
+- **f1-18** (narration): Maybe someone you know.
+- **f1-19** (narration): Nobody has ever told them their red is different. They use the same colour names as everyone else. Grass, cherries, sky.
+- **f1-20** (narration): Dalton, though, is a scientist. Knowing he's different isn't enough. He wants to know why.
+- **f1-21** (narration): About two years later, he takes it to the experts. Manchester, the last day of October, seventeen ninety-four.
+- **f1-22** (narration): He stands up in front of the town's Literary and Philosophical Society. The Lit and Phil, for short.
+- **f1-23** (narration): He reads them his first paper. And the subject is his own eyes.
+- **f1-24** (narration): It's careful work. He lists colours one by one, with examples anyone can check.
+- **f1-25** (narration): Here's one. The face of a laurel leaf, he says, is a good match to a stick of red sealing-wax. The wax people once used to seal letters.
+- **f1-26** (narration): To you, about as far apart as two things get. To him, a match.
+- **f1-27** (narration): Then the band of colours from a prism. That's a triangle of glass that throws colours on a wall.
+- **f1-28** (narration): The red end, he wrote, looks to him "little more than a shade, or defect of light". Almost no light at all.
+- **f1-29** (narration): Then he offers an explanation. Your eye isn't hollow. It's filled with clear fluids. The biggest is the clear jelly inside your eye.
+- **f1-31** (narration): His guess is that, in his eyes, that jelly isn't clear. It's tinted. In his words, "probably some modification of blue".
+- **f1-32** (narration): And honestly, it makes sense. Think of looking at the world through blue glass.
+- **f1-33** (narration): The tint soaks up much of the red and the green light. Reds and greens both look duller, and more like each other.
+- **f1-34** (narration): And at some point, he asks for exactly that: for his eyes to be examined after he dies. His biographer called it his "strongly expressed wish".
+- **f1-36** (narration): One thing, so you know what this isn't. This film is about where colour is made. Not colour names, not paint, not colour psychology.
+- **f1-35** (narration): So, where does colour actually live? Five suspects. First up, the flower itself.
+- **f1-37** (narration): But a blue tint only explains colours if we know what colour is. And on that, Dalton leans on a man who died long before he was born. Isaac Newton.
+- **f2-01** (narration): Which takes us back to sixteen sixty-six. At least, that's the date Newton gives, years later.
+- **f2-02** (narration): He's twenty-three. And he's just bought a triangular glass prism.
+- **f2-03** (narration): He darkens his room. He makes a small hole in his window shutter. And he lets in one thin beam of sunlight.
+- **f2-04** (narration): He puts the prism in the beam. And on the far wall, a long band of colours appears. Red to violet.
+- **f2-05** (narration): At the time, most people believed something simple. White light is pure. The glass changes it, and that makes the colours.
+- **f2-06** (narration): Newton suspects it's the other way round. So he sets up what he'll call the crucial experiment.
+- **f2-07** (narration): He lets just one colour through a hole in a board. Say, the blue. Then he sends it through a second prism.
+- **f2-08** (narration): If the glass makes colour, the second prism should turn it into something else. It doesn't.
+- **f2-09** (narration): A colour on its own, he wrote, "obstinately retained its colour". Whatever he did to it.
+- **f2-10** (narration): Stubborn stuff, light.
+- **f2-11** (narration): Then he runs it backwards. He gathers the spread-out colours with a lens. Where they meet, they make white again.
+- **f2-12** (narration): So the prism isn't making the colours.
+- **f2-13** (narration): It's sorting them.
+- **f2-14** (narration): Every kind of ray was in the sunlight all along. The glass just spreads them out.
+- **f2-15** (narration): If you've ever seen a little rainbow thrown on a wall by a window or a glass, you've seen the first half of his experiment.
+- **f2-16** (narration): Decades later, he publishes a book called Opticks. And in it there's a sentence that's easy to read past.
+- **f2-17** (narration): He wrote: "For the rays to speak properly are not coloured." In plain words, strictly speaking, the rays have no colour.
+- **f2-18** (narration): All they have, he says, is "a certain power and disposition to stir up a sensation of this or that colour". A kind of push.
+- **f2-19** (narration): But a geranium and a leaf still look different. Newton has an answer for that too.
+- **f2-20** (narration): Things send back some kinds of light more than others. The leaf sends back one mix, the geranium another. Neither paints the light. Each chooses from it.
+- **f2-21** (narration): And candlelight has far less blue in it than daylight. So by candle, Dalton's flower has a different mix to choose from.
+- **f2-22** (narration): So the colour isn't in the flower. Or in the light. It happens where the light meets whoever is looking.
+- **f2-23** (narration): Two down, three to go.
+- **f2-24** (narration): Which means Dalton's blue-jelly idea is still standing. A tint inside the eye would change which rays arrive.
+- **f2-25** (narration): And how do you check that? Someone has to open one up. And Dalton only has two.
+- **f3-01** (narration): Now, back to Manchester. July, eighteen forty-four. Someone is about to do exactly that.
+- **f3-02** (narration): John Dalton is seventy-seven now, and famous. His theory of the atom has made his name.
+- **f3-03** (narration): On the evening of the twenty-sixth, he makes one last entry in that weather diary. He wrote: "Little rain this day."
+- **f3-04** (narration): Early the next morning, he's found collapsed in his room. He dies before a doctor can get there.
+- **f3-05** (narration): The doctor who comes is a surgeon named Joseph Ransome. The surgeon from the start of this film. All he can do now is what Dalton asked.
+- **f3-06** (narration): The next day, Ransome looks at the eyes where they are. They look normal. So he removes them, to study them properly.
+- **f3-07** (narration): He collects the fluids of the first eye into watch-glasses. Small, shallow, curved glass dishes, like the glass over a pocket watch's face.
+- **f3-08** (narration): The clear liquid at the front, he writes, is "perfectly pellucid". See-through. And the jelly, the one Dalton blamed, is "also perfectly colourless".
+- **f3-09** (narration): The lens is a little yellowish. Normal at his age. Most people's lenses yellow a bit as they get older. No blue.
+- **f3-10** (narration): Now the second eye. Remember the guess?
+- **f3-11** (narration): He cuts away the back, holds it up like a little window, and looks through it at things that are scarlet and green.
+- **f3-12** (narration): If Dalton is right, the scarlet should look dull and dark.
+- **f3-13** (narration): It doesn't. The difference between the colours, Ransome writes, "was as great as ever".
+- **f3-14** (narration): It might be the most literal attempt in history to see the world through someone else's eyes. And the world looks just as it always did.
+- **f3-15** (narration): So Dalton's theory is wrong. Not a little wrong.
+- **f3-16** (narration): Ransome talks it over with a Scottish scientist who studied light. They agree on where the trouble lies.
+- **f3-17** (narration): In their words, "some deficient sensorial or perceptive power, rather than from any peculiarity in the eye itself".
+- **f3-18** (narration): In plain words, the eye was fine as a window. Whatever was different was in the part that does the sensing.
+- **f3-19** (narration): A couple of weeks later, Manchester gives Dalton a public funeral. Tens of thousands of people file past his coffin.
+- **f3-20** (narration): Very few of them know his eyes have already been taken out.
+- **f3-21** (narration): And Ransome doesn't throw them away. He keeps them dried, in air, not in any fluid. And fragments survive.
+- **f3-22** (narration): First a Manchester student hall named after Dalton keeps them. Then the Lit and Phil, where he read his first paper.
+- **f3-23** (narration): They narrowly survive wartime air raids. Not a sentence you expect to say about an eye.
+- **f3-24** (narration): Today they're with the Science Museum Group, in Manchester. Listed simply as "Remains of John Dalton's eyes".
+- **f3-25** (narration): Three down, two to go.
+- **f3-26** (narration): Ransome's guess about the sensing part is a good one. But in eighteen forty-four, nobody can look at that part closely enough to check.
+- **f4-01** (narration): Meanwhile, out in the world, that difference was starting to matter.
+- **f4-02** (narration): Edinburgh, eighteen fifty-five. Out comes what's been called the first book on colour blindness.
+- **f4-03** (narration): Look at its subtitle. "The danger attending the present system of railway and marine coloured signals."
+- **f4-04** (narration): Trains and ships were talking in colour. And not everyone heard the same thing.
+- **f4-05** (narration): The book even reprinted a letter from James Clerk Maxwell.
+- **f4-06** (narration): His colour top: paper discs on a spinning top. Spin it, and the colours blur into one you can measure.
+- **f4-07** (narration): Later, he wrote to an old friend about one of his students.
+- **f4-08** (narration): He wrote: "I have got a good specimen of colour blindness in my class. I experimented on him yesterday."
+- **f4-10** (narration): Then it stopped being funny.
+- **f4-11** (narration): Sweden, a November night in eighteen seventy-five. Near Lagerlunda, two express trains collide head-on.
+- **f4-12** (narration): Nine people are killed.
+- **f4-13** (narration): A Swedish physiologist, someone who studies how the body works, blamed colour blindness in the driver, or his oiler. Both had died, so neither was ever tested.
+- **f4-14** (narration): Testing of railway staff followed anyway, with coloured wool.
+- **f4-15** (narration): In twenty twelve, a fresh look concluded the crash "cannot be attributed to color blindness alone".
+- **f4-16** (narration): Think of the last time you stopped at a red light without thinking. You trusted a colour. So did every driver at those signal lamps.
+- **f4-17** (narration): Whatever caused that crash, colour blindness wasn't a curiosity anymore. People believed it could cost lives.
+- **f4-18** (narration): So the question got urgent. How do you find what's different in an eye, when opening it isn't enough?
+- **f4-19** (narration): Someone needed a way in. And the way in was an idea one man had made famous decades before.
+- **f5-01** (narration): Thomas Young had a problem.
+- **f5-02** (narration): A London doctor, in Dalton's lifetime, stuck on something you do every waking second.
+- **f5-04** (narration): So how does one tiny spot at the back of your eye tell them all apart?
+- **f5-05** (narration): The obvious answer is a detector for every colour. One for yellow. One for orange. One for that exact teal.
+- **f5-06** (narration): Young went the other way. Each point of the retina, the back of your eye, he said, has only a small number of kinds of sensitive particle. Just three.
+- **f5-08** (narration): He wasn't the first to suggest three. He made the idea famous.
+- **f5-09** (narration): Three kinds. For every colour there is. Sounds like a cheat, honestly.
+- **f5-10** (narration): So check it. Right now.
+- **f5-12** (narration): Keep that yellow in mind.
+- **f5-13** (narration): Under a strong magnifier, it looks something like this.
+- **f5-16** (narration): [short pause] That yellow is red light plus green light. That's it.
+- **f5-19** (narration): Maxwell, the spinning-top man, spotted the one difference. A prism can split the mix. Your eye can't.
+- **f5-20** (narration): Your phone has been pulling this trick on you all day. Nicely done, phone.
+- **f5-21** (narration): Today we know what Young's three are. Three kinds of light-sensitive cell at the back of your eye, called cones.
+- **f5-22** (narration): Light comes in waves, longer and shorter. So each cone is named for the band it answers most. Long-wave, middle-wave, short-wave. L, M and S.
+- **f5-24** (narration): You'll hear them nicknamed red, green and blue. Just nicknames.
+- **f5-25** (narration): Stay with me. This is the whole trick.
+- **f5-26** (narration): One spot. Any light. Three numbers.
+- **f5-26b** (narration): Whatever light lands there gets boiled down to how strongly it excites your L cones. Your M cones. Your S cones.
+- **f5-28** (narration): That's your screen's yellow. Different light. Same three numbers.
+- **f5-29** (narration): One honest footnote. What you see also depends on what's around it, and on what you just looked at. We'll come back to that.
+- **f5-30** (narration): Young had a guess about Dalton, too. He'd read the paper with the leaf and the sealing-wax.
+- **f5-31** (narration): First, he pointed out that no anatomist had ever seen Dalton's blue fluid. In his words, it "has never been observed by anatomists".
+- **f5-32** (narration): Then his own idea. He wrote:
+- **f5-34** (narration): In today's words, he thought Dalton was missing the long-wave cone. The so-called red one.
+- **f5-35** (narration): Most people since Young had guessed the same.
+- **f5-36** (narration): Now here's the part that gets me.
+- **f5-37** (narration): Young's three is exactly the tool you'd need to check Dalton's eyes.
+- **f5-39** (narration): Hold that number. Three.
+- **f5-40** (narration): Suspect four. The cones. And this one might be guilty.
+- **f5-41** (narration): Looking through Dalton's eye wasn't enough. Testing Young meant going much smaller.
+- **f5-42** (narration): So how do you read what's left of a dried eye?
+- **f6a-01** (narration): It would take two things. Find the right genes. Then read them from almost nothing.
+- **f6a-02** (narration): The first came in nineteen eighty-six. Jeremy Nathans and colleagues found the genes for the three cone pigments.
+- **f6a-03** (narration): The genes for the long-wave and middle-wave pigments sit side by side, on the X chromosome. Remember that.
+- **f6a-04** (narration): And changes in that pair turned out to cause red-green colour blindness.
+- **f6a-05** (narration): The second came in nineteen ninety-five. A team in London and Cambridge: Hunt's team, after David Hunt, the first name on their paper.
+- **f6a-06** (narration): What they had was a speck. Dried tissue, no bigger than about a millimetre, taken from what they judged to be the retina.
+- **f6a-07** (narration): That holds only a tiny amount of DNA.
+- **f6a-08** (narration): So they copied short stretches of the colour-pigment genes. Then copied the copies. Millions of times over.
+- **f6a-10** (narration): Now, if you're a sceptic, and you should be, here's your question.
+- **f6a-12** (narration): Fair. Check one: they took samples from inside the eye. Sterile gloves. A fresh room.
+- **f6a-13** (narration): That's one check.
+- **f6a-14** (narration): Check two: every copying run used a different piece. Same result, every time.
+- **f6a-15** (narration): That's two.
+- **f6a-16** (narration): Check three is the sneaky one, and it answers your question best. Stray DNA tends to add things. It can't easily make a gene vanish.
+- **f6a-17** (narration): An absence is hard to fake.
+- **f6a-18** (narration): So open that long book at the L and M page.
+- **f6a-19** (narration): On a typical page, both rise. L. Then M.
+- **f6a-21** (narration): And next to it... nothing. No trace of a middle-wave gene.
+- **f6a-22** (narration): The copier ran fine on L, right next door. So the speck was readable. The M tray just stayed empty.
+- **f6a-23** (narration): Young bet on the long-wave one. The so-called red one.
+- **f6a-24b** (narration): The answer Dalton gave his eyes for. Just very, very late.
+- **f6a-25** (narration): Missing the middle-wave pigment entirely has a name. Dalton was a deuteranope.
+- **f6a-26** (narration): So Young was right about three. And wrong about which one.
+- **f6a-28** (narration): To be fair, Dalton's own "defect of light" had pointed Young at red. And Hunt's team found Dalton's descriptions fit the new answer at least as well as the old.
+- **f6a-29** (narration): Now you. Count your cones. At the back of your eyes right now: L, M and S. Three kinds. Probably.
+- **f6a-30** (narration): Your L and M genes sit on your X chromosome too. Men have one X. Women have two.
+- **f6a-31** (narration): That's a big part of why red-green colour blindness is far more common in men.
+- **f6a-32** (narration): Dalton's exact kind, no working M pigment at all, turns up in about one man in a hundred of European descent.
+- **f6a-33** (narration): Pick a dozen men you know of European descent. Odds are at least one sees some colours differently from most people.
+- **f6b-01** (narration): Still, there's the geranium from Kendal.
+- **f6b-03** (narration): The tempting answer is a filter. Take the green light out, leave everything else the same.
+- **f6b-04** (narration): He'd already tried a filter idea once. The blue fluid. That went well.
+- **f6b-05** (narration): But nothing is filtering out the green.
+- **f6b-05b** (narration): His middle number was simply never there.
+- **f6b-06** (narration): With only two numbers, lots of colours that look different to you land on the same pair.
+- **f6b-07** (narration): They fold onto one simpler scale. Call it the fold.
+- **f6b-08** (narration): Drawn simply, the fold is a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.
+- **f6b-09** (narration): In daylight, his pink geranium lands on the blue side of the grey.
+- **f6b-10** (narration): Now light a candle. Remember, candlelight has far less blue in it than daylight.
+- **f6b-12** (narration): Here's a version on your screen. Simulated. A computer's best guess at which colours fold together for him.
+- **f6b-13** (narration): First, a real geranium in daylight. Then the same photo, computed for an eye with no M cone. The pink goes pale and washed out.
+- **f6b-14** (narration): Light the candle, and it drifts toward the shades he'd confuse with red.
+- **f6b-15** (narration): For one second, this is about as close as anyone can get to his flower.
+- **f6b-16** (narration): And it isn't only a computer talking. Hunt's team showed the same kind of flower to a modern deuteranope.
+- **f6b-18** (narration): Just what Dalton described, by his own candle.
+- **f6b-19** (narration): Here's the limit, though. A computer can only map the fold.
+- **f6b-20** (narration): It can't compute how those colours felt to him. Whatever you see on screen right now is yours, not his.
+- **f6b-22** (narration): Verdict on the cones: they explain Dalton.
+- **f6b-23** (narration): But a cone's number isn't a colour yet. Somewhere after the cones, three numbers become the red you see.
+- **f6b-24** (narration): So where does that happen?
+- **f7a-01** (narration): And you can catch it happening. On this screen. Right now.
+- **f7a-02** (narration): Remember that footnote from earlier. What you see also depends on what you just looked at. Here's that part.
+- **f7a-03** (narration): Try this. A coloured patch is about to appear. Stare at the small dot in its middle for about thirty seconds. Blink if you have to. Just don't look away.
+- **f7a-04** (narration): When it turns white, keep your eyes on the dot. Don't chase it.
+- **f7a-07** (narration): There. A faint patch, in the opposite colour. Most people see it. If you missed it, scrub back. Honestly, it's worth thirty seconds.
+- **f7a-08** (narration): Your screen didn't flicker. It's showing plain white. That colour isn't in the light reaching you.
+- **f7a-11** (narration): The surgeon with the watch-glass searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.
+- **f7a-12** (narration): And look which colour you got. Not just any colour. The opposite one.
+- **f7a-13** (narration): In the eighteen-seventies, a German physiologist named Ewald Hering, working in Prague, pointed out something odd.
+- **f7a-14** (narration): You can see a reddish yellow. Orange, basically. Or a bluish green.
+- **f7a-15** (narration): Now try to picture a reddish green. Or a yellowish blue. Take a second.
+- **f7a-16** (narration): Nobody sees those. Not you, not anyone.
+- **f7a-17** (narration): Mix red light and green light, and you don't get a reddish green. You get yellow.
+- **f7a-18** (narration): So he proposed that colours come in opposed pairs. Red against green. Yellow against blue. Light against dark.
+- **f7a-19** (narration): Call them the pairs.
+- **f7a-20** (narration): On Hering's idea, that's your afterimage. One side of a pair worn out, so its partner shows through.
+- **f7a-21** (narration): In the nineteen-fifties, two researchers put numbers on the pairs, by measuring how much of each colour's opposite it took to cancel it out.
+- **f7a-24** (narration): So, was Hering right? Partly. His pairs sent people looking for that wiring in the eye.
+- **f7a-25** (narration): Today we know the eye does compare its cones. Nerve cells in the retina and brain subtract one cone's signal from another's.
+- **f7a-26** (narration): That echoes Hering's pairs. But those channels don't line up neatly with red-green and blue-yellow.
+- **f7a-27** (narration): And how the brain gets from them to the colours we name is still argued over.
+- **f7a-28** (narration): His observation still stands, though. Try as you like, you won't find a reddish green.
+- **f7b-01** (narration): Now, here's where it gets properly odd. Hering's pairs are about one patch of colour. Land went after a whole scene.
+- **f7b-02** (narration): Nineteen fifty-nine. Edwin Land, the man behind Polaroid's instant camera, takes two black-and-white photos of the same scene. One through a red filter. One through a green filter.
+- **f7b-03** (narration): Then he projects them, one on top of the other. One through red light. The other in plain white light.
+- **f7b-04** (narration): So you'd expect reds, whites and pinks. That's all.
+- **f7b-05** (narration): [short pause] Instead, people saw a surprisingly wide range of colours.
+- **f7b-06** (narration): Green peppers. A yellow lemon. A blue pattern on a plate.
+- **f7b-07** (narration): Later, Land built patchwork boards of coloured paper.
+- **f7b-08** (narration): He could change the lights on them. Until a white patch and a green patch sent exactly the same light to the eye.
+- **f7b-09** (narration): The white still looked white. The green still looked green.
+- **f7b-10** (narration): His explanation: a patch's colour depends on how it compares with everything around it. Not just on the light coming from it.
+- **f7b-12** (narration): That's the other half of the footnote. What's around it.
+- **f7b-13** (narration): All of that was lab work. Then the internet got involved.
+- **f7b-14** (narration): In February twenty fifteen, a photo of a dress went viral.
+- **f7b-15** (narration): Some people saw white and gold. Others saw blue and black, which is what the real dress is. You might have been one of them.
+- **f7b-16** (narration): In one online survey, a little over half said blue and black. About three in ten said white and gold. [deadpan] And about one in ten went for something else again. Blue and brown.
+- **f7b-17** (narration): That's one survey, mind you. In others, the split came out differently.
+- **f7b-18** (narration): Here's the leading explanation, and it's only that. The photo hides what light the dress is in.
+- **f7b-19** (narration): If your brain assumes cool, bluish light, like shade or daylight, it removes some blue. And you get white and gold.
+- **f7b-20** (narration): If it assumes warm indoor light, it removes some yellow. And you get blue and black.
+- **f7b-21** (narration): Studies back this up. But it isn't the whole story, and scientists still argue about the rest.
+- **f7b-22** (narration): Nobody looking at it was broken. Same pixels, two brains, two best guesses about the light.
+- **f7b-23** (narration): One guess happens to match the real dress. Both are the kind of guess your brain makes every second.
+- **f7b-25** (narration): Suspect five. The brain.
+- **f7b-26** (narration): It takes three numbers from your cones and edits them. Against what you just looked at. Against what's around it. Against its guess about the light.
+- **f7b-27** (narration): So the brain makes colour from whatever numbers it's sent. Which means you could try something sneaky. What if you sent it numbers no light can?
+- **f8-01** (narration): Here's one. Just the middle number. No L. No S. Only M.
+- **f8-02** (narration): Picture one kind of cone talking, all on its own. The middle one.
+- **f8-03** (narration): Your first guess is probably green. It is the so-called green cone, after all.
+- **f8-04** (narration): Here's the catch. No natural light can test that guess.
+- **f8-05** (narration): M's band sits between L and S, and overlaps both.
+- **f8-06** (narration): So any light that sets off M sets off a neighbour too. M never gets to talk alone.
+- **f8-07** (narration): Drawn simply, it's a choir where the middle singer can't go solo. Whatever note you play, the singers either side join in.
+- **f8-08** (narration): Unless you stop choosing the light, and start choosing the cones.
+- **f8-09** (narration): In twenty twenty-five, a team at UC Berkeley and the University of Washington tried exactly that.
+- **f8-10** (narration): They mapped single cones in a small patch of retina.
+- **f8-11** (narration): Then, with tiny laser doses, they set off the M cones as nearly alone as they could. The middle singer, solo. Nearly.
+- **f8-12** (narration): Five people looked in. Three of them were authors of the paper, including the two lead scientists.
+- **f8-13** (narration): Imagine being them. Looking into your own experiment, after all that work.
+- **f8-14** (narration): They described a blue-green "of unprecedented saturation".
+- **f8-15** (narration): Saturation is roughly how strong a colour is. How un-washed-out. The opposite of that washed-out geranium from earlier.
+- **f8-16** (narration): They named it olo. The name is usually explained as zero, one, zero. No L, full M, no S.
+- **f8-17** (narration): Three numbers again. Just a set no natural light can deliver.
+- **f8-18** (narration): The aim wasn't perfect, and the team says so. They call it a partial success.
+- **f8-19** (narration): And at least one outside scientist disputes calling it a new colour.
+- **f8-20** (narration): Think of the red, green and blue dots on your screen. None of them can set off M alone. So no screen can show olo. Not this one either.
+- **f8-21** (narration): Roorda, from the team, says the version on a screen "absolutely pales by comparison".
+- **f8-22** (narration): So we're not even trying. That block stays empty.
+- **f8-23** (narration): Now look at which cones they aimed at.
+- **f8-24** (narration): M cones. The kind that carry the middle-wave pigment.
+- **f8-25** (narration): [short pause] That's the pigment Dalton's DNA showed he lacked.
+- **f8-26** (narration): The number Dalton never had... set off nearly on its own.
+- **f8-28** (narration): Five people called it blue-green. Words they could share.
+- **f8-29** (narration): But does their blue-green look the same inside each of them?
+- **f9-01** (narration): That question is older than this whole story. Older than Dalton's flower.
+- **f9-02** (narration): In Kendal, by one candle, his sky-blue geranium turned red. To him.
+- **f9-05** (narration): In sixteen ninety, the philosopher John Locke asked a strange question.
+- **f9-06** (narration): Take a violet, which looks blue to you, and a yellow marigold. What if the violet gave me the sight the marigold gives you, and the other way round?
+- **f9-07** (narration): We'd both still call the violet blue. Nobody could ever tell.
+- **f9-08** (narration): And to be fair to him, Locke thought it most likely our sights are very nearly alike. He raised the question, then set it aside.
+- **f9-09** (narration): So here's where colour lives.
+- **f9-10** (narration): Not in the flower. Not in the light. Not in the fluid.
+- **f9-11** (narration): It's made by your cones and your brain, from three numbers. By whoever is looking.
+- **f9-12** (narration): Case closed. Mostly.
+- **f9-13** (narration): Whether my red feels like yours is still open. Locke's question outlived all of it. Even the lasers.
+- **f9-14** (narration): Dalton never got his answer. His eyes did, just not the way he guessed. He left us those eyes, and his own words.
+- **f9-15** (narration): So here's one for tonight. Light a candle. Turn every other light off. Look at something pink by its light alone.
+- **f9-16** (narration): For most of you, it'll still look pink. That's what his friends saw, too.
+- **f9-17** (narration): Either way, you're standing where Dalton stood. A flower, a candle, and a word for what you see.
+- **f9-18** (narration): His word, by candlelight, was "what I called red".
