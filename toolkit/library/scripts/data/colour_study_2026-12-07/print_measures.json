@@ -1,0 +1,1354 @@
+[
+ {
+  "group": "Hiroshige",
+  "title": "Hamamatsu, from the series \"Fifty-three Stations of the Tokaido (Tokaido gojusan tsugi),\" also known as the Tokaido with Poem (Kyoka iri Tokaido)",
+  "date": "c. 1837/42",
+  "medium": "Color woodblock print; chuban",
+  "id": 4371,
+  "inks": 5,
+  "paper": "#E4D7B5",
+  "paper_share": 0.49,
+  "key": "#4D4939",
+  "key_L": 31,
+  "key_share": 0.21,
+  "accent": "#7E6641",
+  "accent_share": 0.089,
+  "accent_chroma": 25,
+  "accent_xy": [
+   0.53,
+   0.59
+  ],
+  "dark": 0.15,
+  "mid": 0.32,
+  "light": 0.53,
+  "chromatic": 0.16,
+  "hue_families": 3,
+  "palette": [
+   [
+    "#E4D7B5",
+    0.49
+   ],
+   [
+    "#4D4939",
+    0.21
+   ],
+   [
+    "#83A791",
+    0.15
+   ],
+   [
+    "#A99574",
+    0.09
+   ],
+   [
+    "#7E6641",
+    0.04
+   ]
+  ]
+ },
+ {
+  "group": "Hiroshige",
+  "title": "Mitsuke: Ferries Crossing the Tenryu River (Mitsuke, Tenryugawa funawatashi), from the series \"Fifty-three Stations of the Tokaido (Tokaido gojusan tsugi),\" also known as the Tokaido with Poem (Kyoka iri Tokaido)",
+  "date": "c. 1837/42",
+  "medium": "Color woodblock print; chuban",
+  "id": 4368,
+  "inks": 5,
+  "paper": "#E0D6B8",
+  "paper_share": 0.59,
+  "key": "#4F4C3C",
+  "key_L": 32,
+  "key_share": 0.15,
+  "accent": "#786442",
+  "accent_share": 0.065,
+  "accent_chroma": 23,
+  "accent_xy": [
+   0.56,
+   0.54
+  ],
+  "dark": 0.1,
+  "mid": 0.26,
+  "light": 0.64,
+  "chromatic": 0.07,
+  "hue_families": 3,
+  "palette": [
+   [
+    "#E0D6B8",
+    0.59
+   ],
+   [
+    "#82A89A",
+    0.19
+   ],
+   [
+    "#4F4C3C",
+    0.15
+   ],
+   [
+    "#9C9074",
+    0.04
+   ],
+   [
+    "#786442",
+    0.02
+   ]
+  ]
+ },
+ {
+  "group": "Hiroshige",
+  "title": "Mishima: Morning Mist (Mishima, asagiri), from the series \"Fifty-three Stations of the Tokaido Road (Tokaido gojusan tsugi no uchi),\" also known as the Hoeido Tokaido",
+  "date": "c. 1833/34",
+  "medium": "Color woodblock print; oban",
+  "id": 10926,
+  "inks": 4,
+  "paper": "#D8CBB3",
+  "paper_share": 0.65,
+  "key": "#374F71",
+  "key_L": 33,
+  "key_share": 0.09,
+  "accent": "#948D77",
+  "accent_share": 0.193,
+  "accent_chroma": 13,
+  "accent_xy": [
+   0.62,
+   0.44
+  ],
+  "dark": 0.08,
+  "mid": 0.28,
+  "light": 0.64,
+  "chromatic": 0.05,
+  "hue_families": 1,
+  "palette": [
+   [
+    "#D8CBB3",
+    0.65
+   ],
+   [
+    "#948D77",
+    0.17
+   ],
+   [
+    "#374F71",
+    0.09
+   ],
+   [
+    "#5C574B",
+    0.08
+   ]
+  ]
+ },
+ {
+  "group": "Hiroshige",
+  "title": "Arai, from the series \"Fifty-three Stations of the Tokaido (Tokaido gojusan tsugi),\" also known as the Tokaido with Poem (Kyoka iri Tokaido)",
+  "date": "c. 1837/42",
+  "medium": "Color woodblock print; chuban",
+  "id": 4378,
+  "inks": 4,
+  "paper": "#D6CBA9",
+  "paper_share": 0.78,
+  "key": "#564E3A",
+  "key_L": 33,
+  "key_share": 0.1,
+  "accent": "#948765",
+  "accent_share": 0.093,
+  "accent_chroma": 20,
+  "accent_xy": [
+   0.47,
+   0.68
+  ],
+  "dark": 0.06,
+  "mid": 0.15,
+  "light": 0.79,
+  "chromatic": 0.19,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#D6CBA9",
+    0.78
+   ],
+   [
+    "#564E3A",
+    0.1
+   ],
+   [
+    "#A1B7A9",
+    0.05
+   ],
+   [
+    "#948765",
+    0.05
+   ]
+  ]
+ },
+ {
+  "group": "Hiroshige",
+  "title": "Maisaka: The Ferry at Imagiri (Maisaka, Imagiri funawatashi), from the series \"Fifty-three Stations of the Tokaido (Tokaido gojusan tsugi),\" also known as the Tokaido with Poem (Kyoka iri Tokaido)",
+  "date": "c. 1837/42",
+  "medium": "Color woodblock print; chuban",
+  "id": 4374,
+  "inks": 7,
+  "paper": "#D0C9A5",
+  "paper_share": 0.7,
+  "key": "#403F30",
+  "key_L": 26,
+  "key_share": 0.04,
+  "accent": "#966264",
+  "accent_share": 0.032,
+  "accent_chroma": 23,
+  "accent_xy": [
+   0.59,
+   0.17
+  ],
+  "dark": 0.04,
+  "mid": 0.27,
+  "light": 0.69,
+  "chromatic": 0.08,
+  "hue_families": 1,
+  "palette": [
+   [
+    "#D0C9A5",
+    0.7
+   ],
+   [
+    "#97906B",
+    0.08
+   ],
+   [
+    "#6C684B",
+    0.06
+   ],
+   [
+    "#5B8289",
+    0.04
+   ],
+   [
+    "#966264",
+    0.04
+   ],
+   [
+    "#8EA799",
+    0.04
+   ],
+   [
+    "#403F30",
+    0.04
+   ]
+  ]
+ },
+ {
+  "group": "Hiroshige",
+  "title": "No. 37: Miyanokoshi, from the series \"Sixty-nine Stations of the Kisokaido (Kisokaido rokujukyu tsugi no uchi)\"",
+  "date": "c. 1835/38",
+  "medium": "Color woodblock print; oban",
+  "id": 11050,
+  "inks": 6,
+  "paper": "#CFC8A7",
+  "paper_share": 0.54,
+  "key": "#1D314F",
+  "key_L": 20,
+  "key_share": 0.07,
+  "accent": "#AA9E7E",
+  "accent_share": 0.306,
+  "accent_chroma": 18,
+  "accent_xy": [
+   0.55,
+   0.54
+  ],
+  "dark": 0.18,
+  "mid": 0.29,
+  "light": 0.53,
+  "chromatic": 0.01,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#CFC8A7",
+    0.54
+   ],
+   [
+    "#706C58",
+    0.23
+   ],
+   [
+    "#444238",
+    0.09
+   ],
+   [
+    "#1D314F",
+    0.07
+   ],
+   [
+    "#AA9E7E",
+    0.04
+   ],
+   [
+    "#3C5D75",
+    0.02
+   ]
+  ]
+ },
+ {
+  "group": "Hokusai",
+  "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura), also known as The Great Wave, from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanj\u016brokkei)\"",
+  "date": "1830/33",
+  "medium": "Color woodblock print; oban",
+  "id": 24645,
+  "inks": 6,
+  "paper": "#D0C0A5",
+  "paper_share": 0.63,
+  "key": "#263B54",
+  "key_L": 24,
+  "key_share": 0.17,
+  "accent": "#6A7982",
+  "accent_share": 0.061,
+  "accent_chroma": 8,
+  "accent_xy": [
+   0.41,
+   0.64
+  ],
+  "dark": 0.17,
+  "mid": 0.18,
+  "light": 0.65,
+  "chromatic": 0.0,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#D0C0A5",
+    0.63
+   ],
+   [
+    "#263B54",
+    0.17
+   ],
+   [
+    "#A1AFAD",
+    0.09
+   ],
+   [
+    "#52534F",
+    0.04
+   ],
+   [
+    "#6A7982",
+    0.04
+   ],
+   [
+    "#8C887B",
+    0.04
+   ]
+  ]
+ },
+ {
+  "group": "Hokusai",
+  "title": "Cranes on snow-covered pine",
+  "date": "c. 1834",
+  "medium": "Color woodblock print; vertical nagaban",
+  "id": 21720,
+  "inks": 4,
+  "paper": "#BEB79D",
+  "paper_share": 0.43,
+  "key": "#38372E",
+  "key_L": 23,
+  "key_share": 0.42,
+  "accent": "#948E74",
+  "accent_share": 0.278,
+  "accent_chroma": 15,
+  "accent_xy": [
+   0.43,
+   0.57
+  ],
+  "dark": 0.4,
+  "mid": 0.3,
+  "light": 0.31,
+  "chromatic": 0.02,
+  "hue_families": 0,
+  "palette": [
+   [
+    "#BEB79D",
+    0.43
+   ],
+   [
+    "#38372E",
+    0.42
+   ],
+   [
+    "#948E74",
+    0.1
+   ],
+   [
+    "#69695A",
+    0.05
+   ]
+  ]
+ },
+ {
+  "group": "Hokusai",
+  "title": "Shower Below the Summit (Sanka hakuu), from the series \"Thirty-Six Views of Mount Fuji (Fugaku sanjurokkei)\"",
+  "date": "c. 1830/33",
+  "medium": "Color woodblock print; oban",
+  "id": 87008,
+  "inks": 5,
+  "paper": "#B3B2A2",
+  "paper_share": 0.26,
+  "key": "#473E37",
+  "key_L": 27,
+  "key_share": 0.48,
+  "accent": "#7A5246",
+  "accent_share": 0.202,
+  "accent_chroma": 21,
+  "accent_xy": [
+   0.61,
+   0.52
+  ],
+  "dark": 0.48,
+  "mid": 0.33,
+  "light": 0.19,
+  "chromatic": 0.01,
+  "hue_families": 1,
+  "palette": [
+   [
+    "#473E37",
+    0.48
+   ],
+   [
+    "#B3B2A2",
+    0.26
+   ],
+   [
+    "#3D546A",
+    0.12
+   ],
+   [
+    "#6A7C7E",
+    0.06
+   ],
+   [
+    "#7A5246",
+    0.06
+   ]
+  ]
+ },
+ {
+  "group": "Hokusai",
+  "title": "Hara, from the series \"\"Fifty-three Stations of the Tokaido (Tokaido gojusan tsugi)\"\"",
+  "date": "c. 1806",
+  "medium": "Color woodblock print; chuban",
+  "id": 2914,
+  "inks": 4,
+  "paper": "#DBC9A8",
+  "paper_share": 0.59,
+  "key": "#636241",
+  "key_L": 41,
+  "key_share": 0.24,
+  "accent": "#B97E4D",
+  "accent_share": 0.097,
+  "accent_chroma": 40,
+  "accent_xy": [
+   0.45,
+   0.46
+  ],
+  "dark": 0.07,
+  "mid": 0.36,
+  "light": 0.58,
+  "chromatic": 0.22,
+  "hue_families": 3,
+  "palette": [
+   [
+    "#DBC9A8",
+    0.59
+   ],
+   [
+    "#636241",
+    0.24
+   ],
+   [
+    "#B97E4D",
+    0.1
+   ],
+   [
+    "#979479",
+    0.07
+   ]
+  ]
+ },
+ {
+  "group": "Hokusai",
+  "title": "Odawara, from the series \"Fifty-three Stations of the Tokaido (Tokaido gojusan tsugi)\"",
+  "date": "c. 1806",
+  "medium": "Color woodblock print; chuban",
+  "id": 2906,
+  "inks": 4,
+  "paper": "#D1C198",
+  "paper_share": 0.62,
+  "key": "#575637",
+  "key_L": 36,
+  "key_share": 0.18,
+  "accent": "#AA713E",
+  "accent_share": 0.076,
+  "accent_chroma": 41,
+  "accent_xy": [
+   0.54,
+   0.37
+  ],
+  "dark": 0.08,
+  "mid": 0.31,
+  "light": 0.61,
+  "chromatic": 0.32,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#D1C198",
+    0.62
+   ],
+   [
+    "#575637",
+    0.18
+   ],
+   [
+    "#9A9068",
+    0.12
+   ],
+   [
+    "#AA713E",
+    0.08
+   ]
+  ]
+ },
+ {
+  "group": "Andrews",
+  "title": "Racing",
+  "date": "1934",
+  "medium": "Color linocut on cream Japanese paper",
+  "id": 104916,
+  "inks": 8,
+  "paper": "#E5CEA4",
+  "paper_share": 0.31,
+  "key": "#1B1915",
+  "key_L": 9,
+  "key_share": 0.18,
+  "accent": "#DE6731",
+  "accent_share": 0.116,
+  "accent_chroma": 67,
+  "accent_xy": [
+   0.64,
+   0.62
+  ],
+  "dark": 0.29,
+  "mid": 0.39,
+  "light": 0.32,
+  "chromatic": 0.47,
+  "hue_families": 5,
+  "palette": [
+   [
+    "#E5CEA4",
+    0.31
+   ],
+   [
+    "#1B1915",
+    0.18
+   ],
+   [
+    "#48845D",
+    0.13
+   ],
+   [
+    "#DE6731",
+    0.12
+   ],
+   [
+    "#89A47C",
+    0.09
+   ],
+   [
+    "#4C311A",
+    0.08
+   ],
+   [
+    "#93603A",
+    0.05
+   ],
+   [
+    "#4F513D",
+    0.04
+   ]
+  ]
+ },
+ {
+  "group": "Andrews",
+  "title": "The Storm",
+  "date": "1935",
+  "medium": "Color linocut on brown Japanese paper",
+  "id": 102686,
+  "inks": 8,
+  "paper": "#D8C49D",
+  "paper_share": 0.21,
+  "key": "#242426",
+  "key_L": 14,
+  "key_share": 0.46,
+  "accent": "#A2492F",
+  "accent_share": 0.053,
+  "accent_chroma": 48,
+  "accent_xy": [
+   0.53,
+   0.55
+  ],
+  "dark": 0.57,
+  "mid": 0.25,
+  "light": 0.17,
+  "chromatic": 0.22,
+  "hue_families": 4,
+  "palette": [
+   [
+    "#242426",
+    0.46
+   ],
+   [
+    "#D8C49D",
+    0.21
+   ],
+   [
+    "#4C5442",
+    0.08
+   ],
+   [
+    "#623A2D",
+    0.08
+   ],
+   [
+    "#8B7653",
+    0.06
+   ],
+   [
+    "#698562",
+    0.05
+   ],
+   [
+    "#A2492F",
+    0.04
+   ],
+   [
+    "#C88463",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Bawden",
+  "title": "Natural History Museum",
+  "date": "1925",
+  "medium": "Color lithograph on cream wove paper",
+  "id": 18799,
+  "inks": 8,
+  "paper": "#DED7C9",
+  "paper_share": 0.64,
+  "key": "#2F2E2A",
+  "key_L": 19,
+  "key_share": 0.1,
+  "accent": "#E7C73D",
+  "accent_share": 0.021,
+  "accent_chroma": 69,
+  "accent_xy": [
+   0.5,
+   0.77
+  ],
+  "dark": 0.14,
+  "mid": 0.2,
+  "light": 0.66,
+  "chromatic": 0.07,
+  "hue_families": 1,
+  "palette": [
+   [
+    "#DED7C9",
+    0.64
+   ],
+   [
+    "#2F2E2A",
+    0.1
+   ],
+   [
+    "#6B98AA",
+    0.06
+   ],
+   [
+    "#9B9587",
+    0.06
+   ],
+   [
+    "#605D54",
+    0.05
+   ],
+   [
+    "#314D50",
+    0.03
+   ],
+   [
+    "#2F8572",
+    0.02
+   ],
+   [
+    "#E7C73D",
+    0.02
+   ]
+  ]
+ },
+ {
+  "group": "Bawden",
+  "title": "Hyde Park",
+  "date": "1925",
+  "medium": "Color lithograph on cream wove paper",
+  "id": 16118,
+  "inks": 8,
+  "paper": "#DBDED8",
+  "paper_share": 0.35,
+  "key": "#211815",
+  "key_L": 9,
+  "key_share": 0.07,
+  "accent": "#893E2E",
+  "accent_share": 0.044,
+  "accent_chroma": 39,
+  "accent_xy": [
+   0.55,
+   0.4
+  ],
+  "dark": 0.1,
+  "mid": 0.45,
+  "light": 0.45,
+  "chromatic": 0.21,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#DBDED8",
+    0.35
+   ],
+   [
+    "#9D9D96",
+    0.28
+   ],
+   [
+    "#AC7667",
+    0.09
+   ],
+   [
+    "#71B58D",
+    0.08
+   ],
+   [
+    "#211815",
+    0.07
+   ],
+   [
+    "#3E7C56",
+    0.06
+   ],
+   [
+    "#5C5B55",
+    0.04
+   ],
+   [
+    "#893E2E",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Gustave Baumann",
+  "title": "Old Munich",
+  "date": "1905",
+  "medium": "Color linocut on ivory Japanese paper",
+  "id": 9334,
+  "inks": 5,
+  "paper": "#D9CBA4",
+  "paper_share": 0.35,
+  "key": "#2F2714",
+  "key_L": 16,
+  "key_share": 0.32,
+  "accent": "#BA9A38",
+  "accent_share": 0.222,
+  "accent_chroma": 54,
+  "accent_xy": [
+   0.62,
+   0.39
+  ],
+  "dark": 0.35,
+  "mid": 0.31,
+  "light": 0.35,
+  "chromatic": 0.42,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#D9CBA4",
+    0.35
+   ],
+   [
+    "#2F2714",
+    0.32
+   ],
+   [
+    "#8B5C1F",
+    0.16
+   ],
+   [
+    "#BA9A38",
+    0.15
+   ],
+   [
+    "#796F4D",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Gustave Baumann",
+  "title": "Bright Angel Trail",
+  "date": "1922",
+  "medium": "Color woodcut on cream laid paper",
+  "id": 8765,
+  "inks": 6,
+  "paper": "#E3D7B6",
+  "paper_share": 0.48,
+  "key": "#3B3A34",
+  "key_L": 24,
+  "key_share": 0.21,
+  "accent": "#9C7934",
+  "accent_share": 0.114,
+  "accent_chroma": 42,
+  "accent_xy": [
+   0.47,
+   0.47
+  ],
+  "dark": 0.26,
+  "mid": 0.26,
+  "light": 0.48,
+  "chromatic": 0.19,
+  "hue_families": 3,
+  "palette": [
+   [
+    "#E3D7B6",
+    0.48
+   ],
+   [
+    "#3B3A34",
+    0.21
+   ],
+   [
+    "#855C3C",
+    0.14
+   ],
+   [
+    "#9C7934",
+    0.08
+   ],
+   [
+    "#4E4C2C",
+    0.07
+   ],
+   [
+    "#AF9A72",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Gustave Baumann",
+  "title": "Road of a Morning",
+  "date": "1917",
+  "medium": "Color woodcut on cream laid paper",
+  "id": 8863,
+  "inks": 6,
+  "paper": "#E5D0A2",
+  "paper_share": 0.46,
+  "key": "#3B301A",
+  "key_L": 20,
+  "key_share": 0.23,
+  "accent": "#B99612",
+  "accent_share": 0.125,
+  "accent_chroma": 65,
+  "accent_xy": [
+   0.5,
+   0.63
+  ],
+  "dark": 0.25,
+  "mid": 0.31,
+  "light": 0.45,
+  "chromatic": 0.45,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#E5D0A2",
+    0.46
+   ],
+   [
+    "#3B301A",
+    0.23
+   ],
+   [
+    "#746117",
+    0.14
+   ],
+   [
+    "#B99612",
+    0.09
+   ],
+   [
+    "#485C6F",
+    0.05
+   ],
+   [
+    "#A85C15",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Gustave Baumann",
+  "title": "Plum and Peach Bloom",
+  "date": "1912",
+  "medium": "Color woodcut on cream wove paper",
+  "id": 9339,
+  "inks": 3,
+  "paper": "#DBCBA8",
+  "paper_share": 0.62,
+  "key": "#89773F",
+  "key_L": 51,
+  "key_share": 0.35,
+  "accent": "#A1A692",
+  "accent_share": 0.122,
+  "accent_chroma": 11,
+  "accent_xy": [
+   0.53,
+   0.37
+  ],
+  "dark": 0.0,
+  "mid": 0.42,
+  "light": 0.58,
+  "chromatic": 0.28,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#DBCBA8",
+    0.62
+   ],
+   [
+    "#89773F",
+    0.35
+   ],
+   [
+    "#A1A692",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Kawase Hasui",
+  "title": "Matsue, Izumo, from the series Souvenirs of Travel, Third Series (Tabi miyage dai sansh\u016b)",
+  "date": "1924",
+  "medium": "Color woodblock print",
+  "id": 2582,
+  "inks": 6,
+  "paper": "#DCDAB8",
+  "paper_share": 0.22,
+  "key": "#4B4F4A",
+  "key_L": 33,
+  "key_share": 0.4,
+  "accent": "#2183B6",
+  "accent_share": 0.128,
+  "accent_chroma": 36,
+  "accent_xy": [
+   0.53,
+   0.08
+  ],
+  "dark": 0.23,
+  "mid": 0.43,
+  "light": 0.33,
+  "chromatic": 0.21,
+  "hue_families": 3,
+  "palette": [
+   [
+    "#4B4F4A",
+    0.4
+   ],
+   [
+    "#DCDAB8",
+    0.22
+   ],
+   [
+    "#2183B6",
+    0.14
+   ],
+   [
+    "#8BB2AD",
+    0.11
+   ],
+   [
+    "#8F927F",
+    0.08
+   ],
+   [
+    "#F3C6A3",
+    0.05
+   ]
+  ]
+ },
+ {
+  "group": "Kawase Hasui",
+  "title": "Lake Chuzenji, Nikko (Nikko Chuzenjiko)",
+  "date": "1930",
+  "medium": "Color woodblock print; oban",
+  "id": 15913,
+  "inks": 8,
+  "paper": "#829D9C",
+  "paper_share": 0.27,
+  "key": "#47412E",
+  "key_L": 28,
+  "key_share": 0.14,
+  "accent": "#AF6D40",
+  "accent_share": 0.067,
+  "accent_chroma": 42,
+  "accent_xy": [
+   0.62,
+   0.41
+  ],
+  "dark": 0.15,
+  "mid": 0.54,
+  "light": 0.3,
+  "chromatic": 0.15,
+  "hue_families": 3,
+  "palette": [
+   [
+    "#829D9C",
+    0.27
+   ],
+   [
+    "#D3D2BA",
+    0.25
+   ],
+   [
+    "#47412E",
+    0.14
+   ],
+   [
+    "#AB946D",
+    0.11
+   ],
+   [
+    "#6D6847",
+    0.08
+   ],
+   [
+    "#416B7E",
+    0.06
+   ],
+   [
+    "#76512B",
+    0.04
+   ],
+   [
+    "#AF6D40",
+    0.04
+   ]
+  ]
+ },
+ {
+  "group": "Kawase Hasui",
+  "title": "Nigatsu Hall, Nara (Nara Nigatsudo), from the series \"Souvenirs of Travel, Second Series (Tabi miyage dai nishu)\"",
+  "date": "1921",
+  "medium": "Color woodblock print; oban",
+  "id": 2567,
+  "inks": 5,
+  "paper": "#B5B899",
+  "paper_share": 0.22,
+  "key": "#363429",
+  "key_L": 22,
+  "key_share": 0.36,
+  "accent": "#776B4D",
+  "accent_share": 0.246,
+  "accent_chroma": 19,
+  "accent_xy": [
+   0.51,
+   0.72
+  ],
+  "dark": 0.39,
+  "mid": 0.43,
+  "light": 0.18,
+  "chromatic": 0.05,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#363429",
+    0.36
+   ],
+   [
+    "#776B4D",
+    0.27
+   ],
+   [
+    "#B5B899",
+    0.22
+   ],
+   [
+    "#5E9398",
+    0.12
+   ],
+   [
+    "#325A5F",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Yoshida Hiroshi",
+  "title": "Snow in Nakazato (Nakazato no yuki), from the series \"Twelve Scenes of Tokyo (Tokyo junidai no uchi)\"",
+  "date": "1928",
+  "medium": "Color woodblock print; double oban",
+  "id": 15700,
+  "inks": 3,
+  "paper": "#D9C7A2",
+  "paper_share": 0.76,
+  "key": "#494438",
+  "key_L": 29,
+  "key_share": 0.03,
+  "accent": "#7A725E",
+  "accent_share": 0.184,
+  "accent_chroma": 13,
+  "accent_xy": [
+   0.52,
+   0.64
+  ],
+  "dark": 0.04,
+  "mid": 0.27,
+  "light": 0.69,
+  "chromatic": 0.0,
+  "hue_families": 2,
+  "palette": [
+   [
+    "#D9C7A2",
+    0.76
+   ],
+   [
+    "#7A725E",
+    0.22
+   ],
+   [
+    "#494438",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Yoshida Hiroshi",
+  "title": "A Spa in Spring",
+  "date": "1940",
+  "medium": "Color woodblock print",
+  "id": 197014,
+  "inks": 3,
+  "paper": "#BFBBA5",
+  "paper_share": 0.36,
+  "key": "#70675B",
+  "key_L": 44,
+  "key_share": 0.48,
+  "accent": "#9A927F",
+  "accent_share": 0.433,
+  "accent_chroma": 11,
+  "accent_xy": [
+   0.49,
+   0.54
+  ],
+  "dark": 0.05,
+  "mid": 0.69,
+  "light": 0.26,
+  "chromatic": 0.0,
+  "hue_families": 0,
+  "palette": [
+   [
+    "#70675B",
+    0.48
+   ],
+   [
+    "#BFBBA5",
+    0.36
+   ],
+   [
+    "#9A927F",
+    0.16
+   ]
+  ]
+ },
+ {
+  "group": "Yoshida Hiroshi",
+  "title": "Mount Hodaka (Hodakayama)",
+  "date": "1926",
+  "medium": "Color woodblock print",
+  "id": 196763,
+  "inks": 7,
+  "paper": "#A5BBAE",
+  "paper_share": 0.1,
+  "key": "#313338",
+  "key_L": 21,
+  "key_share": 0.21,
+  "accent": "#B7B881",
+  "accent_share": 0.044,
+  "accent_chroma": 29,
+  "accent_xy": [
+   0.45,
+   0.55
+  ],
+  "dark": 0.25,
+  "mid": 0.52,
+  "light": 0.23,
+  "chromatic": 0.05,
+  "hue_families": 1,
+  "palette": [
+   [
+    "#708085",
+    0.34
+   ],
+   [
+    "#313338",
+    0.21
+   ],
+   [
+    "#67614C",
+    0.16
+   ],
+   [
+    "#DFD2BC",
+    0.11
+   ],
+   [
+    "#A5BBAE",
+    0.1
+   ],
+   [
+    "#B7B881",
+    0.04
+   ],
+   [
+    "#A18C7A",
+    0.04
+   ]
+  ]
+ },
+ {
+  "group": "F\u00e9lix Vallotton",
+  "title": "Laziness",
+  "date": "1896",
+  "medium": "Woodcut printed in black on ivory wove paper",
+  "id": 60694,
+  "inks": 3,
+  "paper": "#E7DDC5",
+  "paper_share": 0.58,
+  "key": "#2D2C2A",
+  "key_L": 18,
+  "key_share": 0.36,
+  "accent": "#7A7566",
+  "accent_share": 0.043,
+  "accent_chroma": 9,
+  "accent_xy": [
+   0.49,
+   0.45
+  ],
+  "dark": 0.35,
+  "mid": 0.06,
+  "light": 0.58,
+  "chromatic": 0.0,
+  "hue_families": 0,
+  "palette": [
+   [
+    "#E7DDC5",
+    0.58
+   ],
+   [
+    "#2D2C2A",
+    0.36
+   ],
+   [
+    "#7A7566",
+    0.04
+   ]
+  ]
+ },
+ {
+  "group": "F\u00e9lix Vallotton",
+  "title": "The Coffin Bearers",
+  "date": "1892",
+  "medium": "Woodcut in black on ivory wove paper",
+  "id": 60697,
+  "inks": 4,
+  "paper": "#E9E3D5",
+  "paper_share": 0.76,
+  "key": "#2C2A23",
+  "key_L": 17,
+  "key_share": 0.18,
+  "accent": "#998E7A",
+  "accent_share": 0.033,
+  "accent_chroma": 12,
+  "accent_xy": [
+   0.52,
+   0.38
+  ],
+  "dark": 0.19,
+  "mid": 0.05,
+  "light": 0.76,
+  "chromatic": 0.0,
+  "hue_families": 0,
+  "palette": [
+   [
+    "#E9E3D5",
+    0.76
+   ],
+   [
+    "#2C2A23",
+    0.18
+   ],
+   [
+    "#675C4B",
+    0.03
+   ],
+   [
+    "#998E7A",
+    0.03
+   ]
+  ]
+ },
+ {
+  "group": "Henri Rivi\u00e8re",
+  "title": "Small Wave Ascending, Pointe de la Haye",
+  "date": "1890",
+  "medium": "Color woodcut in 6 colors on cream laid Japanese paper",
+  "id": 136974,
+  "inks": 4,
+  "paper": "#BEB89C",
+  "paper_share": 0.72,
+  "key": "#433B31",
+  "key_L": 25,
+  "key_share": 0.06,
+  "accent": "#7C6449",
+  "accent_share": 0.044,
+  "accent_chroma": 20,
+  "accent_xy": [
+   0.47,
+   0.64
+  ],
+  "dark": 0.12,
+  "mid": 0.23,
+  "light": 0.65,
+  "chromatic": 0.01,
+  "hue_families": 0,
+  "palette": [
+   [
+    "#BEB89C",
+    0.72
+   ],
+   [
+    "#4F5D54",
+    0.18
+   ],
+   [
+    "#433B31",
+    0.06
+   ],
+   [
+    "#7C6449",
+    0.04
+   ]
+  ]
+ }
+]
