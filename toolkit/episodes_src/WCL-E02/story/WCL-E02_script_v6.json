@@ -1393,8 +1393,8 @@
    "id": "a4-64",
    "scene": 4,
    "who": "narrator",
-   "text": "You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper.",
-   "say": "You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper.",
+   "text": "You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper. He wrote:",
+   "say": "You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper. He wrote:",
    "tags": [],
    "tag": "",
    "src": "E2-04",
@@ -1403,13 +1403,13 @@
   {
    "id": "a4-59",
    "scene": 4,
-   "who": "voice2",
+   "who": "narrator",
    "text": "\"much more simple to suppose the absence or paralysis of those fibres of the retina which are calculated to perceive red.\"",
    "say": "\"much more simple to suppose the absence or paralysis of those fibres of the retina which are calculated to perceive red.\"",
    "tags": [],
    "tag": "",
    "src": "E2-04",
-   "pic": "SECOND VOICE: the full quote on the real 1807 page, each phrase underlined as it is read; nothing else moves"
+   "pic": "The full quote on the real 1807 page, each phrase underlined as it is read; nothing else moves"
   },
   {
    "id": "a4-53",

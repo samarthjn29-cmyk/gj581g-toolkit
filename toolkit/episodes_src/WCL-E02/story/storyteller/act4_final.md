@@ -14,8 +14,8 @@ a4-13 | And each copying run used a different piece. Same result, every time. | 
 a4-14 | But the best answer is sneakier. It's about what they didn't find. | E2-19 | the piles fold flat; one empty space left on the bench
 a4-15 | Think about it. Stray DNA tends to add things. It can make a gene show up that shouldn't be there. | E2-19 | a stray paper scrap drifting in and landing on the pile
 a4-16 | It can't easily make one vanish. [short pause] An absence is hard to fake. | E2-19 | the scrap blows away; the empty space stays empty
-a4-64 | You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper. | E2-04 | Young's portrait in paper-cut, chip "Thomas Young"; the real page of Young's 1807 note (Lectures, vol. 2) slides in; chip "Young, 1807"
-a4-59 | (voice 2) "much more simple to suppose the absence or paralysis of those fibres of the retina which are calculated to perceive red." | E2-04 | SECOND VOICE: the full quote on the real 1807 page, each phrase underlined as it is read; nothing else moves
+a4-64 | You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper. He wrote: | E2-04 | Young's portrait in paper-cut, chip "Thomas Young"; the real page of Young's 1807 note (Lectures, vol. 2) slides in; chip "Young, 1807"
+a4-59 | "much more simple to suppose the absence or paralysis of those fibres of the retina which are calculated to perceive red." | E2-04 | The full quote on the real 1807 page, each phrase underlined as it is read; nothing else moves
 a4-53 | So here's what the speck showed. And now that you know about three numbers, you can see it for yourself. | E2-18 | the three bars from act 3, cut in paper, standing on the bench
 a4-54 | Open that very long book at one page. | reflection | the huge paper book from a4-51 falls open at a single spread
 a4-18 | On that page, the long-wave and middle-wave genes sit side by side, on the X chromosome. And this page pops up. | E2-13,E2-20 | on the open spread, a paper chromosome lies flat; two neighbouring bands labelled L and M

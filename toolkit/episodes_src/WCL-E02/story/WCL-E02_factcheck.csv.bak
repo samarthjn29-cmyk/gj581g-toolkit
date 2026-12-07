@@ -119,7 +119,7 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 118,a4-14,narration,But the best answer is sneakier. It's about what they didn't find.,,NO CLAIM,,NO CLAIM,8afbbcbac78f,2026-12-02
 119,a4-15,narration,Think about it. Stray DNA tends to add things. It can make a gene show up that shouldn't be there.,,OK,,OK,089bfe5fc5f0,2026-12-02
 120,a4-16,narration,It can't easily make one vanish. An absence is hard to fake.,,OK,,OK,93f39ebbc3aa,2026-12-02
-121,a4-64,narration,"You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper.",,OK,FC4 OK,,a6e5e8f1f5c8,2026-12-07
+121,a4-64,narration,"You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper. He wrote:",,OK,"FC4 OK | was: You heard Thomas Young's guess at the start. Here it is in his own words, from a short note on Dalton's paper. | lead-in ""He wrote:"" added when the second voice was dropped (7 Dec 2026, Sam); no claim added",OK,,2026-12-07
 122,a4-59,narration,"""much more simple to suppose the absence or paralysis of those fibres of the retina which are calculated to perceive red.""",,OK,FC4 OK,,2d5a4eb07bfc,2026-12-07
 123,a4-53,narration,"So here's what the speck showed. And now that you know about three numbers, you can see it for yourself.",,no claim,FC4 NO CLAIM,,c1e0596f9acb,2026-12-07
 124,a4-54,narration,Open that very long book at one page.,,no claim,FC4 NO CLAIM,,3b5de59ce0fc,2026-12-07
@@ -190,7 +190,7 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 189,a6-01,narration,Somebody actually tried it.,,OK,,OK,524c79badc99,2026-12-02
 190,a6-02,narration,A team at UC Berkeley and the University of Washington mapped single cones in a tiny patch of retina.,,OK,,OK,a91669b1fea6,2026-12-02
 191,a6-03,narration,"Then they aimed tiny laser doses at the M cones, to set them off as nearly alone as they could.",,OK,,OK,b7d6fdc80cd4,2026-12-02
-192,a6-55,narration,And it had to be lasers.,,no claim,"FC4 NO CLAIM (reworded, producer: no fact)",no claim,,2026-12-07
+192,a6-55,narration,And it had to be lasers.,,no claim,"FC4 NO CLAIM (reworded, producer: no fact)",no claim,8c4212098240,2026-12-07
 193,a6-05,narration,"Because no natural light can do it. M sits between L and S, and overlaps both.",,OK,,OK,85f8129fd449,2026-12-02
 194,a6-06,narration,Light that sets off M sets off a neighbour too. M never gets to talk alone.,,OK,,OK,2d6acc76873a,2026-12-02
 195,a6-07,narration,"Five people looked into that laser. Two of them were the lead scientists, looking at their own experiment. Imagine being them.",,OK,FC3 OK/NO CLAIM,OK,c3f822f47982,2026-12-02
