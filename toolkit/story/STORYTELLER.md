@@ -53,7 +53,8 @@ in order; act N+1 gets act N's final text so voice and callbacks carry over.
 
 **Check your own counts (R7, 7 Dec 2026).** Before returning a draft, run `python3 toolkit/story/story_metrics.py
 <script.json> --acts N --lines`: questions at most 0.6 a minute and one in the last 3 lines, reversals at most 0.4,
-jokes at most 0.5 (the channels' own medians are 0.3, 0.25 and 0.2). Fix any FAIL before returning; put the act's row at
+jokes at most 0.5 (the channels' own medians are 0.3, 0.25 and 0.2), named people at most 3 in a 4-minute act (the `people`
+column; `--lines` lists who and for how long each is held). Fix any FAIL before returning; put the act's row at
 the top of the draft.
 
 ## What it returns (`story/storyteller/act<N>_draft.md`)

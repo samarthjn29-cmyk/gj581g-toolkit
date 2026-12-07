@@ -58,7 +58,9 @@ deliberate. Not applied to WCL-E02 act 1 (approved and locked); item 13 applies 
 
 14. **Story counts (rule R7, 7 Dec 2026).** Run `python3 toolkit/story/story_metrics.py <script.json> --acts N --lines`
     on the draft before reading it and paste the act's row into the notes. R1 questions at most 0.6 a minute and at most
-    one in the last 3 lines; R2 reversals at most 0.4 a minute; R3 jokes at most 0.5 a minute (PASS up to the limit,
+    one in the last 3 lines; R2 reversals at most 0.4 a minute; R3 jokes at most 0.5 a minute; R4 named people at most 3 in a 4-minute act (the `people` column shows count/allowed;
+    `--lines` lists each person with the longest run they are held, want 30-60 s for a main person; a wrong name guess
+    can be fixed with `--people roster.txt`) (PASS up to the limit,
     WARN to twice it, FAIL beyond). A FAIL is a MUST (cut or turn the extra questions, merge the reversals) unless the
     brief says why it is deliberate. The `run` column (lines in a row with no person, "you", number, quote or question)
     is a heuristic: a run over 7 is a SHOULD to give the stretch a person or a screen. The script is the single source
