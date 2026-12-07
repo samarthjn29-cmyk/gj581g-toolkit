@@ -2,7 +2,7 @@
 """Sound pass for an act (22 Nov 2026; rules from the study of Chris Moran's "The VOX Sound Design System", analysis
 only, mapped onto our calm look and Sam's standing sound rules). Reads the act file, lists every visible motion
 the shot props declare, checks the act's sound cues against the rules, and suggests cues from the SFX kits.
-  usage: sound-pass.py ACT.json --words WORDS.json [--lead 0.8] [--out report.md]
+  usage: sound-pass.py ACT.json --words WORDS.json [--lead S (default: the act voice atSec)] [--out report.md]
 Rules (each finding names its rule):
   H  Hierarchy and restraint: sound the shot's ONE hero motion (the biggest thing moving, e.g. the building
      emerging), never the text and arrows around it. At most one hero sound plus one texture layer per shot.
@@ -144,10 +144,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("act")
     ap.add_argument("--words", required=True)
-    ap.add_argument("--lead", type=float, default=0.8)
+    ap.add_argument("--lead", type=float, default=None)  # default: the act's own voice atSec (WCL-E02 voices start at 0; the old fixed 0.8 put every word 0.8 s late, 7 Dec 2026)
     ap.add_argument("--out")
     a = ap.parse_args()
     act = json.load(open(a.act))
+    if a.lead is None: a.lead = float((act.get("voice") or {}).get("atSec", 0.8))
     W = [(t, s + a.lead, e + a.lead) for t, s, e in json.load(open(a.words))]
     shots = act["beats"]
     vpath = paths(act["voice"]["id"])[0]

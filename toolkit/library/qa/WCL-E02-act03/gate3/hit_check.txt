@@ -1,0 +1,4 @@
+PASS    75.80s  SFX-005          edges moved  87.5%, background 23.8% (needs 71.26)
+PASS   139.35s  SFX-005          edges moved  89.5%, background  4.0% (needs 20.00)
+PASS   192.57s  SFX-005          edges moved  84.1%, background  7.0% (needs 21.11)
+hit-check: 0 without a picture hit

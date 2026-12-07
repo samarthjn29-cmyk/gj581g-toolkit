@@ -162,6 +162,6 @@ n = int(subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_stre
                        capture_output=True, text=True, cwd=LIB).stdout.strip())
 if n != total:
     raise SystemExit(f"FAIL: {out} has {n} frames, the act has {total}")
-shutil.copy(new_path, out + ".act.json")
+json.dump(new, open(out + ".act.json", "w"), indent=1)   # the act as it was when this render STARTED (7 Dec 2026: the file was copied at the end, after later edits, so the next diff saw no change)
 shutil.rmtree(tmp)
 print(f"{out}: {n} frames ({n / FPS:.2f} s), act file kept as {out}.act.json")

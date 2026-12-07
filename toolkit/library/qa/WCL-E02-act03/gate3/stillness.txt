@@ -1,0 +1,1 @@
+out/WCL-E02-act03_v12_1080.mp4: 207.1 s, 622 change events (threshold 3.0), longest gap 5.0 s

@@ -1,0 +1,355 @@
+1
+00:00:00,000 --> 00:00:01,700
+Thomas Young had a problem.
+
+2
+00:00:02,380 --> 00:00:04,900
+And the strange part is, you
+can check his answer right now.
+
+3
+00:00:04,900 --> 00:00:06,460
+Right where you're sitting.
+
+4
+00:00:06,960 --> 00:00:09,240
+Find something yellow on your screen.
+
+5
+00:00:09,240 --> 00:00:11,620
+A banana emoji. A sticky-note icon.
+
+6
+00:00:11,620 --> 00:00:12,940
+A warning sign. Anything.
+
+7
+00:00:13,480 --> 00:00:15,680
+Yellow, right? Keep that yellow in mind.
+
+8
+00:00:16,000 --> 00:00:17,340
+It's about to get strange.
+
+9
+00:00:17,940 --> 00:00:19,360
+Here's what Young was up against.
+
+10
+00:00:19,780 --> 00:00:22,120
+There are countless colours out there.
+
+11
+00:00:22,120 --> 00:00:23,540
+Every shade of every flower.
+
+12
+00:00:23,900 --> 00:00:27,020
+So how does one tiny spot in
+your eye tell them all apart?
+
+13
+00:00:27,500 --> 00:00:28,800
+The obvious answer?
+
+14
+00:00:28,800 --> 00:00:30,240
+A detector for every colour.
+
+15
+00:00:30,660 --> 00:00:33,960
+One for yellow, one for orange,
+one for that exact teal.
+
+16
+00:00:34,420 --> 00:00:37,140
+That's a lot of detectors. For one spot.
+
+17
+00:00:37,780 --> 00:00:38,900
+Young went the other way.
+
+18
+00:00:39,240 --> 00:00:43,480
+A small number of kinds of sensitive
+particle, at each point of the retina.
+
+19
+00:00:43,480 --> 00:00:43,780
+Just three.
+
+20
+00:00:44,180 --> 00:00:47,060
+At first he picked red, yellow and blue.
+
+21
+00:00:47,440 --> 00:00:48,540
+Later, red, green and violet.
+
+22
+00:00:49,000 --> 00:00:51,180
+He changed his mind. Scientists do that.
+
+23
+00:00:51,700 --> 00:00:53,020
+Three? For everything?
+
+24
+00:00:53,580 --> 00:00:54,360
+Sounds like a cheat.
+
+25
+00:00:54,960 --> 00:00:57,380
+So don't take his word for it. Check it.
+
+26
+00:00:57,580 --> 00:00:59,520
+Remember the yellow on your screen?
+
+27
+00:00:59,520 --> 00:01:00,560
+This is where it pays off.
+
+28
+00:01:01,000 --> 00:01:03,700
+Now imagine getting closer
+than your eyes allow.
+
+29
+00:01:03,700 --> 00:01:06,460
+Under a strong magnifier, it
+looks something like this.
+
+30
+00:01:06,880 --> 00:01:11,720
+Your phone screen almost certainly
+has tiny dots in just three colours.
+
+31
+00:01:12,200 --> 00:01:13,140
+Red. Green. Blue.
+
+32
+00:01:14,220 --> 00:01:15,580
+Not one of them is yellow.
+
+33
+00:01:16,000 --> 00:01:18,040
+Then where's the yellow coming from?
+
+34
+00:01:18,040 --> 00:01:19,600
+It's red light plus green light.
+
+35
+00:01:19,880 --> 00:01:20,320
+That's it.
+
+36
+00:01:20,680 --> 00:01:21,620
+And get this.
+
+37
+00:01:21,620 --> 00:01:25,500
+To a typical eye, the right mix of red
+and green light can look identical.
+
+38
+00:01:26,180 --> 00:01:28,260
+Identical to the pure yellow of a rainbow.
+
+39
+00:01:28,800 --> 00:01:31,440
+Side by side, most people
+couldn't tell which is which.
+
+40
+00:01:31,900 --> 00:01:35,980
+Maxwell, the spinning-top man,
+pointed out the one difference.
+
+41
+00:01:35,980 --> 00:01:37,740
+A prism can split the mix.
+
+42
+00:01:37,740 --> 00:01:38,680
+Your eye can't.
+
+43
+00:01:39,000 --> 00:01:41,600
+Your eye isn't reading
+the light like a label.
+
+44
+00:01:41,600 --> 00:01:43,140
+It's doing something cheaper.
+
+45
+00:01:43,140 --> 00:01:43,680
+And cleverer.
+
+46
+00:01:44,020 --> 00:01:45,860
+Today we know what Young's three are.
+
+47
+00:01:46,220 --> 00:01:48,900
+Three kinds of light-sensitive
+cell in the back of your eye.
+
+48
+00:01:49,280 --> 00:01:50,260
+They're called cones.
+
+49
+00:01:50,780 --> 00:01:53,960
+Each is named by the light
+it responds to most.
+
+50
+00:01:53,960 --> 00:01:58,660
+Light comes in waves, longer and
+shorter, right across the rainbow.
+
+51
+00:01:58,960 --> 00:02:01,820
+So: long-wave, middle-wave
+and short-wave cones.
+
+52
+00:02:01,820 --> 00:02:02,540
+L, M and S.
+
+53
+00:02:02,900 --> 00:02:07,100
+And each one answers a broad band of
+light, overlapping its neighbours.
+
+54
+00:02:07,100 --> 00:02:08,080
+Not one colour each.
+
+55
+00:02:08,080 --> 00:02:10,320
+The nicknames, red, green and blue?
+
+56
+00:02:10,680 --> 00:02:12,040
+Just that. Nicknames.
+
+57
+00:02:12,620 --> 00:02:14,880
+Stay with me, because
+this is the whole trick.
+
+58
+00:02:15,280 --> 00:02:19,320
+Whatever light lands on one spot of your
+retina gets boiled down to three numbers.
+
+59
+00:02:19,720 --> 00:02:22,460
+How strongly that light
+excites your L cones.
+
+60
+00:02:22,460 --> 00:02:24,280
+Your M cones. Your S cones.
+
+61
+00:02:24,700 --> 00:02:28,520
+Two lights that give the same three
+numbers look identical, side by side.
+
+62
+00:02:28,840 --> 00:02:31,060
+That's the trick your screen plays.
+
+63
+00:02:31,060 --> 00:02:35,500
+Different light, mixed just
+right, same three numbers.
+
+64
+00:02:35,500 --> 00:02:36,460
+Your eye can't tell.
+
+65
+00:02:37,090 --> 00:02:38,800
+Now, one honest footnote.
+
+66
+00:02:39,420 --> 00:02:42,200
+What you see also depends
+on what's around it.
+
+67
+00:02:42,200 --> 00:02:44,440
+And on what you just looked at.
+
+68
+00:02:44,780 --> 00:02:47,340
+We'll come back to that, near the end.
+
+69
+00:02:47,340 --> 00:02:49,240
+But for one spot, at one moment?
+
+70
+00:02:49,840 --> 00:02:50,520
+Three numbers.
+
+71
+00:02:51,160 --> 00:02:52,920
+Look at your screen again.
+
+72
+00:02:52,920 --> 00:02:56,820
+That yellow is almost certainly
+red and green dots, mixed to land
+
+73
+00:02:56,820 --> 00:02:58,360
+on the right three numbers.
+
+74
+00:02:59,460 --> 00:03:02,040
+Your phone's been pulling
+this on you all day.
+
+75
+00:03:02,700 --> 00:03:03,820
+Nicely done, phone.
+
+76
+00:03:04,480 --> 00:03:06,980
+Which brings us back to Dalton.
+
+77
+00:03:06,980 --> 00:03:08,900
+Three kinds of cone, three numbers.
+
+78
+00:03:09,520 --> 00:03:12,460
+And the speck says one of his
+three was simply never there.
+
+79
+00:03:12,960 --> 00:03:14,060
+Not the one Young picked.
+
+80
+00:03:14,680 --> 00:03:18,000
+If three numbers can fake a
+rainbow's yellow... what happens
+
+81
+00:03:18,000 --> 00:03:19,720
+to a world built from only two?
+
+82
+00:03:20,340 --> 00:03:23,860
+And how on earth could anyone
+be sure of that, from a speck?
+

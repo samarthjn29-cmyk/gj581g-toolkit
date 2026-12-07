@@ -144,6 +144,8 @@ class Act:
         out = {"text": text, "atSec": round(at - s, 2), "x": x, "y": y, **spec}
         if "untilSec" in out:
             out["untilSec"] = round(out["untilSec"] - s, 2)
+            # Gate 3 7 Dec 2026 (act 3 M "Pure yellow light" ended before it began; Q2 "Long waves" up 0.38 s): a label holds >= 1.0 s
+            assert out["untilSec"] - out["atSec"] >= 1.0, f"{d['id']}: '{text}' is on screen {out['untilSec'] - out['atSec']:.2f} s (atSec {out['atSec']}, untilSec {out['untilSec']}); a label needs 1.0 s to read"
         self.ov(d).setdefault("labels", []).append(out)
         self.need(d, "TXT-010")
 

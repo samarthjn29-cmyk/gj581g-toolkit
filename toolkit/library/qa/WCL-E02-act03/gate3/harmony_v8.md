@@ -1,0 +1,74 @@
+# Harmony check: out/WCL-E02-act03_v8_1080.mp4
+
+| t (s) | shot | families | loud % | limit | flag |
+|---|---|---|---|---|---|
+| 0 | A_problem | 10 | 36 | 3 | over |
+| 12 | B_yellow | 2 | 34 | 3 | over |
+| 13 | B_yellow | 2 | 34 | 3 | over |
+| 14 | B_yellow | 2 | 34 | 3 | over |
+| 15 | B_yellow | 2 | 35 | 3 | over |
+| 16 | B_yellow | 2 | 35 | 3 | over |
+| 17 | B_yellow | 2 | 35 | 3 | over |
+| 27 | E_spot | 7 | 30 | 3 | over |
+| 28 | F_detectors | 7 | 30 | 3 | over |
+| 29 | F_detectors | 7 | 30 | 3 | over |
+| 30 | F_detectors | 7 | 30 | 3 | over |
+| 31 | F_detectors | 7 | 31 | 3 | over |
+| 32 | F_detectors | 7 | 31 | 3 | over |
+| 33 | F_detectors | 7 | 31 | 3 | over |
+| 34 | F_detectors | 7 | 31 | 3 | over |
+| 35 | F_detectors | 7 | 31 | 3 | over |
+| 36 | F_detectors | 7 | 31 | 3 | over |
+| 53 | I_check | 4 | 24 | 3 | over |
+| 55 | I_check | 4 | 24 | 3 | over |
+| 57 | I_check | 2 | 35 | 3 | over |
+| 58 | J_yellow | 3 | 35 | 3 | over |
+| 59 | J_yellow | 1 | 35 | 3 | over |
+| 60 | J_yellow | 1 | 36 | 3 | over |
+| 61 | K_pixels | 6 | 39 | 3 | over |
+| 62 | K_pixels | 6 | 28 | 3 | over |
+| 63 | K_pixels | 6 | 29 | 3 | over |
+| 64 | K_pixels | 6 | 31 | 3 | over |
+| 65 | K_pixels | 6 | 32 | 3 | over |
+| 66 | K_pixels | 6 | 32 | 3 | over |
+| 67 | K_pixels | 6 | 31 | 3 | over |
+| 68 | K_pixels | 6 | 31 | 3 | over |
+| 69 | K_pixels | 6 | 29 | 3 | over |
+| 70 | K_pixels | 7 | 17 | 3 | over |
+| 71 | K_pixels | 4 | 9 | 3 | over |
+| 72 | K_pixels | 5 | 37 | 3 | over |
+| 73 | K_pixels | 5 | 39 | 3 | over |
+| 74 | K_pixels | 5 | 39 | 3 | over |
+| 75 | K_pixels | 5 | 39 | 3 | over |
+| 104 | P_cones | 5 | 17 | 3 | over |
+| 105 | P_cones | 6 | 47 | 3 | over |
+| 106 | P_cones | 6 | 47 | 3 | over |
+| 107 | P_cones | 6 | 47 | 3 | over |
+| 108 | P_cones | 6 | 47 | 3 | over |
+| 109 | P_cones | 6 | 48 | 3 | over |
+| 110 | P_cones | 6 | 48 | 3 | over |
+| 111 | Q2_waves | 7 | 41 | 3 | over |
+| 112 | Q2_waves | 7 | 41 | 3 | over |
+| 113 | Q2_waves | 8 | 41 | 3 | over |
+| 114 | Q2_waves | 8 | 42 | 3 | over |
+| 115 | Q2_waves | 8 | 42 | 3 | over |
+| 116 | Q2_waves | 8 | 42 | 3 | over |
+| 117 | Q2_waves | 8 | 42 | 3 | over |
+| 118 | Q2_waves | 8 | 42 | 3 | over |
+| 119 | Q2_waves | 8 | 42 | 3 | over |
+| 120 | Q2_waves | 8 | 43 | 3 | over |
+| 171 | V_phone | 12 | 17 | 4 | over |
+| 172 | V_phone | 12 | 16 | 4 | over |
+| 173 | V_phone | 12 | 17 | 4 | over |
+| 174 | V_phone | 12 | 17 | 4 | over |
+| 175 | V_phone | 12 | 18 | 4 | over |
+| 176 | V_phone | 12 | 20 | 4 | over |
+| 177 | V_phone | 12 | 26 | 4 | over |
+| 178 | V_phone | 12 | 31 | 4 | over |
+| 179 | V_phone | 12 | 37 | 4 | over |
+| 180 | V_phone | 12 | 39 | 4 | over |
+| 181 | V_phone | 12 | 39 | 4 | over |
+| 182 | V_phone | 12 | 39 | 4 | over |
+| 183 | V_phone | 12 | 39 | 4 | over |
+
+**Summary:** frames 207, over the limit 68 (33%); families median 2, max 12; loud median 13%, max 48%

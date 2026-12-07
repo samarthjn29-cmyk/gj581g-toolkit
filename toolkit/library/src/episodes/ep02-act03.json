@@ -40,14 +40,14 @@
   },
   {
    "id": "SFX-026",
-   "atSec": 9.6,
+   "atSec": 8.08,
    "volumeDb": -26.0,
    "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-006",
    "atSec": 10.94,
-   "volumeDb": -24.0
+   "volumeDb": -20.0
   },
   {
    "id": "SFX-026",
@@ -56,9 +56,10 @@
    "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
-   "id": "SFX-006",
+   "id": "SFX-016",
    "atSec": 17.74,
-   "volumeDb": -24.0
+   "volumeDb": -20.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
   },
   {
    "id": "SFX-026",
@@ -87,7 +88,7 @@
   {
    "id": "SFX-006",
    "atSec": 44.08,
-   "volumeDb": -24.0
+   "volumeDb": -20.0
   },
   {
    "id": "SFX-026",
@@ -113,7 +114,7 @@
   {
    "id": "SFX-006",
    "atSec": 75.89,
-   "volumeDb": -24.0
+   "volumeDb": -20.0
   },
   {
    "id": "SFX-026",
@@ -135,7 +136,7 @@
   },
   {
    "id": "SFX-005",
-   "atSec": 138.9,
+   "atSec": 139.35,
    "volumeDb": -22.0
   },
   {
@@ -157,7 +158,7 @@
   },
   {
    "id": "SFX-005",
-   "atSec": 191.82,
+   "atSec": 192.57,
    "volumeDb": -22.0
   }
  ],
@@ -358,15 +359,14 @@
        540
       ],
       "w": 740,
-      "rot": -3,
-      "atSec": 2.27,
       "enter": {
        "kind": "setDown",
        "from": "top",
        "sec": 0.7
       },
       "shape": "solid",
-      "illustrative": false
+      "illustrative": false,
+      "atSec": 0.75
      },
      {
       "srcId": "SRC-157",
@@ -380,15 +380,14 @@
        540
       ],
       "w": 740,
-      "rot": 2,
-      "atSec": 3.61,
       "enter": {
        "kind": "setDown",
        "from": "top",
        "sec": 0.7
       },
       "shape": "solid",
-      "illustrative": false
+      "illustrative": false,
+      "atSec": 3.61
      },
      {
       "srcId": "SRC-157",
@@ -402,15 +401,14 @@
        540
       ],
       "w": 740,
-      "rot": -2,
-      "atSec": 4.91,
       "enter": {
        "kind": "setDown",
        "from": "top",
        "sec": 0.7
       },
       "shape": "solid",
-      "illustrative": false
+      "illustrative": false,
+      "atSec": 4.91
      }
     ]
    },
@@ -476,7 +474,7 @@
     "LOK-036",
     "LOK-027",
     "TRN-030",
-    "SFX-006"
+    "SFX-016"
    ],
    "props": {
     "srcId": "SRC-131",
@@ -514,7 +512,7 @@
       "box": [
        335,
        905,
-       215,
+       182,
        130
       ],
       "atSec": 4.18
@@ -523,7 +521,7 @@
       "box": [
        335,
        1995,
-       215,
+       182,
        130
       ],
       "atSec": 4.78
@@ -698,7 +696,7 @@
        1522,
        614
       ],
-      "atSec": 3.7,
+      "atSec": 3.52,
       "pen": true,
       "r": 150,
       "ry": 135,
@@ -808,7 +806,7 @@
     "labels": [
      {
       "text": "Just three.",
-      "atSec": 5.82,
+      "atSec": 5.18,
       "x": 960,
       "y": 850,
       "size": 84,
@@ -1261,10 +1259,10 @@
     ],
     "spot": {
      "box": [
-      700,
-      1740,
-      700,
-      70
+      575,
+      1738,
+      830,
+      75
      ],
      "atSec": 1.95,
      "dim": 0.5
@@ -1274,9 +1272,9 @@
     "highlights": [
      {
       "box": [
-       707,
-       1748,
-       644,
+       771,
+       1760,
+       612,
        55
       ],
       "atSec": 2.25
@@ -1404,7 +1402,7 @@
      },
      {
       "text": "Pure yellow light",
-      "atSec": 6.6,
+      "atSec": 0.99,
       "x": 1280,
       "y": 870,
       "size": 56,
@@ -1413,7 +1411,7 @@
       "ink": "#F4EBDC",
       "align": "center",
       "halo": true,
-      "untilSec": 5.48
+      "untilSec": 5.13
      },
      {
       "text": "Identical.",
@@ -1751,8 +1749,7 @@
       "face": "headline",
       "ink": "#F4EBDC",
       "align": "right",
-      "halo": true,
-      "untilSec": 4.68
+      "halo": true
      },
      {
       "text": "Short waves",
@@ -2009,8 +2006,24 @@
       "align": "left",
       "halo": true
      }
+    ],
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       1104,
+       840
+      ],
+      "atSec": 3.45,
+      "r": 90,
+      "ry": 60,
+      "pen": true,
+      "offSec": 6.17,
+      "pop": 4
+     }
     ]
-   }
+   },
+   "hitSec": 7.02
   },
   {
    "id": "T_discs",
@@ -2152,7 +2165,35 @@
    "shotType": "DAT",
    "groundClass": "BLK",
    "groundClassWhy": "the two cards on the act's neutral near-black graphic ground (Vox Color names; 7 Dec 2026)",
-   "shotTypeWhy": "one identical grey square in a warm and a cool surround, true grey values (made plate; Vox)"
+   "shotTypeWhy": "one identical grey square in a warm and a cool surround, true grey values (made plate; Vox)",
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       542,
+       541
+      ],
+      "atSec": 4.68,
+      "r": 150,
+      "pen": true,
+      "offSec": 9.54,
+      "pop": 4
+     },
+     {
+      "kind": "ring",
+      "at": [
+       1368,
+       541
+      ],
+      "atSec": 10.56,
+      "r": 150,
+      "pen": true,
+      "offSec": 13.71,
+      "pop": 4
+     }
+    ]
+   }
   },
   {
    "id": "V_phone",
@@ -2174,6 +2215,7 @@
     "SRC-151",
     "LOK-037",
     "VIS-016",
+    "TXT-010",
     "SFX-026"
    ],
    "props": {
@@ -2231,7 +2273,39 @@
     }
    },
    "themeId": "LOK-037",
-   "groundInTheme": true
+   "groundInTheme": true,
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       970,
+       560
+      ],
+      "atSec": 2.08,
+      "r": 430,
+      "ry": 330,
+      "pen": true,
+      "offSec": 5.98,
+      "pop": 4
+     }
+    ],
+    "labels": [
+     {
+      "text": "0.97 · 0.65 · 0.00",
+      "atSec": 7.04,
+      "x": 1560,
+      "y": 860,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "right",
+      "halo": true,
+      "untilSec": 11.86
+     }
+    ]
+   }
   },
   {
    "id": "W_dalton",
@@ -2377,9 +2451,33 @@
       "atSec": 3.19,
       "sec": 0.5,
       "fill": "#2B5FD0"
+     },
+     {
+      "d": "M 1360 640 A 80 80 0 1 0 1520 640 A 80 80 0 1 0 1360 640 Z",
+      "atSec": 10.53,
+      "sec": 0.6,
+      "stroke": "#F4EBDC",
+      "width": 4
+     }
+    ],
+    "marks": [
+     {
+      "kind": "path",
+      "at": [
+       0,
+       0
+      ],
+      "atSec": 13.39,
+      "d": "M 1240 740 Q 1440 840 1640 740",
+      "width": 8,
+      "color": "#E3241B",
+      "pen": true,
+      "drawSec": 2.0,
+      "offSec": 15.45
      }
     ]
    },
+   "hitSec": 8.42,
    "turn": true
   },
   {

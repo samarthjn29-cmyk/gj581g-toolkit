@@ -52,10 +52,12 @@ if not install:
 n = 0
 for dst, d in stage:
     b = os.path.basename(d.replace(chr(92), '/')); r, e = os.path.splitext(b)
-    src = glob.glob(f"{UP}/11_Sources/{b}") or glob.glob(f"{UP}/11_Sources/{r}_720p{e}")   # some Drive copies carry _720p (7 Dec 2026)
+    src = [g for d in (f"{UP}/11_Sources", f"{UP}/Video Reference Library/11_Sources") for g in glob.glob(f"{d}/{b}") + glob.glob(f"{d}/{r}_720p{e}")]   # whole-library grant stages under the folder name (7 Dec 2026)   # some Drive copies carry _720p (7 Dec 2026)
     if src: os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(src[0], dst); n += 1
 for z, to in [(f"{UP}/Video Reference Library/8_Textures/TEX-009_TexturelabsPaperWorldKit/TEX-009_TexturelabsPaperWorldKit.zip", "public/assets/textures/texturelabs"),
               (f"{UP}/Video Reference Library/REF_frames.zip", "/home/claude/reflib")]:
     if os.path.exists(z): zipfile.ZipFile(z).extractall(to); n += 1
+kj = "public/assets/textures/texturelabs/kit.json"   # the kit zip carries an unregistered index the registry guard rejects (7 Dec 2026)
+if os.path.exists(kj): os.remove(kj)
 still = [f for f in miss if not os.path.exists(f)]
 print(f"installed {n} items; still missing {len(still)}:"); [print("  ", f) for f in still]

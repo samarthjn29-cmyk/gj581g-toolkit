@@ -10,7 +10,8 @@ TOTAL=$(python3 -c "import json;d=json.load(open('$ACT'));print(round(max(b.get(
 mkdir -p out
 parts=$(( (TOTAL + PER - 1) / PER ))
 render(){ s=$(( ($1-1)*PER )); e=$(( $1*PER-1 )); [ $e -ge $((TOTAL-1)) ] && e=$((TOTAL-1));
-  npx remotion render Episode out/${NAME}_part$1.mp4 --props=$ACT --concurrency=1 --gl=swangle --muted --frames=$s-$e; }
+  # one render at a time on this box (7 Dec 2026: three part jobs started together, part 2 was SIGKILLed at frame 2626); later parts queue on the lock
+  flock /tmp/remotion-render.lock npx remotion render Episode out/${NAME}_part$1.mp4 --props=$ACT --concurrency=1 --gl=swangle --muted --frames=$s-$e; }
 if [ "$MODE" = "--part" ]; then render $N; exit; fi
 if [ "$MODE" = "all" ]; then for i in $(seq 1 $parts); do render $i; done; fi
 : > out/${NAME}_parts.txt; for i in $(seq 1 $parts); do echo "file '${NAME}_part$i.mp4'" >> out/${NAME}_parts.txt; done
