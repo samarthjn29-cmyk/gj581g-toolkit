@@ -27,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PRESS = os.path.join(HERE, "linocut.py")
 PAPER = np.array([239, 230, 210.])
 INK_C, SAFF_C, WHITE = (30, 23, 18), (232, 169, 42), (255, 255, 255)
+SUBJECT_C = [(157, 36, 11), (83, 145, 100), (21, 77, 174), (235, 127, 172)]   # linocut_kit.INKS subject inks
 ease = lambda u: 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, u)))
 out_back = lambda u: 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2 if 0 <= u <= 1 else (0 if u < 0 else 1)
 
@@ -82,7 +83,9 @@ class Scene:
                 lum = im.mean(-1)
                 ink_a = np.clip((PAPER.mean() - lum - 45) / 35, 0, 1)
                 saff_a = np.clip((70 - np.sqrt(((im - np.array(SAFF_C, float)) ** 2).sum(-1))) / 30, 0, 1)
-                alpha = np.maximum(ink_a, saff_a)
+                # subject-ink blocks (cone inks, geranium pink: colour study 7 Dec 2026) are printed too, light or dark
+                subj_a = np.max([np.clip((70 - np.sqrt(((im - np.array(c, float)) ** 2).sum(-1))) / 30, 0, 1) for c in SUBJECT_C], axis=0)
+                alpha = np.maximum(np.maximum(ink_a, saff_a), subj_a)
                 Image.fromarray(np.dstack([im, alpha * 255]).astype(np.uint8), "RGBA").save(p)
             out.append(np.asarray(Image.open(p).convert("RGBA")))
         return out

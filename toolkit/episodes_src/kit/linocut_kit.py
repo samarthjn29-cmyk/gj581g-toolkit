@@ -63,6 +63,31 @@ SUBJECT_SETS = {"cones": ("cone_L", "cone_M", "cone_S"), "geranium": ("geranium"
 KEY_MARK_ON = ("geranium",)
 
 
+def draw_cone(d, x, base_y, which, h=300, w=86, lit=True, letter=True):
+    """one photoreceptor cone for a drawn plate (PIL ImageDraw on white), the series' one way of drawing a cone
+    (colour study, 7 Dec 2026): the body painted in its locked ink (flat prints it as its own block), a key-ink outline,
+    and its letter in key ink so colour is never the only cue. lit=False: outline only (olo: only M is printed).
+    which: 'L' | 'M' | 'S'. Returns the body's bounding box."""
+    from PIL import ImageFont
+    rgb = lambda hx: tuple(int(hx[i:i + 2], 16) for i in (1, 3, 5))
+    key, white = rgb(INKS["ink"]), (255, 255, 255)
+    def body(pad, fill):
+        ww = w + 2 * pad
+        d.polygon([(x - ww // 2, base_y), (x + ww // 2, base_y), (x + ww // 4, base_y - h - pad), (x - ww // 4, base_y - h - pad)], fill=fill)
+        d.ellipse([x - ww // 2, base_y - ww // 3, x + ww // 2, base_y + ww // 3], fill=fill)
+    body(6, key)
+    body(0, rgb(ink_of("cone_" + which)) if lit else white)
+    if letter:
+        fp = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",) if os.path.exists(f)), None)
+        f = ImageFont.truetype(fp, int(w * 0.5)) if fp else ImageFont.load_default()
+        tw = d.textlength(which, font=f)
+        # the letter on a small paper disc inside the body, so it reads on dark L and S
+        r = int(w * 0.36); cy = base_y - h // 2
+        d.ellipse([x - r, cy - r, x + r, cy + r], fill=white)
+        d.text((x - tw / 2, cy - w * 0.3), which, font=f, fill=key)
+    return (x - w // 2, base_y - h, x + w // 2, base_y + w // 3)
+
+
 def ink_of(name):
     """the one ink a named thing is printed in; unknown names fail, so a colour is decided once and kept"""
     assert name != "olo", ("olo is never an ink (Sam, 7 Dec 2026): show the empty carved block labelled OLO, the paper's own "

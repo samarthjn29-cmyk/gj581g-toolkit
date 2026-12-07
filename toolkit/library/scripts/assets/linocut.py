@@ -10,7 +10,9 @@ Two modes, one paper, one ink set (cream paper #EFE6D2, ink #1E1712, saffron #E8
                       through the ink on the paper, plus paper grain): nothing added or removed. Use on real photos and
                       frames; real pages keep their own paper.
   flat   IMAGE OUT  : a drawn plate (dark = ink, saffron = saffron block, white = paper) printed as two blocks with
-                      rough edges and ink speckle, the gouge marks only inside the dark block.
+                      rough edges and ink speckle, the gouge marks only inside the dark block. A shape painted in a
+                      locked subject ink (SUBJECT: cone_L/M/S, geranium; 7 Dec 2026) prints as its own block, 3 px off
+                      register, under the key.
 usage: linocut.py carve|ink|flat IN.png OUT.png [--block colour] (ink: print only the colour block)
       linocut.py carve|ink|flat IN.png OUT.png [--w 1920] [--seed 7] [--levels 0.30,0.70] [--colour] [--cuts 1.0]
 Ground: linocut.py paper OUT.png  (the cream paper alone, 1920x1080).
@@ -34,6 +36,9 @@ from scipy import ndimage as ndi
 PAPER = np.array([239, 230, 210], float)
 INK = np.array([30, 23, 18], float)
 SAFF = np.array([232, 169, 42], float)
+# locked subject inks (Sam, 7 Dec 2026, colour study palette B; linocut_kit.INKS): painted straight into a drawn plate,
+# flat prints each as its own second block (rough edge, 3 px misregistration, under the key block)
+SUBJECT = {"cone_L": (157, 36, 11), "cone_M": (83, 145, 100), "cone_S": (21, 77, 174), "geranium": (235, 127, 172)}
 args = sys.argv[1:]
 mode = args[0]
 opt = lambda k, d: type(d)(args[args.index(k) + 1]) if k in args else d
@@ -234,7 +239,10 @@ elif mode == "flat":
     dist = lambda c: np.sqrt(((src - c[None, None, :]) ** 2).sum(-1))
     cuts = opt("--cuts", 1.0)
     ink_m = chips(dist(INK) < 90)
+    subj = {k: chips(dist(np.array(c, float)) < 40, 0.7) & ~ink_m for k, c in SUBJECT.items()}   # before saffron: pink
     sf_m = chips(dist(SAFF) < 80, 0.7) & ~ink_m
+    for m_ in subj.values():
+        sf_m &= ~m_
     # v3: flick cuts in from the inside edge of every ink block (short, across the edge), and a sparse field of long
     # clearing cuts deep inside big blocks; chatter ridges left in the cleared paper next to the blocks
     din = ndi.distance_transform_edt(ink_m)
@@ -244,10 +252,16 @@ elif mode == "flat":
     deep = din > 60
     clear = strokes(deep, flow(ink_m, 40), np.where(deep, 2.2 * cuts, 0), h, w, spacing=26 / cuts ** 0.5, length=(40, 140), keep=0.22 * cuts)
     ink_m = ink_m & ~((flick | clear) & (din > 3))
-    ink_m |= chatter(ink_m | sf_m, h, w, reach=44, keep=0.14 * cuts) & ~sf_m
+    solid = ink_m | sf_m | np.any(list(subj.values()), axis=0)
+    enclosed = ndi.binary_fill_holes(solid) & ~solid          # paper held inside a block (a cone's letter disc): no chatter
+    ink_m |= chatter(ink_m | sf_m, h, w, reach=44, keep=0.14 * cuts) & ~sf_m & ~ndi.binary_dilation(enclosed, iterations=3)
     ink_m = ink_texture(ink_m, h, w)
     sf_m = ink_texture(sf_m, h, w)
     out[sf_m] = out[sf_m] * 0.15 + SAFF * 0.85
+    for k, m_ in subj.items():          # the subject block: its own plate, slightly off register, printed before the key
+        if m_.any():
+            m_ = ink_texture(np.roll(m_, (3, 2), (0, 1)), h, w) & ~sf_m
+            out[m_] = out[m_] * 0.12 + np.array(SUBJECT[k], float) * 0.88
     out[ink_m] = out[ink_m] * 0.08 + INK * 0.92
 else:
     sys.exit("mode: carve | ink | flat | paper")
