@@ -35,7 +35,7 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
 - Prints land and lift like paper (slide, set down); slow push on photos; hard cuts between shots; the carve sweep
   replaces designed transitions at act turns.
 - Marks are carved: rings and underlines in saffron with rough edges.
-- "What we know" is set on the paper (WhatWeKnow `style: board`, `field: #EFE6D2`).
+- "What we know" is set on the paper (`LinoAct.know`: WhatWeKnow `style: board`, `field: "paper"`, no field of its own).
 
 ## 5. Sound (built 7 Dec 2026: SFX-030 LinoPress)
 Our sound signature, own synthesis (`scripts/lino-sfx.py`, levelled -20 LUFS): gouge_cut v1-v3 (a carved mark drawing on;
