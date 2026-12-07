@@ -1,0 +1,568 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E02-lino-sampler",
+ "themeId": "LOK-009",
+ "lift": {
+  "id": "LOK-038",
+  "mode": "soft"
+ },
+ "note": "Act 4 linocut + real evidence sampler, 7 Dec 2026",
+ "voice": {
+  "id": "NAR-013",
+  "file": "public/episodes/wcl-e02/04_lino_sampler.wav",
+  "atSec": 0.0,
+  "tailSec": 0.3,
+  "fadeOutSec": 0.03
+ },
+ "music": [],
+ "audio": [],
+ "beats": [
+  {
+   "id": "D_retina",
+   "beats": [
+    "LS-01",
+    "LS-02",
+    "LS-03"
+   ],
+   "start": 0.0,
+   "end": 7.26,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-167",
+    "LOK-009",
+    "VIS-016"
+   ],
+   "props": {
+    "startSec": -1,
+    "camera": {
+     "pan": 0,
+     "push": 0.03
+    },
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/retina_ink.jpg",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "image",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "the real retina, printed in our ink"
+     },
+     {
+      "atSec": 5.24,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/retina_carve.jpg",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "image",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "the same photo carved: from proof to explanation"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-01",
+     0.0,
+     2.67
+    ],
+    [
+     "LS-02",
+     2.67,
+     4.83
+    ],
+    [
+     "LS-03",
+     4.83,
+     7.26
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "FTM",
+   "shotTypeWhy": "evidence printed, then carved",
+   "groundClass": "FTG",
+   "groundClassWhy": "its own photograph",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/retina_ink.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       1000,
+       500
+      ],
+      "atSec": 6.4,
+      "pen": true,
+      "r": 220,
+      "ry": 200,
+      "pop": 4,
+      "offSec": 6.91
+     }
+    ]
+   }
+  },
+  {
+   "id": "E1_dna",
+   "beats": [
+    "LS-04"
+   ],
+   "start": 7.26,
+   "end": 10.58,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-167",
+    "LOK-009",
+    "VIS-016"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "LS-04",
+     7.26,
+     10.58
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "DNA as a linocut plate",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/helix.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "groundInTheme": true
+  },
+  {
+   "id": "E1_tiny",
+   "beats": [
+    "LS-05"
+   ],
+   "start": 10.58,
+   "end": 13.13,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-167",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": []
+   },
+   "beatTimes": [
+    [
+     "LS-05",
+     10.58,
+     13.13
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "the speck of it, ringed in saffron",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/helix_tiny.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "groundInTheme": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "A tiny amount of DNA",
+      "atSec": 1.18,
+      "x": 960,
+      "y": 820,
+      "size": 88,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E2_lab",
+   "beats": [
+    "LS-06",
+    "LS-07"
+   ],
+   "start": 13.13,
+   "end": 18.42,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-167",
+    "LOK-009",
+    "VIS-016",
+    "TRN-030"
+   ],
+   "props": {
+    "startSec": -1,
+    "camera": {
+     "pan": 0,
+     "push": 0.0
+    },
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/lab_ink.mp4",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "video",
+      "clipStartSec": 0.0,
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "a real lab clip, printed in our ink"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-06",
+     13.13,
+     15.22
+    ],
+    [
+     "LS-07",
+     15.22,
+     18.42
+    ]
+   ],
+   "transitionIn": "dissolve",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "FTM",
+   "shotTypeWhy": "present-day footage, printed",
+   "groundClass": "FTG",
+   "groundClassWhy": "its own footage",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/lab_ink.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "clipStartSec": 0.0,
+    "push": 0.0
+   },
+   "transition": {
+    "durSec": 1.0
+   }
+  },
+  {
+   "id": "E3_copies",
+   "beats": [
+    "LS-08"
+   ],
+   "start": 18.42,
+   "end": 21.85,
+   "component": "SwatchRows",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-017",
+    "SRC-167",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "columns": [],
+    "rows": [],
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "LS-08",
+     18.42,
+     21.85
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "the doubling as a carved chart",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/curve.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "groundInTheme": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "copies of one",
+      "atSec": 0.38,
+      "x": 120,
+      "y": 200,
+      "size": 52,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "left",
+      "lines": [
+       "stretch of DNA"
+      ]
+     },
+     {
+      "text": "Millions",
+      "atSec": 2.1,
+      "x": 120,
+      "y": 360,
+      "size": 120,
+      "plain": true,
+      "face": "headline",
+      "ink": "#E8A92A",
+      "align": "left"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F_copier",
+   "beats": [
+    "LS-09",
+    "LS-10"
+   ],
+   "start": 21.85,
+   "end": 26.67,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "SRC-167",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "LS-09",
+     21.85,
+     24.62
+    ],
+    [
+     "LS-10",
+     24.62,
+     26.67
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "OBJ",
+   "shotTypeWhy": "the analogy carved",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/copier.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "groundInTheme": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "One line of a very long book",
+      "atSec": 2.93,
+      "x": 960,
+      "y": 940,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G_know",
+   "beats": [
+    "LS-11",
+    "LS-12"
+   ],
+   "start": 26.67,
+   "end": 31.45,
+   "component": "WhatWeKnow",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-054",
+    "SRC-167",
+    "LOK-009",
+    "VIS-016"
+   ],
+   "props": {
+    "title": "WHAT WE KNOW · WHOSE DNA",
+    "style": "board",
+    "field": "#EFE6D2",
+    "newPerReturn": 1,
+    "startSec": -0.6,
+    "lines": [
+     {
+      "text": "Taken from inside the eye",
+      "atSec": 0.5
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-11",
+     26.67,
+     29.14
+    ],
+    [
+     "LS-12",
+     29.14,
+     31.45
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "TXT",
+   "shotTypeWhy": "the case list on the paper",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the paper",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/paper.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "groundInTheme": true,
+   "clean": true
+  }
+ ]
+}

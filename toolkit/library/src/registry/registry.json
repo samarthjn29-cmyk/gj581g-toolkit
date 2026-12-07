@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T13:53:28.783Z",
+ "generated": "2026-12-07T14:20:17.259Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5567,7 +5567,8 @@
     "public/episodes/wcl-e02/04_page.mp3",
     "public/episodes/wcl-e02/04_dataviz_sampler.wav",
     "public/episodes/wcl-e02/04_flat_sampler.wav",
-    "public/episodes/wcl-e02/04_desk_sampler.wav"
+    "public/episodes/wcl-e02/04_desk_sampler.wav",
+    "public/episodes/wcl-e02/04_lino_sampler.wav"
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 4 only. Limit: one act; private.",
@@ -5622,6 +5623,25 @@
    "status": "Active",
    "use": "Best use: WCL-E02 act 4 E2, \"they copied short stretches of the genes\" (the samples go into a machine). Limit: max 2 beats per episode (one shot). Not for: Hunt's own lab or 1995; never labelled PCR.",
    "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-167": {
+   "id": "SRC-167",
+   "folder": "11_Sources",
+   "name": "LinocutPress_Made_2026",
+   "paths": [
+    "public/assets/sources/linocut/paper.jpg",
+    "public/assets/sources/linocut/retina_ink.jpg",
+    "public/assets/sources/linocut/retina_carve.jpg",
+    "public/assets/sources/linocut/helix.jpg",
+    "public/assets/sources/linocut/helix_tiny.jpg",
+    "public/assets/sources/linocut/copier.jpg",
+    "public/assets/sources/linocut/curve.jpg",
+    "public/assets/sources/linocut/lab_ink.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 linocut style sampler only. Limit: sampler. Not for: an act until Sam adopts the style.",
+   "maxBeats": null,
    "maxShare": null
   }
  }
