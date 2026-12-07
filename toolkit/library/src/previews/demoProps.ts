@@ -904,3 +904,22 @@ DEMO_VARIANTS["EngravingPlate-StudyWide"] = {
   props: { scene: "study", startSec: -2, washes: { framedVitreous: { outSec: 2.2 } }, study: { fragments: true } },
 };
 DEMO_VARIANTS["EngravingPlate-Glass"] = { name: "EngravingPlate", sec: 4, props: { scene: "glass", startSec: -2 } };
+DEMO_VARIANTS["PopUpBook-Gene"] = {
+  name: "PopUpBook",
+  sec: 8,
+  props: {
+    openSec: 0.3,
+    turns: [3.6],
+    durationSec: 8,
+    pages: [
+      [
+        { label: "L", color: "#E5432B", riseSec: 2.0 },
+        { label: "M", color: "#3E9A45", riseSec: 2.6 },
+      ],
+      [
+        { label: "L", color: "#E5432B", riseSec: 5.0 },
+        { label: "M", color: "#3E9A45", flat: true },
+      ],
+    ],
+  },
+};

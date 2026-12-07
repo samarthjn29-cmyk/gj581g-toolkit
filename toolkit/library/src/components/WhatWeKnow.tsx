@@ -20,7 +20,8 @@ export type WhatWeKnowProps = {
   beside?: { srcId: string; file?: string; imgSize: readonly [number, number]; focus?: readonly [number, number]; label?: string };
   side?: "left" | "right";
   startSec?: number;
-  newPerReturn?: number; // WCL-E02 act 1 Gate 2 v2 (2 Dec 2026): lines written on their words in this return (default 1; the list's first showing may write up to 3)
+  newPerReturn?: number;
+  numSize?: number; // WCL-E02 act 4 Gate 2 (7 Dec 2026): line numbers at 32 px read at the channels' 2.0% text floor (default 24 keeps acts 1-2 as locked) // WCL-E02 act 1 Gate 2 v2 (2 Dec 2026): lines written on their words in this return (default 1; the list's first showing may write up to 3)
 };
 
 const CARD = { w: 700, h: 760, row: 92 };
@@ -37,7 +38,7 @@ const Beside: React.FC<{ b: NonNullable<WhatWeKnowProps["beside"]>; side: "left"
   );
 };
 
-export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", lines, beside, side = "left", startSec = 0, newPerReturn = 1 }) => {
+export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", lines, beside, side = "left", startSec = 0, newPerReturn = 1, numSize = 24 }) => {
   useAssets(["VIS-054", "MOT-001", "MOT-002", ...(beside ? [beside.srcId] : [])]);
   if (lines.length > 6) throw new Error("WhatWeKnow: up to 6 lines.");
   if (newPerReturn < 1 || newPerReturn > 3) throw new Error("WhatWeKnow: newPerReturn 1-3.");
@@ -79,7 +80,7 @@ export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", 
           const textW = Math.min(CARD.w - 150, l.text.length * 17.5);
           return (
             <div key={i} style={{ position: "absolute", left: 44, top: y - 50, width: CARD.w - 88, height: 56 }}>
-              <div style={{ position: "absolute", left: 0, top: 10, fontFamily: t.fonts.mono, fontSize: 24, color: P.secondary }}>{i + 1}.</div>
+              <div style={{ position: "absolute", left: 0, top: 10, fontFamily: t.fonts.mono, fontSize: numSize, color: P.secondary }}>{i + 1}.</div>
               <div style={{ position: "absolute", left: 46, top: 0, whiteSpace: "nowrap", fontFamily: t.fonts.serif, fontStyle: "italic", fontSize: 34, color: P.ink, clipPath: `inset(-10px ${((1 - w) * 100).toFixed(1)}% -10px 0)`, opacity: strike > 0 ? 1 - 0.45 * strike : 1 }}>{l.text}</div>
               <svg width={CARD.w} height={80} style={{ position: "absolute", left: 0, top: -12, overflow: "visible" }}>
                 {strike > 0 ? <path d={`M 40 36 Q ${46 + textW / 2} 30 ${52 + textW} 34`} fill="none" stroke={t.colors.cones.L} strokeWidth={4} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - strike} /> : null}

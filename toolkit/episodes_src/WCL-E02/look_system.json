@@ -1,35 +1,49 @@
 {
-  "episode": "WCL-E02",
-  "doc": "project styles/E02_LOOK_SYSTEM_2026-12-07.md",
-  "decided": "Sam, 7 Dec 2026: 'Use serif.'; one made-graphic ground; flat emoji; outlined charts",
-  "caption_faces": [
-    "headline"
-  ],
-  "name_device": {
-    "device": "name",
-    "deviceStyle": "slash"
-  },
-  "graphic_grounds": [
-    "GRID",
-    "FIELD",
-    "BLK"
-  ],
-  "graphic_theme": "LOK-009",
-  "accent": "#F2B233",
-  "retired_sources": {
-    "SRC-140": "glossy Noto emoji: use SRC-157 flat Twemoji"
-  },
-  "same_topic_bands": {
-    "BLACK": [
-      0,
-      71,
-      "Vox Color names 71% of frames on a near-black/charcoal ground, Howtown Dog vision 26% (7 Dec 2026)"
-    ]
-  },
-  "graphic_ground_rgb": [
-    26,
-    26,
-    27
-  ],
-  "note_7dec_late": "Act 3 made graphics on a neutral near-black (#1A1A1B, Vox Color names #181818) instead of the warm LOK-009 canvas: 5 of 6 confident panel calls named the warm brown ground (Sam, 7 Dec 2026: 'Go ahead and do it'). Labels keep the LOK-009 theme (headline serif)."
+ "episode": "WCL-E02",
+ "doc": "project styles/E02_LOOK_SYSTEM_2026-12-07.md",
+ "decided": "Sam, 7 Dec 2026: 'Use serif.'; one made-graphic ground; flat emoji; outlined charts",
+ "caption_faces": [
+  "headline"
+ ],
+ "name_device": {
+  "device": "name",
+  "deviceStyle": "slash"
+ },
+ "graphic_grounds": [
+  "GRID",
+  "FIELD",
+  "BLK"
+ ],
+ "graphic_theme": "LOK-009",
+ "accent": "#F2B233",
+ "retired_sources": {
+  "SRC-140": "glossy Noto emoji: use SRC-157 flat Twemoji"
+ },
+ "same_topic_bands": {
+  "BLACK": [
+   0,
+   71,
+   "Vox Color names 71% of frames on a near-black/charcoal ground, Howtown Dog vision 26% (7 Dec 2026)"
+  ]
+ },
+ "graphic_ground_rgb": [
+  26,
+  26,
+  27
+ ],
+ "note_7dec_late": "Act 3 made graphics on a neutral near-black (#1A1A1B, Vox Color names #181818) instead of the warm LOK-009 canvas: 5 of 6 confident panel calls named the warm brown ground (Sam, 7 Dec 2026: 'Go ahead and do it'). Labels keep the LOK-009 theme (headline serif).",
+ "act_overrides": {
+  "WCL-E02-act04": {
+   "BLACK": [
+    0,
+    80,
+    "Sam, 7 Dec 2026, act 4 Gate 1: 'Accept 76.5%' drawn share for this mechanism act"
+   ],
+   "PICTURE": [
+    10,
+    81,
+    "Sam, 7 Dec 2026, act 4 Gate 1: 'Accept 76.5%' drawn share, so real pictures and pages about 18%"
+   ]
+  }
+ }
 }

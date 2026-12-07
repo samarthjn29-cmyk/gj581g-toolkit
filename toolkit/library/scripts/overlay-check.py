@@ -219,7 +219,7 @@ def component(s):
         for nm in p.get("names", []) or []: s.text(nm.get("text", ""), 52, True, on=nm.get("atSec"))
     elif c == "WhatWeKnow":
         if p.get("title"): s.text(p["title"], 30)
-        if p.get("lines"): s.text("list: " + " / ".join(l["text"] for l in p["lines"]), 24)
+        if p.get("lines"): s.text("list: " + " / ".join(l["text"] for l in p["lines"]), max(34, p.get("numSize", 24)) if p.get("numSize", 24) >= 31 else 24)  # the list is written at 34 px; its smallest text is the numerals (numSize, default 24)
         if p.get("beside"):
             s.mark("beside picture card")
             if p["beside"].get("label"): s.text(p["beside"]["label"], 18, True, role="credit")

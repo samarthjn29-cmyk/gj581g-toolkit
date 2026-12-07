@@ -60,6 +60,8 @@ import { CyanotypePrint } from "./CyanotypePrint";
 import { ModernistFigure } from "./ModernistFigure";
 import { PageStage } from "./PageStage";
 import { MechanismStage } from "./MechanismStage";
+import { PopUpBook } from "./PopUpBook";
+import { DataViz } from "./DataViz";
 import { CutawayCallout } from "./CutawayCallout";
 import { LabBench } from "./LabBench";
 import { EngravingPlate } from "./EngravingPlate";
@@ -147,6 +149,8 @@ const IMPL: Record<keyof typeof catalog, LibraryEntry["Component"]> = {
   ScaleCompare,
   LabBench,
   EngravingPlate,
+  PopUpBook,
+  DataViz,
 };
 
 export const COMPONENTS: Record<string, LibraryEntry> = Object.fromEntries(

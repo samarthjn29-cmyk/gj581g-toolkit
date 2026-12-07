@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T11:25:22.507Z",
+ "generated": "2026-12-07T11:57:42.441Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5518,9 +5518,70 @@
    "paths": [
     "public/assets/sources/twemoji_flat_act4/"
    ],
-   "status": "Planned",
+   "status": "Active",
    "use": "Best use: WCL-E02 act 4's flat icons on the near-black ground. Limit: max 40 beats per episode (Sam 7 Dec 2026, act 4 Gate 1: 40 beats as built). Not for: real objects or people; never under a quote.",
    "maxBeats": 40,
+   "maxShare": null
+  },
+  "SRC-162": {
+   "id": "SRC-162",
+   "folder": "11_Sources",
+   "name": "Retina_Fundus_CDC_PHIL20465",
+   "paths": [
+    "public/assets/sources/retina_fundus_cdc_phil20465.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 4 D. Limit: max 3 beats per episode. Not for: Dalton's own eye.",
+   "maxBeats": 3,
+   "maxShare": null
+  },
+  "SRC-163": {
+   "id": "SRC-163",
+   "folder": "11_Sources",
+   "name": "Karyotype_Male_NHGRI",
+   "paths": [
+    "public/assets/sources/karyotype_male_nhgri_pd.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 4 T1. Limit: max 2 beats per episode. Not for: Dalton's chromosomes.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "VIS-082": {
+   "id": "VIS-082",
+   "folder": "1_Visuals",
+   "name": "PopUpBook",
+   "paths": [
+    "src/components/PopUpBook.tsx"
+   ],
+   "status": "Active",
+   "use": "Best use: a gene page in a very long book. Limit: max 1 shot per act, max 12 beats per episode; at most 2 page turns; 2-4 slots a page. Not for: a real document.",
+   "maxBeats": 12,
+   "maxShare": null
+  },
+  "NAR-013": {
+   "id": "NAR-013",
+   "folder": "12_Narration",
+   "name": "WCL-E02_Act4_Narration",
+   "paths": [
+    "public/episodes/wcl-e02/04_page.mp3",
+    "public/episodes/wcl-e02/04_dataviz_sampler.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 4 only. Limit: one act; private.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "VIS-083": {
+   "id": "VIS-083",
+   "folder": "1_Visuals",
+   "name": "DataViz",
+   "paths": [
+    "src/components/DataViz.tsx"
+   ],
+   "status": "Planned",
+   "use": "Best use: crowd for shares of people, curve for doubling, counter for one number on its real subject. Limit: max 2 shots per act, max 8 beats per act; numbers only from the script. Not for: decoration.",
+   "maxBeats": null,
    "maxShare": null
   }
  }

@@ -1,0 +1,3688 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E02-act04",
+ "themeId": "LOK-009",
+ "lift": {
+  "id": "LOK-038",
+  "mode": "soft on the near-black, full on photos, warm on Rose Clay pages"
+ },
+ "note": "Act 4 of WCL-E02 'The speck'. Gate 1 approved 7 Dec 2026; narration NAR-013 04_page (Sam's takes, assembled at Gate 1).",
+ "voice": {
+  "id": "NAR-013",
+  "file": "public/episodes/wcl-e02/04_page.mp3",
+  "atSec": 0.0,
+  "tailSec": 0.0,
+  "fadeOutSec": 0.03
+ },
+ "music": [
+  {
+   "id": "MUS-023",
+   "at": 0.0,
+   "until": 244.78,
+   "shots": "A-W3",
+   "underVoiceDb": "pocket"
+  },
+  {
+   "id": "MUS-010",
+   "at": 145.54,
+   "shots": "O",
+   "note": "the act's turn: 'Not red. Green.'"
+  }
+ ],
+ "audio": [
+  {
+   "id": "SFX-024",
+   "atSec": 2.24,
+   "volumeDb": -26.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 3.08,
+   "volumeDb": -20.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 9.32,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 12.28,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 14.94,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 17.51,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 23.81,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 29.17,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-024",
+   "atSec": 30.34,
+   "volumeDb": -26.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 36.31,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 40.93,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 43.55,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 54.28,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 57.99,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 60.49,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 63.13,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 68.96,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 76.04,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-021",
+   "atSec": 79.38,
+   "volumeDb": -26.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 80.58,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 82.76,
+   "volumeDb": -20.0
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 89.82,
+   "volumeDb": -24.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 98.38,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 102.43,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 115.26,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-016",
+   "atSec": 118.16,
+   "volumeDb": -22.0,
+   "file": "public/sfx/kit/tactile/paper_move.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 120.14,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 122.68,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 134.54,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 139.88,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-025",
+   "atSec": 145.59,
+   "volumeDb": -20.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 152.18,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-020",
+   "atSec": 160.52,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 161.32,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 163.26,
+   "volumeDb": -20.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 173.02,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 177.38,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 182.47,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-015",
+   "atSec": 194.34,
+   "volumeDb": -24.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 196.11,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 202.72,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 204.34,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 210.02,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 219.86,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 224.04,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 227.32,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
+   "id": "SFX-005",
+   "atSec": 233.58,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 234.04,
+   "volumeDb": -22.0
+  },
+  {
+   "id": "SFX-026",
+   "atSec": 239.22,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  }
+ ],
+ "beats": [
+  {
+   "id": "A_speck",
+   "beats": [
+    "E02-A4-01"
+   ],
+   "start": 0.0,
+   "end": 2.93,
+   "component": "EngravingPlate",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-078",
+    "VIS-079",
+    "LOK-009",
+    "SFX-024"
+   ],
+   "props": {
+    "scene": "speck",
+    "caption": false,
+    "labels": false,
+    "startSec": -6
+   },
+   "beatTimes": [
+    [
+     "E02-A4-01",
+     0.0,
+     2.93
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "the speck plate, one slow push, held from act 3 (Howtown)",
+   "clean": true,
+   "join": "ep02-act03:X_speck",
+   "callback": {
+    "of": "act 3 X_speck",
+    "why": "the frame act 3 ended on: act 4 opens on the very same frame, so the join is seamless"
+   }
+  },
+  {
+   "id": "B_who",
+   "beats": [
+    "E02-A4-02",
+    "E02-A4-03",
+    "E02-A4-04"
+   ],
+   "start": 2.93,
+   "end": 11.45,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-160",
+    "SRC-070",
+    "TXT-025",
+    "LOK-009",
+    "LOK-027",
+    "SFX-006",
+    "SFX-026"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A4-02",
+     2.93,
+     5.33
+    ],
+    [
+     "E02-A4-03",
+     5.33,
+     8.79
+    ],
+    [
+     "E02-A4-04",
+     8.79,
+     11.45
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "DOC",
+   "shotTypeWhy": "the paper itself as a typed citation card on a dark paper desk, the first author lit (Phil Edwards source card; Search Party '/ Name')",
+   "groundClass": "PAPER",
+   "groundClassWhy": "a dark paper desk under the card (CHANNEL_GRAMMAR: a document on its own sheet or desk)",
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1150,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   },
+   "callback": {
+    "of": "act 1 M_result (Hunt 1995 citation)",
+    "why": "the same paper the act-1 viewer met as a source line: now its team and first author are named"
+   },
+   "overlay": {
+    "quotes": [
+     {
+      "plain": true,
+      "ink": "#F4EBDC",
+      "mark": "#F2B233",
+      "size": 88,
+      "sourceSize": 40,
+      "lines": [
+       {
+        "x": 150,
+        "y": 330,
+        "words": [
+         {
+          "text": "The",
+          "atSec": 0.79
+         },
+         {
+          "text": "chemistry",
+          "atSec": 0.79
+         },
+         {
+          "text": "of",
+          "atSec": 0.79
+         },
+         {
+          "text": "John",
+          "atSec": 0.79
+         },
+         {
+          "text": "Dalton's",
+          "atSec": 0.79
+         }
+        ]
+       },
+       {
+        "x": 150,
+        "y": 450,
+        "words": [
+         {
+          "text": "color",
+          "atSec": 0.79
+         },
+         {
+          "text": "blindness",
+          "atSec": 0.79
+         }
+        ]
+       },
+       {
+        "x": 150,
+        "y": 600,
+        "words": [
+         {
+          "text": "Hunt,",
+          "atSec": 6.29,
+          "accent": true
+         },
+         {
+          "text": "Dulai,",
+          "atSec": 6.29
+         },
+         {
+          "text": "Bowmaker,",
+          "atSec": 6.29
+         },
+         {
+          "text": "Mollon",
+          "atSec": 6.29
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "SCIENCE · 1995 · LONDON AND CAMBRIDGE",
+       "atSec": 2.29,
+       "x": 150,
+       "y": 760
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "C_task",
+   "beats": [
+    "E02-A4-05",
+    "E02-A4-06"
+   ],
+   "start": 11.45,
+   "end": 17.41,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-160",
+    "VIS-020",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": []
+   },
+   "beatTimes": [
+    [
+     "E02-A4-05",
+     11.45,
+     14.74
+    ],
+    [
+     "E02-A4-06",
+     14.74,
+     17.41
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "TXT",
+   "shotTypeWhy": "the viewer's task in big words on near-black, one empty slot to fill at the end (Search Party words on black)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "Keep one number.",
+      "atSec": 0.63,
+      "x": 960,
+      "y": 470,
+      "size": 110,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 2.54
+     },
+     {
+      "text": "Kinds of cone",
+      "atSec": 3.09,
+      "x": 960,
+      "y": 470,
+      "size": 96,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ],
+    "shapes": [
+     {
+      "d": "M 880 700 A 80 80 0 1 0 1040 700 A 80 80 0 1 0 880 700 Z",
+      "atSec": 3.49,
+      "sec": 0.5,
+      "stroke": "#F2B233",
+      "width": 6,
+      "dash": [
+       16,
+       10
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "D_retina",
+   "beats": [
+    "E02-A4-07",
+    "E02-A4-08",
+    "E02-A4-09"
+   ],
+   "start": 17.41,
+   "end": 24.67,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-162",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010",
+    "SFX-006",
+    "SFX-026"
+   ],
+   "props": {
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-162",
+      "file": "public/assets/sources/retina_fundus_cdc_phil20465.jpg",
+      "size": [
+       2457,
+       2005
+      ],
+      "kind": "image",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.48
+      ],
+      "light": "none",
+      "why": "a real photograph of a living retina (CDC PHIL 20465), full frame on its own black: where the specks came from (PolyMatter: the real thing full frame)"
+     }
+    ],
+    "camera": {
+     "pan": 0,
+     "push": 0.03
+    },
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-07",
+     17.41,
+     20.08
+    ],
+    [
+     "E02-A4-08",
+     20.08,
+     22.24
+    ],
+    [
+     "E02-A4-09",
+     22.24,
+     24.67
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-162",
+    "file": "public/assets/sources/retina_fundus_cdc_phil20465.jpg",
+    "size": [
+     2457,
+     2005
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.48
+    ],
+    "push": 0.02
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "a real retina photograph full frame (PolyMatter, New Car, 0:46: the real thing full frame)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real photograph, full frame",
+   "overlay": {
+    "labels": [
+     {
+      "text": "Dried specks",
+      "atSec": 1.48,
+      "x": 120,
+      "y": 880,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "untilSec": 3.79
+     },
+     {
+      "text": "Retina",
+      "atSec": 4.34,
+      "x": 120,
+      "y": 880,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "untilSec": 6.3
+     }
+    ],
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       700,
+       470
+      ],
+      "atSec": 6.4,
+      "pen": true,
+      "r": 210,
+      "ry": 190,
+      "pop": 4,
+      "offSec": 6.91
+     }
+    ]
+   }
+  },
+  {
+   "id": "E1_tiny",
+   "beats": [
+    "E02-A4-10",
+    "E02-A4-11"
+   ],
+   "start": 24.67,
+   "end": 30.54,
+   "component": "ScaleField",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-024",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "SFX-026",
+    "SFX-024"
+   ],
+   "props": {
+    "phases": [
+     {
+      "atSec": 0.68,
+      "total": 1,
+      "cols": 1,
+      "lit": 1,
+      "litAtSec": 4.5,
+      "seed": 4
+     }
+    ],
+    "lines": [
+     {
+      "text": "A tiny amount of DNA",
+      "atSec": 4.5,
+      "size": "large"
+     }
+    ],
+    "source": "",
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-10",
+     24.67,
+     27.99
+    ],
+    [
+     "E02-A4-11",
+     27.99,
+     30.54
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "one unit of DNA as one lit dot on the black (Anton unit grid; PolyMatter data on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   }
+  },
+  {
+   "id": "E2_lab",
+   "beats": [
+    "E02-A4-12",
+    "E02-A4-13"
+   ],
+   "start": 30.54,
+   "end": 35.83,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-081",
+    "LOK-037",
+    "VIS-016",
+    "TRN-030"
+   ],
+   "props": {
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-081",
+      "file": "public/assets/sources/lab_multichannel_pipette_cdc_unsplash.jpg",
+      "size": [
+       1920,
+       1280
+      ],
+      "kind": "image",
+      "zoom": 1.08,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "a lab copying samples today, full frame, no words on it (stock never under a caption)"
+     }
+    ],
+    "camera": {
+     "pan": 0,
+     "push": 0.03
+    },
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-12",
+     30.54,
+     32.63
+    ],
+    [
+     "E02-A4-13",
+     32.63,
+     35.83
+    ]
+   ],
+   "transitionIn": "dissolve",
+   "clean": true,
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-081",
+    "file": "public/assets/sources/lab_multichannel_pipette_cdc_unsplash.jpg",
+    "size": [
+     1920,
+     1280
+    ],
+    "zoom": 1.08,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "a lab today full frame (Search Party / PolyMatter present-day footage)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real photograph, full frame",
+   "callback": {
+    "of": "act 1 L_copies",
+    "why": "'as we said at the start' sends the viewer back to the copying act 1 described; this is the one lab picture of that copying"
+   },
+   "transition": {
+    "durSec": 1.2
+   }
+  },
+  {
+   "id": "E3_copies",
+   "beats": [
+    "E02-A4-14"
+   ],
+   "start": 35.83,
+   "end": 39.26,
+   "component": "ScaleField",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-024",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "SFX-026"
+   ],
+   "props": {
+    "phases": [
+     {
+      "atSec": -1,
+      "total": 8,
+      "cols": 8,
+      "lit": 8,
+      "litAtSec": 0.48,
+      "seed": 5
+     },
+     {
+      "atSec": 2.1,
+      "total": 1000,
+      "cols": 50,
+      "lit": 1000,
+      "litAtSec": 2.2,
+      "seed": 6
+     }
+    ],
+    "lines": [
+     {
+      "text": "Copied, then the copies copied",
+      "atSec": 0.48,
+      "untilSec": 2.0,
+      "size": "large"
+     },
+     {
+      "text": "Millions of copies",
+      "atSec": 2.1,
+      "size": "large",
+      "accent": true
+     }
+    ],
+    "source": "",
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-14",
+     35.83,
+     39.26
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "the copies double into a crowd of lit dots (Anton unit grid; numbers built up)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   }
+  },
+  {
+   "id": "F_copier",
+   "beats": [
+    "E02-A4-15",
+    "E02-A4-16"
+   ],
+   "start": 39.26,
+   "end": 44.08,
+   "component": "ObjectEntrance",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-058",
+    "MOT-015",
+    "SRC-161",
+    "LOK-009",
+    "VIS-016",
+    "SRC-160",
+    "TXT-010",
+    "SFX-026",
+    "SFX-006"
+   ],
+   "props": {
+    "startSec": -1,
+    "objects": [
+     {
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f5a8.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       600,
+       520
+      ],
+      "w": 760,
+      "atSec": 0.97,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid",
+      "illustrative": false
+     },
+     {
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f4da.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       1340,
+       520
+      ],
+      "w": 760,
+      "atSec": 3.59,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid",
+      "illustrative": false
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A4-15",
+     39.26,
+     42.03
+    ],
+    [
+     "E02-A4-16",
+     42.03,
+     44.08
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "themeId": "LOK-009",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "shotType": "OBJ",
+   "shotTypeWhy": "the analogy's two objects set down big on black (Phil Edwards, 90s, 8:34)",
+   "overlay": {
+    "labels": [
+     {
+      "text": "A very long book",
+      "atSec": 2.93,
+      "x": 1340,
+      "y": 900,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "G_know",
+   "beats": [
+    "E02-A4-17",
+    "E02-A4-18",
+    "E02-A4-19",
+    "E02-A4-20",
+    "E02-A4-21",
+    "E02-A4-22",
+    "E02-A4-23",
+    "E02-A4-24",
+    "E02-A4-25",
+    "E02-A4-26"
+   ],
+   "start": 44.08,
+   "end": 67.3,
+   "component": "WhatWeKnow",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-054",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "SFX-026",
+    "SFX-015"
+   ],
+   "props": {
+    "title": "WHOSE DNA",
+    "newPerReturn": 4,
+    "numSize": 32,
+    "startSec": -0.6,
+    "side": "left",
+    "lines": [
+     {
+      "text": "Taken from inside the eye",
+      "atSec": 10.2
+     },
+     {
+      "text": "Sterile gloves, a fresh room",
+      "atSec": 11.48,
+      "tickAtSec": 13.91
+     },
+     {
+      "text": "A different piece each run",
+      "atSec": 16.41
+     },
+     {
+      "text": "Same result, every time",
+      "atSec": 19.05,
+      "tickAtSec": 21.06
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A4-17",
+     44.08,
+     46.55
+    ],
+    [
+     "E02-A4-18",
+     46.55,
+     48.86
+    ],
+    [
+     "E02-A4-19",
+     48.86,
+     50.98
+    ],
+    [
+     "E02-A4-20",
+     50.98,
+     53.09
+    ],
+    [
+     "E02-A4-21",
+     53.09,
+     55.39
+    ],
+    [
+     "E02-A4-22",
+     55.39,
+     57.72
+    ],
+    [
+     "E02-A4-23",
+     57.72,
+     59.95
+    ],
+    [
+     "E02-A4-24",
+     59.95,
+     62.86
+    ],
+    [
+     "E02-A4-25",
+     62.86,
+     64.87
+    ],
+    [
+     "E02-A4-26",
+     64.87,
+     67.3
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "TXT",
+   "shotTypeWhy": "Johnny Harris's 'What we know' card, written line by line and ticked, the doubt answered step by step",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   }
+  },
+  {
+   "id": "I_absence",
+   "beats": [
+    "E02-A4-27",
+    "E02-A4-28",
+    "E02-A4-29",
+    "E02-A4-30",
+    "E02-A4-31",
+    "E02-A4-32"
+   ],
+   "start": 67.3,
+   "end": 82.66,
+   "component": "SwatchRows",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-017",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026",
+    "SFX-021",
+    "SFX-015"
+   ],
+   "props": {
+    "columns": [],
+    "rows": [],
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-27",
+     67.3,
+     69.75
+    ],
+    [
+     "E02-A4-28",
+     69.75,
+     72.83
+    ],
+    [
+     "E02-A4-29",
+     72.83,
+     75.06
+    ],
+    [
+     "E02-A4-30",
+     75.06,
+     77.62
+    ],
+    [
+     "E02-A4-31",
+     77.62,
+     80.08
+    ],
+    [
+     "E02-A4-32",
+     80.08,
+     82.66
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "the argument drawn flat on black: piles of copies, a stray bar that comes and goes, the empty slot that stays (Howtown flat on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 368 760 H 652 Q 660 760 660 768 V 796 Q 660 804 652 804 H 368 Q 360 804 360 796 V 768 Q 360 760 368 760 Z",
+      "atSec": 1.66,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 368 702 H 652 Q 660 702 660 710 V 738 Q 660 746 652 746 H 368 Q 360 746 360 738 V 710 Q 360 702 368 702 Z",
+      "atSec": 1.81,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 368 644 H 652 Q 660 644 660 652 V 680 Q 660 688 652 688 H 368 Q 360 688 360 680 V 652 Q 360 644 368 644 Z",
+      "atSec": 1.96,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 368 586 H 652 Q 660 586 660 594 V 622 Q 660 630 652 630 H 368 Q 360 630 360 622 V 594 Q 360 586 368 586 Z",
+      "atSec": 2.11,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 368 528 H 652 Q 660 528 660 536 V 564 Q 660 572 652 572 H 368 Q 360 572 360 564 V 536 Q 360 528 368 528 Z",
+      "atSec": 2.26,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 768 760 H 1052 Q 1060 760 1060 768 V 796 Q 1060 804 1052 804 H 768 Q 760 804 760 796 V 768 Q 760 760 768 760 Z",
+      "atSec": 1.96,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 768 702 H 1052 Q 1060 702 1060 710 V 738 Q 1060 746 1052 746 H 768 Q 760 746 760 738 V 710 Q 760 702 768 702 Z",
+      "atSec": 2.11,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 768 644 H 1052 Q 1060 644 1060 652 V 680 Q 1060 688 1052 688 H 768 Q 760 688 760 680 V 652 Q 760 644 768 644 Z",
+      "atSec": 2.26,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 768 586 H 1052 Q 1060 586 1060 594 V 622 Q 1060 630 1052 630 H 768 Q 760 630 760 622 V 594 Q 760 586 768 586 Z",
+      "atSec": 2.41,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 768 528 H 1052 Q 1060 528 1060 536 V 564 Q 1060 572 1052 572 H 768 Q 760 572 760 564 V 536 Q 760 528 768 528 Z",
+      "atSec": 2.56,
+      "sec": 0.4,
+      "fill": "#E8DCC4"
+     },
+     {
+      "d": "M 1258 300 H 1542 Q 1560 300 1560 318 V 786 Q 1560 804 1542 804 H 1258 Q 1240 804 1240 786 V 318 Q 1240 300 1258 300 Z",
+      "atSec": 3.8,
+      "sec": 0.5,
+      "stroke": "#F4EBDC",
+      "width": 5,
+      "dash": [
+       18,
+       12
+      ]
+     },
+     {
+      "d": "M 768 412 H 1052 Q 1060 412 1060 420 V 448 Q 1060 456 1052 456 H 768 Q 760 456 760 448 V 420 Q 760 412 768 412 Z",
+      "atSec": 8.74,
+      "sec": 0.4,
+      "fill": "#F2B233",
+      "untilSec": 12.38
+     }
+    ],
+    "labels": [
+     {
+      "text": "What they didn't find",
+      "atSec": 3.4,
+      "x": 960,
+      "y": 900,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 5.25
+     },
+     {
+      "text": "Stray DNA adds things",
+      "atSec": 5.8,
+      "x": 960,
+      "y": 900,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 11.98
+     },
+     {
+      "text": "An absence is hard to fake",
+      "atSec": 13.28,
+      "x": 960,
+      "y": 900,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "J_young",
+   "beats": [
+    "E02-A4-33",
+    "E02-A4-34",
+    "E02-A4-35",
+    "E02-A4-36",
+    "E02-A4-37",
+    "E02-A4-38"
+   ],
+   "start": 82.66,
+   "end": 96.94,
+   "component": "PageStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-068",
+    "TXT-017",
+    "LOK-036",
+    "LOK-027",
+    "TXT-010",
+    "SFX-006",
+    "SFX-016"
+   ],
+   "props": {
+    "srcId": "SRC-068",
+    "file": "public/assets/sources/young1807_v2_p315.jpg",
+    "imgSize": [
+     2262,
+     3074
+    ],
+    "mode": "pan",
+    "cols": [
+     1040,
+     1960
+    ],
+    "width": 1920,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 2470
+     },
+     {
+      "atSec": 6.56,
+      "y": 2580
+     }
+    ],
+    "fade": "none",
+    "markColor": "rgba(255,196,0,0.4)",
+    "highlights": [
+     {
+      "box": [
+       1210,
+       2602,
+       735,
+       44
+      ],
+      "atSec": 7.16
+     },
+     {
+      "box": [
+       1088,
+       2648,
+       817,
+       44
+      ],
+      "atSec": 10.56
+     }
+    ],
+    "source": ""
+   },
+   "beatTimes": [
+    [
+     "E02-A4-33",
+     82.66,
+     85.0
+    ],
+    [
+     "E02-A4-34",
+     85.0,
+     87.6
+    ],
+    [
+     "E02-A4-35",
+     87.6,
+     89.61
+    ],
+    [
+     "E02-A4-36",
+     89.61,
+     92.88
+    ],
+    [
+     "E02-A4-37",
+     92.88,
+     94.92
+    ],
+    [
+     "E02-A4-38",
+     94.92,
+     96.94
+    ]
+   ],
+   "transitionIn": "cut",
+   "shotType": "DOC",
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "shotTypeWhy": "Young's own page fills the frame on a paper desk, each phrase lit as it is read (Howtown lit phrase; Vox highlighter)",
+   "callback": {
+    "of": "act 1 H_young / act 2 X_note",
+    "why": "the guess the viewer has heard about twice is now read whole, in his own words, on the very page"
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1150,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "Thomas Young",
+      "atSec": 0.78,
+      "x": 120,
+      "y": 880,
+      "size": 56,
+      "plain": false,
+      "look": "period",
+      "device": "name",
+      "untilSec": 6.96,
+      "deviceStyle": "slash"
+     }
+    ]
+   }
+  },
+  {
+   "id": "K_three",
+   "beats": [
+    "E02-A4-39",
+    "E02-A4-40"
+   ],
+   "start": 96.94,
+   "end": 102.53,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026",
+    "SFX-020"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "E02-A4-39",
+     96.94,
+     99.06
+    ],
+    [
+     "E02-A4-40",
+     99.06,
+     102.53
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "three bars, one per cone kind, standing equal on the black: the three numbers from act 3 (PolyMatter chart on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 S_numbers",
+    "why": "act 3's three numbers, now as the three bars the gene page will build: the same three, one per cone kind"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 668 400 H 772 Q 780 400 780 408 V 772 Q 780 780 772 780 H 668 Q 660 780 660 772 V 408 Q 660 400 668 400 Z",
+      "atSec": 1.44,
+      "sec": 0.6,
+      "fill": "#FF5446"
+     },
+     {
+      "d": "M 908 400 H 1012 Q 1020 400 1020 408 V 772 Q 1020 780 1012 780 H 908 Q 900 780 900 772 V 408 Q 900 400 908 400 Z",
+      "atSec": 1.69,
+      "sec": 0.6,
+      "fill": "#3CD26E"
+     },
+     {
+      "d": "M 1148 400 H 1252 Q 1260 400 1260 408 V 772 Q 1260 780 1252 780 H 1148 Q 1140 780 1140 772 V 408 Q 1140 400 1148 400 Z",
+      "atSec": 1.94,
+      "sec": 0.6,
+      "fill": "#5A82FF"
+     }
+    ],
+    "labels": [
+     {
+      "text": "L",
+      "atSec": 1.64,
+      "x": 720,
+      "y": 860,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#FF5446",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "M",
+      "atSec": 1.89,
+      "x": 960,
+      "y": 860,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#3CD26E",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "S",
+      "atSec": 2.14,
+      "x": 1200,
+      "y": 860,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#5A82FF",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "Three numbers",
+      "atSec": 3.26,
+      "x": 960,
+      "y": 200,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "L_book",
+   "beats": [
+    "E02-A4-41",
+    "E02-A4-42",
+    "E02-A4-43",
+    "E02-A4-44",
+    "E02-A4-45",
+    "E02-A4-46",
+    "E02-A4-47",
+    "E02-A4-48",
+    "E02-A4-49",
+    "E02-A4-50",
+    "E02-A4-51",
+    "E02-A4-52"
+   ],
+   "start": 102.53,
+   "end": 133.53,
+   "component": "PopUpBook",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-082",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "TXT-025",
+    "SRC-074",
+    "SRC-070",
+    "TRN-006",
+    "SFX-026",
+    "SFX-016",
+    "SFX-005"
+   ],
+   "props": {
+    "openSec": 0.41000000000000003,
+    "durationSec": 31.0,
+    "drift": 0.14,
+    "turns": [
+     15.63
+    ],
+    "pages": [
+     [
+      {
+       "gene": "L",
+       "color": "#FF5446",
+       "riseSec": 12.43
+      },
+      {
+       "gene": "M",
+       "color": "#3CD26E",
+       "riseSec": 14.47
+      }
+     ],
+     [
+      {
+       "gene": "L",
+       "color": "#FF5446",
+       "riseSec": 17.31
+      },
+      {
+       "gene": "M",
+       "color": "#3CD26E",
+       "flat": true
+      }
+     ]
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A4-41",
+     102.53,
+     105.34
+    ],
+    [
+     "E02-A4-42",
+     105.34,
+     108.58
+    ],
+    [
+     "E02-A4-43",
+     108.58,
+     110.79
+    ],
+    [
+     "E02-A4-44",
+     110.79,
+     113.91
+    ],
+    [
+     "E02-A4-45",
+     113.91,
+     115.95
+    ],
+    [
+     "E02-A4-46",
+     115.95,
+     119.28
+    ],
+    [
+     "E02-A4-47",
+     119.28,
+     122.23
+    ],
+    [
+     "E02-A4-48",
+     122.23,
+     124.6
+    ],
+    [
+     "E02-A4-49",
+     124.6,
+     126.64
+    ],
+    [
+     "E02-A4-50",
+     126.64,
+     128.82
+    ],
+    [
+     "E02-A4-51",
+     128.82,
+     130.99
+    ],
+    [
+     "E02-A4-52",
+     130.99,
+     133.53
+    ]
+   ],
+   "transitionIn": "push",
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "the genome as a very long book: one page opens and its genes stand up like a pop-up card; Dalton's page has no M (mechanism in its world, one input swapped)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "On the X chromosome",
+      "atSec": 7.37,
+      "x": 960,
+      "y": 140,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 10.04
+     },
+     {
+      "text": "A typical page",
+      "atSec": 10.59,
+      "x": 960,
+      "y": 140,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 15.08
+     },
+     {
+      "text": "Dalton's page",
+      "atSec": 15.63,
+      "x": 960,
+      "y": 140,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 20.55
+     },
+     {
+      "text": "L: copied",
+      "atSec": 22.47,
+      "x": 960,
+      "y": 140,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 28.84
+     },
+     {
+      "text": "M tray: empty",
+      "atSec": 29.39,
+      "x": 960,
+      "y": 140,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ],
+    "quotes": [
+     {
+      "plain": true,
+      "ink": "#F4EBDC",
+      "mark": "#F2B233",
+      "size": 54,
+      "sourceSize": 40,
+      "lines": [
+       {
+        "x": 120,
+        "y": 860,
+        "words": [
+         {
+          "text": "“a",
+          "atSec": 21.15
+         },
+         {
+          "text": "LW",
+          "atSec": 21.15
+         },
+         {
+          "text": "but",
+          "atSec": 21.15
+         },
+         {
+          "text": "no",
+          "atSec": 21.15,
+          "accent": true
+         },
+         {
+          "text": "MW",
+          "atSec": 21.15,
+          "accent": true
+         },
+         {
+          "text": "opsin",
+          "atSec": 21.15
+         },
+         {
+          "text": "gene",
+          "atSec": 21.15
+         },
+         {
+          "text": "is",
+          "atSec": 21.15
+         },
+         {
+          "text": "present”",
+          "atSec": 21.15
+         }
+        ]
+       }
+      ],
+      "source": {
+       "text": "HUNT ET AL. · SCIENCE · 1995 · P. 985",
+       "atSec": 21.45,
+       "x": 120,
+       "y": 960
+      },
+      "untilSec": 22.27
+     }
+    ]
+   },
+   "focus": [
+    960,
+    540
+   ],
+   "hitSec": 20.15,
+   "turn": true,
+   "transition": {
+    "focus": [
+     960,
+     540
+    ]
+   }
+  },
+  {
+   "id": "N_two",
+   "beats": [
+    "E02-A4-53",
+    "E02-A4-54",
+    "E02-A4-55"
+   ],
+   "start": 133.53,
+   "end": 141.07,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026",
+    "SFX-005"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A4-53",
+     133.53,
+     136.49
+    ],
+    [
+     "E02-A4-54",
+     136.49,
+     138.8
+    ],
+    [
+     "E02-A4-55",
+     138.8,
+     141.07
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "the whole act in one frame: two bars stand, the M slot is an outline (PolyMatter chart on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 668 400 H 772 Q 780 400 780 408 V 772 Q 780 780 772 780 H 668 Q 660 780 660 772 V 408 Q 660 400 668 400 Z",
+      "atSec": 1.01,
+      "sec": 0.6,
+      "fill": "#FF5446"
+     },
+     {
+      "d": "M 908 400 H 1012 Q 1020 400 1020 408 V 772 Q 1020 780 1012 780 H 908 Q 900 780 900 772 V 408 Q 900 400 908 400 Z",
+      "atSec": 1.01,
+      "sec": 0.6,
+      "stroke": "#F4EBDC",
+      "width": 4,
+      "dash": [
+       14,
+       10
+      ]
+     },
+     {
+      "d": "M 1148 400 H 1252 Q 1260 400 1260 408 V 772 Q 1260 780 1252 780 H 1148 Q 1140 780 1140 772 V 408 Q 1140 400 1148 400 Z",
+      "atSec": 1.21,
+      "sec": 0.6,
+      "fill": "#5A82FF"
+     }
+    ],
+    "labels": [
+     {
+      "text": "L",
+      "atSec": 1.31,
+      "x": 720,
+      "y": 860,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#FF5446",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "M",
+      "atSec": 1.31,
+      "x": 960,
+      "y": 860,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#3CD26E",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "S",
+      "atSec": 1.31,
+      "x": 1200,
+      "y": 860,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#5A82FF",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "Two, not three",
+      "atSec": 6.05,
+      "x": 960,
+      "y": 140,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "O_green",
+   "beats": [
+    "E02-A4-56",
+    "E02-A4-57",
+    "E02-A4-58",
+    "E02-A4-59",
+    "E02-A4-60"
+   ],
+   "start": 141.07,
+   "end": 151.88,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-160",
+    "TXT-023",
+    "TXT-020",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-025"
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": []
+   },
+   "beatTimes": [
+    [
+     "E02-A4-56",
+     141.07,
+     143.35
+    ],
+    [
+     "E02-A4-57",
+     143.35,
+     145.36
+    ],
+    [
+     "E02-A4-58",
+     145.36,
+     147.51
+    ],
+    [
+     "E02-A4-59",
+     147.51,
+     149.6
+    ],
+    [
+     "E02-A4-60",
+     149.6,
+     151.88
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "the old label 'red' slides off the long-wave bar onto the empty M slot and becomes 'green' (Vox labelled chart; the one crisp move of the act)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 668 400 H 772 Q 780 400 780 408 V 772 Q 780 780 772 780 H 668 Q 660 780 660 772 V 408 Q 660 400 668 400 Z",
+      "atSec": -1.0,
+      "sec": 0.6,
+      "fill": "#FF5446"
+     },
+     {
+      "d": "M 908 400 H 1012 Q 1020 400 1020 408 V 772 Q 1020 780 1012 780 H 908 Q 900 780 900 772 V 408 Q 900 400 908 400 Z",
+      "atSec": -1.0,
+      "sec": 0.6,
+      "stroke": "#F4EBDC",
+      "width": 4,
+      "dash": [
+       14,
+       10
+      ]
+     },
+     {
+      "d": "M 1148 400 H 1252 Q 1260 400 1260 408 V 772 Q 1260 780 1252 780 H 1148 Q 1140 780 1140 772 V 408 Q 1140 400 1148 400 Z",
+      "atSec": -1.0,
+      "sec": 0.6,
+      "fill": "#5A82FF"
+     }
+    ],
+    "labels": [
+     {
+      "text": "Red",
+      "atSec": 1.83,
+      "x": 720,
+      "y": 320,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 4.22
+     },
+     {
+      "text": "Not red.",
+      "atSec": 4.77,
+      "x": 720,
+      "y": 320,
+      "size": 80,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 7.59
+     },
+     {
+      "text": "Green.",
+      "atSec": 5.85,
+      "x": 960,
+      "y": 140,
+      "size": 96,
+      "plain": true,
+      "face": "headline",
+      "ink": "#3CD26E",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "Deuteranope",
+      "atSec": 7.69,
+      "x": 960,
+      "y": 900,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "No middle-wave pigment",
+      "atSec": 9.07,
+      "x": 1500,
+      "y": 600,
+      "size": 56,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   },
+   "hitSec": 5.85
+  },
+  {
+   "id": "P_young",
+   "beats": [
+    "E02-A4-61",
+    "E02-A4-62",
+    "E02-A4-63",
+    "E02-A4-64",
+    "E02-A4-65"
+   ],
+   "start": 151.88,
+   "end": 163.16,
+   "component": "SwatchRows",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-017",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026",
+    "SFX-020"
+   ],
+   "props": {
+    "columns": [],
+    "rows": [],
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-61",
+     151.88,
+     154.28
+    ],
+    [
+     "E02-A4-62",
+     154.28,
+     156.84
+    ],
+    [
+     "E02-A4-63",
+     156.84,
+     159.02
+    ],
+    [
+     "E02-A4-64",
+     159.02,
+     161.12
+    ],
+    [
+     "E02-A4-65",
+     161.12,
+     163.16
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "MEC",
+   "shotTypeWhy": "three flat circles (Young's three kinds) on the black, one slides into the empty slot (Howtown flat colour on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 680 520 A 80 80 0 1 0 840 520 A 80 80 0 1 0 680 520 Z",
+      "atSec": 0.3,
+      "sec": 0.5,
+      "fill": "#FF5446"
+     },
+     {
+      "d": "M 880 520 A 80 80 0 1 0 1040 520 A 80 80 0 1 0 880 520 Z",
+      "atSec": 0.55,
+      "sec": 0.5,
+      "fill": "#3CD26E"
+     },
+     {
+      "d": "M 1080 520 A 80 80 0 1 0 1240 520 A 80 80 0 1 0 1080 520 Z",
+      "atSec": 0.8,
+      "sec": 0.5,
+      "fill": "#5A82FF"
+     }
+    ],
+    "labels": [
+     {
+      "text": "Right about three",
+      "atSec": 5.4,
+      "x": 960,
+      "y": 760,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 7.0
+     },
+     {
+      "text": "Wrong about which",
+      "atSec": 7.55,
+      "x": 960,
+      "y": 760,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 8.89
+     },
+     {
+      "text": "Three kinds of cone",
+      "atSec": 9.44,
+      "x": 960,
+      "y": 760,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q1_dalton",
+   "beats": [
+    "E02-A4-66",
+    "E02-A4-67",
+    "E02-A4-68"
+   ],
+   "start": 163.16,
+   "end": 171.52,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "SRC-002",
+    "LOK-036",
+    "VIS-016",
+    "SFX-006"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "E02-A4-66",
+     163.16,
+     165.25
+    ],
+    [
+     "E02-A4-67",
+     165.25,
+     168.3
+    ],
+    [
+     "E02-A4-68",
+     168.3,
+     171.52
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "shotType": "DOC",
+   "shotTypeWhy": "Dalton's own 1798 page full frame, the line that pointed Young at red lit (Howtown lit phrase)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the page itself, full frame",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-002",
+    "file": "public/assets/sources/dalton1798_p34.jpg",
+    "size": [
+     1920,
+     2934
+    ],
+    "zoom": 2.05,
+    "focus": [
+     0.66,
+     0.47
+    ],
+    "push": 0.03
+   },
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "callback": {
+    "of": "act 1 (Dalton 1798 p. 34)",
+    "why": "his own laurel-leaf and sealing-wax line is the reason Young's guess was fair"
+   },
+   "overlay": {
+    "marks": [
+     {
+      "kind": "path",
+      "at": [
+       0,
+       0
+      ],
+      "atSec": 3.78,
+      "pen": true,
+      "d": "M 260 520 L 1660 520",
+      "width": 8,
+      "color": "#E3241B",
+      "drawSec": 1.2,
+      "offSec": 8.01
+     }
+    ]
+   }
+  },
+  {
+   "id": "Q2_scales",
+   "beats": [
+    "E02-A4-69",
+    "E02-A4-70"
+   ],
+   "start": 171.52,
+   "end": 176.01,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "E02-A4-69",
+     171.52,
+     173.76
+    ],
+    [
+     "E02-A4-70",
+     173.76,
+     176.01
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "OBJ",
+   "shotTypeWhy": "a flat balance drawn on black, the new answer as heavy as the old (Phil Edwards flat object on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 960 220 L 960 640",
+      "atSec": 1.5,
+      "sec": 0.5,
+      "stroke": "#F4EBDC",
+      "width": 8
+     },
+     {
+      "d": "M 560 330 L 1360 330",
+      "atSec": 1.5,
+      "sec": 0.5,
+      "stroke": "#F4EBDC",
+      "width": 8
+     },
+     {
+      "d": "M 760 700 L 1160 700",
+      "atSec": 1.5,
+      "sec": 0.5,
+      "stroke": "#F4EBDC",
+      "width": 8
+     },
+     {
+      "d": "M 440 470 Q 560 560 680 470 Z",
+      "atSec": 1.7,
+      "sec": 0.5,
+      "fill": "#FF5446"
+     },
+     {
+      "d": "M 1240 470 Q 1360 560 1480 470 Z",
+      "atSec": 1.7,
+      "sec": 0.5,
+      "fill": "#3CD26E"
+     }
+    ],
+    "labels": [
+     {
+      "text": "Green missing fits as well",
+      "atSec": 2.24,
+      "x": 960,
+      "y": 900,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "R_next",
+   "beats": [
+    "E02-A4-71",
+    "E02-A4-72",
+    "E02-A4-73",
+    "E02-A4-74",
+    "E02-A4-75"
+   ],
+   "start": 176.01,
+   "end": 189.68,
+   "component": "CutoutRig",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-034",
+    "SRC-160",
+    "SRC-161",
+    "LOK-009",
+    "VIS-016",
+    "VIS-060",
+    "TXT-010",
+    "SFX-026",
+    "SFX-006"
+   ],
+   "props": {
+    "finish": "paper",
+    "objects": []
+   },
+   "beatTimes": [
+    [
+     "E02-A4-71",
+     176.01,
+     178.36
+    ],
+    [
+     "E02-A4-72",
+     178.36,
+     181.22
+    ],
+    [
+     "E02-A4-73",
+     181.22,
+     184.63
+    ],
+    [
+     "E02-A4-74",
+     184.63,
+     187.39
+    ],
+    [
+     "E02-A4-75",
+     187.39,
+     189.68
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "OBJ",
+   "shotTypeWhy": "the tradition as one closed book big on black, then the brain set down for the next episode (Phil Edwards objects on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "stickers": [
+     {
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f4d5.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       960,
+       440
+      ],
+      "w": 860,
+      "atSec": 1.37,
+      "tilt": 0.0,
+      "untilSec": 6.16
+     },
+     {
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f9e0.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       960,
+       440
+      ],
+      "w": 860,
+      "atSec": 6.46,
+      "tilt": 0.0
+     }
+    ],
+    "labels": [
+     {
+      "text": "Contradicted by a missing gene",
+      "atSec": 2.77,
+      "x": 960,
+      "y": 900,
+      "size": 60,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 6.06
+     },
+     {
+      "text": "Next episode",
+      "atSec": 12.66,
+      "x": 960,
+      "y": 900,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S_you",
+   "beats": [
+    "E02-A4-76",
+    "E02-A4-77",
+    "E02-A4-78"
+   ],
+   "start": 189.68,
+   "end": 196.01,
+   "component": "SwatchRows",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-017",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-015"
+   ],
+   "props": {
+    "columns": [],
+    "rows": [],
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-76",
+     189.68,
+     191.76
+    ],
+    [
+     "E02-A4-77",
+     191.76,
+     193.78
+    ],
+    [
+     "E02-A4-78",
+     193.78,
+     196.01
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-009",
+   "shotType": "OBJ",
+   "shotTypeWhy": "the viewer's own eye (flat) with three cone circles beside it; the slot from the start fills with 3 (the task paid off)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 260 520 Q 640 180 1020 520 Q 640 860 260 520 Z",
+      "atSec": 0.42,
+      "sec": 0.6,
+      "stroke": "#F4EBDC",
+      "width": 8
+     },
+     {
+      "d": "M 490 520 A 150 150 0 1 0 790 520 A 150 150 0 1 0 490 520 Z",
+      "atSec": 0.62,
+      "sec": 0.5,
+      "stroke": "#F4EBDC",
+      "width": 6
+     },
+     {
+      "d": "M 1198 500 A 62 62 0 1 0 1322 500 A 62 62 0 1 0 1198 500 Z",
+      "atSec": 3.28,
+      "sec": 0.4,
+      "fill": "#FF5446"
+     },
+     {
+      "d": "M 1368 500 A 62 62 0 1 0 1492 500 A 62 62 0 1 0 1368 500 Z",
+      "atSec": 3.98,
+      "sec": 0.4,
+      "fill": "#3CD26E"
+     },
+     {
+      "d": "M 1538 500 A 62 62 0 1 0 1662 500 A 62 62 0 1 0 1538 500 Z",
+      "atSec": 4.46,
+      "sec": 0.4,
+      "fill": "#5A82FF"
+     },
+     {
+      "d": "M 1550 840 A 70 70 0 1 0 1690 840 A 70 70 0 1 0 1550 840 Z",
+      "atSec": 0.0,
+      "sec": 0.4,
+      "stroke": "#F2B233",
+      "width": 6,
+      "dash": [
+       16,
+       10
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "3",
+      "atSec": 4.66,
+      "x": 1620,
+      "y": 870,
+      "size": 96,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F2B233",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   },
+   "callbackTask": {
+    "of": "C_task",
+    "why": "the empty slot the viewer was asked to keep is filled: the task planted at the start is paid"
+   }
+  },
+  {
+   "id": "T1_karyotype",
+   "beats": [
+    "E02-A4-79",
+    "E02-A4-80"
+   ],
+   "start": 196.01,
+   "end": 201.71,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "SRC-163",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010",
+    "SFX-006"
+   ],
+   "props": {
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-163",
+      "file": "public/assets/sources/karyotype_male_nhgri_pd.jpg",
+      "size": [
+       3084,
+       2417
+      ],
+      "kind": "image",
+      "zoom": 1.4,
+      "focus": [
+       0.84,
+       0.82
+      ],
+      "light": "none",
+      "why": "a real human male karyotype (NHGRI), pushed toward the X: the chromosome the L and M genes sit on"
+     }
+    ],
+    "camera": {
+     "pan": 0,
+     "push": 0.03
+    },
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-79",
+     196.01,
+     199.24
+    ],
+    [
+     "E02-A4-80",
+     199.24,
+     201.71
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-163",
+    "file": "public/assets/sources/karyotype_male_nhgri_pd.jpg",
+    "size": [
+     3084,
+     2417
+    ],
+    "zoom": 1.4,
+    "focus": [
+     0.84,
+     0.82
+    ],
+    "push": 0.02
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "a real karyotype photograph pushed to the X (PolyMatter: the real thing full frame)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real photograph, full frame",
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       1265,
+       690
+      ],
+      "atSec": 2.57,
+      "pen": true,
+      "r": 120,
+      "ry": 170,
+      "pop": 4,
+      "offSec": 5.35
+     }
+    ],
+    "labels": [
+     {
+      "text": "X chromosome",
+      "atSec": 2.77,
+      "x": 1265,
+      "y": 900,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1A1A1B",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "T2_xx",
+   "beats": [
+    "E02-A4-81",
+    "E02-A4-82",
+    "E02-A4-83"
+   ],
+   "start": 201.71,
+   "end": 209.5,
+   "component": "ObjectEntrance",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-058",
+    "MOT-015",
+    "SRC-161",
+    "LOK-009",
+    "VIS-016",
+    "SRC-160",
+    "TXT-010",
+    "SFX-026",
+    "SFX-006"
+   ],
+   "props": {
+    "startSec": -1,
+    "objects": [
+     {
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f468.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       560,
+       450
+      ],
+      "w": 820,
+      "atSec": 0.31,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid",
+      "illustrative": false
+     },
+     {
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f469.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       1360,
+       450
+      ],
+      "w": 820,
+      "atSec": 1.93,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.7
+      },
+      "shape": "solid",
+      "illustrative": false
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A4-81",
+     201.71,
+     204.62
+    ],
+    [
+     "E02-A4-82",
+     204.62,
+     207.24
+    ],
+    [
+     "E02-A4-83",
+     207.24,
+     209.5
+    ]
+   ],
+   "transitionIn": "cut",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "themeId": "LOK-009",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "shotType": "OBJ",
+   "shotTypeWhy": "a man and a woman set down big on black, one X and two beside them (Phil Edwards flat figures)",
+   "overlay": {
+    "labels": [
+     {
+      "text": "1 X",
+      "atSec": 0.81,
+      "x": 560,
+      "y": 920,
+      "size": 80,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "2 X",
+      "atSec": 2.37,
+      "x": 1360,
+      "y": 920,
+      "size": 80,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "U_numbers",
+   "beats": [
+    "E02-A4-84",
+    "E02-A4-85",
+    "E02-A4-86",
+    "E02-A4-87"
+   ],
+   "start": 209.5,
+   "end": 220.38,
+   "component": "ZoomNest",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-057",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "unit": "figure",
+    "startSec": -0.5,
+    "levels": [
+     {
+      "count": 100,
+      "label": "100 men",
+      "atSec": -0.5,
+      "color": "ink"
+     },
+     {
+      "count": 8,
+      "label": "About 8",
+      "atSec": 0.52,
+      "color": "accent"
+     },
+     {
+      "count": 1,
+      "label": "About 1, Dalton's kind",
+      "atSec": 10.36,
+      "color": "M"
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "E02-A4-84",
+     209.5,
+     212.99
+    ],
+    [
+     "E02-A4-85",
+     212.99,
+     215.38
+    ],
+    [
+     "E02-A4-86",
+     215.38,
+     218.16
+    ],
+    [
+     "E02-A4-87",
+     218.16,
+     220.38
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "a crowd of 100 men, 8 lit, then the one like Dalton (Johnny Harris zoom nest; numbers built up)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "Men of European descent · Birch 2012",
+      "atSec": 0.82,
+      "x": 960,
+      "y": 900,
+      "size": 48,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 4.55
+     },
+     {
+      "text": "Women: about 0.4%",
+      "atSec": 5.1,
+      "x": 960,
+      "y": 900,
+      "size": 56,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true,
+      "untilSec": 6.38
+     }
+    ]
+   }
+  },
+  {
+   "id": "V_dozen",
+   "beats": [
+    "E02-A4-88",
+    "E02-A4-89",
+    "E02-A4-90",
+    "E02-A4-91",
+    "E02-A4-92"
+   ],
+   "start": 220.38,
+   "end": 233.94,
+   "component": "ScaleField",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-024",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016",
+    "SFX-026",
+    "SFX-005"
+   ],
+   "props": {
+    "phases": [
+     {
+      "atSec": 1.32,
+      "total": 12,
+      "cols": 12,
+      "lit": 1,
+      "litAtSec": 6.94,
+      "seed": 9
+     }
+    ],
+    "lines": [
+     {
+      "text": "Pick a dozen",
+      "atSec": 3.66,
+      "size": "large"
+     },
+     {
+      "text": "Maybe it's you",
+      "atSec": 12.9,
+      "size": "large",
+      "accent": true
+     }
+    ],
+    "source": "8% · 1-0.92^12 ≈ 63%",
+    "startSec": -1
+   },
+   "beatTimes": [
+    [
+     "E02-A4-88",
+     220.38,
+     223.47
+    ],
+    [
+     "E02-A4-89",
+     223.47,
+     226.7
+    ],
+    [
+     "E02-A4-90",
+     226.7,
+     229.02
+    ],
+    [
+     "E02-A4-91",
+     229.02,
+     231.8
+    ],
+    [
+     "E02-A4-92",
+     231.8,
+     233.94
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "shotType": "DAT",
+   "shotTypeWhy": "twelve units, one lit: the odds made personal (Anton unit grid)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   }
+  },
+  {
+   "id": "W1_page",
+   "beats": [
+    "E02-A4-93"
+   ],
+   "start": 233.94,
+   "end": 236.38,
+   "component": "PageStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-072",
+    "SRC-029",
+    "LOK-036",
+    "LOK-027",
+    "SFX-006"
+   ],
+   "props": {
+    "srcId": "SRC-029",
+    "file": "public/assets/sources/dalton1798_p30.jpg",
+    "imgSize": [
+     1920,
+     2934
+    ],
+    "mode": "pan",
+    "cols": [
+     700,
+     1800
+    ],
+    "width": 1920,
+    "frames": [
+     {
+      "atSec": 0,
+      "y": 640
+     }
+    ],
+    "fade": "none",
+    "markColor": "rgba(255,196,0,0.4)",
+    "highlights": [
+     {
+      "box": [
+       745,
+       598,
+       372,
+       50
+      ],
+      "atSec": 1.66
+     }
+    ],
+    "source": ""
+   },
+   "beatTimes": [
+    [
+     "E02-A4-93",
+     233.94,
+     236.38
+    ]
+   ],
+   "transitionIn": "cut",
+   "shotType": "DOC",
+   "themeId": "LOK-036",
+   "groundInTheme": true,
+   "shotTypeWhy": "Dalton's own page, the flower's colour lit (Howtown lit phrase)",
+   "callback": {
+    "of": "act 1 (Dalton 1798 p. 30)",
+    "why": "the page where he wrote the flower looked sky-blue by day: the question this act ends on"
+   },
+   "ground": {
+    "kind": "paper",
+    "tone": "dark",
+    "stock": "desk",
+    "light": {
+     "at": [
+      960,
+      540
+     ],
+     "size": 1150,
+     "strength": 0.3
+    },
+    "grain": 0.05
+   }
+  },
+  {
+   "id": "W2_geranium",
+   "beats": [
+    "E02-A4-94",
+    "E02-A4-95"
+   ],
+   "start": 236.38,
+   "end": 242.52,
+   "component": "KineticLine",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-020",
+    "SRC-013",
+    "LOK-037",
+    "VIS-016",
+    "TRN-030",
+    "SFX-026"
+   ],
+   "props": {
+    "lines": [],
+    "align": "left"
+   },
+   "beatTimes": [
+    [
+     "E02-A4-94",
+     236.38,
+     239.76
+    ],
+    [
+     "E02-A4-95",
+     239.76,
+     242.52
+    ]
+   ],
+   "transitionIn": "dissolve",
+   "clean": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "a real pink zonal geranium full frame, the sky-blue Dalton saw beside it (PolyMatter: the real thing)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real picture, full frame",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-013",
+    "file": "public/assets/sources/geranium_stang.jpg",
+    "size": [
+     1920,
+     1280
+    ],
+    "zoom": 1.1,
+    "focus": [
+     0.5,
+     0.45
+    ],
+    "push": 0.03
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "callback": {
+    "of": "episode 1 / act 1 geranium",
+    "why": "Dalton's own flower returns as the question this act ends on; it is the one flower of the story"
+   },
+   "overlay": {
+    "shapes": [
+     {
+      "d": "M 1578 380 H 1802 Q 1820 380 1820 398 V 622 Q 1820 640 1802 640 H 1578 Q 1560 640 1560 622 V 398 Q 1560 380 1578 380 Z",
+      "atSec": 2.84,
+      "sec": 0.5,
+      "fill": "#8EC5EA"
+     }
+    ]
+   },
+   "transition": {
+    "durSec": 1.0
+   }
+  },
+  {
+   "id": "W3_question",
+   "beats": [
+    "E02-A4-96"
+   ],
+   "start": 242.52,
+   "end": 244.78,
+   "component": "EngravingPlate",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-078",
+    "VIS-080",
+    "LOK-036"
+   ],
+   "props": {
+    "scene": "geranium",
+    "caption": false,
+    "labels": false,
+    "startSec": -6
+   },
+   "beatTimes": [
+    [
+     "E02-A4-96",
+     242.52,
+     244.78
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-036",
+   "shotType": "MEC",
+   "shotTypeWhy": "the engraved geranium from act 1, held as the question",
+   "clean": true,
+   "callback": {
+    "of": "act 1 geranium plate",
+    "why": "the drawn flower of act 1 holds the question for the next act: the same flower, still unanswered"
+   }
+  }
+ ]
+}

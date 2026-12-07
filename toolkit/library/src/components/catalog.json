@@ -1,432 +1,457 @@
 {
-  "ArchivalScanCard": {
-    "assetId": "VIS-001",
-    "beatType": 1,
-    "energy": "Calm",
-    "grid": true
-  },
-  "MinimalDataChart": {
-    "assetId": "VIS-002",
-    "beatType": 2,
-    "energy": "Peak",
-    "grid": true
-  },
-  "HeadlineMatchCut": {
-    "assetId": "VIS-003",
-    "beatType": 3,
-    "energy": "Peak",
-    "grid": false
-  },
-  "ParallaxCutout": {
-    "assetId": "VIS-004",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "SpotlightIsolator": {
-    "assetId": "VIS-005",
-    "beatType": 5,
-    "energy": "Calm",
-    "grid": false
-  },
-  "CleanUICard": {
-    "assetId": "VIS-006",
-    "beatType": 6,
-    "energy": "Calm",
-    "grid": true
-  },
-  "ChapterSlate": {
-    "assetId": "VIS-007",
-    "beatType": 7,
-    "energy": "Reset",
-    "grid": false
-  },
-  "ColourPathMap": {
-    "assetId": "VIS-011",
-    "beatType": 7,
-    "energy": "Reset",
-    "grid": false
-  },
-  "ConeTrio": {
-    "assetId": "VIS-012",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ConeCurveChart": {
-    "assetId": "VIS-013",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": true
-  },
-  "SpectrumStrip": {
-    "assetId": "VIS-014",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "SeriesTitleCard": {
-    "assetId": "PKG-005",
-    "beatType": 7,
-    "energy": "Reset",
-    "grid": false
-  },
-  "EpisodeCard": {
-    "assetId": "PKG-006",
-    "beatType": 7,
-    "energy": "Reset",
-    "grid": false
-  },
-  "PerspectiveGrid": {
-    "assetId": "VIS-015",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "FootagePlate": {
-    "assetId": "VIS-016",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "SwatchRows": {
-    "assetId": "VIS-017",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "YearCounter": {
-    "assetId": "VIS-018",
-    "beatType": 2,
-    "energy": "Peak",
-    "grid": false
-  },
-  "EyeDiagram": {
-    "assetId": "VIS-019",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "KineticLine": {
-    "assetId": "VIS-020",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "EyeDissection": {
-    "assetId": "VIS-022",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "HalftoneMoire": {
-    "assetId": "LOK-017",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "DuotoneCollage": {
-    "assetId": "VIS-028",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "RisoPlate": {
-    "assetId": "LOK-021",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "LensDive": {
-    "assetId": "VIS-032",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "PeriodMapPlate": {
-    "assetId": "MAP-010",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ReportedColour": {
-    "assetId": "VIS-035",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "SplitComparisonCard": {
-    "assetId": "VIS-008",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ScaleField": {
-    "assetId": "VIS-024",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "PageSpread": {
-    "assetId": "VIS-045",
-    "beatType": 1,
-    "energy": "Calm",
-    "grid": false
-  },
-  "LedgerCard": {
-    "assetId": "VIS-039",
-    "beatType": 1,
-    "energy": "Calm",
-    "grid": false
-  },
-  "SourceWall": {
-    "assetId": "VIS-026",
-    "beatType": 1,
-    "energy": "Calm",
-    "grid": false
-  },
-  "BuildUpMap": {
-    "assetId": "VIS-048",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "StillsMontage": {
-    "assetId": "VIS-027",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ObjectStory": {
-    "assetId": "VIS-049",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "SourcePageStory": {
-    "assetId": "VIS-051",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "TravellingMap": {
-    "assetId": "MAP-012",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "FootageMontage": {
-    "assetId": "VIS-052",
-    "beatType": 4,
-    "energy": "Peak",
-    "grid": false
-  },
-  "EvidenceChain": {
-    "assetId": "VIS-053",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "WhatWeKnow": {
-    "assetId": "VIS-054",
-    "beatType": 1,
-    "energy": "Calm",
-    "grid": false
-  },
-  "TimelineRail": {
-    "assetId": "VIS-055",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "LetterDrop": {
-    "assetId": "TXT-023",
-    "beatType": 1,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ArchiveGate": {
-    "assetId": "VIS-056",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ZoomNest": {
-    "assetId": "VIS-057",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ObjectEntrance": {
-    "assetId": "VIS-058",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "LayerStage": {
-    "assetId": "VIS-059",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "FlashMontage": {
-    "assetId": "TRN-016",
-    "beatType": 4,
-    "energy": "Peak",
-    "grid": false
-  },
-  "KeywordPanel": {
-    "assetId": "TXT-024",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "EarthFlyIn": {
-    "assetId": "MAP-013",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "CardCarousel": {
-    "assetId": "VIS-062",
-    "beatType": 3,
-    "energy": "Peak",
-    "grid": false
-  },
-  "ScreenprintLandscape": {
-    "assetId": "VIS-063",
-    "beatType": 3,
-    "energy": "Peak",
-    "grid": false
-  },
-  "AbstractBrushPlate": {
-    "assetId": "VIS-064",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ModernistFigure": {
-    "assetId": "VIS-065",
-    "beatType": 3,
-    "energy": "Peak",
-    "grid": false
-  },
-  "RisoPrint": {
-    "assetId": "VIS-066",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "PaperCutCollage": {
-    "assetId": "VIS-067",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "LinocutPlate": {
-    "assetId": "VIS-068",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "SwissPoster": {
-    "assetId": "VIS-069",
-    "beatType": 3,
-    "energy": "Peak",
-    "grid": false
-  },
-  "BotanicalPlate": {
-    "assetId": "VIS-070",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "CyanotypePrint": {
-    "assetId": "VIS-071",
-    "beatType": 3,
-    "energy": "Calm",
-    "grid": false
-  },
-  "PageStage": {
-    "assetId": "VIS-072",
-    "beatType": 1,
-    "energy": "Calm",
-    "grid": false
-  },
-  "MechanismStage": {
-    "assetId": "VIS-074",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "CutawayCallout": {
-    "assetId": "VIS-075",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "RayFollow": {
-    "assetId": "VIS-021",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "CutoutRig": {
-    "assetId": "VIS-034",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "Photo25D": {
-    "assetId": "VIS-031",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "ScaleCompare": {
-    "assetId": "VIS-076",
-    "beatType": 2,
-    "energy": "Calm",
-    "grid": false
-  },
-  "LabBench": {
-    "assetId": "VIS-077",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false
-  },
-  "EngravingPlate": {
-    "assetId": "VIS-078",
-    "beatType": 4,
-    "energy": "Calm",
-    "grid": false,
-    "scenes": {
-      "eye": "VIS-078: the eye in section (labels AQUEOUS, CRYSTALLINE LENS, VITREOUS, RETINA); coats and retina are arcs round the back only; flap 3 (eye.flapSec, top hinge) lifts to dried fragments on a paper card (VIS-081)",
-      "glass": "VIS-078: a watch-glass on a table",
-      "study": "VIS-078/VIS-081: study wall, no jars: window, framed eye plate (framedVitreous wash, drains on cue), shelf of labelled books (study.books: label|labels, labelSec, strikeSec, strikeBook, toppleSec), fragments card (study.fragments), night state (study.night, study.lightBand {fromSec,toSec}); views wide|shelf",
-      "speck": "VIS-079: tweezers holding a ~1 mm speck over a glass slide; margin (view margin) with speck.strandSec, speck.copiesSec/copies (print run), speck.flapSec (flap 1, left hinge, underside = speck.card or children), speck.slots {riseSec,label:'LW',breatheSec} (vermilion LW slot + dashed unlabelled slot); speck.dates {atSec,countSec,lockSec,from:1844,to:1995} locks on '151 YEARS'; views speck|margin|wide",
-      "geranium": "VIS-080: hand-coloured zonal geranium drawn freehand; geranium.flapSec (flap 2, right hinge) to an under-plate in geranium.dayColour (hex, default sky-blue) from daySec; geranium.candleSec turns the petals geranium.candleColour (hex, default red)"
-    },
-    "props": {
-      "scene": "eye | glass | study | speck | geranium",
-      "startSec": "build start (lines draw, then washes bloom); negative = already drawn",
-      "caption": "false by default; true = plain caption with no figure number; a string must not contain FIG",
-      "labels": "eye labels on/off (default on)",
-      "washes": "VIS-081: per part {inSec, outSec, color: PIGMENTS key, opacity, off} - bleed in at inSec, drain at outSec. Parts: eye vitreous|aqueous|cornea|lens|iris|coats|sclera|retina|nerve; study wall|sky|window|frame|shelf|wainscot|book0..book6|fragments|framedVitreous|framedCoats...; speck tweezers|speck|slide|slideLabel|strand|rungs|slotLW; geranium petals|leaves|zones|stems|buds|centres",
-      "inkOnly": "only the parts named in washes take colour",
-      "drainSec": "every wash drains from here",
-      "view / panTo / panSec / panDur": "camera view and one slow pan (speck: speck|margin|wide; study: wide|shelf; others: plate)",
-      "flaps": "VIS-081: general hinged flaps [{at:[x,y,w,h], hinge, openSec, closeSec, under: paper|fragments}], at most 3 in a shot including the scene's own",
-      "roundel": "VIS-081: engraved roundel {srcId (registered SRC, clip or still, via useSourceFile), file, at, r, openSec, closeSec, clipStartSec}; defaults: speck [1500,330] r170 (screen ~[1350,350] in view wide), geranium [1330,420] r150",
-      "eye": "{flapSec, flapCloseSec}: flap 3",
-      "speck / geranium / study": "scene options (see scenes)",
-      "children": "flap 1's underside (speck), in place of speck.card"
-    },
-    "subAssets": [
-      "VIS-079 speck",
-      "VIS-080 geranium",
-      "VIS-081 washes, flaps, roundel, study rework"
-    ],
-    "notes": "Times are seconds on the shot's clock. No honesty tags in the plate (episode layer). VIS-079..081 are Planned in the register: they render in build mode only until made Active."
+ "ArchivalScanCard": {
+  "assetId": "VIS-001",
+  "beatType": 1,
+  "energy": "Calm",
+  "grid": true
+ },
+ "MinimalDataChart": {
+  "assetId": "VIS-002",
+  "beatType": 2,
+  "energy": "Peak",
+  "grid": true
+ },
+ "HeadlineMatchCut": {
+  "assetId": "VIS-003",
+  "beatType": 3,
+  "energy": "Peak",
+  "grid": false
+ },
+ "ParallaxCutout": {
+  "assetId": "VIS-004",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "SpotlightIsolator": {
+  "assetId": "VIS-005",
+  "beatType": 5,
+  "energy": "Calm",
+  "grid": false
+ },
+ "CleanUICard": {
+  "assetId": "VIS-006",
+  "beatType": 6,
+  "energy": "Calm",
+  "grid": true
+ },
+ "ChapterSlate": {
+  "assetId": "VIS-007",
+  "beatType": 7,
+  "energy": "Reset",
+  "grid": false
+ },
+ "ColourPathMap": {
+  "assetId": "VIS-011",
+  "beatType": 7,
+  "energy": "Reset",
+  "grid": false
+ },
+ "ConeTrio": {
+  "assetId": "VIS-012",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ConeCurveChart": {
+  "assetId": "VIS-013",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": true
+ },
+ "SpectrumStrip": {
+  "assetId": "VIS-014",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "SeriesTitleCard": {
+  "assetId": "PKG-005",
+  "beatType": 7,
+  "energy": "Reset",
+  "grid": false
+ },
+ "EpisodeCard": {
+  "assetId": "PKG-006",
+  "beatType": 7,
+  "energy": "Reset",
+  "grid": false
+ },
+ "PerspectiveGrid": {
+  "assetId": "VIS-015",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "FootagePlate": {
+  "assetId": "VIS-016",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "SwatchRows": {
+  "assetId": "VIS-017",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "YearCounter": {
+  "assetId": "VIS-018",
+  "beatType": 2,
+  "energy": "Peak",
+  "grid": false
+ },
+ "EyeDiagram": {
+  "assetId": "VIS-019",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "KineticLine": {
+  "assetId": "VIS-020",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "EyeDissection": {
+  "assetId": "VIS-022",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "HalftoneMoire": {
+  "assetId": "LOK-017",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "DuotoneCollage": {
+  "assetId": "VIS-028",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "RisoPlate": {
+  "assetId": "LOK-021",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "LensDive": {
+  "assetId": "VIS-032",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "PeriodMapPlate": {
+  "assetId": "MAP-010",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ReportedColour": {
+  "assetId": "VIS-035",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "SplitComparisonCard": {
+  "assetId": "VIS-008",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ScaleField": {
+  "assetId": "VIS-024",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "PageSpread": {
+  "assetId": "VIS-045",
+  "beatType": 1,
+  "energy": "Calm",
+  "grid": false
+ },
+ "LedgerCard": {
+  "assetId": "VIS-039",
+  "beatType": 1,
+  "energy": "Calm",
+  "grid": false
+ },
+ "SourceWall": {
+  "assetId": "VIS-026",
+  "beatType": 1,
+  "energy": "Calm",
+  "grid": false
+ },
+ "BuildUpMap": {
+  "assetId": "VIS-048",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "StillsMontage": {
+  "assetId": "VIS-027",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ObjectStory": {
+  "assetId": "VIS-049",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "SourcePageStory": {
+  "assetId": "VIS-051",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "TravellingMap": {
+  "assetId": "MAP-012",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "FootageMontage": {
+  "assetId": "VIS-052",
+  "beatType": 4,
+  "energy": "Peak",
+  "grid": false
+ },
+ "EvidenceChain": {
+  "assetId": "VIS-053",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "WhatWeKnow": {
+  "assetId": "VIS-054",
+  "beatType": 1,
+  "energy": "Calm",
+  "grid": false
+ },
+ "TimelineRail": {
+  "assetId": "VIS-055",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "LetterDrop": {
+  "assetId": "TXT-023",
+  "beatType": 1,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ArchiveGate": {
+  "assetId": "VIS-056",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ZoomNest": {
+  "assetId": "VIS-057",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ObjectEntrance": {
+  "assetId": "VIS-058",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "LayerStage": {
+  "assetId": "VIS-059",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "FlashMontage": {
+  "assetId": "TRN-016",
+  "beatType": 4,
+  "energy": "Peak",
+  "grid": false
+ },
+ "KeywordPanel": {
+  "assetId": "TXT-024",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "EarthFlyIn": {
+  "assetId": "MAP-013",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "CardCarousel": {
+  "assetId": "VIS-062",
+  "beatType": 3,
+  "energy": "Peak",
+  "grid": false
+ },
+ "ScreenprintLandscape": {
+  "assetId": "VIS-063",
+  "beatType": 3,
+  "energy": "Peak",
+  "grid": false
+ },
+ "AbstractBrushPlate": {
+  "assetId": "VIS-064",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ModernistFigure": {
+  "assetId": "VIS-065",
+  "beatType": 3,
+  "energy": "Peak",
+  "grid": false
+ },
+ "RisoPrint": {
+  "assetId": "VIS-066",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "PaperCutCollage": {
+  "assetId": "VIS-067",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "LinocutPlate": {
+  "assetId": "VIS-068",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "SwissPoster": {
+  "assetId": "VIS-069",
+  "beatType": 3,
+  "energy": "Peak",
+  "grid": false
+ },
+ "BotanicalPlate": {
+  "assetId": "VIS-070",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "CyanotypePrint": {
+  "assetId": "VIS-071",
+  "beatType": 3,
+  "energy": "Calm",
+  "grid": false
+ },
+ "PageStage": {
+  "assetId": "VIS-072",
+  "beatType": 1,
+  "energy": "Calm",
+  "grid": false
+ },
+ "MechanismStage": {
+  "assetId": "VIS-074",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "CutawayCallout": {
+  "assetId": "VIS-075",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "RayFollow": {
+  "assetId": "VIS-021",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "CutoutRig": {
+  "assetId": "VIS-034",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "Photo25D": {
+  "assetId": "VIS-031",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "ScaleCompare": {
+  "assetId": "VIS-076",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false
+ },
+ "LabBench": {
+  "assetId": "VIS-077",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false
+ },
+ "EngravingPlate": {
+  "assetId": "VIS-078",
+  "beatType": 4,
+  "energy": "Calm",
+  "grid": false,
+  "scenes": {
+   "eye": "VIS-078: the eye in section (labels AQUEOUS, CRYSTALLINE LENS, VITREOUS, RETINA); coats and retina are arcs round the back only; flap 3 (eye.flapSec, top hinge) lifts to dried fragments on a paper card (VIS-081)",
+   "glass": "VIS-078: a watch-glass on a table",
+   "study": "VIS-078/VIS-081: study wall, no jars: window, framed eye plate (framedVitreous wash, drains on cue), shelf of labelled books (study.books: label|labels, labelSec, strikeSec, strikeBook, toppleSec), fragments card (study.fragments), night state (study.night, study.lightBand {fromSec,toSec}); views wide|shelf",
+   "speck": "VIS-079: tweezers holding a ~1 mm speck over a glass slide; margin (view margin) with speck.strandSec, speck.copiesSec/copies (print run), speck.flapSec (flap 1, left hinge, underside = speck.card or children), speck.slots {riseSec,label:'LW',breatheSec} (vermilion LW slot + dashed unlabelled slot); speck.dates {atSec,countSec,lockSec,from:1844,to:1995} locks on '151 YEARS'; views speck|margin|wide",
+   "geranium": "VIS-080: hand-coloured zonal geranium drawn freehand; geranium.flapSec (flap 2, right hinge) to an under-plate in geranium.dayColour (hex, default sky-blue) from daySec; geranium.candleSec turns the petals geranium.candleColour (hex, default red)"
+  },
+  "props": {
+   "scene": "eye | glass | study | speck | geranium",
+   "startSec": "build start (lines draw, then washes bloom); negative = already drawn",
+   "caption": "false by default; true = plain caption with no figure number; a string must not contain FIG",
+   "labels": "eye labels on/off (default on)",
+   "washes": "VIS-081: per part {inSec, outSec, color: PIGMENTS key, opacity, off} - bleed in at inSec, drain at outSec. Parts: eye vitreous|aqueous|cornea|lens|iris|coats|sclera|retina|nerve; study wall|sky|window|frame|shelf|wainscot|book0..book6|fragments|framedVitreous|framedCoats...; speck tweezers|speck|slide|slideLabel|strand|rungs|slotLW; geranium petals|leaves|zones|stems|buds|centres",
+   "inkOnly": "only the parts named in washes take colour",
+   "drainSec": "every wash drains from here",
+   "view / panTo / panSec / panDur": "camera view and one slow pan (speck: speck|margin|wide; study: wide|shelf; others: plate)",
+   "flaps": "VIS-081: general hinged flaps [{at:[x,y,w,h], hinge, openSec, closeSec, under: paper|fragments}], at most 3 in a shot including the scene's own",
+   "roundel": "VIS-081: engraved roundel {srcId (registered SRC, clip or still, via useSourceFile), file, at, r, openSec, closeSec, clipStartSec}; defaults: speck [1500,330] r170 (screen ~[1350,350] in view wide), geranium [1330,420] r150",
+   "eye": "{flapSec, flapCloseSec}: flap 3",
+   "speck / geranium / study": "scene options (see scenes)",
+   "children": "flap 1's underside (speck), in place of speck.card"
+  },
+  "subAssets": [
+   "VIS-079 speck",
+   "VIS-080 geranium",
+   "VIS-081 washes, flaps, roundel, study rework"
+  ],
+  "notes": "Times are seconds on the shot's clock. No honesty tags in the plate (episode layer). VIS-079..081 are Planned in the register: they render in build mode only until made Active."
+ },
+ "PopUpBook": {
+  "assetId": "VIS-082",
+  "beatType": 2,
+  "energy": "Calm",
+  "grid": false,
+  "props": {
+   "openSec": "book opens",
+   "pages": "[[{label,color,riseSec,flat}]] right-page slots per page",
+   "turns": "page-turn seconds (max 2)",
+   "drift": "camera orbit radians"
+  },
+  "notes": "three.js via @remotion/three; labels are 2D chips in the episode layer"
+ },
+ "DataViz": {
+  "assetId": "VIS-083",
+  "beatType": 2,
+  "energy": "Peak",
+  "grid": false,
+  "props": {
+   "mode": "crowd | curve | counter",
+   "crowd": "total, cols, lit, litAtSec, focusAtSec, label, focusLabel",
+   "curve": "steps, startAtSec, endAtSec, unit, finalLabel, finalAtSec",
+   "counter": "to, from, atSec, sec, unit, at, size, prefix"
   }
+ }
 }

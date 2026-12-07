@@ -52,8 +52,13 @@ SAME_TOPIC = {}
 try:
     _ep = json.load(open([q for q in sys.argv[1:] if q.endswith('.json')][0])).get("episodeId", "").split("-act")[0]
     _lf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "episodes_src", _ep, "look_system.json")
-    SAME_TOPIC = json.load(open(_lf)).get("same_topic_bands", {}) if os.path.exists(_lf) else {}
-except Exception: pass
+    _ls = json.load(open(_lf)) if os.path.exists(_lf) else {}
+    SAME_TOPIC = _ls.get("same_topic_bands", {})
+    # Sam's per-act decision on the drawn share (WCL-E02 act 4 Gate 1, 7 Dec 2026: "Accept 76.5%"): an act override band
+    # {family: [lo, hi, "who decided, when, in his words"]}; a share inside it is a WARN naming the decision, never a silent pass
+    _aid = json.load(open([q for q in sys.argv[1:] if q.endswith('.json')][0])).get("episodeId", "")
+    ACT_OVERRIDE = _ls.get("act_overrides", {}).get(_aid, {})
+except Exception: ACT_OVERRIDE = {}
 for fam, band in BANDS["family"].items():
     share = 100 * sum(s[4] for s in S if FAMILY[s[3]] == fam) / total
     v = band_verdict(share, band)
@@ -63,6 +68,9 @@ for fam, band in BANDS["family"].items():
     st = SAME_TOPIC.get(fam)
     if v == "FAIL" and st and share <= st[1]:
         v = "WARN"; line = line[: line.rfind(":")] + f": WARN (same-topic: {st[2]})"
+    ov_ = ACT_OVERRIDE.get(fam)
+    if v == "FAIL" and ov_ and ov_[0] <= share <= ov_[1]:
+        v = "WARN"; line = line[: line.rfind(":")] + f": WARN (act override: {ov_[2]})"
     print(line)
     if v == "FAIL": fails.append(line)
     elif v == "WARN": warns.append(line)

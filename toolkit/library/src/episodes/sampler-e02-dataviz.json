@@ -1,0 +1,325 @@
+{
+ "finish": {},
+ "motionBlur": 6,
+ "episodeId": "WCL-E02-dataviz-sampler",
+ "themeId": "LOK-009",
+ "lift": {
+  "id": "LOK-038",
+  "mode": "soft"
+ },
+ "note": "Act 4 data-viz sampler, 7 Dec 2026",
+ "voice": {
+  "id": "NAR-013",
+  "file": "public/episodes/wcl-e02/04_dataviz_sampler.wav",
+  "atSec": 0.0,
+  "tailSec": 0.5,
+  "fadeOutSec": 0.03
+ },
+ "music": [],
+ "audio": [],
+ "beats": [
+  {
+   "id": "S1_curve",
+   "beats": [
+    "SMP-01"
+   ],
+   "start": 0.0,
+   "end": 9.32,
+   "component": "DataViz",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-083",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016"
+   ],
+   "props": {
+    "mode": "curve",
+    "steps": 20,
+    "startAtSec": 2.47,
+    "endAtSec": 7.6899999999999995,
+    "unit": "copies of one stretch of DNA",
+    "finalLabel": "Millions",
+    "finalAtSec": 7.39
+   },
+   "beatTimes": [
+    [
+     "SMP-01",
+     0.0,
+     9.32
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground for every drawn graphic (look system)"
+   }
+  },
+  {
+   "id": "S2_figure",
+   "beats": [
+    "SMP-02"
+   ],
+   "start": 9.32,
+   "end": 17.46,
+   "component": "KeywordPanel",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "TXT-024",
+    "SRC-139",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "panel": {
+     "chips": []
+    }
+   },
+   "beatTimes": [
+    [
+     "SMP-02",
+     9.32,
+     17.46
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "a real map of one living eye's cones (Sabesan et al. 2015, CC BY): red L, green M, blue S; the green ones ringed",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real picture, full frame",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-139",
+    "file": "public/assets/sources/sabesan2015_plosone_fig2_conemosaics.jpg",
+    "size": [
+     2250,
+     1537
+    ],
+    "zoom": 1.45,
+    "focus": [
+     0.5,
+     1.0
+    ],
+    "push": 0.03
+   },
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "callback": {
+    "of": "act 3 P_cones",
+    "why": "the one real picture of a living eye's L, M and S cones: here it shows which kind Dalton had none of"
+   },
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       640,
+       760
+      ],
+      "atSec": 1.89,
+      "pen": true,
+      "r": 190,
+      "ry": 170,
+      "pop": 4,
+      "offSec": 7.79
+     }
+    ],
+    "labels": [
+     {
+      "text": "Green: M cones. Dalton had none.",
+      "atSec": 2.19,
+      "x": 960,
+      "y": 980,
+      "size": 64,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     },
+     {
+      "text": "SABESAN ET AL. · PLOS ONE · 2015",
+      "atSec": 0.3,
+      "x": 1800,
+      "y": 80,
+      "size": 24,
+      "plain": true,
+      "ink": "#F4EBDC",
+      "align": "right"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S3_counter",
+   "beats": [
+    "SMP-03"
+   ],
+   "start": 17.46,
+   "end": 31.55,
+   "component": "DataViz",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-083",
+    "SRC-163",
+    "LOK-037",
+    "VIS-016",
+    "TXT-010"
+   ],
+   "props": {
+    "mode": "counter",
+    "to": 1,
+    "atSec": 6.01,
+    "sec": 0.8,
+    "unit": "X chromosome in men",
+    "at": [
+     120,
+     140
+    ],
+    "size": 240,
+    "ink": "#1A1A1B"
+   },
+   "beatTimes": [
+    [
+     "SMP-03",
+     17.46,
+     31.55
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "clean": true,
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-163",
+    "file": "public/assets/sources/karyotype_male_nhgri_pd.jpg",
+    "size": [
+     3084,
+     2417
+    ],
+    "zoom": 2.0,
+    "focus": [
+     0.9,
+     0.86
+    ],
+    "push": 0.03
+   },
+   "overlay": {
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       1620,
+       660
+      ],
+      "atSec": 2.57,
+      "pen": true,
+      "r": 95,
+      "ry": 150,
+      "pop": 4,
+      "offSec": 13.74
+     }
+    ],
+    "labels": [
+     {
+      "text": "Women: 2",
+      "atSec": 7.63,
+      "x": 120,
+      "y": 520,
+      "size": 110,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F2B233",
+      "align": "left",
+      "halo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "S4_crowd",
+   "beats": [
+    "SMP-04"
+   ],
+   "start": 31.55,
+   "end": 42.43,
+   "component": "DataViz",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-083",
+    "SRC-160",
+    "LOK-009",
+    "VIS-016"
+   ],
+   "props": {
+    "mode": "crowd",
+    "total": 100,
+    "cols": 20,
+    "lit": 8,
+    "litAtSec": 0.52,
+    "label": "in 100 men",
+    "labelAtSec": 0.52,
+    "focusAtSec": 9.76,
+    "focusLabel": "About 1 in 100: Dalton's kind"
+   },
+   "beatTimes": [
+    [
+     "SMP-04",
+     31.55,
+     42.43
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-009",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "clean": true,
+   "callback": {
+    "of": "act 3 B_yellow (SRC-160)",
+    "why": "the episode's one made-graphic ground for every drawn graphic (look system)"
+   }
+  }
+ ],
+ "previewMode": true
+}
