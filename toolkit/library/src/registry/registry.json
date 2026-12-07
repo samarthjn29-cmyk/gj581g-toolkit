@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T11:57:42.441Z",
+ "generated": "2026-12-07T12:13:18.206Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5543,8 +5543,8 @@
     "public/assets/sources/karyotype_male_nhgri_pd.jpg"
    ],
    "status": "Active",
-   "use": "Best use: WCL-E02 act 4 T1. Limit: max 2 beats per episode. Not for: Dalton's chromosomes.",
-   "maxBeats": 2,
+   "use": "Best use: WCL-E02 act 4 T, the X ringed with the count set over it. Limit: max 5 beats per episode (one shot). Not for: Dalton's chromosomes, a female karyotype.",
+   "maxBeats": 5,
    "maxShare": null
   },
   "VIS-082": {
@@ -5579,9 +5579,9 @@
    "paths": [
     "src/components/DataViz.tsx"
    ],
-   "status": "Planned",
-   "use": "Best use: crowd for shares of people, curve for doubling, counter for one number on its real subject. Limit: max 2 shots per act, max 8 beats per act; numbers only from the script. Not for: decoration.",
-   "maxBeats": null,
+   "status": "Active",
+   "use": "Best use: crowd for a share of people; curve for doubling; counter for one number over a real picture. Limit: max 3 shots per act; max 16 beats per episode. Not for: unsourced numbers.",
+   "maxBeats": 16,
    "maxShare": null
   }
  }

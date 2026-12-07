@@ -47,16 +47,30 @@ Times are act seconds on 04_page.mp3 (NAR-013, 244.98 s). Act-wide: every made g
 - **Entry:** book on "tradition"; it slides off left on "later" - 0.4 s; the brain slides in from the right on "later".
 - **Action:** one caption at a time at the bottom. **Exit:** hard cut. **Eye out:** [1300, 480] -> S's eye. **Sound:** SFX-026, SFX-021, SFX-006 on the landings.
 
-## T1_karyotype · T1 · YOUR X · 196.01-201.71
-- **Line:** "And the genes for your L and M sit on your X chromosome too. Here's why that matters."
-- **Subject:** a real human male karyotype (SRC-163, NHGRI, public domain), pushed toward the X and Y at the lower right (zoom 1.4).
-- **World and why:** the real thing full frame. It is a male karyotype (one X), which the next line says.
-- **Entry:** hard cut. **Action:** the red pen rings the X on "X"; `X chromosome` beneath it in dark ink on the white sheet.
-- **Exit:** hard cut. **Eye out:** [1265, 690] -> T2's man and woman. **Sound:** SFX-006 on the cut.
+## T1_karyotype · T · YOUR X · 196.01-209.50
+- **Line:** "...on the X chromosome. Men have one X... women have two."
+- **Subject:** a real male karyotype (SRC-163, NHGRI, public domain), zoom 2.0 toward the X and Y at the lower right, a 3% push; VIS-083 DataViz counter mode.
+- **World and why:** numbers over the real picture (Sam's data-viz pick, 7 Dec 2026; Vox numbers on footage). Calm beat (energyWhy): one number set quietly before U's crowd.
+- **Entry:** hard cut from S. **Action:** on "X" the pen rings the X at [1620, 660]; on "men" `1` counts on at [120, 140] in near-black ink with `X chromosome in men`; on "women" `Women: 2` in saffron.
+- **Exit:** hard cut. **Eye out:** left numbers -> U's crowd centre. **Sound:** SFX-006 on the cut, SFX-026 on "men", SFX-006 on "women".
 
-## T2_xx · T2 · ONE X, TWO X · 201.71-209.50
-- **Line:** "Men have one X. Women have two. And that's a big part of why red-green colour blindness is far more common in men."
-- **Subject:** two flat Twemoji figures (SRC-161), a man [560, 450] and a woman [1360, 450], each 820 px.
-- **World and why:** figures big on black (Phil Edwards flat figures); the count is the only words: `1 X`, `2 X`.
-- **Entry:** man set down on "Men", woman on "Women" (0.7 s from the top), each landing sounded.
-- **Exit:** hard cut. **Eye out:** centre -> U's crowd. **Sound:** SFX-026, SFX-006 on the landings.
+## U_numbers · U · THE NUMBERS · 209.50-220.38
+- **Line:** "About eight in a hundred men ... still about one in a hundred, Dalton's kind ... rarer in women."
+- **Subject:** VIS-083 DataViz crowd: 100 person icons, 20 x 5, on the near-black SRC-160.
+- **World and why:** icon crowd + zoom (Sam's pick; Johnny Harris / Vox unit charts). The act's last data peak.
+- **Entry:** hard cut. **Action:** on "eight" 8 icons turn saffron, `8 in 100 men` top right, source line `Men of European descent · Birch 2012` low centre; on "still" the camera drives into one lit icon and `About 1 in 100: Dalton's kind` lands; `Women: about 0.4%` on "rarer".
+- **Exit:** hard cut. **Eye out:** centre -> V's row. **Sound:** SFX-026 on "eight" and "still".
+
+## E3_copies · E3 · COPIES OF COPIES · 35.83-39.26
+- **Line:** "...copied, and the copies copied, until there were millions."
+- **Subject:** VIS-083 DataViz curve: a doubling line on a faint grid, counter rolling 1 -> 2 -> 4 ... to `Millions`.
+- **World and why:** growth curve (Sam's pick, 7 Dec 2026); PolyMatter chart on dark.
+- **Entry:** hard cut from E2. **Action:** the line climbs from "copied"; on "millions" the counter becomes `Millions`. **Exit:** hard cut. **Eye out:** the curve's top right -> F's books. **Sound:** SFX-026 on "copied".
+
+## N_two · N · TWO NUMBERS · 133.53-141.07
+- **Line:** "...built from two numbers, not three."
+- **Subject:** SRC-139 the real cone map (Sabesan et al. 2015, CC BY), zoom 1.45 on the mosaic row; callback of act 3 P_cones (a different crop).
+- **World and why:** annotated real figure (Sam's pick): the real eye shows the green M cones Dalton had none of.
+- **Entry:** hard cut from the book. **Action:** on "two" the pen rings the second mosaic at [640, 760]; `Green: M cones. Dalton had none.` low centre. Credit in the description.
+- **Exit:** hard cut. **Eye out:** ring -> O's bars. **Sound:** SFX-006 on the cut, SFX-005 on "two".
+

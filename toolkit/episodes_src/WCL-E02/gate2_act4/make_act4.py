@@ -115,12 +115,9 @@ e2 = A.photo_stage(B(12, 13), "E2_lab", *PIP[:2], PIP[2], "a lab copying samples
 cue("SFX-024", e2["start"] - 0.2, -26.0)
 
 # ================================================================ E3 · COPIES OF COPIES (35.83-39.26): 1 -> 8 -> 1,000 dots, doubling
-e3 = A.shot(B(14), "E3_copies", "ScaleField", lambda r: {"phases": [
-                {"atSec": -1, "total": 8, "cols": 8, "lit": 8, "litAtSec": r(word("copied", 35.5)), "seed": 5},
-                {"atSec": r(word("millions")), "total": 1000, "cols": 50, "lit": 1000, "litAtSec": r(word("millions")) + 0.1, "seed": 6}],
-            "lines": [{"text": "Copied, then the copies copied", "atSec": r(word("copied", 35.5)), "untilSec": r(word("millions")) - 0.1, "size": "large"},
-                      {"text": "Millions of copies", "atSec": r(word("millions")), "size": "large", "accent": True}], "source": "", "startSec": -1},
-            uses=["VIS-024", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="the copies double into a crowd of lit dots (Anton unit grid; numbers built up)", groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
+e3 = A.shot(B(14), "E3_copies", "DataViz", lambda r: {"mode": "curve", "steps": 20, "startAtSec": r(word("copied", 35.5)) - 0.2, "endAtSec": r(word("millions")) + 0.3,
+            "unit": "copies of one stretch of DNA", "finalLabel": "Millions", "finalAtSec": r(word("millions"))},
+            uses=["VIS-083", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="the copies double up a growth curve to 'Millions' (Sam's data-viz pick, 7 Dec 2026: growth curve)", groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
 cue("SFX-026", word("copied", 35.5), -26.0)
 
 # ================================================================ F · THE PHOTOCOPIER (39.26-44.08): flat printer and a very long book on the black
@@ -133,7 +130,7 @@ say(f, "A very long book", word("very", 42.0), 1340, 900, size=60, align="center
 cue("SFX-026", F_AT + 0.7, -26.0); cue("SFX-006", word("book") + 0.1, -22.0)
 
 # ================================================================ G-H · HOW DO YOU KNOW (44.08-67.30): the "What we know" card, two answers ticked
-gi = A.shot(B(*range(17, 27)), "G_know", "WhatWeKnow", lambda r: {"title": "WHOSE DNA", "newPerReturn": 4, "numSize": 32, "startSec": -0.6, "side": "left", "lines": [
+gi = A.shot(B(*range(17, 27)), "G_know", "WhatWeKnow", lambda r: {"title": "WHOSE DNA", "newPerReturn": 3, "numSize": 32, "startSec": -0.6, "side": "left", "lines": [
                 {"text": "Taken from inside the eye", "atSec": r(word("inside"))},
                 {"text": "Sterile gloves, a fresh room", "atSec": r(word("sterile")), "tickAtSec": r(word("one", 57.0))},
                 {"text": "A different piece each run", "atSec": r(word("each", 59.0))},
@@ -208,13 +205,13 @@ cue("SFX-005", word("nothing") + 0.2, -22.0)
 lm["hitSec"] = round(word("nothing") + 0.2 - P1, 2)
 
 # ================================================================ N · TWO NUMBERS (133.53-141.07): L and S stand, M lies flat; Dalton named
-n = carrier_shot(B(53, 54, 55), "N_two", [], "the whole act in one frame: two bars stand, the M slot is an outline (PolyMatter chart on dark)", shotType="DAT")
-N0 = word("built")
-bar(n, 660, 780, 120, 380, L_COL, N0); bar(n, 900, 780, 120, 380, M_COL, N0, ghost=True); bar(n, 1140, 780, 120, 380, S_COL, N0 + 0.2)
-for i_, (col, lab) in enumerate([(L_COL, "L"), (M_COL, "M"), (S_COL, "S")]):
-    say(n, lab, N0 + 0.3, 720 + i_ * 240, 860, size=64, align="center", ink=col)
-say(n, "Two, not three", word("two", 138.5), 960, 140, size=72, align="center")
-cue("SFX-026", N0, -26.0); cue("SFX-005", word("two", 138.5) + 0.3, -22.0)
+n = A.photo_full(B(53, 54, 55), "N_two", "SRC-139", SRC + "sabesan2015_plosone_fig2_conemosaics.jpg", [2250, 1537], "FTM",
+                 "a real map of one living eye's cones (Sabesan et al. 2015, CC BY): red L, green M, blue S; the green ones ringed: Dalton had none (Sam's data-viz pick: annotated real figure)",
+                 zoom=1.45, focus=(0.5, 1.0), push=0.03, theme=FOREST,
+                 callback={"of": "act 3 P_cones", "why": "the one real picture of a living eye's L, M and S cones: here it shows which kind Dalton had none of"})
+A.pen(n, "ring", [640, 760], word("two", 138.5), r=190, ry=170)
+say(n, "Green: M cones. Dalton had none.", word("two", 138.5) + 0.3, 960, 930, size=64, align="center")
+cue("SFX-006", n["start"] + 0.1, -22.0); cue("SFX-005", word("two", 138.5) + 0.3, -22.0)
 
 # ================================================================ O · NOT RED. GREEN. (141.07-151.88): the act's peak: the old label moves to the empty slot
 o = carrier_shot(B(56, 57, 58, 59, 60), "O_green", ["TXT-023", "TXT-020"], "the old label 'red' slides off the long-wave bar onto the empty M slot and becomes 'green' (Vox labelled chart; the one crisp move of the act)", shotType="DAT")
@@ -272,34 +269,24 @@ say(s_, "3", word("s", 193.5) + 0.2, 1620, 870, size=96, align="center", ink=SAF
 cue("SFX-015", word("s", 193.5) + 0.2, -24.0)
 s_["callbackTask"] = {"of": "C_task", "why": "the empty slot the viewer was asked to keep is filled: the task planted at the start is paid"}
 
-# ================================================================ T1 · YOUR X (196.01-201.71): a real male karyotype, the X ringed
+# ================================================================ T · YOUR X (196.01-209.50): a real male karyotype, the X ringed, the count over it
 KAR = ("SRC-163", SRC + "karyotype_male_nhgri_pd.jpg", [3084, 2417])
-t1 = A.photo_stage(B(79, 80), "T1_karyotype", *KAR[:2], KAR[2], "a real human male karyotype (NHGRI), pushed toward the X: the chromosome the L and M genes sit on", zoom=1.4, focus=(0.84, 0.82), push=0.03,
-                   theme=FOREST, shotType="FTM", shotTypeWhy="a real karyotype photograph pushed to the X (PolyMatter: the real thing full frame)", groundClass="FTG", groundClassWhy="the shot's own real photograph, full frame")
-A.pen(t1, "ring", [1265, 690], word("x", 198.0), r=120, ry=170)
-say(t1, "X chromosome", word("x", 198.0) + 0.2, 1265, 900, size=64, align="center", ink="#1A1A1B", halo=False, calm=True)
-cue("SFX-006", t1["start"] + 0.1, -22.0)
-
-# ================================================================ T2 · ONE X, TWO X (201.71-209.50): a man and a woman set down big, one X and two
-T20 = 201.71
-t2 = A.objects_on_black(B(81, 82, 83), "T2_xx", [
-        {"srcId": "SRC-161", "file": TW + "1f468.png", "size": TWSZ, "at": [560, 450], "w": 820, "atSec": round(word("men", 201.5) - T20, 2), "enter": {"kind": "setDown", "from": "top", "sec": 0.7}, "shape": "solid", "illustrative": False},
-        {"srcId": "SRC-161", "file": TW + "1f469.png", "size": TWSZ, "at": [1360, 450], "w": 820, "atSec": round(word("women", 203.0) - T20, 2), "enter": {"kind": "setDown", "from": "top", "sec": 0.7}, "shape": "solid", "illustrative": False}],
-        uses=["SRC-161"], themeId=GRAPHITE, ground=BLACK, groundClass="BLK", groundClassWhy=BLKW, callback=GCB, shotType="OBJ",
-        shotTypeWhy="a man and a woman set down big on black, one X and two beside them (Phil Edwards flat figures)")
-say(t2, "1 X", word("men", 201.5) + 0.5, 560, 920, size=80, align="center")
-say(t2, "2 X", word("two", 203.5), 1360, 920, size=80, align="center")
-cue("SFX-026", word("men", 201.5) + 0.7, -26.0); cue("SFX-006", word("women", 203.0) + 0.7, -22.0)
+t1 = A.shot(B(79, 80, 81, 82, 83), "T1_karyotype", "DataViz", lambda r: {"mode": "counter", "to": 1, "atSec": r(word("men", 201.5)), "sec": 0.8, "unit": "X chromosome in men", "at": [120, 140], "size": 240, "ink": "#1A1A1B"},
+            uses=["VIS-083", "SRC-163"], themeId=FOREST, groundInTheme=True, clean=True, shotType="FTM",
+            shotTypeWhy="a real karyotype photograph pushed to the X, the count set over it (Sam's data-viz pick: numbers over real pictures)", groundClass="FTG", groundClassWhy="the shot's own real photograph, full frame",
+            ground={"kind": "photo", "srcId": "SRC-163", "file": KAR[1], "size": KAR[2], "zoom": 2.0, "focus": [0.9, 0.86], "push": 0.03})
+t1["energy"], t1["energyWhy"] = "Calm", "one number set quietly over a still real photograph (beat type 1, real proof); the peak is U's crowd after it"
+A.pen(t1, "ring", [1620, 660], word("x", 198.0), r=95, ry=150)
+say(t1, "Women: 2", word("women", 203.0), 120, 520, size=110, align="left", ink=SAFFRON)
+cue("SFX-006", t1["start"] + 0.1, -22.0); cue("SFX-026", word("men", 201.5) + 0.1, -26.0); cue("SFX-006", word("women", 203.0) + 0.3, -22.0)
 
 # ================================================================ U · THE NUMBERS (209.50-220.38): 100 men, 8 lit, then 1
-u = A.shot(B(84, 85, 86, 87), "U_numbers", "ZoomNest", lambda r: {"unit": "figure", "startSec": -0.5, "levels": [
-                {"count": 100, "label": "100 men", "atSec": -0.5, "color": "ink"},
-                {"count": 8, "label": "About 8", "atSec": r(word("eight")), "color": "accent"},
-                {"count": 1, "label": "About 1, Dalton's kind", "atSec": r(word("still")), "color": "M"}]},
-           uses=["VIS-057", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="a crowd of 100 men, 8 lit, then the one like Dalton (Johnny Harris zoom nest; numbers built up)",
+u = A.shot(B(84, 85, 86, 87), "U_numbers", "DataViz", lambda r: {"mode": "crowd", "total": 100, "cols": 20, "lit": 8, "litAtSec": r(word("eight")), "label": "in 100 men", "labelAtSec": r(word("eight")),
+            "focusAtSec": r(word("still")) - 0.6, "focusLabel": "About 1 in 100: Dalton's kind"},
+           uses=["VIS-083", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="100 men, 8 lit, then the camera drives into the one like Dalton (Sam's data-viz pick: icon crowd + zoom)",
            groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
-say(u, "Men of European descent · Birch 2012", word("eight") + 0.3, 960, 900, size=48, align="center", until=word("rarer") - 0.2)
-say(u, "Women: about 0.4%", word("rarer"), 960, 900, size=56, align="center", until=word("exact") - 0.2)
+say(u, "Men of European descent · Birch 2012", word("eight") + 0.3, 960, 955, size=48, align="center", until=word("still") - 0.7)
+say(u, "Women: about 0.4%", word("rarer"), 960, 955, size=52, align="center", until=word("exact") - 0.2)
 cue("SFX-026", word("eight"), -26.0); cue("SFX-026", word("still"), -26.0)
 
 # ================================================================ V · A DOZEN (220.38-233.94): twelve men, one lit; then maybe you

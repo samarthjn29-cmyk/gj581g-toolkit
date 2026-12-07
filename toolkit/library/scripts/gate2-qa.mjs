@@ -80,7 +80,10 @@ const MAX_READ_PAGES = 3; // STYLE_GUIDE "Fewer pages, more visuals" (30 Nov 202
 beats.forEach((b, i) => {
   const p = beats[i - 1];
   if (!p) return;
-  if (catalog[p.component]?.energy === "Peak" && catalog[b.component]?.energy === "Peak") crit.push(`${p.id}->${b.id}: peak after peak (needs a calm beat between)`);
+  // a shot may declare its own energy with a reason (WCL-E02 act 4: a counter set quietly over a real karyotype is a calm
+  // photo beat, though DataViz's other modes are peaks); without a 20+ character energyWhy the catalog energy stands
+  const en = (x) => (x.energy && String(x.energyWhy ?? "").trim().length >= 20 ? x.energy : catalog[x.component]?.energy);
+  if (en(p) === "Peak" && en(b) === "Peak") crit.push(`${p.id}->${b.id}: peak after peak (needs a calm beat between)`);
   if (p.component === b.component) {
     const key = (x) => JSON.stringify([x.props?.srcId ?? x.props?.bg, x.props?.backdrop, x.props?.file, x.props?.crop, x.props?.mode, x.props?.lines, x.props?.worlds?.map((w) => w.srcId), x.props?.depth, x.props?.vanishY, x.ground?.kind, x.ground?.srcId, x.props?.zoom?.scale]); // act 5: a panel on a different ground, or an eye plate framed closer, is a different picture // LayerStage: its worlds; PerspectiveGrid: its camera (a wide room and a close wall are different pictures)
     // a recorded continuation (one picture across two shot letters, e.g. WCL-E02 act 1 R2 -> S) is waived, with its reason
