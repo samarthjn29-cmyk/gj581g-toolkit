@@ -131,7 +131,7 @@ cue("SFX-026", F_AT + 0.7, -26.0); cue("SFX-006", word("book") + 0.1, -22.0)
 
 # ================================================================ G-H · HOW DO YOU KNOW (44.08-67.30): the "What we know" card, two answers ticked
 gi = A.shot(B(*range(17, 27)), "G_know", "WhatWeKnow", lambda r: {"title": "WHOSE DNA", "newPerReturn": 3, "numSize": 32, "startSec": -0.6, "side": "left", "lines": [
-                {"text": "Taken from inside the eye", "atSec": r(word("inside"))},
+                {"text": "Taken from inside the eye"},
                 {"text": "Sterile gloves, a fresh room", "atSec": r(word("sterile")), "tickAtSec": r(word("one", 57.0))},
                 {"text": "A different piece each run", "atSec": r(word("each", 59.0))},
                 {"text": "Same result, every time", "atSec": r(word("same", 62.0)), "tickAtSec": r(word("two", 64.0))}]},
@@ -238,7 +238,7 @@ Q1 = A.photo_full(B(66, 67, 68), "Q1_dalton", "SRC-002", SRC + "dalton1798_p34.j
                   "Dalton's own 1798 page full frame, the line that pointed Young at red lit (Howtown lit phrase)", zoom=2.05, focus=(0.66, 0.47), push=0.03, theme=ROSE,
                   ground_class="FTG", groundClassWhy="the page itself, full frame",
                   callback={"of": "act 1 (Dalton 1798 p. 34)", "why": "his own laurel-leaf and sealing-wax line is the reason Young's guess was fair"})
-A.pen(Q1, "path", [0, 0], word("pointed"), d="M 260 520 L 1660 520", width=8, color=SIGNAL, drawSec=1.2)
+A.pen(Q1, "path", [0, 0], word("pointed"), d="M 260 520 L 1660 520", width=8, color=SIGNAL, drawSec=2.0)
 cue("SFX-006", Q1["start"] + 0.1, -20.0)
 
 # ================================================================ Q2 · AT LEAST AS WELL (171.52-176.01): two flat pans of a balance on black

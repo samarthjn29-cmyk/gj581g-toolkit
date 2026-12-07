@@ -1130,8 +1130,7 @@
     "side": "left",
     "lines": [
      {
-      "text": "Taken from inside the eye",
-      "atSec": 10.2
+      "text": "Taken from inside the eye"
      },
      {
       "text": "Sterile gloves, a fresh room",
@@ -2526,7 +2525,7 @@
       "d": "M 260 520 L 1660 520",
       "width": 8,
       "color": "#E3241B",
-      "drawSec": 1.2,
+      "drawSec": 2.0,
       "offSec": 8.01
      }
     ]
