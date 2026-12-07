@@ -37,27 +37,33 @@
    "volumeDb": -26.0
   },
   {
+   "id": "SFX-026",
+   "atSec": 5.66,
+   "volumeDb": -26.0,
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+  },
+  {
    "id": "SFX-006",
-   "atSec": 3.08,
+   "atSec": 8.94,
    "volumeDb": -20.0
   },
   {
    "id": "SFX-026",
    "atSec": 9.32,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 12.28,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 14.94,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-006",
@@ -68,13 +74,18 @@
    "id": "SFX-026",
    "atSec": 23.81,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+  },
+  {
+   "id": "SFX-006",
+   "atSec": 25.75,
+   "volumeDb": -22.0
   },
   {
    "id": "SFX-026",
-   "atSec": 29.17,
+   "atSec": 29.77,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-024",
@@ -85,13 +96,13 @@
    "id": "SFX-026",
    "atSec": 36.31,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 40.93,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-006",
@@ -102,7 +113,7 @@
    "id": "SFX-026",
    "atSec": 54.28,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-015",
@@ -113,25 +124,25 @@
    "id": "SFX-026",
    "atSec": 60.49,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 63.13,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 68.96,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 76.04,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-021",
@@ -158,7 +169,7 @@
    "id": "SFX-026",
    "atSec": 98.38,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-020",
@@ -169,7 +180,7 @@
    "id": "SFX-026",
    "atSec": 115.26,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-016",
@@ -181,7 +192,7 @@
    "id": "SFX-026",
    "atSec": 120.14,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-005",
@@ -207,7 +218,7 @@
    "id": "SFX-026",
    "atSec": 152.18,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-020",
@@ -218,7 +229,7 @@
    "id": "SFX-026",
    "atSec": 161.32,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-006",
@@ -229,13 +240,13 @@
    "id": "SFX-026",
    "atSec": 173.02,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 177.38,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-006",
@@ -256,7 +267,7 @@
    "id": "SFX-026",
    "atSec": 202.12,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-006",
@@ -267,25 +278,25 @@
    "id": "SFX-026",
    "atSec": 210.02,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 219.86,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 224.04,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
   },
   {
    "id": "SFX-026",
    "atSec": 227.32,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v3.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
   },
   {
    "id": "SFX-005",
@@ -301,7 +312,7 @@
    "id": "SFX-026",
    "atSec": 239.22,
    "volumeDb": -26.0,
-   "file": "public/sfx/kit/tactile/soft_pop_v1.wav"
+   "file": "public/sfx/kit/tactile/soft_pop_v2.wav"
   }
  ],
  "beats": [
@@ -347,13 +358,169 @@
    }
   },
   {
-   "id": "B_who",
+   "id": "B1_map",
    "beats": [
     "E02-A4-02",
-    "E02-A4-03",
-    "E02-A4-04"
+    "E02-A4-03"
    ],
    "start": 2.93,
+   "end": 8.79,
+   "component": "TravellingMap",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "MAP-012",
+    "SRC-110",
+    "LOK-037",
+    "TXT-010",
+    "SFX-026"
+   ],
+   "props": {
+    "srcId": "SRC-110",
+    "file": "public/assets/maps/naturalearth/ne_10m_land.geojson",
+    "size": [
+     2723,
+     2744
+    ],
+    "base": {
+     "bbox": [
+      -16,
+      47,
+      10,
+      62
+     ],
+     "k": 6000,
+     "land": "#B98B73",
+     "sea": "#1E3A44",
+     "coast": "#F1E2D0",
+     "coastWidth": 1.2,
+     "lake": "#1E3A44",
+     "relief": {
+      "blur": 26,
+      "grain": 0.0,
+      "freq": 0.0038,
+      "octaves": 2,
+      "height": 6,
+      "soften": 2.4,
+      "azimuth": 225,
+      "elevation": 50,
+      "seed": 11,
+      "shelfWidth": 30,
+      "shelf": "#3F6E78"
+     }
+    },
+    "startSec": -0.6,
+    "cams": [
+     {
+      "atSec": -1,
+      "center": [
+       1635.0,
+       1991.2
+      ],
+      "zoom": 1.7
+     },
+     {
+      "atSec": 2.53,
+      "center": [
+       1635.0,
+       1991.2
+      ],
+      "zoom": 1.85,
+      "sec": 2.0
+     }
+    ],
+    "pins": [
+     {
+      "at": [
+       1662.1,
+       2020.3
+      ],
+      "atSec": 2.73,
+      "accent": true,
+      "drop": true
+     },
+     {
+      "at": [
+       1688.0,
+       1902.0
+      ],
+      "atSec": 3.39,
+      "accent": true,
+      "drop": true
+     },
+     {
+      "at": [
+       1742.1,
+       2022.3
+      ],
+      "label": "London",
+      "atSec": 2.83,
+      "flat": true,
+      "flatPx": 78,
+      "flatInk": "#F4EBDC",
+      "flatFont": "headline",
+      "flatHalo": true
+     },
+     {
+      "at": [
+       1800.0,
+       1904.0
+      ],
+      "label": "Cambridge",
+      "atSec": 3.49,
+      "flat": true,
+      "flatPx": 78,
+      "flatInk": "#F4EBDC",
+      "flatFont": "headline",
+      "flatHalo": true
+     }
+    ],
+    "routes": [],
+    "lag": 0.25
+   },
+   "beatTimes": [
+    [
+     "E02-A4-02",
+     2.93,
+     5.33
+    ],
+    [
+     "E02-A4-03",
+     5.33,
+     8.79
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-037",
+   "groundInTheme": true,
+   "shotType": "MAP",
+   "shotTypeWhy": "the same small team, placed on act 1's clean map: London and Cambridge pinned as they are said (Search Party, Olympics, 0:40)",
+   "callback": {
+    "of": "act 1 A1_map",
+    "why": "'the same small team from the start': the very map act 1 opened on, so the viewer knows them at once"
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "1995",
+      "atSec": 0.1,
+      "x": 120,
+      "y": 96,
+      "size": 30,
+      "plain": false,
+      "look": "period",
+      "device": "date"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B_who",
+   "beats": [
+    "E02-A4-04"
+   ],
+   "start": 8.79,
    "end": 11.45,
    "component": "KeywordPanel",
    "assets": [
@@ -375,16 +542,6 @@
     }
    },
    "beatTimes": [
-    [
-     "E02-A4-02",
-     2.93,
-     5.33
-    ],
-    [
-     "E02-A4-03",
-     5.33,
-     8.79
-    ],
     [
      "E02-A4-04",
      8.79,
@@ -427,73 +584,79 @@
       "lines": [
        {
         "x": 150,
-        "y": 330,
+        "y": 220,
         "words": [
          {
           "text": "The",
-          "atSec": 0.79
+          "atSec": 0.1
          },
          {
           "text": "chemistry",
-          "atSec": 0.79
+          "atSec": 0.1
          },
          {
           "text": "of",
-          "atSec": 0.79
-         },
+          "atSec": 0.1
+         }
+        ]
+       },
+       {
+        "x": 150,
+        "y": 330,
+        "words": [
          {
           "text": "John",
-          "atSec": 0.79
+          "atSec": 0.1
          },
          {
           "text": "Dalton's",
-          "atSec": 0.79
+          "atSec": 0.1
          }
         ]
        },
        {
         "x": 150,
-        "y": 450,
+        "y": 440,
         "words": [
          {
           "text": "color",
-          "atSec": 0.79
+          "atSec": 0.1
          },
          {
           "text": "blindness",
-          "atSec": 0.79
+          "atSec": 0.1
          }
         ]
        },
        {
         "x": 150,
-        "y": 600,
+        "y": 680,
         "words": [
          {
           "text": "Hunt,",
-          "atSec": 6.29,
+          "atSec": 0.43,
           "accent": true
          },
          {
           "text": "Dulai,",
-          "atSec": 6.29
+          "atSec": 0.43
          },
          {
           "text": "Bowmaker,",
-          "atSec": 6.29
+          "atSec": 0.43
          },
          {
           "text": "Mollon",
-          "atSec": 6.29
+          "atSec": 0.43
          }
         ]
        }
       ],
       "source": {
        "text": "SCIENCE · 1995 · LONDON AND CAMBRIDGE",
-       "atSec": 2.29,
+       "atSec": 0.73,
        "x": 150,
-       "y": 760
+       "y": 820
       }
      }
     ]
@@ -540,7 +703,7 @@
    "clean": true,
    "themeId": "LOK-009",
    "shotType": "TXT",
-   "shotTypeWhy": "the viewer's task in big words on near-black, one empty slot to fill at the end (Search Party words on black)",
+   "shotTypeWhy": "the viewer's task written on a card set down big on near-black, one empty slot to fill at the end (Search Party words on black; Phil Edwards object on dark)",
    "groundClass": "BLK",
    "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
    "ground": {
@@ -563,44 +726,52 @@
     "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
    },
    "overlay": {
-    "labels": [
-     {
-      "text": "Keep one number.",
-      "atSec": 0.63,
-      "x": 960,
-      "y": 470,
-      "size": 110,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true,
-      "untilSec": 2.54
-     },
-     {
-      "text": "Kinds of cone",
-      "atSec": 3.09,
-      "x": 960,
-      "y": 470,
-      "size": 96,
-      "plain": true,
-      "face": "headline",
-      "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
-     }
-    ],
     "shapes": [
      {
-      "d": "M 880 700 A 80 80 0 1 0 1040 700 A 80 80 0 1 0 880 700 Z",
+      "d": "M 1036 280 H 1644 Q 1670 280 1670 306 V 774 Q 1670 800 1644 800 H 1036 Q 1010 800 1010 774 V 306 Q 1010 280 1036 280 Z",
+      "atSec": 0.05,
+      "sec": 0.45,
+      "fill": "#F4EBDC"
+     },
+     {
+      "d": "M 1250 640 A 90 90 0 1 0 1430 640 A 90 90 0 1 0 1250 640 Z",
       "atSec": 3.49,
       "sec": 0.5,
-      "stroke": "#F2B233",
-      "width": 6,
+      "stroke": "#E09A00",
+      "width": 9,
       "dash": [
-       16,
-       10
+       18,
+       12
       ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "Keep one",
+      "atSec": 0.63,
+      "x": 120,
+      "y": 430,
+      "size": 120,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true,
+      "lines": [
+       "number."
+      ],
+      "untilSec": 2.79
+     },
+     {
+      "text": "Kinds of cone:",
+      "atSec": 3.09,
+      "x": 1340,
+      "y": 450,
+      "size": 68,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1A1A1B",
+      "align": "center"
      }
     ]
    }
@@ -748,38 +919,73 @@
    ],
    "start": 24.67,
    "end": 30.54,
-   "component": "ScaleField",
+   "component": "ObjectEntrance",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "VIS-024",
-    "SRC-160",
+    "VIS-058",
+    "MOT-015",
+    "SRC-161",
     "LOK-009",
     "VIS-016",
+    "SRC-160",
+    "TXT-010",
+    "SFX-006",
     "SFX-026",
     "SFX-024"
    ],
    "props": {
-    "phases": [
+    "startSec": -1,
+    "objects": [
      {
-      "atSec": 0.68,
-      "total": 1,
-      "cols": 1,
-      "lit": 1,
-      "litAtSec": 4.5,
-      "seed": 4
-     }
-    ],
-    "lines": [
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f9ec.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       960,
+       470
+      ],
+      "w": 820,
+      "atSec": 0.48,
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.6
+      },
+      "exit": {
+       "atSec": 3.8,
+       "to": "top",
+       "sec": 0.6
+      },
+      "shape": "solid",
+      "illustrative": false
+     },
      {
-      "text": "A tiny amount of DNA",
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f9ec.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       960,
+       470
+      ],
+      "w": 110,
       "atSec": 4.5,
-      "size": "large"
+      "enter": {
+       "kind": "setDown",
+       "from": "top",
+       "sec": 0.6
+      },
+      "shape": "solid",
+      "illustrative": false
      }
-    ],
-    "source": "",
-    "startSec": -1
+    ]
    },
    "beatTimes": [
     [
@@ -794,11 +1000,6 @@
     ]
    ],
    "transitionIn": "cut",
-   "themeId": "LOK-009",
-   "shotType": "DAT",
-   "shotTypeWhy": "one unit of DNA as one lit dot on the black (Anton unit grid; PolyMatter data on dark)",
-   "groundClass": "BLK",
-   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
    "ground": {
     "kind": "photo",
     "srcId": "SRC-160",
@@ -814,10 +1015,31 @@
     ],
     "push": 0.0
    },
-   "clean": true,
+   "themeId": "LOK-009",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground, neutral near-black RGB (26,26,27) as Vox Color names (look system, 7 Dec 2026)",
    "callback": {
     "of": "act 3 B_yellow (SRC-160)",
     "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
+   },
+   "clean": true,
+   "shotType": "OBJ",
+   "shotTypeWhy": "DNA as one flat object on the black, big, then a speck of it, ringed: how little there is (Phil Edwards object on dark; Howtown flat colour)",
+   "overlay": {
+    "labels": [
+     {
+      "text": "A tiny amount of DNA",
+      "atSec": 4.5,
+      "x": 960,
+      "y": 820,
+      "size": 96,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "center",
+      "halo": true
+     }
+    ]
    }
   },
   {
@@ -1319,81 +1541,105 @@
    "overlay": {
     "shapes": [
      {
-      "d": "M 368 760 H 652 Q 660 760 660 768 V 796 Q 660 804 652 804 H 368 Q 360 804 360 796 V 768 Q 360 760 368 760 Z",
+      "d": "M 210 760 H 610 Q 620 760 620 770 V 802 Q 620 812 610 812 H 210 Q 200 812 200 802 V 770 Q 200 760 210 760 Z",
       "atSec": 1.66,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 368 702 H 652 Q 660 702 660 710 V 738 Q 660 746 652 746 H 368 Q 360 746 360 738 V 710 Q 360 702 368 702 Z",
-      "atSec": 1.81,
+      "d": "M 210 694 H 610 Q 620 694 620 704 V 736 Q 620 746 610 746 H 210 Q 200 746 200 736 V 704 Q 200 694 210 694 Z",
+      "atSec": 1.78,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 368 644 H 652 Q 660 644 660 652 V 680 Q 660 688 652 688 H 368 Q 360 688 360 680 V 652 Q 360 644 368 644 Z",
-      "atSec": 1.96,
+      "d": "M 210 628 H 610 Q 620 628 620 638 V 670 Q 620 680 610 680 H 210 Q 200 680 200 670 V 638 Q 200 628 210 628 Z",
+      "atSec": 1.9,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 368 586 H 652 Q 660 586 660 594 V 622 Q 660 630 652 630 H 368 Q 360 630 360 622 V 594 Q 360 586 368 586 Z",
-      "atSec": 2.11,
+      "d": "M 210 562 H 610 Q 620 562 620 572 V 604 Q 620 614 610 614 H 210 Q 200 614 200 604 V 572 Q 200 562 210 562 Z",
+      "atSec": 2.02,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 368 528 H 652 Q 660 528 660 536 V 564 Q 660 572 652 572 H 368 Q 360 572 360 564 V 536 Q 360 528 368 528 Z",
+      "d": "M 210 496 H 610 Q 620 496 620 506 V 538 Q 620 548 610 548 H 210 Q 200 548 200 538 V 506 Q 200 496 210 496 Z",
+      "atSec": 2.14,
+      "sec": 0.4,
+      "fill": "#F2B233"
+     },
+     {
+      "d": "M 210 430 H 610 Q 620 430 620 440 V 472 Q 620 482 610 482 H 210 Q 200 482 200 472 V 440 Q 200 430 210 430 Z",
       "atSec": 2.26,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 768 760 H 1052 Q 1060 760 1060 768 V 796 Q 1060 804 1052 804 H 768 Q 760 804 760 796 V 768 Q 760 760 768 760 Z",
+      "d": "M 210 364 H 610 Q 620 364 620 374 V 406 Q 620 416 610 416 H 210 Q 200 416 200 406 V 374 Q 200 364 210 364 Z",
+      "atSec": 2.38,
+      "sec": 0.4,
+      "fill": "#F2B233"
+     },
+     {
+      "d": "M 710 760 H 1110 Q 1120 760 1120 770 V 802 Q 1120 812 1110 812 H 710 Q 700 812 700 802 V 770 Q 700 760 710 760 Z",
       "atSec": 1.96,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 768 702 H 1052 Q 1060 702 1060 710 V 738 Q 1060 746 1052 746 H 768 Q 760 746 760 738 V 710 Q 760 702 768 702 Z",
-      "atSec": 2.11,
+      "d": "M 710 694 H 1110 Q 1120 694 1120 704 V 736 Q 1120 746 1110 746 H 710 Q 700 746 700 736 V 704 Q 700 694 710 694 Z",
+      "atSec": 2.08,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 768 644 H 1052 Q 1060 644 1060 652 V 680 Q 1060 688 1052 688 H 768 Q 760 688 760 680 V 652 Q 760 644 768 644 Z",
-      "atSec": 2.26,
+      "d": "M 710 628 H 1110 Q 1120 628 1120 638 V 670 Q 1120 680 1110 680 H 710 Q 700 680 700 670 V 638 Q 700 628 710 628 Z",
+      "atSec": 2.2,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 768 586 H 1052 Q 1060 586 1060 594 V 622 Q 1060 630 1052 630 H 768 Q 760 630 760 622 V 594 Q 760 586 768 586 Z",
-      "atSec": 2.41,
+      "d": "M 710 562 H 1110 Q 1120 562 1120 572 V 604 Q 1120 614 1110 614 H 710 Q 700 614 700 604 V 572 Q 700 562 710 562 Z",
+      "atSec": 2.32,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 768 528 H 1052 Q 1060 528 1060 536 V 564 Q 1060 572 1052 572 H 768 Q 760 572 760 564 V 536 Q 760 528 768 528 Z",
+      "d": "M 710 496 H 1110 Q 1120 496 1120 506 V 538 Q 1120 548 1110 548 H 710 Q 700 548 700 538 V 506 Q 700 496 710 496 Z",
+      "atSec": 2.44,
+      "sec": 0.4,
+      "fill": "#F2B233"
+     },
+     {
+      "d": "M 710 430 H 1110 Q 1120 430 1120 440 V 472 Q 1120 482 1110 482 H 710 Q 700 482 700 472 V 440 Q 700 430 710 430 Z",
       "atSec": 2.56,
       "sec": 0.4,
-      "fill": "#E8DCC4"
+      "fill": "#F2B233"
      },
      {
-      "d": "M 1258 300 H 1542 Q 1560 300 1560 318 V 786 Q 1560 804 1542 804 H 1258 Q 1240 804 1240 786 V 318 Q 1240 300 1258 300 Z",
+      "d": "M 710 364 H 1110 Q 1120 364 1120 374 V 406 Q 1120 416 1110 416 H 710 Q 700 416 700 406 V 374 Q 700 364 710 364 Z",
+      "atSec": 2.68,
+      "sec": 0.4,
+      "fill": "#F2B233"
+     },
+     {
+      "d": "M 1260 296 H 1680 Q 1700 296 1700 316 V 806 Q 1700 826 1680 826 H 1260 Q 1240 826 1240 806 V 316 Q 1240 296 1260 296 Z",
       "atSec": 3.8,
       "sec": 0.5,
       "stroke": "#F4EBDC",
-      "width": 5,
+      "width": 6,
       "dash": [
-       18,
-       12
+       20,
+       14
       ]
      },
      {
-      "d": "M 768 412 H 1052 Q 1060 412 1060 420 V 448 Q 1060 456 1052 456 H 768 Q 760 456 760 448 V 420 Q 760 412 768 412 Z",
+      "d": "M 1270 496 H 1670 Q 1680 496 1680 506 V 538 Q 1680 548 1670 548 H 1270 Q 1260 548 1260 538 V 506 Q 1260 496 1270 496 Z",
       "atSec": 8.74,
       "sec": 0.4,
-      "fill": "#F2B233",
+      "fill": "#D9734E",
       "untilSec": 12.38
      }
     ],
@@ -1650,19 +1896,19 @@
    "overlay": {
     "shapes": [
      {
-      "d": "M 668 400 H 772 Q 780 400 780 408 V 772 Q 780 780 772 780 H 668 Q 660 780 660 772 V 408 Q 660 400 668 400 Z",
+      "d": "M 518 260 H 742 Q 750 260 750 268 V 852 Q 750 860 742 860 H 518 Q 510 860 510 852 V 268 Q 510 260 518 260 Z",
       "atSec": 1.44,
       "sec": 0.6,
       "fill": "#FF5446"
      },
      {
-      "d": "M 908 400 H 1012 Q 1020 400 1020 408 V 772 Q 1020 780 1012 780 H 908 Q 900 780 900 772 V 408 Q 900 400 908 400 Z",
+      "d": "M 848 260 H 1072 Q 1080 260 1080 268 V 852 Q 1080 860 1072 860 H 848 Q 840 860 840 852 V 268 Q 840 260 848 260 Z",
       "atSec": 1.69,
       "sec": 0.6,
       "fill": "#3CD26E"
      },
      {
-      "d": "M 1148 400 H 1252 Q 1260 400 1260 408 V 772 Q 1260 780 1252 780 H 1148 Q 1140 780 1140 772 V 408 Q 1140 400 1148 400 Z",
+      "d": "M 1178 260 H 1402 Q 1410 260 1410 268 V 852 Q 1410 860 1402 860 H 1178 Q 1170 860 1170 852 V 268 Q 1170 260 1178 260 Z",
       "atSec": 1.94,
       "sec": 0.6,
       "fill": "#5A82FF"
@@ -1672,9 +1918,9 @@
      {
       "text": "L",
       "atSec": 1.64,
-      "x": 720,
-      "y": 860,
-      "size": 64,
+      "x": 630,
+      "y": 925,
+      "size": 72,
       "plain": true,
       "face": "headline",
       "ink": "#FF5446",
@@ -1685,8 +1931,8 @@
       "text": "M",
       "atSec": 1.89,
       "x": 960,
-      "y": 860,
-      "size": 64,
+      "y": 925,
+      "size": 72,
       "plain": true,
       "face": "headline",
       "ink": "#3CD26E",
@@ -1696,9 +1942,9 @@
      {
       "text": "S",
       "atSec": 2.14,
-      "x": 1200,
-      "y": 860,
-      "size": 64,
+      "x": 1290,
+      "y": 925,
+      "size": 72,
       "plain": true,
       "face": "headline",
       "ink": "#5A82FF",
@@ -1709,7 +1955,7 @@
       "text": "Three numbers",
       "atSec": 3.26,
       "x": 960,
-      "y": 200,
+      "y": 150,
       "size": 72,
       "plain": true,
       "face": "headline",
@@ -2209,13 +2455,13 @@
    "overlay": {
     "shapes": [
      {
-      "d": "M 668 400 H 772 Q 780 400 780 408 V 772 Q 780 780 772 780 H 668 Q 660 780 660 772 V 408 Q 660 400 668 400 Z",
+      "d": "M 518 260 H 742 Q 750 260 750 268 V 852 Q 750 860 742 860 H 518 Q 510 860 510 852 V 268 Q 510 260 518 260 Z",
       "atSec": -1.0,
       "sec": 0.6,
       "fill": "#FF5446"
      },
      {
-      "d": "M 908 400 H 1012 Q 1020 400 1020 408 V 772 Q 1020 780 1012 780 H 908 Q 900 780 900 772 V 408 Q 900 400 908 400 Z",
+      "d": "M 848 260 H 1072 Q 1080 260 1080 268 V 852 Q 1080 860 1072 860 H 848 Q 840 860 840 852 V 268 Q 840 260 848 260 Z",
       "atSec": -1.0,
       "sec": 0.6,
       "stroke": "#F4EBDC",
@@ -2226,7 +2472,7 @@
       ]
      },
      {
-      "d": "M 1148 400 H 1252 Q 1260 400 1260 408 V 772 Q 1260 780 1252 780 H 1148 Q 1140 780 1140 772 V 408 Q 1140 400 1148 400 Z",
+      "d": "M 1178 260 H 1402 Q 1410 260 1410 268 V 852 Q 1410 860 1402 860 H 1178 Q 1170 860 1170 852 V 268 Q 1170 260 1178 260 Z",
       "atSec": -1.0,
       "sec": 0.6,
       "fill": "#5A82FF"
@@ -2236,8 +2482,8 @@
      {
       "text": "Red",
       "atSec": 1.83,
-      "x": 720,
-      "y": 320,
+      "x": 630,
+      "y": 200,
       "size": 72,
       "plain": true,
       "face": "headline",
@@ -2249,8 +2495,8 @@
      {
       "text": "Not red.",
       "atSec": 4.77,
-      "x": 720,
-      "y": 320,
+      "x": 630,
+      "y": 200,
       "size": 80,
       "plain": true,
       "face": "headline",
@@ -2263,7 +2509,7 @@
       "text": "Green.",
       "atSec": 5.85,
       "x": 960,
-      "y": 140,
+      "y": 130,
       "size": 96,
       "plain": true,
       "face": "headline",
@@ -2275,7 +2521,7 @@
       "text": "Deuteranope",
       "atSec": 7.69,
       "x": 960,
-      "y": 900,
+      "y": 925,
       "size": 72,
       "plain": true,
       "face": "headline",
@@ -2284,16 +2530,19 @@
       "halo": true
      },
      {
-      "text": "No middle-wave pigment",
+      "text": "No middle-",
       "atSec": 9.07,
-      "x": 1500,
-      "y": 600,
-      "size": 56,
+      "x": 1620,
+      "y": 470,
+      "size": 52,
       "plain": true,
       "face": "headline",
       "ink": "#F4EBDC",
       "align": "center",
-      "halo": true
+      "halo": true,
+      "lines": [
+       "wave pigment"
+      ]
      }
     ]
    },
@@ -2384,19 +2633,19 @@
    "overlay": {
     "shapes": [
      {
-      "d": "M 680 520 A 80 80 0 1 0 840 520 A 80 80 0 1 0 680 520 Z",
+      "d": "M 390 470 A 170 170 0 1 0 730 470 A 170 170 0 1 0 390 470 Z",
       "atSec": 0.3,
       "sec": 0.5,
       "fill": "#FF5446"
      },
      {
-      "d": "M 880 520 A 80 80 0 1 0 1040 520 A 80 80 0 1 0 880 520 Z",
+      "d": "M 790 470 A 170 170 0 1 0 1130 470 A 170 170 0 1 0 790 470 Z",
       "atSec": 0.55,
       "sec": 0.5,
       "fill": "#3CD26E"
      },
      {
-      "d": "M 1080 520 A 80 80 0 1 0 1240 520 A 80 80 0 1 0 1080 520 Z",
+      "d": "M 1190 470 A 170 170 0 1 0 1530 470 A 170 170 0 1 0 1190 470 Z",
       "atSec": 0.8,
       "sec": 0.5,
       "fill": "#5A82FF"
@@ -2407,7 +2656,7 @@
       "text": "Right about three",
       "atSec": 5.4,
       "x": 960,
-      "y": 760,
+      "y": 850,
       "size": 64,
       "plain": true,
       "face": "headline",
@@ -2420,7 +2669,7 @@
       "text": "Wrong about which",
       "atSec": 7.55,
       "x": 960,
-      "y": 760,
+      "y": 850,
       "size": 64,
       "plain": true,
       "face": "headline",
@@ -2433,7 +2682,7 @@
       "text": "Three kinds of cone",
       "atSec": 9.44,
       "x": 960,
-      "y": 760,
+      "y": 850,
       "size": 72,
       "plain": true,
       "face": "headline",
@@ -2810,6 +3059,8 @@
     "SRC-160",
     "LOK-009",
     "VIS-016",
+    "SRC-161",
+    "VIS-060",
     "TXT-010",
     "SFX-015"
    ],
@@ -2862,48 +3113,59 @@
     "why": "the episode's one made-graphic ground: every drawn graphic sits on the same neutral near-black so the made layer reads as one system (look system, 7 Dec 2026)"
    },
    "overlay": {
+    "stickers": [
+     {
+      "srcId": "SRC-161",
+      "file": "public/assets/sources/twemoji_flat_act4/1f441.png",
+      "size": [
+       1024,
+       1024
+      ],
+      "at": [
+       500,
+       470
+      ],
+      "w": 780,
+      "atSec": 0.32,
+      "tilt": 0.0,
+      "object": true,
+      "edge": 0
+     }
+    ],
     "shapes": [
      {
-      "d": "M 260 520 Q 640 180 1020 520 Q 640 860 260 520 Z",
-      "atSec": 0.42,
-      "sec": 0.6,
-      "stroke": "#F4EBDC",
-      "width": 8
-     },
-     {
-      "d": "M 490 520 A 150 150 0 1 0 790 520 A 150 150 0 1 0 490 520 Z",
-      "atSec": 0.62,
-      "sec": 0.5,
-      "stroke": "#F4EBDC",
-      "width": 6
-     },
-     {
-      "d": "M 1198 500 A 62 62 0 1 0 1322 500 A 62 62 0 1 0 1198 500 Z",
+      "d": "M 1050 930 A 70 70 0 1 0 1190 930 A 70 70 0 1 0 1050 930 Z",
       "atSec": 3.28,
       "sec": 0.4,
       "fill": "#FF5446"
      },
      {
-      "d": "M 1368 500 A 62 62 0 1 0 1492 500 A 62 62 0 1 0 1368 500 Z",
+      "d": "M 1270 930 A 70 70 0 1 0 1410 930 A 70 70 0 1 0 1270 930 Z",
       "atSec": 3.98,
       "sec": 0.4,
       "fill": "#3CD26E"
      },
      {
-      "d": "M 1538 500 A 62 62 0 1 0 1662 500 A 62 62 0 1 0 1538 500 Z",
+      "d": "M 1490 930 A 70 70 0 1 0 1630 930 A 70 70 0 1 0 1490 930 Z",
       "atSec": 4.46,
       "sec": 0.4,
       "fill": "#5A82FF"
      },
      {
-      "d": "M 1550 840 A 70 70 0 1 0 1690 840 A 70 70 0 1 0 1550 840 Z",
+      "d": "M 1036 240 H 1644 Q 1670 240 1670 266 V 734 Q 1670 760 1644 760 H 1036 Q 1010 760 1010 734 V 266 Q 1010 240 1036 240 Z",
+      "atSec": 0.0,
+      "sec": 0.3,
+      "fill": "#F4EBDC"
+     },
+     {
+      "d": "M 1230 500 A 110 110 0 1 0 1450 500 A 110 110 0 1 0 1230 500 Z",
       "atSec": 0.0,
       "sec": 0.4,
-      "stroke": "#F2B233",
-      "width": 6,
+      "stroke": "#E09A00",
+      "width": 10,
       "dash": [
-       16,
-       10
+       18,
+       12
       ]
      }
     ],
@@ -2911,14 +3173,13 @@
      {
       "text": "3",
       "atSec": 4.66,
-      "x": 1620,
-      "y": 870,
-      "size": 96,
+      "x": 1340,
+      "y": 548,
+      "size": 150,
       "plain": true,
       "face": "headline",
-      "ink": "#F2B233",
-      "align": "center",
-      "halo": true
+      "ink": "#C98A00",
+      "align": "center"
      }
     ]
    },
@@ -3186,9 +3447,9 @@
    "props": {
     "phases": [
      {
-      "atSec": 1.32,
+      "atSec": 0.96,
       "total": 12,
-      "cols": 12,
+      "cols": 4,
       "lit": 1,
       "litAtSec": 6.94,
       "seed": 9

@@ -3,12 +3,24 @@
 As built in `library/src/episodes/ep02-act04.json` (generator `../gate2_act4/make_act4.py`) from the Gate 1 beat sheet approved 7 Dec 2026 17:20 IST. One heading per directed shot (LayerStage, ObjectEntrance, PopUpBook).
 Times are act seconds on 04_page.mp3 (NAR-013, 244.98 s). Act-wide: every made graphic on the neutral near-black SRC-160 (LOK-009 labels), real pictures full frame in LOK-037 Forest, period pages on the paper desk in LOK-036 Rose Clay. Honesty is carried by the narration: no TODAY / ILLUSTRATION tags. Fields: Line · Subject · World and why · Entry · Path and landing · Action · Exit · Eye out · Sound.
 
+## B1_map · B · THE TEAM'S PLACES · 2.93-8.79 (Gate 2 rebuild, 7 Dec 2026)
+- **Line:** "It's the same small team from the start, in London and Cambridge."
+- **Subject:** act 1's clean Britain map (GB_FLAT, LOK-037 Forest), held near act 1's closing framing with a slow 1.7 -> 1.85 push; `1995` date stamp.
+- **World and why:** "the same small team from the start" is a callback to act 1's opening map: the viewer meets them on the map they already know (Search Party, Olympics, 0:40). A light, coloured frame in a run of near-black graphics.
+- **Entry:** hard cut from the speck. **Action:** London pin drops on "London", Cambridge on "Cambridge", each name set flat beside it. **Exit:** hard cut to the citation card. **Eye out:** the two pins -> the card's author line. **Sound:** SFX-026 on each pin.
+
 ## D_retina · D · THE RETINA · 17.41-24.67
 - **Line:** "What they've got are dried specks, taken from what they judged to be the retina. The back of the eye, where the cones live."
 - **Subject:** a real fundus photograph of a normal retina (SRC-162, CDC PHIL 20465, 1965, public domain), full frame on its own black, a 3% push.
 - **World and why:** the real thing full frame (PolyMatter, New Car, 0:46). Not Dalton's eye: the narration says "the retina", never "his retina".
 - **Entry:** hard cut. **Action:** `Dried specks` then `Retina` lower left; on "cones" the red pen rings the back of the eye at [700, 470] and `Cones` lands beside it.
-- **Exit:** hard cut. **Eye out:** [700, 470] -> E1's single dot centre. **Sound:** SFX-006 on the cut, SFX-026 on "cones".
+- **Exit:** hard cut. **Eye out:** [700, 470] -> E1's DNA at centre. **Sound:** SFX-006 on the cut, SFX-026 on "cones".
+
+## E1_tiny · E1 · A TINY AMOUNT · 24.67-30.54 (Gate 2 rebuild, 7 Dec 2026)
+- **Line:** "Here's the catch. A speck of old, dried tissue like that holds only a tiny amount of DNA."
+- **Subject:** the flat Twemoji DNA (SRC-161), 820 px, set down on "catch"; it lifts out on "tiny" and a 110 px DNA drops in its place.
+- **World and why:** the amount made visible by size alone (Phil Edwards objects on dark; Howtown flat colour); replaces the single grey dot (sparse, dull).
+- **Entry:** hard cut. **Action:** `A tiny amount of DNA` under it on "tiny". **Exit:** dissolve into E2 (a change of world). **Eye out:** centre -> E2's centre. **Sound:** SFX-026 on each landing.
 
 ## E2_lab · E2 · TODAY · 30.54-35.83
 - **Line:** "So, as we said at the start, they copied short stretches of the colour-pigment genes."
@@ -25,11 +37,11 @@ Times are act seconds on 04_page.mp3 (NAR-013, 244.98 s). Act-wide: every made g
 
 ## I_absence · I · THE ABSENCE · 67.30-82.66
 - **Line:** "But the best answer is sneakier. It's about what they didn't find ... An absence is hard to fake."
-- **Subject:** the sample (Twemoji DNA, SRC-161) set down left; a dashed empty place on the right; a stray page slides in from the right and blows off again.
-- **World and why:** the argument as objects on black (Phil Edwards objects; Howtown flat on dark): what is missing is shown as a held empty outline.
-- **Entry:** DNA on "sneakier"; the empty outline draws on "find"; the stray page slides in on "Stray" and exits right on "vanish".
+- **Subject (Gate 2 rebuild, 7 Dec 2026):** two piles of seven saffron bars (the copies found) on the left half; a dashed cream slot as big as a pile on the right.
+- **World and why:** the argument drawn flat on black (Howtown flat on dark): what is missing is a held empty outline. No cone colours here: which gene is missing is the act's turn at O.
+- **Entry:** the bars stack on "sneakier"; the slot draws on "find"; a terracotta stray bar appears INSIDE the slot on "show" (contamination adds) and goes on "vanish".
 - **Action:** one caption at a time at the bottom: `What they didn't find`, `Stray DNA adds things`, `An absence is hard to fake`.
-- **Exit:** hard cut. **Eye out:** right -> J's page column on the right. **Sound:** SFX-026, SFX-006, SFX-021 (the scrap leaving), SFX-015 on "absence".
+- **Exit:** hard cut. **Eye out:** right -> J's page column on the right. **Sound:** SFX-026, SFX-026 on "show", SFX-021 on "vanish", SFX-015 on "absence".
 
 ## L_book · L-M · THE GENE PAGE · 102.53-133.53
 - **Line:** "Open that very long book at one page ... L rises. And next to it ... nothing. ... The middle-wave tray just stayed empty."

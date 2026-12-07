@@ -11,7 +11,10 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "kit"))
-from six_channel_kit import Act, SRC, CREAM, SAFFRON, SIGNAL, ROSE, FOREST
+from six_channel_kit import Act, SRC, CREAM, SAFFRON, SIGNAL, ROSE, FOREST, GB, P
+GB_FLAT = dict(GB, relief=dict(GB["relief"], grain=0.0, height=6, octaves=2))   # act 1's clean base (Sam 4 Dec: "Flatten map texture")
+LON, CAM = P(GB, "london"), P(GB, "cambridge")
+INK = "#1A1A1B"
 
 G1 = os.path.join(HERE, "..", "gate1_act4")
 LIB = os.path.join(HERE, "..", "..", "..", "library")
@@ -68,25 +71,42 @@ a = A.shot(B(1), "A_speck", "EngravingPlate", {"scene": "speck", "caption": Fals
 cue("SFX-024", word("speck") - 0.1, -26.0)
 
 # ================================================================ B · WHO (2.93-11.45): Hunt's paper as a typed citation card on a paper desk, places, his name
-b = carrier_shot(B(2, 3, 4), "B_who", ["SRC-070", "TXT-025"], "the paper itself as a typed citation card on a dark paper desk, the first author lit (Phil Edwards source card; Search Party '/ Name')",
+# Gate 2 rebuild (7 Dec 2026, preflight dull/sparse/one near-black look): the team's places on act 1's own map first (colour, a real
+# place), then the paper's card for the first name only
+b1 = A.map_shot(B(2, 3), "B1_map", [{"atSec": -1, "center": [round((LON[0] + CAM[0]) / 2 - 40, 1), round((LON[1] + CAM[1]) / 2 + 30, 1)], "zoom": 1.7},
+                                    {"atSec": word("london") - 0.2, "center": [round((LON[0] + CAM[0]) / 2 - 40, 1), round((LON[1] + CAM[1]) / 2 + 30, 1)], "zoom": 1.85, "sec": 2.0}],
+                base=GB_FLAT, themeId=FOREST, groundInTheme=True, pins=[
+    {"at": LON, "atSec": word("london"), "accent": True, "drop": True},
+    {"at": CAM, "atSec": word("cambridge"), "accent": True, "drop": True},
+    A.flat([LON[0] + 80, LON[1] + 2], "London", word("london") + 0.1, px=78),
+    A.flat([CAM[0] + 112, CAM[1] + 2], "Cambridge", word("cambridge") + 0.1, px=78)],
+                shotType="MAP", shotTypeWhy="the same small team, placed on act 1's clean map: London and Cambridge pinned as they are said (Search Party, Olympics, 0:40)",
+                callback={"of": "act 1 A1_map", "why": "'the same small team from the start': the very map act 1 opened on, so the viewer knows them at once"})
+stamp(b1, "1995", b1["start"] + 0.1)   # the date layer (yardstick: a map carries 2+ layers)
+cue("SFX-026", word("london"), -26.0); cue("SFX-026", word("cambridge"), -26.0)
+b = carrier_shot(B(4), "B_who", ["SRC-070", "TXT-025"], "the paper itself as a typed citation card on a dark paper desk, the first author lit (Phil Edwards source card; Search Party '/ Name')",
                  shotType="DOC", ground=DESK, groundClass="PAPER", groundClassWhy="a dark paper desk under the card (CHANNEL_GRAMMAR: a document on its own sheet or desk)",
                  callback={"of": "act 1 M_result (Hunt 1995 citation)", "why": "the same paper the act-1 viewer met as a source line: now its team and first author are named"})
-T_SAME = word("same", 3.0)
-A.pquote(b, [(150, 330, [("The", T_SAME), ("chemistry", T_SAME), ("of", T_SAME), ("John", T_SAME), ("Dalton's", T_SAME)]),
-             (150, 450, [("color", T_SAME), ("blindness", T_SAME)]),
-             (150, 600, [("Hunt,", word("david", 8.5)), ("Dulai,", word("david", 8.5)), ("Bowmaker,", word("david", 8.5)), ("Mollon", word("david", 8.5))])],
-         "SCIENCE · 1995 · VOL. 267 · PP. 984-988", (150, 760), size=88, ink=CREAM, mark=SAFFRON)
-A.ov(b)["quotes"][-1]["lines"][2]["words"][0]["accent"] = True
+T_SAME = b["start"] + 0.1
+A.pquote(b, [(150, 220, [("The", T_SAME), ("chemistry", T_SAME), ("of", T_SAME)]),
+             (150, 330, [("John", T_SAME), ("Dalton's", T_SAME)]),
+             (150, 440, [("color", T_SAME), ("blindness", T_SAME)]),
+             (150, 680, [("Hunt,", word("david", 8.5)), ("Dulai,", word("david", 8.5)), ("Bowmaker,", word("david", 8.5)), ("Mollon", word("david", 8.5))])],
+         "SCIENCE · 1995 · VOL. 267 · PP. 984-988", (150, 820), size=88, ink=CREAM, mark=SAFFRON)
+A.ov(b)["quotes"][-1]["lines"][3]["words"][0]["accent"] = True
 A.ov(b)["quotes"][-1]["sourceSize"] = 40
 A.ov(b)["quotes"][-1]["source"]["text"] = "SCIENCE · 1995 · LONDON AND CAMBRIDGE"
 cue("SFX-006", b["start"] + 0.15, -20.0)
 cue("SFX-026", word("david", 8.5) + 0.1, -26.0)
 
 # ================================================================ C · KEEP ONE NUMBER (11.45-17.41): the viewer's job, words on black, an empty slot
-c = carrier_shot(B(5, 6), "C_task", ["VIS-020"], "the viewer's task in big words on near-black, one empty slot to fill at the end (Search Party words on black)", shotType="TXT")
-say(c, "Keep one number.", word("number", 11.5) - 0.2, 960, 470, size=110, align="center", until=word("kinds", 14.0) - 0.3)
-say(c, "Kinds of cone", word("kinds", 14.0), 960, 470, size=96, align="center")
-shapes(c).append({"d": circ(960, 700, 80), "atSec": round(word("kinds", 14.0) + 0.4 - c["start"], 2), "sec": 0.5, "stroke": SAFFRON, "width": 6, "dash": [16, 10]})
+# Gate 2 rebuild: the task as a real-looking card the viewer keeps (a light frame in the dark run); S_you brings the same card back filled
+CARD_AT = (1340, 540)
+c = carrier_shot(B(5, 6), "C_task", ["VIS-020"], "the viewer's task written on a card set down big on near-black, one empty slot to fill at the end (Search Party words on black; Phil Edwards object on dark)", shotType="TXT")
+shapes(c).append({"d": rect(CARD_AT[0] - 330, CARD_AT[1] - 260, 660, 520, 26), "atSec": 0.05, "sec": 0.45, "fill": CREAM})   # a plain cream card, set down
+say(c, "Keep one", word("number", 11.5) - 0.2, 120, 430, size=120, lines=["number."], until=word("kinds", 14.0) - 0.3)
+say(c, "Kinds of cone:", word("kinds", 14.0), 1340, 450, size=68, align="center", ink=INK, halo=False, calm=True)
+shapes(c).append({"d": circ(1340, 640, 90), "atSec": round(word("kinds", 14.0) + 0.4 - c["start"], 2), "sec": 0.5, "stroke": "#E09A00", "width": 9, "dash": [18, 12]})
 cue("SFX-026", word("number", 11.5), -26.0)
 cue("SFX-026", word("kinds", 14.0) + 0.4, -26.0)
 
@@ -101,11 +121,17 @@ cue("SFX-006", d["start"] + 0.1, -22.0)
 cue("SFX-026", word("cones"), -26.0)
 
 # ================================================================ E1 · A TINY AMOUNT (24.67-30.54): one faint strand of DNA, one dot on the black
-e1 = A.shot(B(10, 11), "E1_tiny", "ScaleField", lambda r: {"phases": [{"atSec": r(word("catch")) , "total": 1, "cols": 1, "lit": 1, "litAtSec": r(word("tiny")), "seed": 4}],
-            "lines": [{"text": "A tiny amount of DNA", "atSec": r(word("tiny")), "size": "large"}], "source": "", "startSec": -1},
-            uses=["VIS-024", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="one unit of DNA as one lit dot on the black (Anton unit grid; PolyMatter data on dark)",
-            groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
-cue("SFX-026", word("tiny"), -26.0)
+# Gate 2 rebuild: the DNA as one flat coloured object, big on 'catch', then shrunk to a speck on 'tiny' and ringed (colour, one idea)
+E10 = A.BEAT["E02-A4-10"][0]
+e1 = A.objects_on_black(B(10, 11), "E1_tiny", [
+        {"srcId": "SRC-161", "file": TW + "1f9ec.png", "size": TWSZ, "at": [960, 470], "w": 820, "atSec": round(word("catch") - 0.2 - E10, 2),
+         "enter": {"kind": "setDown", "from": "top", "sec": 0.6}, "exit": {"atSec": round(word("tiny") - 0.7 - E10, 2), "to": "top", "sec": 0.6}, "shape": "solid", "illustrative": False},
+        {"srcId": "SRC-161", "file": TW + "1f9ec.png", "size": TWSZ, "at": [960, 470], "w": 110, "atSec": round(word("tiny") - E10, 2),
+         "enter": {"kind": "setDown", "from": "top", "sec": 0.6}, "shape": "solid", "illustrative": False}],
+        uses=["SRC-161"], themeId=GRAPHITE, ground=BLACK, groundClass="BLK", groundClassWhy=BLKW, callback=GCB, clean=True, shotType="OBJ",
+        shotTypeWhy="DNA as one flat object on the black, big, then a speck of it, ringed: how little there is (Phil Edwards object on dark; Howtown flat colour)")
+say(e1, "A tiny amount of DNA", word("tiny"), 960, 820, size=96, align="center")
+cue("SFX-006", word("catch") + 0.4, -22.0); cue("SFX-026", word("tiny") + 0.6, -26.0)   # on each landing (setDown 0.6 s)
 
 # ================================================================ E2 · TODAY (30.54-35.83): a lab's multichannel pipette today (dissolve: a change of world)
 PIP = ("SRC-081", SRC + "lab_multichannel_pipette_cdc_unsplash.jpg", [1920, 1280])
@@ -144,11 +170,14 @@ cue("SFX-015", word("one", 57.0), -24.0)
 # ================================================================ I · THE ABSENCE (67.30-82.66): two piles of copies; a stray bar appears, then goes; the empty slot stays
 i_ = carrier_shot(B(27, 28, 29, 30, 31, 32), "I_absence", [], "the argument drawn flat on black: piles of copies, a stray bar that comes and goes, the empty slot that stays (Howtown flat on dark)", shotType="MEC")
 I0 = i_["start"]
-for k_, x_ in enumerate([360, 760]):
-    for j_ in range(5):
-        shapes(i_).append({"d": rect(x_, 760 - j_ * 58, 300, 44, 8), "atSec": round(word("sneakier") - I0 + 0.15 * j_ + 0.3 * k_, 2), "sec": 0.4, "fill": "#E8DCC4"})
-shapes(i_).append({"d": rect(1240, 300, 320, 504, 18), "atSec": round(word("find") - I0, 2), "sec": 0.5, "stroke": CREAM, "width": 5, "dash": [18, 12]})
-shapes(i_).append({"d": rect(760, 412, 300, 44, 8), "atSec": round(word("show", 75.0) - I0, 2), "sec": 0.4, "fill": SAFFRON, "untilSec": round(word("vanish") - I0 + 0.3, 2)})
+# Gate 2 rebuild: the piles fill the frame in saffron (found copies), each under its DNA mark; the empty slot is as big as a pile;
+# the stray copy turns up IN the empty slot in terracotta (contamination adds), then goes; the slot stays empty
+TERRA = "#D9734E"
+for k_, x_ in enumerate([200, 700]):
+    for j_ in range(7):
+        shapes(i_).append({"d": rect(x_, 760 - j_ * 66, 420, 52, 10), "atSec": round(word("sneakier") - I0 + 0.12 * j_ + 0.3 * k_, 2), "sec": 0.4, "fill": SAFFRON})
+shapes(i_).append({"d": rect(1240, 296, 460, 530, 20), "atSec": round(word("find") - I0, 2), "sec": 0.5, "stroke": CREAM, "width": 6, "dash": [20, 14]})
+shapes(i_).append({"d": rect(1260, 496, 420, 52, 10), "atSec": round(word("show", 75.0) - I0, 2), "sec": 0.4, "fill": TERRA, "untilSec": round(word("vanish") - I0 + 0.3, 2)})
 say(i_, "What they didn't find", word("find") - 0.4, 960, 900, size=64, align="center", until=word("stray") - 0.1)
 say(i_, "Stray DNA adds things", word("stray"), 960, 900, size=64, align="center", until=word("vanish") - 0.1)
 say(i_, "An absence is hard to fake", word("absence", 80.0), 960, 900, size=72, align="center")
@@ -170,9 +199,9 @@ cue("SFX-016", word("much"), -24.0, file="public/sfx/kit/tactile/paper_move.wav"
 k = carrier_shot(B(39, 40), "K_three", [], "three bars, one per cone kind, standing equal on the black: the three numbers from act 3 (PolyMatter chart on dark)", shotType="DAT",
                  callback={"of": "act 3 S_numbers", "why": "act 3's three numbers, now as the three bars the gene page will build: the same three, one per cone kind"})
 for i_, (col, lab) in enumerate([(L_COL, "L"), (M_COL, "M"), (S_COL, "S")]):
-    bar(k, 660 + i_ * 240, 780, 120, 380, col, word("showed") + 0.25 * i_)
-    say(k, lab, word("showed") + 0.25 * i_ + 0.2, 720 + i_ * 240, 860, size=64, align="center", ink=col)
-say(k, "Three numbers", word("three", 99.5), 960, 200, size=72, align="center")
+    bar(k, 510 + i_ * 330, 860, 240, 600, col, word("showed") + 0.25 * i_)   # Gate 2 rebuild: bars twice the size (dull/sparse gate)
+    say(k, lab, word("showed") + 0.25 * i_ + 0.2, 630 + i_ * 330, 925, size=72, align="center", ink=col)
+say(k, "Three numbers", word("three", 99.5), 960, 150, size=72, align="center")
 cue("SFX-026", word("showed"), -26.0)
 
 # ================================================================ L-M · THE GENE PAGE (102.53-133.53): the 3D book opens to one page; Dalton's page has no M
@@ -215,22 +244,22 @@ cue("SFX-006", n["start"] + 0.1, -22.0); cue("SFX-005", word("two", 138.5) + 0.3
 
 # ================================================================ O · NOT RED. GREEN. (141.07-151.88): the act's peak: the old label moves to the empty slot
 o = carrier_shot(B(56, 57, 58, 59, 60), "O_green", ["TXT-023", "TXT-020"], "the old label 'red' slides off the long-wave bar onto the empty M slot and becomes 'green' (Vox labelled chart; the one crisp move of the act)", shotType="DAT")
-bar(o, 660, 780, 120, 380, L_COL, o["start"] - 1); bar(o, 900, 780, 120, 380, M_COL, o["start"] - 1, ghost=True); bar(o, 1140, 780, 120, 380, S_COL, o["start"] - 1)
-say(o, "Red", word("gone"), 720, 320, size=72, align="center", ink=CREAM, until=word("not", 144.5) - 0.1)
-say(o, "Not red.", word("not", 144.5), 720, 320, size=80, align="center", ink=CREAM, until=word("deuteranope") - 0.1)
-say(o, "Green.", word("green", 145.0), 960, 140, size=96, align="center", ink=M_COL)
-say(o, "Deuteranope", word("deuteranope"), 960, 900, size=72, align="center")
-say(o, "No middle-wave pigment", word("pigment", 149.0) - 0.4, 1500, 600, size=56, align="center")
+bar(o, 510, 860, 240, 600, L_COL, o["start"] - 1); bar(o, 840, 860, 240, 600, M_COL, o["start"] - 1, ghost=True); bar(o, 1170, 860, 240, 600, S_COL, o["start"] - 1)   # K's bars, same size
+say(o, "Red", word("gone"), 630, 200, size=72, align="center", ink=CREAM, until=word("not", 144.5) - 0.1)
+say(o, "Not red.", word("not", 144.5), 630, 200, size=80, align="center", ink=CREAM, until=word("deuteranope") - 0.1)
+say(o, "Green.", word("green", 145.0), 960, 130, size=96, align="center", ink=M_COL)
+say(o, "Deuteranope", word("deuteranope"), 960, 925, size=72, align="center")
+say(o, "No middle-", word("pigment", 149.0) - 0.4, 1620, 470, size=52, align="center", lines=["wave pigment"])
 cue("SFX-025", word("not", 144.5) - 0.25, -20.0)
 o["hitSec"] = round(word("green", 145.0) - o["start"], 2)
 
 # ================================================================ P · YOUNG WAS RIGHT (151.88-163.16): three circles, one moves to the empty slot
 p = carrier_shot(B(61, 62, 63, 64, 65), "P_young", [], "three flat circles (Young's three kinds) on the black, one slides into the empty slot (Howtown flat colour on dark)", shotType="MEC")
 for i_, col in enumerate([L_COL, M_COL, S_COL]):
-    shapes(p).append({"d": circ(760 + i_ * 200, 520, 80), "atSec": round(word("last", 151.5) + 0.25 * i_ - p["start"], 2), "sec": 0.5, "fill": col})
-say(p, "Right about three", word("three", 156.5), 960, 760, size=64, align="center", until=word("wrong", 157.5) + 1.2)
-say(p, "Wrong about which", word("wrong", 157.5) + 1.25, 960, 760, size=64, align="center", until=word("three", 160.5) - 0.2)
-say(p, "Three kinds of cone", word("three", 160.5), 960, 760, size=72, align="center")
+    shapes(p).append({"d": circ(560 + i_ * 400, 470, 170), "atSec": round(word("last", 151.5) + 0.25 * i_ - p["start"], 2), "sec": 0.5, "fill": col})
+say(p, "Right about three", word("three", 156.5), 960, 850, size=64, align="center", until=word("wrong", 157.5) + 1.2)
+say(p, "Wrong about which", word("wrong", 157.5) + 1.25, 960, 850, size=64, align="center", until=word("three", 160.5) - 0.2)
+say(p, "Three kinds of cone", word("three", 160.5), 960, 850, size=72, align="center")
 cue("SFX-026", word("last", 151.5), -26.0); cue("SFX-020", word("idea"), -24.0); cue("SFX-026", word("three", 160.5), -26.0)
 
 # ================================================================ Q1 · A FAIR MISS (163.16-171.52): Dalton's own p. 34, the red sealing-wax line lit
@@ -260,12 +289,15 @@ cue("SFX-026", word("tradition"), -26.0); cue("SFX-006", word("later"), -22.0)
 
 # ================================================================ S · NOW YOU (189.68-196.01): the viewer's own eye, three cones; the task's slot fills with 3
 s_ = carrier_shot(B(76, 77, 78), "S_you", [], "the viewer's own eye (flat) with three cone circles beside it; the slot from the start fills with 3 (the task paid off)", shotType="OBJ")
-shapes(s_).append({"d": "M 260 520 Q 640 180 1020 520 Q 640 860 260 520 Z", "atSec": round(word("now", 189.5) - s_["start"], 2), "sec": 0.6, "stroke": CREAM, "width": 8})
-shapes(s_).append({"d": circ(640, 520, 150), "atSec": round(word("now", 189.5) - s_["start"] + 0.2, 2), "sec": 0.5, "stroke": CREAM, "width": 6})
+# Gate 2 rebuild: the viewer's eye as a flat coloured object, the three cones in their colours, and C's card back with its slot filled
+sticker(s_, "1f441", (500, 470), 780, word("now", 189.5) - 0.1)
+A.ov(s_)["stickers"][-1].update({"object": True, "edge": 0})   # VIS-061: the spoken noun ("your eyes") as a flat object, no sticker edge
 for i_, (col, lab) in enumerate([(L_COL, "L"), (M_COL, "M"), (S_COL, "S")]):
-    shapes(s_).append({"d": circ(1260 + i_ * 170, 500, 62), "atSec": round(word(lab.lower(), 191.5 if lab != "S" else 193.5) - s_["start"], 2), "sec": 0.4, "fill": col})
-shapes(s_).append({"d": circ(1620, 840, 70), "atSec": 0.0, "sec": 0.4, "stroke": SAFFRON, "width": 6, "dash": [16, 10]})
-say(s_, "3", word("s", 193.5) + 0.2, 1620, 870, size=96, align="center", ink=SAFFRON)
+    t_ = word(lab.lower(), 191.5 if lab != "S" else 193.5)
+    shapes(s_).append({"d": circ(1120 + i_ * 220, 930, 70), "atSec": round(t_ - s_["start"], 2), "sec": 0.4, "fill": col})
+shapes(s_).append({"d": rect(CARD_AT[0] - 330, CARD_AT[1] - 300, 660, 520, 26), "atSec": 0.0, "sec": 0.3, "fill": CREAM})   # C's card, back
+shapes(s_).append({"d": circ(1340, 500, 110), "atSec": 0.0, "sec": 0.4, "stroke": "#E09A00", "width": 10, "dash": [18, 12]})
+say(s_, "3", word("s", 193.5) + 0.2, 1340, 548, size=150, align="center", ink="#C98A00", halo=False, calm=True)
 cue("SFX-015", word("s", 193.5) + 0.2, -24.0)
 s_["callbackTask"] = {"of": "C_task", "why": "the empty slot the viewer was asked to keep is filled: the task planted at the start is paid"}
 
@@ -290,7 +322,9 @@ say(u, "Women: about 0.4%", word("rarer"), 960, 955, size=52, align="center", un
 cue("SFX-026", word("eight"), -26.0); cue("SFX-026", word("still"), -26.0)
 
 # ================================================================ V · A DOZEN (220.38-233.94): twelve men, one lit; then maybe you
-v = A.shot(B(88, 89, 90, 91, 92), "V_dozen", "ScaleField", lambda r: {"phases": [{"atSec": r(word("know")), "total": 12, "cols": 12, "lit": 1, "litAtSec": r(word("differently")), "seed": 9}],
+# Gate 2 rebuild: the dozen as 3 rows of 4 big units (was one thin row of 12: sparse); a card here would push the act's card time
+# past the channels' 22% (overlay check), so the unit grid stays, bigger
+v = A.shot(B(88, 89, 90, 91, 92), "V_dozen", "ScaleField", lambda r: {"phases": [{"atSec": r(word("men", 220.5)), "total": 12, "cols": 4, "lit": 1, "litAtSec": r(word("differently")), "seed": 9}],
             "lines": [{"text": "Pick a dozen", "atSec": r(word("dozen")), "size": "large"},
                       {"text": "Maybe it's you", "atSec": r(word("you", 232.5)), "size": "large", "accent": True}], "source": "8% · 1-0.92^12 ≈ 63%", "startSec": -1},
            uses=["VIS-024", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="twelve units, one lit: the odds made personal (Anton unit grid)", groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
