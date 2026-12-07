@@ -11,8 +11,17 @@ Two modes, one paper, one ink set (cream paper #EFE6D2, ink #1E1712, saffron #E8
                       frames; real pages keep their own paper.
   flat   IMAGE OUT  : a drawn plate (dark = ink, saffron = saffron block, white = paper) printed as two blocks with
                       rough edges and ink speckle, the gouge marks only inside the dark block.
-usage: linocut.py carve|ink|flat IN.png OUT.png [--w 1920] [--seed 7] [--levels 0.32,0.62]
-Ground: linocut.py paper OUT.png  (the cream paper alone, 1920x1080)."""
+usage: linocut.py carve|ink|flat IN.png OUT.png [--w 1920] [--seed 7] [--levels 0.30,0.70] [--colour] [--cuts 1.0]
+Ground: linocut.py paper OUT.png  (the cream paper alone, 1920x1080).
+
+v2 (Sam, 7 Dec 2026: "as the retina is red shouldn't we be using red in the linocut?"):
+  --colour  a second block in the picture's OWN colours (k-means of the photo into 3-4 flat print colours, lightened
+            like printing ink), printed under the ink with a 3 px misregistration, as a two-block print. For evidence
+            (ink) the colours and their places are the photo's own: nothing invented. For carve, the colour block sits
+            under the carved key block. Channel rule: the subject's colour appears only where colour is the point.
+  --cuts N  strength of the gouge marks inside flat ink blocks (1 = default, 2 = deeply cut).
+  sweep A.jpg B.jpg OUT.mp4 [--sec 1.4]: the signature 'photo becomes carving' move: B is cut into A along a moving
+            gouged edge, left to right, as if carved while you watch (30 fps)."""
 import sys
 import numpy as np
 from PIL import Image
@@ -78,16 +87,54 @@ def save(rgb, p):
     Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(p, quality=93)
 
 
+def colour_block(src, k=4):
+    """the picture's own colours as k flat print colours (k-means in RGB on a sample), lightened like ink on paper"""
+    h, w = src.shape[:2]
+    sm = ndi.gaussian_filter(src, (3, 3, 0))
+    pix = sm.reshape(-1, 3)[rng.choice(h * w, min(h * w, 20000), replace=False)]
+    cen = pix[rng.choice(len(pix), k, replace=False)].copy()
+    for _ in range(12):
+        lab = np.argmin(((pix[:, None, :] - cen[None]) ** 2).sum(-1), 1)
+        cen = np.array([pix[lab == j].mean(0) if (lab == j).any() else cen[j] for j in range(k)])
+    full = np.argmin(((sm.reshape(-1, 3)[:, None, :] - cen[None]) ** 2).sum(-1), 1).reshape(h, w)
+    full = ndi.median_filter(full, 5)
+    cen = np.clip(cen * 0.75 + PAPER * 0.25 + 18, 0, 255)                    # printing ink is lighter than the photo
+    blk = cen[full]
+    blk = np.roll(blk, (3, 2), (0, 1))                                         # misregistration of the second block
+    return blk
+
+
+def sweep(a, b, outp, sec=1.4, fps=30):
+    import subprocess, tempfile, os
+    A_ = np.asarray(Image.open(a).convert("RGB"), float); B_ = np.asarray(Image.open(b).convert("RGB"), float)
+    h, w = A_.shape[:2]; n = int(sec * fps)
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    edge_noise = ndi.gaussian_filter(rng.normal(0, 1, (h, w)), (12, 2)) * 60 + ndi.gaussian_filter(rng.normal(0, 1, (h, w)), (40, 6)) * 90
+    td = tempfile.mkdtemp()
+    for i in range(n):
+        p = (i + 1) / n; p = p * p * (3 - 2 * p)
+        front = -200 + p * (w + 400) - 0.25 * (yy - h / 2)
+        m = (xx + edge_noise) < front
+        f = np.where(m[..., None], B_, A_)
+        Image.fromarray(f.astype(np.uint8)).save(f"{td}/f{i:03d}.png")
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", f"{td}/f%03d.png", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", outp], check=True)
+
+
 if mode == "paper":
     save(paper(1080, 1920), args[1]); sys.exit()
+if mode == "sweep":
+    sweep(args[1], args[2], args[3], opt("--sec", 1.4)); sys.exit()
 src = load(args[1]); h, w = src.shape[:2]
 lum = (0.299 * src[..., 0] + 0.587 * src[..., 1] + 0.114 * src[..., 2]) / 255
 out = paper(h, w)
 
+COLOUR = "--colour" in args
+if COLOUR:
+    out = out * colour_block(src, k=6 if mode == "ink" else 4) / 255.0                                       # the colour block, multiplied into the paper
 if mode == "ink":
-    # duotone: tone order kept exactly; ink density follows the picture's own darkness, paper grain shows through
+    # duotone (or, with --colour, the key block over the colour block): tone order kept exactly; paper grain shows through
     t = np.clip((lum - np.quantile(lum, 0.01)) / (np.quantile(lum, 0.99) - np.quantile(lum, 0.01) + 1e-6), 0, 1)
-    d = (1 - t) ** 1.1
+    d = (1 - t) ** (1.1 if not COLOUR else 1.6)                                 # with colour, the ink carries only the darks
     out = out * (1 - d[..., None]) + INK[None, None, :] * d[..., None]
 elif mode == "carve":
     lo, hi = (float(v) for v in (opt("--levels", "0.30,0.70").split(",")))
@@ -108,7 +155,8 @@ elif mode == "flat":
     ink_m = rough(dist(INK) < 90)
     sf_m = rough(dist(SAFF) < 80) & ~ink_m
     tone = ndi.gaussian_filter(ink_m.astype(float), 14)                      # gouges only well inside the dark block
-    cut = gouges(1 - tone * 0.85, h, w, spacing=13) & (ndi.distance_transform_edt(ink_m) > 10)
+    cuts = opt("--cuts", 1.0)
+    cut = gouges(1 - tone * min(0.95, 0.85 / cuts), h, w, spacing=13) & (ndi.distance_transform_edt(ink_m) > max(4, 10 / cuts))
     ink_m = ink_texture(ink_m & ~cut, h, w)
     sf_m = ink_texture(sf_m, h, w)
     out[sf_m] = out[sf_m] * 0.15 + SAFF * 0.85
