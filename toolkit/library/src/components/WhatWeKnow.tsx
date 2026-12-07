@@ -60,7 +60,7 @@ export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", 
   const ramp = (a?: number, d = 0.4) => (a !== undefined ? interpolate(frame, [sec(a, fps), sec(a + d, fps)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0);
   if (style === "board") {
     const row = Math.min(190, 760 / Math.max(lines.length, 1));
-    const ink = field ? "#1E1712" : "#F4EBDC", mark = field ? "#1E1712" : P.accent;
+    const ink = field ? "#1E1712" : "#F4EBDC", mark = field ? "#1E1712" : "#F2B233";   // saffron ink on a dark ground (Evidence Desk, 7 Dec 2026)
     return (
       <AbsoluteFill style={{ opacity: pIn, background: field ?? "transparent" }}>
         <div style={{ position: "absolute", left: 160, top: 96, fontFamily: t.fonts.mono, fontSize: 34, letterSpacing: 8, color: mark }}>{title}</div>
