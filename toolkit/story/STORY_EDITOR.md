@@ -66,6 +66,14 @@ deliberate. Not applied to WCL-E02 act 1 (approved and locked); item 13 applies 
     is a heuristic: a run over 7 is a SHOULD to give the stretch a person or a screen. The script is the single source
     of the numbers; do not hand-count. Study: `styles/STORYTELLING_SIX_CHANNELS_2026-12-07.md` section 5.
 
+15. **Long-form upgrades U1-U11 (7 Dec 2026, Sam: "Apply all").** Defined in STORYTELLER.md section (d). Flag as MUST: a closing line that
+    only restates (U1); a callback with no new fact, or untagged (U2, `repeat_check.py` stale list); a most-circled word with no
+    handle (U3, the `*`); a repeat of the same move longer than 60% / 40% of its first use (U4); an act with 3+ steps and no tally
+    (U5); a mechanism with a swapped or unplanted analogy, or a block over 4 minutes (U6); a mechanism opening with no puzzle
+    (U7); no viewer task in the first 40 s where one exists (U8); no scope line at an episode join (U9); an ending that does not
+    return to the opening or name the human beat (U10); a quote not on screen or in a second voice (U11). On acts with recorded
+    audio, only whole-line cuts are proposed; anything that needs a new line goes in a list for Sam.
+
 ## What it returns (`story/storyteller/act<N>_notes.md`)
 
 - A verdict: **READY** (minor notes only), **REVISE** (line-level notes), or **REWRITE** (structure: the act

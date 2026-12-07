@@ -190,3 +190,27 @@ The bridge still follows skill section 4 (Sam, 13 Nov 2026): plain speech, same 
 bigger tone change two or three lines in; `transition_lint.py` still runs.
 
 - R8 (7 Dec 2026): run `python3 repeat_check.py SCRIPT.json --lines` with story_metrics.py. Echo lines at most 12% of an act; a fact is told once, then paid off, not retold.
+
+### (d) Long-form upgrades U1-U11 (Sam, 7 Dec 2026: "Apply all"; study `styles/LONGFORM_SCRIPT_STUDY_2026-12-07.md` section 5)
+
+All eleven are on for every new episode (WCL-E03 onward) and for acts 4-7 of WCL-E02 wherever a whole-line cut can apply
+them. WCL-E02 acts 1-3 stay locked (Sam, 7 Dec 2026: "No prior acts will be reopened"). Sam's recorded audio is final, so on
+locked-audio acts the only edit is dropping whole lines; anything that needs a new line goes on a list for Sam to record.
+
+- **U1 Add-one.** Every line adds a new fact, number, image or turn. A closing line that only restates the point is cut.
+  Check: `repeat_check.py` at 12% an act; the Story Editor flags restating closers.
+- **U2 Callbacks escalate.** Tag a callback line `callback`; it carries one new fact. Check: `repeat_check.py` fails a
+  tagged callback with no content word the original line lacks ("stale callback").
+- **U3 Name it once.** A new idea gets a short handle on first use (list it in the script JSON `"handles": [...]`), then only
+  the handle. Check: the most-circled words in `repeat_check.py` carry `*` until a handle is listed.
+- **U4 Compress on repeat.** The second use of the same move (a demo, a test, a reveal) takes at most 60% of the first, the
+  third at most 40%; say "same trick" aloud. Check: the act hand-off prints minutes per use.
+- **U5 Counter.** An act with 3+ steps carries a tally ("one down, two to go") spoken at each step.
+- **U6 One analogy per mechanism.** Plant it in the first minute with its payoff, carry it to the end, never swap it. A
+  mechanism block may then run to 4 minutes (R5 otherwise 2.5) if every line adds a term.
+- **U7 Puzzle, obvious answer, break, real answer** for the openings of acts that explain a mechanism.
+- **U8 Task in the first 40 seconds** of an act where the viewer can do something (look, count, cover an eye).
+- **U9 Scope line once per episode** (what we left out and why), at the episode join; locked acts are not touched.
+- **U10 Ending ties back** to the opening object and names the human or wonder beat; end an episode on a person's own colour
+  word where one exists.
+- **U11 Quotes are on-screen text**, read straight by Sam (no second voice).
