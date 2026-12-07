@@ -37,7 +37,7 @@ File: `05_three.mp3` · 572 words · about 3.6 min at 160 wpm
 | That's your screen's yellow. Different light. Same three numbers. | Back to the phone icon; its three counters match the rainbow's. |
 | One honest footnote. What you see also depends on what's around it, and on what you just looked at. We'll come back to that. | A small carved footnote mark "*" pinned to the edge of the frame; it stays visible into the next lines. |
 | Young had a guess about Dalton, too. He'd read the paper with the leaf and the sealing-wax. | Dalton's 1794 paper page in ink; the laurel leaf and wax stick carved beside it. |
-| First, he pointed out that no anatomist had ever seen Dalton's blue fluid. In his words, it "has never been observed by anatomists". | Quote on screen as text (U11); the blue-fluid eye from ch1 gets a small saffron cross. |
+| First, he pointed out that no anatomist had ever seen Dalton's blue fluid. In his words, it "has never been observed by anatomists". | Quote on screen as text; the blue-fluid eye from ch1 gets a small saffron cross. |
 | Then his own idea. He wrote: | Young's note, volume 2 of his Lectures (1807), printed page. |
 | [matter-of-fact] "much more simple to suppose the absence or paralysis of those fibres of the retina which are calculated to perceive red." | Quote on screen as text, word for word; Sam reads it straight. |
 | In today's words, he thought Dalton was missing the long-wave cone. The so-called red one. | The L cone in Dalton's retina drawing fades to an empty outline. |

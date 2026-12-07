@@ -105,12 +105,14 @@ SET3 = {
  'f7b-26': "From the cones onward, your visual system keeps adjusting those three numbers. For what you just looked at. For what's around it. For its guess about the light.",
  'f4-13': "A Swedish physiologist, someone who studies how the body works, suspected colour blindness, in the driver, or in the man who oiled his engine. Both had died, so neither was ever tested.",
  'f3-09': "The lens is a little yellowish. Normal at his age. Most people's lenses yellow a bit as they get older. Probably yours too, one day. But in his eye, no blue.",
+ 'f1-34': "And he wants it tested. At some point, he asks for his eyes to be examined after he dies. His biographer called it his \"strongly expressed wish\".",
  'f9-14': "Dalton never got his answer. His eyes gave it, just not the way he guessed. And we still have what's left of them, and his own words.",
 }
 PIC3 = {'f0-13': "icons flower, beam, eye-with-fluid hatching; saffron arrow to a blank space"}
 
 MOVE_BEFORE = {'f1-36': 'f1-35'}  # S-5 scope line before the board question
-PIC = {'f1-36': "Two small carved items crossed out: a name tag, a paint tin.",
+PIC = {'f0-03': "The eye held to the light like a lens; through it, a carved shape marked in saffron with the word 'scarlet' (never colour alone).",
+       'f1-36': "Two small carved items crossed out: a name tag, a paint tin.",
        'f3-01': "chapter card in a carved frame; date stamp Manchester, July 1844; Henry 1854 page printed in ink",
        'f6a-06': "a DRAWN speck beside a grain of rice and a millimetre scale bar (our own carving; the 1982 fragments photo in Hunt's paper is the journal's and is not used)",
        'f1-23': "real title page in ink: 'Extraordinary facts relating to the vision of colours' (read 1794, printed 1798)",'f6a-01': "two small carved step cards, FIND and READ (not the case board)",

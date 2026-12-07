@@ -6,7 +6,7 @@ File: `04_signals.mp3` · 290 words · about 1.8 min at 160 wpm
 
 | Voice | On screen |
 | --- | --- |
-| Meanwhile, out in the world, that difference was starting to matter. | Bridge. The shelf fades; a carved railway line runs out of frame. |
+| Meanwhile, out in the world, that difference was starting to matter. | The shelf fades; a carved railway line runs out of frame. |
 | Edinburgh, eighteen fifty-five. Out comes what's been called the first book on colour blindness. | Real title page, inked, "Researches on Colour-Blindness". |
 | Look at its subtitle. "The danger attending the present system of railway and marine coloured signals." | Subtitle on screen, the word "danger" underlined in saffron. |
 | Trains and ships were talking in colour. And not everyone heard the same thing. | A signal lamp and a ship's lantern, each labelled by position and colour word. |
@@ -23,7 +23,7 @@ File: `04_signals.mp3` · 290 words · about 1.8 min at 160 wpm
 | In twenty twelve, a fresh look concluded the crash "cannot be attributed to color blindness alone". | Quote on screen; stamp "2012". |
 | Think of the last time you stopped at a red light without thinking. You trusted a colour. So did every driver at those signal lamps. | A modern traffic light, the top lamp marked by position; then the railway lamp beside it. |
 | Whatever caused that crash, colour blindness wasn't a curiosity anymore. People believed it could cost lives. | Peak. The lamp held alone. |
-| So the question got urgent. How do you find what's different in an eye, when opening it isn't enough? | Hinge (THEREFORE). The cut-away eye returns, closed. |
+| So the question got urgent. How do you find what's different in an eye, when opening it isn't enough? | The cut-away eye returns, closed. |
 | Someone needed a way in. And the way in was an idea one man had made famous long before. | A carved door in the eye, ajar; a silhouette behind it, unnamed. Hands to ch5: "Thomas Young had a problem." |
 
 **Paste into ElevenLabs:**

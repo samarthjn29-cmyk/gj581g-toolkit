@@ -8,7 +8,11 @@ recs = []
 for l in S['lines']:
     if not recs or recs[-1][0] != l['rec']: recs.append((l['rec'], []))
     recs[-1][1].append(l)
-cell = lambda t: t.replace('|', '/').replace('\n', ' ')
+def cell(t):
+    t = re.sub(r"\s*energy:\s*\w+\.?", "", t); t = re.sub(r"\s*\((U\d+|pause_before)\)", "", t)
+    t = re.sub(r"\s*\((?:[Pp]lant|[Pp]ays off)[^)]*\)", "", t); t = re.sub(r"\s*\([^)]*\bf\d[ab]?-\d+[^)]*\)", "", t)
+    t = re.sub(r"^\s*(Bridge|Hinge \((?:BUT|THEREFORE)\))\.?\s*", "", t)
+    return t.replace('|', '/').replace('\n', ' ').strip()
 prev_last = None; out = []
 for k, (rec, ls) in enumerate(recs):
     ch = ls[0]['scene']; title = S['acts'][str(ch)]

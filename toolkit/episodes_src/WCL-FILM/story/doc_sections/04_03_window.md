@@ -8,7 +8,7 @@ File: `03_window.mp3` · 476 words · about 3.0 min at 160 wpm
 | --- | --- |
 | Now, back to Manchester. July, eighteen forty-four. Someone is about to do exactly that. | chapter card in a carved frame; date stamp Manchester, July 1844; Henry 1854 page printed in ink |
 | John Dalton is seventy-seven now, and famous. His theory of the atom has made his name. | Older Dalton, carved; a small atom diagram behind him. |
-| On the evening of the twenty-sixth, he makes one last entry in that weather diary. He wrote: "Little rain this day." | Callback (diary plant, f1-04): the same diary page, one new line in his hand. Quote on screen. |
+| On the evening of the twenty-sixth, he makes one last entry in that weather diary. He wrote: "Little rain this day." | Callback: the same diary page, one new line in his hand. Quote on screen. |
 | Early the next morning, he's found collapsed in his room. He dies before a doctor can get there. | The diary closes. No body shown. |
 | The doctor who comes is a surgeon named Joseph Ransome. The surgeon from the start of this film. All he can do now is what Dalton asked. | Ransome carved, bag in hand. Name stamp. |
 | The next day, Ransome looks at the eyes where they are. They look normal. So he removes them, to study them properly. | Ransome's hands, a cloth, two small shapes. Restrained. |
@@ -31,7 +31,7 @@ File: `03_window.mp3` · 476 words · about 3.0 min at 160 wpm
 | [deadpan] They narrowly survive wartime air raids. Not a sentence you expect to say about an eye. | Search beams over a carved roofline; the little card intact. |
 | Today they're with the Science Museum Group, in Manchester. Listed simply as "Remains of John Dalton's eyes". | Real catalogue label printed in ink; "about 25 mm" with a scale bar. |
 | Three down, two to go. | Board: flower, light, fluid ticked; cones and brain open. |
-| Ransome's guess about the sensing part is a good one. But in eighteen forty-four, nobody can look at that part closely enough to check. | Hinge (BUT). The back of the eye, magnified, blurs out of reach. |
+| Ransome's guess about the sensing part is a good one. But in eighteen forty-four, nobody can look at that part closely enough to check. | The back of the eye, magnified, blurs out of reach. |
 
 **Paste into ElevenLabs:**
 

@@ -28,7 +28,7 @@ File: `07a_afterimage.mp3` · 400 words · about 2.5 min at 160 wpm
 | On Hering's idea, that's your afterimage. One side of a pair worn out, so its partner shows through. | One see-saw: the end labelled "tired" sinks, its partner rises. |
 | In the nineteen-fifties, two researchers put numbers on the pairs, by measuring how much of each colour's opposite it took to cancel it out. | Two carved figures at a bench; name stamps; on-screen citation "Jameson & Hurvich 1955; Hurvich & Jameson 1955, 1957". |
 | So, was Hering right? Partly. His pairs sent people looking for that wiring in the eye and the brain. | Hering's portrait returns, half in shadow. |
-| Today we know the eye does compare its cones. Nerve cells in the retina and brain subtract one cone's signal from another's. | Carved cells; arrows from L and M meet at a minus sign. energy: slow. |
+| Today we know the eye does compare its cones. Nerve cells in the retina and brain subtract one cone's signal from another's. | Carved cells; arrows from L and M meet at a minus sign. |
 | That echoes Hering's pairs. But those signals don't line up neatly with red-green and blue-yellow. | The minus-sign channels drawn beside the see-saws; their axes sit at an angle, not matching. Label "drawn simply". |
 | And how the brain gets from them to the colours we name is still argued over. | The channels run off into an unlabelled carved knot. |
 | His observation still stands, though. Try as you like, you won't find a reddish green. | The empty "reddish green" frame from f7a-15 returns, still empty. |

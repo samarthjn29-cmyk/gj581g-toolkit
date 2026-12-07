@@ -46,7 +46,7 @@
    "tag": "",
    "tags": [],
    "src": "E1:a6-09",
-   "pic": "The eye held to the light like a lens; through it, a carved shape marked in saffron with the letter \"S\" for scarlet (never colour alone).",
+   "pic": "The eye held to the light like a lens; through it, a carved shape marked in saffron with the word 'scarlet' (never colour alone).",
    "notes": [
     "R2 FR how you look through an eye (E1:a6-09 wording)"
    ]
@@ -643,14 +643,15 @@
    "scene": 1,
    "rec": "01_flower",
    "who": "narrator",
-   "text": "And at some point, he asks for exactly that: for his eyes to be examined after he dies. His biographer called it his \"strongly expressed wish\".",
-   "say": "And at some point, he asks for exactly that: for his eyes to be examined after he dies. His biographer called it his \"strongly expressed wish\".",
+   "text": "And he wants it tested. At some point, he asks for his eyes to be examined after he dies. His biographer called it his \"strongly expressed wish\".",
+   "say": "And he wants it tested. At some point, he asks for his eyes to be examined after he dies. His biographer called it his \"strongly expressed wish\".",
    "tag": "",
    "tags": [],
    "src": "E1:a3-14",
    "pic": "Dalton's handwriting-style card; quote on screen.",
    "notes": [
-    "SE1 S-4 'at some point' restored"
+    "SE1 S-4 'at some point' restored",
+    "FC1 replacement applied verbatim"
    ]
   },
   {
