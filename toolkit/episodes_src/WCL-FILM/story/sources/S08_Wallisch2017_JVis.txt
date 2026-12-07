@@ -1,0 +1,11 @@
+Wallisch P. Illumination assumptions account for individual differences in the perceptual interpretation of a profoundly ambiguous stimulus in the color domain: "The dress". J Vis 2017 Apr 1;17(4):5. doi:10.1167/17.4.5 (PubMed 28388701)
+Abstract: "data from ∼13,000 observers who were surveyed online"
+  "whether the stimulus was illuminated by natural or artificial light or whether it was in a shadow-strongly affects"
+Full text (jov.arvojournals.org/article.aspx?articleid=2617976, via WebFetch summary):
+  "this situation changed in February 2015, when an image of \"the dress\" was posted online"
+  "The original dress is in fact black and blue"
+  "illumination priors might not be the only factor"
+  Run 1 (2015): 59.13% (n = 4,780) white and gold; 27.19% (n = 2,198) black and blue
+  Run 2 (2016): 55.63% (n = 2,967) white and gold; 30.94% (n = 1,650) black and blue
+Recomputed (python): run1 N = 4780/0.5913 = 8084; run2 N = 2967/0.5563 = 5333; total ≈ 13,417 (matches "∼13,000").
+Other 2015 Curr Biol letters (PubMed): Gegenfurtner, Bloj & Toscani R543-4 doi:10.1016/j.cub.2015.04.043 ("there is a continuum of colour percepts"); Winkler et al. R547-8 doi:10.1016/j.cub.2015.05.004.

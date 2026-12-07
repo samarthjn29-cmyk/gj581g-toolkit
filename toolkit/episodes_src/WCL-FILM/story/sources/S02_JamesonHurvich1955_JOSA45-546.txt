@@ -1,0 +1,6 @@
+Jameson D, Hurvich LM. Some Quantitative Aspects of an Opponent-Colors Theory. I. Chromatic Responses and Spectral Saturation. J Opt Soc Am 1955;45(7):546-552. doi:10.1364/JOSA.45.000546 (Crossref: first author Jameson, issued 1955-07-01)
+Part II: Hurvich LM, Jameson D. J Opt Soc Am 1955;45(8):602-616. doi:10.1364/josa.45.000602 (PubMed 13243163)
+Abstract (Part I, via Consensus): "a method is described for measuring directly and separately the spectral distributions of the chromatic components"
+  "measures of the paired chromatic responses associated with the four primary spectral hues"
+  "Results are reported for two observers"
+Method = hue cancellation: Kulp & Fuld 1995 Vision Res (Consensus abstract): "chromatic response functions were measured by the method of hue cancellation" (applying the Jameson-Hurvich model).

@@ -1,0 +1,11 @@
+Lafer-Sousa R, Hermann KL, Conway BR. Striking individual differences in color perception uncovered by 'the dress' photograph. Curr Biol 2015 Jun 29;25(13):R545-6 (epub 14 May 2015). doi:10.1016/j.cub.2015.04.053 PMC4921196
+"In a free-response survey (N=1401)"
+"Overall, 57% of subjects described the dress as blue/black (B/K); 30%, white/gold (W/G); 11%, blue/brown (B/B); and 2%, other."
+"313 naïve; 53 tested in laboratory"
+"In the main experiment, the image was 36% of the original size."
+"the fraction of W/G respondents rose with increasing image size"
+"some people favor a cool illuminant (blue sky), discount shorter wavelengths, and perceive white/gold"
+"others favor a warm illuminant (incandescent light), discount longer wavelengths, and see blue/black"
+"A color percept is the visual system's best guess"
+"Alternatively, all people may have the same prior on the illuminant"
+Raw counts per category are not given in the main text; only percentages (sum 57+30+11+2 = 100).

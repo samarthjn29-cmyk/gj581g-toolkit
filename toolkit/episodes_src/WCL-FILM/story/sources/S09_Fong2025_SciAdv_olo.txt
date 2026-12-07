@@ -1,0 +1,10 @@
+Fong J, Doyle HK, Wang C, ... Sabesan R, Roorda A, Ng R. Novel color via stimulation of individual photoreceptors at population scale. Sci Adv 2025 Apr 18;11(16):eadu1052. doi:10.1126/sciadv.adu1052 PMC12007580 PubMed 40249825
+Affiliations: UC Berkeley; University of Washington.
+"We introduce a new principle for displaying color, which we call Oz"
+"We name this new color \"olo,\" with the ideal version of olo defined as pure M activation."
+"blue-green of unprecedented saturation"
+"In practice, we confirm a partial expansion of colorspace toward that theoretical ideal."
+"Five subjects were recruited for this experiment"
+"Subjects 10001R, 10003L, and 20205R are coauthors on the paper" -> THREE of five subjects were coauthors.
+"The other two subjects were members of the participating lab at the University of Washington"
+The paper does not explain 'olo' as 0-1-0.

@@ -1,0 +1,17 @@
+Hering, E. Zur Lehre vom Lichtsinne. Sechs Mittheilungen an die Kaiserl. Akademie der Wissenschaften in Wien. Wien: Carl Gerold's Sohn, 1878.
+URL (OCR, Wellcome copy): https://archive.org/details/b2199755x  (text: https://ia803206.us.archive.org/28/items/b2199755x/b2199755x_djvu.txt)
+Read: 2026-12-08 (OCR text, full)
+Title page: "ZWEITER UNVERÄNDERTER ABDRUCK." / "1878." -> the 1878 book is a second unchanged printing of the six communications.
+Dates of the six communications ("Vorgelegt in der Sitzung am"):
+  1st: 8. Juni 1872; 2nd: 11. December 1873; 4th: 19. März 1874; 5th: 23. April 1874; 6th: 15. Mai 1874 (3rd: date not captured by OCR grep).
+6th communication title: "Grundzüge einer Theorie des Farbensinnes" (presented 15 May 1874).
+Key lines (p.109 of 1878 printing):
+  "einerseits Roth und Grün, andererseits Gelb und Blau nie gleichzeitig in einer Farbe"
+  "Warum soll es also keine Farbe geben, die zugleich Roth und Grün"
+  (= red and green, yellow and blue, are never noticeable at the same time in one colour)
+Key line (p.118):
+  "Die sechs Grundempfindungen der Sehsubstanz ordnen sich zu drei Paaren"
+  "Schwarz und Weiß, Blau und Gelb, Grün und Roth."
+Also 5th communication (23 Apr 1874): in white one sees "weder Gelb und Blau, noch Roth und Grün" at once.
+Secondary lead: historyofmedicine.com/id/2615 gives Sitzungsberichte 1872-1875 and "First edition in book form (Vienna, 1878)" (conflicts with title page's 'Zweiter Abdruck'; book form 1878 is fine).
+Note: Hering 1964 'Outlines of a Theory of the Light Sense' (Harvard UP, tr. Hurvich & Jameson) is a translation of the later 'Grundzüge der Lehre vom Lichtsinn' (1905-1920), not of the 1878 book (title match; TAMU catalogue record seen but it gives no 'translation of' note).

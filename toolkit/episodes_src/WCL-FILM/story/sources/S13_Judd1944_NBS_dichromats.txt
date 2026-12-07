@@ -1,0 +1,7 @@
+Judd DB. Standard response functions for protanopic and deuteranopic vision. J Res Natl Bur Stand 1944 Dec;33:407 (RP1618). https://nvlpubs.nist.gov/nistpubs/jres/33/jresv33n6p407_A1b.pdf
+"each form occurring in about one percent of otherwise normal human males [31]"
+[31] = D. B. Judd, Facts of color-blindness, J. Opt. Soc. Am. 33, 294 (1943).
+Related (abstracts): Birch J. Worldwide prevalence of red-green color deficiency. JOSA A 2012;29(3):313-20 doi:10.1364/JOSAA.29.000313: "about 8% in men and about 0.4% in women" (European Caucasians; subtype table not reachable).
+Álvaro L et al. Color preference in red-green dichromats. PNAS 2015: "Around 2% of males have red-green dichromacy"
+Waaler 1927 (Oslo, 9049 boys, anomaloscope) is the classic subtype survey (via Waaler 1968 Acta Ophthalmol); its subtype percentages were not reached.
+Wikipedia 'Deutan' table (lead only, uncited): deuteranopia 1.1% of males.

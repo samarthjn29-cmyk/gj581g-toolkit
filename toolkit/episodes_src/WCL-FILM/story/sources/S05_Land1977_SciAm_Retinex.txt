@@ -1,0 +1,14 @@
+Land EH. The Retinex Theory of Color Vision. Scientific American 1977 Dec;237(6):108-128. doi:10.1038/scientificamerican1277-108
+URL read (scan): https://gwern.net/doc/psychology/vision/1977-land.pdf (also ni.cmu.edu copy)
+On the 1959 work:
+  "In 1959 I described in these pages a series of experiments"
+  "one projected through a red filter and the other projected without a filter (that is, in white light)"
+  "conveys to the eye nearly the gamut of colors present in the original scene"
+  "the picture projected in white light is taken through a green filter"
+  "It would be expected that the superposed image on the projection screen could generate only red, white and various shades of pink."
+Mondrians:
+  "which we call \"color Mondrians\" (after the Dutch painter"
+  "white area continues to look white and green area continues to look green"
+  "even though the eye is receiving the same flux triplet from both areas"
+Term: "A retina-and-cortex system (retinex)"
+Cites: Land & McCann, Lightness and Retinex Theory, JOSA 61(1):1-11, January 1971.

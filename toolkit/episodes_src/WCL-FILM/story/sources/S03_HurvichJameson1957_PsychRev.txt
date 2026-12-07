@@ -1,0 +1,3 @@
+Hurvich LM, Jameson D. An opponent-process theory of color vision. Psychol Rev 1957 Nov;64(6):384-404. doi:10.1037/h0041403 (PubMed 13505974)
+Opening (via Consensus abstract): "The two major theoretical accounts of color vision are those classified as the Young-Helmholtz and the Hering types"
+Hurvich & Jameson 1960 J Gen Physiol (Consensus): "the Hering theory of three paired, opponent-color systems (Hering, 1878)"

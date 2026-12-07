@@ -1,0 +1,9 @@
+N04 sources
+De Valois RL, Abramov I, Jacobs GH. Analysis of response patterns of LGN cells. J Opt Soc Am 1966;56(7):966. doi:10.1364/JOSA.56.000966 (Crossref record only; full text NOT read)
+Godat T et al. Cone-Opponent Ganglion Cells in the Primate Fovea Tuned to Non-Cardinal Color Directions. J Neurosci 2024; e1738232024. doi:10.1523/JNEUROSCI.1738-23.2024 (abstract via Consensus)
+  "These cardinal directions match the most common cone-opponent retinal ganglion cells"
+  "the cone opponency necessary for color appearance is thought to be established in the cortex"
+  "their existence continues to be debated"
+Conway BR, Malik-Moraleda S, Gibson E. Color appearance and the end of Hering's Opponent-Colors Theory. Trends Cogn Sci 2023;27(9):791-804. doi:10.1016/j.tics.2023.06.003 (abstract via Consensus)
+  "We review the evidence and conclude that neither side of the linking proposition is accurate"
+  "the known retinal cone-opponent mechanisms"

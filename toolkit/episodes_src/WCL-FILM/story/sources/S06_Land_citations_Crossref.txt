@@ -1,0 +1,6 @@
+Crossref records (api.crossref.org), 2026-12-08:
+Land EH. Experiments in Color Vision. Scientific American 1959 May;200(5):84-(96 per Crossref; 99 in some lists). doi:10.1038/scientificamerican0559-84
+Land EH. Color vision and the natural image. Part I. PNAS 1959 Jan;45(1):115-129. doi:10.1073/pnas.45.1.115
+Land EH. Color vision and the natural image. Part II. PNAS 1959 Apr;45(4):636-644. doi:10.1073/pnas.45.4.636 (PubMed 16590426; affiliation Polaroid Corporation)
+Land EH, McCann JJ. Lightness and Retinex Theory. JOSA 1971;61(1):1. doi:10.1364/JOSA.61.000001
+PNAS full texts could not be fetched (site blocked); 1959 content taken from Land's own 1977 summary (S05).
