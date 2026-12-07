@@ -67,7 +67,10 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
   ink and the drawing is cut into it (`linocut.py reverse`; `LinoAct.plate(mode="reverse")` or
   `LinoAct.motion(..., reverse=True)`, where pieces print as cut paper lines). Gives the dark stage of Vox / Johnny
   Harris inside the style, with true darks. **At most 3 an act** (the kit refuses a fourth); saffron and subject inks
-  print in colour inside the cuts.
+  print in colour inside the cuts. Their black carries long cuts that sweep one way (Pinterest study, 7 Dec 2026).
+- **From the Pinterest study (7 Dec 2026; project `styles/LINOCUT_PINTEREST_STUDY_2026-12-07.md`):** titles may sit
+  in a carved border (`frame=True`); an overprint (`S.piece(..., blend="multiply")`) shows two inks making a third
+  where they cross, for colour-mixing beats. Planned: proof states, the block beside its print, contour cuts.
 - "What we know" is set on the paper (`LinoAct.know`: WhatWeKnow `style: board`, `field: "paper"`, no field of its own).
 
 ## 5. Sound (built 7 Dec 2026: SFX-030 LinoPress)

@@ -91,7 +91,20 @@ def draw_cone(d, x, base_y, which, h=300, w=86, lit=True, letter=True):
 FONT_HEADLINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "library", "public", "fonts", "fraunces-latin-600-normal.woff2")
 
 
-def print_words(d, text, xy, size=96, fill=None):
+def carved_frame(d, box, width=16, fill=None):
+    """a hand-cut border around printed words (Pinterest study, 7 Dec 2026: carved poster lettering sits in a rough cut
+    frame): four slightly uneven bars, so the press chips their edges like a cut border"""
+    import random
+    fill = fill or tuple(int(INKS["ink"][i:i + 2], 16) for i in (1, 3, 5))
+    x0, y0, x1, y1 = box; r = random.Random(int(x0 + y0 + x1))
+    j = lambda: r.uniform(-4, 4)
+    d.polygon([(x0 + j(), y0 + j()), (x1 + j(), y0 + j()), (x1 + j(), y0 + width + j()), (x0 + j(), y0 + width + j())], fill=fill)
+    d.polygon([(x0 + j(), y1 - width + j()), (x1 + j(), y1 - width + j()), (x1 + j(), y1 + j()), (x0 + j(), y1 + j())], fill=fill)
+    d.polygon([(x0 + j(), y0 + j()), (x0 + width + j(), y0 + j()), (x0 + width + j(), y1 + j()), (x0 + j(), y1 + j())], fill=fill)
+    d.polygon([(x1 - width + j(), y0 + j()), (x1 + j(), y0 + j()), (x1 + j(), y1 + j()), (x1 - width + j(), y1 + j())], fill=fill)
+
+
+def print_words(d, text, xy, size=96, fill=None, frame=False):
     """a title, turn card or big number drawn INTO a plate (PIL ImageDraw on white) in the headline serif, so it is
     printed with the picture (Sam, 7 Dec 2026, recommendation 4). Key ink by default; saffron only for the one number
     that matters. Captions and exhibit labels stay clean text (LinoAct.say / exhibit). Returns the text's bbox."""
@@ -99,7 +112,11 @@ def print_words(d, text, xy, size=96, fill=None):
     f = ImageFont.truetype(FONT_HEADLINE, size)
     fill = fill or tuple(int(INKS["ink"][i:i + 2], 16) for i in (1, 3, 5))
     d.text(xy, text, font=f, fill=fill)
-    return d.textbbox(xy, text, font=f)
+    bb = d.textbbox(xy, text, font=f)
+    if frame:
+        pad = int(size * 0.35)
+        carved_frame(d, (bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad), width=max(10, size // 7), fill=fill)
+    return bb
 
 
 def ink_of(name):

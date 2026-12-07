@@ -80,7 +80,7 @@ for sec, frame, f, sid in idx:
     if spread < 0.45 and not sparse_ok:
         row.append(f"VALUE spread {spread:.2f}")
     solid = (d(INK) < 45).mean()
-    if not evidence and not sparse_ok and not s.get("linoReverse") and s.get("shotType") != "TXT" and s.get("component") != "WhatWeKnow" and solid < 0.10:
+    if not evidence and not sparse_ok and not s.get("linoReverse") and not s.get("join") and s.get("shotType") != "TXT" and s.get("component") != "WhatWeKnow" and solid < 0.10:
         row.append(f"DARK {solid:.1%} solid ink (target 10%+)")
     sf = (d(SAFF) < 45).mean()
     accent_n += int(sf > 0.003 or any(m.mean() > 0.003 for m in near_set.values()))

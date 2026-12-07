@@ -22,6 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 reg = {r[0]: r for r in json.load(open(os.path.join(HERE, "data", "registry_values.json")))["values"][1:] if r}
 STOCK = re.compile(r"pexels|pixabay|unsplash|mixkit|coverr|videvo|videezy", re.I)
 act = json.load(open(act_path))
+MADE = {"SRC-167"}
 total = stock = none = 0.0
 rows = []
 capfails = []
@@ -33,7 +34,9 @@ for b in act["beats"]:
     if not srcs:
         none += dur
         continue
-    is_stock = [bool(STOCK.search(" ".join(str(x) for x in reg.get(s, [])[:5]))) for s in srcs]
+    # SRC-167 is the linocut press's own prints (our drawings and our prints of registered evidence): made, never stock,
+    # though its register row names Pexels for one print's source (7 Dec 2026, act 4 linocut rebuild)
+    is_stock = [s not in MADE and bool(STOCK.search(" ".join(str(x) for x in reg.get(s, [])[:5]))) for s in srcs]
     claim = b.get("specific") or {}
     if all(is_stock) and not (isinstance(claim, dict) and len(claim.get("why", "")) >= 25):
         stock += dur

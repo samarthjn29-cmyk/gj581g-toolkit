@@ -26,3 +26,6 @@ public/assets/sources/lake_district_ullswater_stelogic.jpg
 public/assets/sources/*pexels*
 public/assets/sources/*pixabay*
 public/assets/sources/linocut/press/*.mp4
+
+# lino_motion block cache: regenerable from the generators (7 Dec 2026)
+public/assets/sources/linocut/press/blocks/

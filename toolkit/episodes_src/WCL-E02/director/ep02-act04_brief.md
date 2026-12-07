@@ -86,3 +86,44 @@ Times are act seconds on 04_page.mp3 (NAR-013, 244.98 s). Act-wide: every made g
 - **Entry:** hard cut from the book. **Action:** on "two" the pen rings the second mosaic at [640, 760]; `Green: M cones. Dalton had none.` low centre. Credit in the description.
 - **Exit:** hard cut. **Eye out:** ring -> O's bars. **Sound:** SFX-006 on the cut, SFX-005 on "two".
 
+
+---
+# Linocut rebuild (session B, 7 Dec 2026, Sam: "Do the rebuild here."): these entries supersede the old-look ones above
+Every shot is on the one cream paper (LOK-039), printed by the press; entries name the line, the subject, entry, action,
+exit and eye out. Motion shots move only on narration words (lino_motion). Reverse (white-line) prints: L2 (the turn)
+and W3 (the closing question); O is the peak inside a reverse print.
+
+## B1_places · linocut
+- **Line:** "in London and Cambridge." **Subject:** the UCL | Cambridge diptych printed in ink (evidence). **Action:** city names on their words. **Exit:** hard cut. **Eye out:** lower names -> the citation's title.
+## D_retina · linocut
+- **Line:** "the retina. The back of the eye, where the cones live." **Subject:** the real retina printed in its own red, carved on "back" (the act's one sweep). **Action:** saffron ring on "cones". **Eye out:** ring centre -> E1's strand.
+## E1_tiny · linocut
+- **Line:** "...catch... a tiny amount of DNA." **Subject:** a printed helix rolls in on "catch", lifts; a speck of it lands on "tiny", ringed; the camera leans in 12%. **Eye out:** the speck -> the lab clip's centre.
+## I_absence · linocut
+- **Line:** the sneakier test: what they didn't find. **Subject:** two piles of printed copies land on "sneakier"; a saffron dashed slot carves on "find"; a stray copy lands in it on "show" and lifts on "vanish". **Eye out:** the slot -> J's page.
+## K_three · linocut
+- **Line:** "act 3 showed... three numbers." **Subject:** the three cones (L dark red, M green, S cobalt, lettered) roll in on "showed": the act's first cone colours (colour as an event); "Three numbers" printed. **Eye out:** centre cone -> the gene page.
+## L1_page · linocut
+- **Line:** "Open that very long book at one page ... both rise. L. Then M." **Subject:** a printed page inks in on "open"; the L and M gene strips land and rise on "both" / "M", their letters printed above; a 4% push. **Exit:** hard cut into the reverse print. **Eye out:** M's strip -> the same place on L2.
+## L2_dalton · linocut (reverse, the turn)
+- **Line:** "Dalton's page. L rises. And next to it... nothing." **Subject:** the same page cut as a white-line print: L rises on "rises"; where M stood, a saffron dashed slot carves on "nothing"; Hunt 1995's sentence printed below. **Eye out:** the empty slot -> N's ringed green cones.
+## N_two · linocut
+- **Subject:** Sabesan 2015's real cone map printed in its own colours, the green ringed on "two". **Eye out:** ring -> O's middle cone.
+## O_green · linocut (reverse, the peak)
+- **Line:** "Not red. Green." **Subject:** three cones on solid ink, the middle one empty; "Not red." printed on "not", the middle cone inks in green and "Green." prints on "green" (hit). **Eye out:** green cone -> P's middle cone.
+## P_young · linocut
+- **Subject:** Young's three kinds as three printed cones set down on "last", the verdict labels below. **Eye out:** centre -> Q1's underline.
+## R_next · linocut
+- **Subject:** a closed DNA book set down on "tradition", lifted; a carved brain rolls in on "later" (next episode). **Eye out:** brain -> S's eye.
+## S_you · linocut
+- **Subject:** the viewer's eye lands on "now"; their L, M, S cones land on their letters; C's card returns and "3" prints into its slot on "S" (the task paid). **Eye out:** the 3 -> T1's ring.
+## T1_karyotype · linocut
+- **Subject:** a real karyotype printed in ink, the X ringed; "Men: 1 X", then "Women: 2" in the same place. **Eye out:** the count -> U's crowd.
+## U_numbers · linocut
+- **Subject:** 100 printed men; 8 roll in saffron on "eight"; on "Dalton's" the camera drives into one (2.6x). **Eye out:** that man -> V's lit man.
+## V_dozen · linocut
+- **Subject:** twelve big printed men land on "men"; one rolls in saffron on "differently"; "Pick a dozen" then "Maybe it's you" printed. **Eye out:** the saffron man -> W1's highlight.
+## W2_geranium · linocut
+- **Subject:** the real geranium printed in its own colours; the sky-blue swatch beside it on "sky". No saffron on the pink (colour plan: key-ink marks only). **Eye out:** the swatch -> W3's flower.
+## W3_question · linocut (reverse, the closing question)
+- **Subject:** a geranium cut as a white-line print, "Sky blue, to him" beside it; the question stays in the voice. **Exit:** act end.

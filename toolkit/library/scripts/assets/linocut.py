@@ -326,8 +326,12 @@ elif mode == "reverse":
     colour = sf_m | np.any(list(subj.values()), axis=0)
     ink_m = ~(line_m | colour | ndi.binary_dilation(grey_m, iterations=1))
     # the cleared lines get a firm cut edge; big solid areas keep a few long clearing cuts and chatter, as on a block
-    deep = ndi.distance_transform_edt(ink_m) > 70
-    clear = strokes(deep, flow(ink_m, 40), np.where(deep, 2.0 * cuts, 0), h, w, spacing=30 / cuts ** 0.5, length=(40, 150), keep=0.12 * cuts)
+    # big solid areas get long sweeping cuts that flow in one gentle direction across the block (Pinterest study,
+    # 7 Dec 2026: white-line prints fill their black with directional gouge marks that carry motion)
+    deep = ndi.distance_transform_edt(ink_m) > 40
+    field = ndi.gaussian_filter(rng.normal(0, 1, (h, w)), 160)
+    theta = 0.35 * np.sin(np.linspace(0, 2.2 * np.pi, w))[None, :] + field / (np.abs(field).max() + 1e-6) * 0.6
+    clear = strokes(deep, theta, np.where(deep, 2.6 * cuts, 0), h, w, spacing=30 / cuts ** 0.5, length=(120, 300), keep=0.14 * cuts)
     ink_m &= ~clear
     ink_m = ink_texture(ink_m, h, w)
     out[sf_m] = out[sf_m] * 0.15 + SAFF * 0.85

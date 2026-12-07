@@ -101,25 +101,35 @@ class Scene:
             out.append(np.asarray(Image.open(p).convert("RGBA")))
         return out
 
-    def piece(self, name, draw, size, variants=3, boil=8, cuts=1.0, calm=False):
+    def piece(self, name, draw, size, variants=3, boil=8, cuts=1.0, calm=False, blend="normal"):
+        """blend="multiply": an overprint (Pinterest study, 7 Dec 2026): a see-through ink laid over another makes a third
+        colour where they cross, as two printing inks do (for colour-mixing explanations)"""
         """draw(d, w, h) draws ink / saffron / white shapes on a white canvas of `size`"""
         w, h = size
         def make():
             c = Image.new("RGB", (w, h), WHITE); draw(ImageDraw.Draw(c), w, h); return c
         src_key = hashlib.sha1(make().tobytes()).hexdigest()
         flags = (("--cuts", str(cuts)) if cuts != 1 else ()) + (("--calm",) if calm else ())
-        p = Piece(name, self._printed(src_key, make, "flat", flags, variants), boil=boil)
+        p = Piece(name, self._printed(src_key, make, "flat", flags, variants), blend=blend, boil=boil)
         a = np.asarray(make(), float)
         p.subject = {k for k, c in zip(SUBJECT_N, SUBJECT_C) if (np.sqrt(((a - np.array(c, float)) ** 2).sum(-1)) < 40).mean() > 0.002}
-        self.pieces.append(p); self.spec.append(["piece", name, src_key, variants, boil, self.reverse]); return p
+        self.pieces.append(p); self.spec.append(["piece", name, src_key, variants, boil, self.reverse, blend]); return p
 
-    def words(self, name, text, size=96, font="headline", variants=2, boil=6):
+    def words(self, name, text, size=96, font="headline", variants=2, boil=6, frame=False):
         """printed words (Sam, 7 Dec 2026, recommendation 4): a title, turn card or big number set in the channel's
         headline serif (Fraunces 600) and pulled through the press, so the type has the ink's edge and grain.
         Captions and exhibit labels stay clean Remotion text."""
         f = ImageFont.truetype(FONTS[font], size)
         x0, y0, x1, y1 = ImageDraw.Draw(Image.new("RGB", (8, 8))).textbbox((0, 0), text, font=f)
         pad = int(size * 0.35); w, h = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad
+        if frame:
+            pad2 = int(size * 0.75); w, h = x1 - x0 + 2 * pad2, y1 - y0 + 2 * pad2
+            def draw(d, w_, h_):
+                d.text((pad2 - x0, pad2 - y0), text, font=f, fill=INK_C)
+                bw = max(10, size // 7); m = int(size * 0.2)
+                for box in ((m, m, w_ - m, m + bw), (m, h_ - m - bw, w_ - m, h_ - m), (m, m, m + bw, h_ - m), (w_ - m - bw, m, w_ - m, h_ - m)):
+                    d.rectangle(box, fill=INK_C)
+            return self.piece(name, draw, (w, h), variants=variants, boil=boil, calm=True)
         return self.piece(name, lambda d, w_, h_: d.text((pad - x0, pad - y0), text, font=f, fill=INK_C), (w, h), variants=variants, boil=boil, calm=True)
 
     def colour_in(self, p, t, sec, x=960, y=540, s=1.0):

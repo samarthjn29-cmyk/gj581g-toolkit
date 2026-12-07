@@ -41,6 +41,7 @@ for r in csv.DictReader(open(csvf)):
 if not lib: sys.exit(f"no reference frames in {REF_DIR}: run scripts/ref-library-build.py first")
 
 idx = json.load(open(os.path.join(qa, "look_sheet_frames", "index.json")))
+LINO = act.get("themeId") == "LOK-039"
 first = {}
 for t, fr, path, sid in idx: first.setdefault(sid, path)
 font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
@@ -52,7 +53,10 @@ for sid, comp, st, gr, dur in grammar.shots(act):
     our = Image.open(first[sid]).convert("RGB") if sid in first else Image.new("RGB", (W, H), "black")
     ls, acc = metrics(our)
     why = []
-    if not sg:
+    if not sg and LINO and gr in ("PAPER", "FLAT"):
+        # a linocut act's one ground is its paper by Sam's style decision (LINOCUT_STYLE.md 1, 7 Dec 2026): reported, not failed
+        verdict = "WARN"; why.append(f"linocut paper ground (LINOCUT_STYLE 1): no channel {grammar.SHOT_NAMES.get(st, st)} frame sits on {grammar.GROUND_NAMES.get(gr, gr)}")
+    elif not sg:
         verdict = "FAIL"; why.append(f"no channel {grammar.SHOT_NAMES.get(st, st)} frame sits on {grammar.GROUND_NAMES.get(gr, gr)}")
     else:
         verdict = "PASS"
