@@ -41,7 +41,8 @@ INK = np.array([30, 23, 18], float)
 SAFF = np.array([232, 169, 42], float)
 # locked subject inks (Sam, 7 Dec 2026, colour study palette B; linocut_kit.INKS): painted straight into a drawn plate,
 # flat prints each as its own second block (rough edge, 3 px misregistration, under the key block)
-SUBJECT = {"cone_L": (157, 36, 11), "cone_M": (83, 145, 100), "cone_S": (21, 77, 174), "geranium": (235, 127, 172)}
+SUBJECT = {"cone_L": (157, 36, 11), "cone_M": (83, 145, 100), "cone_S": (21, 77, 174), "geranium": (235, 127, 172),
+           "dalton_sky": (142, 197, 234)}
 args = sys.argv[1:]
 mode = args[0]
 opt = lambda k, d: type(d)(args[args.index(k) + 1]) if k in args else d
@@ -331,7 +332,13 @@ elif mode == "reverse":
     deep = ndi.distance_transform_edt(ink_m) > 40
     field = ndi.gaussian_filter(rng.normal(0, 1, (h, w)), 160)
     theta = 0.35 * np.sin(np.linspace(0, 2.2 * np.pi, w))[None, :] + field / (np.abs(field).max() + 1e-6) * 0.6
+    quiet = np.zeros((h, w), bool)                       # --quiet x0:y0:x1:y1,...  clean black where words will sit (Designer, act 4)
+    for r_ in (opt("--quiet", "") or "").split(","):
+        if r_:
+            x0q, y0q, x1q, y1q = (int(float(v) * w / 1920) for v in r_.split(":")); quiet[y0q:y1q, x0q:x1q] = True
+    deep &= ~ndi.binary_dilation(quiet, iterations=60)   # strokes start well outside, so none reach in
     clear = strokes(deep, theta, np.where(deep, 2.6 * cuts, 0), h, w, spacing=30 / cuts ** 0.5, length=(120, 300), keep=0.14 * cuts)
+    clear &= ~quiet
     ink_m &= ~clear
     ink_m = ink_texture(ink_m, h, w)
     out[sf_m] = out[sf_m] * 0.15 + SAFF * 0.85

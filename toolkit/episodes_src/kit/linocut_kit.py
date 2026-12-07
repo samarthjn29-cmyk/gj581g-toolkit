@@ -53,6 +53,8 @@ INKS = {
     # (L dark, M mid) so they stay apart for colour-blind viewers (deutan/protan/tritan, ΔE 19+); every cone also
     # carries its letter L / M / S, so colour is never the only cue. Theme LOK-039 cones match.
     "cone_L": "#9D240B", "cone_M": "#539164", "cone_S": "#154DAE",
+    "dalton_sky": "#8EC5EA",    # the sky-blue Dalton saw the geranium as (act 4 W2): always labelled; beside the geranium it
+                                # nears it for deutan/protan viewers (ΔE 14-17), which is Dalton's own confusion
     "geranium": "#EB7FAC",      # sampled from geranium_stang (median, 102k px); marks on it in KEY ink, not saffron
     "retina": "from the photo",                                             # photo_blocks / ink --colour: its own block
 }
@@ -250,21 +252,21 @@ class LinoAct(Act):
         n = sum(1 for x in self.shots if x.get("linoReverse"))
         assert n < self.REVERSE_MAX, f"{sid}: at most {self.REVERSE_MAX} reverse (white-line) shots an act; keep them for turns and big moments"
 
-    def _reverse_ground(self):
+    def _reverse_ground(self, quiet="0:0:1920:200,0:840:1920:1080"):
         """the solid-ink ground of a white-line motion shot: a blank block through the press (long clearing cuts only)"""
         from PIL import Image
         src = os.path.join(LIB, OUT, "reverse_blank_src.png")
         if not os.path.exists(src):
             os.makedirs(os.path.dirname(src), exist_ok=True)
             Image.new("RGB", (1920, 1080), (255, 255, 255)).save(src)
-        return press("reverse", os.path.relpath(src, LIB))
+        return press("reverse", os.path.relpath(src, LIB), *(["--quiet", quiet] if quiet else []))
 
-    def plate(self, beats, sid, drawn, why, shotType="MEC", mode="flat", colour=False, cuts=1.0, src=PRINTS, push=0.02, sound="set", **kw):
+    def plate(self, beats, sid, drawn, why, shotType="MEC", mode="flat", colour=False, cuts=1.0, src=PRINTS, push=0.02, sound="set", flags=(), **kw):
         """our own drawing (ink / saffron / white shapes, 1920x1080 png) printed as a linocut plate; or mode='carve' on a
         public-domain engraving / Firefly still (src = its own ID). Never presented as evidence."""
         if mode == "reverse":
             self._reverse_ok(sid)
-        out = press(mode, drawn, *(["--colour"] if colour else []), *(["--cuts", str(cuts)] if cuts != 1.0 else []))
+        out = press(mode, drawn, *(["--colour"] if colour else []), *(["--cuts", str(cuts)] if cuts != 1.0 else []), *flags)
         # a plate is a full-frame picture with words over it: one of the kit's empty carriers (rotated, never twice in a
         # row, max 3 an act: repeat-check) over the plate as the ground, as photo_full does
         comp, props, ids = self._carrier()

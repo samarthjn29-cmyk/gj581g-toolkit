@@ -769,7 +769,7 @@
       "y": 990,
       "size": 24,
       "plain": true,
-      "ink": "#1E1712",
+      "ink": "#EFE6D2",
       "align": "left",
       "untilSec": 5.14
      }
@@ -1191,7 +1191,7 @@
    "props": {
     "title": "WHOSE DNA",
     "style": "board",
-    "field": "#E8A92A",
+    "field": "paper",
     "newPerReturn": 3,
     "numSize": 32,
     "startSec": -0.6,
@@ -1276,7 +1276,7 @@
    "ground": {
     "kind": "photo",
     "srcId": "SRC-167",
-    "file": "public/assets/sources/linocut/paper.jpg",
+    "file": "public/assets/sources/linocut/press/know_stage_flat_29a78ff641.jpg",
     "size": [
      1920,
      1080
@@ -1574,11 +1574,11 @@
      {
       "text": "Thomas Young",
       "atSec": 0.78,
-      "x": 120,
-      "y": 880,
+      "x": 1400,
+      "y": 60,
       "size": 56,
       "plain": false,
-      "look": "period",
+      "look": "modern",
       "device": "name",
       "untilSec": 6.96,
       "deviceStyle": "slash"
@@ -1711,7 +1711,7 @@
      {
       "atSec": -1,
       "srcId": "SRC-167",
-      "file": "public/assets/sources/linocut/press/L1_page_motion_44ec903b0e.mp4",
+      "file": "public/assets/sources/linocut/press/L1_page_motion_4892b5079b.mp4",
       "size": [
        1920,
        1080
@@ -1771,7 +1771,7 @@
    "ground": {
     "kind": "footage",
     "srcId": "SRC-167",
-    "file": "public/assets/sources/linocut/press/L1_page_motion_44ec903b0e.mp4",
+    "file": "public/assets/sources/linocut/press/L1_page_motion_4892b5079b.mp4",
     "size": [
      1920,
      1080
@@ -1803,6 +1803,29 @@
       "plain": true,
       "face": "headline",
       "ink": "#1E1712",
+      "align": "center",
+      "untilSec": 13.28
+     },
+     {
+      "text": "L",
+      "atSec": 13.38,
+      "x": 742,
+      "y": 358,
+      "size": 56,
+      "plain": true,
+      "face": "headline",
+      "ink": "#EFE6D2",
+      "align": "center"
+     },
+     {
+      "text": "M",
+      "atSec": 15.12,
+      "x": 1187,
+      "y": 362,
+      "size": 56,
+      "plain": true,
+      "face": "headline",
+      "ink": "#EFE6D2",
       "align": "center"
      }
     ]
@@ -1849,7 +1872,7 @@
      {
       "atSec": -1,
       "srcId": "SRC-167",
-      "file": "public/assets/sources/linocut/press/L2_dalton_motion_a0c7f011d1.mp4",
+      "file": "public/assets/sources/linocut/press/L2_dalton_motion_6aff5105a0.mp4",
       "size": [
        1920,
        1080
@@ -1909,7 +1932,7 @@
    "ground": {
     "kind": "footage",
     "srcId": "SRC-167",
-    "file": "public/assets/sources/linocut/press/L2_dalton_motion_a0c7f011d1.mp4",
+    "file": "public/assets/sources/linocut/press/L2_dalton_motion_6aff5105a0.mp4",
     "size": [
      1920,
      1080
@@ -1931,7 +1954,19 @@
       "face": "headline",
       "ink": "#EFE6D2",
       "align": "center",
-      "untilSec": 3.8
+      "untilSec": 1.16
+     },
+     {
+      "text": "L",
+      "atSec": 1.26,
+      "x": 760,
+      "y": 396,
+      "size": 56,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "center",
+      "untilSec": 4.3
      },
      {
       "text": "L: copied",
@@ -2057,7 +2092,7 @@
      {
       "atSec": -1,
       "srcId": "SRC-167",
-      "file": "public/assets/sources/linocut/press/sabesan_ink_5885023421.jpg",
+      "file": "public/assets/sources/linocut/press/sabesan_ink_6f05797334.jpg",
       "size": [
        1920,
        1080
@@ -2107,7 +2142,7 @@
      1080
     ],
     "push": 0.03,
-    "printed": "public/assets/sources/linocut/press/sabesan_ink_5885023421.jpg"
+    "printed": "public/assets/sources/linocut/press/sabesan_ink_6f05797334.jpg"
    },
    "callback": {
     "of": "act 3 P_cones",
@@ -2143,14 +2178,14 @@
      {
       "kind": "ring",
       "at": [
-       960,
-       470
+       399.0,
+       455.6
       ],
       "atSec": 6.05,
       "pen": true,
       "carved": true,
-      "r": 230,
-      "ry": 200,
+      "r": 150,
+      "ry": 140,
       "pop": 4,
       "offSec": 7.19
      }
@@ -2840,7 +2875,7 @@
      {
       "atSec": -1,
       "srcId": "SRC-167",
-      "file": "public/assets/sources/linocut/press/karyotype_ink_3488ce8e6f.jpg",
+      "file": "public/assets/sources/linocut/press/karyotype_ink_e391184544.jpg",
       "size": [
        1920,
        1080
@@ -2900,13 +2935,13 @@
      1080
     ],
     "push": 0.03,
-    "printed": "public/assets/sources/linocut/press/karyotype_ink_3488ce8e6f.jpg"
+    "printed": "public/assets/sources/linocut/press/karyotype_ink_e391184544.jpg"
    },
    "linoColour": false,
    "overlay": {
     "labels": [
      {
-      "text": "A MAN'S CHROMOSOMES · NHGRI",
+      "text": "A MAN'S CHROMOSOMES",
       "atSec": 0.3,
       "x": 120,
       "y": 990,
@@ -2919,9 +2954,9 @@
      {
       "text": "Men: 1 X",
       "atSec": 6.01,
-      "x": 120,
-      "y": 300,
-      "size": 120,
+      "x": 90,
+      "y": 470,
+      "size": 96,
       "plain": true,
       "face": "headline",
       "ink": "#1E1712",
@@ -2931,12 +2966,12 @@
      {
       "text": "Women: 2",
       "atSec": 7.63,
-      "x": 120,
-      "y": 300,
-      "size": 120,
+      "x": 90,
+      "y": 470,
+      "size": 96,
       "plain": true,
       "face": "headline",
-      "ink": "#E8A92A",
+      "ink": "#1E1712",
       "align": "left"
      }
     ],
@@ -2944,20 +2979,21 @@
      {
       "kind": "ring",
       "at": [
-       1620,
-       660
+       1734.0,
+       911.9
       ],
       "atSec": 2.57,
       "pen": true,
       "carved": true,
-      "r": 95,
-      "ry": 150,
+      "r": 150,
+      "ry": 100,
+      "until": 203.44,
       "pop": 4,
       "offSec": 13.14
      }
     ]
    },
-   "linoSparse": "a karyotype is small chromosomes on a white field: the real photo is printed as it is"
+   "linoSparse": "a karyotype is 46 small chromosomes on a white field: the real picture is shown whole, as it is"
   },
   {
    "id": "U_numbers",
@@ -3131,7 +3167,7 @@
      {
       "atSec": -1,
       "srcId": "SRC-167",
-      "file": "public/assets/sources/linocut/press/V_dozen_motion_922a247a00.mp4",
+      "file": "public/assets/sources/linocut/press/V_dozen_motion_0c81cd27e0.mp4",
       "size": [
        1920,
        1080
@@ -3186,7 +3222,7 @@
    "ground": {
     "kind": "footage",
     "srcId": "SRC-167",
-    "file": "public/assets/sources/linocut/press/V_dozen_motion_922a247a00.mp4",
+    "file": "public/assets/sources/linocut/press/V_dozen_motion_0c81cd27e0.mp4",
     "size": [
      1920,
      1080
@@ -3198,15 +3234,29 @@
    "overlay": {
     "labels": [
      {
-      "text": "8% · 1-0.92^12 ≈ 63%",
+      "text": "63%",
       "atSec": 7.44,
-      "x": 1800,
-      "y": 980,
-      "size": 44,
+      "x": 1640,
+      "y": 420,
+      "size": 120,
       "plain": true,
       "face": "headline",
       "ink": "#1E1712",
-      "align": "right"
+      "align": "center"
+     },
+     {
+      "text": "odds one is",
+      "atSec": 7.64,
+      "x": 1640,
+      "y": 640,
+      "size": 52,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "center",
+      "lines": [
+       "colour-blind"
+      ]
      }
     ]
    }
@@ -3317,6 +3367,7 @@
     "SRC-013",
     "LOK-039",
     "VIS-016",
+    "VIS-060",
     "SFX-030"
    ],
    "props": {
@@ -3383,12 +3434,23 @@
    },
    "linoColour": true,
    "overlay": {
-    "shapes": [
+    "stickers": [
      {
-      "d": "M 1578 380 H 1802 Q 1820 380 1820 398 V 622 Q 1820 640 1802 640 H 1578 Q 1560 640 1560 622 V 398 Q 1560 380 1578 380 Z",
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/press/sky_card_print.png",
+      "size": [
+       500,
+       600
+      ],
+      "at": [
+       1600,
+       470
+      ],
+      "w": 380,
       "atSec": 2.84,
-      "sec": 0.5,
-      "fill": "#8EC5EA"
+      "shape": "solid",
+      "edge": 0,
+      "object": true
      }
     ]
    }
@@ -3436,7 +3498,7 @@
    "ground": {
     "kind": "photo",
     "srcId": "SRC-167",
-    "file": "public/assets/sources/linocut/press/geranium_plate_reverse_35a6e1d6b3.jpg",
+    "file": "public/assets/sources/linocut/press/geranium_plate_reverse_189b21cccc.jpg",
     "size": [
      1920,
      1080

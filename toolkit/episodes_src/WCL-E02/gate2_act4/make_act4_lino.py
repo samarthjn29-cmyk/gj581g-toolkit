@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "kit"))
-from linocut_kit import LinoAct, ACT_HEADER, SAFF, THEME, draw_cone, print_words, INKS
+from linocut_kit import LinoAct, ACT_HEADER, SAFF, THEME, draw_cone, print_words, INKS, press
 from six_channel_kit import SRC
 
 G1 = os.path.join(HERE, "..", "gate1_act4")
@@ -49,6 +49,21 @@ def crop16(src_rel, zoom, focus, name):
     x0 = min(max(cx - cw / 2, 0), W_ - cw); y0 = min(max(cy - ch / 2, 0), H_ - ch)
     p = DR + name + ".png"; im.crop((round(x0), round(y0), round(x0 + cw), round(y0 + ch))).resize((1920, 1080), Image.LANCZOS).save(p)
     return p
+
+
+def figure_on_paper(src_rel, box, name, max_scale=1.0, target=(1500, 820), y_off=0, x_off=0):
+    """a real figure shown whole at its own shape on the paper (never past native resolution): the Designer's rule
+    'evidence zoom never goes past the source's native resolution; a scientific figure is shown whole'.
+    box = (x0, y0, x1, y1) as fractions of the source. Returns (png path, placement (x0, y0, scale))."""
+    im = Image.open(os.path.join(LIB, src_rel)).convert("RGB")
+    W_, H_ = im.size
+    c = im.crop((round(box[0] * W_), round(box[1] * H_), round(box[2] * W_), round(box[3] * H_)))
+    sc = min(max_scale, target[0] / c.width, target[1] / c.height)
+    c = c.resize((round(c.width * sc), round(c.height * sc)), Image.LANCZOS)
+    bg = Image.new("RGB", (1920, 1080), (255, 255, 255))   # white like the figure's own page: the press prints both as the one paper
+    x0, y0 = (1920 - c.width) // 2 + x_off, (1080 - c.height) // 2 + y_off
+    bg.paste(c, (x0, y0)); p = DR + name + ".png"; bg.save(p)
+    return p, (x0, y0, sc, c.width, c.height)
 
 
 say = lambda d, text, at, x, y, size=60, **o: A.say(d, text, at, x, y, size=size, **{"face": "headline", **o})
@@ -174,8 +189,12 @@ def page_lines(d, w, h, slots=True):
         d.rectangle((110, y, w - 60, y + 26), fill=INK)
 
 
-def gene_strip(fill):
-    return lambda d, w, h: (d.rounded_rectangle((6, 6, w - 6, h - 6), 14, fill=fill), d.rounded_rectangle((6, 6, w - 6, h - 6), 14, outline=INK, width=8))
+def gene_strip(fill, letter):
+    def fn(d, w, h):
+        d.rounded_rectangle((6, 6, w - 6, h - 6), 14, fill=fill); d.rounded_rectangle((6, 6, w - 6, h - 6), 14, outline=INK, width=8)
+        d.ellipse((w / 2 - 40, h / 2 - 40, w / 2 + 40, h / 2 + 40), fill=INK)         # a solid disc; its letter is clean type laid on top
+                                                                                       # (a cut letter showed the page through it: Designer, rev 3)
+    return fn
 
 
 def slot(d, w, h):
@@ -233,6 +252,9 @@ ret = crop16(SRC + "retina_fundus_cdc_phil20465.jpg", 1.0, (0.5, 0.48), "ret169"
 d = A.sweep(B(7, 8, 9), "D_retina", "SRC-162", ret, at=word("back"), colour=True, why="the real retina printed in its own colours, then carved: proof, then explanation",
             exhibit="THE RETINA · PHOTOGRAPH", registered=SRC + "retina_fundus_cdc_phil20465.jpg")
 A.mark(d, "ring", [1000, 500], word("cones"), r=220, ry=200)
+for lb in A.ov(d).get("labels", []):
+    if "RETINA" in str(lb.get("text", "")):
+        lb["ink"] = PAPER_TXT                      # Designer: key ink on the dark photo was unreadable
 
 
 # ================================================================ E1 · A TINY AMOUNT: the DNA big, then a speck of it, ringed (motion on the words)
@@ -273,7 +295,25 @@ g = A.know(B(*range(17, 27)), "G_know", "WHOSE DNA", [
     {"text": "Sterile gloves, a fresh room", "atSec": r_(word("sterile")), "tickAtSec": r_(word("one", 57.0))},
     {"text": "A different piece each run", "atSec": r_(word("each", 59.0))},
     {"text": "Same result, every time", "atSec": r_(word("same", 62.0)), "tickAtSec": r_(word("two", 64.0))}], newPerReturn=3)
-g["props"]["field"] = "#E8A92A"   # the saffron board (Sam approved G on saffron at the old act 4 Gate 2); lino-check exempts a saffron field
+g["props"]["field"] = "paper"     # Designer: the saffron field broke saffron-for-marks; the case list sits on the paper
+
+
+def know_stage(d):
+    """the case list's own stage on the paper (Designer's taste question 1, preflight look-alike): a cut border and a
+    solid panel with a sample tube cut into it in white line, the list on the clear paper at the left"""
+    from linocut_kit import carved_frame
+    carved_frame(d, (50, 50, 1870, 1030), width=26)
+    d.rectangle((1450, 110, 1810, 970), fill=INK)
+    d.rounded_rectangle((1570, 210, 1690, 760), 50, fill=WH); d.rounded_rectangle((1592, 232, 1668, 740), 38, fill=INK)
+    d.rectangle((1550, 190, 1710, 236), fill=WH)
+    for k, (x, y) in enumerate(((1630, 690), (1614, 640), (1646, 610))):
+        d.ellipse((x - 9 + 2 * k, y - 9, x + 9 + 2 * k, y + 9), fill=WH)
+    d.ellipse((1595, 800, 1665, 870), fill=SF)                                  # the speck, ringed in the act's saffron
+    d.ellipse((1610, 815, 1650, 855), fill=INK)
+
+
+g_print = press("flat", drawn("know_stage", know_stage))
+g["ground"] = {"kind": "photo", "srcId": "SRC-167", "file": g_print, "size": [1920, 1080], "zoom": 1.0, "focus": [0.5, 0.5], "push": 0.0}
 for t_ in (word("sterile"), word("each", 59.0), word("same", 62.0)):
     A.sound("set", t_)
 
@@ -304,7 +344,7 @@ j = A.page_full(B(33, 34, 35, 36, 37, 38), "J_young", "SRC-068", SRC + "young180
                 shotTypeWhy="Young's own page on the paper, each phrase lit as it is read (Howtown lit phrase; Vox highlighter)",
                 callback={"of": "act 1 H_young / act 2 X_note", "why": "the guess the viewer has heard about twice is now read whole, in his own words, on the very page"})
 j["props"]["markColor"] = HL
-A.name_chip(j, "Thomas Young", None, word("thomas") + 0.1, until=word("much") - 0.2, look="period")
+A.name_chip(j, "Thomas Young", None, word("thomas") + 0.1, until=word("much") - 0.2, look="modern", x=1400, y=60)
 A.ov(j)["labels"][-1]["deviceStyle"] = "slash"; A.ov(j)["labels"][-1]["size"] = 56
 A.sound("set", j["start"] + 0.05)
 
@@ -327,17 +367,17 @@ k = A.motion(B(39, 40), "K_three", k_build, "three cones roll in, one per kind, 
 def l1_build(S, w):
     pg = S.piece("page", lambda d_, W_, H_: page_lines(d_, W_, H_), (1300, 620))
     S.ink_in(pg, w("open", 0) - 0.1, 0.8, 960, 560)
-    lg = S.piece("geneL", gene_strip(L_C), (300, 120)); mg = S.piece("geneM", gene_strip(M_C), (300, 120))
+    lg = S.piece("geneL", gene_strip(L_C, "L"), (300, 120), calm=True); mg = S.piece("geneM", gene_strip(M_C, "M"), (300, 120), calm=True)
     S.land(lg, w("both") - 0.2, 760, 600); S.land(mg, w("both"), 1160, 600)
     S.move(lg, w("both") + 0.3, 0.6, y=440); S.move(mg, w("m", 116.0 - T0("E02-A4-41")), 0.6, y=440)
-    for nm, x, at in (("L", 760, w("both") + 0.5), ("M", 1160, w("m", 116.0 - T0("E02-A4-41")) + 0.2)):
-        lab = S.words("lab" + nm, nm, size=90); S.land(lab, at, x, 320, sound=None)
     S.camera(w("open", 0), 6.0, 1.04, 960, 560)
 
 
 l1 = A.motion(B(*range(41, 47)), "L1_page", l1_build, "the genome as a very long book: one page opens and its L and M genes rise (mechanism in its world)")
 say(l1, "On the X chromosome", word("x", 108.0), 960, 110, size=60, align="center", until=word("typical") - 0.2)
-say(l1, "A typical page", word("typical"), 960, 110, size=60, align="center")
+say(l1, "A typical page", word("typical"), 960, 110, size=60, align="center", until=word("both") + 0.85)
+say(l1, "L", word("both") + 0.95, 742, 358, size=56, align="center", ink=PAPER_TXT, calm=True)
+say(l1, "M", word("m", 116.0) + 0.65, 1187, 362, size=56, align="center", ink=PAPER_TXT, calm=True)
 
 
 # ================================================================ L2 · DALTON'S PAGE (the turn, reverse print): L rises; M's place stays empty
@@ -345,14 +385,14 @@ def l2_build(S, w):
     pg = S.piece("page", lambda d_, W_, H_: (d_.rectangle((0, 0, W_, H_), fill=WH), d_.rectangle((0, 0, W_ - 1, H_ - 1), outline=INK, width=12),
                                              [d_.rectangle((60, 60 + k * 62, W_ - 60, 82 + k * 62), fill=INK) for k in range(9) if not 4 <= k <= 6]), (1300, 620))
     S.land(pg, 0.0, 960, 560, sound=None)
-    lg = S.piece("geneL", gene_strip(L_C), (300, 120)); S.land(lg, 0.1, 760, 600, sound=None)
+    lg = S.piece("geneL", gene_strip(L_C, "L"), (300, 120), calm=True); S.land(lg, 0.1, 760, 600, sound=None)
     S.move(lg, w("rises", 0), 0.6, y=440)
     sl = S.piece("slotM", slot, (320, 140)); S.carve_on(sl, w("nothing") - 0.2, 0.6, 1160, 440)
-    lab = S.words("labL", "L", size=90); S.land(lab, w("rises", 0) + 0.3, 760, 320, sound=None)
 
 
 l2 = A.motion(B(*range(47, 53)), "L2_dalton", l2_build, "Dalton's page as a white-line print: the same page, L rises, M's place stays empty (the act's turn)", reverse=True)
-rsay(l2, "Dalton's page", l2["start"] + 0.1, 960, 110, size=64, align="center", until=word("nothing") + 0.6)
+rsay(l2, "Dalton's page", l2["start"] + 0.1, 960, 110, size=64, align="center", until=word("rises", 119.0) + 0.6)
+say(l2, "L", word("rises", 119.0) + 0.7, 760, 440 - 44, size=56, align="center", ink="#1E1712", calm=True, until=word("nothing") + 1.1)   # key ink on the disc the white-line print turns to paper
 A.pquote(l2, [(160, 885, [("“a", word("nothing") + 1.2), ("LW", word("nothing") + 1.2), ("but", word("nothing") + 1.2), ("no", word("nothing") + 1.2, True), ("MW", word("nothing") + 1.2, True),
                            ("opsin", word("nothing") + 1.2), ("gene", word("nothing") + 1.2), ("is", word("nothing") + 1.2), ("present”", word("nothing") + 1.2)])],
          "HUNT ET AL. · SCIENCE · 1995 · P. 985", (160, 968), size=50, ink=PAPER_TXT, mark=SAFF, until=word("photocopier", 124.0) - 0.2)
@@ -363,11 +403,11 @@ rsay(l2, "M: empty", word("trade"), 960, 110, size=64, align="center")
 l2["turn"] = True
 
 # ================================================================ N · TWO NUMBERS: a real map of one living eye's cones, the green ringed
-nf = crop16(SRC + "sabesan2015_plosone_fig2_conemosaics.jpg", 2.6, (0.16, 1.0), "sabesan")
+nf, NPL = figure_on_paper(SRC + "sabesan2015_plosone_fig2_conemosaics.jpg", (0.04, 0.69, 0.765, 0.995), "sabesan", max_scale=1.15, target=(1700, 700), y_off=-60)
 n = A.evidence(B(53, 54, 55), "N_two", "SRC-139", nf, "a real map of one living eye's cones (Sabesan et al. 2015, CC BY) printed in its own colours; the green ones ringed: Dalton had none",
                colour=True, registered=SRC + "sabesan2015_plosone_fig2_conemosaics.jpg", exhibit="A LIVING EYE'S CONES · 2015",
                callback={"of": "act 3 P_cones", "why": "the one real picture of a living eye's L, M and S cones: here it shows which kind Dalton had none of"})
-A.mark(n, "ring", [960, 470], word("two", 138.5), r=230, ry=200)
+A.mark(n, "ring", [NPL[0] + NPL[3] * 0.17, NPL[1] + NPL[4] * 0.45], word("two", 138.5), r=150, ry=140)
 say(n, "Green: M cones. Dalton had none.", word("two", 138.5) + 0.3, 960, 930, size=64, align="center")
 
 
@@ -441,14 +481,14 @@ s_ = A.motion(B(76, 77, 78), "S_you", s_build, "the viewer's own eye, their thre
 s_["callbackTask"] = {"of": "C_task", "why": "the empty slot the viewer was asked to keep is filled: the task planted at the start is paid"}
 
 # ================================================================ T1 · YOUR X: a real karyotype printed in ink, the X ringed, the count over it
-kf = crop16(SRC + "karyotype_male_nhgri_pd.jpg", 2.0, (0.9, 0.86), "karyotype")
+kf, KPL = figure_on_paper(SRC + "karyotype_male_nhgri_pd.jpg", (0.0, 0.0, 1.0, 1.0), "karyotype", max_scale=1.0, target=(1200, 960), y_off=10, x_off=300)
 t1 = A.evidence(B(79, 80, 81, 82, 83), "T1_karyotype", "SRC-163", kf, "a real karyotype photograph printed in ink, the X ringed, the count set over it (numbers over real pictures)",
                 registered=SRC + "karyotype_male_nhgri_pd.jpg")
-A.exhibit(t1, "A MAN'S CHROMOSOMES · NHGRI", until=word("x", 198.0) - 0.1)
-t1["linoSparse"] = "a karyotype is small chromosomes on a white field: the real photo is printed as it is"
-A.mark(t1, "ring", [1620, 660], word("x", 198.0), r=95, ry=150)
-say(t1, "Men: 1 X", word("men", 201.5), 120, 300, size=120, until=word("women", 203.0) - 0.1)
-say(t1, "Women: 2", word("women", 203.0), 120, 300, size=120, ink=SAFF)
+A.exhibit(t1, "A MAN'S CHROMOSOMES", until=word("x", 198.0) - 0.1)
+t1["linoSparse"] = "a karyotype is 46 small chromosomes on a white field: the real picture is shown whole, as it is"
+A.mark(t1, "ring", [KPL[0] + KPL[3] * 0.895, KPL[1] + KPL[4] * 0.885], word("x", 198.0), r=150, ry=100, until=word("women", 203.0) - 0.2)
+say(t1, "Men: 1 X", word("men", 201.5), 90, 470, size=96, until=word("women", 203.0) - 0.1)
+say(t1, "Women: 2", word("women", 203.0), 90, 470, size=96)
 
 
 # ================================================================ U · THE NUMBERS: 100 men printed, 8 roll in saffron, then the camera finds Dalton's kind
@@ -469,17 +509,18 @@ say(u, "About 1 in 100: Dalton's kind", word("dalton's", 215.0), 960, 925, size=
 
 # ================================================================ V · A DOZEN: twelve men, one lit; maybe it's you
 def v_build(S, w):
-    grid = S.piece("dozen", lambda d_, W_, H_: crowd(12, 4, 250, 1.3, dy=90)(d_), (1920, 1080), variants=2, calm=True)
+    grid = S.piece("dozen", lambda d_, W_, H_: crowd(12, 4, 205, 1.05, dy=75)(d_), (1920, 1080), variants=2, calm=True)
     S.land(grid, w("men", 0), 960, 560)
-    one = S.piece("one", lambda d_, W_, H_: man(d_, W_ / 2, 40, 1.35, SF), (140, 210), variants=2, calm=True)
-    x0 = 960 - 1.5 * 250; y0 = 540 + 90 + 60 - 250 * 1.3 - 55 * 1.35
-    S.ink_in(one, w("differently"), 0.6, x0 + 2 * 250, y0 + 250 * 1.3 + 40 - 40 + 70 + 15)
-    t = S.words("pick", "Pick a dozen", size=80, frame=True); S.land(t, w("dozen"), 960, 110)
-    y = S.words("you", "Maybe it's you", size=80, frame=True); S.lift(t, w("you", 232.5 - T0("E02-A4-88")) - 0.4, 0.3); S.land(y, w("you", 232.5 - T0("E02-A4-88")), 960, 110)
+    one = S.piece("one", lambda d_, W_, H_: man(d_, W_ / 2, 40, 1.05, SF), (120, 180), variants=2, calm=True)
+    x0 = 960 - 1.5 * 205; y0 = 540 + 75 - 205 * 1.3 - 55 * 1.05                         # crowd()'s own row origin
+    S.ink_in(one, w("differently"), 0.6, x0 + 2 * 205, y0 + 205 * 1.3 + 90 - 40 + 1.05 * 40 + 4)
+    t = S.words("pick", "Pick a dozen", size=64, frame=True); S.land(t, w("dozen"), 960, 150)
+    y = S.words("you", "Maybe it's you", size=64, frame=True); S.lift(t, w("you", 232.5 - T0("E02-A4-88")) - 0.4, 0.3); S.land(y, w("you", 232.5 - T0("E02-A4-88")), 960, 150)
 
 
 v = A.motion(B(88, 89, 90, 91, 92), "V_dozen", v_build, "twelve men printed, one rolls in saffron: the odds made personal (Anton unit grid)", shotType="DAT")
-say(v, "8% · 1-0.92^12 ≈ 63%", word("differently") + 0.5, 1800, 980, size=44, align="right")
+say(v, "63%", word("differently") + 0.5, 1640, 420, size=120, align="center")
+say(v, "odds one is", word("differently") + 0.7, 1640, 640, size=52, align="center", lines=["colour-blind"])
 
 # ================================================================ W1 · DALTON'S FLOWER: his p. 30 on the paper, 'sky-blue by day' lit
 W1 = A.page_full(B(93), "W1_page", "SRC-029", SRC + "dalton1798_p30.jpg", [1920, 2934], [700, 1800], [(0, 640)],
@@ -494,12 +535,18 @@ gf = crop16(SRC + "geranium_stang.jpg", 1.1, (0.5, 0.45), "geranium")
 w2 = A.evidence(B(94, 95), "W2_geranium", "SRC-013", gf, "a real pink zonal geranium printed in its own colours, the sky-blue Dalton saw beside it (colour is the point)",
                 colour=True, registered=SRC + "geranium_stang.jpg",
                 callback={"of": "episode 1 / act 1 geranium", "why": "Dalton's own flower returns as the question this act ends on; it is the one flower of the story"})
-A.ov(w2).setdefault("shapes", []).append({"d": "M 1578 380 H 1802 Q 1820 380 1820 398 V 622 Q 1820 640 1802 640 H 1578 Q 1560 640 1560 622 V 398 Q 1560 380 1578 380 Z",
-                                           "atSec": round(word("sky", 238.5) - w2["start"], 2), "sec": 0.5, "fill": "#8EC5EA"})
+sky = drawn("sky_card", lambda d_: (d_.rectangle((0, 0, 1920, 1080), fill=WH), d_.rounded_rectangle((60, 60, 520, 620), 18, fill=WH, outline=INK, width=12),
+                                    d_.rectangle((110, 110, 470, 470), fill=rgb(INKS["dalton_sky"])), print_words(d_, "What Dalton", (110, 495), size=46), print_words(d_, "saw", (110, 548), size=46)))
+sky_print = press("flat", sky)
+SKY_CARD = "public/assets/sources/linocut/press/sky_card_print.png"
+Image.open(os.path.join(LIB, sky_print)).convert("RGB").crop((40, 40, 540, 640)).save(os.path.join(LIB, SKY_CARD))
+A.ov(w2).setdefault("stickers", []).append({"srcId": "SRC-167", "file": SKY_CARD, "size": [500, 600], "at": [1600, 470], "w": 380,
+                                           "atSec": round(word("sky", 238.5) - w2["start"], 2), "shape": "solid", "edge": 0, "object": True})   # a printed swatch laid beside the photo, not the subject
+A.need(w2, "VIS-060")
 A.sound("roller", word("sky", 238.5))
 
 # ================================================================ W3 · BLUE? (reverse print): the flower carved white-line, the question printed
-w3 = A.plate(B(96), "W3_question", drawn("geranium_plate", geranium), "the geranium cut as a white-line print, the question held for the next act", mode="reverse", shotType="MEC")
+w3 = A.plate(B(96), "W3_question", drawn("geranium_plate", geranium), "the geranium cut as a white-line print, the question held for the next act", mode="reverse", shotType="MEC", flags=("--quiet", "1080:300:1780:560"))
 rsay(w3, "Sky blue,", word("pink", 243.5), 1420, 420, size=110, align="center", lines=["to him"])
 w3["turn"] = True
 

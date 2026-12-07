@@ -75,6 +75,9 @@ export const shotFiles = (b) => {
 
 export function repeatCheck(act) {
   const beats = act.beats;
+  // a linocut act (LOK-039) carries every printed photo and motion shot in LayerStage, so the component count says nothing
+  // about variety there; the picture-level clone check in gate2-qa still guards it (7 Dec 2026, act 4 linocut rebuild)
+  const linoCarrier = (c) => act.themeId === "LOK-039" && c === "LayerStage";
   const warn = [];
   const fileShots = new Map();
   const comp = new Map();
@@ -87,10 +90,10 @@ export function repeatCheck(act) {
     comp.set(b.component, [...(comp.get(b.component) ?? []), b.id]);
   });
   for (const [f, ids] of fileShots) if (ids.length > MAX_SHOTS_PER_FILE) warn.push(`repeat: ${f.split("/").pop()} in ${ids.length} shots (${ids.join(", ")}; max ${MAX_SHOTS_PER_FILE})`);
-  for (const [c, ids] of comp) if (ids.length > MAX_PER_COMPONENT) warn.push(`repeat: ${c} used ${ids.length} times (${ids.join(", ")}; max ${MAX_PER_COMPONENT})`);
+  for (const [c, ids] of comp) if (ids.length > MAX_PER_COMPONENT && !linoCarrier(c)) warn.push(`repeat: ${c} used ${ids.length} times (${ids.join(", ")}; max ${MAX_PER_COMPONENT})`);
   beats.forEach((b, i) => {
     const p = beats[i - 1];
-    if (p && !b.callback && !p.callback && p.component === b.component) warn.push(`repeat: ${p.id}->${b.id} the same component twice in a row (${b.component})`);
+    if (p && !b.callback && !p.callback && p.component === b.component && !linoCarrier(b.component)) warn.push(`repeat: ${p.id}->${b.id} the same component twice in a row (${b.component})`);
   });
   const counts = {
     files: Object.fromEntries([...fileShots].filter(([, ids]) => ids.length > 1).map(([f, ids]) => [f.split("/").pop(), ids.length])),
