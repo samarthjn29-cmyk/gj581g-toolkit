@@ -21,6 +21,8 @@ export type WhatWeKnowProps = {
   side?: "left" | "right";
   startSec?: number;
   newPerReturn?: number;
+  field?: string; // board only: a full-frame colour field under the list (Search Party / PolyMatter colour fields); ink turns dark
+  style?: "card" | "board"; // board (Sam, 7 Dec 2026, act 4 Gate 2: "why our note writing style is same as previously used?"): no ruled paper; the list set large and upright on the shot's own ground, saffron numbers, filling the frame
   numSize?: number; // WCL-E02 act 4 Gate 2 (7 Dec 2026): line numbers at 32 px read at the channels' 2.0% text floor (default 24 keeps acts 1-2 as locked) // WCL-E02 act 1 Gate 2 v2 (2 Dec 2026): lines written on their words in this return (default 1; the list's first showing may write up to 3)
 };
 
@@ -38,7 +40,7 @@ const Beside: React.FC<{ b: NonNullable<WhatWeKnowProps["beside"]>; side: "left"
   );
 };
 
-export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", lines, beside, side = "left", startSec = 0, newPerReturn = 1, numSize = 24 }) => {
+export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", lines, beside, side = "left", startSec = 0, newPerReturn = 1, numSize = 24, style = "card", field }) => {
   useAssets(["VIS-054", "MOT-001", "MOT-002", ...(beside ? [beside.srcId] : [])]);
   if (lines.length > 6) throw new Error("WhatWeKnow: up to 6 lines.");
   if (newPerReturn < 1 || newPerReturn > 3) throw new Error("WhatWeKnow: newPerReturn 1-3.");
@@ -51,6 +53,37 @@ export const WhatWeKnow: React.FC<WhatWeKnowProps> = ({ title = "WHAT WE KNOW", 
   const z = drift(frame, durationInFrames, 0.02);
   const left = side === "left" ? 150 : 1920 - 150 - CARD.w;
   const top = (1080 - CARD.h) / 2;
+  const wipe = (l: KnowLine) => {
+    const ws = Math.min(2.4, Math.max(0.6, l.text.length / 16));
+    return l.atSec !== undefined ? interpolate(frame, [sec(l.atSec, fps), sec(l.atSec + ws, fps)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1;
+  };
+  const ramp = (a?: number, d = 0.4) => (a !== undefined ? interpolate(frame, [sec(a, fps), sec(a + d, fps)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0);
+  if (style === "board") {
+    const row = Math.min(190, 760 / Math.max(lines.length, 1));
+    const ink = field ? "#1E1712" : "#F4EBDC", mark = field ? "#1E1712" : P.accent;
+    return (
+      <AbsoluteFill style={{ opacity: pIn, background: field ?? "transparent" }}>
+        <div style={{ position: "absolute", left: 160, top: 96, fontFamily: t.fonts.mono, fontSize: 34, letterSpacing: 8, color: mark }}>{title}</div>
+        <div style={{ position: "absolute", left: 160, top: 150, width: 1600 * pIn, height: 4, background: mark, opacity: 0.85 }} />
+        {lines.map((l, i) => {
+          const w = wipe(l);
+          if (w <= 0) return null;
+          const tick = ramp(l.tickAtSec), strike = ramp(l.strikeAtSec, 0.5);
+          const y = 210 + i * row;
+          return (
+            <div key={i} style={{ position: "absolute", left: 160, top: y, width: 1640, height: row }}>
+              <div style={{ position: "absolute", left: 0, top: 0, fontFamily: t.fonts.serif, fontSize: 110, lineHeight: 1, color: mark, opacity: Math.min(1, w * 3) }}>{i + 1}</div>
+              <div style={{ position: "absolute", left: 140, top: 18, whiteSpace: "nowrap", fontFamily: t.fonts.serif, fontSize: 76, lineHeight: 1.1, color: ink, clipPath: `inset(-12px ${((1 - w) * 100).toFixed(1)}% -12px 0)`, opacity: 1 - 0.45 * strike }}>{l.text}</div>
+              <svg width={1640} height={row} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
+                {strike > 0 ? <path d={`M 140 62 L ${140 + Math.min(1300, l.text.length * 36)} 58`} fill="none" stroke={t.colors.cones.L} strokeWidth={7} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - strike} /> : null}
+                {tick > 0 ? <path d={`M ${170 + Math.min(1300, l.text.length * 36)} 56 L ${192 + Math.min(1300, l.text.length * 36)} 80 L ${232 + Math.min(1300, l.text.length * 36)} 22`} fill="none" stroke={mark} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} /> : null}
+              </svg>
+            </div>
+          );
+        })}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ opacity: pIn }}>
       {beside ? <Beside b={beside} side={side} z={z} /> : null}

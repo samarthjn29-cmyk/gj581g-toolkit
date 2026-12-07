@@ -3,11 +3,11 @@
 As built in `library/src/episodes/ep02-act04.json` (generator `../gate2_act4/make_act4.py`) from the Gate 1 beat sheet approved 7 Dec 2026 17:20 IST. One heading per directed shot (LayerStage, ObjectEntrance, PopUpBook).
 Times are act seconds on 04_page.mp3 (NAR-013, 244.98 s). Act-wide: every made graphic on the neutral near-black SRC-160 (LOK-009 labels), real pictures full frame in LOK-037 Forest, period pages on the paper desk in LOK-036 Rose Clay. Honesty is carried by the narration: no TODAY / ILLUSTRATION tags. Fields: Line · Subject · World and why · Entry · Path and landing · Action · Exit · Eye out · Sound.
 
-## B1_map · B · THE TEAM'S PLACES · 2.93-8.79 (Gate 2 rebuild, 7 Dec 2026)
+## B1_places · B · THE TEAM'S PLACES · 2.93-8.79 (Gate 2, 7 Dec 2026)
 - **Line:** "It's the same small team from the start, in London and Cambridge."
-- **Subject:** act 1's clean Britain map (GB_FLAT, LOK-037 Forest), held near act 1's closing framing with a slow 1.7 -> 1.85 push; `1995` date stamp.
-- **World and why:** "the same small team from the start" is a callback to act 1's opening map: the viewer meets them on the map they already know (Search Party, Olympics, 0:40). A light, coloured frame in a run of near-black graphics.
-- **Entry:** hard cut from the speck. **Action:** London pin drops on "London", Cambridge on "Cambridge", each name set flat beside it. **Exit:** hard cut to the citation card. **Eye out:** the two pins -> the card's author line. **Sound:** SFX-026 on each pin.
+- **Subject:** a full-frame diptych of two real photographs: UCL's red-brick Cruciform Building, London (SRC-164, Luke Wang, Unsplash) | Cambridge college spires at dusk (SRC-165, Ben Wicks, Unsplash). A 2% push.
+- **World and why:** Sam (7 Dec): "why are we using the same map as we did previously?"; card "UCL + King's spires". Real places first (Search Party place photos), and the episode's map is not shown a sixth time. Labels name only the cities: neither picture is the team's own lab.
+- **Entry:** hard cut from the speck. **Action:** `London` lower left on "London", `Cambridge` lower right on "Cambridge". **Exit:** hard cut to the citation card. **Eye out:** the two names -> the card's author line. **Sound:** SFX-026 on each name.
 
 ## D_retina · D · THE RETINA · 17.41-24.67
 - **Line:** "What they've got are dried specks, taken from what they judged to be the retina. The back of the eye, where the cones live."

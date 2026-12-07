@@ -17,9 +17,11 @@ import { sec } from "../motion";
 // Best use: crowd for shares of people (8 in 100); curve for repeated doubling or growth; counter for one number that
 // matters landing on its real subject. Limit: max 2 shots per act, max 8 beats per act; numbers only from the script.
 // Not for: a number the narration does not say; decoration.
+// Options (7 Dec 2026, act 4 Gate 2 dull gate): crowd `idle` colours the unlit icons (light, so the crowd reads on the near-black);
+// curve `area` fills under the curve with the accent at that opacity (0.3-0.45), as Search Party's filled growth charts.
 
-type Crowd = { mode: "crowd"; total: number; cols: number; lit: number; litAtSec: number; focusAtSec?: number; label?: string; labelAtSec?: number; focusLabel?: string };
-type Curve = { mode: "curve"; steps: number; startAtSec: number; endAtSec: number; finalLabel?: string; finalAtSec?: number; unit?: string };
+type Crowd = { mode: "crowd"; idle?: string; total: number; cols: number; lit: number; litAtSec: number; focusAtSec?: number; label?: string; labelAtSec?: number; focusLabel?: string };
+type Curve = { mode: "curve"; area?: number; steps: number; startAtSec: number; endAtSec: number; finalLabel?: string; finalAtSec?: number; unit?: string };
 type Counter = { mode: "counter"; to: number; from?: number; atSec: number; sec?: number; unit?: string; at?: [number, number]; size?: number; prefix?: string; ink?: string };
 export type DataVizProps = (Crowd | Curve | Counter) & { startSec?: number; accent?: string };
 
@@ -67,7 +69,7 @@ export const DataViz: React.FC<DataVizProps> = (p) => {
                 const li = order.indexOf(i);
                 const on = li >= 0 ? at(p.litAtSec + 0.12 * li, 0.25) : 0;
                 const dim = i === focus ? 1 : 1 - 0.75 * fp;
-                return <Person key={i} x={x} y={y} s={cell / 70} fill={on > 0.5 ? accent : "#5B5752"} o={(0.85 + 0.15 * on) * dim} />;
+                return <Person key={i} x={x} y={y} s={cell / 70} fill={on > 0.5 ? accent : (p.idle ?? "#5B5752")} o={(0.85 + 0.15 * on) * dim} />;
               })}
           </g>
         </svg>
@@ -105,6 +107,7 @@ export const DataViz: React.FC<DataVizProps> = (p) => {
           {Array.from({ length: 7 }, (_, i) => <line key={`h${i}`} x1={L} x2={R} y1={T + (i * (B - T)) / 6} y2={T + (i * (B - T)) / 6} stroke="#3A3836" strokeWidth={1.5} />)}
           <line x1={L} x2={R} y1={B} y2={B} stroke={CREAM} strokeWidth={3} />
           <line x1={L} x2={L} y1={T} y2={B} stroke={CREAM} strokeWidth={3} />
+          {p.area ? <polygon points={`${L},${B} ${pts.join(" ")} ${pts[pts.length - 1].split(",")[0]},${B}`} fill={accent} opacity={p.area} /> : null}
           <polyline points={pts.join(" ")} fill="none" stroke={accent} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
           {pts.length ? <circle cx={Number(pts[pts.length - 1].split(",")[0])} cy={Number(pts[pts.length - 1].split(",")[1])} r={16} fill={accent} /> : null}
         </svg>

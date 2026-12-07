@@ -25,7 +25,10 @@ Measured on the six channels (rules/CHANNEL_GRAMMAR.md, "Colour, measured"; 688 
   So the per-frame thresholds are kept; the act gate imitates the vivid end of the six (PolyMatter/Search Party):
   dull frames at most 15% of the act, accent in at least 25% of frames, all three brightness bands, a family at most
   3 look-sheet tiles running (about 15 s at our shot length, inside the channels' 16-26 s).
-usage: colour-range-check.py STILLS_DIR"""
+usage: colour-range-check.py STILLS_DIR [--spacing S] [--exempt t03.png,t14.png]
+  --exempt (Sam, 7 Dec 2026, act 4 Gate 2: "Exempt real pages"): frames of real pages and photos are still measured and printed
+  (EXEMPT) but do not count toward the dull share; the share is taken over made frames only. preflight.sh builds the list
+  from the act file (dull-exempt-tiles.py: groundClass FTG, PageStage, or a shot's own "dullExempt" with a reason)."""
 import sys, glob, os
 import numpy as np
 from PIL import Image
@@ -33,7 +36,8 @@ from skimage import color
 
 d = sys.argv[1]
 files = sorted(glob.glob(os.path.join(d, '*.png')) + glob.glob(os.path.join(d, '*.jpg')))
-bad = 0; fams = []; accents = 0; bands = set()
+ex = set(sys.argv[sys.argv.index('--exempt') + 1].split(',')) if '--exempt' in sys.argv else set()
+bad = 0; nex = 0; fams = []; accents = 0; bands = set()
 for f in files:
     im = np.asarray(Image.open(f).convert('RGB').resize((240, 135))) / 255.
     lab = color.rgb2lab(im); L = lab[..., 0]; C = np.hypot(lab[..., 1], lab[..., 2])
@@ -50,7 +54,8 @@ for f in files:
     if ls < 35 and acc < 30: flag = 'FLAT'
     elif hsd < 12 and acc < 30 and ls < 60: flag = 'ONE-TONE'
     elif acc < 25 and ls < 70 and C.mean() >= 6: flag = 'NO-ACCENT'
-    bad += flag != 'ok'; accents += acc >= 30
+    if flag != 'ok' and os.path.basename(f) in ex: flag = 'EXEMPT-' + flag; nex += 1
+    bad += flag in ('FLAT', 'ONE-TONE', 'NO-ACCENT'); accents += acc >= 30
     mL = L.mean(); band = 'dark' if mL < 35 else 'light' if mL > 65 else 'mid'; bands.add(band)
     fams.append(f"{band}/{'neutral' if hue is None or C.mean() < 6 else 'h%d' % hue}")
     print(f"{flag:8} Lspread {ls:4.0f} hueSD {hsd:4.0f} accent {acc:5.1f} {fams[-1]:12} {os.path.basename(f)}")
@@ -70,7 +75,8 @@ if sp:
     elif secs > 24: print(f"ACT WARN: one colour family runs {secs:.0f} s ({worst} tiles; channels median 24 s, longest 56 s)")
 elif worst > 3: act_fail.append(f"{worst} frames in a row share one colour family (max 3)")
 if accents / n < 0.25: act_fail.append(f"accent colour in {accents}/{n} frames (need 25%)")
-if bad / n > 0.15: act_fail.append(f"{bad}/{n} frames dull ({100*bad//n}%; the vivid channels 6-22%, gate 15%)")
+made = max(n - len([f for f in files if os.path.basename(f) in ex]), 1)
+if bad / made > 0.15: act_fail.append(f"{bad}/{made} made frames dull ({100*bad//made}%; the vivid channels 6-22%, gate 15%; real pages/photos exempt)")
 for m in act_fail: print("ACT FAIL:", m)
-print(f"{bad} dull frames of {n}; act checks {'FAIL' if act_fail else 'ok'}")
+print(f"{bad} dull frames of {n} ({nex} more on real pages/photos, exempt); act checks {'FAIL' if act_fail else 'ok'}")
 sys.exit(1 if act_fail else 0)

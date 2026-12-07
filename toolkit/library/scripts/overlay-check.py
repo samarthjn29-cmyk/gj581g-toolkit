@@ -283,6 +283,7 @@ def fill_of(b):
     elif c == "PageStage":  # a page pushed in fills the frame; a page at card size, or a clipping lifted off a page held small, is a card
         w = p.get("width", 0)
         f = "FULL" if (w >= 1900 or (p.get("mode") != "lift" and w >= 1400)) else "CARD"
+    elif c == "WhatWeKnow" and p.get("style") == "board": f = "FULL"   # the board style has no card: the list sits on the shot's own ground (7 Dec 2026)
     elif c in CARD_COMPONENTS and not (c in ("CutoutRig", "ObjectEntrance") and not p.get("objects")): f = "CARD"
     elif c == "TimelineRail" and any(it.get("card") or it.get("text") for it in p.get("items", [])): f = "CARD"
     else: f = "OPEN"

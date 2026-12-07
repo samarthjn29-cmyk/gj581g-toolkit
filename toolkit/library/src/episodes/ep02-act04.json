@@ -355,129 +355,56 @@
    "callback": {
     "of": "act 3 X_speck",
     "why": "the frame act 3 ended on: act 4 opens on the very same frame, so the join is seamless"
-   }
+   },
+   "dullExempt": "act 3's locked last frame (the join); Sam exempted it with the real pages, 7 Dec 2026 act 4 Gate 2 card"
   },
   {
-   "id": "B1_map",
+   "id": "B1_places",
    "beats": [
     "E02-A4-02",
     "E02-A4-03"
    ],
    "start": 2.93,
    "end": 8.79,
-   "component": "TravellingMap",
+   "component": "LayerStage",
    "assets": [
     "TRN-001",
     "LOK-010",
     "MOT-013",
-    "MAP-012",
-    "SRC-110",
+    "VIS-059",
+    "MOT-016",
+    "SRC-164",
+    "SRC-165",
     "LOK-037",
+    "VIS-016",
     "TXT-010",
     "SFX-026"
    ],
    "props": {
-    "srcId": "SRC-110",
-    "file": "public/assets/maps/naturalearth/ne_10m_land.geojson",
-    "size": [
-     2723,
-     2744
-    ],
-    "base": {
-     "bbox": [
-      -16,
-      47,
-      10,
-      62
-     ],
-     "k": 6000,
-     "land": "#B98B73",
-     "sea": "#1E3A44",
-     "coast": "#F1E2D0",
-     "coastWidth": 1.2,
-     "lake": "#1E3A44",
-     "relief": {
-      "blur": 26,
-      "grain": 0.0,
-      "freq": 0.0038,
-      "octaves": 2,
-      "height": 6,
-      "soften": 2.4,
-      "azimuth": 225,
-      "elevation": 50,
-      "seed": 11,
-      "shelfWidth": 30,
-      "shelf": "#3F6E78"
-     }
-    },
-    "startSec": -0.6,
-    "cams": [
+    "worlds": [
      {
       "atSec": -1,
-      "center": [
-       1635.0,
-       1991.2
+      "srcId": "SRC-164",
+      "file": "public/assets/sources/ucl_cambridge_diptych.jpg",
+      "size": [
+       1920,
+       1080
       ],
-      "zoom": 1.7
-     },
-     {
-      "atSec": 2.53,
-      "center": [
-       1635.0,
-       1991.2
+      "kind": "image",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
       ],
-      "zoom": 1.85,
-      "sec": 2.0
+      "light": "none",
+      "why": "the team's two cities as real photographs side by side, full frame (Search Party place photos; PolyMatter real places)"
      }
     ],
-    "pins": [
-     {
-      "at": [
-       1662.1,
-       2020.3
-      ],
-      "atSec": 2.73,
-      "accent": true,
-      "drop": true
-     },
-     {
-      "at": [
-       1688.0,
-       1902.0
-      ],
-      "atSec": 3.39,
-      "accent": true,
-      "drop": true
-     },
-     {
-      "at": [
-       1742.1,
-       2022.3
-      ],
-      "label": "London",
-      "atSec": 2.83,
-      "flat": true,
-      "flatPx": 78,
-      "flatInk": "#F4EBDC",
-      "flatFont": "headline",
-      "flatHalo": true
-     },
-     {
-      "at": [
-       1800.0,
-       1904.0
-      ],
-      "label": "Cambridge",
-      "atSec": 3.49,
-      "flat": true,
-      "flatPx": 78,
-      "flatInk": "#F4EBDC",
-      "flatFont": "headline",
-      "flatHalo": true
-     }
-    ],
-    "routes": [],
-    "lag": 0.25
+    "camera": {
+     "pan": 0,
+     "push": 0.02
+    },
+    "startSec": -1
    },
    "beatTimes": [
     [
@@ -492,25 +419,53 @@
     ]
    ],
    "transitionIn": "cut",
+   "clean": true,
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-164",
+    "file": "public/assets/sources/ucl_cambridge_diptych.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.02
+   },
    "themeId": "LOK-037",
    "groundInTheme": true,
-   "shotType": "MAP",
-   "shotTypeWhy": "the same small team, placed on act 1's clean map: London and Cambridge pinned as they are said (Search Party, Olympics, 0:40)",
-   "callback": {
-    "of": "act 1 A1_map",
-    "why": "'the same small team from the start': the very map act 1 opened on, so the viewer knows them at once"
-   },
+   "shotType": "FTM",
+   "shotTypeWhy": "London (UCL) and Cambridge as real photographs, each named on its word (Search Party place photos)",
+   "groundClass": "FTG",
+   "groundClassWhy": "the shot's own real photographs, full frame",
    "overlay": {
     "labels": [
      {
-      "text": "1995",
-      "atSec": 0.1,
+      "text": "London",
+      "atSec": 2.73,
       "x": 120,
-      "y": 96,
-      "size": 30,
-      "plain": false,
-      "look": "period",
-      "device": "date"
+      "y": 920,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "left",
+      "halo": true
+     },
+     {
+      "text": "Cambridge",
+      "atSec": 3.39,
+      "x": 1800,
+      "y": 920,
+      "size": 72,
+      "plain": true,
+      "face": "headline",
+      "ink": "#F4EBDC",
+      "align": "right",
+      "halo": true
      }
     ]
    }
@@ -552,9 +507,9 @@
    "clean": true,
    "themeId": "LOK-009",
    "shotType": "DOC",
-   "shotTypeWhy": "the paper itself as a typed citation card on a dark paper desk, the first author lit (Phil Edwards source card; Search Party '/ Name')",
+   "shotTypeWhy": "the paper itself as a typed citation on a cream card on the desk, the first author lit (Phil Edwards source card; Search Party '/ Name')",
    "groundClass": "PAPER",
-   "groundClassWhy": "a dark paper desk under the card (CHANNEL_GRAMMAR: a document on its own sheet or desk)",
+   "groundClassWhy": "a cream citation card on the dark paper desk (CHANNEL_GRAMMAR: a document on its own sheet; dull gate 7 Dec 2026: cream ink on the desk read flat)",
    "ground": {
     "kind": "paper",
     "tone": "dark",
@@ -574,10 +529,18 @@
     "why": "the same paper the act-1 viewer met as a source line: now its team and first author are named"
    },
    "overlay": {
+    "shapes": [
+     {
+      "d": "M 112 110 H 1808 Q 1830 110 1830 132 V 918 Q 1830 940 1808 940 H 112 Q 90 940 90 918 V 132 Q 90 110 112 110 Z",
+      "atSec": 0.0,
+      "sec": 0.3,
+      "fill": "#F4EBDC"
+     }
+    ],
     "quotes": [
      {
       "plain": true,
-      "ink": "#F4EBDC",
+      "ink": "#1E1712",
       "mark": "#F2B233",
       "size": 88,
       "sourceSize": 40,
@@ -946,8 +909,8 @@
        1024
       ],
       "at": [
-       960,
-       470
+       600,
+       540
       ],
       "w": 820,
       "atSec": 0.48,
@@ -972,8 +935,8 @@
        1024
       ],
       "at": [
-       960,
-       470
+       600,
+       540
       ],
       "w": 110,
       "atSec": 4.5,
@@ -1028,16 +991,19 @@
    "overlay": {
     "labels": [
      {
-      "text": "A tiny amount of DNA",
+      "text": "A tiny amount",
       "atSec": 4.5,
-      "x": 960,
-      "y": 820,
-      "size": 96,
+      "x": 1060,
+      "y": 470,
+      "size": 92,
       "plain": true,
       "face": "headline",
       "ink": "#F4EBDC",
-      "align": "center",
-      "halo": true
+      "align": "left",
+      "halo": true,
+      "lines": [
+       "of DNA"
+      ]
      }
     ]
    }
@@ -1154,6 +1120,7 @@
     "steps": 20,
     "startAtSec": 0.27999999999999997,
     "endAtSec": 2.4,
+    "area": 0.4,
     "unit": "copies of one stretch of DNA",
     "finalLabel": "Millions",
     "finalAtSec": 2.1
@@ -1346,6 +1313,8 @@
    ],
    "props": {
     "title": "WHOSE DNA",
+    "style": "board",
+    "field": "#F2B233",
     "newPerReturn": 3,
     "numSize": 32,
     "startSec": -0.6,
@@ -2846,34 +2815,48 @@
    "overlay": {
     "shapes": [
      {
-      "d": "M 960 220 L 960 640",
+      "d": "M 960 150 L 960 720",
       "atSec": 1.5,
       "sec": 0.5,
       "stroke": "#F4EBDC",
-      "width": 8
+      "width": 14
      },
      {
-      "d": "M 560 330 L 1360 330",
+      "d": "M 420 260 L 1500 260",
       "atSec": 1.5,
       "sec": 0.5,
       "stroke": "#F4EBDC",
-      "width": 8
+      "width": 14
      },
      {
-      "d": "M 760 700 L 1160 700",
+      "d": "M 700 760 L 1220 760",
       "atSec": 1.5,
       "sec": 0.5,
       "stroke": "#F4EBDC",
-      "width": 8
+      "width": 14
      },
      {
-      "d": "M 440 470 Q 560 560 680 470 Z",
+      "d": "M 520 260 L 520 470",
+      "atSec": 1.5,
+      "sec": 0.5,
+      "stroke": "#F4EBDC",
+      "width": 14
+     },
+     {
+      "d": "M 1400 260 L 1400 470",
+      "atSec": 1.5,
+      "sec": 0.5,
+      "stroke": "#F4EBDC",
+      "width": 14
+     },
+     {
+      "d": "M 220 470 Q 520 860 820 470 Z",
       "atSec": 1.7,
       "sec": 0.5,
       "fill": "#FF5446"
      },
      {
-      "d": "M 1240 470 Q 1360 560 1480 470 Z",
+      "d": "M 1100 470 Q 1400 860 1700 470 Z",
       "atSec": 1.7,
       "sec": 0.5,
       "fill": "#3CD26E"
@@ -3333,6 +3316,7 @@
    ],
    "props": {
     "mode": "crowd",
+    "idle": "#C9C1B5",
     "total": 100,
     "cols": 20,
     "lit": 8,
@@ -3448,6 +3432,7 @@
     "phases": [
      {
       "atSec": 0.96,
+      "idle": "#C9C1B5",
       "total": 12,
       "cols": 4,
       "lit": 1,

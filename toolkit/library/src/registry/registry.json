@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T12:13:18.206Z",
+ "generated": "2026-12-07T13:22:22.590Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5582,6 +5582,31 @@
    "status": "Active",
    "use": "Best use: crowd for a share of people; curve for doubling; counter for one number over a real picture. Limit: max 3 shots per act; max 16 beats per episode. Not for: unsourced numbers.",
    "maxBeats": 16,
+   "maxShare": null
+  },
+  "SRC-164": {
+   "id": "SRC-164",
+   "folder": "11_Sources",
+   "name": "UCLCruciform_LukeWang_Unsplash",
+   "paths": [
+    "public/assets/sources/ucl_cruciform_lukewang_unsplash.jpg",
+    "public/assets/sources/ucl_cambridge_diptych.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 4 B1, \"London\" half of the split. Limit: max 2 beats per episode (one shot). Not for: naming it the team's own lab.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-165": {
+   "id": "SRC-165",
+   "folder": "11_Sources",
+   "name": "CambridgeSpires_BenWicks_Unsplash",
+   "paths": [
+    "public/assets/sources/cambridge_spires_benwicks_unsplash.jpg"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 4 B1, \"Cambridge\" half of the split. Limit: max 2 beats per episode (one shot). Not for: naming a college.",
+   "maxBeats": 2,
    "maxShare": null
   }
  }

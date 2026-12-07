@@ -9,7 +9,7 @@ import { exit, reveal, rise, sec, SLOW_OUT } from "../motion";
 // 8 in 100 is seen, not only heard. Phases change the field (100 -> 1,000 -> a room of 50); the old field dims away
 // as the new one grows in. Lit dots are spread by a fixed seed (a picture of a share, not a map of who). A source
 // line sits under every count. Calm: dots light 0.06-0.12 s apart, fields change over 0.8 s.
-export type ScalePhase = { atSec: number; total: number; cols: number; lit: number; litAtSec: number; seed?: number; label?: { text: string; atSec: number } };
+export type ScalePhase = { idle?: string; atSec: number; total: number; cols: number; lit: number; litAtSec: number; seed?: number; label?: { text: string; atSec: number } };
 export type ScaleFieldProps = {
   phases: ScalePhase[];
   lines?: { text: string; atSec: number; untilSec?: number; size?: "large" | "small"; row?: number; accent?: boolean }[];
@@ -42,7 +42,7 @@ const Field: React.FC<{ ph: ScalePhase; next?: ScalePhase }> = ({ ph, next }) =>
         const cy = y0 + Math.floor(i / ph.cols) * cell + cell / 2;
         const k = litSet.get(i);
         const on = k === undefined ? 0 : interpolate(frame, [sec(ph.litAtSec + k * step, fps), sec(ph.litAtSec + k * step + 0.25, fps)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-        return <circle key={i} cx={cx} cy={cy} r={r * (0.85 + 0.15 * pin) * (1 + 0.25 * on)} fill={on > 0 ? t.colors.accent : t.colors.hairline.replace(/0\.\d+\)$/, "0.45)")} opacity={on > 0 ? 0.35 + 0.65 * on : 1} />;
+        return <circle key={i} cx={cx} cy={cy} r={r * (0.85 + 0.15 * pin) * (1 + 0.25 * on)} fill={on > 0 ? t.colors.accent : (ph.idle ?? t.colors.hairline.replace(/0\.\d+\)$/, "0.45)"))} opacity={on > 0 ? 0.35 + 0.65 * on : 1} />;
       })}
     </svg>
   );

@@ -11,7 +11,7 @@ import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "kit"))
-from six_channel_kit import Act, SRC, CREAM, SAFFRON, SIGNAL, ROSE, FOREST, GB, P
+from six_channel_kit import Act, SRC, CREAM, SAFFRON, SIGNAL, ROSE, FOREST, GB, P, CREAM_SHEET, INKD
 GB_FLAT = dict(GB, relief=dict(GB["relief"], grain=0.0, height=6, octaves=2))   # act 1's clean base (Sam 4 Dec: "Flatten map texture")
 LON, CAM = P(GB, "london"), P(GB, "cambridge")
 INK = "#1A1A1B"
@@ -68,31 +68,33 @@ def bar(d, x, y_base, w, h, color, at, until=None, grow=0.6, ghost=False):
 a = A.shot(B(1), "A_speck", "EngravingPlate", {"scene": "speck", "caption": False, "labels": False, "startSec": -6}, uses=["VIS-078", "VIS-079"], themeId=GRAPHITE,
            shotType="MEC", shotTypeWhy="the speck plate, one slow push, held from act 3 (Howtown)", clean=True, join="ep02-act03:X_speck",
            callback={"of": "act 3 X_speck", "why": "the frame act 3 ended on: act 4 opens on the very same frame, so the join is seamless"})
+a["dullExempt"] = "act 3's locked last frame (the join); Sam exempted it with the real pages, 7 Dec 2026 act 4 Gate 2 card"
 cue("SFX-024", word("speck") - 0.1, -26.0)
 
 # ================================================================ B · WHO (2.93-11.45): Hunt's paper as a typed citation card on a paper desk, places, his name
 # Gate 2 rebuild (7 Dec 2026, preflight dull/sparse/one near-black look): the team's places on act 1's own map first (colour, a real
 # place), then the paper's card for the first name only
-b1 = A.map_shot(B(2, 3), "B1_map", [{"atSec": -1, "center": [round((LON[0] + CAM[0]) / 2 - 40, 1), round((LON[1] + CAM[1]) / 2 + 30, 1)], "zoom": 1.7},
-                                    {"atSec": word("london") - 0.2, "center": [round((LON[0] + CAM[0]) / 2 - 40, 1), round((LON[1] + CAM[1]) / 2 + 30, 1)], "zoom": 1.85, "sec": 2.0}],
-                base=GB_FLAT, themeId=FOREST, groundInTheme=True, pins=[
-    {"at": LON, "atSec": word("london"), "accent": True, "drop": True},
-    {"at": CAM, "atSec": word("cambridge"), "accent": True, "drop": True},
-    A.flat([LON[0] + 80, LON[1] + 2], "London", word("london") + 0.1, px=78),
-    A.flat([CAM[0] + 112, CAM[1] + 2], "Cambridge", word("cambridge") + 0.1, px=78)],
-                shotType="MAP", shotTypeWhy="the same small team, placed on act 1's clean map: London and Cambridge pinned as they are said (Search Party, Olympics, 0:40)",
-                callback={"of": "act 1 A1_map", "why": "'the same small team from the start': the very map act 1 opened on, so the viewer knows them at once"})
-stamp(b1, "1995", b1["start"] + 0.1)   # the date layer (yardstick: a map carries 2+ layers)
+UCL = ("SRC-164", SRC + "ucl_cruciform_lukewang_unsplash.jpg", [3000, 2000])
+CAMB = ("SRC-165", SRC + "cambridge_spires_benwicks_unsplash.jpg", [3000, 1579])
+# Gate 2 (Sam, 7 Dec 2026: "In B1, why are we using the same map as we did previously?"; card: "UCL + King's spires"):
+# the two places as real photographs, side by side, each landing on its word
+DIP = SRC + "ucl_cambridge_diptych.jpg"   # SRC-164 London | SRC-165 Cambridge, side by side, full frame
+b1 = A.photo_stage(B(2, 3), "B1_places", UCL[0], DIP, [1920, 1080], "the team's two cities as real photographs side by side, full frame (Search Party place photos; PolyMatter real places)",
+                   zoom=1.0, focus=(0.5, 0.5), push=0.02, uses=[CAMB[0]], theme=FOREST, shotType="FTM",
+                   shotTypeWhy="London (UCL) and Cambridge as real photographs, each named on its word (Search Party place photos)", groundClass="FTG", groundClassWhy="the shot's own real photographs, full frame")
+say(b1, "London", word("london"), 120, 920, size=72)
+say(b1, "Cambridge", word("cambridge"), 1800, 920, size=72, align="right")
 cue("SFX-026", word("london"), -26.0); cue("SFX-026", word("cambridge"), -26.0)
-b = carrier_shot(B(4), "B_who", ["SRC-070", "TXT-025"], "the paper itself as a typed citation card on a dark paper desk, the first author lit (Phil Edwards source card; Search Party '/ Name')",
-                 shotType="DOC", ground=DESK, groundClass="PAPER", groundClassWhy="a dark paper desk under the card (CHANNEL_GRAMMAR: a document on its own sheet or desk)",
+b = carrier_shot(B(4), "B_who", ["SRC-070", "TXT-025"], "the paper itself as a typed citation on a cream card on the desk, the first author lit (Phil Edwards source card; Search Party '/ Name')",
+                 shotType="DOC", ground=DESK, groundClass="PAPER", groundClassWhy="a cream citation card on the dark paper desk (CHANNEL_GRAMMAR: a document on its own sheet; dull gate 7 Dec 2026: cream ink on the desk read flat)",
                  callback={"of": "act 1 M_result (Hunt 1995 citation)", "why": "the same paper the act-1 viewer met as a source line: now its team and first author are named"})
 T_SAME = b["start"] + 0.1
+shapes(b).append({"d": rect(90, 110, 1740, 830, 22), "atSec": 0.0, "sec": 0.3, "fill": CREAM})   # the citation card (CREAM_SHEET ground does not render under KeywordPanel: tried 7 Dec)
 A.pquote(b, [(150, 220, [("The", T_SAME), ("chemistry", T_SAME), ("of", T_SAME)]),
              (150, 330, [("John", T_SAME), ("Dalton's", T_SAME)]),
              (150, 440, [("color", T_SAME), ("blindness", T_SAME)]),
              (150, 680, [("Hunt,", word("david", 8.5)), ("Dulai,", word("david", 8.5)), ("Bowmaker,", word("david", 8.5)), ("Mollon", word("david", 8.5))])],
-         "SCIENCE · 1995 · VOL. 267 · PP. 984-988", (150, 820), size=88, ink=CREAM, mark=SAFFRON)
+         "SCIENCE · 1995 · VOL. 267 · PP. 984-988", (150, 820), size=88, ink=INKD, mark=SAFFRON)
 A.ov(b)["quotes"][-1]["lines"][3]["words"][0]["accent"] = True
 A.ov(b)["quotes"][-1]["sourceSize"] = 40
 A.ov(b)["quotes"][-1]["source"]["text"] = "SCIENCE · 1995 · LONDON AND CAMBRIDGE"
@@ -124,13 +126,13 @@ cue("SFX-026", word("cones"), -26.0)
 # Gate 2 rebuild: the DNA as one flat coloured object, big on 'catch', then shrunk to a speck on 'tiny' and ringed (colour, one idea)
 E10 = A.BEAT["E02-A4-10"][0]
 e1 = A.objects_on_black(B(10, 11), "E1_tiny", [
-        {"srcId": "SRC-161", "file": TW + "1f9ec.png", "size": TWSZ, "at": [960, 470], "w": 820, "atSec": round(word("catch") - 0.2 - E10, 2),
+        {"srcId": "SRC-161", "file": TW + "1f9ec.png", "size": TWSZ, "at": [600, 540], "w": 820, "atSec": round(word("catch") - 0.2 - E10, 2),
          "enter": {"kind": "setDown", "from": "top", "sec": 0.6}, "exit": {"atSec": round(word("tiny") - 0.7 - E10, 2), "to": "top", "sec": 0.6}, "shape": "solid", "illustrative": False},
-        {"srcId": "SRC-161", "file": TW + "1f9ec.png", "size": TWSZ, "at": [960, 470], "w": 110, "atSec": round(word("tiny") - E10, 2),
+        {"srcId": "SRC-161", "file": TW + "1f9ec.png", "size": TWSZ, "at": [600, 540], "w": 110, "atSec": round(word("tiny") - E10, 2),
          "enter": {"kind": "setDown", "from": "top", "sec": 0.6}, "shape": "solid", "illustrative": False}],
         uses=["SRC-161"], themeId=GRAPHITE, ground=BLACK, groundClass="BLK", groundClassWhy=BLKW, callback=GCB, clean=True, shotType="OBJ",
         shotTypeWhy="DNA as one flat object on the black, big, then a speck of it, ringed: how little there is (Phil Edwards object on dark; Howtown flat colour)")
-say(e1, "A tiny amount of DNA", word("tiny"), 960, 820, size=96, align="center")
+say(e1, "A tiny amount", word("tiny"), 1060, 470, size=92, lines=["of DNA"])   # Gate 2: off-centre, so E1 no longer shares E3/V's centred look
 cue("SFX-006", word("catch") + 0.4, -22.0); cue("SFX-026", word("tiny") + 0.6, -26.0)   # on each landing (setDown 0.6 s)
 
 # ================================================================ E2 · TODAY (30.54-35.83): a lab's multichannel pipette today (dissolve: a change of world)
@@ -142,7 +144,7 @@ cue("SFX-024", e2["start"] - 0.2, -26.0)
 
 # ================================================================ E3 · COPIES OF COPIES (35.83-39.26): 1 -> 8 -> 1,000 dots, doubling
 e3 = A.shot(B(14), "E3_copies", "DataViz", lambda r: {"mode": "curve", "steps": 20, "startAtSec": r(word("copied", 35.5)) - 0.2, "endAtSec": r(word("millions")) + 0.3,
-            "unit": "copies of one stretch of DNA", "finalLabel": "Millions", "finalAtSec": r(word("millions"))},
+            "area": 0.4, "unit": "copies of one stretch of DNA", "finalLabel": "Millions", "finalAtSec": r(word("millions"))},
             uses=["VIS-083", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="the copies double up a growth curve to 'Millions' (Sam's data-viz pick, 7 Dec 2026: growth curve)", groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
 cue("SFX-026", word("copied", 35.5), -26.0)
 
@@ -156,7 +158,7 @@ say(f, "A very long book", word("very", 42.0), 1340, 900, size=60, align="center
 cue("SFX-026", F_AT + 0.7, -26.0); cue("SFX-006", word("book") + 0.1, -22.0)
 
 # ================================================================ G-H · HOW DO YOU KNOW (44.08-67.30): the "What we know" card, two answers ticked
-gi = A.shot(B(*range(17, 27)), "G_know", "WhatWeKnow", lambda r: {"title": "WHOSE DNA", "newPerReturn": 3, "numSize": 32, "startSec": -0.6, "side": "left", "lines": [
+gi = A.shot(B(*range(17, 27)), "G_know", "WhatWeKnow", lambda r: {"title": "WHOSE DNA", "style": "board", "field": "#F2B233", "newPerReturn": 3, "numSize": 32, "startSec": -0.6, "side": "left", "lines": [
                 {"text": "Taken from inside the eye"},
                 {"text": "Sterile gloves, a fresh room", "atSec": r(word("sterile")), "tickAtSec": r(word("one", 57.0))},
                 {"text": "A different piece each run", "atSec": r(word("each", 59.0))},
@@ -272,10 +274,10 @@ cue("SFX-006", Q1["start"] + 0.1, -20.0)
 
 # ================================================================ Q2 · AT LEAST AS WELL (171.52-176.01): two flat pans of a balance on black
 q2 = carrier_shot(B(69, 70), "Q2_scales", [], "a flat balance drawn on black, the new answer as heavy as the old (Phil Edwards flat object on dark)", shotType="OBJ")
-for d_ in ("M 960 220 L 960 640", "M 560 330 L 1360 330", "M 760 700 L 1160 700"):
-    shapes(q2).append({"d": d_, "atSec": round(word("fit") - q2["start"], 2), "sec": 0.5, "stroke": CREAM, "width": 8})
-shapes(q2).append({"d": "M 440 470 Q 560 560 680 470 Z", "atSec": round(word("fit") - q2["start"] + 0.2, 2), "sec": 0.5, "fill": L_COL})
-shapes(q2).append({"d": "M 1240 470 Q 1360 560 1480 470 Z", "atSec": round(word("fit") - q2["start"] + 0.2, 2), "sec": 0.5, "fill": M_COL})
+for d_ in ("M 960 150 L 960 720", "M 420 260 L 1500 260", "M 700 760 L 1220 760", "M 520 260 L 520 470", "M 1400 260 L 1400 470"):   # Gate 2: bigger, pans filled (dull gate)
+    shapes(q2).append({"d": d_, "atSec": round(word("fit") - q2["start"], 2), "sec": 0.5, "stroke": CREAM, "width": 14})
+shapes(q2).append({"d": "M 220 470 Q 520 860 820 470 Z", "atSec": round(word("fit") - q2["start"] + 0.2, 2), "sec": 0.5, "fill": L_COL})
+shapes(q2).append({"d": "M 1100 470 Q 1400 860 1700 470 Z", "atSec": round(word("fit") - q2["start"] + 0.2, 2), "sec": 0.5, "fill": M_COL})
 say(q2, "Green missing fits as well", word("least") - 0.3, 960, 900, size=60, align="center")
 cue("SFX-026", word("fit"), -26.0)
 
@@ -313,7 +315,7 @@ say(t1, "Women: 2", word("women", 203.0), 120, 520, size=110, align="left", ink=
 cue("SFX-006", t1["start"] + 0.1, -22.0); cue("SFX-026", word("men", 201.5) + 0.1, -26.0); cue("SFX-006", word("women", 203.0) + 0.3, -22.0)
 
 # ================================================================ U · THE NUMBERS (209.50-220.38): 100 men, 8 lit, then 1
-u = A.shot(B(84, 85, 86, 87), "U_numbers", "DataViz", lambda r: {"mode": "crowd", "total": 100, "cols": 20, "lit": 8, "litAtSec": r(word("eight")), "label": "in 100 men", "labelAtSec": r(word("eight")),
+u = A.shot(B(84, 85, 86, 87), "U_numbers", "DataViz", lambda r: {"mode": "crowd", "idle": "#C9C1B5", "total": 100, "cols": 20, "lit": 8, "litAtSec": r(word("eight")), "label": "in 100 men", "labelAtSec": r(word("eight")),
             "focusAtSec": r(word("still")) - 0.6, "focusLabel": "About 1 in 100: Dalton's kind"},
            uses=["VIS-083", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="100 men, 8 lit, then the camera drives into the one like Dalton (Sam's data-viz pick: icon crowd + zoom)",
            groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
@@ -324,7 +326,7 @@ cue("SFX-026", word("eight"), -26.0); cue("SFX-026", word("still"), -26.0)
 # ================================================================ V · A DOZEN (220.38-233.94): twelve men, one lit; then maybe you
 # Gate 2 rebuild: the dozen as 3 rows of 4 big units (was one thin row of 12: sparse); a card here would push the act's card time
 # past the channels' 22% (overlay check), so the unit grid stays, bigger
-v = A.shot(B(88, 89, 90, 91, 92), "V_dozen", "ScaleField", lambda r: {"phases": [{"atSec": r(word("men", 220.5)), "total": 12, "cols": 4, "lit": 1, "litAtSec": r(word("differently")), "seed": 9}],
+v = A.shot(B(88, 89, 90, 91, 92), "V_dozen", "ScaleField", lambda r: {"phases": [{"atSec": r(word("men", 220.5)), "idle": "#C9C1B5", "total": 12, "cols": 4, "lit": 1, "litAtSec": r(word("differently")), "seed": 9}],
             "lines": [{"text": "Pick a dozen", "atSec": r(word("dozen")), "size": "large"},
                       {"text": "Maybe it's you", "atSec": r(word("you", 232.5)), "size": "large", "accent": True}], "source": "8% · 1-0.92^12 ≈ 63%", "startSec": -1},
            uses=["VIS-024", "SRC-160"], themeId=GRAPHITE, shotType="DAT", shotTypeWhy="twelve units, one lit: the odds made personal (Anton unit grid)", groundClass="BLK", groundClassWhy=BLKW, ground=BLACK, clean=True, callback=GCB)
