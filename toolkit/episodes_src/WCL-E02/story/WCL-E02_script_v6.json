@@ -1256,6 +1256,18 @@
    "pic": "four paper-cut name CHIPS pop up over a London and a Cambridge silhouette: David Hunt, Kanwaljit Dulai, James Bowmaker (Institute of Ophthalmology, London), John Mollon (Cambridge); Hunt's chip stays forward; only Hunt is spoken"
   },
   {
+   "id": "a4-50b",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Keep one number in your head as we go: how many kinds of cone you have. We'll check it at the end.",
+   "say": "Keep one number in your head as we go: how many kinds of cone you have. We'll check it at the end.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the number 3 appears as a faint question-mark tile held at the corner; stays there until a4-61 (viewer task, paid off at a4-61)",
+   "u": "new line recorded 7 Dec 2026"
+  },
+  {
    "id": "a4-05",
    "scene": 4,
    "who": "narrator",
@@ -1335,6 +1347,18 @@
    "pic": "three small cut-paper icons pop up in turn: eye interior, gloves, a clean empty room"
   },
   {
+   "id": "a4-12b",
+   "scene": 4,
+   "who": "narrator",
+   "text": "One down, two to go.",
+   "say": "One down, two to go.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "a small tally of three empty circles; the first fills (counter, U5)",
+   "u": "new line recorded 7 Dec 2026"
+  },
+  {
    "id": "a4-13",
    "scene": 4,
    "who": "narrator",
@@ -1344,6 +1368,18 @@
    "tag": "",
    "src": "E2-19",
    "pic": "several specks in a row, each with its own small pile; every pile ends in the same mark"
+  },
+  {
+   "id": "a4-13b",
+   "scene": 4,
+   "who": "narrator",
+   "text": "Two down. One to go.",
+   "say": "Two down. One to go.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the second circle fills; one left (counter, U5)",
+   "u": "new line recorded 7 Dec 2026"
   },
   {
    "id": "a4-14",
@@ -1587,6 +1623,18 @@
    "tag": "[exhales]",
    "src": "E2-03,E2-02",
    "pic": "the row of books from acts 1 and 2, now paper, folding shut; the empty M slot in front"
+  },
+  {
+   "id": "a4-31b",
+   "scene": 4,
+   "who": "narrator",
+   "text": "One thing we're leaving for later: what your brain does with these numbers. A cone's number isn't a colour yet. That's the next episode.",
+   "say": "One thing we're leaving for later: what your brain does with these numbers. A cone's number isn't a colour yet. That's the next episode.",
+   "tags": [],
+   "tag": "",
+   "src": "reflection",
+   "pic": "the empty M slot stays in front; a faint grey brain outline fades up behind it and is held (scope line, U9)",
+   "u": "new line recorded 7 Dec 2026"
   },
   {
    "id": "a4-61",
@@ -2125,6 +2173,18 @@
    "pic": "hold on the single lit bar; the plate begins to fade to a plain poster ground"
   },
   {
+   "id": "a5-42",
+   "scene": 5,
+   "who": "narrator",
+   "text": "Your first guess is probably green. It is the one we call the green cone.",
+   "say": "Your first guess is probably green. It is the one we call the green cone.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-02,E2-17",
+   "pic": "the single lit bar turns the green the viewer expects, held on the plain poster ground; a6-01 breaks it (obvious guess, U7)",
+   "u": "new line recorded 7 Dec 2026"
+  },
+  {
    "id": "a6-01",
    "scene": 6,
    "who": "narrator",
@@ -2606,6 +2666,18 @@
    "tag": "[thoughtful]",
    "src": "E2-33",
    "pic": "the white frame, very slow push in"
+  },
+  {
+   "id": "a7-31",
+   "scene": 7,
+   "who": "narrator",
+   "text": "Dalton looked at a pink flower by candlelight and called it red. We have his word for it, and only his word.",
+   "say": "Dalton looked at a pink flower by candlelight and called it red. We have his word for it, and only his word.",
+   "tags": [],
+   "tag": "",
+   "src": "E2-26",
+   "pic": "the geranium plate by candlelight, his words in period type, \"what I called red\" (ending tie-back, U10)",
+   "u": "new line; Sam recorded the first wording 7 Dec 16:16, re-record needed after the fact-check (second sentence overclaimed)"
   },
   {
    "id": "a7-32",
