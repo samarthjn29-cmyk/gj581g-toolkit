@@ -37,6 +37,17 @@ Measured on PolyMatter, Search Party, Phil Edwards and Howtown; applies to every
 4. **Music-only endings:** every act ends on 2-4 s of music alone after the last word, lifted at most +6 dB (`--lift T:6`); the episode's end up to 10 s. **The bed never runs short:** mix-act-bed.py stops when the bed is shorter than the act; extend it with `scripts/extend-bed.py` (a loop crossfaded at a matching bar, as late as possible). Act 1 of WCL-E02 ran 24 s without music before this guard.
 5. Kept as is: the bed under the voice at -22 to -27 dB (the pocket); Sam's breaths left as recorded with the bed steady through them.
 
+## Hear the room: SFX-029 PeriodRoom (Sam, 7 Dec 2026: "Build hear the room")
+Foley in the 1844 (pre-1900) scenes can sit inside a real Georgian room; present-day scenes stay dry, so the ear hears
+the century change on the cut. Rooms are measured impulse responses from the Commissioner's House, Chatham (1704;
+Sonic Palimpsest, CC BY 4.0). `python3 scripts/room-sfx.py fetch` once per machine, then
+`python3 scripts/room-sfx.py one public/sfx/kit/<kit>/<file>.wav public/sfx/rooms/<file>__drawing.wav` (or `batch`),
+default room `drawing`, `--wet -6`. The cue then names `"id": "SFX-029", "file": "public/sfx/rooms/..."` at the same
+`volumeDb` as the dry file (the dry hit is levelled the same way); allow for the tail (up to about 1.1 s) before the next
+word. The reviewer checks: foley only (never the voice or bed), the room only after a cut into the past, at most one
+room change per act, and the credit line "Room acoustics: Sonic Palimpsest impulse response library (University of
+Kent), CC BY 4.0." in the description. On screen and in the script it is "a room of the time", never the real room.
+
 ## Output (`episodes_src/<EP>/gate3_<act>/SOUND_<clip>.md`)
 - A verdict line; MUST / SHOULD / TASTE with times and exact fixes (cue, seconds, dB).
 - **Listen list for Sam:** at most 5 timestamps, each with what to listen for ("does the riser feel earned at 1:40?",
