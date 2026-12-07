@@ -1,0 +1,213 @@
+"""lino_motion.py -- linocut animation that tells the story as Sam narrates it (Sam, 7 Dec 2026: "What i want is to use
+linocut with animations to tell a story as i am narrating it so it would be great if the screen shows what i am
+saying."). Every move is placed on a word of the narration, so the screen shows what is being said when it is said.
+
+One shot = one Scene on the one paper. Its pieces are printed ONCE through the press (linocut.py), each in a few
+variants, and moved per frame:
+  piece(name, draw|image, size)   our drawing printed as a flat linocut block (ink + saffron), cut out of the paper
+  photo_blocks(name, image)       a REAL photo as its two print blocks: its own colour block and its key ink
+                                  (the colour-block reveal: the photo prints in front of you; nothing added)
+  clone(piece)                    the same block printed again (copies of a strand cost nothing)
+Moves (t = seconds from the shot's start; use the word times the kit passes in):
+  land(p, t, x, y)        the block is pressed onto the paper (quick settle, 'paper_set' / 'press_thump' sound)
+  carve_on(p, t, sec)     the block is cut in along a gouged edge, left to right ('gouge_cut')
+  ink_in(p, t, sec)       a block inked in place, slowly ('ink_roller')
+  move(p, t, sec, x, y, scale, rot)   eased travel (puppetry)
+  lift(p, t)              the block lifts off ('paper_lift')
+  camera(t, sec, zoom, cx, cy)        a push into a point of the sheet
+Boil: every block cycles its printed variants on twos (default 8 a second), so a still block looks hand-printed and
+alive; set boil=0 for a block that must stay dead still (a real photo's blocks never boil: they are evidence).
+Output: an mp4 (30 fps, 1920x1080) + the sound events [(t, kind)] for LinoAct.sound().
+Run as a library: from lino_motion import Scene (scripts/assets on sys.path)."""
+import hashlib, json, math, os, subprocess, tempfile
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PRESS = os.path.join(HERE, "linocut.py")
+PAPER = np.array([239, 230, 210.])
+INK_C, SAFF_C, WHITE = (30, 23, 18), (232, 169, 42), (255, 255, 255)
+ease = lambda u: 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, u)))
+out_back = lambda u: 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2 if 0 <= u <= 1 else (0 if u < 0 else 1)
+
+
+def _press(mode, src_png, out, *flags):
+    subprocess.run(["python3", PRESS, mode, src_png, out, *flags], check=True, cwd=HERE)
+
+
+class Piece:
+    def __init__(self, name, variants, blend="normal", boil=8):
+        self.name, self.v, self.blend, self.boil = name, variants, blend, boil     # variants: list of RGBA uint8 arrays
+        self.keys = []          # (t, {x, y, s, r, a}) keyframes, eased between
+        self.reveal = None      # (t0, sec, kind) carve_on / ink_in
+        self.land_t = None
+        self.h, self.w = variants[0].shape[:2]
+
+    def state(self, t):
+        if not self.keys or t < self.keys[0][0]:
+            return None
+        prev = self.keys[0]
+        for k in self.keys[1:]:
+            if t < k[0]:
+                if not k[1].get("_travel", True):                     # a jump (land, carve): hold until its time
+                    return dict(prev[1])
+                u = ease((t - prev[0]) / max(1e-6, k[0] - prev[0]))
+                return {q: prev[1][q] + (k[1][q] - prev[1][q]) * u for q in "xysra"}
+            prev = k
+        return dict(prev[1])
+
+
+class Scene:
+    def __init__(self, dur, cache, fps=30, seed=7):
+        self.dur, self.fps, self.cache = dur, fps, cache
+        self.pieces, self.events, self.cam = [], [], []
+        self.spec = []          # what defines the render (hashed for the cache)
+        self.seed = seed
+        os.makedirs(cache, exist_ok=True)
+
+    # ---------------------------------------------------------------- printing the blocks (once each)
+    def _printed(self, key, make_src, mode, flags, n):
+        out = []
+        for k in range(n):
+            h = hashlib.sha1(f"{key}|{mode}|{flags}|{k}".encode()).hexdigest()[:12]
+            p = os.path.join(self.cache, f"{h}.png")
+            if not os.path.exists(p):
+                src = make_src()
+                with tempfile.TemporaryDirectory() as td:
+                    sp = os.path.join(td, "s.png"); src.save(sp); op = os.path.join(td, "o.jpg")
+                    _press(mode, sp, op, "--w", str(src.width), "--seed", str(self.seed * 100 + k), *flags)
+                    im = np.asarray(Image.open(op).convert("RGB"), float)
+                # cut the print out of its paper: only ink (darker than paper) or saffron counts as printed; the block's own
+                # paper never comes along (a pale box showed behind the tiny strand on a 2.2x push, 7 Dec 2026)
+                lum = im.mean(-1)
+                ink_a = np.clip((PAPER.mean() - lum - 45) / 35, 0, 1)
+                saff_a = np.clip((70 - np.sqrt(((im - np.array(SAFF_C, float)) ** 2).sum(-1))) / 30, 0, 1)
+                alpha = np.maximum(ink_a, saff_a)
+                Image.fromarray(np.dstack([im, alpha * 255]).astype(np.uint8), "RGBA").save(p)
+            out.append(np.asarray(Image.open(p).convert("RGBA")))
+        return out
+
+    def piece(self, name, draw, size, variants=3, boil=8, cuts=1.0):
+        """draw(d, w, h) draws ink / saffron / white shapes on a white canvas of `size`"""
+        w, h = size
+        def make():
+            c = Image.new("RGB", (w, h), WHITE); draw(ImageDraw.Draw(c), w, h); return c
+        src_key = hashlib.sha1(make().tobytes()).hexdigest()
+        p = Piece(name, self._printed(src_key, make, "flat", ("--cuts", str(cuts)) if cuts != 1 else (), variants), boil=boil)
+        self.pieces.append(p); self.spec.append(["piece", name, src_key, variants, boil]); return p
+
+    def photo_blocks(self, name, image_path, size=(1920, 1080)):
+        """a REAL photo as its two print blocks (colour, then key ink); they never boil (evidence stays still)"""
+        def make():
+            im = Image.open(image_path).convert("RGB")
+            s = max(size[0] / im.width, size[1] / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+            x0, y0 = (im.width - size[0]) // 2, (im.height - size[1]) // 2
+            return im.crop((x0, y0, x0 + size[0], y0 + size[1]))
+        key = hashlib.sha1(open(image_path, "rb").read()).hexdigest()
+        col = self._printed(key + "c", make, "ink", ("--block", "colour"), 1)[0].copy()
+        col[..., 3] = 255                                                       # the colour block is a full sheet, multiplied
+        key_ink = self._printed(key + "k", make, "ink", (), 1)[0].copy()
+        lum = key_ink[..., :3].astype(float).mean(-1)
+        key_ink[..., 3] = (np.clip((PAPER.mean() - lum) / (PAPER.mean() - 24), 0, 1) * 255).astype(np.uint8)
+        key_ink[..., :3] = np.array(INK_C, np.uint8)
+        a = Piece(name + "_colour", [col], blend="multiply", boil=0); b = Piece(name + "_key", [key_ink], boil=0)
+        self.pieces += [a, b]; self.spec.append(["photo", name, key]); return a, b
+
+    def clone(self, p, name=None):
+        q = Piece(name or p.name + "+", p.v, p.blend, p.boil); self.pieces.append(q); self.spec.append(["clone", q.name, p.name]); return q
+
+    # ---------------------------------------------------------------- moves
+    def _key(self, p, t, travel=True, sec=None, **st):
+        base = p.state(t) or {"x": 960, "y": 540, "s": 1.0, "r": 0.0, "a": 1.0}
+        if p.keys and sec is not None:                     # hold where it was until t, then travel for sec
+            p.keys.append((t, dict(base)))
+            t = t + sec
+        k = {**base, **st, "_travel": travel}
+        p.keys.append((round(t, 3), k)); p.keys.sort(key=lambda kv: kv[0])
+        self.spec.append(["key", p.name, round(t, 3), {q: round(v, 2) for q, v in st.items()}])
+
+    def land(self, p, t, x, y, s=1.0, r=0.0, sound="set"):
+        self._key(p, t, travel=False, x=x, y=y, s=s, r=r, a=1.0); p.land_t = t
+        if sound: self.events.append((t, sound))
+
+    def carve_on(self, p, t, sec, x, y, s=1.0, r=0.0):
+        self._key(p, t, travel=False, x=x, y=y, s=s, r=r, a=1.0); p.reveal = (t, sec, "carve")
+        self.events.append((t, "gouge"))
+
+    def ink_in(self, p, t, sec, x=960, y=540, s=1.0, sound="roller"):
+        self._key(p, t, travel=False, x=x, y=y, s=s, r=0.0, a=1.0); p.reveal = (t, sec, "ink")
+        if sound: self.events.append((t, sound))
+
+    def move(self, p, t, sec, **st):
+        self._key(p, t, sec=sec, **st)
+
+    def lift(self, p, t, sec=0.3, sound="lift"):
+        self._key(p, t, sec=sec, a=0.0)
+        if sound: self.events.append((t, sound))
+
+    def camera(self, t, sec, zoom, cx, cy):
+        self.cam.append((t, sec, zoom, cx, cy)); self.spec.append(["cam", t, sec, zoom, cx, cy])
+
+    # ---------------------------------------------------------------- render
+    def _cam(self, t):
+        z, cx, cy = 1.0, 960, 540
+        for t0, sec, zz, x, y in self.cam:
+            u = ease((t - t0) / sec) if t >= t0 else 0
+            z, cx, cy = z + (zz - z) * u, cx + (x - cx) * u, cy + (y - cy) * u
+        return z, cx, cy
+
+    def frame(self, t, paper_img):
+        canvas = paper_img.copy()
+        for p in self.pieces:
+            st = p.state(t)
+            if not st or st["a"] <= 0.01:
+                continue
+            k = 0 if p.boil <= 0 else int(t * p.boil) % len(p.v)
+            arr = p.v[k]
+            s = st["s"]
+            if p.land_t is not None and 0 <= t - p.land_t < 0.2:             # pressed down: a 3% settle
+                s *= 1 + 0.03 * (1 - out_back((t - p.land_t) / 0.2))
+            im = Image.fromarray(arr, "RGBA")
+            if abs(s - 1) > 1e-3 or abs(st["r"]) > 0.05:
+                im = im.resize((max(1, round(p.w * s)), max(1, round(p.h * s))), Image.BICUBIC)
+                if abs(st["r"]) > 0.05: im = im.rotate(st["r"], resample=Image.BICUBIC, expand=True)
+            a = np.asarray(im, float)
+            alpha = a[..., 3] / 255 * st["a"]
+            if p.reveal and t < p.reveal[0] + p.reveal[1]:                     # carve-on / ink-in: a gouged edge travels across
+                u = ease((t - p.reveal[0]) / p.reveal[1])
+                hh, ww = alpha.shape
+                yy, xx = np.mgrid[0:hh, 0:ww].astype(float)
+                rng = np.random.default_rng(hash(p.name) % 2 ** 32)
+                wob = np.interp(yy, np.linspace(0, hh, 40), rng.normal(0, 1, 40).cumsum() * (8 if p.reveal[2] == "carve" else 3))
+                alpha = alpha * ((xx + wob) < u * (ww + 60) - 30)
+            x0, y0 = round(st["x"] - a.shape[1] / 2), round(st["y"] - a.shape[0] / 2)
+            X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(1920, x0 + a.shape[1]), min(1080, y0 + a.shape[0])
+            if X1 <= X0 or Y1 <= Y0:
+                continue
+            src = a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, :3]; al = alpha[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None]
+            dst = canvas[Y0:Y1, X0:X1]
+            if p.blend == "multiply":
+                canvas[Y0:Y1, X0:X1] = dst * (1 - al) + dst * src / 255 * al
+            else:
+                canvas[Y0:Y1, X0:X1] = dst * (1 - al) + src * al
+        z, cx, cy = self._cam(t)
+        if z > 1.001:
+            w, h = 1920 / z, 1080 / z
+            x0 = min(max(cx - w / 2, 0), 1920 - w); y0 = min(max(cy - h / 2, 0), 1080 - h)
+            im = Image.fromarray(canvas.astype(np.uint8)).crop((round(x0), round(y0), round(x0 + w), round(y0 + h))).resize((1920, 1080), Image.BICUBIC)
+            return np.asarray(im)
+        return canvas.astype(np.uint8)
+
+    def render(self, out_dir, name, paper_path):
+        """renders once per spec (hash-named): returns (mp4 path, events)"""
+        h = hashlib.sha1(json.dumps([self.dur, self.spec], default=str).encode()).hexdigest()[:10]
+        out = os.path.join(out_dir, f"{name}_motion_{h}.mp4")
+        if not os.path.exists(out):
+            paper = np.asarray(Image.open(paper_path).convert("RGB").resize((1920, 1080)), float)
+            n = int(round(self.dur * self.fps))
+            ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", str(self.fps), "-i", "-",
+                                   "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
+            for i in range(n):
+                ff.stdin.write(self.frame(i / self.fps, paper).tobytes())
+            ff.stdin.close(); ff.wait()
+        return out, sorted(self.events)

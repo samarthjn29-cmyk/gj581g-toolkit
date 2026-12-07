@@ -11,7 +11,8 @@ Two modes, one paper, one ink set (cream paper #EFE6D2, ink #1E1712, saffron #E8
                       frames; real pages keep their own paper.
   flat   IMAGE OUT  : a drawn plate (dark = ink, saffron = saffron block, white = paper) printed as two blocks with
                       rough edges and ink speckle, the gouge marks only inside the dark block.
-usage: linocut.py carve|ink|flat IN.png OUT.png [--w 1920] [--seed 7] [--levels 0.30,0.70] [--colour] [--cuts 1.0]
+usage: linocut.py carve|ink|flat IN.png OUT.png [--block colour] (ink: print only the colour block)
+      linocut.py carve|ink|flat IN.png OUT.png [--w 1920] [--seed 7] [--levels 0.30,0.70] [--colour] [--cuts 1.0]
 Ground: linocut.py paper OUT.png  (the cream paper alone, 1920x1080).
 Footage: linocut.py inkclip IN.mp4 OUT.mp4 [--ss S] [--t S]  (real footage printed in the ink, 30 fps, 1080p).
 
@@ -201,6 +202,10 @@ out = paper(h, w)
 COLOUR = "--colour" in args
 if COLOUR:
     out = out * colour_block(src, k=6 if mode == "ink" else 4) / 255.0                                       # the colour block, multiplied into the paper
+BLOCK = opt("--block", "")
+if mode == "ink" and BLOCK == "colour":                    # one block of a two-block print: the picture's own colours only
+    out = paper(h, w) * colour_block(src, k=6) / 255.0
+    save(out, args[2]); sys.exit()
 if mode == "ink":
     # duotone (or, with --colour, the key block over the colour block): tone order kept exactly; paper grain shows through
     t = np.clip((lum - np.quantile(lum, 0.01)) / (np.quantile(lum, 0.99) - np.quantile(lum, 0.01) + 1e-6), 0, 1)

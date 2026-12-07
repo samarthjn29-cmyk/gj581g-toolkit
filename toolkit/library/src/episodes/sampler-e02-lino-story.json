@@ -1,0 +1,678 @@
+{
+ "themeId": "LOK-039",
+ "motionBlur": 6,
+ "finish": {},
+ "episodeId": "WCL-E02-act04-lino-story",
+ "note": "Linocut story test (word-cued animation), 7 Dec 2026",
+ "voice": {
+  "id": "NAR-013",
+  "file": "public/episodes/wcl-e02/04_lino_kit_test.wav",
+  "atSec": 0.0,
+  "tailSec": 0.3,
+  "fadeOutSec": 0.03
+ },
+ "music": [],
+ "audio": [
+  {
+   "id": "SFX-030",
+   "atSec": 1.48,
+   "volumeDb": -14,
+   "file": "public/sfx/kit/linocut/paper_set_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 3.99,
+   "volumeDb": -18,
+   "file": "public/sfx/kit/linocut/paper_lift_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 5.24,
+   "volumeDb": -12,
+   "file": "public/sfx/kit/linocut/press_thump_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 6.4,
+   "volumeDb": -16,
+   "file": "public/sfx/kit/linocut/gouge_cut_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 8.8,
+   "volumeDb": -14,
+   "file": "public/sfx/kit/linocut/paper_set_v2.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 11.66,
+   "volumeDb": -16,
+   "file": "public/sfx/kit/linocut/gouge_cut_v2.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 13.18,
+   "volumeDb": -18,
+   "file": "public/sfx/kit/linocut/ink_roller_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 15.6,
+   "volumeDb": -16,
+   "file": "public/sfx/kit/linocut/gouge_cut_v3.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 18.9,
+   "volumeDb": -14,
+   "file": "public/sfx/kit/linocut/paper_set_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 19.54,
+   "volumeDb": -14,
+   "file": "public/sfx/kit/linocut/paper_set_v2.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 20.37,
+   "volumeDb": -18,
+   "file": "public/sfx/kit/linocut/ink_roller_v2.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 22.82,
+   "volumeDb": -12,
+   "file": "public/sfx/kit/linocut/press_thump_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 23.76,
+   "volumeDb": -18,
+   "file": "public/sfx/kit/linocut/paper_lift_v2.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 24.78,
+   "volumeDb": -14,
+   "file": "public/sfx/kit/linocut/paper_set_v1.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 25.38,
+   "volumeDb": -14,
+   "file": "public/sfx/kit/linocut/paper_set_v2.wav"
+  },
+  {
+   "id": "SFX-030",
+   "atSec": 26.72,
+   "volumeDb": -14,
+   "file": "public/sfx/kit/linocut/paper_set_v1.wav"
+  }
+ ],
+ "beats": [
+  {
+   "id": "A_retina",
+   "beats": [
+    "LS-01",
+    "LS-02",
+    "LS-03"
+   ],
+   "start": 0.0,
+   "end": 7.26,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "VIS-084",
+    "SRC-167",
+    "MOT-018",
+    "LOK-039",
+    "VIS-016",
+    "TXT-010",
+    "SFX-030"
+   ],
+   "props": {
+    "startSec": -1,
+    "vignette": false,
+    "camera": {
+     "pan": 0,
+     "push": 0.0
+    },
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/press/A_retina_motion_f45526f728.mp4",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "video",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "specks, then the real retina printing in block by block",
+      "clipStartSec": 0.0
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-01",
+     0.0,
+     2.67
+    ],
+    [
+     "LS-02",
+     2.67,
+     4.83
+    ],
+    [
+     "LS-03",
+     4.83,
+     7.26
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-039",
+   "groundInTheme": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "specks, then the real retina printing in block by block",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/press/A_retina_motion_f45526f728.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "push": 0.0,
+    "clipStartSec": 0.0
+   },
+   "linoMotion": true,
+   "linoColour": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "THE RETINA · PHOTOGRAPH",
+      "atSec": 5.24,
+      "x": 120,
+      "y": 990,
+      "size": 24,
+      "plain": true,
+      "ink": "#1E1712",
+      "align": "left"
+     }
+    ],
+    "marks": [
+     {
+      "kind": "ring",
+      "at": [
+       1000,
+       500
+      ],
+      "atSec": 6.4,
+      "pen": true,
+      "carved": true,
+      "r": 220,
+      "ry": 200,
+      "pop": 4,
+      "offSec": 6.91
+     }
+    ]
+   }
+  },
+  {
+   "id": "B_speck",
+   "beats": [
+    "LS-04",
+    "LS-05"
+   ],
+   "start": 7.26,
+   "end": 13.13,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "VIS-084",
+    "SRC-167",
+    "MOT-018",
+    "LOK-039",
+    "VIS-016",
+    "TXT-010",
+    "SFX-030"
+   ],
+   "props": {
+    "startSec": -1,
+    "vignette": false,
+    "camera": {
+     "pan": 0,
+     "push": 0.0
+    },
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/press/B_speck_motion_8d39bd3ecb.mp4",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "video",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "a speck of tissue, pushed into: the DNA in it is tiny",
+      "clipStartSec": 0.0
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-04",
+     7.26,
+     10.58
+    ],
+    [
+     "LS-05",
+     10.58,
+     13.13
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-039",
+   "groundInTheme": true,
+   "shotType": "MEC",
+   "shotTypeWhy": "a speck of tissue, pushed into: the DNA in it is tiny",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/press/B_speck_motion_8d39bd3ecb.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "push": 0.0,
+    "clipStartSec": 0.0
+   },
+   "linoMotion": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "A tiny amount of DNA",
+      "atSec": 4.5,
+      "x": 960,
+      "y": 900,
+      "size": 88,
+      "plain": true,
+      "face": "headline",
+      "ink": "#1E1712",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "E2_lab",
+   "beats": [
+    "LS-06"
+   ],
+   "start": 13.13,
+   "end": 15.22,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "VIS-084",
+    "SRC-167",
+    "SRC-166",
+    "LOK-039",
+    "VIS-016",
+    "TXT-010",
+    "SFX-030"
+   ],
+   "props": {
+    "startSec": -1,
+    "vignette": false,
+    "camera": {
+     "pan": 0,
+     "push": 0.0
+    },
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/press/lab_instrument_strips_pexels31767911_inkclip_c01679ee99.mp4",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "video",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "a real lab, printed in our ink",
+      "clipStartSec": 0.0
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-06",
+     13.13,
+     15.22
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-039",
+   "groundInTheme": true,
+   "shotType": "FTM",
+   "shotTypeWhy": "a real lab, printed in our ink",
+   "groundClass": "FTG",
+   "groundClassWhy": "a real lab, printed in our ink",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-166",
+    "file": "public/assets/sources/lab_instrument_strips_pexels31767911.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "push": 0.0,
+    "printed": "public/assets/sources/linocut/press/lab_instrument_strips_pexels31767911_inkclip_c01679ee99.mp4",
+    "clipStartSec": 0.0
+   },
+   "overlay": {
+    "labels": [
+     {
+      "text": "A DNA LAB",
+      "atSec": 0.3,
+      "x": 120,
+      "y": 990,
+      "size": 24,
+      "plain": true,
+      "ink": "#1E1712",
+      "align": "left"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C_copies",
+   "beats": [
+    "LS-07",
+    "LS-08"
+   ],
+   "start": 15.22,
+   "end": 21.85,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "VIS-084",
+    "SRC-167",
+    "MOT-018",
+    "LOK-039",
+    "VIS-016",
+    "TXT-010",
+    "SFX-030"
+   ],
+   "props": {
+    "startSec": -1,
+    "vignette": false,
+    "camera": {
+     "pan": 0,
+     "push": 0.0
+    },
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/press/C_copies_motion_324f9ce860.mp4",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "video",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "one strand copied, the copies copied, millions",
+      "clipStartSec": 0.0
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-07",
+     15.22,
+     18.42
+    ],
+    [
+     "LS-08",
+     18.42,
+     21.85
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-039",
+   "groundInTheme": true,
+   "shotType": "DAT",
+   "shotTypeWhy": "one strand copied, the copies copied, millions",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/press/C_copies_motion_324f9ce860.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "push": 0.0,
+    "clipStartSec": 0.0
+   },
+   "linoMotion": true,
+   "overlay": {
+    "labels": [
+     {
+      "text": "Millions",
+      "atSec": 5.3,
+      "x": 960,
+      "y": 560,
+      "size": 180,
+      "plain": true,
+      "face": "headline",
+      "ink": "#E8A92A",
+      "align": "center"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D_copier",
+   "beats": [
+    "LS-09",
+    "LS-10"
+   ],
+   "start": 21.85,
+   "end": 26.67,
+   "component": "LayerStage",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-059",
+    "MOT-016",
+    "VIS-084",
+    "SRC-167",
+    "MOT-018",
+    "LOK-039",
+    "VIS-016",
+    "SFX-030"
+   ],
+   "props": {
+    "startSec": -1,
+    "vignette": false,
+    "camera": {
+     "pan": 0,
+     "push": 0.0
+    },
+    "worlds": [
+     {
+      "atSec": -1,
+      "srcId": "SRC-167",
+      "file": "public/assets/sources/linocut/press/D_copier_motion_89bd1d6d25.mp4",
+      "size": [
+       1920,
+       1080
+      ],
+      "kind": "video",
+      "zoom": 1.0,
+      "focus": [
+       0.5,
+       0.5
+      ],
+      "light": "none",
+      "why": "a photocopier for one line of a very, very long book",
+      "clipStartSec": 0.0
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-09",
+     21.85,
+     24.62
+    ],
+    [
+     "LS-10",
+     24.62,
+     26.67
+    ]
+   ],
+   "transitionIn": "cut",
+   "clean": true,
+   "themeId": "LOK-039",
+   "groundInTheme": true,
+   "shotType": "OBJ",
+   "shotTypeWhy": "a photocopier for one line of a very, very long book",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "footage",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/press/D_copier_motion_89bd1d6d25.mp4",
+    "size": [
+     1920,
+     1080
+    ],
+    "push": 0.0,
+    "clipStartSec": 0.0
+   },
+   "linoMotion": true
+  },
+  {
+   "id": "G_know",
+   "beats": [
+    "LS-11",
+    "LS-12"
+   ],
+   "start": 26.67,
+   "end": 31.45,
+   "component": "WhatWeKnow",
+   "assets": [
+    "TRN-001",
+    "LOK-010",
+    "MOT-013",
+    "VIS-054",
+    "LOK-039",
+    "VIS-016",
+    "SRC-167",
+    "SFX-030"
+   ],
+   "props": {
+    "title": "WHAT WE KNOW · WHOSE DNA",
+    "style": "board",
+    "field": "paper",
+    "newPerReturn": 1,
+    "numSize": 32,
+    "startSec": -0.6,
+    "lines": [
+     {
+      "text": "Taken from inside the eye",
+      "atSec": 0.5
+     }
+    ]
+   },
+   "beatTimes": [
+    [
+     "LS-11",
+     26.67,
+     29.14
+    ],
+    [
+     "LS-12",
+     29.14,
+     31.45
+    ]
+   ],
+   "transitionIn": "cut",
+   "themeId": "LOK-039",
+   "shotType": "TXT",
+   "shotTypeWhy": "the case list on the paper",
+   "groundClass": "PAPER",
+   "groundClassWhy": "the linocut paper: the one ground",
+   "ground": {
+    "kind": "photo",
+    "srcId": "SRC-167",
+    "file": "public/assets/sources/linocut/paper.jpg",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
+   },
+   "groundInTheme": true,
+   "clean": true
+  }
+ ]
+}

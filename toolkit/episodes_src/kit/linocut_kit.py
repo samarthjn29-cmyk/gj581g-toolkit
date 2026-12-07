@@ -43,9 +43,34 @@ def press(mode, src, *flags):
     return out
 
 
+# Colours (LINOCUT_STYLE.md 1a; Sam, 7 Dec 2026: "How will you decide on the colors of the various objects in the
+# video?"). Shape carries identity, so almost everything is key ink. Saffron marks the ONE thing the narration is
+# pointing at in that moment. A subject colour appears only where colour is the point, and the same thing always wears
+# the same ink across the series. New subject inks are added here, sampled from the real evidence, never invented.
+INKS = {
+    "ink": "#1E1712", "saffron": "#E8A92A", "paper": "#EFE6D2",
+    "cone_L": "#C8392B", "cone_M": "#4E8F4A", "cone_S": "#2F5DA8",      # theme LOK-039 cones, as printing inks
+    "retina": "from the photo",                                             # photo_blocks / ink --colour: its own block
+}
+
+
+def ink_of(name):
+    """the one ink a named thing is printed in; unknown names fail, so a colour is decided once and kept"""
+    assert name in INKS, f"'{name}' has no ink yet: add it to linocut_kit.INKS (sampled from its real evidence) or print it in key ink"
+    return INKS[name]
+
+
 # The act file for a linocut act: "themeId": "LOK-039" and no LiftFinish (LOK-038 adds a contrast curve and vignette
 # that would grade the paper); preflight switches to lino-check.py on LOK-039.
 ACT_HEADER = {"themeId": THEME, "motionBlur": 6}
+
+
+def clip_guard(path, start, need, sid):
+    """a video world must hold the whole shot from where it starts (Sam, 7 Dec 2026: the kit test's lab clip froze
+    on its last frame: a 6.3 s print was started at 8.5 s)"""
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(LIB, path)],
+                               capture_output=True, text=True, check=True).stdout)
+    assert start + need <= dur + 0.05, f"{sid}: clip {path} is {dur:.2f} s; starting at {start} it cannot cover the {need:.2f} s shot"
 
 
 class LinoAct(Act):
@@ -66,7 +91,7 @@ class LinoAct(Act):
         g = {"kind": "footage" if (real or file).endswith(".mp4") else "photo", "srcId": src, "file": real or file, "size": [1920, 1080], "push": push, **({"printed": file} if real else {})}
         if kind == "video":
             w["clipStartSec"] = g["clipStartSec"] = clip_start
-        return self.shot(beats, sid, "LayerStage", {"startSec": -1, "camera": {"pan": 0, "push": push}, "worlds": [w]},
+        return self.shot(beats, sid, "LayerStage", {"startSec": -1, "vignette": False, "camera": {"pan": 0, "push": push}, "worlds": [w]},
                          uses=["VIS-059", "MOT-016", PRESS, PRINTS, src] + list(uses), clean=True, themeId=THEME, groundInTheme=True,
                          shotType=shotType, shotTypeWhy=why, groundClass=ground_class, groundClassWhy=kw.pop("groundClassWhy", why), ground=g, **kw)
 
@@ -90,11 +115,36 @@ class LinoAct(Act):
         if not os.path.exists(os.path.join(LIB, out)):
             os.makedirs(os.path.join(LIB, OUT), exist_ok=True)
             subprocess.run(["python3", "scripts/assets/linocut.py", "inkclip", file, out, "--ss", str(clip_start), "--t", str(need)], cwd=LIB, check=True)
-        d = self._stage(beats, sid, out, src, why, kind="video", push=0.0, shotType=shotType, real=file, clip_start=clip_start, **kw)
+        clip_guard(out, 0.0, self.BEAT[beats[-1]][1] - self.BEAT[beats[0]][0], sid)
+        d = self._stage(beats, sid, out, src, why, kind="video", push=0.0, shotType=shotType, real=file, clip_start=0.0, **kw)   # the print already starts at clip_start (Sam 7 Dec: E2 froze on its last frame when this was clip_start)
         if exhibit:
             self.exhibit(d, exhibit)
         if sound:
             self.sound(sound, d["start"] + 0.05)
+        return d
+
+    def motion(self, beats, sid, build, why, shotType="MEC", **kw):
+        """a linocut animation cued to the narration (Sam, 7 Dec 2026: "the screen shows what i am saying"):
+        build(S, w) gets a lino_motion.Scene for the shot and w(word, after=None) -> seconds from the shot's start
+        (the same word lookup as the act), so every land / carve / move sits on the word it shows. Our drawings only:
+        real photos enter through S.photo_blocks (their own blocks, never boiled)."""
+        import sys
+        sys.path.insert(0, os.path.join(LIB, "scripts", "assets"))
+        from lino_motion import Scene
+        s0, s1 = self.BEAT[beats[0]][0], self.BEAT[beats[-1]][1]
+        S = Scene(round(s1 - s0 + 0.5, 2), os.path.join(LIB, OUT, "blocks"))
+        w = lambda word, after=None: round(self.word(word, None if after is None else after + s0) - s0, 2)
+        build(S, w)
+        clip, events = S.render(os.path.join(LIB, OUT), sid, os.path.join(LIB, PAPER))
+        rel = os.path.relpath(clip, LIB)
+        clip_guard(rel, 0.0, s1 - s0, sid)
+        d = self._stage(beats, sid, rel, PRINTS, why, kind="video", push=0.0, shotType=shotType, ground_class="PAPER",
+                        groundClassWhy="the linocut paper: the one ground", uses=["MOT-018"], **kw)
+        d["linoMotion"] = True
+        last = {}
+        for t, kind in events:
+            if t - last.get("_", -9) >= 0.4:                      # never two kit sounds within 0.4 s
+                self.sound(kind, s0 + t); last["_"] = t
         return d
 
     def sweep(self, beats, sid, src, file, at, why, colour=False, sec=1.4, exhibit=None, registered=None, **kw):

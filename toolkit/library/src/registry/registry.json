@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T14:52:45.664Z",
+ "generated": "2026-12-07T15:13:19.210Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5695,6 +5695,19 @@
    ],
    "status": "Active",
    "use": "Best use: small sounds of the press under about 1 in 3 cuts of a linocut act, on the action they name. Limit: never two kit sounds within 0.4 s; never over a stressed spoken word; press_thump max 2 per act; max 30 cues per act. Not for: acts in other looks.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MOT-018": {
+   "id": "MOT-018",
+   "folder": "3_Motion",
+   "name": "LinoMotion",
+   "paths": [
+    "scripts/assets/lino_motion.py",
+    "episodes_src/kit/linocut_kit.py (LinoAct.motion)"
+   ],
+   "status": "Active",
+   "use": "Best use: mechanisms, counts and analogies the narration describes (copying, doubling, a photocopier, a speck pushed into), each move on the word that names it. Limit: every move is placed on a narration word (no free-running motion); at most one camera push a shot; real photos only through photo_blocks (their own colour and key ink, nothing added, never boiled). Not for: dressing up a real photo or footage (they stay evidence), or text that the narration does not say.",
    "maxBeats": null,
    "maxShare": null
   }

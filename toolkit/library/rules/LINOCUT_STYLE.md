@@ -12,6 +12,16 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
 - **Inks:** key ink #1E1712 (every picture); saffron #E8A92A only for our marks (rings, underlines, highlights,
   the one number that matters); the subject's own colour as a second block only where colour is the point (the
   retina's red, the geranium's pink, the L / M / S cone colours, taken from the evidence).
+- **How each object's colour is decided** (Sam, 7 Dec 2026: "How will you decide on the colors of the various objects?"),
+  in this order, never more than three inks in a frame (key ink + saffron + one subject colour):
+  1. **Key ink by default.** Every object is printed in key ink; its shape, not its colour, says what it is.
+  2. **Saffron for the one thing the narration points at now** (the strand that matters, the line being copied, the
+     ring on "cones"). One saffron thing per moment; it moves as the words move. Never decoration.
+  3. **The subject's own colour only where colour is the point** (the retina's red, the cone colours, the geranium's
+     pink), sampled from the real evidence and printed as a second block. The same thing wears the same ink in every
+     act and episode (`linocut_kit.INKS` / `ink_of()`; a new subject ink is added there once).
+  4. **Real photos and footage keep their own colours**, printed as their own blocks; never recoloured to match.
+  5. Nothing else: no colour for mood, no colour-coding that the narration does not name.
 - **Type:** headline serif in key ink for words; mono caps for exhibit labels and sources. No halos on paper.
 
 ## 2. Evidence stays evidence (honesty rule)
@@ -66,4 +76,10 @@ Real pages and photos are exempt from the dull share (Sam, 7 Dec 2026).
   sound), sound (SFX-030). Prints land hash-named in `public/assets/sources/linocut/press/` under SRC-167; the real
   source rides in each shot's ground, so checks and credits trace it.
 - Carved marks: `carved: true` on a pen mark (ShotOverlay): chipped edge, 10 px, no glow. WhatWeKnow `field: "paper"`.
-- Test: `episodes_src/WCL-E02/lino_sampler/make_lino_kit_test.py` (act 4 window 17.41-48.86 s, built only from the kit).
+- **Animation told on the words** (Sam, 7 Dec 2026: "use linocut with animations to tell a story as i am narrating it"):
+  `library/scripts/assets/lino_motion.py` (MOT-018) and `LinoAct.motion(beats, sid, build, why)`. Blocks are printed once
+  (a few variants each) and moved per frame; every move sits on a narration word: land (pressed on), carve_on (cut in),
+  ink_in (rolled on), move (puppetry), lift, one camera push. Blocks boil through their variants on twos so stills look
+  hand-printed; real photos enter only as their own colour + key blocks (photo_blocks), never boiled. Render such acts
+  in parts of about 320 frames (memory).
+- Test: `episodes_src/WCL-E02/lino_sampler/make_lino_story_test.py` (word-cued); `make_lino_kit_test.py` (act 4 window 17.41-48.86 s, built only from the kit).

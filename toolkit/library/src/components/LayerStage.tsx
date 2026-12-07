@@ -109,6 +109,7 @@ export type LayerStageProps = {
   overlay?: { spectrum?: SpectrumStripProps };
   // a cut-on-action entry with no bare edge: every plane starts offset and settles (out-cubic); pair with
   // CutOnAction moveTo: false
+  vignette?: boolean; // false on the linocut paper (LOK-039, 7 Dec 2026): the paper is lit evenly, no darkened edge
   arrive?: { dir: "down" | "up" | "left" | "right"; px: number; sec?: number; atSec?: number }; // atSec: when the settle starts (a CutOnAction's leadSec)
   captionUntilSec?: number; // the static caption un-wipes from here (MOT-013)
   hitSec?: number; // the thump / sub lands here: the whole stage pops 1 -> 1.05 -> 1 in 0.1 s up, 0.35 s down (the picture hits with the sound; hit-check)
@@ -344,7 +345,7 @@ const MidPlate: React.FC<{ m: NonNullable<LayerStageProps["mid"]>; cam: XY }> = 
   return <Img src={src} style={{ position: "absolute", left: m.at[0] - m.w / 2 + cam[0], top: m.at[1] - h / 2 + cam[1], width: m.w, height: h, maxWidth: "none" }} />;
 };
 
-export const LayerStage: React.FC<LayerStageProps> = ({ worlds, mid, carry = [], camera = {}, caption, captionUntilSec, labels = [], tag, overlay, arrive, hitSec, startSec = 0 }) => {
+export const LayerStage: React.FC<LayerStageProps> = ({ worlds, mid, carry = [], camera = {}, caption, captionUntilSec, labels = [], tag, overlay, arrive, hitSec, startSec = 0, vignette = true }) => {
   useAssets([
     "VIS-059",
     "MOT-016",
@@ -453,7 +454,7 @@ export const LayerStage: React.FC<LayerStageProps> = ({ worlds, mid, carry = [],
           <Carried key={i} c={c} light={light} cam={[pan, 0]} uid={`${uid}-${i}`} />
         ))}
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, ${isLightTheme(t) ? "rgba(22,21,20,0.8)" : t.colors.dimMask} 100%)`, opacity: 0.55, pointerEvents: "none" }} />
+      {vignette ? <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, ${isLightTheme(t) ? "rgba(22,21,20,0.8)" : t.colors.dimMask} 100%)`, opacity: 0.55, pointerEvents: "none" }} /> : null}
       {overlay?.spectrum ? <SpectrumStrip {...overlay.spectrum} startSec={-1} /> : null}
       {labels.map((l, i) => (
         <Label key={`t${i}`} spec={l} />
