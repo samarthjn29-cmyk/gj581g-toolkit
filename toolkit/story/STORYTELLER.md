@@ -214,3 +214,4 @@ locked-audio acts the only edit is dropping whole lines; anything that needs a n
 - **U10 Ending ties back** to the opening object and names the human or wonder beat; end an episode on a person's own colour
   word where one exists.
 - **U11 Quotes are on-screen text**, read straight by Sam (no second voice).
+- Run both checks with one command: `sh toolkit/story/act_check.sh <script.json> 4,5,6,7` (story counts + repeat check; exit 1 on a FAIL or a stale callback).

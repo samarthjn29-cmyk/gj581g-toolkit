@@ -1283,7 +1283,9 @@
    "who": "narrator",
    "text": "So, as we said at the start, they copied short stretches of the colour-pigment genes. Then copied the copies. Millions of times over.",
    "say": "So, as we said at the start, they copied short stretches of the colour-pigment genes. Then copied the copies. Millions of times over.",
-   "tags": [],
+   "tags": [
+    "callback"
+   ],
    "tag": "",
    "src": "E2-19",
    "pic": "one short paper strip duplicates, then the copies duplicate, stacking into a tall printed pile; \"PCR\" small on screen"
@@ -1533,7 +1535,9 @@
    "who": "narrator",
    "text": "Last episode left one thing to hold: whether Young was right about Dalton. He was right about three. And wrong about which one.",
    "say": "Last episode left one thing to hold: whether Young was right about Dalton. He was right about three. And wrong about which one.",
-   "tags": [],
+   "tags": [
+    "callback"
+   ],
    "tag": "",
    "src": "E2-03,E2-14",
    "pic": "E01 callback card \"Hold that thought.\" folds into three paper shapes on one retina dot; one is lifted off and turned to show the wrong label"
@@ -1844,7 +1848,8 @@
    "text": "He already tried a filter idea once. The blue fluid. That went well.",
    "say": "[deadpan] He already tried a filter idea once. The blue fluid. That went well.",
    "tags": [
-    "deadpan"
+    "deadpan",
+    "callback"
    ],
    "tag": "[deadpan]",
    "src": "E2-06",
@@ -2008,7 +2013,7 @@
    "tags": [],
    "tag": "",
    "src": "E2-26",
-   "pic": "the 1995 passage alone, the person's words highlighted; no simulation on this card"
+   "pic": "the 1995 passage alone, the person's words highlighted; no simulation on this card; the modern deuteranope's words on screen as text, \"like the sky\" then \"red\", read straight (U11)"
   },
   {
    "id": "a5-31",
@@ -2293,7 +2298,7 @@
    ],
    "tag": "",
    "src": "E2-31",
-   "pic": "a teal stand-in swatch labelled STAND-IN; chip \"Austin Roorda\""
+   "pic": "a teal stand-in swatch labelled STAND-IN; chip \"Austin Roorda\"; Roorda's words on screen as text, \"absolutely pales by comparison\", read straight (U11)"
   },
   {
    "id": "a6-17",
@@ -2466,7 +2471,9 @@
    "who": "narrator",
    "text": "Earlier I promised you one footnote. What you see also depends on what you just looked at.",
    "say": "Earlier I promised you one footnote. What you see also depends on what you just looked at.",
-   "tags": [],
+   "tags": [
+    "callback"
+   ],
    "tag": "",
    "src": "E2-18",
    "pic": "act 3's footnote card returns"
@@ -2580,7 +2587,9 @@
    "who": "narrator",
    "text": "Ransome searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",
    "say": "Ransome searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",
-   "tags": [],
+   "tags": [
+    "callback"
+   ],
    "tag": "",
    "src": "E2-06,E2-33",
    "pic": "the watch-glass beside the white frame"
@@ -2609,5 +2618,14 @@
    "src": "reflection",
    "pic": "channel logo wink (with the wink sound)"
   }
+ ],
+ "handles": [
+  "Hunt's team",
+  "the speck",
+  "photocopier",
+  "the long book",
+  "three numbers",
+  "olo",
+  "the fold"
  ]
 }
