@@ -17,11 +17,9 @@ a5-54 | But nothing is filtering out the green. His middle number was simply nev
 a5-18 | With only two, lots of colours that look different to you land on the same pair. They fold onto one simpler scale. | E2-18,E2-36 | the paper fan from a5-50 opens across the swatch row, then folds: pairs of swatches land on top of each other onto a single line; "drawn simply" on screen
 a5-19 | Drawn simply, it's a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle. | E2-36 | a simple scale, ends labelled HIS 'BLUE' / HIS 'RED', grey point centred; tag DRAWN SIMPLY
 a5-20 | In daylight, a pink flower like his lands on the blue side of that grey. | E2-36 | a pink petal-dot settles just left of grey, on the blue side
-a5-55 | Bluish. A little washed out. Still on the blue side. | E2-36 | close on the gap between the petal-dot and grey
 a5-21 | Now light a candle. Candlelight has far less blue in it than daylight. | E2-26 | a candle flame drawn on the plate; the daylight wash yellows
 a5-22 | That missing blue nudges the same flower across the grey point. Onto the red side. | E2-36 | the petal-dot slides across grey and stops on the red side
 a5-56 | [short pause] The flower doesn't change. The light does. | E2-36 | AHA: split plate: the petal itself untouched, only the light wash shifting; no music sting
-a5-57 | And with only two numbers, that's enough to tip it over. | E2-36,E2-18 | the two bars beside the scale
 a5-24 | Here's a version on your screen. Simulated. A computer's best guess at which colours fold together. | E2-27 | SIMULATED label stays on screen for the whole demonstration, including the peak frame
 a5-25 | First, the real geranium in daylight. The pink you'd see. | E2-26 | real geranium photo, daylight, unaltered
 a5-26 | Now the same photo, computed for an eye with no middle-wave cone. | E2-27 | the photo re-renders as the deuteranope simulation; SIMULATED label visible
@@ -31,12 +29,10 @@ a5-29 | And this isn't only a computer talking. Hunt's team showed the same kind
 a5-30 | By day, in that person's words, like the sky. A little washed out. By candlelight, red. | E2-26 | the 1995 passage alone, the person's words highlighted; no simulation on this card
 a5-31 | Just what Dalton described. | E2-26 | Dalton's "what I called red" line laid beside it
 a5-32 | Look at it one more time. Daylight. [short pause] Then candle. | reflection | the simulated geranium, slowly relit once more; no text but SIMULATED
-a5-33 | A pink geranium, the kind he looked at by candlelight, all those years ago. | reflection | a faint engraved Kendal window behind the photo, from episode 1
 a5-34 | [long pause] For one second, this is as close as we can get to his flower. | reflection | the relit geranium alone, SIMULATED label still visible
 a5-35 | [exhales] And here's the limit. We can compute which colours fold together for him. Not what he'd call them. | E2-27 | the frame pulls back; the SIMULATED label grows larger
 a5-36 | We can't compute how they felt. | E2-27 | the photo stays; the label stays
 a5-37 | Whatever you see on your screen right now is yours. Not his. Nobody can be certain of another person's sensations. | E2-27 | the phone-screen frame from act 3 closes around the simulated flower
 a5-38 | [thoughtful] Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen. | reflection | the real daylight geranium photo returns, unaltered
-a5-39 | Losing one number doesn't blank a colour out. It folds colours together. | E2-18,E2-36 | FOLD CALLBACK: the two bars again, the paper fan folded shut on its line
 a5-58 | Now flip it. Picture just one kind of cone talking, on its own. The middle one. The one Dalton never had. | reflection | the bars swap: L and S drop flat, only M stands, glowing
 a5-41 | [short pause] What colour would that even be? | reflection | hold on the single lit bar; the plate begins to fade to a plain poster ground

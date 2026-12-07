@@ -1300,17 +1300,6 @@
    "pic": "a cut-paper photocopier spitting out the same single line; DRAWN SIMPLY tag (ANALOGY PLANTED)"
   },
   {
-   "id": "a4-51",
-   "scene": 4,
-   "who": "narrator",
-   "text": "The book is the DNA. The line is one short stretch of a gene.",
-   "say": "The book is the DNA. The line is one short stretch of a gene.",
-   "tags": [],
-   "tag": "",
-   "src": "E2-19",
-   "pic": "a huge paper book; one line glows; the copier turns it into a tall readable stack"
-  },
-  {
    "id": "a4-10",
    "scene": 4,
    "who": "narrator",
@@ -1906,17 +1895,6 @@
    "pic": "a pink petal-dot settles just left of grey, on the blue side"
   },
   {
-   "id": "a5-55",
-   "scene": 5,
-   "who": "narrator",
-   "text": "Bluish. A little washed out. Still on the blue side.",
-   "say": "Bluish. A little washed out. Still on the blue side.",
-   "tags": [],
-   "tag": "",
-   "src": "E2-36",
-   "pic": "close on the gap between the petal-dot and grey"
-  },
-  {
    "id": "a5-21",
    "scene": 5,
    "who": "narrator",
@@ -1950,17 +1928,6 @@
    "tag": "",
    "src": "E2-36",
    "pic": "AHA: split plate: the petal itself untouched, only the light wash shifting; no music sting"
-  },
-  {
-   "id": "a5-57",
-   "scene": 5,
-   "who": "narrator",
-   "text": "And with only two numbers, that's enough to tip it over.",
-   "say": "And with only two numbers, that's enough to tip it over.",
-   "tags": [],
-   "tag": "",
-   "src": "E2-36,E2-18",
-   "pic": "the two bars beside the scale"
   },
   {
    "id": "a5-24",
@@ -2068,17 +2035,6 @@
    "pic": "the simulated geranium, slowly relit once more; no text but SIMULATED"
   },
   {
-   "id": "a5-33",
-   "scene": 5,
-   "who": "narrator",
-   "text": "A pink geranium, the kind he looked at by candlelight, all those years ago.",
-   "say": "A pink geranium, the kind he looked at by candlelight, all those years ago.",
-   "tags": [],
-   "tag": "",
-   "src": "reflection",
-   "pic": "a faint engraved Kendal window behind the photo, from episode 1"
-  },
-  {
    "id": "a5-34",
    "scene": 5,
    "who": "narrator",
@@ -2138,17 +2094,6 @@
    "tag": "[thoughtful]",
    "src": "reflection",
    "pic": "the real daylight geranium photo returns, unaltered"
-  },
-  {
-   "id": "a5-39",
-   "scene": 5,
-   "who": "narrator",
-   "text": "Losing one number doesn't blank a colour out. It folds colours together.",
-   "say": "Losing one number doesn't blank a colour out. It folds colours together.",
-   "tags": [],
-   "tag": "",
-   "src": "E2-18,E2-36",
-   "pic": "FOLD CALLBACK: the two bars again, the paper fan folded shut on its line"
   },
   {
    "id": "a5-58",
@@ -2505,17 +2450,6 @@
    "pic": "the swatches hold"
   },
   {
-   "id": "a7-17a",
-   "scene": 7,
-   "who": "narrator",
-   "text": "Nobody can climb inside your head and check. Not even with a speck of DNA.",
-   "say": "Nobody can climb inside your head and check. Not even with a speck of DNA.",
-   "tags": [],
-   "tag": "",
-   "src": "E2-27,E2-19",
-   "pic": "the speck returns, small"
-  },
-  {
    "id": "a7-18",
    "scene": 7,
    "who": "narrator",
@@ -2525,17 +2459,6 @@
    "tag": "",
    "src": "E2-18,E2-02",
    "pic": "three bars beside two bars"
-  },
-  {
-   "id": "a7-18a",
-   "scene": 7,
-   "who": "narrator",
-   "text": "Two numbers. And a whole world of colour, folded to fit them.",
-   "say": "Two numbers. And a whole world of colour, folded to fit them.",
-   "tags": [],
-   "tag": "",
-   "src": "E2-36",
-   "pic": "the two bars fold the swatch fan"
   },
   {
    "id": "a7-19a",
@@ -2650,17 +2573,6 @@
    "tag": "",
    "src": "E2-33",
    "pic": "white frame, nothing else"
-  },
-  {
-   "id": "a7-28a",
-   "scene": 7,
-   "who": "narrator",
-   "text": "Not the screen. Not the light. You.",
-   "say": "Not the screen. Not the light. You.",
-   "tags": [],
-   "tag": "",
-   "src": "E2-33",
-   "pic": "the glass lifts away"
   },
   {
    "id": "a7-29",

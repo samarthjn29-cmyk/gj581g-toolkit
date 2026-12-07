@@ -6,7 +6,6 @@ a4-05 | What they've got are dried specks, taken from what they judged to be the
 a4-06 | Here's the catch. A speck of old, dried tissue like that holds only a tiny amount of DNA. | E2-19 | one thin paper strand, too faint to read, a magnifier over it showing blur
 a4-63 | So, as we said at the start, they copied short stretches of the colour-pigment genes. Then copied the copies. Millions of times over. | E2-19 | one short paper strip duplicates, then the copies duplicate, stacking into a tall printed pile; "PCR" small on screen
 a4-09 | Basically, a photocopier for one line of a very, very long book. | reflection | a cut-paper photocopier spitting out the same single line; DRAWN SIMPLY tag (ANALOGY PLANTED)
-a4-51 | The book is the DNA. The line is one short stretch of a gene. | E2-19 | a huge paper book; one line glows; the copier turns it into a tall readable stack
 a4-10 | If you're a sceptic... and you should be... here's your question. | reflection | the pile stops; a big paper question mark folds up
 a4-11 | How do you know that DNA is Dalton's, and not from someone who handled it? | E2-19 | a paper hand reaching toward the speck, freezing mid-air
 a4-12 | Fair question. They took samples from inside the eye. Sterile gloves. A fresh room. | E2-19 | three small cut-paper icons pop up in turn: eye interior, gloves, a clean empty room

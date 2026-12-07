@@ -111,7 +111,6 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 110,a4-06,narration,"Here's the catch. A speck of old, dried tissue like that holds only a tiny amount of DNA.",,OK,FC3 OK/NO CLAIM,FIX,5fb1c7751d0d,2026-12-02
 111,a4-63,narration,"So, as we said at the start, they copied short stretches of the colour-pigment genes. Then copied the copies. Millions of times over.",,OK,FC4 OK,,645ed11e6bd3,2026-12-07
 112,a4-09,narration,"Basically, a photocopier for one line of a very, very long book.",,NO CLAIM,,NO CLAIM,83b1ee450795,2026-12-02
-113,a4-51,narration,The book is the DNA. The line is one short stretch of a gene.,,OK,FC4 OK,,29bdeb20c69e,2026-12-07
 114,a4-10,narration,If you're a sceptic... and you should be... here's your question.,,NO CLAIM,,NO CLAIM,0d62358c8999,2026-12-02
 115,a4-11,narration,"How do you know that DNA is Dalton's, and not from someone who handled it?",,no claim,FC4 NO CLAIM,NO CLAIM,6c730004b90f,2026-12-02
 116,a4-12,narration,Fair question. They took samples from inside the eye. Sterile gloves. A fresh room.,,OK,,OK,1e38b915e894,2026-12-02
@@ -164,11 +163,9 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 163,a5-18,narration,"With only two, lots of colours that look different to you land on the same pair. They fold onto one simpler scale.",,OK,,OK,70c5b83e33cb,2026-12-02
 164,a5-19,narration,"Drawn simply, it's a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.",,OK,,OK,e491f0e5a51d,2026-12-02
 165,a5-20,narration,"In daylight, a pink flower like his lands on the blue side of that grey.",,OK,FC3 OK/NO CLAIM,FIX,d775f85d584c,2026-12-02
-166,a5-55,narration,Bluish. A little washed out. Still on the blue side.,,OK,FC4 OK,,37cfa3806daf,2026-12-07
 167,a5-21,narration,Now light a candle. Candlelight has far less blue in it than daylight.,,OK,,OK,24e06cf5179a,2026-12-02
 168,a5-22,narration,That missing blue nudges the same flower across the grey point. Onto the red side.,,OK,,OK,125558048686,2026-12-02
 169,a5-56,narration,The flower doesn't change. The light does.,,OK,FC4 OK,,8bac8dc97809,2026-12-07
-170,a5-57,narration,"And with only two numbers, that's enough to tip it over.",,OK,FC4 OK,,2f5480e73944,2026-12-07
 171,a5-24,narration,Here's a version on your screen. Simulated. A computer's best guess at which colours fold together.,,OK,,OK,7bde77cea30e,2026-12-02
 172,a5-25,narration,"First, the real geranium in daylight. The pink you'd see.",,OK,,OK,ddaca0335108,2026-12-02
 173,a5-26,narration,"Now the same photo, computed for an eye with no middle-wave cone.",,OK,,OK,6a82c856a289,2026-12-02
@@ -178,13 +175,11 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 177,a5-30,narration,"By day, in that person's words, like the sky. A little washed out. By candlelight, red.",,OK,,OK,f03c14fc377d,2026-12-02
 178,a5-31,narration,Just what Dalton described.,,OK,,OK,1c1c6569b089,2026-12-02
 179,a5-32,narration,Look at it one more time. Daylight. Then candle.,,NO CLAIM,,NO CLAIM,0dbb26909363,2026-12-02
-180,a5-33,narration,"A pink geranium, the kind he looked at by candlelight, all those years ago.",,OK,FC3 OK/NO CLAIM,OK,faa77c9d2d92,2026-12-02
 181,a5-34,narration,"For one second, this is as close as we can get to his flower.",,OK,FC3 OK/NO CLAIM,FIX,9b5c2a70f0b3,2026-12-02
 182,a5-35,narration,And here's the limit. We can compute which colours fold together for him. Not what he'd call them.,,OK,FC4 OK,OK,8885fd30cfaa,2026-12-02
 183,a5-36,narration,We can't compute how they felt.,,OK,,OK,be2e18894c02,2026-12-02
 184,a5-37,narration,Whatever you see on your screen right now is yours. Not his. Nobody can be certain of another person's sensations.,,OK,"voice-only reword after FC2 pass 2 item 1 (simulation shows grey, not sky-blue); claim E2-27 unchanged",OK,3090462e083c,2026-12-02
 185,a5-38,narration,"Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen.",,NO CLAIM,,NO CLAIM,9dab4c9517c3,2026-12-02
-186,a5-39,narration,Losing one number doesn't blank a colour out. It folds colours together.,,OK,,OK,b5f0a3384e08,2026-12-02
 187,a5-58,narration,"Now flip it. Picture just one kind of cone talking, on its own. The middle one. The one Dalton never had.",,OK,FC4 OK,,66e0ea893a1d,2026-12-07
 188,a5-41,narration,What colour would that even be?,,NO CLAIM,,NO CLAIM,1bcf1bcba7fa,2026-12-02
 189,a6-01,narration,Somebody actually tried it.,,OK,,OK,524c79badc99,2026-12-02
@@ -215,9 +210,7 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 214,a7-60,narration,"So colour isn't carried in the light, or held in the glass. It's made from what your cones report.",,OK,FC4 OK,,4e59946fb4db,2026-12-07
 215,a7-54,narration,"Which moves the question this whole series is about, one step. Whether your red is the same as my red.",,no claim,FC4 NO CLAIM,,4b41d4bbc714,2026-12-07
 216,a7-17,narration,We still can't say. Not really.,,OK,,OK,4cc89889e83a,2026-12-02
-217,a7-17a,narration,Nobody can climb inside your head and check. Not even with a speck of DNA.,,OK,,OK,da5bb04018ea,2026-12-02
 218,a7-18,narration,"But we know where it starts. For most of you, red starts as three numbers in your eye. Dalton's started as two.",,OK,FC3 OK/NO CLAIM,FIX,bfc78da1c692,2026-12-02
-219,a7-18a,narration,"Two numbers. And a whole world of colour, folded to fit them.",,OK,,OK,dec05a40f775,2026-12-02
 220,a7-19a,narration,Earlier I promised you one footnote. What you see also depends on what you just looked at.,,OK,,OK,0d4f3a18b081,2026-12-02
 221,a7-55,narration,"You can see that for yourself. Try this. Right now, on this screen.",,no claim,FC4 NO CLAIM,,7d97fb0f707a,2026-12-07
 222,a7-21,narration,A coloured patch is about to appear. Stare at the small dot in its middle. About thirty seconds.,,OK,,OK,f5c209f3ed43,2026-12-02
@@ -228,7 +221,6 @@ row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
 227,a7-26,narration,Your screen is showing plain white. That colour isn't in the light reaching you.,,OK,,OK,477eafa8a3c3,2026-12-02
 228,a7-27,narration,It's made by your own tired cones and visual system.,,OK,,OK,03427e741a5b,2026-12-02
 229,a7-28,narration,That colour was made by you.,,OK,,OK,ca2314ec5a06,2026-12-02
-230,a7-28a,narration,Not the screen. Not the light. You.,,OK,,OK,8dd4bf058756,2026-12-02
 231,a7-29,narration,"Ransome searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",,OK,FC3 OK/NO CLAIM,FIX,2f4a51720f76,2026-12-02
 232,a7-30,narration,And if your own visual system can paint a colour that isn't in the light... what else is it painting?,,OK,,OK,1dfdc9e11324,2026-12-02
 233,a7-32,narration,And don't forget to live well.,,NO CLAIM,,NO CLAIM,93b813a65e8f,2026-12-02
