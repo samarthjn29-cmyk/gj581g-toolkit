@@ -30,7 +30,7 @@ for f in files:
     ids = [l['id'] for l in L if l.get('scene') == scene]
     if not ids: out.append(f'## {os.path.basename(f)}\nNo script lines with scene "{scene}"; file name must be NN_<scene>.\n'); continue
     rep = os.path.join(a.voice_dir, f'.precheck_{scene}.md')
-    cmd = [sys.executable, os.path.join(HERE, 'audit_clip.py'), f, a.script, f'{ids[0]}-{ids[-1]}', '--out', rep]
+    cmd = [sys.executable, os.path.join(HERE, 'audit_clip.py'), f, a.script, f'{ids[0]}:{ids[-1]}', '--out', rep]
     if a.names: cmd += ['--names', a.names]
     subprocess.run(cmd, capture_output=True, text=True)
     txt = open(rep).read() if os.path.exists(rep) else '(audit failed to run)'

@@ -29,7 +29,8 @@ the register's list of Active and Planned devices (`src/registry/registry.json`:
    source link, how we would build it in our studio (Remotion / Three.js / Manim / Blender on Sam's Mac), cost S/M/L,
    and a 10-20 s sample idea; logged as "Pitched (weekly craft)". The six channels stay the standard to meet or beat;
    this lane is how we find what they do not do.
-3. **On request:** when Sam asks "make it more creative" or a reviewer says a part feels flat.
+3. **Before every episode start (Sam, 7 Dec 2026: "The creative director weekly sweep should run before every episode start so that we can find and incorporate new ideas in the new video."):** the sweep is run again, fresh, before an episode's topic and angle work begins (before Gate 0 and its idea pack), whatever day it is. Fire the scheduled task "Creative Director weekly sweep" (`mcp__claude-code-remote__fire_trigger`, id trig_01SMSSB3SQwSMP3EqLFHixjY) or run its prompt inline; it may be skipped only if a sweep ran within the last 3 days. Its pitches (including that week's craft pick) are read into the Gate 0 idea pack, and Sam picks what the new episode uses. The Monday run stays; this is an extra run, so every episode starts from ideas found that week.
+4. **On request:** when Sam asks "make it more creative" or a reviewer says a part feels flat.
 
 ## Where it looks (wide, then deep)
 - Explainer and documentary channels beyond the usual five: Vox, Johnny Harris, Veritasium, Steve Mould, Tom Scott,
