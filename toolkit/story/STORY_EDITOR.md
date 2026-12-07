@@ -56,6 +56,14 @@ deliberate. Not applied to WCL-E02 act 1 (approved and locked); item 13 applies 
     series or title card before the promise. (OPN: first line by 0:03 in 11 of 12; BUT inside 45 s in the logged
     examples; promise at 0:35-1:10 in 9 of 12, median about 0:50; no card in the first 50 s.)
 
+14. **Story counts (rule R7, 7 Dec 2026).** Run `python3 toolkit/story/story_metrics.py <script.json> --acts N --lines`
+    on the draft before reading it and paste the act's row into the notes. R1 questions at most 0.6 a minute and at most
+    one in the last 3 lines; R2 reversals at most 0.4 a minute; R3 jokes at most 0.5 a minute (PASS up to the limit,
+    WARN to twice it, FAIL beyond). A FAIL is a MUST (cut or turn the extra questions, merge the reversals) unless the
+    brief says why it is deliberate. The `run` column (lines in a row with no person, "you", number, quote or question)
+    is a heuristic: a run over 7 is a SHOULD to give the stretch a person or a screen. The script is the single source
+    of the numbers; do not hand-count. Study: `styles/STORYTELLING_SIX_CHANNELS_2026-12-07.md` section 5.
+
 ## What it returns (`story/storyteller/act<N>_notes.md`)
 
 - A verdict: **READY** (minor notes only), **REVISE** (line-level notes), or **REWRITE** (structure: the act

@@ -51,6 +51,11 @@ in order; act N+1 gets act N's final text so voice and callbacks carry over.
 9. **Recurring objects (Sam, 1 Dec 2026, objects study).** The brief names 2-3 objects for the episode; the draft brings each
    back 3-4 times across the acts, each time with a new meaning (a callback, not a repeat).
 
+**Check your own counts (R7, 7 Dec 2026).** Before returning a draft, run `python3 toolkit/story/story_metrics.py
+<script.json> --acts N --lines`: questions at most 0.6 a minute and one in the last 3 lines, reversals at most 0.4,
+jokes at most 0.5 (the channels' own medians are 0.3, 0.25 and 0.2). Fix any FAIL before returning; put the act's row at
+the top of the draft.
+
 ## What it returns (`story/storyteller/act<N>_draft.md`)
 
 - The act's script as numbered lines `a<N>-<nn>`: text, claim IDs used (or "reflection"), emotion tag, and a
