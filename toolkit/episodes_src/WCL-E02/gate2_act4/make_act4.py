@@ -136,10 +136,12 @@ say(e1, "A tiny amount", word("tiny"), 1060, 470, size=92, lines=["of DNA"])   #
 cue("SFX-006", word("catch") + 0.4, -22.0); cue("SFX-026", word("tiny") + 0.6, -26.0)   # on each landing (setDown 0.6 s)
 
 # ================================================================ E2 · TODAY (30.54-35.83): a lab's multichannel pipette today (dissolve: a change of world)
-PIP = ("SRC-081", SRC + "lab_multichannel_pipette_cdc_unsplash.jpg", [1920, 1280])
-e2 = A.photo_stage(B(12, 13), "E2_lab", *PIP[:2], PIP[2], "a lab copying samples today, full frame, no words on it (stock never under a caption)", zoom=1.08, focus=(0.5, 0.5), push=0.03,
+PIP = ("SRC-166", SRC + "lab_instrument_strips_pexels31767911.mp4", [1920, 1080])   # Sam 7 Dec (Gate 2): fresh, not old lab stock; card "B: tubes into machine" (A matched act 1 M_result)
+e2 = A.photo_stage(B(12, 13), "E2_lab", *PIP[:2], PIP[2], "tube strips set into a lab instrument today, full frame, no words on it (stock never under a caption)", zoom=1.0, focus=(0.5, 0.5), push=0.0,
                    theme=FOREST, shotType="FTM", shotTypeWhy="a lab today full frame (Search Party / PolyMatter present-day footage)", groundClass="FTG", groundClassWhy="the shot's own real photograph, full frame",
-                   callback={"of": "act 1 L_copies", "why": "'as we said at the start' sends the viewer back to the copying act 1 described; this is the one lab picture of that copying"})
+                   callback={"of": "act 1 L_copies", "why": "'as we said at the start' sends the viewer back to the copying act 1 described; a fresh clip of that copying: the samples going into a machine"})
+w_ = e2["props"]["worlds"][0]; w_.update({"kind": "video", "clipStartSec": 8.5})   # real motion: strips go in, the lid starts to close
+e2["ground"].update({"kind": "footage", "clipStartSec": 8.5, "push": 0.0})   # 1080p source: no push or zoom (footage-res-check); the clip moves on its own
 cue("SFX-024", e2["start"] - 0.2, -26.0)
 
 # ================================================================ E3 · COPIES OF COPIES (35.83-39.26): 1 -> 8 -> 1,000 dots, doubling

@@ -24,7 +24,7 @@ Times are act seconds on 04_page.mp3 (NAR-013, 244.98 s). Act-wide: every made g
 
 ## E2_lab · E2 · TODAY · 30.54-35.83
 - **Line:** "So, as we said at the start, they copied short stretches of the colour-pigment genes."
-- **Subject:** SRC-081 a multichannel pipette in a lab today, full frame, nothing on it (stock never under a caption).
+- **Subject (Gate 2, Sam 7 Dec: fresh, not old lab stock; card "B: tubes into machine"):** SRC-166 Pexels 31767911, a gloved hand sets strips of small tubes into a round lab instrument, from 8.5 s in, full frame, a 3% push, nothing on it; never labelled PCR.
 - **World and why:** a change of world (the drawing -> a lab today), so the act's one slow dissolve (1.2 s). Callback of act 1's copying shot: "as we said at the start".
 - **Entry:** dissolve from E1. **Action:** 3% push only. **Exit:** hard cut. **Eye out:** centre -> E3's grid. **Sound:** SFX-024 under the dissolve.
 

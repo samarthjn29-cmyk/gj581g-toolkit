@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T13:22:22.590Z",
+ "generated": "2026-12-07T13:31:08.898Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5606,6 +5606,18 @@
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 4 B1, \"Cambridge\" half of the split. Limit: max 2 beats per episode (one shot). Not for: naming a college.",
+   "maxBeats": 2,
+   "maxShare": null
+  },
+  "SRC-166": {
+   "id": "SRC-166",
+   "folder": "11_Sources",
+   "name": "LabInstrumentTubeStrips_Pexels31767911",
+   "paths": [
+    "public/assets/sources/lab_instrument_strips_pexels31767911.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 4 E2, \"they copied short stretches of the genes\" (the samples go into a machine). Limit: max 2 beats per episode (one shot). Not for: Hunt's own lab or 1995; never labelled PCR.",
    "maxBeats": 2,
    "maxShare": null
   }

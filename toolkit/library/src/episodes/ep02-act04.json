@@ -1023,7 +1023,7 @@
     "MOT-013",
     "VIS-059",
     "MOT-016",
-    "SRC-081",
+    "SRC-166",
     "LOK-037",
     "VIS-016",
     "TRN-030"
@@ -1032,25 +1032,26 @@
     "worlds": [
      {
       "atSec": -1,
-      "srcId": "SRC-081",
-      "file": "public/assets/sources/lab_multichannel_pipette_cdc_unsplash.jpg",
+      "srcId": "SRC-166",
+      "file": "public/assets/sources/lab_instrument_strips_pexels31767911.mp4",
       "size": [
        1920,
-       1280
+       1080
       ],
-      "kind": "image",
-      "zoom": 1.08,
+      "kind": "video",
+      "zoom": 1.0,
       "focus": [
        0.5,
        0.5
       ],
       "light": "none",
-      "why": "a lab copying samples today, full frame, no words on it (stock never under a caption)"
+      "why": "tube strips set into a lab instrument today, full frame, no words on it (stock never under a caption)",
+      "clipStartSec": 8.5
      }
     ],
     "camera": {
      "pan": 0,
-     "push": 0.03
+     "push": 0.0
     },
     "startSec": -1
    },
@@ -1069,19 +1070,20 @@
    "transitionIn": "dissolve",
    "clean": true,
    "ground": {
-    "kind": "photo",
-    "srcId": "SRC-081",
-    "file": "public/assets/sources/lab_multichannel_pipette_cdc_unsplash.jpg",
+    "kind": "footage",
+    "srcId": "SRC-166",
+    "file": "public/assets/sources/lab_instrument_strips_pexels31767911.mp4",
     "size": [
      1920,
-     1280
+     1080
     ],
-    "zoom": 1.08,
+    "zoom": 1.0,
     "focus": [
      0.5,
      0.5
     ],
-    "push": 0.02
+    "push": 0.0,
+    "clipStartSec": 8.5
    },
    "themeId": "LOK-037",
    "groundInTheme": true,
@@ -1091,7 +1093,7 @@
    "groundClassWhy": "the shot's own real photograph, full frame",
    "callback": {
     "of": "act 1 L_copies",
-    "why": "'as we said at the start' sends the viewer back to the copying act 1 described; this is the one lab picture of that copying"
+    "why": "'as we said at the start' sends the viewer back to the copying act 1 described; a fresh clip of that copying: the samples going into a machine"
    },
    "transition": {
     "durSec": 1.2
