@@ -551,7 +551,11 @@ rsay(w3, "Sky blue,", word("pink", 243.5), 1420, 420, size=110, align="center", 
 w3["turn"] = True
 
 # ---------------------------------------------------------------- joins: hard cuts; the reverse prints are the act's turns
+# Sam, Gate 2 (7 Dec 2026): "Hold 2 s of silence" after the closing question before act 5
+HOLD = 2.0
 A.finish({}, len(ROWS), ACT_END)
+A.shots[-1]["end"] = ACT_END = round(ACT_END + HOLD, 2)
+A.shots[-1]["holdWhy"] = "Sam, Gate 2, 7 Dec 2026: 'Hold 2 s of silence' after the closing question"
 audio = A.audio()
 music = [{"id": "MUS-023", "at": 0.0, "until": ACT_END, "shots": "A-W3", "underVoiceDb": "pocket"},
          {"id": "MUS-010", "at": word("not", 144.5) - 0.3, "shots": "O", "note": "the act's turn: 'Not red. Green.'"}]

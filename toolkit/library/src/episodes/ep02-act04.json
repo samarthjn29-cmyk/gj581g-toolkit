@@ -8,14 +8,14 @@
   "id": "NAR-013",
   "file": "public/episodes/wcl-e02/04_page.mp3",
   "atSec": 0.0,
-  "tailSec": 0.0,
+  "tailSec": 1.8,
   "fadeOutSec": 0.03
  },
  "music": [
   {
    "id": "MUS-023",
    "at": 0.0,
-   "until": 244.78,
+   "until": 246.78,
    "shots": "A-W3",
    "underVoiceDb": "pocket"
   },
@@ -3461,7 +3461,7 @@
     "E02-A4-96"
    ],
    "start": 242.52,
-   "end": 244.78,
+   "end": 246.78,
    "component": "SwatchRows",
    "assets": [
     "TRN-001",
@@ -3529,7 +3529,8 @@
      }
     ]
    },
-   "turn": true
+   "turn": true,
+   "holdWhy": "Sam, Gate 2, 7 Dec 2026: 'Hold 2 s of silence' after the closing question"
   }
  ]
 }
