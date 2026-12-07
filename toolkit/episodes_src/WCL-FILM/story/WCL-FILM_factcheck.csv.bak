@@ -1,318 +1,318 @@
 row,line,where,text,cited,verdict,fix,first_verdict,hash,checked
-1,f0-02,narration,A surgeon cuts the back off a dead man's eye.,,,,,,
-2,f0-03,narration,"He holds it up, like a tiny window. And looks through it, at something scarlet.",,,,,,
-3,f0-04,narration,The dead man asked him to.,,,,,,
-4,f0-05,narration,Make your guess. Does the scarlet still look scarlet to him?,,,,,,
-5,f0-06,narration,Pin it somewhere. You'll need it later.,,,,,,
-6,f0-07,narration,The dead man is John Dalton.,,,,,,
-7,f0-08,narration,"To him, a pink flower looked almost sky-blue by day. He wanted to know why.",,,,,,
-8,f0-09,narration,So badly that he gave his eyes to science to find out.,,,,,,
-9,f0-10,narration,"He never found out. But his eyes held the real answer all along, in what was left of them, for about a hundred and fifty years.",,,,,,
-10,f0-11,narration,And that answer leads somewhere he could never have pictured. To a colour that five people say no one had seen before.,,,,,,
-11,f0-12,narration,So here's what this film is really about. Where the colour you see is actually made.,,,,,,
-12,f0-13,narration,We'll test five suspects. The flower. The light. The eye. And two more you carry around with you. Then we'll get to the answer.,,,,,,
-13,f0-14,narration,It starts with a flower.,,,,,,
-14,f1-01,narration,"So, here's the story. Kendal, in the north of England. An autumn evening, seventeen ninety-two.",,,,,,
-15,f1-02,narration,A young teacher named John Dalton is looking at a flower by candlelight. A geranium. Nothing rare. The kind you've probably walked past this week.,,,,,,
-16,f1-03,narration,"Quick picture of him. He's a Quaker. Plain clothes, plain words. And he writes everything down.",,,,,,
-17,f1-04,narration,"For more than fifty years, he'll keep a diary of the weather. Every single day.",,,,,,
-18,f1-05,narration,"By day, this flower has always looked to him almost exactly sky-blue.",,,,,,
-19,f1-06,narration,"Tonight, by the candle, it's different. In his own words, it is ""astonishingly changed"". It's now what he calls red.",,,,,,
-20,f1-07,narration,He takes it for granted that everyone will see the same change. So he asks around.,,,,,,
-21,f1-08,narration,So who's right about this flower?,,,,,,
-22,f1-09,narration,His friends say it looks much the same by candle as by day. Only one person sees what Dalton sees.,,,,,,
-23,f1-10,narration,"His brother, Jonathan.",,,,,,
-24,f1-11,narration,"John wrote that his brother ""saw it in the same light as myself"".",,,,,,
-25,f1-12,narration,"There's another story about those two. It comes from a biography written long after John died, so it may have grown in the telling.",,,,,,
-26,f1-13,narration,"John passes a shop window in Kendal and buys his mother a pair of stockings. To him, a sensible dark colour.",,,,,,
-27,f1-14,narration,"His mother opens the present and says, ""They're as red as a cherry, John!""",,,,,,
-28,f1-15,narration,Both sons just see dark.,,,,,,
-29,f1-16,narration,"Two grown men, one pair of stockings, and a mother who is quite sure she's right.",,,,,,
-30,f1-17,narration,And here's the thing. They aren't rare. About eight in a hundred men of European descent have some trouble telling certain reds and greens apart.,,,,,,
-31,f1-18,narration,Maybe someone you know.,,,,,,
-32,f1-19,narration,"Nobody has ever told them their red is different. They use the same colour names as everyone else. Grass, cherries, sky.",,,,,,
-33,f1-20,narration,"Dalton, though, is a scientist. Knowing he's different isn't enough. He wants to know why.",,,,,,
-34,f1-21,narration,"About two years later, he takes it to the experts. Manchester, the last day of October, seventeen ninety-four.",,,,,,
-35,f1-22,narration,"He stands up in front of the town's Literary and Philosophical Society. The Lit and Phil, for short.",,,,,,
-36,f1-23,narration,He reads them his first paper. And the subject is his own eyes.,,,,,,
-37,f1-24,narration,"It's careful work. He lists colours one by one, with examples anyone can check.",,,,,,
-38,f1-25,narration,"Here's one. The face of a laurel leaf, he says, is a good match to a stick of red sealing-wax. The wax people once used to seal letters.",,,,,,
-39,f1-26,narration,"To you, about as far apart as two things get. To him, a match.",,,,,,
-40,f1-27,narration,Then the band of colours from a prism. That's a triangle of glass that throws colours on a wall.,,,,,,
-41,f1-28,narration,"The red end, he wrote, looks to him ""little more than a shade, or defect of light"". Almost no light at all.",,,,,,
-42,f1-29,narration,Then he offers an explanation. Your eye isn't hollow. It's filled with clear fluids. The biggest is the clear jelly inside your eye.,,,,,,
-43,f1-31,narration,"His guess is that, in his eyes, that jelly isn't clear. It's tinted. In his words, ""probably some modification of blue"".",,,,,,
-44,f1-32,narration,"And honestly, it makes sense. Think of looking at the world through blue glass.",,,,,,
-45,f1-33,narration,"The tint soaks up much of the red and the green light. Reds and greens both look duller, and more like each other.",,,,,,
-46,f1-34,narration,"And at some point, he asks for exactly that: for his eyes to be examined after he dies. His biographer called it his ""strongly expressed wish"".",,,,,,
-47,f1-36,narration,"One thing, so you know what this isn't. This film is about where colour is made. Not colour names, not paint, not colour psychology.",,,,,,
-48,f1-35,narration,"So, where does colour actually live? Five suspects. First up, the flower itself.",,,,,,
-49,f1-37,narration,"But a blue tint only explains colours if we know what colour is. And on that, Dalton leans on a man who died long before he was born. Isaac Newton.",,,,,,
-50,f2-01,narration,"Which takes us back to sixteen sixty-six. At least, that's the date Newton gives, years later.",,,,,,
-51,f2-02,narration,He's twenty-three. And he's just bought a triangular glass prism.,,,,,,
-52,f2-03,narration,He darkens his room. He makes a small hole in his window shutter. And he lets in one thin beam of sunlight.,,,,,,
-53,f2-04,narration,"He puts the prism in the beam. And on the far wall, a long band of colours appears. Red to violet.",,,,,,
-54,f2-05,narration,"At the time, most people believed something simple. White light is pure. The glass changes it, and that makes the colours.",,,,,,
-55,f2-06,narration,Newton suspects it's the other way round. So he sets up what he'll call the crucial experiment.,,,,,,
-56,f2-07,narration,"He lets just one colour through a hole in a board. Say, the blue. Then he sends it through a second prism.",,,,,,
-57,f2-08,narration,"If the glass makes colour, the second prism should turn it into something else. It doesn't.",,,,,,
-58,f2-09,narration,"A colour on its own, he wrote, ""obstinately retained its colour"". Whatever he did to it.",,,,,,
-59,f2-10,narration,"Stubborn stuff, light.",,,,,,
-60,f2-11,narration,"Then he runs it backwards. He gathers the spread-out colours with a lens. Where they meet, they make white again.",,,,,,
-61,f2-12,narration,So the prism isn't making the colours.,,,,,,
-62,f2-13,narration,It's sorting them.,,,,,,
-63,f2-14,narration,Every kind of ray was in the sunlight all along. The glass just spreads them out.,,,,,,
-64,f2-15,narration,"If you've ever seen a little rainbow thrown on a wall by a window or a glass, you've seen the first half of his experiment.",,,,,,
-65,f2-16,narration,"Decades later, he publishes a book called Opticks. And in it there's a sentence that's easy to read past.",,,,,,
-66,f2-17,narration,"He wrote: ""For the rays to speak properly are not coloured."" In plain words, strictly speaking, the rays have no colour.",,,,,,
-67,f2-18,narration,"All they have, he says, is ""a certain power and disposition to stir up a sensation of this or that colour"". A kind of push.",,,,,,
-68,f2-19,narration,But a geranium and a leaf still look different. Newton has an answer for that too.,,,,,,
-69,f2-20,narration,"Things send back some kinds of light more than others. The leaf sends back one mix, the geranium another. Neither paints the light. Each chooses from it.",,,,,,
-70,f2-21,narration,"And candlelight has far less blue in it than daylight. So by candle, Dalton's flower has a different mix to choose from.",,,,,,
-71,f2-22,narration,So the colour isn't in the flower. Or in the light. It happens where the light meets whoever is looking.,,,,,,
-72,f2-23,narration,"Two down, three to go.",,,,,,
-73,f2-24,narration,Which means Dalton's blue-jelly idea is still standing. A tint inside the eye would change which rays arrive.,,,,,,
-74,f2-25,narration,And how do you check that? Someone has to open one up. And Dalton only has two.,,,,,,
-75,f3-01,narration,"Now, back to Manchester. July, eighteen forty-four. Someone is about to do exactly that.",,,,,,
-76,f3-02,narration,"John Dalton is seventy-seven now, and famous. His theory of the atom has made his name.",,,,,,
-77,f3-03,narration,"On the evening of the twenty-sixth, he makes one last entry in that weather diary. He wrote: ""Little rain this day.""",,,,,,
-78,f3-04,narration,"Early the next morning, he's found collapsed in his room. He dies before a doctor can get there.",,,,,,
-79,f3-05,narration,The doctor who comes is a surgeon named Joseph Ransome. The surgeon from the start of this film. All he can do now is what Dalton asked.,,,,,,
-80,f3-06,narration,"The next day, Ransome looks at the eyes where they are. They look normal. So he removes them, to study them properly.",,,,,,
-81,f3-07,narration,"He collects the fluids of the first eye into watch-glasses. Small, shallow, curved glass dishes, like the glass over a pocket watch's face.",,,,,,
-82,f3-08,narration,"The clear liquid at the front, he writes, is ""perfectly pellucid"". See-through. And the jelly, the one Dalton blamed, is ""also perfectly colourless"".",,,,,,
-83,f3-09,narration,The lens is a little yellowish. Normal at his age. Most people's lenses yellow a bit as they get older. No blue.,,,,,,
-84,f3-10,narration,Now the second eye. Remember the guess?,,,,,,
-85,f3-11,narration,"He cuts away the back, holds it up like a little window, and looks through it at things that are scarlet and green.",,,,,,
-86,f3-12,narration,"If Dalton is right, the scarlet should look dull and dark.",,,,,,
-87,f3-13,narration,"It doesn't. The difference between the colours, Ransome writes, ""was as great as ever"".",,,,,,
-88,f3-14,narration,It might be the most literal attempt in history to see the world through someone else's eyes. And the world looks just as it always did.,,,,,,
-89,f3-15,narration,So Dalton's theory is wrong. Not a little wrong.,,,,,,
-90,f3-16,narration,Ransome talks it over with a Scottish scientist who studied light. They agree on where the trouble lies.,,,,,,
-91,f3-17,narration,"In their words, ""some deficient sensorial or perceptive power, rather than from any peculiarity in the eye itself"".",,,,,,
-92,f3-18,narration,"In plain words, the eye was fine as a window. Whatever was different was in the part that does the sensing.",,,,,,
-93,f3-19,narration,"A couple of weeks later, Manchester gives Dalton a public funeral. Tens of thousands of people file past his coffin.",,,,,,
-94,f3-20,narration,Very few of them know his eyes have already been taken out.,,,,,,
-95,f3-21,narration,"And Ransome doesn't throw them away. He keeps them dried, in air, not in any fluid. And fragments survive.",,,,,,
-96,f3-22,narration,"First a Manchester student hall named after Dalton keeps them. Then the Lit and Phil, where he read his first paper.",,,,,,
-97,f3-23,narration,They narrowly survive wartime air raids. Not a sentence you expect to say about an eye.,,,,,,
-98,f3-24,narration,"Today they're with the Science Museum Group, in Manchester. Listed simply as ""Remains of John Dalton's eyes"".",,,,,,
-99,f3-25,narration,"Three down, two to go.",,,,,,
-100,f3-26,narration,"Ransome's guess about the sensing part is a good one. But in eighteen forty-four, nobody can look at that part closely enough to check.",,,,,,
-101,f4-01,narration,"Meanwhile, out in the world, that difference was starting to matter.",,,,,,
-102,f4-02,narration,"Edinburgh, eighteen fifty-five. Out comes what's been called the first book on colour blindness.",,,,,,
-103,f4-03,narration,"Look at its subtitle. ""The danger attending the present system of railway and marine coloured signals.""",,,,,,
-104,f4-04,narration,Trains and ships were talking in colour. And not everyone heard the same thing.,,,,,,
-105,f4-05,narration,The book even reprinted a letter from James Clerk Maxwell.,,,,,,
-106,f4-06,narration,"His colour top: paper discs on a spinning top. Spin it, and the colours blur into one you can measure.",,,,,,
-107,f4-07,narration,"Later, he wrote to an old friend about one of his students.",,,,,,
-108,f4-08,narration,"He wrote: ""I have got a good specimen of colour blindness in my class. I experimented on him yesterday.""",,,,,,
+1,f0-02,narration,A surgeon cuts the back off a dead man's eye.,,OK,"FC round1: Restates E1:a6-05, E1:a6-09, E2-06 at the same or weaker hedge.",,058f54a7fbab,2026-12-08
+2,f0-03,narration,"Now it's a little window. He holds it up, and looks through it, at something scarlet.",,OK,FC round2,OK,,2026-12-08
+3,f0-04,narration,The dead man asked him to.,,OK,"FC round1: E1:a6-04 (""All he can do now is what Dalton asked""); Hunt 1995 abstract ""He instructed that his eyes should be examined after his death"". Same strength as E1.",,14acdfa5967b,2026-12-08
+4,f0-05,narration,Make your guess. Does the scarlet still look scarlet to him?,,NO CLAIM,FC round1: No factual claim (src: task (U8)).,,23d11d356122,2026-12-08
+5,f0-06,narration,Pin it somewhere. You'll need it later.,,NO CLAIM,FC round1: No factual claim (src: reflection).,,e8b0cb9375bf,2026-12-08
+6,f0-07,narration,The dead man is John Dalton.,,OK,"FC round1: Restates E1:a6-03, E1:a6-04 at the same or weaker hedge.",,e8b4327b3344,2026-12-08
+7,f0-08,narration,"To him, a pink flower looked almost sky-blue by day. He wanted to know why.",,OK,"FC round1: Restates E2-26, E1:a1-03, E1:a2-14 at the same or weaker hedge.",,eeec82ac2cba,2026-12-08
+8,f0-09,narration,So badly that he gave his eyes to science to find out.,,OK,"FC round1: P01 (gate0): Henry 1854 ""strongly expressed wish""; Hunt 1995. Fair idiom.",,f866c28f6c38,2026-12-08
+9,f0-10,narration,"He never found out. But his eyes held the real answer all along, in what was left of them, for about a hundred and fifty years.",,OK,"FC round1: E2-05 / E1:a1-07; python 1995-1844 = 151, said ""about a hundred and fifty"" per language rule. Pic ""1844 to 1995 (151)"" matches.",,0e30fa1fee38,2026-12-08
+10,f0-11,narration,And that answer leads somewhere he could never have pictured. To a blue-green so saturated that the five people who saw it called it unprecedented.,,OK,checker FC round1 replacement applied verbatim,OVERSTATED,b94cf285e6e9,2026-12-08
+11,f0-12,narration,"So here's what this film is really about. Where the colour you see, right now, on this screen, is actually made.",,NO CLAIM,FC round2,NO CLAIM,,2026-12-08
+12,f0-13,narration,"We'll test five suspects. The flower. The light. The fluid inside the eye. And two more, further in. Then we'll get to the answer.",,OK,checker FC round1 replacement applied verbatim,FIX,ce2557f52960,2026-12-08
+13,f0-14,narration,It starts with a flower.,,OK,FC round1: Restates E2:a1-18a at the same or weaker hedge.,,15533d57a531,2026-12-08
+14,f1-01,narration,"So, here's the story. Kendal, in the north of England. An autumn evening, seventeen ninety-two.",,OK,FC round1: Restates E1:a1-01 at the same or weaker hedge.,,5c8a3f8bd10c,2026-12-08
+15,f1-02,narration,A young teacher named John Dalton is looking at a flower by candlelight. A geranium. Nothing rare. The kind you've probably walked past this week.,,OK,FC round1: Restates E1:a1-02 at the same or weaker hedge.,,0f6696415dbf,2026-12-08
+16,f1-03,narration,"Quick picture of him. He's a Quaker, and Quakers keep things plain. Plain clothes, plain words. And he writes everything down.",,OK,FC round2,OK,,2026-12-08
+17,f1-04,narration,"For more than fifty years, he'll keep a diary of the weather. Every single day.",,OK,"FC round1: E1:a2-02. Note: Dalton's journal began in 1787, before this 1792 scene; ""he'll keep"" is still true (1792-1844 is over fifty years). Optional: ""He keeps a diary of the weather, every single day, for more than fifty years.""",,73d35da167c6,2026-12-08
+18,f1-05,narration,"By day, this flower has always looked to him almost exactly sky-blue.",,OK,"FC round1: Restates E1:a1-03, E2-26 at the same or weaker hedge.",,2671e1bdb561,2026-12-08
+19,f1-06,narration,"Tonight, by the candle, it's different. In his own words, it is ""astonishingly changed"". It's now what he calls red.",,OK,"FC round1: Restates E1:a1-03, E2-26 at the same or weaker hedge.",,1ce797100896,2026-12-08
+20,f1-07,narration,He takes it for granted that everyone will see the same change. So he asks around.,,OK,FC round1: Restates E1:a2-04 at the same or weaker hedge.,,ebed9fb7471c,2026-12-08
+21,f1-08,narration,So who's right about this flower?,,NO CLAIM,FC round1: No factual claim (src: reflection).,,600c28890065,2026-12-08
+22,f1-09,narration,His friends say it looks much the same by candle as by day. Only one of them sees what Dalton sees.,,OK,checker FC round1 replacement applied verbatim,FIX,9ec8e20537d0,2026-12-08
+23,f1-10,narration,"His brother, Jonathan.",,OK,FC round1: Restates E1:a1-04 at the same or weaker hedge.,,d8f5d9d724f0,2026-12-08
+24,f1-11,narration,"John wrote that his brother ""saw it in the same light as myself"".",,OK,FC round1: Restates E1:a2-05 at the same or weaker hedge.,,7016fc4fec49,2026-12-08
+25,f1-12,narration,"There's another story about those two. It comes from a biography written long after John died, so it may have grown in the telling.",,OK,FC round1: Restates E1:a2-06 at the same or weaker hedge.,,c91b4e5f4495,2026-12-08
+26,f1-13,narration,"John passes a shop window in Kendal and buys his mother a pair of stockings. To him, a sensible dark colour.",,OK,FC round1: Restates E1:a2-07 at the same or weaker hedge.,,7993dff9c552,2026-12-08
+27,f1-14,narration,"His mother opens the present and says, ""They're as red as a cherry, John!""",,OK,FC round1: Restates E1:a2-08 at the same or weaker hedge.,,efdfd3bfacdc,2026-12-08
+28,f1-15,narration,Both sons just see dark.,,OK,FC round1: Restates E1:a2-08 at the same or weaker hedge.,,75a31a507939,2026-12-08
+29,f1-16,narration,"Two grown men, one pair of stockings, and a mother who is quite sure she's right.",,OK,FC round1: Restates E1:a2-09 at the same or weaker hedge.,,2ed42dba4526,2026-12-08
+30,f1-17,narration,And here's the thing. They aren't rare. About eight in a hundred men of European descent have some trouble telling certain reds and greens apart.,,OK,"FC round1: Restates E1:a2-11, E2-20 at the same or weaker hedge.",,e5a8187b769e,2026-12-08
+31,f1-18,narration,Maybe someone you know.,,NO CLAIM,FC round1: No factual claim (src: reflection).,,43c9c2acac4a,2026-12-08
+32,f1-19,narration,"Some of them have never been told their red is different. They use the same colour names as everyone else. Grass, cherries, sky.",,OK,checker FC round1 replacement applied verbatim,OVERSTATED,a78bb8b78224,2026-12-08
+33,f1-20,narration,"Dalton, though, is a scientist. Knowing he's different isn't enough. He wants to know why.",,OK,FC round1: Restates E1:a2-14 at the same or weaker hedge.,,8b028c9cbe15,2026-12-08
+34,f1-21,narration,"About two years later, he takes it to the experts. Manchester, the last day of October, seventeen ninety-four.",,OK,"FC round1: Restates E1:a1-06, E1:a3-01 at the same or weaker hedge.",,54aa4476b45e,2026-12-08
+35,f1-22,narration,"He stands up in front of the town's Literary and Philosophical Society. The Lit and Phil, for short.",,OK,"FC round1: Restates E1:a3-03, E2-08 at the same or weaker hedge.",,120bc4757d79,2026-12-08
+36,f1-23,narration,He reads them his first paper. And the subject is his own eyes.,,OK,"FC round1: E1:a3-03 (""his first paper to the Society""). Pic note: the title page is from the printed Memoirs (vol. 5, 1798), not 1794; label ""read 1794, printed 1798"" if a date shows.",,fee18c8fa495,2026-12-08
+37,f1-24,narration,"It's careful work. He lists colours one by one, with examples anyone can check.",,OK,FC round1: Restates E1:a3-04 at the same or weaker hedge.,,d64f631f3a88,2026-12-08
+38,f1-25,narration,"Here's one. The face of a laurel leaf, he says, is a good match to a stick of red sealing-wax. The wax people once used to seal letters.",,OK,"FC round1: Restates E1:a3-05, E2-23 at the same or weaker hedge.",,5d9fd793e3b8,2026-12-08
+39,f1-26,narration,"To you, about as far apart as two things get. To him, a match.",,OK,FC round1: Restates E1:a3-06 at the same or weaker hedge.,,ed95f4bdce66,2026-12-08
+40,f1-27,narration,Then the band of colours from a prism. That's a triangle of glass that throws colours on a wall.,,OK,FC round1: Restates E1:a3-07 at the same or weaker hedge.,,bce5e06d2fbe,2026-12-08
+41,f1-28,narration,"The red end, he wrote, looks to him ""little more than a shade, or defect of light"". Almost no light at all.",,OK,"FC round1: Restates E1:a3-07, E2-35 at the same or weaker hedge.",,4506d0515b62,2026-12-08
+42,f1-29,narration,Then he offers an explanation. Your eye isn't hollow. It's filled with clear fluids. The biggest is the clear jelly inside your eye.,,OK,"FC round1: Restates E1:a3-08, E1:a3-09 at the same or weaker hedge.",,bad14616742d,2026-12-08
+43,f1-31,narration,"His guess is that, in his eyes, that jelly isn't clear. It's tinted. In his words, ""probably some modification of blue"".",,OK,FC round1: Restates E1:a3-10 at the same or weaker hedge.,,d62fe5be01c1,2026-12-08
+44,f1-32,narration,"And honestly, it makes sense. Think of looking at the world through blue glass.",,OK,FC round1: Restates E1:a3-11 at the same or weaker hedge.,,82d2e6aa2ef0,2026-12-08
+45,f1-33,narration,"The tint soaks up much of the red and the green light. Reds and greens both look duller, and more like each other.",,OK,FC round1: Restates E1:a3-11 at the same or weaker hedge.,,834b90224d56,2026-12-08
+46,f1-34,narration,"And at some point, he asks for exactly that: for his eyes to be examined after he dies. His biographer called it his ""strongly expressed wish"".",,OK,FC round1: Restates E1:a3-14 at the same or weaker hedge.,,edf17501beb0,2026-12-08
+47,f1-36,narration,So you know: this film is about where colour is made. Not colour names. Not paint.,,OK,FC round2: picture note fixed as advised,NO CLAIM,,2026-12-08
+48,f1-35,narration,"So, where does colour actually live? First suspect: the flower itself.",,NO CLAIM,FC round2,NO CLAIM,,2026-12-08
+49,f1-37,narration,"But a blue tint only explains colours if we know what colour is. And on that, Dalton leans on a man who died long before he was born. Isaac Newton.",,OK,FC round1: Restates E1:a3-15 at the same or weaker hedge.,,e181769df5aa,2026-12-08
+50,f2-01,narration,"Which takes us back to sixteen sixty-six. At least, that's the date Newton gives, years later.",,OK,FC round1: Restates E1:a4-01 at the same or weaker hedge.,,987f6b71ce67,2026-12-08
+51,f2-02,narration,He's twenty-three. And he's just bought a triangular glass prism.,,OK,FC round1: Restates E1:a4-02 at the same or weaker hedge.,,4b9a0a60367c,2026-12-08
+52,f2-03,narration,He darkens his room. He makes a small hole in his window shutter. And he lets in one thin beam of sunlight.,,OK,FC round1: Restates E1:a4-03 at the same or weaker hedge.,,fe60da548673,2026-12-08
+53,f2-04,narration,"He puts the prism in the beam. And on the far wall, a long band of colours appears. Red to violet.",,OK,"FC round1: Restates E1:a4-04, E1:a4-05 at the same or weaker hedge.",,f0a489e6ba10,2026-12-08
+54,f2-05,narration,"At the time, most people who thought about it believed something simple. White light is pure. The glass changes it, and that makes the colours.",,OK,checker FC round1 replacement applied verbatim,FIX,a24bd93635a7,2026-12-08
+55,f2-06,narration,Newton suspects it's the other way round. So he sets up what he'll call the crucial experiment.,,OK,FC round1: Restates E1:a4-07 at the same or weaker hedge.,,c0758bb812dc,2026-12-08
+56,f2-07,narration,"He lets just one colour through a hole in a board. Say, the blue. Then he sends it through a second prism.",,OK,FC round1: Restates E1:a4-08 at the same or weaker hedge.,,b48596fb1b86,2026-12-08
+57,f2-08,narration,"If the glass makes colour, the second prism should turn it into something else. It doesn't.",,OK,FC round1: Restates E1:a4-09 at the same or weaker hedge.,,0e5f0406167e,2026-12-08
+58,f2-09,narration,"A colour on its own, he wrote, ""obstinately retained its colour"". Whatever he did to it.",,OK,FC round1: Restates E1:a4-09 at the same or weaker hedge.,,29f586f9694a,2026-12-08
+59,f2-10,narration,"Stubborn stuff, light.",,NO CLAIM,FC round1: No factual claim (src: reflection).,,a7345e62f9ef,2026-12-08
+60,f2-11,narration,"Then he runs it backwards. He gathers the spread-out colours with a lens. Where they meet, they make white again.",,OK,FC round1: Restates E1:a4-11 at the same or weaker hedge.,,ca8824b16eb8,2026-12-08
+61,f2-12,narration,So the prism isn't making the colours.,,OK,FC round1: Restates E1:a4-10 at the same or weaker hedge.,,5ae0fd2089a4,2026-12-08
+62,f2-13,narration,It's sorting them.,,OK,FC round1: Restates E1:a4-10 at the same or weaker hedge.,,60318b8e053a,2026-12-08
+63,f2-14,narration,Every kind of ray was in the sunlight all along. The glass just spreads them out.,,OK,FC round1: Restates E1:a4-10 at the same or weaker hedge.,,77ac452cf139,2026-12-08
+64,f2-15,narration,"If you've ever seen a little rainbow thrown on a wall by a window or a glass, you've seen the first half of his experiment.",,OK,FC round1: Restates E1:a4-12 at the same or weaker hedge.,,1d5b5b49590e,2026-12-08
+65,f2-16,narration,"Decades later, he publishes a book called Opticks. And in it there's a sentence that's easy to read past.",,OK,"FC round1: Restates E1:a5-01, E1:a5-02 at the same or weaker hedge.",,95d2d43512b8,2026-12-08
+66,f2-17,narration,"He wrote: ""For the rays to speak properly are not coloured."" In plain words, strictly speaking, the rays have no colour.",,OK,"FC round1: Restates E1:a5-02, E2-32 at the same or weaker hedge.",,b8c2c95cd3e8,2026-12-08
+67,f2-18,narration,"All they have, he says, is ""a certain power and disposition to stir up a sensation of this or that colour"". A kind of push.",,OK,"FC round1: Restates E1:a5-03, E1:a5-04 at the same or weaker hedge.",,5e65268b6858,2026-12-08
+68,f2-19,narration,But a geranium and a leaf still look different. Newton has an answer for that too.,,OK,FC round1: Restates E1:a5-06 at the same or weaker hedge.,,7e7c8ffdfdf9,2026-12-08
+69,f2-20,narration,"Things send back some kinds of light more than others. The leaf sends back one mix, the geranium another. Neither paints the light. Each chooses from it.",,OK,FC round1: Restates E1:a5-06 at the same or weaker hedge.,,4332b255ac73,2026-12-08
+70,f2-21,narration,"And candlelight has far less blue in it than daylight. So by candle, Dalton's flower has a different mix to choose from.",,OK,"FC round1: Restates E1:a5-07, E2-26 at the same or weaker hedge.",,b8014777a9f0,2026-12-08
+71,f2-22,narration,"So, on Newton's view, the colour isn't in the flower. Or in the light. It happens where the light meets whoever is looking.",,OK,checker FC round1 replacement applied verbatim,FIX,a0237a4812fd,2026-12-08
+72,f2-23,narration,"Flower and light. Two down, three to go.",,NO CLAIM,FC round2,NO CLAIM,,2026-12-08
+73,f2-24,narration,Which means Dalton's blue-jelly idea is still standing. A tint inside the eye would change which rays arrive.,,OK,"FC round1: Restates E1:a5-11, E1:a5-12 at the same or weaker hedge.",,2811917ef91b,2026-12-08
+74,f2-25,narration,And how do you check that? Someone has to open one up. And Dalton only has two.,,OK,"FC round1: Restates E1:a5-13, E1:a3-13 at the same or weaker hedge.",,a3c94a867502,2026-12-08
+75,f3-01,narration,"Now, back to Manchester. July, eighteen forty-four. Someone is about to do exactly that.",,OK,"FC round1: E1:a6-01. PIC FIX: the note says ""the same stamp as f0-01"", but the script has no f0-01 line (it starts at f0-02). Point to f1-21's ""Manchester, 31 Oct 1794"" stamp, or add f0-01.",,f40221dca7f9,2026-12-08
+76,f3-02,narration,"John Dalton is seventy-seven now, and famous. His theory of the atom has made his name.",,OK,FC round1: Restates E1:a6-02 at the same or weaker hedge.,,c0fa9a246a60,2026-12-08
+77,f3-03,narration,"On the evening of the twenty-sixth, he makes one last entry in that weather diary. He wrote: ""Little rain this day.""",,OK,FC round1: Restates E1:a6-03 at the same or weaker hedge.,,0d70f656b3c8,2026-12-08
+78,f3-04,narration,"Early the next morning, he's found collapsed in his room. He dies before a doctor can get there.",,OK,FC round1: Restates E1:a6-03 at the same or weaker hedge.,,18b5dceab8d2,2026-12-08
+79,f3-05,narration,The doctor who comes is a surgeon named Joseph Ransome. The surgeon from the start of this film. All he can do now is what Dalton asked.,,OK,FC round1: Restates E1:a6-04 at the same or weaker hedge.,,8e58a6ae811c,2026-12-08
+80,f3-06,narration,"The next day, Ransome looks at the eyes where they are. They look normal. So he removes them, to study them properly.",,OK,FC round1: Restates E1:a6-05 at the same or weaker hedge.,,dd98d7f716d6,2026-12-08
+81,f3-07,narration,"He collects the fluids of the first eye into watch-glasses. Small, shallow, curved glass dishes, like the glass over a pocket watch's face.",,OK,"FC round1: Restates E2-06, E2:a1-23, E2:a1-24 at the same or weaker hedge.",,fb409681b66e,2026-12-08
+82,f3-08,narration,"The clear liquid at the front, he writes, is ""perfectly pellucid"". See-through. And the jelly, the one Dalton blamed, is ""also perfectly colourless"".",,OK,"FC round1: Restates E1:a6-06, E2-06 at the same or weaker hedge.",,9e198b8ff88e,2026-12-08
+83,f3-09,narration,"The lens is a little yellowish. Normal at his age. Most people's lenses yellow a bit as they get older. Probably yours too, one day. But in his eye, no blue.",,OK,FC round2: replacement applied verbatim,OK,,2026-12-08
+84,f3-10,narration,Now the second eye. Remember the guess?,,NO CLAIM,FC round1: No factual claim (src: callback to f0-05).,,9608c0d5e4d9,2026-12-08
+85,f3-11,narration,"He cuts away the back, holds it up like a little window, and looks through it at things that are scarlet and green.",,OK,FC round1: Restates E1:a6-09 at the same or weaker hedge.,,f32223b8d695,2026-12-08
+86,f3-12,narration,"If Dalton is right, the scarlet should look dull and dark.",,OK,FC round1: Restates E1:a6-10 at the same or weaker hedge.,,f3f208d7804c,2026-12-08
+87,f3-13,narration,"It doesn't. The difference between the colours, Ransome writes, ""was as great as ever"".",,OK,FC round1: Restates E1:a6-11 at the same or weaker hedge.,,79d961da993b,2026-12-08
+88,f3-14,narration,It might be the most literal attempt in history to see the world through someone else's eyes. And the world looks just as it always did.,,OK,FC round1: Restates E1:a6-12 at the same or weaker hedge.,,bc01274114f4,2026-12-08
+89,f3-15,narration,So Dalton's theory is wrong. Not a little wrong.,,OK,FC round1: Restates E1:a6-13 at the same or weaker hedge.,,8778c9094183,2026-12-08
+90,f3-16,narration,Ransome talks it over with a Scottish scientist who studied light. They agree on where the trouble lies.,,OK,FC round1: Restates E1:a6-14 at the same or weaker hedge.,,fc916e40c5b8,2026-12-08
+91,f3-17,narration,"In their words, ""some deficient sensorial or perceptive power, rather than from any peculiarity in the eye itself"".",,OK,FC round1: Restates E1:a6-14 at the same or weaker hedge.,,6423c122a1c9,2026-12-08
+92,f3-18,narration,"In plain words, the eye was fine as a window. Whatever was different was in the part that does the sensing.",,OK,FC round1: Restates E1:a6-15 at the same or weaker hedge.,,7ac54922f250,2026-12-08
+93,f3-19,narration,"A couple of weeks later, Manchester gives Dalton a public funeral. Tens of thousands of people file past his coffin.",,OK,FC round1: Restates E1:a6-17 at the same or weaker hedge.,,f5ff6b0bd2de,2026-12-08
+94,f3-20,narration,Very few of them know his eyes have already been taken out.,,OK,FC round1: Restates E1:a6-17 at the same or weaker hedge.,,936aa23d5343,2026-12-08
+95,f3-21,narration,"And Ransome doesn't throw them away. He keeps them dried, in air, not in any fluid. And fragments survive.",,OK,FC round1: Restates E2-07 at the same or weaker hedge.,,54829899bba3,2026-12-08
+96,f3-22,narration,"First a Manchester student hall named after Dalton keeps them. Then the Lit and Phil, where he read his first paper.",,OK,"FC round1: E2-08 (Dalton Hall, then Lit & Phil); E1:a3-03 for the first paper to the Society. ""Where he read his first paper"" is fine because the Lit and Phil is the place named.",,03f152322fac,2026-12-08
+97,f3-23,narration,They narrowly survive wartime air raids. Not a sentence you expect to say about an eye.,,OK,FC round1: Restates E2-08 at the same or weaker hedge.,,bcd67976f1f3,2026-12-08
+98,f3-24,narration,"Today they're with the Science Museum Group, in Manchester. Listed simply as ""Remains of John Dalton's eyes"".",,OK,"FC round1: Restates E2-08, E1:a7-01 at the same or weaker hedge.",,b7784990124e,2026-12-08
+99,f3-25,narration,"Three down, two to go.",,NO CLAIM,"FC round1: No factual claim (src: reflection (case board, U5)).",,6a7d17b27a8b,2026-12-08
+100,f3-26,narration,"Ransome's guess about the sensing part is a good one. But in eighteen forty-four, nobody can look at that part closely enough to check.",,OK,FC round1: Restates E1:a6-16 at the same or weaker hedge.,,e19af6a80367,2026-12-08
+101,f4-01,narration,"Meanwhile, out in the world, that difference was starting to matter.",,OK,FC round1: Restates E2:a2-05 at the same or weaker hedge.,,aeb50f5481cd,2026-12-08
+102,f4-02,narration,"Edinburgh, eighteen fifty-five. Out comes what's been called the first book on colour blindness.",,OK,FC round1: Restates E2-09 at the same or weaker hedge.,,5c37cc2d6677,2026-12-08
+103,f4-03,narration,"Look at its subtitle. ""The danger attending the present system of railway and marine coloured signals.""",,OK,"FC round1: Restates E2-09, E2:a2-07 at the same or weaker hedge.",,c7e874db7bf5,2026-12-08
+104,f4-04,narration,Trains and ships were talking in colour. And not everyone heard the same thing.,,OK,FC round1: Restates E2:a2-08 at the same or weaker hedge.,,91b6dde6ace2,2026-12-08
+105,f4-05,narration,"The book even reprinted a letter from a young physicist, James Clerk Maxwell.",,OK,FC round2,OK,,2026-12-08
+106,f4-06,narration,"His colour top: paper discs on a spinning top. Spin it, and the colours blur into one you can measure.",,OK,"FC round1: Restates E2-10, E2:a2-11b at the same or weaker hedge.",,d07df3f19ac3,2026-12-08
+107,f4-07,narration,"Later, he wrote to an old friend about one of his students.",,OK,"FC round1: Restates E2-11, E2:a2-12 at the same or weaker hedge.",,feede5aa82ab,2026-12-08
+108,f4-08,narration,"He wrote: ""I have got a good specimen of colour blindness in my class. I experimented on him yesterday.""",,OK,FC round1: Restates E2-11 at the same or weaker hedge.,,62c2980cd3ec,2026-12-08
 109,f4-09,narration,"""He is absent today I hope not in fear of the top.""",,OK,reuse: verbatim WCL-E02_factcheck.csv row a2-14 (OK),,0d140fff2d23,2026-12-08
-110,f4-10,narration,Then it stopped being funny.,,,,,,
-111,f4-11,narration,"Sweden, a November night in eighteen seventy-five. Near Lagerlunda, two express trains collide head-on.",,,,,,
-112,f4-12,narration,Nine people are killed.,,,,,,
-113,f4-13,narration,"A Swedish physiologist, someone who studies how the body works, blamed colour blindness in the driver, or his oiler. Both had died, so neither was ever tested.",,,,,,
-114,f4-14,narration,"Testing of railway staff followed anyway, with coloured wool.",,,,,,
-115,f4-15,narration,"In twenty twelve, a fresh look concluded the crash ""cannot be attributed to color blindness alone"".",,,,,,
-116,f4-16,narration,Think of the last time you stopped at a red light without thinking. You trusted a colour. So did every driver at those signal lamps.,,,,,,
-117,f4-17,narration,"Whatever caused that crash, colour blindness wasn't a curiosity anymore. People believed it could cost lives.",,,,,,
-118,f4-18,narration,"So the question got urgent. How do you find what's different in an eye, when opening it isn't enough?",,,,,,
-119,f4-19,narration,Someone needed a way in. And the way in was an idea one man had made famous decades before.,,,,,,
-120,f5-01,narration,Thomas Young had a problem.,,,,,,
-121,f5-02,narration,"A London doctor, in Dalton's lifetime, stuck on something you do every waking second.",,,,,,
+110,f4-10,narration,Then it stopped being funny.,,OK,FC round1: Restates E2:a2-15 at the same or weaker hedge.,,012d740c9f7b,2026-12-08
+111,f4-11,narration,"Sweden, a November night in eighteen seventy-five. Near Lagerlunda, two express trains collide head-on.",,OK,FC round1: Restates E2-12 at the same or weaker hedge.,,29dedce9b235,2026-12-08
+112,f4-12,narration,Nine people are killed.,,OK,FC round1: Restates E2-12 at the same or weaker hedge.,,85b348508b0f,2026-12-08
+113,f4-13,narration,"A Swedish physiologist, someone who studies how the body works, suspected colour blindness, in the driver, or in the man who oiled his engine. Both had died, so neither was ever tested.",,OK,FC round2: replacement applied verbatim,OK,,2026-12-08
+114,f4-14,narration,"Testing of railway staff followed anyway, with coloured wool.",,OK,"FC round1: Restates E2-12, E2:a2-20 at the same or weaker hedge.",,c5803e1bbbda,2026-12-08
+115,f4-15,narration,"In twenty twelve, a fresh look concluded the crash ""cannot be attributed to color blindness alone"".",,OK,"FC round1: E2-12: Mollon & Cavonius 2012 abstract (Chalmers research record): ""the accident cannot be attributed to color blindness alone"". Year 2012 correct.",,e4370c03850b,2026-12-08
+116,f4-16,narration,Think of the last time you stopped at a red light without thinking. You trusted a colour. So did every driver at those signal lamps.,,OK,FC round1: Restates E2:a2-09 at the same or weaker hedge.,,db1adf771557,2026-12-08
+117,f4-17,narration,"Whatever caused that crash, colour blindness wasn't a curiosity anymore. People believed it could cost lives.",,OK,FC round1: Restates E2:a2-23 at the same or weaker hedge.,,bbb045c3214f,2026-12-08
+118,f4-18,narration,"So the question got urgent. How do you find what's different in an eye, when opening it isn't enough?",,OK,FC round1: E1:a6-13..16: opening the eye (Ransome) found nothing; the sensing part could not be checked in 1844.,,d81ddcaa9167,2026-12-08
+119,f4-19,narration,Someone needed a way in. And the way in was an idea one man had made famous long before.,,OK,checker FC round1 replacement applied verbatim,FIX,9407dd03e8d2,2026-12-08
+120,f5-01,narration,Thomas Young had a problem.,,NO CLAIM,FC round1: No factual claim (src: reflection (bridge from ch4)).,,fbf3b06082bc,2026-12-08
+121,f5-02,narration,"A London doctor, in Dalton's lifetime, stuck on something you do every waking second.",,OK,FC round1: Restates E1:a7-02 at the same or weaker hedge.,,60d5da94e527,2026-12-08
 122,f5-03,narration,There are countless colours out there. Every shade of every flower.,,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a3-05 (NO CLAIM),,4f533e56bcc0,2026-12-08
-123,f5-04,narration,So how does one tiny spot at the back of your eye tell them all apart?,,,,,,
-124,f5-05,narration,The obvious answer is a detector for every colour. One for yellow. One for orange. One for that exact teal.,,,,,,
-125,f5-06,narration,"Young went the other way. Each point of the retina, the back of your eye, he said, has only a small number of kinds of sensitive particle. Just three.",,,,,,
+123,f5-04,narration,So how does one tiny spot at the back of your eye tell them all apart?,,OK,FC round1: Restates E2:a3-06 at the same or weaker hedge.,,c376e302e775,2026-12-08
+124,f5-05,narration,The obvious answer is a detector for every colour. One for yellow. One for orange. One for that exact teal.,,OK,FC round1: Restates E2:a3-07 at the same or weaker hedge.,,def340dd0060,2026-12-08
+125,f5-06,narration,"Young went the other way. Each point of the retina, the back of your eye, he said, has only a small number of kinds of sensitive particle. Tiny detectors. Just three.",,OK,FC round2,OK,,2026-12-08
 126,f5-07,narration,"At first he picked red, yellow and blue. Later, red, green and violet. He changed his mind. Scientists do that.",,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-10 (OK),,1731e69302b6,2026-12-08
-127,f5-08,narration,He wasn't the first to suggest three. He made the idea famous.,,,,,,
-128,f5-09,narration,"Three kinds. For every colour there is. Sounds like a cheat, honestly.",,,,,,
-129,f5-10,narration,So check it. Right now.,,,,,,
+127,f5-08,narration,He wasn't the first to suggest three. He made the idea famous.,,OK,FC round1: Restates E2-14 at the same or weaker hedge.,,ab30fdb51002,2026-12-08
+128,f5-09,narration,"Three kinds. For every colour there is. Sounds like a cheat, honestly.",,NO CLAIM,FC round1: No factual claim (src: reflection).,,210e6d0d2a7c,2026-12-08
+129,f5-10,narration,So check it. Right now.,,NO CLAIM,FC round1: No factual claim (src: reflection (viewer task U8)).,,a85c006e5054,2026-12-08
 130,f5-11,narration,Find something yellow on your screen. A banana emoji. A sticky-note icon. A warning sign. Anything.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-02 (OK),,e093fae6bec3,2026-12-08
-131,f5-12,narration,Keep that yellow in mind.,,,,,,
-132,f5-13,narration,"Under a strong magnifier, it looks something like this.",,,,,,
+131,f5-12,narration,Keep that yellow in mind.,,NO CLAIM,FC round1: No factual claim (src: reflection).,,1996d4a7dd9d,2026-12-08
+132,f5-13,narration,"Under a strong magnifier, it looks something like this.",,OK,FC round1: Restates E2:a3-13 at the same or weaker hedge.,,304731d2ec2f,2026-12-08
 133,f5-14,narration,Your phone screen almost certainly has tiny dots in just three colours. Red. Green. Blue.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-14 (OK),,dfdbc32d1a3c,2026-12-08
 134,f5-15,narration,Not one of them is yellow.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-15 (OK),,b7c1ea35d4f6,2026-12-08
-135,f5-16,narration,[short pause] That yellow is red light plus green light. That's it.,,,,,,
+135,f5-16,narration,[short pause] That yellow is red light plus green light. That's it.,,OK,FC round1: Restates E2-15 at the same or weaker hedge.,,993dcacc58cf,2026-12-08
 136,f5-17,narration,"And get this. To a typical eye, the right mix of red and green light can look identical. Identical to the pure yellow of a rainbow.",,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-17 (OK),,00dbe77db048,2026-12-08
 137,f5-18,narration,"Side by side, most people couldn't tell which is which.",,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-18 (OK),,15601c35921a,2026-12-08
-138,f5-19,narration,"Maxwell, the spinning-top man, spotted the one difference. A prism can split the mix. Your eye can't.",,,,,,
-139,f5-20,narration,"Your phone has been pulling this trick on you all day. Nicely done, phone.",,,,,,
-140,f5-21,narration,"Today we know what Young's three are. Three kinds of light-sensitive cell at the back of your eye, called cones.",,,,,,
-141,f5-22,narration,"Light comes in waves, longer and shorter. So each cone is named for the band it answers most. Long-wave, middle-wave, short-wave. L, M and S.",,,,,,
+138,f5-19,narration,"Maxwell, the spinning-top man, spotted the one difference. A prism can split the mix. Your eye can't.",,OK,FC round1: Restates E2-16 at the same or weaker hedge.,,fcd97d81ba65,2026-12-08
+139,f5-20,narration,"Your phone has been pulling this trick on you all day. Nicely done, phone.",,NO CLAIM,FC round1: No factual claim (src: reflection (delight peak)).,,48f1d61bfee2,2026-12-08
+140,f5-21,narration,"Today we know what Young's three are. Three kinds of light-sensitive cell at the back of your eye, called cones.",,OK,FC round1: Restates E2:a3-21; E2-17 at the same or weaker hedge.,,329febf76395,2026-12-08
+141,f5-22,narration,"Light comes in waves, longer and shorter. So each cone is named for the band it answers most. Long-wave, middle-wave, short-wave. L, M and S.",,OK,FC round1: Restates E2-17; E2:a3-22 at the same or weaker hedge.,,6e3ed47f20fb,2026-12-08
 142,f5-23,narration,"And each one answers a broad band of light, overlapping its neighbours. Not one colour each.",,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-23 (OK),,0faaf9d1ac41,2026-12-08
-143,f5-24,narration,"You'll hear them nicknamed red, green and blue. Just nicknames.",,,,,,
-144,f5-25,narration,Stay with me. This is the whole trick.,,,,,,
-145,f5-26,narration,One spot. Any light. Three numbers.,,,,,,
-146,f5-26b,narration,Whatever light lands there gets boiled down to how strongly it excites your L cones. Your M cones. Your S cones.,,,,,,
+143,f5-24,narration,"You'll hear them nicknamed red, green and blue. Just nicknames.",,OK,FC round1: Restates E2:a3-24 at the same or weaker hedge.,,3694bd66a7c8,2026-12-08
+144,f5-25,narration,Stay with me. This is the whole trick.,,NO CLAIM,FC round1: No factual claim (src: reflection).,,9994d64f4538,2026-12-08
+145,f5-26,narration,One spot. Any light. Three numbers.,,OK,FC round1: Restates E2-18 at the same or weaker hedge.,,1651a527af21,2026-12-08
+146,f5-26b,narration,Whatever light lands there gets boiled down to how strongly it excites your L cones. Your M cones. Your S cones.,,OK,FC round1: Restates E2-18 at the same or weaker hedge.,,00c28ed75568,2026-12-08
 147,f5-27,narration,"Two lights that give the same three numbers look identical, side by side.",,OK,reuse: verbatim WCL-E02_factcheck.csv row a3-28 (OK),,0cf267ab3cf7,2026-12-08
-148,f5-28,narration,That's your screen's yellow. Different light. Same three numbers.,,,,,,
-149,f5-29,narration,"One honest footnote. What you see also depends on what's around it, and on what you just looked at. We'll come back to that.",,,,,,
-150,f5-30,narration,"Young had a guess about Dalton, too. He'd read the paper with the leaf and the sealing-wax.",,,,,,
-151,f5-31,narration,"First, he pointed out that no anatomist had ever seen Dalton's blue fluid. In his words, it ""has never been observed by anatomists"".",,,,,,
-152,f5-32,narration,Then his own idea. He wrote:,,,,,,
+148,f5-28,narration,That's your screen's yellow. Different light. Same three numbers.,,OK,FC round1: Restates E2-15; E2-18; E2:a3-29 at the same or weaker hedge.,,b537c3bd64b2,2026-12-08
+149,f5-29,narration,"One honest footnote. What you see also depends on what's around it, and on what you just looked at. We'll come back to that.",,OK,"FC round1: Restates E2-18 (footnote, planted for ch7) at the same or weaker hedge.",,c1788c39c269,2026-12-08
+150,f5-30,narration,"Young had a guess about Dalton, too. He'd read the paper with the leaf and the sealing-wax.",,OK,"FC round1: E2-04; E1:a3-05. PIC: ""Dalton's 1794 paper page"" - the printed page is 1798 (read 1794). Label accordingly.",,2fad9f947bb9,2026-12-08
+151,f5-31,narration,"First, he pointed out that no anatomist had ever seen Dalton's blue fluid. In his words, it ""has never been observed by anatomists"".",,OK,FC round1: Restates E2-04 at the same or weaker hedge.,,bd533b84af01,2026-12-08
+152,f5-32,narration,Then his own idea. He wrote:,,OK,FC round1: Restates E2-04 at the same or weaker hedge.,,1d70cee939f2,2026-12-08
 153,f5-33,narration,"""much more simple to suppose the absence or paralysis of those fibres of the retina which are calculated to perceive red.""",,OK,reuse: verbatim WCL-E02_factcheck.csv row a4-59 (OK),,2d5a4eb07bfc,2026-12-08
-154,f5-34,narration,"In today's words, he thought Dalton was missing the long-wave cone. The so-called red one.",,,,,,
-155,f5-35,narration,Most people since Young had guessed the same.,,,,,,
-156,f5-36,narration,Now here's the part that gets me.,,,,,,
-157,f5-37,narration,Young's three is exactly the tool you'd need to check Dalton's eyes.,,,,,,
-158,f5-39,narration,Hold that number. Three.,,,,,,
-159,f5-40,narration,Suspect four. The cones. And this one might be guilty.,,,,,,
-160,f5-41,narration,Looking through Dalton's eye wasn't enough. Testing Young meant going much smaller.,,,,,,
-161,f5-42,narration,So how do you read what's left of a dried eye?,,,,,,
-162,f6a-01,narration,It would take two things. Find the right genes. Then read them from almost nothing.,,,,,,
-163,f6a-02,narration,The first came in nineteen eighty-six. Jeremy Nathans and colleagues found the genes for the three cone pigments.,,,,,,
-164,f6a-03,narration,"The genes for the long-wave and middle-wave pigments sit side by side, on the X chromosome. Remember that.",,,,,,
-165,f6a-04,narration,And changes in that pair turned out to cause red-green colour blindness.,,,,,,
-166,f6a-05,narration,"The second came in nineteen ninety-five. A team in London and Cambridge: Hunt's team, after David Hunt, the first name on their paper.",,,,,,
-167,f6a-06,narration,"What they had was a speck. Dried tissue, no bigger than about a millimetre, taken from what they judged to be the retina.",,,,,,
-168,f6a-07,narration,That holds only a tiny amount of DNA.,,,,,,
-169,f6a-08,narration,So they copied short stretches of the colour-pigment genes. Then copied the copies. Millions of times over.,,,,,,
+154,f5-34,narration,"In today's words, he thought Dalton was missing the long-wave cone. The so-called red one.",,OK,FC round1: Restates E2-03 at the same or weaker hedge.,,4732e58dab6e,2026-12-08
+155,f5-35,narration,Most people since Young had guessed the same.,,OK,"FC round1: Restates E2-03 (""long tradition""); language rule at the same or weaker hedge.",,0d1e0ac583e8,2026-12-08
+156,f5-36,narration,Now here's the part that gets me.,,NO CLAIM,FC round1: No factual claim (src: reflection).,,b15325b712a4,2026-12-08
+157,f5-37,narration,Young's three is exactly the tool you'd need to check Dalton's eyes.,,OK,FC round1: Restates E2:a2-33 at the same or weaker hedge.,,2ad68c85be66,2026-12-08
+158,f5-39,narration,Hold that number. Three.,,NO CLAIM,FC round1: No factual claim (src: reflection).,,0243bd7cf982,2026-12-08
+159,f5-40,narration,Suspect four. The cones. And this one might be guilty.,,NO CLAIM,FC round1: No factual claim (src: case board (device)).,,a4a480296246,2026-12-08
+160,f5-41,narration,Looking through Dalton's eye wasn't enough. Testing Young meant going much smaller.,,OK,FC round1: Restates E1:a6-09..13 (callback); reflection at the same or weaker hedge.,,3402b7da90a0,2026-12-08
+161,f5-42,narration,So how do you read what's left of a dried eye?,,NO CLAIM,FC round1: No factual claim (src: reflection (hinge THEREFORE)).,,cb3ad49c1985,2026-12-08
+162,f6a-01,narration,It would take two things. Find the right genes. Then read them from almost nothing.,,OK,FC round1: E2-13 (genes 1986) and E2-19 (PCR from specks): the two steps are those.,,98ba8a8ef921,2026-12-08
+163,f6a-02,narration,"The first came in nineteen eighty-six. Jeremy Nathans and colleagues found the genes for the three cone pigments, the light-catching chemicals inside the cones.",,OK,FC round2,OK,,2026-12-08
+164,f6a-03,narration,"The genes for the long-wave and middle-wave pigments sit side by side, on the X chromosome. Remember that.",,OK,FC round1: Restates E2-13 at the same or weaker hedge.,,5da5e7cc84b8,2026-12-08
+165,f6a-04,narration,And changes in that pair turned out to cause red-green colour blindness.,,OK,FC round1: Restates E2-13 at the same or weaker hedge.,,2f70748522aa,2026-12-08
+166,f6a-05,narration,"The second came in nineteen ninety-five. A team in London and Cambridge: Hunt's team, after David Hunt, the first name on their paper.",,OK,FC round1: Restates E2-01; E2:a4-50 at the same or weaker hedge.,,61c3a84c74f8,2026-12-08
+167,f6a-06,narration,"What they had was a speck. Dried tissue, no bigger than about a millimetre, taken from what they judged to be the retina.",,OK,"FC round1: E2-19. PIC FIX: Hunt's photo shows the preserved fragments (the museum object is about 25 mm); a ""millimetre scale bar"" on that photo would mislabel it. Show the photo captioned ""the dried fragments (photo 1982)"", then a separate carved speck with the 1 mm bar and rice grain.",,92da7e16238c,2026-12-08
+168,f6a-07,narration,That holds only a tiny amount of DNA.,,OK,FC round1: Restates E2-19; E2:a4-06 at the same or weaker hedge.,,78bb1c101e45,2026-12-08
+169,f6a-08,narration,So they copied short stretches of the colour-pigment genes. Then copied the copies. Millions of times over.,,OK,FC round1: Restates E2-19 at the same or weaker hedge.,,48c7594e8300,2026-12-08
 170,f6a-09,narration,"Basically, a photocopier for one line of a very, very long book.",,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a4-09 (NO CLAIM),,83b1ee450795,2026-12-08
-171,f6a-10,narration,"Now, if you're a sceptic, and you should be, here's your question.",,,,,,
+171,f6a-10,narration,"Now, if you're a sceptic, and you should be, here's your question.",,NO CLAIM,FC round1: No factual claim (src: reflection).,,2292ee2cfe10,2026-12-08
 172,f6a-11,narration,"How do you know that DNA is Dalton's, and not from someone who handled it?",,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a4-11 (NO CLAIM),,6c730004b90f,2026-12-08
-173,f6a-12,narration,Fair. Check one: they took samples from inside the eye. Sterile gloves. A fresh room.,,,,,,
-174,f6a-13,narration,That's one check.,,,,,,
-175,f6a-14,narration,"Check two: every copying run used a different piece. Same result, every time.",,,,,,
-176,f6a-15,narration,That's two.,,,,,,
-177,f6a-16,narration,"Check three is the sneaky one, and it answers your question best. Stray DNA tends to add things. It can't easily make a gene vanish.",,,,,,
-178,f6a-17,narration,An absence is hard to fake.,,,,,,
-179,f6a-18,narration,So open that long book at the L and M page.,,,,,,
-180,f6a-19,narration,"On a typical page, both rise. L. Then M.",,,,,,
+173,f6a-12,narration,Fair. Check one: they took samples from inside the eye. Sterile gloves. A fresh room.,,OK,FC round1: Restates E2-19 at the same or weaker hedge.,,876e131e7493,2026-12-08
+174,f6a-13,narration,That's one check.,,NO CLAIM,FC round1: No factual claim (src: counter (U5)).,,cf121e335e35,2026-12-08
+175,f6a-14,narration,"Check two: every copying run used a different piece. Same result, every time.",,OK,FC round1: Restates E2-19 at the same or weaker hedge.,,f73a4adae370,2026-12-08
+176,f6a-15,narration,That's two.,,NO CLAIM,FC round1: No factual claim (src: counter (U5)).,,0f9ff44d2da3,2026-12-08
+177,f6a-16,narration,"Check three is the sneaky one, and it answers your question best. Stray DNA tends to add things. It can't easily make a gene vanish.",,OK,FC round1: Restates E2-19; E2:a4-15..16 at the same or weaker hedge.,,95a263d4efc9,2026-12-08
+178,f6a-17,narration,An absence is hard to fake.,,OK,FC round1: Restates E2-19 at the same or weaker hedge.,,d23b43a8b209,2026-12-08
+179,f6a-18,narration,So open that long book at the L and M page.,,OK,FC round1: Restates E2-13; E2-19 (analogy carried) at the same or weaker hedge.,,50393ba3bc3c,2026-12-08
+180,f6a-19,narration,"On a typical page, both rise. L. Then M.",,OK,FC round1: Restates E2:a4-19 (drawn simply) at the same or weaker hedge.,,462d589fa852,2026-12-08
 181,f6a-20,narration,Dalton's page. [short pause] L rises.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a4-20 (OK),,3f30815ab87a,2026-12-08
-182,f6a-21,narration,And next to it... nothing. No trace of a middle-wave gene.,,,,,,
-183,f6a-22,narration,"The copier ran fine on L, right next door. So the speck was readable. The M tray just stayed empty.",,,,,,
-184,f6a-23,narration,Young bet on the long-wave one. The so-called red one.,,,,,,
+182,f6a-21,narration,And next to it... nothing. No trace of a middle-wave gene.,,OK,FC round1: Restates E2-19; E2-02 at the same or weaker hedge.,,a51e16888c95,2026-12-08
+183,f6a-22,narration,"The copier ran fine on L, right next door. So the speck was readable. M just never came out.",,OK,FC round2,OK,,2026-12-08
+184,f6a-23,narration,Young bet on the long-wave one. The so-called red one.,,OK,FC round1: Restates E2-03 at the same or weaker hedge.,,389f7c0cc638,2026-12-08
 185,f6a-24,narration,[short pause] Not red. Green.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a4-24 (OK),,63d550c54538,2026-12-08
-186,f6a-24b,narration,"The answer Dalton gave his eyes for. Just very, very late.",,,,,,
-187,f6a-25,narration,Missing the middle-wave pigment entirely has a name. Dalton was a deuteranope.,,,,,,
-188,f6a-26,narration,So Young was right about three. And wrong about which one.,,,,,,
-189,f6a-28,narration,"To be fair, Dalton's own ""defect of light"" had pointed Young at red. And Hunt's team found Dalton's descriptions fit the new answer at least as well as the old.",,,,,,
-190,f6a-29,narration,"Now you. Count your cones. At the back of your eyes right now: L, M and S. Three kinds. Probably.",,,,,,
-191,f6a-30,narration,Your L and M genes sit on your X chromosome too. Men have one X. Women have two.,,,,,,
-192,f6a-31,narration,That's a big part of why red-green colour blindness is far more common in men.,,,,,,
-193,f6a-32,narration,"Dalton's exact kind, no working M pigment at all, turns up in about one man in a hundred of European descent.",,,,,,
-194,f6a-33,narration,Pick a dozen men you know of European descent. Odds are at least one sees some colours differently from most people.,,,,,,
+186,f6a-24b,narration,"The answer Dalton gave his eyes for. Just very, very late.",,OK,"FC round1: E2-02, E2-05, E1:a3-14, P01. Dalton asked for the examination to find out why he saw colours as he did; the 1995 DNA result answers that, 151 years late. ""Gave his eyes for"" is the P01 idiom already passed. Consistent with f0-10 ""He never found out"".",,6bd63f025ce3,2026-12-08
+187,f6a-25,narration,Missing the middle-wave pigment entirely has a name. Dalton was a deuteranope.,,OK,FC round1: Restates E2-02; E2:a4-26 at the same or weaker hedge.,,19b0d6c73c03,2026-12-08
+188,f6a-26,narration,So Young was right about three. And wrong about which one.,,OK,FC round1: Restates E2-03; E2:a4-66 at the same or weaker hedge.,,88ffb1d8089f,2026-12-08
+189,f6a-28,narration,"To be fair, Dalton's own ""defect of light"" had pointed Young at red. And Hunt's team found Dalton's descriptions fit the new answer at least as well as the old.",,OK,"FC round1: E2-35, E2-22 (Hunt p.987). PIC: ""Dalton's 1794 page"" - printed 1798; label ""read 1794"".",,1ca0b6b32fe7,2026-12-08
+190,f6a-29,narration,"Now you. Count your cones. At the back of your eyes right now: L, M and S. Three kinds. Probably.",,OK,"FC round1: Restates E2-17; E2:a4-61 (task, pays ""Hold that number"") at the same or weaker hedge.",,1fe33e8a6909,2026-12-08
+191,f6a-30,narration,Your L and M genes sit on your X chromosome too. Men have one X. Women have two.,,OK,FC round1: Restates E2-20 at the same or weaker hedge.,,37c8f75d3771,2026-12-08
+192,f6a-31,narration,That's a big part of why red-green colour blindness is far more common in men.,,OK,FC round1: Restates E2-20 at the same or weaker hedge.,,052cd238108f,2026-12-08
+193,f6a-32,narration,"Dalton's exact kind, no working M pigment at all, turns up in about one man in a hundred of European descent.",,OK,"FC round1: N14 now sourced. Judd 1944, J Res NBS 33:407 (primary, S13): deuteranopia ""occurring in about one percent of otherwise normal human males"". Deeb 2005, Clin Genet 67:369 (doi 10.1111/j.1399-0004.2004.00343.x, read): ""no functional green cones (deuteranopes, approximately 1% of males)"", 8% total among",,553a3db59ceb,2026-12-08
+194,f6a-33,narration,Pick a dozen men you know of European descent. Odds are at least one sees some colours differently from most people.,,OK,"FC round1: E2-20, E2:a4-68 (FC2 OK); python 1 - 0.92^12 = 0.632, so ""odds are"" holds.",,98ffe05c3492,2026-12-08
 195,f6a-34,narration,Maybe he's never mentioned it. Maybe he doesn't even know. Maybe it's you.,,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a4-40 (NO CLAIM),,37ecb873eae5,2026-12-08
-196,f6b-01,narration,"Still, there's the geranium from Kendal.",,,,,,
+196,f6b-01,narration,"Still, there's the geranium from Kendal.",,OK,"FC round1: Restates E2-26 (compressed, U4) at the same or weaker hedge.",,58297920be85,2026-12-08
 197,f6b-02,narration,How does losing the so-called green one turn a pink flower blue?,,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a4-43 (NO CLAIM),,044f31093257,2026-12-08
-198,f6b-03,narration,"The tempting answer is a filter. Take the green light out, leave everything else the same.",,,,,,
-199,f6b-04,narration,He'd already tried a filter idea once. The blue fluid. That went well.,,,,,,
-200,f6b-05,narration,But nothing is filtering out the green.,,,,,,
-201,f6b-05b,narration,His middle number was simply never there.,,,,,,
-202,f6b-06,narration,"With only two numbers, lots of colours that look different to you land on the same pair.",,,,,,
-203,f6b-07,narration,They fold onto one simpler scale. Call it the fold.,,,,,,
-204,f6b-08,narration,"Drawn simply, the fold is a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.",,,,,,
-205,f6b-09,narration,"In daylight, his pink geranium lands on the blue side of the grey.",,,,,,
-206,f6b-10,narration,"Now light a candle. Remember, candlelight has far less blue in it than daylight.",,,,,,
+198,f6b-03,narration,"The tempting answer is a filter. Take the green light out, leave everything else the same.",,OK,FC round1: Restates E2:a5-53 (obvious answer) at the same or weaker hedge.,,bed4e8982feb,2026-12-08
+199,f6b-04,narration,He'd already tried a filter idea once. The blue fluid. That went well.,,OK,FC round1: Restates E1:a3-10; E1:a6-13 (callback) at the same or weaker hedge.,,a6a2c73a4508,2026-12-08
+200,f6b-05,narration,But nothing is filtering out the green.,,OK,FC round1: Restates E2-02; E2:a5-54 (break) at the same or weaker hedge.,,e9ca163a31c0,2026-12-08
+201,f6b-05b,narration,His middle number was simply never there.,,OK,"FC round1: Restates E2-02,E2:a5-54 at the same or weaker hedge.",,1b97fc3c9f9e,2026-12-08
+202,f6b-06,narration,"With only two numbers, lots of colours that look different to you land on the same pair.",,OK,FC round1: Restates E2-36 at the same or weaker hedge.,,b19a21431f92,2026-12-08
+203,f6b-07,narration,They fold onto one simpler scale. Call it the fold.,,OK,FC round1: Restates E2-36 (handle) at the same or weaker hedge.,,a92df7741057,2026-12-08
+204,f6b-08,narration,"Drawn simply, the fold is a line. One end is the side he'd call blue. The other, the side he'd call red. And a grey point in the middle.",,OK,FC round1: Restates E2-36; E2:a5-19 at the same or weaker hedge.,,43e88a86d7d1,2026-12-08
+205,f6b-09,narration,"In daylight, a pink geranium like his lands on the blue side of the grey.",,OK,checker FC round1 replacement applied verbatim,FIX,5265f80d61ef,2026-12-08
+206,f6b-10,narration,"Now light a candle. Remember, candlelight has far less blue in it than daylight.",,OK,FC round1: Restates E2-26 at the same or weaker hedge.,,d9d060139c0f,2026-12-08
 207,f6b-11,narration,That missing blue nudges the same flower across the grey point. Onto the red side.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a5-22 (OK),,125558048686,2026-12-08
 208,f6b-11b,narration,The flower doesn't change. The light does.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a5-56 (OK),,8bac8dc97809,2026-12-08
-209,f6b-12,narration,Here's a version on your screen. Simulated. A computer's best guess at which colours fold together for him.,,,,,,
-210,f6b-13,narration,"First, a real geranium in daylight. Then the same photo, computed for an eye with no M cone. The pink goes pale and washed out.",,,,,,
-211,f6b-14,narration,"Light the candle, and it drifts toward the shades he'd confuse with red.",,,,,,
-212,f6b-15,narration,"For one second, this is about as close as anyone can get to his flower.",,,,,,
-213,f6b-16,narration,And it isn't only a computer talking. Hunt's team showed the same kind of flower to a modern deuteranope.,,,,,,
+209,f6b-12,narration,Here's a version on your screen. Simulated. A computer's best guess at which colours fold together for him.,,OK,FC round1: Restates E2-27 at the same or weaker hedge.,,ceb359b27499,2026-12-08
+210,f6b-13,narration,"First, a real geranium in daylight. Then the same photo, computed for an eye with no M cone. The pink goes pale and washed out.",,OK,FC round1: Restates E2-27; E2:a5-25..62 at the same or weaker hedge.,,aa65554b9bdc,2026-12-08
+211,f6b-14,narration,"Light the candle, and it drifts toward the shades he'd confuse with red.",,OK,FC round1: Restates E2-27; E2:a5-28 at the same or weaker hedge.,,fdb8d71a3fb1,2026-12-08
+212,f6b-15,narration,"For one second, this is about as close as anyone can get to his flower.",,OK,FC round1: Restates E2-27; E2:a5-34 at the same or weaker hedge.,,2d005c5043a1,2026-12-08
+213,f6b-16,narration,And it isn't only a computer talking. Hunt's team showed the same kind of flower to a modern deuteranope.,,OK,FC round1: Restates E2-26 at the same or weaker hedge.,,7b4837081738,2026-12-08
 214,f6b-17,narration,"By day, in that person's words, like the sky. A little washed out. By candlelight, red.",,OK,reuse: verbatim WCL-E02_factcheck.csv row a5-30 (OK),,f03c14fc377d,2026-12-08
-215,f6b-18,narration,"Just what Dalton described, by his own candle.",,,,,,
-216,f6b-19,narration,"Here's the limit, though. A computer can only map the fold.",,,,,,
-217,f6b-20,narration,"It can't compute how those colours felt to him. Whatever you see on screen right now is yours, not his.",,,,,,
+215,f6b-18,narration,"Just what Dalton described, by his own candle.",,OK,FC round1: Restates E2-26; E1:a1-03 (callback) at the same or weaker hedge.,,1ddd37eac511,2026-12-08
+216,f6b-19,narration,"Here's the limit, though. A computer can only map the fold.",,OK,FC round1: Restates E2-27 at the same or weaker hedge.,,9e1ba5c07a3f,2026-12-08
+217,f6b-20,narration,"It can't compute how those colours felt to him. Whatever you see on screen right now is yours, not his.",,OK,FC round1: Restates E2-27; E2:a5-37 at the same or weaker hedge.,,11780e495b0e,2026-12-08
 218,f6b-21,narration,"Still. Next time you walk past a pink geranium in a window, you'll know it has another way of being seen.",,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a5-38 (NO CLAIM),,9dab4c9517c3,2026-12-08
-219,f6b-22,narration,Verdict on the cones: they explain Dalton.,,,,,,
-220,f6b-23,narration,"But a cone's number isn't a colour yet. Somewhere after the cones, three numbers become the red you see.",,,,,,
-221,f6b-24,narration,So where does that happen?,,,,,,
-222,f7a-01,narration,And you can catch it happening. On this screen. Right now.,,,,,,
-223,f7a-02,narration,Remember that footnote from earlier. What you see also depends on what you just looked at. Here's that part.,,,,,,
-224,f7a-03,narration,Try this. A coloured patch is about to appear. Stare at the small dot in its middle for about thirty seconds. Blink if you have to. Just don't look away.,,,,,,
-225,f7a-04,narration,"When it turns white, keep your eyes on the dot. Don't chase it.",,,,,,
+219,f6b-22,narration,Verdict on the cones: they explain Dalton.,,OK,"FC round1: E2-02, E2-22, E2-36: the missing M pigment accounts for Dalton's confusions. Case-board device.",,5feb9c8c9683,2026-12-08
+220,f6b-23,narration,"But a cone's number isn't a colour yet. Somewhere after the cones, three numbers become the red you see.",,OK,FC round1: Restates E2:a4-31b (hinge BUT) at the same or weaker hedge.,,9391523d54ac,2026-12-08
+221,f6b-24,narration,So where does that happen?,,NO CLAIM,"FC round1: No factual claim (src: reflection (end question, to ch7)).",,17d2de8771c5,2026-12-08
+222,f7a-01,narration,And you can catch it happening. On this screen. Right now.,,NO CLAIM,"FC round1: No factual claim (src: reflection (bridge; answers f6b-24 ""So where does that happen?"")).",,2e33d7ec5419,2026-12-08
+223,f7a-02,narration,Remember that footnote from earlier. What you see also depends on what you just looked at. Here's that part.,,OK,FC round1: Restates E2-18 (footnote planted f5-29); E2:a7-19a at the same or weaker hedge.,,f83cd898ec44,2026-12-08
+224,f7a-03,narration,Try this. A coloured patch is about to appear. Stare at the small dot in its middle for about thirty seconds. Blink if you have to. Just don't look away.,,OK,"FC round1: Restates N01; E2-33; E2:a7-21 (task, U8) at the same or weaker hedge.",,0ceec67ab9a7,2026-12-08
+225,f7a-04,narration,"When it turns white, keep your eyes on the dot. Don't chase it.",,OK,FC round1: Restates N01; E2:a7-22 at the same or weaker hedge.,,66048fc5f509,2026-12-08
 226,f7a-05,narration,Go on. Really. I'll wait. I've got nowhere to be.,,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a7-23 (NO CLAIM),,2652743bc413,2026-12-08
 227,f7a-06,narration,[long pause] White. Keep looking.,,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a7-24 (NO CLAIM),,d572172dacda,2026-12-08
-228,f7a-07,narration,"There. A faint patch, in the opposite colour. Most people see it. If you missed it, scrub back. Honestly, it's worth thirty seconds.",,,,,,
-229,f7a-08,narration,Your screen didn't flicker. It's showing plain white. That colour isn't in the light reaching you.,,,,,,
+228,f7a-07,narration,"There. A faint patch, in the opposite colour. Most people see it. If you missed it, scrub back. Honestly, it's worth thirty seconds.",,OK,FC round1: Restates N01; E2-33; reflection at the same or weaker hedge.,,b91495d8bb7c,2026-12-08
+229,f7a-08,narration,Your screen didn't flicker. It's showing plain white. That colour isn't in the light reaching you.,,OK,FC round1: Restates N01; E2-33 at the same or weaker hedge.,,d86c40e2a30a,2026-12-08
 230,f7a-09,narration,It's made by your own tired cones and visual system.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a7-27 (OK),,03427e741a5b,2026-12-08
 231,f7a-10,narration,[short pause] That colour was made by you.,,OK,reuse: verbatim WCL-E02_factcheck.csv row a7-28 (OK),,56cf0852581b,2026-12-08
-232,f7a-11,narration,"The surgeon with the watch-glass searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",,,,,,
-233,f7a-12,narration,And look which colour you got. Not just any colour. The opposite one.,,,,,,
-234,f7a-13,narration,"In the eighteen-seventies, a German physiologist named Ewald Hering, working in Prague, pointed out something odd.",,,,,,
-235,f7a-14,narration,"You can see a reddish yellow. Orange, basically. Or a bluish green.",,,,,,
-236,f7a-15,narration,Now try to picture a reddish green. Or a yellowish blue. Take a second.,,,,,,
-237,f7a-16,narration,"Nobody sees those. Not you, not anyone.",,,,,,
-238,f7a-17,narration,"Mix red light and green light, and you don't get a reddish green. You get yellow.",,,,,,
-239,f7a-18,narration,So he proposed that colours come in opposed pairs. Red against green. Yellow against blue. Light against dark.,,,,,,
-240,f7a-19,narration,Call them the pairs.,,,,,,
-241,f7a-20,narration,"On Hering's idea, that's your afterimage. One side of a pair worn out, so its partner shows through.",,,,,,
-242,f7a-21,narration,"In the nineteen-fifties, two researchers put numbers on the pairs, by measuring how much of each colour's opposite it took to cancel it out.",,,,,,
-243,f7a-24,narration,"So, was Hering right? Partly. His pairs sent people looking for that wiring in the eye.",,,,,,
-244,f7a-25,narration,Today we know the eye does compare its cones. Nerve cells in the retina and brain subtract one cone's signal from another's.,,,,,,
-245,f7a-26,narration,That echoes Hering's pairs. But those channels don't line up neatly with red-green and blue-yellow.,,,,,,
-246,f7a-27,narration,And how the brain gets from them to the colours we name is still argued over.,,,,,,
-247,f7a-28,narration,"His observation still stands, though. Try as you like, you won't find a reddish green.",,,,,,
-248,f7b-01,narration,"Now, here's where it gets properly odd. Hering's pairs are about one patch of colour. Land went after a whole scene.",,,,,,
-249,f7b-02,narration,"Nineteen fifty-nine. Edwin Land, the man behind Polaroid's instant camera, takes two black-and-white photos of the same scene. One through a red filter. One through a green filter.",,,,,,
-250,f7b-03,narration,"Then he projects them, one on top of the other. One through red light. The other in plain white light.",,,,,,
-251,f7b-04,narration,"So you'd expect reds, whites and pinks. That's all.",,,,,,
-252,f7b-05,narration,"[short pause] Instead, people saw a surprisingly wide range of colours.",,,,,,
-253,f7b-06,narration,Green peppers. A yellow lemon. A blue pattern on a plate.,,,,,,
-254,f7b-07,narration,"Later, Land built patchwork boards of coloured paper.",,,,,,
-255,f7b-08,narration,He could change the lights on them. Until a white patch and a green patch sent exactly the same light to the eye.,,,,,,
-256,f7b-09,narration,The white still looked white. The green still looked green.,,,,,,
-257,f7b-10,narration,His explanation: a patch's colour depends on how it compares with everything around it. Not just on the light coming from it.,,,,,,
-258,f7b-12,narration,That's the other half of the footnote. What's around it.,,,,,,
-259,f7b-13,narration,All of that was lab work. Then the internet got involved.,,,,,,
-260,f7b-14,narration,"In February twenty fifteen, a photo of a dress went viral.",,,,,,
-261,f7b-15,narration,"Some people saw white and gold. Others saw blue and black, which is what the real dress is. You might have been one of them.",,,,,,
-262,f7b-16,narration,"In one online survey, a little over half said blue and black. About three in ten said white and gold. [deadpan] And about one in ten went for something else again. Blue and brown.",,,,,,
-263,f7b-17,narration,"That's one survey, mind you. In others, the split came out differently.",,,,,,
-264,f7b-18,narration,"Here's the leading explanation, and it's only that. The photo hides what light the dress is in.",,,,,,
-265,f7b-19,narration,"If your brain assumes cool, bluish light, like shade or daylight, it removes some blue. And you get white and gold.",,,,,,
-266,f7b-20,narration,"If it assumes warm indoor light, it removes some yellow. And you get blue and black.",,,,,,
-267,f7b-21,narration,"Studies back this up. But it isn't the whole story, and scientists still argue about the rest.",,,,,,
-268,f7b-22,narration,"Nobody looking at it was broken. Same pixels, two brains, two best guesses about the light.",,,,,,
-269,f7b-23,narration,One guess happens to match the real dress. Both are the kind of guess your brain makes every second.,,,,,,
-270,f7b-25,narration,Suspect five. The brain.,,,,,,
-271,f7b-26,narration,It takes three numbers from your cones and edits them. Against what you just looked at. Against what's around it. Against its guess about the light.,,,,,,
-272,f7b-27,narration,So the brain makes colour from whatever numbers it's sent. Which means you could try something sneaky. What if you sent it numbers no light can?,,,,,,
-273,f8-01,narration,Here's one. Just the middle number. No L. No S. Only M.,,,,,,
-274,f8-02,narration,"Picture one kind of cone talking, all on its own. The middle one.",,,,,,
-275,f8-03,narration,"Your first guess is probably green. It is the so-called green cone, after all.",,,,,,
-276,f8-04,narration,Here's the catch. No natural light can test that guess.,,,,,,
-277,f8-05,narration,"M's band sits between L and S, and overlaps both.",,,,,,
-278,f8-06,narration,So any light that sets off M sets off a neighbour too. M never gets to talk alone.,,,,,,
-279,f8-07,narration,"Drawn simply, it's a choir where the middle singer can't go solo. Whatever note you play, the singers either side join in.",,,,,,
-280,f8-08,narration,"Unless you stop choosing the light, and start choosing the cones.",,,,,,
-281,f8-09,narration,"In twenty twenty-five, a team at UC Berkeley and the University of Washington tried exactly that.",,,,,,
-282,f8-10,narration,They mapped single cones in a small patch of retina.,,,,,,
-283,f8-11,narration,"Then, with tiny laser doses, they set off the M cones as nearly alone as they could. The middle singer, solo. Nearly.",,,,,,
-284,f8-12,narration,"Five people looked in. Three of them were authors of the paper, including the two lead scientists.",,,,,,
-285,f8-13,narration,"Imagine being them. Looking into your own experiment, after all that work.",,,,,,
-286,f8-14,narration,"They described a blue-green ""of unprecedented saturation"".",,,,,,
-287,f8-15,narration,Saturation is roughly how strong a colour is. How un-washed-out. The opposite of that washed-out geranium from earlier.,,,,,,
-288,f8-16,narration,"They named it olo. The name is usually explained as zero, one, zero. No L, full M, no S.",,,,,,
-289,f8-17,narration,Three numbers again. Just a set no natural light can deliver.,,,,,,
-290,f8-18,narration,"The aim wasn't perfect, and the team says so. They call it a partial success.",,,,,,
-291,f8-19,narration,And at least one outside scientist disputes calling it a new colour.,,,,,,
-292,f8-20,narration,"Think of the red, green and blue dots on your screen. None of them can set off M alone. So no screen can show olo. Not this one either.",,,,,,
-293,f8-21,narration,"Roorda, from the team, says the version on a screen ""absolutely pales by comparison"".",,,,,,
-294,f8-22,narration,So we're not even trying. That block stays empty.,,,,,,
-295,f8-23,narration,Now look at which cones they aimed at.,,,,,,
-296,f8-24,narration,M cones. The kind that carry the middle-wave pigment.,,,,,,
-297,f8-25,narration,[short pause] That's the pigment Dalton's DNA showed he lacked.,,,,,,
-298,f8-26,narration,The number Dalton never had... set off nearly on its own.,,,,,,
-299,f8-28,narration,Five people called it blue-green. Words they could share.,,,,,,
-300,f8-29,narration,But does their blue-green look the same inside each of them?,,,,,,
-301,f9-01,narration,That question is older than this whole story. Older than Dalton's flower.,,,,,,
-302,f9-02,narration,"In Kendal, by one candle, his sky-blue geranium turned red. To him.",,,,,,
-303,f9-05,narration,"In sixteen ninety, the philosopher John Locke asked a strange question.",,,,,,
-304,f9-06,narration,"Take a violet, which looks blue to you, and a yellow marigold. What if the violet gave me the sight the marigold gives you, and the other way round?",,,,,,
-305,f9-07,narration,We'd both still call the violet blue. Nobody could ever tell.,,,,,,
-306,f9-08,narration,"And to be fair to him, Locke thought it most likely our sights are very nearly alike. He raised the question, then set it aside.",,,,,,
-307,f9-09,narration,So here's where colour lives.,,,,,,
-308,f9-10,narration,Not in the flower. Not in the light. Not in the fluid.,,,,,,
-309,f9-11,narration,"It's made by your cones and your brain, from three numbers. By whoever is looking.",,,,,,
-310,f9-12,narration,Case closed. Mostly.,,,,,,
-311,f9-13,narration,Whether my red feels like yours is still open. Locke's question outlived all of it. Even the lasers.,,,,,,
-312,f9-14,narration,"Dalton never got his answer. His eyes did, just not the way he guessed. He left us those eyes, and his own words.",,,,,,
-313,f9-15,narration,So here's one for tonight. Light a candle. Turn every other light off. Look at something pink by its light alone.,,,,,,
-314,f9-16,narration,"For most of you, it'll still look pink. That's what his friends saw, too.",,,,,,
-315,f9-17,narration,"Either way, you're standing where Dalton stood. A flower, a candle, and a word for what you see.",,,,,,
-316,f9-18,narration,"His word, by candlelight, was ""what I called red"".",,,,,,
+232,f7a-11,narration,"The surgeon with the watch-glass searched a dead man's eye for colour, and found its fluids clear. You just found a colour on a blank white screen.",,OK,FC round1: Restates E1:a6-06; E2-06; E2:a7-29 (callback) at the same or weaker hedge.,,455ad38fa8c9,2026-12-08
+233,f7a-12,narration,And look which colour you got. Not just any colour. The opposite one.,,OK,FC round1: Restates N01; E2-33 at the same or weaker hedge.,,4ffe08b61394,2026-12-08
+234,f7a-13,narration,"In the eighteen-seventies, a German physiologist named Ewald Hering, working in Prague, pointed out something odd.",,OK,FC round1: Restates N02 (plus a plain gloss) at the same or weaker hedge.,,3ea7417f6038,2026-12-08
+235,f7a-14,narration,"You can see a reddish yellow. Orange, basically. Or a bluish green.",,OK,FC round1: Restates N02 at the same or weaker hedge.,,8081bb2e058b,2026-12-08
+236,f7a-15,narration,Now try to picture a reddish green. Or a yellowish blue. Take a second.,,OK,FC round1: Restates N02 (mini task) at the same or weaker hedge.,,8e7de008115b,2026-12-08
+237,f7a-16,narration,"In ordinary seeing, nobody sees those. Not you, not me.",,OK,checker FC round1 replacement applied verbatim,OVERSTATED,41cd07563dc5,2026-12-08
+238,f7a-17,narration,"Mix red light and green light, and you don't get a reddish green. You get yellow.",,OK,FC round1: Restates E2-15; E2-16 (callback to ch5) at the same or weaker hedge.,,ca887ec3f794,2026-12-08
+239,f7a-18,narration,So he proposed that colours come in opposed pairs. Red against green. Yellow against blue. Light against dark.,,OK,FC round1: Restates N02 at the same or weaker hedge.,,1412ab0b6243,2026-12-08
+240,f7a-19,narration,Call them the pairs.,,OK,FC round1: Restates N02 (handle) at the same or weaker hedge.,,2203f4385603,2026-12-08
+241,f7a-20,narration,"On Hering's idea, that's your afterimage. One side of a pair worn out, so its partner shows through.",,OK,"FC round1: Hedged ""On Hering's idea"". Hering's theory accounts for complementary afterimages through opposed processes (S01 talks; standard textbook account). Works because the line attributes the mechanism to Hering, not to modern science. See pass 2 item 2 on matching it with f7a-09.",,c21b0db61053,2026-12-08
+242,f7a-21,narration,"In the nineteen-fifties, two researchers put numbers on the pairs, by measuring how much of each colour's opposite it took to cancel it out.",,OK,"FC round1: N03 (gate0 FIX wording): hue cancellation, Jameson & Hurvich 1955 JOSA 45:546; Hurvich & Jameson 1955, 1957. Leaving the names to the on-screen citation is fine; nothing is lost factually. ""each colour's opposite"" = the opponent hue, matching N03.",,280ca8109e36,2026-12-08
+243,f7a-24,narration,"So, was Hering right? Partly. His pairs sent people looking for that wiring in the eye and the brain.",,OK,checker FC round1 replacement applied verbatim,FIX,0e836b977b77,2026-12-08
+244,f7a-25,narration,Today we know the eye does compare its cones. Nerve cells in the retina and brain subtract one cone's signal from another's.,,OK,FC round1: Restates N04 at the same or weaker hedge.,,aa9c375aba02,2026-12-08
+245,f7a-26,narration,That echoes Hering's pairs. But those signals don't line up neatly with red-green and blue-yellow.,,OK,FC round2,OK,,2026-12-08
+246,f7a-27,narration,And how the brain gets from them to the colours we name is still argued over.,,OK,FC round1: Restates N04 at the same or weaker hedge.,,e901cd2cc1fb,2026-12-08
+247,f7a-28,narration,"His observation still stands, though. Try as you like, you won't find a reddish green.",,OK,"FC round1: N02 (Hering p.109). Under ordinary viewing this holds; see f7a-16 for the lab exception. ""Try as you like"" addresses the viewer's ordinary seeing.",,32c7d5b3401d,2026-12-08
+248,f7b-01,narration,"Now, here's where it gets properly odd. Hering's pairs are about one patch of colour. The next man went after a whole scene.",,OK,FC round2,OK,,2026-12-08
+249,f7b-02,narration,"Nineteen fifty-nine. Edwin Land, the man behind Polaroid's instant camera, describes an experiment. Two black-and-white photos of the same scene. One taken through a red filter. One through a green filter.",,OK,checker FC round1 replacement applied verbatim,FIX,63dd6e1169c1,2026-12-08
+250,f7b-03,narration,"Then he projects them, one on top of the other. One through red light. The other in plain white light.",,OK,FC round1: Restates N05 at the same or weaker hedge.,,64d56665a77f,2026-12-08
+251,f7b-04,narration,"So you'd expect reds, whites and pinks. That's all.",,OK,FC round1: Restates N05 at the same or weaker hedge.,,89cea17ce24c,2026-12-08
+252,f7b-05,narration,"[short pause] Instead, people saw a surprisingly wide range of colours.",,OK,FC round1: Restates N05 at the same or weaker hedge.,,109b08bb142b,2026-12-08
+253,f7b-06,narration,Green peppers. A yellow lemon. A blue pattern on a plate.,,OK,"FC round1: Land 1977 (read): ""peppers are green"", ""the lemon and bananas are pale yellow"", ""the design on the plate is blue"". Optional: ""a pale yellow lemon"".",,e4a90bef2a0b,2026-12-08
+254,f7b-07,narration,"Later, Land built patchwork boards of coloured paper.",,OK,FC round1: Restates N06 at the same or weaker hedge.,,1ccade3e5238,2026-12-08
+255,f7b-08,narration,He could change the lights on them. Until a white patch and a green patch sent exactly the same light to the eye.,,OK,FC round1: Restates N06 at the same or weaker hedge.,,8bca65f63da3,2026-12-08
+256,f7b-09,narration,The white still looked white. The green still looked green.,,OK,FC round1: Restates N06 at the same or weaker hedge.,,4d3094c4321a,2026-12-08
+257,f7b-10,narration,His explanation: a patch's colour depends on how it compares with everything around it. Not just on the light coming from it.,,OK,FC round1: Restates N06 at the same or weaker hedge.,,d347c61b2d4b,2026-12-08
+258,f7b-12,narration,That's the other half of the footnote. What's around it.,,OK,FC round1: Restates E2-18 (footnote f5-29 paid in full) at the same or weaker hedge.,,aa22004956f4,2026-12-08
+259,f7b-13,narration,All of that was lab work. Then the internet got involved.,,OK,FC round1: N05/N06: Land's projections and Mondrian boards were lab demonstrations (Land 1977).,,cb5f4631ef66,2026-12-08
+260,f7b-14,narration,"In February twenty fifteen, a photo of a dress went viral.",,OK,FC round1: Restates N07 at the same or weaker hedge.,,88343c10ee5c,2026-12-08
+261,f7b-15,narration,"Some people saw white and gold. Others saw blue and black, which is what the real dress is. You might have been one of them.",,OK,FC round1: Restates N07 at the same or weaker hedge.,,faa7eb349682,2026-12-08
+262,f7b-16,narration,"In one online survey, a little over half said blue and black. About three in ten said white and gold. [deadpan] And about one in ten went for something else again. Blue and brown.",,OK,"FC round1: Restates N08 (Pass 2 item 1: one survey, named as such); N08 at the same or weaker hedge.",,817d28a8cb1a,2026-12-08
+263,f7b-17,narration,"That's one survey, mind you. In others, the split came out differently.",,OK,FC round1: Gate0 pass 2 item 1: Wallisch 2017 (S08) online sample about 59% white/gold vs 27% black/blue; Lafer-Sousa: W/G rose with image size.,,02bfaedf6883,2026-12-08
+264,f7b-18,narration,"Here's the leading explanation, and it's only that. The photo hides what light the dress is in.",,OK,FC round1: Restates N09 (hedge spoken); N09 at the same or weaker hedge.,,997c1c1c4b23,2026-12-08
+265,f7b-19,narration,"If your brain assumes cool, bluish light, like shade or daylight, it removes some blue. And you get white and gold.",,OK,FC round1: Restates N09 at the same or weaker hedge.,,9ed8233774a5,2026-12-08
+266,f7b-20,narration,"If it assumes warm indoor light, it removes some yellow. And you get blue and black.",,OK,FC round1: Restates N09 at the same or weaker hedge.,,f1d66b4c3ac7,2026-12-08
+267,f7b-21,narration,"Studies back this up. But it isn't the whole story, and scientists still argue about the rest.",,OK,"FC round1: Restates N09 (hedge spoken, Pass 2 item 8) at the same or weaker hedge.",,d7206beac1d6,2026-12-08
+268,f7b-22,narration,"Nobody looking at it was broken. Same pixels, two brains, two best guesses about the light.",,OK,FC round1: Restates N10 at the same or weaker hedge.,,fa30623f49f9,2026-12-08
+269,f7b-23,narration,One guess happens to match the real dress. Both are the kind of guess your brain makes every second.,,OK,FC round1: Restates N10 (Pass 2 item 2) at the same or weaker hedge.,,982252fd7b06,2026-12-08
+270,f7b-25,narration,Suspect five. The brain.,,NO CLAIM,FC round1: No factual claim (src: case board (device)).,,22da7127abf7,2026-12-08
+271,f7b-26,narration,"From the cones onward, your visual system keeps adjusting those three numbers. For what you just looked at. For what's around it. For its guess about the light.",,OK,checker FC round1 replacement applied verbatim,OVERSTATED,ebba4bb01ac8,2026-12-08
+272,f7b-27,narration,So the brain makes colour from whatever numbers it's sent. Which means you could try something sneaky. What if you sent it numbers no light can?,,OK,"FC round1: Synthesis of E2-18, N11 (Oz sends an M-only signal ""that never occurs in natural vision"", Fong 2025). Reflection at film-thesis strength.",,e292855de83a,2026-12-08
+273,f8-01,narration,Here's one. Just the middle number. No L. No S. Only M.,,NO CLAIM,FC round1: No factual claim (src: reflection (bridge; answers f7b-27 in under 10 words)).,,fb3180ad6e5c,2026-12-08
+274,f8-02,narration,"Picture one kind of cone talking, all on its own. The middle one.",,OK,FC round1: Restates E2:a5-58; E2-02 at the same or weaker hedge.,,45a1bff27a89,2026-12-08
+275,f8-03,narration,"Your first guess is probably green. It is the so-called green cone, after all.",,OK,FC round1: Restates E2:a5-42 (U7 obvious answer) at the same or weaker hedge.,,944aaab8ede3,2026-12-08
+276,f8-04,narration,Here's the catch. No natural light can test that guess.,,OK,FC round1: Restates E2-30 (U7 break) at the same or weaker hedge.,,b41090d3dc7f,2026-12-08
+277,f8-05,narration,"M's band sits between L and S, and overlaps both.",,OK,FC round1: Restates E2-30; E2-17 at the same or weaker hedge.,,8feae60ad54f,2026-12-08
+278,f8-06,narration,So any light that sets off M sets off a neighbour too. M never gets to talk alone.,,OK,FC round1: Restates E2-30; E2:a6-06 at the same or weaker hedge.,,c819d19d343c,2026-12-08
+279,f8-07,narration,"Drawn simply, it's a choir where the middle singer can't go solo. Whatever note you play, the singers either side join in.",,OK,"FC round1: Restates E2-30 (analogy, labelled ""drawn simply""; kept for the whole beat) at the same or weaker hedge.",,40eb6ec31738,2026-12-08
+280,f8-08,narration,"Unless you stop choosing the light, and start choosing the cones.",,NO CLAIM,FC round1: No factual claim (src: reflection (turn to the real answer)).,,a220a567de26,2026-12-08
+281,f8-09,narration,"In twenty twenty-five, a team at UC Berkeley and the University of Washington tried exactly that.",,OK,FC round1: Restates N11; E2-28 at the same or weaker hedge.,,7e0cd0789a8c,2026-12-08
+282,f8-10,narration,They mapped single cones in a small patch of retina.,,OK,FC round1: Restates N11 at the same or weaker hedge.,,55a9d7367e5c,2026-12-08
+283,f8-11,narration,"Then, with tiny laser doses, they set off the M cones as nearly alone as they could. The middle singer, solo. Nearly.",,OK,FC round1: Restates N11; E2-28; analogy from f8-07 carried at the same or weaker hedge.,,c20a41ef5cb3,2026-12-08
+284,f8-12,narration,"Five people looked in. Three of them were authors of the paper, including the two lead scientists.",,OK,"FC round1: N11 (gate0): Fong 2025: ""Subjects 10001R, 10003L, and 20205R are coauthors""; Berkeley News 22 Apr 2025 ""including Roorda and Ng"".",,4a65f60b8511,2026-12-08
+285,f8-13,narration,"Imagine being them. Looking into your own experiment, after all that work.",,OK,FC round1: Restates reflection; E2:a6-07 at the same or weaker hedge.,,e1a0d99a95aa,2026-12-08
+286,f8-14,narration,"They described a blue-green ""of unprecedented saturation"".",,OK,FC round1: Restates N11; E2-29 at the same or weaker hedge.,,4be0173863b0,2026-12-08
+287,f8-15,narration,Saturation is roughly how strong a colour is. How un-washed-out. The opposite of that washed-out geranium from earlier.,,OK,"FC round1: Restates reflection (plain gloss); E2-26; E2-27 (callback to the simulation and the modern deuteranope's ""a little washed out"") at the same or weaker hedge.",,b8cda75f2376,2026-12-08
+288,f8-16,narration,"They named it olo. The name is usually explained as zero, one, zero. No L, full M, no S.",,OK,"FC round1: Restates N11 (wording kept: ""usually explained"") at the same or weaker hedge.",,4a8219001a48,2026-12-08
+289,f8-17,narration,Three numbers again. Just a set no natural light can deliver.,,OK,"FC round1: Restates E2-18; E2-30 (handle ""three numbers"", callback) at the same or weaker hedge.",,91129a0a8fba,2026-12-08
+290,f8-18,narration,"The aim wasn't perfect, and the team says so. They call it a partial success.",,OK,FC round1: Restates N11; E2-28 at the same or weaker hedge.,,9f576a51cb0d,2026-12-08
+291,f8-19,narration,And at least one outside scientist disputes calling it a new colour.,,OK,FC round1: Restates N11; E2-31 at the same or weaker hedge.,,9541966924a3,2026-12-08
+292,f8-20,narration,"Think of the red, green and blue dots on your screen. None of them can set off M alone. So no screen can show olo. Not this one either.",,OK,FC round1: Restates E2-31; E2:a6-52; E2:a6-14 at the same or weaker hedge.,,d166ee147994,2026-12-08
+293,f8-21,narration,"Roorda, from the team, says the version on a screen ""absolutely pales by comparison"".",,OK,FC round1: Restates E2-31; E2:a6-16 at the same or weaker hedge.,,67b853fc9e9d,2026-12-08
+294,f8-22,narration,"So we're not even trying. On this screen, olo stays an empty space.",,NO CLAIM,FC round2,NO CLAIM,,2026-12-08
+295,f8-23,narration,Now look at which cones they aimed at.,,OK,FC round1: Restates N12 at the same or weaker hedge.,,c041b1c8e8fb,2026-12-08
+296,f8-24,narration,M cones. The kind that carry the middle-wave pigment.,,OK,FC round1: Restates N12 at the same or weaker hedge.,,f1fc277c3aba,2026-12-08
+297,f8-25,narration,[short pause] That's the pigment Dalton's DNA showed he lacked.,,OK,FC round1: Restates N12; E2-02 at the same or weaker hedge.,,f8bc2aeae42d,2026-12-08
+298,f8-26,narration,The number Dalton never had... set off nearly on its own.,,OK,"FC round1: N12, E2-02, E2-28, E2:a5-54. ""The number"" follows f6b-05b and f8-25 (pigment, as Hunt says). ""Nearly on its own"" keeps E2-28's ""as nearly alone as they could"" and the partial success. Same hedge.",,43db152f0a58,2026-12-08
+299,f8-28,narration,Five people called it blue-green. Words they could share.,,OK,"FC round1: Fong 2025 (read): ""Subjects report that olo ... appears blue-green""; ""all subjects found it necessary to desaturate olo"". Five subjects (N11).",,e13ffc4f0028,2026-12-08
+300,f8-29,narration,But does their blue-green look the same inside each of them?,,NO CLAIM,"FC round1: No factual claim (src: reflection (hinge BUT, end question, to ch9)).",,f479ddb10e5a,2026-12-08
+301,f9-01,narration,That question is older than this whole story. Older than Dalton's flower.,,OK,FC round1: Restates reflection (bridge; N13 date precedes 1792) at the same or weaker hedge.,,5c5a3a5803b3,2026-12-08
+302,f9-02,narration,"In Kendal, by one candle, his sky-blue geranium turned red. To him.",,OK,FC round1: Restates E2-26; E1:a1-03 (U4: one line) at the same or weaker hedge.,,52f76f79d7cd,2026-12-08
+303,f9-05,narration,"In sixteen ninety, the philosopher John Locke asked a strange question.",,OK,FC round1: Restates N13 at the same or weaker hedge.,,464d5fcd8640,2026-12-08
+304,f9-06,narration,"Take a violet, which looks blue to you, and a yellow marigold. What if the violet gave me the sight the marigold gives you, and the other way round?",,OK,FC round1: Restates N13 at the same or weaker hedge.,,59c5f0032297,2026-12-08
+305,f9-07,narration,We'd both still call the violet blue. Nobody could ever tell.,,OK,FC round1: Restates N13 at the same or weaker hedge.,,ff31cbb21cbe,2026-12-08
+306,f9-08,narration,"And to be fair to him, Locke thought it most likely our sights are very nearly alike. He raised the question, then set it aside.",,OK,FC round1: Restates N13 (Pass 2 item 6) at the same or weaker hedge.,,27efe02eb461,2026-12-08
+307,f9-09,narration,So here's where colour lives.,,NO CLAIM,FC round1: No factual claim (src: reflection).,,13972a7f0107,2026-12-08
+308,f9-10,narration,Not in the flower. Not in the light. Not in the fluid.,,OK,FC round1: Restates E1:a5-05; E1:a6-13; E2:a7-60 at the same or weaker hedge.,,ab765dc0d632,2026-12-08
+309,f9-11,narration,"It's made by your cones and your brain, from three numbers. By whoever is looking.",,OK,FC round1: Restates E2-18; E2:a7-60; E1:a7-09 at the same or weaker hedge.,,1d761db72e28,2026-12-08
+310,f9-12,narration,Case closed. Mostly.,,NO CLAIM,FC round1: No factual claim (src: case board (device)).,,0e04e832e104,2026-12-08
+311,f9-13,narration,Whether my red feels like yours is still open. Locke's question outlived all of it. Even the lasers.,,OK,"FC round1: Restates E2-27 (""We can never be certain of another's sensations""); reflection at the same or weaker hedge.",,8dd648415095,2026-12-08
+312,f9-14,narration,"Dalton never got his answer. His eyes gave it, just not the way he guessed. And we still have what's left of them, and his own words.",,OK,checker FC round1 replacement applied verbatim,FIX,cba5dcda1c2b,2026-12-08
+313,f9-15,narration,So here's one for tonight. Light a candle. Turn every other light off. Look at something pink by its light alone.,,NO CLAIM,FC round1: No factual claim (src: task (U8 keeper)).,,60c8106530fe,2026-12-08
+314,f9-16,narration,"For most of you, it'll still look pink. That's what his friends saw, too.",,OK,"FC round1: E1:a5-08 (""to most people, that change hardly matters. Their eyes still call it pink""); E1:a1-04 / Dalton 1798 on the friends.",,e50e6124d12a,2026-12-08
+315,f9-17,narration,"Either way, you're standing where Dalton stood. A flower, a candle, and a word for what you see.",,NO CLAIM,FC round1: No factual claim (src: reflection).,,e74e68d99a73,2026-12-08
+316,f9-18,narration,"His word, by candlelight, was ""what I called red"".",,OK,FC round1: Restates E2-26 (U10: his own colour word) at the same or weaker hedge.,,710d10b560bd,2026-12-08
 317,f9-19,narration,And don't forget to live well.,,NO CLAIM,reuse: verbatim WCL-E02_factcheck.csv row a7-32 (NO CLAIM),,93b813a65e8f,2026-12-08

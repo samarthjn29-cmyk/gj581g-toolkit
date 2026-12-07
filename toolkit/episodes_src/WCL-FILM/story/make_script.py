@@ -68,8 +68,52 @@ INSERT_AFTER = {  # after id: (new id, text, tag, src, pic, note)
  'f6b-05': ('f6b-05b', "His middle number was simply never there.", '', 'E2-02,E2:a5-54', 'the M cone slot in the carved eye, empty', "M-9 break stands alone"),
  'f6b-11': ('f6b-11b', "The flower doesn't change. The light does.", '', 'E2:a5-56', 'the geranium unchanged, only the light shifting', "M-9 short landing line (E2 wording)"),
 }
+
+# ---- Round 2 (8 Dec 2026): cold first-time-viewer read (WCL-FILM_fresher_hooks_heart_v1.md) ----
+SET2 = {
+ 'f0-03': ("Now it's a little window. He holds it up, and looks through it, at something scarlet.", None, "FR how you look through an eye (E1:a6-09 wording)"),
+ 'f0-12': ("So here's what this film is really about. Where the colour you see, right now, on this screen, is actually made.", None, "HEART ch0 personal anchor"),
+ 'f1-03': ("Quick picture of him. He's a Quaker, and Quakers keep things plain. Plain clothes, plain words. And he writes everything down.", None, "FR 'Quaker' glossed (E1:a2-02)"),
+ 'f1-35': ("So, where does colour actually live? First suspect: the flower itself.", None, "FR suspects not announced twice"),
+ 'f1-36': ("So you know: this film is about where colour is made. Not colour names. Not paint.", None, "FR stop-watching line shortened (U9 kept)"),
+ 'f2-23': ("Flower and light. Two down, three to go.", None, "HOOKS 8 countdown names what it ticks"),
+ 'f3-09': ("The lens is a little yellowish. Normal at his age. Most people's lenses yellow a bit as they get older. Probably yours, one day. No blue.", None, "HEART ch3 personal anchor"),
+ 'f4-05': ("The book even reprinted a letter from a young physicist, James Clerk Maxwell.", None, "FR Maxwell introduced"),
+ 'f4-13': ("A Swedish physiologist, someone who studies how the body works, blamed colour blindness in the driver, or in the man who oiled his engine. Both had died, so neither was ever tested.", None, "FR 'oiler' in plain words (E2:a2-18)"),
+ 'f5-06': ("Young went the other way. Each point of the retina, the back of your eye, he said, has only a small number of kinds of sensitive particle. Tiny detectors. Just three.", None, "FR 'sensitive particle' glossed"),
+ 'f6a-02': ("The first came in nineteen eighty-six. Jeremy Nathans and colleagues found the genes for the three cone pigments, the light-catching chemicals inside the cones.", None, "FR 'cone pigments' glossed"),
+ 'f6a-22': ("The copier ran fine on L, right next door. So the speck was readable. M just never came out.", None, "FR one metaphor, 'tray' cut"),
+ 'f7a-26': ("That echoes Hering's pairs. But those signals don't line up neatly with red-green and blue-yellow.", None, "FR 'channels' -> plain word"),
+ 'f7b-01': ("Now, here's where it gets properly odd. Hering's pairs are about one patch of colour. The next man went after a whole scene.", None, "FR Land not named before he is introduced"),
+ 'f8-22': ("So we're not even trying. On this screen, olo stays an empty space.", None, "FR 'that block' needs no picture"),
+}
+
+
+# ---- Round 3 (8 Dec 2026): script fact-check round 1 (WCL-FILM_factcheck_round1.md), replacements applied verbatim ----
+SET3 = {
+ 'f0-11': "And that answer leads somewhere he could never have pictured. To a blue-green so saturated that the five people who saw it called it unprecedented.",
+ 'f0-13': "We'll test five suspects. The flower. The light. The fluid inside the eye. And two more, further in. Then we'll get to the answer.",
+ 'f1-09': "His friends say it looks much the same by candle as by day. Only one of them sees what Dalton sees.",
+ 'f1-19': "Some of them have never been told their red is different. They use the same colour names as everyone else. Grass, cherries, sky.",
+ 'f2-05': "At the time, most people who thought about it believed something simple. White light is pure. The glass changes it, and that makes the colours.",
+ 'f2-22': "So, on Newton's view, the colour isn't in the flower. Or in the light. It happens where the light meets whoever is looking.",
+ 'f4-19': "Someone needed a way in. And the way in was an idea one man had made famous long before.",
+ 'f6b-09': "In daylight, a pink geranium like his lands on the blue side of the grey.",
+ 'f7a-16': "In ordinary seeing, nobody sees those. Not you, not me.",
+ 'f7a-24': "So, was Hering right? Partly. His pairs sent people looking for that wiring in the eye and the brain.",
+ 'f7b-02': "Nineteen fifty-nine. Edwin Land, the man behind Polaroid's instant camera, describes an experiment. Two black-and-white photos of the same scene. One taken through a red filter. One through a green filter.",
+ 'f7b-26': "From the cones onward, your visual system keeps adjusting those three numbers. For what you just looked at. For what's around it. For its guess about the light.",
+ 'f4-13': "A Swedish physiologist, someone who studies how the body works, suspected colour blindness, in the driver, or in the man who oiled his engine. Both had died, so neither was ever tested.",
+ 'f3-09': "The lens is a little yellowish. Normal at his age. Most people's lenses yellow a bit as they get older. Probably yours too, one day. But in his eye, no blue.",
+ 'f9-14': "Dalton never got his answer. His eyes gave it, just not the way he guessed. And we still have what's left of them, and his own words.",
+}
+PIC3 = {'f0-13': "icons flower, beam, eye-with-fluid hatching; saffron arrow to a blank space"}
+
 MOVE_BEFORE = {'f1-36': 'f1-35'}  # S-5 scope line before the board question
-PIC = {'f6a-01': "two small carved step cards, FIND and READ (not the case board)",
+PIC = {'f1-36': "Two small carved items crossed out: a name tag, a paint tin.",
+       'f3-01': "chapter card in a carved frame; date stamp Manchester, July 1844; Henry 1854 page printed in ink",
+       'f6a-06': "a DRAWN speck beside a grain of rice and a millimetre scale bar (our own carving; the 1982 fragments photo in Hunt's paper is the journal's and is not used)",
+       'f1-23': "real title page in ink: 'Extraordinary facts relating to the vision of colours' (read 1794, printed 1798)",'f6a-01': "two small carved step cards, FIND and READ (not the case board)",
        'f6a-12': "the sceptic's card: three tally marks, the first carved in (not the case board)"}
 CALLBACK = {'f3-03', 'f3-10', 'f3-11', 'f5-19', 'f6b-04', 'f7a-11', 'f7a-17', 'f8-15', 'f8-25', 'f8-26'}
 
@@ -83,6 +127,15 @@ def build():
             if t: l['text'] = t
             if tg is not None: l['tag'] = tg
             l['notes'].append('SE1 ' + n)
+        if i in SET2:
+            t, tg, n = SET2[i]
+            l['text'] = t; l['notes'].append('R2 ' + n)
+        if i in SET3:
+            l['text'] = SET3[i]; l['notes'].append('FC1 replacement applied verbatim')
+        if i in PIC3: l['pic'] = PIC3[i]
+        if i in ('f1-23', 'f5-30', 'f6a-28', 'f9-14'): l['pic'] = re.sub(r"1794 page", "1794 paper page (read 1794, printed 1798)", l['pic'])
+        if i == 'f3-01': l['pic'] = re.sub(r"\s*\(?[^.;]*f0-01[^.;)]*\)?", "", l['pic']) + "; date stamp Manchester, July 1844"
+        if i == 'f6a-06': l['pic'] += "; millimetre scale bar on a DRAWN speck only, never on the 1982 fragments photo (object about 25 mm)"
         if i in PIC: l['pic'] = PIC[i]
         out.append(l)
         if i in INSERT_AFTER:
