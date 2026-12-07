@@ -66,7 +66,8 @@ The colour and fill checks were calibrated on dark, colourful frames; on cream p
 A LOK-039 act switches automatically (plan-check.sh, preflight.sh): ground-mix and shot-mix bands are skipped, and
 `scripts/lino-check.py` replaces the dull / plain / sparse gates, per look-sheet frame: INKS (made frames 97%+ in paper /
 key ink / saffron, or the shot's own colour block), PAPER (made frames' border is the paper), INKED (6%+ printed),
-VALUE (luma spread 0.45+), SAFFRON (12% at most). A frame whose point is smallness carries `linoSparse` with its reason.
+VALUE (luma spread 0.45+), SAFFRON (12% at most), SUBJECT (colour study, 7 Dec 2026: the locked subject inks count
+as inks; one subject-ink set a frame; no saffron mark on the geranium pink). A frame whose point is smallness carries `linoSparse` with its reason.
 Thresholds are provisional: re-measure on the first approved linocut act. Everything else still runs (marks, motion,
 overlay, repeats, look-repeat, text clash, title-safe, footage-res, devices), plus a Designer pass against this sheet.
 Real pages and photos are exempt from the dull share (Sam, 7 Dec 2026).
