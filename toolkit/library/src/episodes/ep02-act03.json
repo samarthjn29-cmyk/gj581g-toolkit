@@ -354,10 +354,10 @@
        1024
       ],
       "at": [
-       420,
-       520
+       370,
+       540
       ],
-      "w": 560,
+      "w": 740,
       "rot": -3,
       "atSec": 2.27,
       "enter": {
@@ -377,9 +377,9 @@
       ],
       "at": [
        960,
-       520
+       540
       ],
-      "w": 560,
+      "w": 740,
       "rot": 2,
       "atSec": 3.61,
       "enter": {
@@ -398,10 +398,10 @@
        1024
       ],
       "at": [
-       1500,
-       520
+       1550,
+       540
       ],
-      "w": 560,
+      "w": 740,
       "rot": -2,
       "atSec": 4.91,
       "enter": {
@@ -1028,8 +1028,8 @@
     "LOK-010",
     "MOT-013",
     "VIS-020",
-    "SRC-141",
-    "LOK-037",
+    "SRC-158",
+    "LOK-009",
     "VIS-016",
     "SFX-026"
    ],
@@ -1051,27 +1051,22 @@
    ],
    "transitionIn": "cut",
    "clean": true,
-   "shotType": "FTM",
-   "shotTypeWhy": "three coloured lights coming up and overlapping on a real wall while the line asks for proof (made plate, linear light; PolyMatter, New Car, 0:46)",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own footage, full frame",
+   "shotType": "MEC",
+   "shotTypeWhy": "three flat circles of red, green and violet light pop in and slide into the additive overlap while the line asks for proof (Howtown, Dog vision, about 0:55-2:20: flat colour on dark)",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground (LOK-009 charcoal #2F2D2C, a near-black panel by the same measure that puts Howtown Dog vision's #282028 and Vox Color names' #181818 grounds there; 7 Dec 2026), as Howtown, Dog vision, draws colour on one dark ground",
    "ground": {
     "kind": "footage",
-    "srcId": "SRC-141",
-    "file": "public/assets/sources/made_light_three_wall.mp4",
+    "srcId": "SRC-158",
+    "file": "public/assets/sources/made_flat_lights_three.mp4",
     "size": [
      1920,
      1080
     ],
     "clipStartSec": 1.5,
-    "push": 0.02,
-    "shade": {
-     "side": "bottom",
-     "amount": 0.45,
-     "reach": 0.4
-    }
+    "push": 0.0
    },
-   "themeId": "LOK-037",
+   "themeId": "LOK-009",
    "groundInTheme": true
   },
   {
@@ -1356,14 +1351,14 @@
     "LOK-010",
     "MOT-013",
     "VIS-016",
-    "SRC-143",
-    "LOK-037",
+    "SRC-159",
+    "LOK-009",
     "TXT-010",
     "SFX-026"
    ],
    "props": {
-    "srcId": "SRC-143",
-    "file": "public/assets/sources/made_light_match_wall.mp4",
+    "srcId": "SRC-159",
+    "file": "public/assets/sources/made_flat_lights_match.mp4",
     "kind": "video",
     "size": [
      1920,
@@ -1400,13 +1395,13 @@
     ]
    ],
    "transitionIn": "cut",
-   "themeId": "LOK-037",
+   "themeId": "LOK-009",
    "groundInTheme": true,
    "clean": true,
-   "shotType": "FTM",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own plate, full frame",
-   "shotTypeWhy": "two lights side by side on one wall that look the same to a typical eye (made plate, linear light; Vox side by side)",
+   "shotType": "MEC",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground (LOK-009 charcoal #2F2D2C, a near-black panel by the same measure that puts Howtown Dog vision's #282028 and Vox Color names' #181818 grounds there; 7 Dec 2026)",
+   "shotTypeWhy": "red and green circles overlapped into yellow beside one yellow circle of the same value, then the sides swap (Vox side by side; flat colour as Howtown, Dog vision)",
    "overlay": {
     "labels": [
      {
@@ -1853,8 +1848,8 @@
    "groundInTheme": true,
    "clean": true,
    "shotType": "DAT",
-   "groundClass": "GRID",
-   "groundClassWhy": "the episode's one made-graphic ground (LOK-009 charcoal, faint grid): data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F); Howtown Dog vision and Vox Color names hold one dark ground for their colour graphics",
+   "groundClass": "BLK",
+   "groundClassWhy": "the episode's one made-graphic ground (LOK-009 charcoal #2F2D2C, a near-black panel by the same measure that puts Howtown Dog vision's #282028 and Vox Color names' #181818 grounds there; 7 Dec 2026): data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F); Howtown Dog vision and Vox Color names hold one dark ground for their colour graphics",
    "shotTypeWhy": "the three cone curves drawn in turn from the real Stockman and Sharpe table on a dark chart (made plate; PolyMatter chart)",
    "overlay": {
     "labels": [
@@ -1968,7 +1963,7 @@
    "clean": true,
    "shotType": "DAT",
    "shotTypeWhy": "the same three cone curves read at one wavelength (580 nm): where the line crosses each curve is one of the three numbers (PolyMatter held build: one chart, the number lands on it)",
-   "groundClass": "GRID",
+   "groundClass": "BLK",
    "groundClassWhy": "the episode's one made-graphic ground, charcoal with a faint grid, held from Q3 as Vox holds charcoal for every graphic (Color names, about 1:00-2:00; look system 7 Dec 2026)",
    "ground": {
     "kind": "photo",

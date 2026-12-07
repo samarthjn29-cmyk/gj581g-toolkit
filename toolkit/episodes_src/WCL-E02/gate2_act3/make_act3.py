@@ -54,9 +54,9 @@ MAXP1 = ("SRC-137", SRC + "maxwell1860_philtrans_plate1_ia.jpg", [2205, 3200])
 SABESAN = ("SRC-139", SRC + "sabesan2015_plosone_fig2_conemosaics.jpg", [2250, 1537])
 MIXKIT = ("SRC-017", SRC + "rgb_pixels_mixkit258.mp4")
 DALTON = ("SRC-004", SRC + "dalton_turner1834.jpg", [996, 1230])
-LIGHT3 = ("SRC-141", SRC + "made_light_three_wall.mp4")
+LIGHT3 = ("SRC-158", SRC + "made_flat_lights_three.mp4")   # flat diagram circles on the charcoal (Sam, 7 Dec 2026: "Yes"); was SRC-141 glows on a wall
 LIGHTY = ("SRC-142", SRC + "made_light_yellow_wall.mp4")
-LIGHTM = ("SRC-143", SRC + "made_light_match_wall.mp4")
+LIGHTM = ("SRC-159", SRC + "made_flat_lights_match.mp4")   # flat circles: red+green overlap vs one yellow; was SRC-143 glows
 DISC = ("SRC-144", SRC + "made_disc_spin_desk.mp4")
 SURROUND = ("SRC-145", SRC + "made_surround_cards.mp4")
 CONES = ("SRC-146", SRC + "made_cone_curves_graph_paper.mp4")
@@ -96,8 +96,8 @@ Y_AT = word("yellow", 6.5)
 BAN, NOTE_, WARN_ = word("banana"), word("sticky", 9.0), word("warning")
 KEEP_AT = word("keep", 13.0)
 objs = []
-for k_, (f_, at_, x_) in enumerate([("emoji_u1f34c.png", BAN, 420), ("emoji_u1f4d2.png", NOTE_, 960), ("emoji_u26a0.png", WARN_, 1500)]):
-    objs.append({"srcId": "SRC-157", "file": EMOJI + f_, "size": emoji_size(f_), "at": [x_, 520], "w": 560, "rot": [-3, 2, -2][k_], "atSec": None,
+for k_, (f_, at_, x_) in enumerate([("emoji_u1f34c.png", BAN, 370), ("emoji_u1f4d2.png", NOTE_, 960), ("emoji_u26a0.png", WARN_, 1550)]):
+    objs.append({"srcId": "SRC-157", "file": EMOJI + f_, "size": emoji_size(f_), "at": [x_, 540], "w": 740, "rot": [-3, 2, -2][k_], "atSec": None,
                  "enter": {"kind": "setDown", "from": "top", "sec": 0.7}, "shape": "solid", "illustrative": False})
 # the emoji are stickers on the same kind of wall the lights later fall on (reference pairs: the channels never set objects on a grid field)
 b = A.objects_on_black(B(4, 5, 6, 7), "B_yellow", objs, uses=["SRC-157", "VIS-017", "VIS-020"], themeId=GRAPHITE,
@@ -161,8 +161,9 @@ pass  # blind panel 6 Dec 2026 (24/24 found): words plain and rare, as the chann
 cue("SFX-006", h["start"] + 0.1, -24.0)
 
 # ================================================================ I · CHECK IT (51.44-57.48): the three lights held on the wall, one line
-I_ = A.footage_full(B(21, 22), "I_check", *LIGHT3, clip_start=1.5, theme=FOREST, shade={"side": "bottom", "amount": 0.45, "reach": 0.4}, push=0.02,
-                    why="three coloured lights coming up and overlapping on a real wall while the line asks for proof (made plate, linear light; PolyMatter, New Car, 0:46)")
+I_ = A.footage_full(B(21, 22), "I_check", LIGHT3[0], LIGHT3[1], clip_start=1.5, theme=GRAPHITE, push=0.0, shotType="MEC", groundClass="BLK",
+                     groundClassWhy="the episode's one made-graphic ground (LOK-009 charcoal #2F2D2C, a near-black panel by the same measure that puts Howtown Dog vision's #282028 and Vox Color names' #181818 grounds there; 7 Dec 2026), as Howtown, Dog vision, draws colour on one dark ground",
+                     why="three flat circles of red, green and violet light pop in and slide into the additive overlap while the line asks for proof (Howtown, Dog vision, about 0:55-2:20: flat colour on dark)")
 pass  # blind panel 6 Dec 2026 (24/24 found): words plain and rare, as the channels (28% of frames carry text, 1% boxed)
 cue("SFX-026", word("everything", 51.0), -26.0)
 
@@ -195,8 +196,9 @@ A.pquote(L, [(150, 150, [("“yellow,", word("plus", 77.5)), ("consisting", word
 cue("SFX-006", L["start"] + 0.1, -24.0)
 
 # ================================================================ M · IDENTICAL (80.50-91.67): two lit pools on a wall, one made of red and green light, one a single yellow (made plate, SRC-143)
-M = A.footage_plate(B(32, 33, 34, 35), "M_identical", LIGHTM[0], LIGHTM[1], clip_start=0.0, theme=FOREST, push=0.0, shotType="FTM", groundClass="FTG", groundClassWhy="the shot's own plate, full frame",
-                    shotTypeWhy="two lights side by side on one wall that look the same to a typical eye (made plate, linear light; Vox side by side)")
+M = A.footage_plate(B(32, 33, 34, 35), "M_identical", LIGHTM[0], LIGHTM[1], clip_start=0.0, theme=GRAPHITE, push=0.0, shotType="MEC", groundClass="BLK",
+                    groundClassWhy="the episode's one made-graphic ground (LOK-009 charcoal #2F2D2C, a near-black panel by the same measure that puts Howtown Dog vision's #282028 and Vox Color names' #181818 grounds there; 7 Dec 2026)",
+                    shotTypeWhy="red and green circles overlapped into yellow beside one yellow circle of the same value, then the sides swap (Vox side by side; flat colour as Howtown, Dog vision)")
 M_AT = word("get", 80.0)
 say(M, "Red + green light", M_AT + 0.4, 640, 870, size=56, align="center", until=word("identical", 85.0) - 0.2)
 say(M, "Pure yellow light", word("pure", 83.0) + 0.2, 1280, 870, size=56, align="center", until=word("identical", 85.0) - 0.2)
@@ -225,7 +227,7 @@ pass  # blind panel 6 Dec 2026 (24/24 found): words plain and rare, as the chann
 # the plate runs 390 nm (left, violet) to 700 nm (right, red): long waves sit under the red, short under the violet (the first build had them the wrong way round)
 say(Q2, "Long waves", word("longer"), 1620, 870, size=60, until=word("shorter") - 0.2, align="right")
 say(Q2, "Short waves", word("shorter"), 300, 870, size=60)
-Q3 = A.footage_plate(B(48, 49, 50, 51), "Q3_curves", CONES[0], CONES[1], clip_start=0.0, rate=0.9, theme=GRAPHITE, push=0.0, shotType="DAT", groundClass="GRID", groundClassWhy="the episode's one made-graphic ground (LOK-009 charcoal, faint grid): data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F); Howtown Dog vision and Vox Color names hold one dark ground for their colour graphics",
+Q3 = A.footage_plate(B(48, 49, 50, 51), "Q3_curves", CONES[0], CONES[1], clip_start=0.0, rate=0.9, theme=GRAPHITE, push=0.0, shotType="DAT", groundClass="BLK", groundClassWhy="the episode's one made-graphic ground (LOK-009 charcoal #2F2D2C, a near-black panel by the same measure that puts Howtown Dog vision's #282028 and Vox Color names' #181818 grounds there; 7 Dec 2026): data on a grid field is 27% of the channels' chart frames (CHANNEL_GRAMMAR table F); Howtown Dog vision and Vox Color names hold one dark ground for their colour graphics",
                      shotTypeWhy="the three cone curves drawn in turn from the real Stockman and Sharpe table on a dark chart (made plate; PolyMatter chart)")
 say(Q3, "S", Q3["start"] + 8.6, 456, 130, size=64, align="center", ink="#5A82FF")
 say(Q3, "M", Q3["start"] + 6.25, 880, 130, size=64, align="center", ink="#3CD26E")
@@ -233,7 +235,7 @@ say(Q3, "L", Q3["start"] + 2.97, 1100, 130, size=64, align="center", ink="#FF544
 
 # ================================================================ S · THREE NUMBERS (132.33-148.68): the whole trick, one spot of the real retina lithograph
 S_ = A.photo_full(B(52, 53, 54, 55, 56, 57, 58), "S_numbers", *READ580, "DAT", "the same three cone curves read at one wavelength (580 nm): where the line crosses each curve is one of the three numbers (PolyMatter held build: one chart, the number lands on it)", zoom=1.0, focus=(0.5, 0.5), push=0.02, theme=GRAPHITE,
-                 ground_class="GRID", groundClassWhy="the episode's one made-graphic ground, charcoal with a faint grid, held from Q3 as Vox holds charcoal for every graphic (Color names, about 1:00-2:00; look system 7 Dec 2026)", callback={"of": "Q3_curves", "why": "the curves the viewer just met, now read at one light: only these curves give the three numbers"})
+                 ground_class="BLK", groundClassWhy="the episode's one made-graphic ground, charcoal with a faint grid, held from Q3 as Vox holds charcoal for every graphic (Color names, about 1:00-2:00; look system 7 Dec 2026)", callback={"of": "Q3_curves", "why": "the curves the viewer just met, now read at one light: only these curves give the three numbers"})
 say(S_, "0.97", word("l", 141.0), 1430, 220, size=84, ink="#FF604E")   # numbers 5-16% of frame height (PolyMatter, College, 0:02), stacked in the clear top right, each in its curve's colour; each label lands as its curve reaches its peak (Q3)
 say(S_, "0.65", word("m", 142.0), 1430, 340, size=84, ink="#46D678")
 say(S_, "0.00", word("s", 143.0), 1430, 460, size=84, ink="#628CFF")

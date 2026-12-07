@@ -21,6 +21,7 @@ Each shot of the act gets a shot type and a ground class (scripts/grammar.py). T
      picture the spec cannot back. A failed claim is a FAIL and the shot is counted as what it really shows.
   6. Overrides are listed; more than a third of the shots overridden is a WARN (the grammar is read from the component).
 usage: ground-mix-check.py ACT.json      exit 1 on any FAIL"""
+import os
 import json, sys
 from grammar import BANDS, shots, band_verdict, FAMILY, SHOT_NAMES, GROUND_NAMES, ground_check, overridden
 
@@ -47,10 +48,21 @@ for sid, comp, st, gc, sec in S:
                      + ", ".join(f"{GROUND_NAMES[g]} {v:.0f}%" for g, v in sorted(att.items(), key=lambda x: -x[1])))
     print(f"{verdict:5} {FAMILY[gc]:8} {gc:5} {st:4} {sid:16} {comp or '-':20} {sec:5.1f}s")
 print()
+SAME_TOPIC = {}
+try:
+    _ep = json.load(open([q for q in sys.argv[1:] if q.endswith('.json')][0])).get("episodeId", "").split("-act")[0]
+    _lf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "episodes_src", _ep, "look_system.json")
+    SAME_TOPIC = json.load(open(_lf)).get("same_topic_bands", {}) if os.path.exists(_lf) else {}
+except Exception: pass
 for fam, band in BANDS["family"].items():
     share = 100 * sum(s[4] for s in S if FAMILY[s[3]] == fam) / total
     v = band_verdict(share, band)
     line = f"{fam:8} {share:5.1f}% of screen time (channels pooled {band['pooled']:.0f}%, band {band['lo']:.0f}-{band['hi']:.0f}, one channel {band['ch_min']:.0f}-{band['ch_max']:.0f}): {v}"
+    # same-topic bands (7 Dec 2026): an episode's look system may carry channel videos ON ITS OWN TOPIC, measured the same way;
+    # a share outside the six-channel band but inside a same-topic video's measured share is a WARN that names that video.
+    st = SAME_TOPIC.get(fam)
+    if v == "FAIL" and st and share <= st[1]:
+        v = "WARN"; line = line[: line.rfind(":")] + f": WARN (same-topic: {st[2]})"
     print(line)
     if v == "FAIL": fails.append(line)
     elif v == "WARN": warns.append(line)

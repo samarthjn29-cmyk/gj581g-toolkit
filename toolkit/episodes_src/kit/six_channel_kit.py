@@ -263,7 +263,8 @@ class Act:
             g["shade"] = shade
         comp, props, ids = self._carrier()
         return self.shot(beats, sid, comp, props, uses=ids + [src] + list(uses), clean=True,
-                         shotType=shotType, shotTypeWhy=why, groundClass="FTG", groundClassWhy="the shot's own footage, full frame",
+                         shotType=shotType, shotTypeWhy=why, groundClass=kw.pop("groundClass", "FTG"),
+                         groundClassWhy=kw.pop("groundClassWhy", "the shot's own footage, full frame"),   # a made graphic plate may name its own ground (7 Dec 2026)
                          ground=g, themeId=theme, groundInTheme=True, **kw)
 
     def words_on_black(self, beats, sid, at=(820, 420), uses=(), shotType="TXT", why="words set large on a near-black panel, one phrase marked (Search Party, Serbian fans, 17:37)", **kw):

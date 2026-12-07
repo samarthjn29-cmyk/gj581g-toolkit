@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T00:46:36.421Z",
+ "generated": "2026-12-07T03:07:26.079Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -5458,6 +5458,30 @@
    ],
    "status": "Active",
    "use": "Best use: WCL-E02 act 3 B_yellow, the three yellow things on the screen, big on the episode's charcoal. Limit: 4 beats per episode (as SRC-140). Not for: anything that should read as a real object.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-158": {
+   "id": "SRC-158",
+   "folder": "11_Sources",
+   "name": "Made_FlatLights_Three",
+   "paths": [
+    "public/assets/sources/made_flat_lights_three.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 I_check, the first sight of the three lights. Limit: 1 shot per episode. Not for: a claim about real light levels.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-159": {
+   "id": "SRC-159",
+   "folder": "11_Sources",
+   "name": "Made_FlatLights_Match",
+   "paths": [
+    "public/assets/sources/made_flat_lights_match.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-E02 act 3 M_identical, 'identical to the pure yellow'. Limit: 1 shot per episode. Not for: under any other caption.",
    "maxBeats": null,
    "maxShare": null
   }
