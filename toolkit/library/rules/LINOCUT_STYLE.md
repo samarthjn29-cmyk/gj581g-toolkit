@@ -20,7 +20,8 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
 - Real pages and documents keep their own paper and text; they are only toned to sit on ours.
 - `linocut.py carve` is never presented as evidence: a carving is our explanation, and is shown after or beside the
   real picture it comes from.
-- Exhibit labels (mono caps) name what a real picture is and its source.
+- Exhibit labels (mono caps, lower left) name what a real picture is (and its date), never a credit or an honesty tag:
+  credits go in the description (Sam: no credits on screen; "Drop most honesty tags"). `LinoAct.exhibit` refuses both.
 
 ## 3. Where pictures come from, in order
 1. Real evidence (archives, museums, Commons, Pexels, Unsplash) -> `ink`.
