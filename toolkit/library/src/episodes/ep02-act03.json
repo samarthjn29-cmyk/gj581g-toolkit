@@ -338,8 +338,8 @@
     "VIS-017",
     "VIS-020",
     "LOK-009",
-    "LOK-027",
-    "TEX-009",
+    "VIS-016",
+    "SRC-160",
     "SFX-026",
     "SFX-006"
    ],
@@ -438,29 +438,19 @@
    ],
    "transitionIn": "cut",
    "ground": {
-    "kind": "paper",
-    "tone": "dark",
-    "stock": "ink",
-    "light": {
-     "at": [
-      1000,
-      440
-     ],
-     "size": 1300,
-     "strength": 0.35
-    },
-    "grain": 0.07,
-    "falloff": "rgba(0,0,0,0.6)",
-    "tex": {
-     "file": "public/assets/textures/texturelabs/Texturelabs_Paper_373M.jpg",
-     "strength": 0.22,
-     "blend": "overlay"
-    },
-    "grid": {
-     "step": 24,
-     "opacity": 0.2,
-     "major": 5
-    }
+    "kind": "photo",
+    "srcId": "SRC-160",
+    "file": "public/assets/sources/made_ground_nearblack.png",
+    "size": [
+     1920,
+     1080
+    ],
+    "zoom": 1.0,
+    "focus": [
+     0.5,
+     0.5
+    ],
+    "push": 0.0
    },
    "themeId": "LOK-009",
    "groundClass": "BLK",
@@ -1083,7 +1073,7 @@
     "MOT-013",
     "TXT-024",
     "SRC-144",
-    "LOK-037",
+    "LOK-009",
     "VIS-016",
     "SFX-024",
     "SFX-020"
@@ -1102,10 +1092,10 @@
    ],
    "transitionIn": "cut",
    "clean": true,
-   "shotType": "FTM",
+   "shotType": "MEC",
    "shotTypeWhy": "a red and green disc spun up on a desk until its colours blend to yellow, the move into the macro (made plate, frames averaged in linear light; Phil Edwards, 90s, 15:57)",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own footage, full frame",
+   "groundClass": "BLK",
+   "groundClassWhy": "the spinning disc on the act's neutral near-black graphic ground (Vox Color names; 7 Dec 2026)",
    "ground": {
     "kind": "footage",
     "srcId": "SRC-144",
@@ -1115,14 +1105,9 @@
      1080
     ],
     "clipStartSec": 0.9,
-    "push": 0.02,
-    "shade": {
-     "side": "bottom",
-     "amount": 0.4,
-     "reach": 0.4
-    }
+    "push": 0.02
    },
-   "themeId": "LOK-037",
+   "themeId": "LOK-009",
    "groundInTheme": true
   },
   {
@@ -2114,7 +2099,7 @@
     "MOT-013",
     "VIS-016",
     "SRC-145",
-    "LOK-037"
+    "LOK-009"
    ],
    "props": {
     "srcId": "SRC-145",
@@ -2161,12 +2146,12 @@
     ]
    ],
    "transitionIn": "cut",
-   "themeId": "LOK-037",
+   "themeId": "LOK-009",
    "groundInTheme": true,
    "clean": true,
    "shotType": "DAT",
-   "groundClass": "FTG",
-   "groundClassWhy": "the shot's own plate, full frame",
+   "groundClass": "BLK",
+   "groundClassWhy": "the two cards on the act's neutral near-black graphic ground (Vox Color names; 7 Dec 2026)",
    "shotTypeWhy": "one identical grey square in a warm and a cool surround, true grey values (made plate; Vox)"
   },
   {

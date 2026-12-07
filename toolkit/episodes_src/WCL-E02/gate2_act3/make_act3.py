@@ -101,6 +101,7 @@ for k_, (f_, at_, x_) in enumerate([("emoji_u1f34c.png", BAN, 370), ("emoji_u1f4
                  "enter": {"kind": "setDown", "from": "top", "sec": 0.7}, "shape": "solid", "illustrative": False})
 # the emoji are stickers on the same kind of wall the lights later fall on (reference pairs: the channels never set objects on a grid field)
 b = A.objects_on_black(B(4, 5, 6, 7), "B_yellow", objs, uses=["SRC-157", "VIS-017", "VIS-020"], themeId=GRAPHITE,
+                       ground={"kind": "photo", "srcId": "SRC-160", "file": SRC + "made_ground_nearblack.png", "size": [1920, 1080], "zoom": 1.0, "focus": [0.5, 0.5], "push": 0.0},   # neutral near-black, as Vox Color names (Sam, 7 Dec 2026)
                        groundClass="BLK", groundClassWhy="the emoji big on near-black (Phil Edwards, 90s, 8:34; blind panel 6 Dec 2026: the grey wall read as ours)",
                        shotType="OBJ", shotTypeWhy="three real emoji set down on a phone screen, one at a time (Phil Edwards, Street View, 0:04; Howtown objects)")
 for o_, at_ in zip(b["props"]["objects"], [BAN, NOTE_, WARN_]):
@@ -168,7 +169,7 @@ pass  # blind panel 6 Dec 2026 (24/24 found): words plain and rare, as the chann
 cue("SFX-026", word("everything", 51.0), -26.0)
 
 # ================================================================ J · YOUR YELLOW (57.48-60.78): red and green light add to the yellow on the wall (made plate, SRC-142)
-J = A.footage_full(B(23), "J_yellow", *DISC, clip_start=0.9, theme=FOREST, shade={"side": "bottom", "amount": 0.4, "reach": 0.4}, push=0.02,
+J = A.footage_full(B(23), "J_yellow", *DISC, clip_start=0.9, theme=GRAPHITE, push=0.02, shotType="MEC", groundClass="BLK", groundClassWhy="the spinning disc on the act's neutral near-black graphic ground (Vox Color names; 7 Dec 2026)",
                    why="a red and green disc spun up on a desk until its colours blend to yellow, the move into the macro (made plate, frames averaged in linear light; Phil Edwards, 90s, 15:57)")
 cue("SFX-024", J["end"] - 0.6, -24.0)
 
@@ -248,7 +249,7 @@ pass  # blind panel 6 Dec 2026 (24/24 found): words plain and rare, as the chann
 cue("SFX-026", T_["start"] + 0.3, -26.0)
 
 # ================================================================ U · ONE HONEST FOOTNOTE (156.78-170.84): one grey square on an orange card and on a blue card (made plate, SRC-145)
-U = A.footage_plate(B(62, 63, 64, 65, 66), "U_footnote", SURROUND[0], SURROUND[1], clip_start=0.0, rate=0.85, theme=FOREST, push=0.0, shotType="DAT", groundClass="FTG", groundClassWhy="the shot's own plate, full frame",
+U = A.footage_plate(B(62, 63, 64, 65, 66), "U_footnote", SURROUND[0], SURROUND[1], clip_start=0.0, rate=0.85, theme=GRAPHITE, push=0.0, shotType="DAT", groundClass="BLK", groundClassWhy="the two cards on the act's neutral near-black graphic ground (Vox Color names; 7 Dec 2026)",
                     shotTypeWhy="one identical grey square in a warm and a cool surround, true grey values (made plate; Vox)")
 
 # ================================================================ V · YOUR PHONE'S YELLOW (170.84-184.15): the real screen sub-pixels again, its yellow is red and green dots

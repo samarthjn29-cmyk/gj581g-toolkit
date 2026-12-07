@@ -8,9 +8,10 @@ from _common import *
 
 PAPER = {"red": (0.80, 0.11, 0.03), "green": (0.16, 0.58, 0.07), "blue": (0.05, 0.12, 0.70), "yellow": (0.85, 0.62, 0.04)}
 
-def render(out, sec, ca, cb, sectors=12, radius=330):
+def render(out, sec, ca, cb, sectors=12, radius=330, neutral=False):
     desk = tint_texture(texture("Texturelabs_Concrete_202M.jpg"), "#8a6a4a", 0.45, 1.0) * 0.55
-    vig = vignette(0.5); cx, cy, R = 960, 540, radius
+    if neutral: desk = srgb2lin(np.full((H, W, 3), 26 / 255, np.float32))   # --neutral: the act's near-black graphic ground (Vox Color names; 7 Dec 2026)
+    vig = 1.0 if neutral else vignette(0.5); cx, cy, R = 960, 540, radius
     y, x = np.mgrid[0:H, 0:W].astype(np.float32); dx, dy = x - cx, y - cy; r = np.hypot(dx, dy); ang = np.arctan2(dy, dx)
     inside = np.clip((R - r) / 1.6, 0, 1)[..., None]                               # antialiased edge
     r2 = np.hypot(dx - 14, dy - 20)
@@ -39,5 +40,5 @@ def render(out, sec, ca, cb, sectors=12, radius=330):
     v.close(); log("wrote", out)
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--sec", type=float, default=9); ap.add_argument("--a", default="red"); ap.add_argument("--b", default="green"); ap.add_argument("--radius", type=int, default=330)
-    a = ap.parse_args(); render(a.out, a.sec, a.a, a.b, radius=a.radius)
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--sec", type=float, default=9); ap.add_argument("--a", default="red"); ap.add_argument("--b", default="green"); ap.add_argument("--radius", type=int, default=330); ap.add_argument("--neutral", action="store_true")
+    a = ap.parse_args(); render(a.out, a.sec, a.a, a.b, radius=a.radius, neutral=a.neutral)

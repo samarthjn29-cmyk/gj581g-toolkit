@@ -15,16 +15,14 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(__file__))
 from _common import W, H, FPS, ease, log
 
-GROUND = (47, 45, 44)
+GROUND = (26, 26, 27)  # neutral near-black graphic ground, as Vox Color names (#181818; Sam, 7 Dec 2026: 'Go ahead and do it'); was LOK-009 warm (47, 45, 44)
 RED, GREEN, VIOLET = np.array([235, 46, 40]), np.array([40, 215, 70]), np.array([70, 60, 245])
 YELLOW = np.clip(RED + GREEN, 0, 255)   # exactly what the left pair makes where it overlaps
 SS = 2
 
 def ground():
     im = Image.new("RGB", (W, H), GROUND); d = ImageDraw.Draw(im, "RGBA")
-    for i in range(0, W + 120, 120): d.line([(i, 0), (i, H)], fill=(255, 255, 255, 14), width=2)
-    for j in range(0, H + 120, 120): d.line([(0, j), (W, j)], fill=(255, 255, 255, 14), width=2)
-    return np.asarray(im, np.float32)
+    return np.asarray(im, np.float32)   # no grid: Vox Color names draws on a clean near-black
 
 def disc(cx, cy, r):
     """a hard-edged, anti-aliased disc mask (0..1) at full size"""

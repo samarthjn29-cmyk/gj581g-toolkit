@@ -5,6 +5,7 @@ The two squares are the SAME linear grey. The strip joins them so the eye can se
 import argparse, os, sys; sys.path.insert(0, os.path.dirname(__file__))
 from _common import *
 
+NEUTRAL = None
 def render(out, sec):
     paper = texture("Texturelabs_Paper_367M.jpg")
     desk = tint_texture(texture("Texturelabs_Concrete_197M.jpg"), "#6b6258", 0.5, 1.0) * 0.45
@@ -17,7 +18,7 @@ def render(out, sec):
     n = int(sec * FPS); v = VideoOut(out)
     for f in range(n):
         t = f / FPS
-        base = desk
+        base = NEUTRAL if NEUTRAL is not None else desk
         shadow = 1 - 0.35 * np.clip(box(160, 205, 950, 905, 40) + box(990, 205, 1780, 905, 40), 0, 1)
         img = base * shadow
         img = img * (1 - cardL) + left * cardL; img = img * (1 - cardR) + right * cardR
@@ -26,10 +27,12 @@ def render(out, sec):
         k = ease((t - 4.0) / 4.0); xe = 445 + (1475 - 445) * k
         strip = box(445, 500, xe, 580, 1.2) * (1 if t > 4.0 else 0)
         img = img * (1 - strip) + G * strip
-        img = soft_tonemap(img * vig * 1.05) + grain(img.shape, 0.005, f)
+        img = soft_tonemap(img * (1.0 if NEUTRAL is not None else vig) * 1.05) + grain(img.shape, 0.005, f)
         v.write(img)
         if f == n - 1: to_png(img, os.path.join("/tmp", os.path.splitext(os.path.basename(out))[0] + "_settled.png"))  # never beside the video in public/ (registry guard, 6 Dec 2026)
     v.close(); log("wrote", out)
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--sec", type=float, default=12); a = ap.parse_args(); render(a.out, a.sec)
+    ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--sec", type=float, default=12); ap.add_argument("--neutral", action="store_true", help="cards on a flat neutral near-black, no desk (Vox Color names; 7 Dec 2026)"); a = ap.parse_args()
+    if a.neutral: NEUTRAL = srgb2lin(np.full((H, W, 3), 26 / 255, np.float32))
+    render(a.out, a.sec)

@@ -16,9 +16,9 @@ def paper_grid():
 
 def dark_grid():
     """PolyMatter's chart ground: near-black navy, a faint grid (WCL-E02 act 3 blind panel, 6 Dec 2026: graph paper read as ours)"""
-    im = Image.new("RGB", (W, H), (47, 45, 44)); d = ImageDraw.Draw(im, "RGBA"); step = 120   # LOK-009 Warm Graphite canvas #2F2D2C: the episode's one made-graphic ground (look system, 7 Dec 2026; was navy (16,20,28))
-    for i in range(0, W + step, step): d.line([(i, 0), (i, H)], fill=(255, 255, 255, 14), width=2)
-    for j in range(0, H + step, step): d.line([(0, j), (W, j)], fill=(255, 255, 255, 14), width=2)
+    im = Image.new("RGB", (W, H), (26, 26, 27)); d = ImageDraw.Draw(im, "RGBA"); step = 120  # neutral near-black graphic ground, as Vox Color names (#181818; Sam, 7 Dec 2026: 'Go ahead and do it')   # LOK-009 Warm Graphite canvas #2F2D2C: the episode's one made-graphic ground (look system, 7 Dec 2026; was navy (16,20,28))
+    for i in range(0, W + step, step): d.line([(i, 0), (i, H)], fill=(255, 255, 255, 8), width=2)   # a barely-there grid (Vox charts: none or faint)
+    for j in range(0, H + step, step): d.line([(0, j), (W, j)], fill=(255, 255, 255, 8), width=2)
     return im
 
 def render(out, sec, wash=70, dark=False, read=None):
