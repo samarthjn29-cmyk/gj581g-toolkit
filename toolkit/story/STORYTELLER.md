@@ -188,3 +188,5 @@ Opening lines of the next act (pick one; never "and then"):
 
 The bridge still follows skill section 4 (Sam, 13 Nov 2026): plain speech, same emotion band as the last line, any
 bigger tone change two or three lines in; `transition_lint.py` still runs.
+
+- R8 (7 Dec 2026): run `python3 repeat_check.py SCRIPT.json --lines` with story_metrics.py. Echo lines at most 12% of an act; a fact is told once, then paid off, not retold.

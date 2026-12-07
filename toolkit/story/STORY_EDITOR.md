@@ -90,3 +90,5 @@ deliberate. Not applied to WCL-E02 act 1 (approved and locked); item 13 applies 
 ## Who runs it
 
 A fresh general-purpose Agent (Opus), never a fork, never the same agent as the Storyteller.
+
+- R8 (7 Dec 2026): run `python3 repeat_check.py SCRIPT.json --lines` with story_metrics.py. Echo lines at most 12% of an act; a fact is told once, then paid off, not retold.
