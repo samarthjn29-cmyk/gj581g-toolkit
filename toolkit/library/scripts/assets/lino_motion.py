@@ -21,13 +21,16 @@ Output: an mp4 (30 fps, 1920x1080) + the sound events [(t, kind)] for LinoAct.so
 Run as a library: from lino_motion import Scene (scripts/assets on sys.path)."""
 import hashlib, json, math, os, subprocess, tempfile
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESS = os.path.join(HERE, "linocut.py")
 PAPER = np.array([239, 230, 210.])
 INK_C, SAFF_C, WHITE = (30, 23, 18), (232, 169, 42), (255, 255, 255)
 SUBJECT_C = [(157, 36, 11), (83, 145, 100), (21, 77, 174), (235, 127, 172)]   # linocut_kit.INKS subject inks
+SUBJECT_N = ["cone_L", "cone_M", "cone_S", "geranium"]
+FONTS = {"headline": os.path.join(HERE, "..", "..", "public", "fonts", "fraunces-latin-600-normal.woff2"),
+         "mono": os.path.join(HERE, "..", "..", "public", "fonts", "jetbrains-mono-latin-500-normal.woff2")}
 ease = lambda u: 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, u)))
 out_back = lambda u: 1 + 2.2 * (u - 1) ** 3 + 1.2 * (u - 1) ** 2 if 0 <= u <= 1 else (0 if u < 0 else 1)
 
@@ -59,8 +62,13 @@ class Piece:
 
 
 class Scene:
-    def __init__(self, dur, cache, fps=30, seed=7):
+    def __init__(self, dur, cache, fps=30, seed=7, reverse=False, shown=None):
+        """reverse: a white-line shot on a solid ink ground (pieces print as cut paper lines). shown: the set of
+        subject inks already introduced earlier in the act (LinoAct passes one set per act): a subject colour's
+        FIRST appearance in an act must roll in on its word with colour_in (Sam, 7 Dec 2026, recommendation 5)"""
         self.dur, self.fps, self.cache = dur, fps, cache
+        self.reverse = reverse
+        self.shown = shown if shown is not None else set()
         self.pieces, self.events, self.cam = [], [], []
         self.spec = []          # what defines the render (hashed for the cache)
         self.seed = seed
@@ -70,7 +78,7 @@ class Scene:
     def _printed(self, key, make_src, mode, flags, n):
         out = []
         for k in range(n):
-            h = hashlib.sha1(f"{key}|{mode}|{flags}|{k}".encode()).hexdigest()[:12]
+            h = hashlib.sha1(f"{key}|{mode}|{flags}|{k}|{'rev' if self.reverse else ''}".encode()).hexdigest()[:12]
             p = os.path.join(self.cache, f"{h}.png")
             if not os.path.exists(p):
                 src = make_src()
@@ -86,18 +94,38 @@ class Scene:
                 # subject-ink blocks (cone inks, geranium pink: colour study 7 Dec 2026) are printed too, light or dark
                 subj_a = np.max([np.clip((70 - np.sqrt(((im - np.array(c, float)) ** 2).sum(-1))) / 30, 0, 1) for c in SUBJECT_C], axis=0)
                 alpha = np.maximum(np.maximum(ink_a, saff_a), subj_a)
+                if self.reverse:                                   # white-line shot: the key ink prints as cut paper lines
+                    k_ = np.clip(ink_a - np.maximum(saff_a, subj_a), 0, 1)[..., None]
+                    im = im * (1 - k_) + PAPER[None, None, :] * k_
                 Image.fromarray(np.dstack([im, alpha * 255]).astype(np.uint8), "RGBA").save(p)
             out.append(np.asarray(Image.open(p).convert("RGBA")))
         return out
 
-    def piece(self, name, draw, size, variants=3, boil=8, cuts=1.0):
+    def piece(self, name, draw, size, variants=3, boil=8, cuts=1.0, calm=False):
         """draw(d, w, h) draws ink / saffron / white shapes on a white canvas of `size`"""
         w, h = size
         def make():
             c = Image.new("RGB", (w, h), WHITE); draw(ImageDraw.Draw(c), w, h); return c
         src_key = hashlib.sha1(make().tobytes()).hexdigest()
-        p = Piece(name, self._printed(src_key, make, "flat", ("--cuts", str(cuts)) if cuts != 1 else (), variants), boil=boil)
-        self.pieces.append(p); self.spec.append(["piece", name, src_key, variants, boil]); return p
+        flags = (("--cuts", str(cuts)) if cuts != 1 else ()) + (("--calm",) if calm else ())
+        p = Piece(name, self._printed(src_key, make, "flat", flags, variants), boil=boil)
+        a = np.asarray(make(), float)
+        p.subject = {k for k, c in zip(SUBJECT_N, SUBJECT_C) if (np.sqrt(((a - np.array(c, float)) ** 2).sum(-1)) < 40).mean() > 0.002}
+        self.pieces.append(p); self.spec.append(["piece", name, src_key, variants, boil, self.reverse]); return p
+
+    def words(self, name, text, size=96, font="headline", variants=2, boil=6):
+        """printed words (Sam, 7 Dec 2026, recommendation 4): a title, turn card or big number set in the channel's
+        headline serif (Fraunces 600) and pulled through the press, so the type has the ink's edge and grain.
+        Captions and exhibit labels stay clean Remotion text."""
+        f = ImageFont.truetype(FONTS[font], size)
+        x0, y0, x1, y1 = ImageDraw.Draw(Image.new("RGB", (8, 8))).textbbox((0, 0), text, font=f)
+        pad = int(size * 0.35); w, h = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad
+        return self.piece(name, lambda d, w_, h_: d.text((pad - x0, pad - y0), text, font=f, fill=INK_C), (w, h), variants=variants, boil=boil, calm=True)
+
+    def colour_in(self, p, t, sec, x=960, y=540, s=1.0):
+        """a subject colour arrives: rolled on, on the word that names it, with the roller sound (first appearance of
+        a subject ink in an act must use this; later appearances may land or move normally)"""
+        self.ink_in(p, t, sec, x, y, s, sound="roller"); p.entry = (t, "colour")
 
     def photo_blocks(self, name, image_path, size=(1920, 1080)):
         """a REAL photo as its two print blocks (colour, then key ink); they never boil (evidence stays still)"""
@@ -131,14 +159,17 @@ class Scene:
 
     def land(self, p, t, x, y, s=1.0, r=0.0, sound="set"):
         self._key(p, t, travel=False, x=x, y=y, s=s, r=r, a=1.0); p.land_t = t
+        if getattr(p, "entry", None) is None or t < p.entry[0]: p.entry = (t, "land")
         if sound: self.events.append((t, sound))
 
     def carve_on(self, p, t, sec, x, y, s=1.0, r=0.0):
         self._key(p, t, travel=False, x=x, y=y, s=s, r=r, a=1.0); p.reveal = (t, sec, "carve")
+        if getattr(p, "entry", None) is None or t < p.entry[0]: p.entry = (t, "carve")
         self.events.append((t, "gouge"))
 
     def ink_in(self, p, t, sec, x=960, y=540, s=1.0, sound="roller"):
         self._key(p, t, travel=False, x=x, y=y, s=s, r=0.0, a=1.0); p.reveal = (t, sec, "ink")
+        if getattr(p, "entry", None) is None or t < p.entry[0]: p.entry = (t, "ink")
         if sound: self.events.append((t, sound))
 
     def move(self, p, t, sec, **st):
@@ -201,8 +232,23 @@ class Scene:
             return np.asarray(im)
         return canvas.astype(np.uint8)
 
+    def check_colour_events(self):
+        """colour as an event: each subject ink new to the act first appears by colour_in, on its word"""
+        first = {}
+        for p in self.pieces:
+            for k in getattr(p, "subject", ()):
+                e = getattr(p, "entry", None)
+                if e and (k not in first or e[0] < first[k][0]):
+                    first[k] = (e[0], e[1], p.name)
+        for k, (t, kind, nm) in sorted(first.items(), key=lambda kv: kv[1][0]):
+            if k not in self.shown:
+                assert kind == "colour", (f"{nm}: {k} first appears in this act at {t:.2f}s by '{kind}'; a subject colour's first "
+                                          f"appearance rolls in on its word: S.colour_in(piece, t, sec, ...)")
+                self.shown.add(k)
+
     def render(self, out_dir, name, paper_path):
         """renders once per spec (hash-named): returns (mp4 path, events)"""
+        self.check_colour_events()
         h = hashlib.sha1(json.dumps([self.dur, self.spec], default=str).encode()).hexdigest()[:10]
         out = os.path.join(out_dir, f"{name}_motion_{h}.mp4")
         if not os.path.exists(out):

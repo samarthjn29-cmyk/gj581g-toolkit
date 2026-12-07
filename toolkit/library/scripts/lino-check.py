@@ -16,6 +16,11 @@ what the style promises instead, per look-sheet frame (look_sheet_frames/index.j
   SUBJECT  (colour study, 7 Dec 2026) made frames may print the locked subject inks (cone L/M/S, geranium) as their
            second block, but only ONE subject-ink set per frame (the cone trio counts as one); two sets fail, and a
            saffron mark touching the geranium pink fails (it vanishes for tritan viewers: mark it in key ink).
+  DARK     (recommendation 3, 7 Dec 2026) a made picture frame carries at least 10% solid key ink (prints: median 16%);
+           text frames (shotType TXT), reverse prints and linoSparse shots are exempt. Soft.
+  ACCENT   act level, reported: the share of frames with a saffron or subject-ink accent (0.3%+ of the frame); the six
+           channels show a strong accent in 36% of frames (22-68%). WARN outside 20-68%; does not change the verdict.
+  Reverse (white-line) shots (linoReverse) are printed to the edge in ink: PAPER is not checked on them.
 Act verdict: FAIL if any frame fails INKS or PAPER, or more than 15% of frames fail INKED / VALUE / SAFFRON.
 Thresholds are provisional (set 7 Dec 2026 on the kit test); re-measure on the first approved linocut act.
 usage: lino-check.py ACT.json QA_DIR      exit 0 PASS, 1 FAIL"""
@@ -35,6 +40,7 @@ shots = {s["id"]: s for s in act["beats"]}
 fdir = os.path.join(qa, "look_sheet_frames")
 idx = json.load(open(os.path.join(fdir, "index.json")))
 fails, soft, n = [], [], 0
+accent_n = 0
 for sec, frame, f, sid in idx:
     s = shots.get(sid, {})
     p = f if os.path.isabs(f) else os.path.join(fdir, os.path.basename(f))
@@ -56,7 +62,7 @@ for sec, frame, f, sid in idx:
     n += 1
     if not evidence and in_ink.mean() < 0.97:
         row.append(f"INKS {in_ink.mean():.1%} in the inks")
-    if not evidence and np.sqrt(((np.median(border, 0) - PAPER) ** 2).sum()) > 26 and s.get("props", {}).get("field") in (None, "paper"):
+    if not evidence and not s.get("linoReverse") and np.sqrt(((np.median(border, 0) - PAPER) ** 2).sum()) > 26 and s.get("props", {}).get("field") in (None, "paper"):
         row.append(f"PAPER border {np.median(border, 0).round().astype(int).tolist()}")
     used = [k for k, m in near_set.items() if m.mean() > 0.005]
     if not evidence and len(used) > 1:
@@ -73,7 +79,11 @@ for sec, frame, f, sid in idx:
     spread = np.quantile(lum, 0.98) - np.quantile(lum, 0.02)
     if spread < 0.45 and not sparse_ok:
         row.append(f"VALUE spread {spread:.2f}")
+    solid = (d(INK) < 45).mean()
+    if not evidence and not sparse_ok and not s.get("linoReverse") and s.get("shotType") != "TXT" and s.get("component") != "WhatWeKnow" and solid < 0.10:
+        row.append(f"DARK {solid:.1%} solid ink (target 10%+)")
     sf = (d(SAFF) < 45).mean()
+    accent_n += int(sf > 0.003 or any(m.mean() > 0.003 for m in near_set.values()))
     if sf > 0.12 and (s.get("props", {}).get("field") or "").upper() not in ("#E8A92A",):
         row.append(f"SAFFRON {sf:.1%}")
     if hard:
@@ -84,6 +94,8 @@ for sec, sid, r in fails:
     print(f"FAIL  {sec:7.2f}s {sid:14s} " + "; ".join(r))
 for sec, sid, r in soft:
     print(f"WARN  {sec:7.2f}s {sid:14s} " + "; ".join(r))
+acc = accent_n / max(n, 1)
+print(f"{'WARN ' if not 0.20 <= acc <= 0.68 else ''}ACCENT {acc:.0%} of frames carry a saffron or subject-ink accent (six channels: 36%, range 22-68%)")
 share = len(soft) / max(n, 1)
 ok = n > 0 and not fails and share <= 0.15   # no frames is never a pass
 print(f"lino check: {n} frames, {len(fails)} FAIL (inks/paper), {len(soft)} soft ({share:.0%}, limit 15%)  ->  {'PASS' if ok else 'FAIL'}")

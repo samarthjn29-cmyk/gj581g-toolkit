@@ -88,6 +88,20 @@ def draw_cone(d, x, base_y, which, h=300, w=86, lit=True, letter=True):
     return (x - w // 2, base_y - h, x + w // 2, base_y + w // 3)
 
 
+FONT_HEADLINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "library", "public", "fonts", "fraunces-latin-600-normal.woff2")
+
+
+def print_words(d, text, xy, size=96, fill=None):
+    """a title, turn card or big number drawn INTO a plate (PIL ImageDraw on white) in the headline serif, so it is
+    printed with the picture (Sam, 7 Dec 2026, recommendation 4). Key ink by default; saffron only for the one number
+    that matters. Captions and exhibit labels stay clean text (LinoAct.say / exhibit). Returns the text's bbox."""
+    from PIL import ImageFont
+    f = ImageFont.truetype(FONT_HEADLINE, size)
+    fill = fill or tuple(int(INKS["ink"][i:i + 2], 16) for i in (1, 3, 5))
+    d.text(xy, text, font=f, fill=fill)
+    return d.textbbox(xy, text, font=f)
+
+
 def ink_of(name):
     """the one ink a named thing is printed in; unknown names fail, so a colour is decided once and kept"""
     assert name != "olo", ("olo is never an ink (Sam, 7 Dec 2026): show the empty carved block labelled OLO, the paper's own "
@@ -168,15 +182,22 @@ class LinoAct(Act):
         sys.path.insert(0, os.path.join(LIB, "scripts", "assets"))
         from lino_motion import Scene
         s0, s1 = self.BEAT[beats[0]][0], self.BEAT[beats[-1]][1]
-        S = Scene(round(s1 - s0 + 0.5, 2), os.path.join(LIB, OUT, "blocks"))
+        reverse = kw.pop("reverse", False)
+        if reverse:
+            self._reverse_ok(sid)
+        if not hasattr(self, "colours_shown"):
+            self.colours_shown = set()          # subject inks introduced so far in this act (colour as an event)
+        S = Scene(round(s1 - s0 + 0.5, 2), os.path.join(LIB, OUT, "blocks"), reverse=reverse, shown=self.colours_shown)
         w = lambda word, after=None: round(self.word(word, None if after is None else after + s0) - s0, 2)
         build(S, w)
-        clip, events = S.render(os.path.join(LIB, OUT), sid, os.path.join(LIB, PAPER))
+        clip, events = S.render(os.path.join(LIB, OUT), sid, os.path.join(LIB, self._reverse_ground() if reverse else PAPER))
         rel = os.path.relpath(clip, LIB)
         clip_guard(rel, 0.0, s1 - s0, sid)
         d = self._stage(beats, sid, rel, PRINTS, why, kind="video", push=0.0, shotType=shotType, ground_class="PAPER",
                         groundClassWhy="the linocut paper: the one ground", uses=["MOT-018"], **kw)
         d["linoMotion"] = True
+        if reverse:
+            d["linoReverse"] = True
         last = {}
         for t, kind in events:
             if t - last.get("_", -9) >= 0.4:                      # never two kit sounds within 0.4 s
@@ -206,9 +227,26 @@ class LinoAct(Act):
         self.sound("thump", at + sec - 0.05)
         return d
 
+    REVERSE_MAX = 3   # white-line shots an act: turns and big moments only (Sam, 7 Dec 2026, recommendation 1)
+
+    def _reverse_ok(self, sid):
+        n = sum(1 for x in self.shots if x.get("linoReverse"))
+        assert n < self.REVERSE_MAX, f"{sid}: at most {self.REVERSE_MAX} reverse (white-line) shots an act; keep them for turns and big moments"
+
+    def _reverse_ground(self):
+        """the solid-ink ground of a white-line motion shot: a blank block through the press (long clearing cuts only)"""
+        from PIL import Image
+        src = os.path.join(LIB, OUT, "reverse_blank_src.png")
+        if not os.path.exists(src):
+            os.makedirs(os.path.dirname(src), exist_ok=True)
+            Image.new("RGB", (1920, 1080), (255, 255, 255)).save(src)
+        return press("reverse", os.path.relpath(src, LIB))
+
     def plate(self, beats, sid, drawn, why, shotType="MEC", mode="flat", colour=False, cuts=1.0, src=PRINTS, push=0.02, sound="set", **kw):
         """our own drawing (ink / saffron / white shapes, 1920x1080 png) printed as a linocut plate; or mode='carve' on a
         public-domain engraving / Firefly still (src = its own ID). Never presented as evidence."""
+        if mode == "reverse":
+            self._reverse_ok(sid)
         out = press(mode, drawn, *(["--colour"] if colour else []), *(["--cuts", str(cuts)] if cuts != 1.0 else []))
         # a plate is a full-frame picture with words over it: one of the kit's empty carriers (rotated, never twice in a
         # row, max 3 an act: repeat-check) over the plate as the ground, as photo_full does
@@ -218,6 +256,8 @@ class LinoAct(Act):
                       groundClass="PAPER", groundClassWhy="the linocut paper: the one ground", ground=g, **kw)
         if colour:
             d["linoColour"] = True   # lino-check: its second block carries the subject's own colours
+        if mode == "reverse":
+            d["linoReverse"] = True  # lino-check: a white-line print, solid ink to the edge
         if sound:
             self.sound(sound, d["start"] + 0.05)
         return d

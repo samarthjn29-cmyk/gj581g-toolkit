@@ -15,6 +15,9 @@ Two modes, one paper, one ink set (cream paper #EFE6D2, ink #1E1712, saffron #E8
                       register, under the key.
 usage: linocut.py carve|ink|flat IN.png OUT.png [--block colour] (ink: print only the colour block)
       linocut.py carve|ink|flat IN.png OUT.png [--w 1920] [--seed 7] [--levels 0.30,0.70] [--colour] [--cuts 1.0]
+  reverse IMAGE OUT: a white-line print: solid key-ink block with the drawing cut into it (dark lines -> paper lines);
+                      saffron / subject shapes print in colour inside the cuts. Turns and big moments only.
+  Mid-tones (flat, reverse): a neutral grey area prints as key ink carved with parallel cuts (lighter grey, wider cuts).
 Ground: linocut.py paper OUT.png  (the cream paper alone, 1920x1080).
 Footage: linocut.py inkclip IN.mp4 OUT.mp4 [--ss S] [--t S]  (real footage printed in the ink, 30 fps, 1080p).
 
@@ -83,6 +86,39 @@ def gouges(tone, h, w, spacing=11.0):
     ph = (xx * np.cos(th) + yy * np.sin(th) + wob) / spacing
     s = np.abs(np.sin(np.pi * ph))                                            # 0 at the cut centre
     return s < np.clip((tone - 0.25) * 1.6, 0, 0.95)                          # True = cut away (paper shows)
+
+
+def grey_areas(src):
+    """mid-tone areas of a drawn plate: neutral greys between the key ink and white (Sam, 7 Dec 2026, recommendation 2:
+    prints carry ~31% mid-tones; ours were paper and solid ink only). Returns (mask, lightness 0-1)."""
+    lumi = (0.299 * src[..., 0] + 0.587 * src[..., 1] + 0.114 * src[..., 2]) / 255
+    chroma = src.max(-1) - src.min(-1)
+    return (chroma < 18) & (lumi > 0.34) & (lumi < 0.86), lumi
+
+
+def tint(grey_m, lumi, h, w):
+    """a grey area as a carved tint: key ink with straight parallel cuts along the area's long axis (one direction per
+    area, slight hand wobble), wider where the grey is lighter, so a 50% grey prints about half ink"""
+    if not grey_m.any():
+        return grey_m
+    lab_, n = ndi.label(grey_m)
+    yy, xx = np.mgrid[0:h, 0:w].astype(float)
+    wob = ndi.gaussian_filter(rng.normal(0, 1, (h, w)), 10) * 5
+    ink = np.zeros_like(grey_m)
+    for k in range(1, n + 1):
+        m = lab_ == k
+        if m.sum() < 40:
+            continue
+        ys, xs = np.nonzero(m)
+        cy, cx = ys.mean(), xs.mean()
+        cov = np.cov(np.vstack([xs - cx, ys - cy]))
+        ev, evec = np.linalg.eigh(cov)
+        a = np.arctan2(evec[1, 1], evec[0, 1])                                # long axis
+        u = (-(xx - cx) * np.sin(a) + (yy - cy) * np.cos(a) + wob) / 9.0       # across the cuts
+        frac = np.clip((lumi[m].mean() - 0.30) / 0.60, 0.08, 0.92)             # share cut away
+        cut = (np.abs(((u % 1.0) - 0.5)) * 2) < frac
+        ink |= m & ~cut
+    return chips(ink, 0.35) & grey_m
 
 
 def flow(mask_or_tone, sigma=18):
@@ -238,6 +274,7 @@ elif mode == "carve":
 elif mode == "flat":
     dist = lambda c: np.sqrt(((src - c[None, None, :]) ** 2).sum(-1))
     cuts = opt("--cuts", 1.0)
+    grey_m, lumi = grey_areas(src)
     ink_m = chips(dist(INK) < 90)
     subj = {k: chips(dist(np.array(c, float)) < 40, 0.7) & ~ink_m for k, c in SUBJECT.items()}   # before saffron: pink
     sf_m = chips(dist(SAFF) < 80, 0.7) & ~ink_m
@@ -246,15 +283,24 @@ elif mode == "flat":
     # v3: flick cuts in from the inside edge of every ink block (short, across the edge), and a sparse field of long
     # clearing cuts deep inside big blocks; chatter ridges left in the cleared paper next to the blocks
     din = ndi.distance_transform_edt(ink_m)
+    lab_t, n_t = ndi.label(ink_m)
+    thick = ndi.maximum(din, lab_t, range(1, n_t + 1)) if n_t else []
+    thin = np.isin(lab_t, 1 + np.flatnonzero(np.asarray(thick) < 12)) if n_t else np.zeros_like(ink_m)
+    calm = ndi.binary_dilation(thin, iterations=50)                         # lettering stays clean (recommendation 4)
     th_edge = flow(ink_m) + np.pi / 2                                         # across the edge
     rim = (din > 4) & (din < 26)
     flick = strokes(rim, th_edge, np.where(rim, 3.0 + 1.5 * cuts, 0), h, w, spacing=17 / cuts ** 0.5, length=(14, 34), keep=0.55)
     deep = din > 60
     clear = strokes(deep, flow(ink_m, 40), np.where(deep, 2.2 * cuts, 0), h, w, spacing=26 / cuts ** 0.5, length=(40, 140), keep=0.22 * cuts)
-    ink_m = ink_m & ~((flick | clear) & (din > 3))
+    CALM = "--calm" in args                                                   # printed words: ink edge and grain, no cuts
+    if CALM:
+        thin |= True; calm |= True
+    ink_m = ink_m & ~((flick | clear) & (din > 3) & ~thin)
     solid = ink_m | sf_m | np.any(list(subj.values()), axis=0)
     enclosed = ndi.binary_fill_holes(solid) & ~solid          # paper held inside a block (a cone's letter disc): no chatter
-    ink_m |= chatter(ink_m | sf_m, h, w, reach=44, keep=0.14 * cuts) & ~sf_m & ~ndi.binary_dilation(enclosed, iterations=3)
+    subj_any = np.any(list(subj.values()), axis=0) if subj else np.zeros_like(ink_m)
+    calm |= ndi.binary_dilation(sf_m | subj_any, iterations=50)              # marks and colour blocks stay clean
+    ink_m |= chatter(ink_m, h, w, reach=44, keep=0.14 * cuts) & ~sf_m & ~subj_any & ~ndi.binary_dilation(enclosed, iterations=3) & ~calm
     ink_m = ink_texture(ink_m, h, w)
     sf_m = ink_texture(sf_m, h, w)
     out[sf_m] = out[sf_m] * 0.15 + SAFF * 0.85
@@ -263,6 +309,34 @@ elif mode == "flat":
             m_ = ink_texture(np.roll(m_, (3, 2), (0, 1)), h, w) & ~sf_m
             out[m_] = out[m_] * 0.12 + np.array(SUBJECT[k], float) * 0.88
     out[ink_m] = out[ink_m] * 0.08 + INK * 0.92
+    mid = ink_texture(tint(grey_m & ~ink_m, lumi, h, w), h, w)            # mid-tones: key ink, carved in lines
+    out[mid] = out[mid] * 0.08 + INK * 0.92
+elif mode == "reverse":
+    # white-line print (Sam, 7 Dec 2026, recommendation 1): the block is solid key ink and the drawing is CUT into it,
+    # so dark drawn lines print as paper lines on black; saffron and subject-ink shapes print in their colour inside the
+    # cut areas; mid greys print as a carved tint. For turns and big moments (at most 3 an act: LinoAct.plate).
+    dist = lambda c: np.sqrt(((src - c[None, None, :]) ** 2).sum(-1))
+    cuts = opt("--cuts", 1.0)
+    grey_m, lumi = grey_areas(src)
+    line_m = chips(dist(INK) < 90, 0.6)                                      # drawn lines -> cut away (paper)
+    subj = {k: chips(dist(np.array(c, float)) < 40, 0.6) & ~line_m for k, c in SUBJECT.items()}
+    sf_m = chips(dist(SAFF) < 80, 0.6) & ~line_m
+    for m_ in subj.values():
+        sf_m &= ~m_
+    colour = sf_m | np.any(list(subj.values()), axis=0)
+    ink_m = ~(line_m | colour | ndi.binary_dilation(grey_m, iterations=1))
+    # the cleared lines get a firm cut edge; big solid areas keep a few long clearing cuts and chatter, as on a block
+    deep = ndi.distance_transform_edt(ink_m) > 70
+    clear = strokes(deep, flow(ink_m, 40), np.where(deep, 2.0 * cuts, 0), h, w, spacing=30 / cuts ** 0.5, length=(40, 150), keep=0.12 * cuts)
+    ink_m &= ~clear
+    ink_m = ink_texture(ink_m, h, w)
+    out[sf_m] = out[sf_m] * 0.15 + SAFF * 0.85
+    for k, m_ in subj.items():
+        if m_.any():
+            out[m_] = out[m_] * 0.12 + np.array(SUBJECT[k], float) * 0.88
+    out[ink_m] = out[ink_m] * 0.08 + INK * 0.92
+    mid = ink_texture(tint(grey_m, lumi, h, w), h, w)
+    out[mid] = out[mid] * 0.08 + INK * 0.92
 else:
-    sys.exit("mode: carve | ink | flat | paper")
+    sys.exit("mode: carve | ink | flat | reverse | paper")
 save(out, args[2])

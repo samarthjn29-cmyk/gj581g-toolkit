@@ -30,6 +30,16 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
   4. **Real photos and footage keep their own colours**, printed as their own blocks; never recoloured to match.
   5. Nothing else: no colour for mood, no colour-coding that the narration does not name.
 - **Type:** headline serif in key ink for words; mono caps for exhibit labels and sources. No halos on paper.
+  **Titles, turn cards and big numbers are printed** (Sam, 7 Dec 2026, recommendation 4): drawn into a plate with
+  `linocut_kit.print_words` or as a motion piece with `S.words(...)` (Fraunces 600 through the press, `--calm`: ink
+  edge and grain, no cuts). Captions and exhibit labels stay clean text.
+- **Value, as printmakers build it** (Sam, 7 Dec 2026, recommendations 2-3; 28 prints: paper ~53%, mid ~31%, solid
+  ~16%): a drawn picture carries **10%+ solid key ink** (big dark shapes, not only outlines), and its **mid-tones are
+  carved tints**: paint an area neutral grey in the drawing and the press prints it as key ink cut with straight
+  parallel lines along the shape (lighter grey, wider cuts). No flat tint panels.
+- **Colour is an event** (recommendation 5): the first time a subject ink appears in an act it rolls in on the word
+  that names it (`S.colour_in`, roller sound); later appearances may land or move. lino_motion refuses a first
+  appearance by any other move. Accent share is reported per act against the channels' 36% (22-68%).
 
 ## 2. Evidence stays evidence (honesty rule)
 - Real photos, footage, maps and scans go through `linocut.py ink` (with `--colour` where colour is the point): the
@@ -53,6 +63,11 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
 - Prints land and lift like paper (slide, set down); slow push on photos; hard cuts between shots; the carve sweep
   replaces designed transitions at act turns.
 - Marks are carved: rings and underlines in saffron with rough edges.
+- **Reverse (white-line) prints for turns and big moments** (Sam, 7 Dec 2026, recommendation 1): the block is solid key
+  ink and the drawing is cut into it (`linocut.py reverse`; `LinoAct.plate(mode="reverse")` or
+  `LinoAct.motion(..., reverse=True)`, where pieces print as cut paper lines). Gives the dark stage of Vox / Johnny
+  Harris inside the style, with true darks. **At most 3 an act** (the kit refuses a fourth); saffron and subject inks
+  print in colour inside the cuts.
 - "What we know" is set on the paper (`LinoAct.know`: WhatWeKnow `style: board`, `field: "paper"`, no field of its own).
 
 ## 5. Sound (built 7 Dec 2026: SFX-030 LinoPress)
@@ -67,7 +82,9 @@ A LOK-039 act switches automatically (plan-check.sh, preflight.sh): ground-mix a
 `scripts/lino-check.py` replaces the dull / plain / sparse gates, per look-sheet frame: INKS (made frames 97%+ in paper /
 key ink / saffron, or the shot's own colour block), PAPER (made frames' border is the paper), INKED (6%+ printed),
 VALUE (luma spread 0.45+), SAFFRON (12% at most), SUBJECT (colour study, 7 Dec 2026: the locked subject inks count
-as inks; one subject-ink set a frame; no saffron mark on the geranium pink). A frame whose point is smallness carries `linoSparse` with its reason.
+as inks; one subject-ink set a frame; no saffron mark on the geranium pink), DARK (soft: 10%+ solid key ink on made
+picture frames; text, reverse and linoSparse shots exempt), ACCENT (act report, WARN outside 20-68%); reverse shots skip
+PAPER. A frame whose point is smallness carries `linoSparse` with its reason.
 Thresholds are provisional: re-measure on the first approved linocut act. Everything else still runs (marks, motion,
 overlay, repeats, look-repeat, text clash, title-safe, footage-res, devices), plus a Designer pass against this sheet.
 Real pages and photos are exempt from the dull share (Sam, 7 Dec 2026).
