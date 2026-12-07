@@ -1,0 +1,674 @@
+[
+ [
+  "E02-A4-01",
+  0.0,
+  2.93,
+  "To answer that, we go back to the spec.",
+  "A"
+ ],
+ [
+  "E02-A4-02",
+  2.93,
+  5.33,
+  "It's the same small team from the start,",
+  "B"
+ ],
+ [
+  "E02-A4-03",
+  5.33,
+  8.79,
+  "in London and Cambridge. I'll call them Hunt's team,",
+  "B"
+ ],
+ [
+  "E02-A4-04",
+  8.79,
+  11.45,
+  "after David Hunt, the first name on their paper.",
+  "B"
+ ],
+ [
+  "E02-A4-05",
+  11.45,
+  14.74,
+  "Keep one number in your head as we go, how many kinds",
+  "C"
+ ],
+ [
+  "E02-A4-06",
+  14.74,
+  17.41,
+  "of cone you have, we'll check it at the end.",
+  "C"
+ ],
+ [
+  "E02-A4-07",
+  17.41,
+  20.08,
+  "What they've got are dried specks,",
+  "D"
+ ],
+ [
+  "E02-A4-08",
+  20.08,
+  22.24,
+  "taken from what they judge to be the retina,",
+  "D"
+ ],
+ [
+  "E02-A4-09",
+  22.24,
+  24.67,
+  "the back of the eye, where the combs live.",
+  "D"
+ ],
+ [
+  "E02-A4-10",
+  24.67,
+  27.99,
+  "Here's the catch. A spec of old dried tissue like",
+  "E"
+ ],
+ [
+  "E02-A4-11",
+  27.99,
+  30.54,
+  "that holds only a tiny amount of DNA.",
+  "E"
+ ],
+ [
+  "E02-A4-12",
+  30.54,
+  32.63,
+  "So, as we said at the start,",
+  "E"
+ ],
+ [
+  "E02-A4-13",
+  32.63,
+  35.83,
+  "they copied short stretches of the colour pigment genes,",
+  "E"
+ ],
+ [
+  "E02-A4-14",
+  35.83,
+  39.26,
+  "then copied the copies, millions of times over.",
+  "E"
+ ],
+ [
+  "E02-A4-15",
+  39.26,
+  42.03,
+  "Basically, a photocopier for one line of",
+  "F"
+ ],
+ [
+  "E02-A4-16",
+  42.03,
+  44.08,
+  "a very, very long book.",
+  "F"
+ ],
+ [
+  "E02-A4-17",
+  44.08,
+  46.55,
+  "If you're a skeptic, and you should be,",
+  "G"
+ ],
+ [
+  "E02-A4-18",
+  46.55,
+  48.86,
+  "here's your question. How do you know that",
+  "G"
+ ],
+ [
+  "E02-A4-19",
+  48.86,
+  50.98,
+  "DNA is Dalton's and not from someone",
+  "G"
+ ],
+ [
+  "E02-A4-20",
+  50.98,
+  53.09,
+  "who handled it? Fair question.",
+  "G"
+ ],
+ [
+  "E02-A4-21",
+  53.09,
+  55.39,
+  "They took samples from inside the eye,",
+  "G"
+ ],
+ [
+  "E02-A4-22",
+  55.39,
+  57.72,
+  "sterile gloves, a fresh room,",
+  "G"
+ ],
+ [
+  "E02-A4-23",
+  57.72,
+  59.95,
+  "One down, two to go.",
+  "G"
+ ],
+ [
+  "E02-A4-24",
+  59.95,
+  62.86,
+  "and each copying run used a different piece.",
+  "H"
+ ],
+ [
+  "E02-A4-25",
+  62.86,
+  64.87,
+  "Same result every time.",
+  "H"
+ ],
+ [
+  "E02-A4-26",
+  64.87,
+  67.3,
+  "Two down, one to go.",
+  "H"
+ ],
+ [
+  "E02-A4-27",
+  67.3,
+  69.75,
+  "But the best answer is sneakier.",
+  "I"
+ ],
+ [
+  "E02-A4-28",
+  69.75,
+  72.83,
+  "It's about what they didn't find. Think about it.",
+  "I"
+ ],
+ [
+  "E02-A4-29",
+  72.83,
+  75.06,
+  "Stray DNA tends to add things.",
+  "I"
+ ],
+ [
+  "E02-A4-30",
+  75.06,
+  77.62,
+  "It can make a gene show up that shouldn't be there.",
+  "I"
+ ],
+ [
+  "E02-A4-31",
+  77.62,
+  80.08,
+  "It can't easily make one vanish.",
+  "I"
+ ],
+ [
+  "E02-A4-32",
+  80.08,
+  82.66,
+  "An absence is hard to fake.",
+  "I"
+ ],
+ [
+  "E02-A4-33",
+  82.66,
+  85.0,
+  "You heard Thomas Young's guess at the start.",
+  "J"
+ ],
+ [
+  "E02-A4-34",
+  85.0,
+  87.6,
+  "Here it is in his own words from a short note",
+  "J"
+ ],
+ [
+  "E02-A4-35",
+  87.6,
+  89.61,
+  "on Dalton's paper. He wrote,",
+  "J"
+ ],
+ [
+  "E02-A4-36",
+  89.61,
+  92.88,
+  "much more simple to suppose the absence or paralysis",
+  "J"
+ ],
+ [
+  "E02-A4-37",
+  92.88,
+  94.92,
+  "of those fibers of the retina which",
+  "J"
+ ],
+ [
+  "E02-A4-38",
+  94.92,
+  96.94,
+  "are calculated to perceive red.",
+  "J"
+ ],
+ [
+  "E02-A4-39",
+  96.94,
+  99.06,
+  "So here's what the spec showed.",
+  "K"
+ ],
+ [
+  "E02-A4-40",
+  99.06,
+  102.53,
+  "And now that you know about three numbers, you can see it for yourself.",
+  "K"
+ ],
+ [
+  "E02-A4-41",
+  102.53,
+  105.34,
+  "Open that very long book at one page.",
+  "L"
+ ],
+ [
+  "E02-A4-42",
+  105.34,
+  108.58,
+  "On that page, the long wave and middle wave genes sit",
+  "L"
+ ],
+ [
+  "E02-A4-43",
+  108.58,
+  110.79,
+  "side by side on the X chromosome.",
+  "L"
+ ],
+ [
+  "E02-A4-44",
+  110.79,
+  113.91,
+  "And this page pops up. On a typical page,",
+  "L"
+ ],
+ [
+  "E02-A4-45",
+  113.91,
+  115.95,
+  "open the book and both rise,",
+  "L"
+ ],
+ [
+  "E02-A4-46",
+  115.95,
+  119.28,
+  "L then M, Dalton's page.",
+  "L"
+ ],
+ [
+  "E02-A4-47",
+  119.28,
+  122.23,
+  "L rises. And next to it,",
+  "L"
+ ],
+ [
+  "E02-A4-48",
+  122.23,
+  124.6,
+  "nothing. No middle wave gene.",
+  "L"
+ ],
+ [
+  "E02-A4-49",
+  124.6,
+  126.64,
+  "The photocopier for one line ran",
+  "M"
+ ],
+ [
+  "E02-A4-50",
+  126.64,
+  128.82,
+  "fine on the long wave gene, right next",
+  "M"
+ ],
+ [
+  "E02-A4-51",
+  128.82,
+  130.99,
+  "door. So the DNA was readable.",
+  "M"
+ ],
+ [
+  "E02-A4-52",
+  130.99,
+  133.53,
+  "The middle wave trade just stayed empty.",
+  "M"
+ ],
+ [
+  "E02-A4-53",
+  133.53,
+  136.49,
+  "That's the world built from only two numbers.",
+  "N"
+ ],
+ [
+  "E02-A4-54",
+  136.49,
+  138.8,
+  "Dalton's world. Every spot of his",
+  "N"
+ ],
+ [
+  "E02-A4-55",
+  138.8,
+  141.07,
+  "retina gave him two, not three.",
+  "N"
+ ],
+ [
+  "E02-A4-56",
+  141.07,
+  143.35,
+  "Young thought the long wave one was gone,",
+  "O"
+ ],
+ [
+  "E02-A4-57",
+  143.35,
+  145.36,
+  "the so -called red one.",
+  "O"
+ ],
+ [
+  "E02-A4-58",
+  145.36,
+  147.51,
+  "Not red, green,",
+  "O"
+ ],
+ [
+  "E02-A4-59",
+  147.51,
+  149.6,
+  "that's called being a deuteranope,",
+  "O"
+ ],
+ [
+  "E02-A4-60",
+  149.6,
+  151.88,
+  "no middle -wave pigment at all.",
+  "O"
+ ],
+ [
+  "E02-A4-61",
+  151.88,
+  154.28,
+  "Last episode left one thing to hold,",
+  "P"
+ ],
+ [
+  "E02-A4-62",
+  154.28,
+  156.84,
+  "whether Young was right about Dalton. He was",
+  "P"
+ ],
+ [
+  "E02-A4-63",
+  156.84,
+  159.02,
+  "right about three and wrong about which",
+  "P"
+ ],
+ [
+  "E02-A4-64",
+  159.02,
+  161.12,
+  "one, and it took his own idea,",
+  "P"
+ ],
+ [
+  "E02-A4-65",
+  161.12,
+  163.16,
+  "three kinds of cone, to show it.",
+  "P"
+ ],
+ [
+  "E02-A4-66",
+  163.16,
+  165.25,
+  "A fair miss, mind you.",
+  "Q"
+ ],
+ [
+  "E02-A4-67",
+  165.25,
+  168.3,
+  "Dalton's own words had pointed him at red.",
+  "Q"
+ ],
+ [
+  "E02-A4-68",
+  168.3,
+  171.52,
+  "Even so, Hunt's team went back to Dalton's own",
+  "Q"
+ ],
+ [
+  "E02-A4-69",
+  171.52,
+  173.76,
+  "descriptions. They fit this answer",
+  "Q"
+ ],
+ [
+  "E02-A4-70",
+  173.76,
+  176.01,
+  "at least as well as the old one.",
+  "Q"
+ ],
+ [
+  "E02-A4-71",
+  176.01,
+  178.36,
+  "A long tradition.",
+  "R"
+ ],
+ [
+  "E02-A4-72",
+  178.36,
+  181.22,
+  "Contradicted by a gene that wasn't there.",
+  "R"
+ ],
+ [
+  "E02-A4-73",
+  181.22,
+  184.63,
+  "One thing we're leaving for later, what your brain does with",
+  "R"
+ ],
+ [
+  "E02-A4-74",
+  184.63,
+  187.39,
+  "these numbers. A cone's number isn't a colour",
+  "R"
+ ],
+ [
+  "E02-A4-75",
+  187.39,
+  189.68,
+  "yet. That's the next episode.",
+  "R"
+ ],
+ [
+  "E02-A4-76",
+  189.68,
+  191.76,
+  "Now you. At the back of",
+  "S"
+ ],
+ [
+  "E02-A4-77",
+  191.76,
+  193.78,
+  "your eyes right now are L, M",
+  "S"
+ ],
+ [
+  "E02-A4-78",
+  193.78,
+  196.01,
+  "and S cones. Probably.",
+  "S"
+ ],
+ [
+  "E02-A4-79",
+  196.01,
+  199.24,
+  "And the genes for your L and M sit on your X chromosome",
+  "T"
+ ],
+ [
+  "E02-A4-80",
+  199.24,
+  201.71,
+  "too. Here's why that matters.",
+  "T"
+ ],
+ [
+  "E02-A4-81",
+  201.71,
+  204.62,
+  "Men have 1x, women have 2.",
+  "T"
+ ],
+ [
+  "E02-A4-82",
+  204.62,
+  207.24,
+  "And that's a big part of why red -green colour",
+  "T"
+ ],
+ [
+  "E02-A4-83",
+  207.24,
+  209.5,
+  "blindness is far more common in men.",
+  "T"
+ ],
+ [
+  "E02-A4-84",
+  209.5,
+  212.99,
+  "About 8 men in every 100 of European descent.",
+  "U"
+ ],
+ [
+  "E02-A4-85",
+  212.99,
+  215.38,
+  "In women, it's far rarer.",
+  "U"
+ ],
+ [
+  "E02-A4-86",
+  215.38,
+  218.16,
+  "Dalton's exact kind, with no middle -wave",
+  "U"
+ ],
+ [
+  "E02-A4-87",
+  218.16,
+  220.38,
+  "pigment at all, is rarer still.",
+  "U"
+ ],
+ [
+  "E02-A4-88",
+  220.38,
+  223.47,
+  "So say the men you know are of European descent.",
+  "V"
+ ],
+ [
+  "E02-A4-89",
+  223.47,
+  226.7,
+  "Pick a dozen. Odds are at least one of them sees",
+  "V"
+ ],
+ [
+  "E02-A4-90",
+  226.7,
+  229.02,
+  "some colours differently from most people.",
+  "V"
+ ],
+ [
+  "E02-A4-91",
+  229.02,
+  231.8,
+  "Maybe he's never mentioned it. Maybe he doesn't even",
+  "V"
+ ],
+ [
+  "E02-A4-92",
+  231.8,
+  233.94,
+  "know. Maybe it's you.",
+  "V"
+ ],
+ [
+  "E02-A4-93",
+  233.94,
+  236.38,
+  "That still leaves Dalton's flower,",
+  "W"
+ ],
+ [
+  "E02-A4-94",
+  236.38,
+  239.76,
+  "a pink geranium that looked almost exactly sky blue",
+  "W"
+ ],
+ [
+  "E02-A4-95",
+  239.76,
+  242.52,
+  "to him by day. How does losing the so -called",
+  "W"
+ ],
+ [
+  "E02-A4-96",
+  242.52,
+  244.78,
+  "green one turn a pink flower blue?",
+  "W"
+ ]
+]
