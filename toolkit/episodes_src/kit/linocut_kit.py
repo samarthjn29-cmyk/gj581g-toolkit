@@ -49,13 +49,24 @@ def press(mode, src, *flags):
 # the same ink across the series. New subject inks are added here, sampled from the real evidence, never invented.
 INKS = {
     "ink": "#1E1712", "saffron": "#E8A92A", "paper": "#EFE6D2",
-    "cone_L": "#C8392B", "cone_M": "#4E8F4A", "cone_S": "#2F5DA8",      # theme LOK-039 cones, as printing inks
+    # cone inks LOCKED 7 Dec 2026 (Sam: palette B, styles/LINOCUT_COLOUR_STUDY_2026-12-07.md): stepped in value
+    # (L dark, M mid) so they stay apart for colour-blind viewers (deutan/protan/tritan, ΔE 19+); every cone also
+    # carries its letter L / M / S, so colour is never the only cue. Theme LOK-039 cones match.
+    "cone_L": "#9D240B", "cone_M": "#539164", "cone_S": "#154DAE",
+    "geranium": "#EB7FAC",      # sampled from geranium_stang (median, 102k px); marks on it in KEY ink, not saffron
     "retina": "from the photo",                                             # photo_blocks / ink --colour: its own block
 }
+CONE_LETTERS = True             # every cone printed with its letter (Sam, 7 Dec 2026, colour study)
+# one subject-ink set per made frame (the cone trio counts as one set); lino-check SUBJECT enforces it
+SUBJECT_SETS = {"cones": ("cone_L", "cone_M", "cone_S"), "geranium": ("geranium",)}
+# marks on these subjects are key ink: saffron vanishes on them for tritan viewers (ΔE 9 on the geranium pink)
+KEY_MARK_ON = ("geranium",)
 
 
 def ink_of(name):
     """the one ink a named thing is printed in; unknown names fail, so a colour is decided once and kept"""
+    assert name != "olo", ("olo is never an ink (Sam, 7 Dec 2026): show the empty carved block labelled OLO, the paper's own "
+                           "figure as the nearest guess (its own colours), and the cone trio with only cone_M printed")
     assert name in INKS, f"'{name}' has no ink yet: add it to linocut_kit.INKS (sampled from its real evidence) or print it in key ink"
     return INKS[name]
 

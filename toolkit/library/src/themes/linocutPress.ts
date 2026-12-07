@@ -23,7 +23,7 @@ export const linocutPress: Theme = {
     dimMask: "rgba(239,230,210,0.84)",
     kraft: "#A9845A",
     // the cone colours as printing inks (lighter, warmer than screen RGB, as a second block would print on cream)
-    cones: { L: "#C8392B", M: "#4E8F4A", S: "#2F5DA8" },
+    cones: { L: "#9D240B", M: "#539164", S: "#154DAE" },   // locked 7 Dec 2026 (colour study, palette B: CVD-safe)
     leaks: [],
   },
   paper: { canvas: "#EFE6D2", ink: "#1E1712", secondary: "#5E5246", accent: "#E8A92A", accentSoft: "rgba(232,169,42,0.45)", panel: "#E4D9C0", chip: "rgba(239,230,210,0.92)", dimMask: "rgba(239,230,210,0.84)", hairline: "rgba(30,23,18,0.16)", kraft: "#A9845A", leaks: [] },

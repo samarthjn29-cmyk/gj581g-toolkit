@@ -12,8 +12,15 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
 - **Inks:** key ink #1E1712 (every picture); saffron #E8A92A only for our marks (rings, underlines, highlights,
   the one number that matters); the subject's own colour as a second block only where colour is the point (the
   retina's red, the geranium's pink, the L / M / S cone colours, taken from the evidence).
+- **Locked inks (Sam, 7 Dec 2026, colour study palette B; `styles/LINOCUT_COLOUR_STUDY_2026-12-07.md`):** paper #EFE6D2,
+  key #1E1712, saffron #E8A92A; cone L #9D240B (dark), M #539164 (mid), S #154DAE; geranium #EB7FAC (sampled). The cones
+  are stepped in value so colour-blind viewers (about 1 in 12 men) still tell L from M (ΔE 19+ in every vision; the old
+  #C8392B / #4E8F4A merged at ΔE 7), and **every cone carries its letter**. **One subject-ink set a frame** (the cone
+  trio is one set). **Marks on the geranium are key ink**, not saffron. **Olo is never an ink:** an empty carved block
+  labelled OLO, the paper's own figure as the nearest guess (its own colours), and the cone trio with only M printed.
+  Brain, maps, data, people: key ink, with the named part in saffron; cone curves and gene strips wear the cone inks.
 - **How each object's colour is decided** (Sam, 7 Dec 2026: "How will you decide on the colors of the various objects?"),
-  in this order, never more than three inks in a frame (key ink + saffron + one subject colour):
+  in this order, never more than three inks in a frame (key ink + saffron + one subject-ink set):
   1. **Key ink by default.** Every object is printed in key ink; its shape, not its colour, says what it is.
   2. **Saffron for the one thing the narration points at now** (the strand that matters, the line being copied, the
      ring on "cones"). One saffron thing per moment; it moves as the words move. Never decoration.
