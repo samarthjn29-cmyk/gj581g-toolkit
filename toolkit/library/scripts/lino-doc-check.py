@@ -43,6 +43,8 @@ def check(meta):
         ex = sorted([t for t in tx if t["kind"] in EXCLUSIVE], key=lambda t: t["t_in"])
         for a, b in zip(ex, ex[1:]):
             if b["t_in"] < a["t_out"]: F(f"D8 two text elements at once: '{a['text'][:20]}' and '{b['text'][:20]}'")
+        if s.get("type") in ("reconstruction", "diagram") and not any(t["kind"] in ("print_label", "lower_third") for t in tx):
+            F("D13 a reconstruction must say what it shows (a printed caption): the viewer cannot know otherwise")
         sc = mv.get("scale", [1, 1]); sh = mv.get("shift_px", [0, 0])
         if mv.get("rot", 0): F("D9 the camera never rotates")
         if abs(sc[1] - sc[0]) > (0.80 if s.get("type") == "map" else 0.10): F(f"D9 scale change {abs(sc[1]-sc[0]):.2f} too big")   # a map may travel

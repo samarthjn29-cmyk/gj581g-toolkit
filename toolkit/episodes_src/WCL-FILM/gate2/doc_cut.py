@@ -140,7 +140,7 @@ def build():
     run(0, "place", lambda t, d: push(eye, t, d, 1.08, PUP), [(lower3("Manchester, July 1844", "THE EYES OF THE DEAD MAN"), 0.4, 3.0, "lower_third", "Manchester, July 1844", [110, 832, 900, 960])],
         PUSH(1.08), "ENGRAVING · KIRTLAND, 1803", "wide")
     # 1 RECONSTRUCTION: the window, entering where the pupil was, settling to centre; scarlet prints on 'scarlet'
-    w0, w1 = A(T.R_window2(False)), A(T.R_window2(True)); pad = np.pad(w0, ((200, 200), (0, 0), (0, 0)), mode="edge"); pad1 = np.pad(w1, ((200, 200), (0, 0), (0, 0)), mode="edge")
+    w0, w1 = A(T.R_window2(False)), A(T.R_window2(True)); pad = np.pad(w0, ((200, 200), (0, 0), (0, 0)), mode="reflect"); pad1 = np.pad(w1, ((200, 200), (0, 0), (0, 0)), mode="reflect")   # reflect, never edge (edge smears into stripes)
     ts = wt("scarlet", 7.0) - CUT[1]
     def win(t, d):
         dy = (540 - PUP[1]) * (1 - ease(t / 1.4)); a = pad + (pad1 - pad) * ease((t - ts) / 0.5)

@@ -219,6 +219,7 @@ def tracked(d, xy, text, font, fill, track=0.18):
 def QUOTE(lines, attrib=None, size=88, italic=False, label=None, kicker=None):
     bg = Image.new("RGB", (W, H), DARK); g = (np.asarray(bg, float) * (0.86 + 0.28 * PAPER_TEX[..., None])).clip(0, 255).astype(np.uint8)
     im = Image.fromarray(g); d = ImageDraw.Draw(im); f = F("serif_i" if italic else "serif", size)
+    if not lines: return vignette(im, 0.32)                                       # the card's bare ground: rules and words arrive together
     lh = size * 1.22; top = H / 2 - lh * len(lines) / 2 - (24 if attrib else 0); y = top + lh / 2
     MUTE = (176, 165, 148)
     if kicker: tracked(d, (W / 2, top - 70), kicker, F("mono", 28), MUTE)
@@ -371,9 +372,14 @@ def plate_cut(path, box, h, mask=None):
     return key, al, f
 
 
+def caption_cut(B, text, y=1000, size=28):
+    """RULE: every reconstruction says what it shows, printed in the paper (cut out of the ink field), mono caps, low centre"""
+    return np.clip(B - text_cov(text, F("mono", size), 960, y) * 0.92, 0, 1)
+
+
 def R_window2(scarlet=True):
     """the front of the eye from the 1809 anatomy plate, huge in the dark; its centre is the cut window, scarlet behind"""
-    key, al, f = plate_cut(SRC + "engr/wellcome_V0008056EB_eye_seven_figures.jpg", (1580, 1230, 2140, 1790), 980)
+    key, al, f = plate_cut(SRC + "engr/wellcome_V0008056EB_eye_seven_figures.jpg", (1580, 1230, 2140, 1790), 860)
     h, w = key.shape; yy, xx = np.mgrid[:h, :w]; rr = np.hypot(xx - w / 2, yy - h / 2)
     disc = (rr < w * 0.47).astype(float); win = (rr < w * 0.17).astype(float)
     win = gaussian_filter(win, 1.2)
@@ -383,6 +389,7 @@ def R_window2(scarlet=True):
     B = B * (1 - D)                                                                  # the eye is paper in the night
     edge = paste_cov(np.zeros((H, W)), np.clip(1 - np.abs(rr - w * 0.17) / 5, 0, 1), 960, 540)   # the cut rim
     if not scarlet: WN = WN * 0
+    B = caption_cut(B, "HIS EYE, THE BACK CUT AWAY: A WINDOW", y=995)
     return recon([(B, "black"), (WN, "pink"), (WN * 0.9, "yellow"), (np.maximum(K, edge), "black")], 21)
 
 
@@ -471,7 +478,7 @@ def R_split3(stage=9):
 def R_day3(on=True):
     key, col = flower_cov(820); keep = LAST_KEEP
     B, Y = field("day"); AL = put(np.zeros((H, W)), keep, 960, 540)
-    B = B * (1 - AL); Y = Y * (1 - AL)
+    B = B * (1 - AL); Y = Y * (1 - AL); B = caption_cut(B, "THE SAME FLOWER BY DAY, AS HE SAW IT", y=995)
     return recon([(B, "black"), (Y, "yellow"), (put(np.zeros((H, W)), col, 960, 540) * (1 if on else 0), "aqua"), (put(np.zeros((H, W)), key, 960, 540), "black")], 9)
 
 
@@ -484,14 +491,15 @@ def iris(hpx):
 def R_jar3():
     """his jar: the empty period jar (Fig. 4), lit in the dark; two small eye remains (the 1809 plate's own eye, small)
     in pale-yellow fluid (Henry 1854: the vitreous humour 'of a pale yellow colour')"""
-    f = load(SRC + "engr/wellcome_V0007819ER_specimen_jars.jpg", (700, 665, 905, 1100), 860)
-    al, key = cutout(f, "tlrb"); al = gaussian_filter(tidy(al > 0.5, key > 0.35, close=8, grow=3).astype(float), 0.8); x, y = 960, 520
-    B, _ = field("night", glow=(960, 380), r=700); AL = put(np.zeros((H, W)), al, x, y); B = B * (1 - AL)
+    f = load(SRC + "engr/wellcome_V0007819ER_specimen_jars.jpg", (716, 770, 905, 1100), 700)
+    al, key = cutout(f, "tlrb"); al = gaussian_filter(tidy(al > 0.5, key > 0.35, close=8, grow=3).astype(float), 0.8); x, y = 960, 470
+    B, _ = field("night", glow=(960, 330), r=700); AL = put(np.zeros((H, W)), al, x, y); B = B * (1 - AL)
     K = put(np.zeros((H, W)), key * al, x, y)
     Y = np.zeros((H, W)); lq = canvas(); ImageDraw.Draw(lq).rectangle((x - 150, y - 40, x + 150, y + 380), fill=255); Y = cov(lq) * 0.32 * (AL > 0.5)
-    for (ex, ey, s) in ((935, 640, 92), (1010, 700, 74)):
+    for (ex, ey, s) in ((930, 560, 96), (1010, 640, 78)):
         dsk, ik = iris(s); m = put(np.zeros((H, W)), dsk, ex, ey); Y = Y * (1 - m); K = np.maximum(K * (1 - m), put(np.zeros((H, W)), ik, ex, ey))
-    K = np.maximum(K, text_cov("J. DALTON · 1844", F("mono", 30), x, 990)); B = np.clip(B - text_cov("J. DALTON · 1844", F("mono", 30), x, 990), 0, 1)
+    for txt, fnt, yy_ in (("The remains of John Dalton\u2019s eyes", F("serif", 52), 930), ("KEPT IN A JAR SINCE 1844", F("mono", 28), 995)):
+        B = np.clip(B - text_cov(txt, fnt, x, yy_) * 0.95, 0, 1)                   # named in print: the viewer must know what this is
     return recon([(B, "black"), (Y, "yellow"), (K, "black")], 11)
 
 
@@ -530,7 +538,7 @@ def R_candle3(flick=1.0):
     yy, xx = np.mgrid[:H, :W]; shade = np.clip((xx - 1000) / 500, 0, 1) * GM * 0.4       # the far side of the plant, away from the flame
     tb = canvas(); ImageDraw.Draw(tb).rectangle((0, base, W, H), fill=255); TB = cov(tb)
     edge = canvas(); ImageDraw.Draw(edge).line((0, base, W, base), fill=255, width=5)
-    B = np.maximum(B * (1 - AL) * (1 - WX) + shade, TB * 0.93)
+    B = np.maximum(B * (1 - AL) * (1 - WX) + shade, TB * 0.93); B = caption_cut(B, "A GERANIUM BY CANDLELIGHT", y=985)
     Y = np.maximum(Y * (1 - TB), FL) + G * 0.9
     return recon([(B, "black"), (np.clip(Y, 0, 1), "yellow"), (G, "aqua"), (np.maximum(P, FL * 0.3), "pink"), (np.maximum(K, cov(edge) * 0.6), "black")], 23)
 
@@ -539,7 +547,7 @@ def R_red(on=True):
     """by the candle, the same flower 'astonishingly changed' to what he calls red: pink and yellow overprinted, warm light"""
     key, col = flower_cov(820); keep = LAST_KEEP
     B, Y = field("night", glow=(-40, 300), r=1500); AL = put(np.zeros((H, W)), keep, 1060, 540); B = B * (1 - AL); Y = Y * (1 - AL)
-    C = put(np.zeros((H, W)), col, 1060, 540) * (1 if on else 0)
+    C = put(np.zeros((H, W)), col, 1060, 540) * (1 if on else 0); B = caption_cut(B, "BY CANDLE, AS HE SAW IT", y=995)
     return recon([(B, "black"), (np.clip(Y + C * 0.95, 0, 1), "yellow"), (C, "pink"), (put(np.zeros((H, W)), key, 1060, 540), "black")], 37)
 
 
