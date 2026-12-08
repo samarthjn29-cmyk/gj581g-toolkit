@@ -262,7 +262,7 @@ class Scene:
         self.pieces.insert(0, q); self.spec.append(["proof1", name])
         return p, q
 
-    def figure(self, name, image_path, crop, height, mirror=False, mode="ink", colour=True, variants=2, boil=4, levels="0.12,0.48", mask_path=None):
+    def figure(self, name, image_path, crop, height, mirror=False, mode="ink", colour=True, variants=2, boil=4, levels="0.12,0.48", mask_path=None, trim_left=0.0):
         """CARVED FROM REAL ENGRAVINGS (Sam, 8 Dec 2026: "We can draw the characters in a much better way"): a person cut
         out of a public-domain period plate (rembg mask of the crop), printed through the press in the key ink over the
         plate's own colours (mode ink --colour; carve for a cut look), standing on the scene as a cut-out. height: px on
@@ -282,6 +282,7 @@ class Scene:
             remove(im, session=Scene._rembg, only_mask=True).save(mp)
         from scipy import ndimage as ndi
         m = np.asarray(Image.open(mp).convert("L"), float) / 255
+        if trim_left: m[:, :int(m.shape[1] * trim_left)] = 0           # drop a neighbour the cut caught at the left
         m = ndi.gaussian_filter((m > 0.5).astype(float), 1.0)
         out = []
         for k in range(variants):
@@ -302,7 +303,7 @@ class Scene:
             rgb = np.asarray(Image.open(p).convert("RGB"))
             out.append(np.dstack([rgb, (m * 255).astype(np.uint8)]))
         q = Piece(name, out, boil=boil); q.subject = set(); self.pieces.append(q)
-        self.spec.append(["figure", name, key, mode, colour, variants, levels]); return q
+        self.spec.append(["figure", name, key, mode, colour, variants, levels, trim_left]); return q
 
     def proof_in(self, full, pale, t_pale, t_full, sec=1.0):
         """PROOF STATES: the print builds state by state: the pale first pull is pressed at t_pale, then the full key
@@ -447,7 +448,7 @@ class Scene:
             dx += x * u; dy += y * u
         return dx, dy
 
-    def reink(self, p, rgb, name=None, subject=None):
+    def reink(self, p, rgb, name=None, subject=None, cut=0.6):
         """TWO-INK PRINT (upgrade 2): the SAME block printed again in another ink: same cuts, same grain, same size;
         only the ink changes. rgb: the new ink (e.g. SUBJECT_C[4] dalton_sky). The printed texture of the first pull is
         kept (darker cuts stay darker) so it reads as one block, two pulls."""
@@ -457,12 +458,12 @@ class Scene:
             lum = a[..., :3].mean(-1)
             lo, hi = (np.percentile(lum[m], 5), np.percentile(lum[m], 95)) if m.any() else (0, 255)
             l = np.clip((lum - lo) / max(1, hi - lo), 0, 1)[..., None]           # 0 = the key's ink, 1 = its cut-away paper
-            cut = np.clip((l - 0.45) / 0.55, 0, 1) * 0.6                          # cut lines print pale: the same cuts, new ink
+            cut = np.clip((l - 0.45) / 0.55, 0, 1) * cut                          # cut lines print pale: the same cuts, new ink
             rgb_ = ink[None, None, :] * (1 - cut) + PAPER[None, None, :] * cut
             out.append(np.dstack([rgb_, a[..., 3]]).astype(np.uint8))
         q = Piece(name or p.name + "_reink", out, blend=p.blend, boil=p.boil); q.ink = tuple(int(c) for c in rgb)
         q.subject = set(subject) if subject is not None else {k for k, c in zip(SUBJECT_N, SUBJECT_C) if np.linalg.norm(ink - np.array(c, float)) < 40}
-        self.pieces.append(q); self.spec.append(["reink", q.name, p.name, tuple(int(c) for c in rgb)]); return q
+        self.pieces.append(q); self.spec.append(["reink", q.name, p.name, tuple(int(c) for c in rgb), cut]); return q
 
     def ink_swap(self, a, b, t, sec=0.9, roller=True):
         """THE SIGNATURE MOVE: the brayer rolls across block `a` and it prints again as `b` (a reink of the same block)
