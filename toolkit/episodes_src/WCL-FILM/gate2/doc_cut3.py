@@ -165,8 +165,8 @@ def footage(clip, start, dur, crop_y=0.5, vertical=False):
 
 
 def ai_plate(name, caption):
-    """AI reconstruction (Recraft v4.1, labelled): graded like the archive, captioned in ink on its own paper"""
-    im = T.cover(AI + name, None); d = ImageDraw.Draw(im); f = T.F("mono", 28); w_ = d.textlength(caption, font=f)
+    """AI reconstruction (Recraft v4.1, labelled, last resort): printed through the riso drums, captioned in ink on its own paper"""
+    im = T.ai_riso(name); d = ImageDraw.Draw(im); f = T.F("mono", 28); w_ = d.textlength(caption, font=f)
     d.rounded_rectangle((W / 2 - w_ / 2 - 18, 968, W / 2 + w_ / 2 + 18, 1014), radius=6, fill=(236, 228, 210)); d.text((W / 2 - w_ / 2, 974), caption, font=f, fill=(40, 34, 30))
     return im
 

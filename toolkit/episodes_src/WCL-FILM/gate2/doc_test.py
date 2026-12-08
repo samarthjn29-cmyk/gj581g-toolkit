@@ -654,3 +654,26 @@ if __name__ == "__main__":
             fn().save(os.path.join(out, f"{name}.jpg"), quality=92)
         meta.append({"id": name, "t": t, "kind": kind, "line": line})
     json.dump(meta, open(os.path.join(out, "doc_seq.json"), "w"), indent=1)
+
+
+# AI images are the last resort and are always printed through the riso drums (WCL_FILM_HARMONY: "AI images: last resort")
+AI_SPOTS = {   # story colours only: (drum, kind, params) in 1920x1080 plate coordinates
+    "dalton_candle_v41.png": [("yellow", "glow", (1280, 310, 650, 0.75)), ("pink", "box", (1060, 330, 1240, 470, 0.9))],
+    "friends_v41.png": [("yellow", "glow", (920, 790, 520, 0.7)), ("pink", "box", (690, 290, 900, 470, 0.95))],
+    "surgeon_v41.png": [("yellow", "glow", (260, 470, 900, 0.55))],   # daylight from the window, from the left (H5)
+}
+
+
+def ai_riso(name, seed=41):
+    """an AI plate -> a riso print: luminance to the key drum, story colours as spot drums, misregistered and grained"""
+    im = cover(SRC + "ai/" + name, None); a = np.asarray(im, float).mean(-1)
+    K = np.clip((205 - a) / 150, 0, 1) ** 1.1
+    yy, xx = np.mgrid[:H, :W]; layers = []
+    for drum, kind, p in AI_SPOTS.get(name, []):
+        if kind == "glow":
+            cx, cy, r, k = p; c = np.clip(1 - np.hypot(xx - cx, yy - cy) / r, 0, 1) ** 1.5 * k
+        else:
+            x0, y0, x1, y1, k = p; m = np.zeros((H, W)); m[y0:y1, x0:x1] = 1; dense = gaussian_filter(K, 7) > 0.16   # only where the plate's own lines are dense (petals), never the bare wall
+            c = gaussian_filter(m * dense, 3) * (a > 150) * k
+        layers.append((c, drum))
+    return riso_print(layers + [(K, "black")], seed)
