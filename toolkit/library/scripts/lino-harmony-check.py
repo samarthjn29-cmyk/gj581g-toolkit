@@ -39,6 +39,8 @@ for jp in sorted(glob.glob(os.path.join(D, "still_*_92.json"))):
             r_, g_, b_ = ink; chroma = max(ink) - min(ink)
             if chroma > 45 and tuple(ink) not in story:
                 fails.append(f"H2 {sid}: {p['name']} printed in a saturated ink {tuple(ink)} that is not a story colour")
+    for hd in H.get("held", []):                                                     # H9 held things meet the hand
+        if hd["gap_px"] > 14: fails.append(f"H9 {sid}: {hd['item']} is {hd['gap_px']} px from {hd['holder']}'s fingertips (held things must touch the hand)")
     bt = [p for p in ps if p["name"].startswith("bt_")]                              # H6 type voices
     if len(bt) > 1: fails.append(f"H6 {sid}: {len(bt)} big-type moments in one shot")
     H["_bt"] = len(bt); seq_bt = H["_bt"]
