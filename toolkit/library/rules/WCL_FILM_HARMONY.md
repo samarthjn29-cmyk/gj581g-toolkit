@@ -24,3 +24,9 @@ Making a new kind of object, ground or device: add it to the build kit (not insi
 here, and let the check see it. If the check needs a new allowance, add it to the table first and to the check second.
 
 Labels on things (a portrait's name, a jar's year) are the same small brass plate (`plate_g`, saffron, mono text), never a one-off tag.
+
+## v4.3 (8 Dec 2026, Sam approved A-D for a sample)
+- **A. Colour means meaning.** The world is paper, key ink and two quiet wall tints (buff, grey-green; dusk for store rooms; the night plate). Frames, plates, shelves, eyes, pots and stalks print in key ink. Saturated ink only for story colours: pink, sky, red, scarlet, cherry, the blue-green, the spectrum, saffron marks, the leaf/wax/sky of Dalton's colour names, drab. Paintings are muted (saturation x0.42) so they never outshine a story colour. Checked: H2 (ground palette) and H2b (no saturated ink outside the story set).
+- **B. Objects from period plates.** No drawn object where a period engraving of it exists (`engraved()`, printed in the press's ink mode so the plate's own lines carry it): the candlestick (Wellcome V0039265), the woodcut pot (V0044265). Drawn objects remain only where no plate fits (cards, labels, candle in the stick).
+- **C. Dalton from his own images.** `dalton_pose()`: 'stand' (1834 print, Wellcome V0006734, Moll's hands painted out) and 'seat' (Worthington after Allen, 1814, V0006489, head to waist, behind a table), in ink mode. The carved bust is retired from new shots.
+- **D. Four shot types.** SCENE (a wall, a ground line, depth: something large in front), SPECIMEN (one thing large on a table, cut by the window), DOCUMENT (a page close, running off the window's edge), CHART (diagram on cream).

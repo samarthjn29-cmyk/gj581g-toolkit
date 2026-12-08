@@ -7,8 +7,8 @@ import glob, json, os, re, sys
 
 D = sys.argv[1]
 MAKERS = {"carved", "figure", "reink", "words", "caption", "painting", "page", "ground", "photo", "sheet", "ringv42", "own", "clone"}
-MARKS = re.compile(r"^(flame|pin|breath|thread|ring|rg|rgm|ring_[a-z]|hl|band|dark|tint|pane|inner|rule|blade|brayer|night|peel|key$|plan|map|tag_|cl\d|sub$|bt_|w_|w\d)")
-GROUNDS = {"cream", "blue", "buff", "greygreen", "umber", "museum", "oxblood", "cork", "lino", "night", "map"}
+MARKS = re.compile(r"^(\w*_?flame|flame|pin|breath|thread|ring|rg|rgm|ring_[a-z]|hl|band|dark|tint|pane|inner|rule|blade|brayer|night|peel|key$|plan|map|tag_|cl\d|sub$|bt_|w_|w\d)")
+GROUNDS = {"cream", "buff", "greygreen", "dusk", "cork", "lino", "night", "map"}       # v4.3 (A): quiet walls only
 CANDLE_SHOTS = re.compile(r"candle")
 TURNS = {"F1-A_kendal"}
 fails, warns, n = [], [], 0
@@ -32,6 +32,13 @@ for jp in sorted(glob.glob(os.path.join(D, "still_*_92.json"))):
     for p in ps:                                                                     # H5 one light
         if re.match(r"^candle$", p["name"]) and p["x"] is not None and p["x"] > 960:
             fails.append(f"H5 {sid}: the candle stands right of centre (x {p['x']}); light comes from the left")
+    story = {tuple(c) for c in H.get("story_inks", [])}                              # H2b colour means meaning
+    for p in ps:
+        ink = p.get("ink")
+        if ink and story:
+            r_, g_, b_ = ink; chroma = max(ink) - min(ink)
+            if chroma > 45 and tuple(ink) not in story:
+                fails.append(f"H2 {sid}: {p['name']} printed in a saturated ink {tuple(ink)} that is not a story colour")
     bt = [p for p in ps if p["name"].startswith("bt_")]                              # H6 type voices
     if len(bt) > 1: fails.append(f"H6 {sid}: {len(bt)} big-type moments in one shot")
     H["_bt"] = len(bt); seq_bt = H["_bt"]

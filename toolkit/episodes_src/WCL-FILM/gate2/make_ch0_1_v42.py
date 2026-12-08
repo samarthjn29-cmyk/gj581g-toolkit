@@ -377,11 +377,11 @@ def harmony_record(S, sid, kw):
     for p in S.pieces:
         if not p.keys or getattr(p, "is_mat", False): continue
         mk = getattr(p, "maker", None) or kinds.get(p.name, "piece")
-        ps.append({"name": p.name, "maker": mk, "framed": hasattr(p, "frame"), "on_mat": bool(getattr(p, "on_mat", False)),
+        ps.append({"name": p.name, "maker": mk, "framed": hasattr(p, "frame"), "on_mat": bool(getattr(p, "on_mat", False)), "ink": list(getattr(p, "ink", None) or []) or None,
                    "x": round(p.keys[-1][1].get("x", 0)) if p.keys else None})
     mt = MAT.get(sid, (None, None))[0]
     return {"shot": sid, "kind": "mat" if kw.get("mat") else ("reverse" if kw.get("reverse") else "other"), "pieces": ps,
-            "ground_rgb": getattr(S, "ground_rgb", None), "ground_stock": getattr(S, "ground_stock", None), "mat": "dark" if mt == DARK_MAT[0] else ("sage" if mt == SAGE_MAT[0] else "cream"),
+            "story_inks": [list(c) for c in STORY_INKS], "ground_rgb": getattr(S, "ground_rgb", None), "ground_stock": getattr(S, "ground_stock", None), "mat": "dark" if mt == DARK_MAT[0] else ("sage" if mt == SAGE_MAT[0] else "cream"),
             "overgrain": getattr(S, "overgrain", None) is not None, "ground_line": bool(getattr(S, "ground_line", False)), "chart": bool(kw.get("chart"))}
 
 
@@ -507,7 +507,7 @@ def painting(S, name, path, crop, w_, h_, x, y, t, sound="set", frame=True, blee
     sc = max(w_ / im.width, h_ / im.height); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
     l, tp = (im.width - w_) // 2, (im.height - h_) // 2; im = im.crop((l, tp, l + w_, tp + h_))
     pap = np.asarray(Image.open(PAPER).convert("RGB").resize((w_, h_)), float)
-    rgb = np.asarray(im, float); lum = rgb.mean(-1, keepdims=True); rgb = lum + (rgb - lum) * 0.88       # one family: a touch less
+    rgb = np.asarray(im, float); lum = rgb.mean(-1, keepdims=True); rgb = lum + (rgb - lum) * 0.42   # A: pictures muted; colour is kept for meaning       # one family: a touch less
     rgb = (rgb * 0.88 + np.array(PAPER_TXT, float) * 0.12) * (0.84 + 0.16 * pap / 255)                    # saturated, warmed to our paper
     a = np.full((h_, w_, 1), 255.)
     q = Piece(name, [np.concatenate([rgb, a], -1).clip(0, 255).astype(np.uint8)], boil=0); q.subject = set(); S.pieces.append(q)
@@ -546,14 +546,13 @@ def _noise(seed, scale=90, n=1):
     for k in range(n):
         z = rng.random((GH // scale + 3, GW // scale + 3)); z = _ndi.zoom(z, scale, order=3)[:GH, :GW]; out = out + z / (k + 1); scale = max(8, scale // 3)
     out = (out - out.min()) / (out.max() - out.min() + 1e-9); return out
-MUSEUM, OXBLOOD = (50, 76, 62), (104, 38, 32)        # the two wall inks of the fixed palette
-GROUND_PALETTE = {"cream": PAPER_TXT, "blue": (158, 176, 188), "buff": (226, 204, 164), "greygreen": (196, 205, 186),
-                  "umber": (92, 64, 42), "museum": MUSEUM, "oxblood": OXBLOOD}     # + the cork board, the lino block, the night plate
+MUSEUM, OXBLOOD = (50, 76, 62), (104, 38, 32)        # retired by v4.3 (A): walls are the two quiet tints
+GROUND_PALETTE = {"cream": PAPER_TXT, "buff": (222, 206, 176), "greygreen": (198, 204, 190), "dusk": (118, 118, 110)}   # A: quiet walls only     # + the cork board, the lino block, the night plate
 _STOCK_LOG = []
 def stock(c):
     nm = c if isinstance(c, str) else next((k for k, v in GROUND_PALETTE.items() if tuple(v) == tuple(c)), "OFF-PALETTE")
     _STOCK_LOG.append(nm)
-    return np.clip(np.array(STOCK_C.get(c, c), float) * (0.86 + 0.14 * _grain()), 0, 255)
+    return np.clip(np.array(GROUND_PALETTE.get(c, STOCK_C.get(c, c)) if isinstance(c, str) else c, float) * (0.86 + 0.14 * _grain()), 0, 255)
 def rolled(a, steps=5, seed=40):
     """a ROLLED BLEND, as a printer rolls two inks on one brayer: the falloff in a few printed steps with brayer streaks
     along the roll (v4.2f harmony: no smooth digital gradients)"""
@@ -576,7 +575,7 @@ def wash(base, colour, strength=0.45, seed=1, centre=None, radius=700):
     col = np.array(colour, float) / 255; a = rolled(a[..., None], steps=4, seed=seed)
     return base * (1 - a) + base * col * a
 _TABLE_LOG = []
-def table(base, y_top, colour=(146, 98, 58), seed=3):
+def table(base, y_top, colour=(126, 110, 92), seed=3):
     _TABLE_LOG.append(y_top)
     """a wooden table top or sill from y_top down: grain lines, an ink edge (objects stand on it)"""
     out = base.copy(); h = GH - y_top; yy, xx = np.mgrid[:h, :GW]
@@ -601,7 +600,7 @@ def ledger(base, pitch=52, margin=170):
 def lino(seed=7):
     _STOCK_LOG.append("lino")
     """the bare lino block: warm grey-brown, with gouge marks where earlier cuts went"""
-    base = np.array((150, 128, 104), float) * (0.88 + 0.12 * _noise(seed, 60, 2)[..., None]) * (0.92 + 0.08 * _grain())
+    base = np.array((150, 140, 124), float) * (0.88 + 0.12 * _noise(seed, 60, 2)[..., None]) * (0.92 + 0.08 * _grain())
     im = Image.new("L", (GW, GH), 0); d = ImageDraw.Draw(im); rng = np.random.default_rng(seed)
     for _ in range(70):                                      # gouge strokes in small parallel runs, like real clearing cuts
         x, y = rng.uniform(0, GW), rng.uniform(0, GH); a = rng.uniform(-0.4, 0.4); L = rng.uniform(40, 90)
@@ -613,7 +612,7 @@ def lino(seed=7):
 def cork(seed=8):
     _STOCK_LOG.append("cork")
     """a cork pin-board: warm tan, fine dark and light flecks"""
-    rng = np.random.default_rng(seed); base = np.array((190, 146, 98), float) * (0.9 + 0.1 * _noise(seed, 40, 2)[..., None])
+    rng = np.random.default_rng(seed); base = np.array((178, 158, 128), float) * (0.9 + 0.1 * _noise(seed, 40, 2)[..., None])
     f = rng.random((GH, GW)); base[f > 0.985] *= 0.62; base[f < 0.012] = base[f < 0.012] * 0.6 + 90
     return base * (0.94 + 0.06 * _grain())
 def printed(rgb, seed=51):
@@ -640,33 +639,33 @@ def ground_in(S, rgb, name="bg"):
 DARK_MAT, SAGE_MAT = ((40, 31, 26), PAPER_TXT), ((150, 162, 132), INK)
 CANDLE_W = (156, 96, 44)                                   # the umber of candlelight
 BG = {                                                      # sid -> window ground
-    "F0-F_flower": lambda S: ground_in(S, wash(stock("cream"), (246, 214, 150), 0.45, seed=11)),     # daylight, warm, so the sky-blue flower stands out
-    "F0-G_promise": lambda S: ground_in(S, glow(stock(OXBLOOD), (236, 196, 150), 0.55, centre=(640, 300), radius=700)),   # oxblood wall, a pool of light on the eyes
+    "F0-F_flower": lambda S: ground_in(S, table(wash(stock("cream"), (240, 222, 184), 0.35, seed=11), PHH - 120 + 22)),     # daylight, warm, so the sky-blue flower stands out
+    "F0-G_promise": lambda S: ground_in(S, glow(stock("buff"), (236, 196, 150), 0.55, centre=(640, 300), radius=700)),   # oxblood wall, a pool of light on the eyes
     "F0-K_suspects": lambda S: ground_in(S, lino()),
-    "F1-BC_window": lambda S: ground_in(S, glow(stock("blue"), (232, 170, 98), 0.75, centre=(700, 420), radius=1200)),
-    "F1-D_diary": lambda S: ground_in(S, wash(wash(stock("blue"), (236, 240, 244), 0.55, seed=31), (120, 140, 160), 0.25, seed=32)),   # a weather diary: a cloudy sky wash (Sam disliked the ledger lines)
-    "F1-EF_flower": lambda S: ground_in(S, table(glow(stock("blue"), (232, 170, 98), 0.8, centre=(340, 470), radius=1200), PHH - 62 + 22)),
+    "F1-BC_window": lambda S: ground_in(S, table(glow(stock("greygreen"), (226, 190, 138), 0.75, centre=(330, 420), radius=1200), PHH - 130 + 22)),
+    "F1-D_diary": lambda S: ground_in(S, wash(wash(stock("greygreen"), (236, 240, 244), 0.55, seed=31), (120, 140, 160), 0.25, seed=32)),   # a weather diary: a cloudy sky wash (Sam disliked the ledger lines)
+    "F1-EF_flower": lambda S: ground_in(S, table(glow(stock("greygreen"), (226, 190, 138), 0.8, centre=(340, 470), radius=1200), PHH - 62 + 22)),
     "F1-WX_section": lambda S: ground_in(S, wash(stock("greygreen"), (120, 160, 190), 0.4, seed=9)),
     "F1-Y_glass": lambda S: ground_in(S, table(wash(stock("greygreen"), (150, 170, 140), 0.3, seed=12), PHH - 150 + 22)),
 }
 CREAM = lambda S: ground_in(S, wash(stock("cream"), (236, 220, 190), 0.25, seed=21))
 BG.update({                                                  # the rest of the film (rule: no more than three in a row on one ground)
     "F0-CD_guess": lambda S: ground_in(S, cork()),
-    "F0-E_dalton": lambda S: ground_in(S, glow(stock(MUSEUM), (180, 190, 160), 0.45, centre=(896, 0), radius=900)),
-    "F1-A_kendal": lambda S: ground_in(S, glow(stock(MUSEUM), (180, 190, 160), 0.4, centre=(600, 0), radius=1000)),
-    "F1-G_friends": lambda S: ground_in(S, glow(stock(OXBLOOD), (236, 196, 150), 0.35, centre=(500, 0), radius=1000)),
-    "F1-R_litphil": lambda S: ground_in(S, glow(stock(MUSEUM), (180, 190, 160), 0.4, centre=(600, 0), radius=1000)),   # a museum wall, lit from above
-    "F0-H_shelf": lambda S: ground_in(S, wash(stock(MUSEUM), (40, 52, 48), 0.3, seed=13)),   # the store room in shadow
+    "F0-E_dalton": lambda S: ground_in(S, glow(stock("greygreen"), (180, 190, 160), 0.45, centre=(896, 0), radius=900)),
+    "F1-A_kendal": lambda S: ground_in(S, glow(stock("greygreen"), (180, 190, 160), 0.4, centre=(600, 0), radius=1000)),
+    "F1-G_friends": lambda S: ground_in(S, glow(stock("buff"), (236, 196, 150), 0.35, centre=(500, 0), radius=1000)),
+    "F1-R_litphil": lambda S: ground_in(S, glow(stock("greygreen"), (226, 214, 190), 0.4, centre=(200, 0), radius=1400)),   # a museum wall, lit from above
+    "F0-H_shelf": lambda S: ground_in(S, wash(stock("dusk"), (60, 60, 56), 0.3, seed=13)),   # the store room in shadow
     "F0-I_empty": lambda S: ground_in(S, wash(stock("buff"), (214, 190, 150), 0.3, seed=22)),
-    "F1-H_brothers": lambda S: ground_in(S, wallpaper(stock("blue"), colour=(90, 110, 130))),
+    "F1-H_brothers": lambda S: ground_in(S, wallpaper(stock("greygreen"), colour=(120, 126, 112))),
     "F1-I_lonsdale": lambda S: ground_in(S, wash(stock("buff"), (210, 180, 130), 0.3, seed=14)),
     "F1-JKL_stockings": lambda S: ground_in(S, table(stock("buff"), PHH - 70 + 22, colour=(120, 84, 52))),
     "F1-M_grid": CREAM,
     "F1-O_words": lambda S: ground_in(S, table(wash(stock("greygreen"), (170, 196, 210), 0.3, seed=15), PHH - 150 + 22)),
     "F1-P_dalton": lambda S: ground_in(S, wallpaper(stock("buff"))),
     "F1-ST_paper": lambda S: ground_in(S, table(stock("buff"), 0)),
-    "F1-U_laurel": lambda S: ground_in(S, table(wash(stock("blue"), (200, 210, 214), 0.3, seed=16), PHH - 150 + 22)),
-    "F1-Z_wish": lambda S: ground_in(S, wash(stock("umber"), (60, 40, 26), 0.35, seed=17)),
+    "F1-U_laurel": lambda S: ground_in(S, table(wash(stock("greygreen"), (200, 210, 214), 0.3, seed=16), PHH - 150 + 22)),
+    "F1-Z_wish": lambda S: ground_in(S, wash(stock("dusk"), (60, 40, 26), 0.35, seed=17)),
     "F1-AC_newton": lambda S: ground_in(S, wallpaper(stock("greygreen"), colour=(110, 124, 100))),
 })
 MAT = {"F1-BC_window": DARK_MAT, "F1-EF_flower": DARK_MAT, "F1-A_kendal": SAGE_MAT}
@@ -688,7 +687,7 @@ def stalk(d, w, h):
 def ger_sprig(S, height=520, name="sprig_key"):
     """the flower head on a stalk with leaves (5): head from the plate + our stalk; returns (head_key, stalk)"""
     head = S.figure(name, PEL, PEL_CROP, int(height * 0.48), mode="ink", colour=False)
-    st = carved_obj(S, name + "_stalk", stalk_g, (int(height * 0.5), int(height * 0.6)), ink=LEAF, cut=0.45); return head, st
+    st = carved_obj(S, name + "_stalk", stalk_g, (int(height * 0.5), int(height * 0.6))); return head, st
 def inkwell(d, w, h):
     d.ellipse((w * 0.08, h * 0.78, w * 0.92, h * 0.98), fill=(60, 52, 46), outline=INK, width=4)
     d.rounded_rectangle((w * 0.16, h * 0.28, w * 0.84, h * 0.9), 18, fill=(52, 70, 84), outline=INK, width=5)
@@ -865,7 +864,7 @@ def frame_g(d, w, h, b=34):
     d.rectangle((b * 0.5, b * 0.5, w - b * 0.5, h - b * 0.5), fill=G_(70)); d.rectangle((b * 0.62, b * 0.62, w - b * 0.62, h - b * 0.62), fill=G_(22))
     d.rectangle((b - 5, b - 5, w - b + 5, h - b + 5), fill=G_(0)); d.rectangle((b, b, w - b, h - b), fill=(255, 255, 255, 0))
 def plate_g(d, w, h):
-    d.rectangle((0, 0, w - 1, h - 1), fill=G_(30), outline=G_(0), width=4)
+    d.rectangle((0, 0, w - 1, h - 1), fill=(255, 255, 255, 255), outline=G_(0), width=5)
 def block_g(d, w, h):
     d.rectangle((0, 0, w - 1, h - 1), fill=G_(18))
 def shelf_g(d, w, h):
@@ -889,9 +888,42 @@ def shade_g(hat):
 def framed(S, q, t, x, y, b=34, name=None):
     b = max(b, 22)
     """every painting is an object: a carved gilt frame printed in saffron with key-ink cuts"""
-    fr = carved_obj(S, name or q.name + "_frame", lambda d, w, h: frame_g(d, w, h, b), (q.w + 2 * b - 12, q.h + 2 * b - 12), ink=SAFF, cut=0.5)
+    fr = carved_obj(S, name or q.name + "_frame", lambda d, w, h: frame_g(d, w, h, b), (q.w + 2 * b - 12, q.h + 2 * b - 12))
     S.land(fr, t, x, y, sound=None); touch(S, fr, q); q.frame = fr
     S.allow_cut = set(getattr(S, "allow_cut", set())) | {fr.name}; return fr
+
+
+# ---------------------------------------------------------------- v4.3 (Sam, 8 Dec 2026, "Go ahead" on A-D): colour means meaning;
+# objects cut from period engravings; a proper Dalton in several poses; four shot types (scene, specimen, document, chart)
+STORY_INKS = {tuple(c) for c in (PINK, SKY, RED, SC, CHERRY, M_INK, SAFF, SF, LEAF, BLUE, DRAB, SUBJECT_C[2])}   # the only saturated inks
+DALTON_STAND = ENG + "dalton_moll1834_standing_clean.png"        # Dalton, 1834 (Wellcome V0006734), Moll's hands painted out
+DALTON_SEAT = ENG + "wellcome_V0006489_dalton_worthington_after_allen_1814.jpg"; DALTON_SEAT_CROP = (330, 360, 1460, 1420)        # head to waist: he sits behind the table
+CANDLESTICK = ENG + "wellcome_V0039265_items_of_learning.jpg"; CANDLESTICK_CROP = (400, 140, 780, 430)
+POT_WOODCUT = ENG + "wellcome_V0044265_ranunculus_pot_woodcut.jpg"; POT_CROP = (430, 1245, 1200, 1880)
+QUILL_HAND = ENG + "wellcome_V0015823_moneylenders_ledger.jpg"; QUILL_CROP = (430, 1270, 960, 1870)
+LEV_ENGR = "0.12,0.48"
+def engraved(S, name, path, crop, height, mirror=False):
+    """B: an object cut from a period engraving, carved like the figures (rule: no drawn object where a plate exists)"""
+    q = S.figure(name, path, crop, height, mode="ink", colour=False, mirror=mirror, levels=LEV_ENGR); q.maker = "figure"; return q
+def dalton_pose(S, name, pose, height, mirror=False):
+    """C: Dalton from his own period images, carved: 'stand' (1834, reaching out), 'seat' (1814, thinking at his desk)"""
+    if pose == "stand":
+        im = Image.open(DALTON_STAND); q = S.figure(name, DALTON_STAND, (0, 0, im.width, im.height), height, mode="ink", colour=False, mirror=mirror)
+    else:
+        q = S.figure(name, DALTON_SEAT, DALTON_SEAT_CROP, height, mode="ink", colour=False, mirror=mirror)
+    q.maker = "figure"; return q
+def candle_in_stick(S, name, height=330):
+    """the engraved candlestick with our carved candle and its flame (the flame is the light's colour)"""
+    st = engraved(S, name + "_stick", CANDLESTICK, CANDLESTICK_CROP, height)
+    cd = carved_obj(S, name, lambda d, w, h: (d.rectangle((w * 0.22, 0, w * 0.78, h - 1), fill=(255, 255, 255, 255), outline=(0, 0, 0, 255), width=4),
+                                             d.line((w * 0.5, 0, w * 0.5, 10), fill=(0, 0, 0, 255), width=3)), (64, int(height * 0.42)))
+    fl = S.piece(name + "_flame", flame, (40, 64)); return st, cd, fl
+def place_candle(S, st, cd, fl, t, x, base_y, sound=None):
+    S.land(st, t, x, base_y - st.h / 2, sound=sound)
+    top = base_y - st.h + st.h * 0.12
+    S.land(cd, t, x - st.w * 0.11, top - cd.h / 2 + 8, sound=None)
+    S.land(fl, t, x - st.w * 0.11, top - cd.h - 22, sound=None)
+    touch(S, st, cd); touch(S, cd, fl); touch(S, st, fl); cd.maker = "carved"
 
 
 def tag_on_mat(S, text="ILLUSTRATION", right=1824):
@@ -943,7 +975,7 @@ def _(S, w):
     S.land(inner, w("scarlet") - 0.2, 960, 470, sound=None)
     touch(S, fr, rg); touch(S, fr, inner); touch(S, rg, inner)               # the scarlet shows inside the ring the eye became
     # v4.2e: a night dissection by one candle (warm light from the left, a scalpel on the table)
-    gl = glow_piece(S, "candle_glow", (360, 640), 1300, (232, 170, 98), 0.42); S.pieces.remove(gl); S.pieces.insert(1, gl)
+    gl = glow_piece(S, "candle_glow", (360, 640), 1300, (226, 190, 138), 0.42); S.pieces.remove(gl); S.pieces.insert(1, gl)
     S._key(gl, 0.0, travel=False, x=960, y=540, s=1.0, r=0.0, a=1.0)
     cd = carved_obj(S, "candle", candle2, (170, 360)); S.land(cd, 0.0, 360, 860, sound=None)
     fl = S.piece("flame", flame, (66, 100)); S.land(fl, 0.0, 360, 860 - 180 - 40, sound=None); touch(S, cd, fl)
@@ -970,25 +1002,26 @@ def _(S, w):
 def _(S, w):
     """hung like a museum portrait: a gilt frame on a dark green wall, lit from above, a small brass plate"""
     key, m = ink_page(S, "turner", SRC + "dalton_turner1834.jpg", 540, PCX, PCY - 30, w("dead") - 0.1)
-    sh_ = key.sheet; fr = carved_obj(S, "gilt", lambda d, w, h: frame_g(d, w, h, 40), (sh_.w + 68, sh_.h + 68), ink=SAFF, cut=0.5)
+    sh_ = key.sheet; fr = carved_obj(S, "gilt", lambda d, w, h: frame_g(d, w, h, 40), (sh_.w + 68, sh_.h + 68))
     S.allow_cut = set(getattr(S, "allow_cut", set())) | {"gilt"}
     S.land(fr, w("dead") - 0.1, PCX, PCY - 30, sound=None); touch(S, fr, sh_); touch(S, fr, key)
-    pl = carved_obj(S, "plate", plate_g, (250, 46), ink=SAFF, cut=0.3, text=lambda d, w_, h_: d.text((22, 8), "J. DALTON", font=font("mono", 26), fill=INK + (255,)))
+    pl = carved_obj(S, "plate", plate_g, (250, 46), text=lambda d, w_, h_: d.text((22, 8), "J. DALTON", font=font("mono", 26), fill=INK + (255,)))
     S.land(pl, w("dead") + 0.3, PCX, PCY - 30 + fr.h / 2 + 50, sound=None); touch(S, fr, pl)
     return [(w("dalton") - 0.1, "John Dalton, 1766–1844")]
 
 
-@shot("F0-F_flower", mat=True, chart=True)
+@shot("F0-F_flower", mat=True)
 def _(S, w):
-    """one flower cut down the middle: our half stays pink, his half turns sky-blue"""
-    g = ger_key(S, 700); pk = S.reink(g, PINK, "ger_pink"); sk = S.reink(g, SKY, "ger_sky")
+    """SPECIMEN: one flower cut down the middle, large, set on the table; our half stays pink, his half turns sky-blue"""
+    TY = HOLE[3] - 120
+    g = ger_key(S, 640); pk = S.reink(g, PINK, "ger_pink"); sk = S.reink(g, SKY, "ger_sky")
     pL, pR = halves(S, pk, "ger_pink"); sL, sR = halves(S, sk, "ger_sky"); S.pieces.remove(sL)
-    S.allow_cut = set(getattr(S, "allow_cut", set())) | {pL.name, pR.name, sR.name}   # the cut down the middle IS the picture
-    gap = 16
-    S.colour_in(pL, w("pink") - 0.1, 0.7, PCX - pL.w / 2 - gap / 2, PCY - 20); S.colour_in(pR, w("pink") - 0.1, 0.7, PCX + pR.w / 2 + gap / 2, PCY - 20)
+    S.allow_cut = set(getattr(S, "allow_cut", set())) | {pL.name, pR.name, sR.name}
+    gap = 16; fy = TY - pL.h / 2 + 30
+    S.colour_in(pL, w("pink") - 0.1, 0.7, PCX - pL.w / 2 - gap / 2, fy); S.colour_in(pR, w("pink") - 0.1, 0.7, PCX + pR.w / 2 + gap / 2, fy)
     S.ink_swap(pR, sR, w("sky") - 0.1, 0.9)
-    t1 = S.words("w_you", "to you", size=52); S.land(t1, w("sky") + 0.6, PCX - pL.w / 2, PCY + 330, sound=None)
-    t2 = S.words("w_him", "to him", size=52); S.land(t2, w("sky") + 0.6, PCX + pR.w / 2, PCY + 330, sound=None)
+    t1 = S.words("w_you", "to you", size=56); S.land(t1, w("sky") + 0.6, 330, 170, sound=None)
+    t2 = S.words("w_him", "to him", size=56); S.land(t2, w("sky") + 0.6, 1590, 170, sound=None)
     for a_, b_ in ((pL, pR), (pL, sR), (pL, t1), (pR, t2), (sR, t2), (t1, t2)): touch(S, a_, b_)
     return [(0.0, "To him, a pink flower looked almost sky-blue by day.")]
 
@@ -999,7 +1032,7 @@ def _(S, w):
     d, hx, hy = bust(S, "dalton", 1240, 0.05, height=820)
     eyes = []
     for k in range(2):
-        e = carved_obj(S, f"eye{k}", eye_g, (110, 110), ink=IRIS, cut=0.4); S.cutout(e, 4)
+        e = carved_obj(S, f"eye{k}", eye_g, (110, 110)); S.cutout(e, 4)
         S.land(e, w("eyes") - 0.05 + 0.12 * k, hx - 45 + 115 * k, hy - 30, sound="set" if k == 0 else None); eyes.append(e); touch(S, d, e)   # held in his hand
         if k: touch(S, eyes[0], e)
     return [(0.0, "He gave his eyes to science to find out.")]
@@ -1008,22 +1041,22 @@ def _(S, w):
 @shot("F0-H_shelf", mat=True)
 def _(S, w):
     """a museum shelf in shadow, a row of specimen jars; one beam of light on his; the tag's year moves 1844 -> 1995"""
-    sh = carved_obj(S, "shelf", shelf_g, (1720, 30), ink=WOOD, cut=0.5); S.land(sh, 0.0, PCX, 720, sound=None)
+    sh = carved_obj(S, "shelf", shelf_g, (1720, 30)); S.land(sh, 0.0, PCX, 720, sound=None)
     jars = []
     for k, (x, hh) in enumerate(((330, 360), (600, 420), (1320, 400), (1590, 340))):
         jk = S.figure(f"jarb{k}_key", JARS, JAR_CROP, hh, mode="carve", colour=False); jd = S.reink(jk, DRAB, f"jarb{k}", subject=set(), cut=0.5)
         S.pieces.remove(jk); S.land(jd, 0.0, x, 720 - hh / 2 + 18, sound=None); touch(S, sh, jd); jars.append(jd)
     j = S.figure("jar_carved", JARS, JAR_CROP, 460, mode="carve", colour=False)
     S.land(j, 0.05, 960, 720 - 230 + 20, sound="set"); touch(S, sh, j)
-    bm = carved_obj(S, "beam", beam_g, (560, 700), ink=(250, 236, 200), cut=0.6, keep_key=False); bm.is_ground = True
+    bm = carved_obj(S, "beam", beam_g, (560, 700), ink=PAPER_TXT, cut=0.6, keep_key=False); bm.is_ground = True
     for v in bm.v: v[..., 3] = (v[..., 3] * 0.3).astype(np.uint8)
     bm.no_shadow = True; S.land(bm, 0.0, 960, 720 - 350, sound=None)
     def yr(t_): return lambda d, w_, h_: d.text((24, 8), t_, font=font("mono", 28), fill=INK + (255,))
-    tg = carved_obj(S, "label", plate_g, (200, 48), ink=SAFF, cut=0.3, text=yr("J.D. 1844")); S.land(tg, 0.6, 960, 762, sound=None); touch(S, j, tg)
-    tg2 = carved_obj(S, "label2", plate_g, (200, 48), ink=SAFF, cut=0.3, text=yr("J.D. 1995")); S.land(tg2, w("years") - 0.3, 960, 762, sound="set"); touch(S, j, tg2); touch(S, tg, tg2)
+    tg = carved_obj(S, "label", plate_g, (200, 48), text=yr("J.D. 1844")); S.land(tg, 0.6, 960, 762, sound=None); touch(S, j, tg)
+    tg2 = carved_obj(S, "label2", plate_g, (200, 48), text=yr("J.D. 1995")); S.land(tg2, w("years") - 0.3, 960, 762, sound="set"); touch(S, j, tg2); touch(S, tg, tg2)
     S._key(tg, w("years") - 0.3, travel=False, a=0.0)
     for k in range(2):
-        e = carved_obj(S, f"eye{k}", eye_g, (74, 74), ink=IRIS, cut=0.4); S.cutout(e, 3); touch(S, j, e)
+        e = carved_obj(S, f"eye{k}", eye_g, (74, 74)); S.cutout(e, 3); touch(S, j, e)
         if k: touch(S, e, [q for q in S.pieces if q.name == "eye0"][0])
         S.land(e, w("eyes") - 0.05 + 0.15 * k, 960 - 32 + 62 * k, 570 + 22 * k, sound=None)
     for a_ in jars: touch(S, a_, j)
@@ -1061,7 +1094,7 @@ def _(S, w):
     xs = [PCX + (k - 2) * 320 for k in range(5)]
     gk = S.reink(ger_key(S, 190), PINK, "ger_pink"); S.pieces.remove([q for q in S.pieces if q.name == "ger_key"][0])
     sun = lambda d, ww, hh: ([d.line((ww / 2, hh / 2, ww / 2 + ww * 0.48 * math.cos(a), hh / 2 + hh * 0.48 * math.sin(a)), fill=SAFF, width=10) for a in [i * math.pi / 6 for i in range(12)]], d.ellipse((ww * 0.3, hh * 0.3, ww * 0.7, hh * 0.7), fill=SAFF, outline=INK, width=6))
-    inners = [gk, carved_obj(S, "c1_light", sun_g, (180, 180), ink=SAFF), carved_obj(S, "c2_eye", eye_g, (160, 160), ink=IRIS, cut=0.4),
+    inners = [gk, carved_obj(S, "c1_light", sun_g, (180, 180), ink=SAFF), carved_obj(S, "c2_eye", eye_g, (160, 160)),
               carved_obj(S, "c3_q", glyph("?", 180, (0, 0, 0)), (140, 210)), carved_obj(S, "c4_q", glyph("?", 180, (0, 0, 0)), (140, 210))]
     times = [w("flower") - 0.1, w("light") - 0.1, w("fluid") - 0.1, w("two") - 0.1, w("more") - 0.1]
     for k in range(5): card(S, f"c{k}", inners[k], times[k], xs[k], PCY)
@@ -1090,42 +1123,46 @@ def _(S, w):
 
 @shot("F1-BC_window", mat=True)
 def _(S, w):
-    """Therbusch's scientist by candlelight (CMA 2023.1, CC0) beside the geranium as a plant: a sprig in a clay pot (5);
-    then Quakers' Meeting (Met 744469) on 'quick'"""
-    tag_on_mat(S, "PERIOD SCENE")
-    pt = painting(S, "candle_painting", PNT + "cma539189_therbusch_scientist_candlelight_1755.jpg", (0, 700, 2750, 2900), 760, 650, 540, PCY, w("young") - 0.3)
-    pot = carved_obj(S, "pot", pot_g, (230, 200), ink=TERRA, cut=0.5); S.land(pot, w("young") - 0.1, 1360, PHH + HOLE[1] - 140, sound=None)
-    g, stl = ger_sprig(S, 620); pk = S.reink(g, PINK, "ger_pink")
-    py_ = PHH + HOLE[1] - 140 - 100; S.land(stl, w("young") - 0.1, 1360, py_ - stl.h / 2 + 30, sound=None); touch(S, pot, stl)
-    S.colour_in(pk, w("geranium") - 0.1, 0.7, 1360, py_ - stl.h + 10 - pk.h / 2 + 40); touch(S, stl, pk)
+    """SCENE: Dalton himself at his desk (carved from Worthington after Allen, 1814; Wellcome V0006489), the engraved
+    candlestick and the woodcut pot on the table, the geranium the one colour; then Quakers' Meeting (Met 744469) on 'quick'"""
+    tag_on_mat(S)
+    TY = HOLE[3] - 130
+    d = dalton_pose(S, "dalton", "seat", 560); S.land(d, w("young") - 0.3, 1420, TY + 8 - d.h / 2, sound="set")
+    st, cd, fl = candle_in_stick(S, "candle", 300); place_candle(S, st, cd, fl, w("candlelight") - 0.3, 330, TY + 10)
+    pot = engraved(S, "pot", POT_WOODCUT, POT_CROP, 190); S.land(pot, w("young") - 0.1, 760, TY - pot.h / 2 + 14, sound=None)
+    g, stl = ger_sprig(S, 520); pk = S.reink(g, PINK, "ger_pink")
+    top = TY - pot.h + 20; S.land(stl, w("young") - 0.1, 760, top - stl.h / 2 + 30, sound=None); touch(S, pot, stl)
+    S.colour_in(pk, w("geranium") - 0.1, 0.7, 760, top - stl.h + 30 - pk.h / 2 + 50); touch(S, stl, pk)
     S.pieces.remove(stl); S.pieces.insert(S.pieces.index(pot), stl)
+    S.allow_cut = set(getattr(S, "allow_cut", set())) | {"dalton", "pot"}      # he sits behind the table; the pot stands on its plinth
     q = painting(S, "quakers", ENG + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720), 1300, 640, PCX, PCY, w("quick") - 0.3)
-    for p_ in (pt, pt.frame, pk, pot, stl): S._key(p_, w("quick") - 0.3, travel=False, a=0.0)
-    touch(S, q.frame, pt.frame); touch(S, q, pt); touch(S, q.frame, pt); touch(S, q, pt.frame); touch(S, q, pot); touch(S, q.frame, pot); touch(S, q, pk); touch(S, q.frame, pk); touch(S, q, stl); touch(S, q.frame, stl)
+    gone = (d, st, cd, fl, pk, pot, stl)
+    for p_ in gone: S._key(p_, w("quick") - 0.3, travel=False, a=0.0)
+    for p_ in gone: touch(S, q, p_); touch(S, q.frame, p_)
+    touch(S, pot, d); touch(S, stl, d); touch(S, pk, d)
     return [(w("young") - 0.2, "John Dalton, a young Quaker teacher, looks at a geranium by candlelight."),
             (w("quick") - 0.1, "Quakers keep things plain: plain clothes, plain words. And he writes everything down.")]
 
+
 @shot("F1-D_diary", mat=True)
 def _(S, w):
-    """3 the title page tilted on the sky wash; 6 Dalton holds up his notebook; 7 an inkwell"""
-    tag_on_mat(S)
-    ink_page(S, "met", SRC + "dalton1793_meteorological_title.jpg", 640, 640, PCY, w("50") - 0.2, r=-3.5)
-    d, hx, hy = bust(S, "dalton", 1460, 0.05, height=760)
-    nb = carved_obj(S, "notebook", notebook_g, (150, 200), ink=WOOD, cut=0.5); S.land(nb, 0.3, hx + 10, hy - 60, r=6, sound=None); touch(S, d, nb)
-    iw = carved_obj(S, "inkwell", inkwell, (130, 150)); S.land(iw, 0.5, 250, PHH + HOLE[1] - 120, sound=None)
+    """DOCUMENT: the 1793 title page close and large, running off the bottom of the window"""
+    key, m = ink_page(S, "met", SRC + "dalton1793_meteorological_title.jpg", 1240, PCX, PCY + 330, w("50") - 0.2, r=-2.0)
     return [(w("50") - 0.2, "Meteorological Observations, 1793: a weather diary he kept every day for over 50 years")]
+
 
 @shot("F1-EF_flower", mat=True)
 def _(S, w):
-    """1 scale: the flower head large and low-left, cropped by the window; the candle on the sill"""
+    """SPECIMEN: the flower large at right, cut by the window; the engraved candlestick on the sill at left (light from the left)"""
+    TY = HOLE[3] - 62
     g = ger_key(S, 820); pk = S.reink(g, PINK, "ger_pink"); sk = S.reink(g, SKY, "ger_sky"); rd = S.reink(g, RED, "ger_red", subject=set())
     S.land(pk, 0.05, 1500, PCY + 40, sound="set")
     S.ink_swap(pk, sk, w("sky") - 0.1, 0.9)
-    cd = carved_obj(S, "candle", candle2, (150, 300)); S.land(cd, w("candle") - 0.2, 380, BASE - 150 - 50, sound=None)
-    fl = S.piece("flame", flame, (60, 90)); S.ink_in(fl, w("candle"), 0.4, 380, BASE - 300 - 50 - 32, sound=None); touch(S, cd, fl)
+    st, cd, fl = candle_in_stick(S, "candle", 330); place_candle(S, st, cd, fl, w("candle") - 0.2, 380, TY + 8)
     S.ink_swap(sk, rd, w("now", 114.0) - 0.1, 0.9)
-    bt = big_type(S, "bt_changed", "ASTONISHINGLY CHANGED", w("tonight") + 0.4, 620, 130, size=54)
+    big_type(S, "bt_changed", "ASTONISHINGLY CHANGED", w("tonight") + 0.4, 640, 130, size=54)
     return [(0.0, "By day: almost exactly sky-blue."), (w("tonight") - 0.1, "By the candle: “astonishingly changed”."), (w("now", 114.0) - 0.1, "Now it is what he calls red.")]
+
 
 @shot("F1-G_friends", mat=True)
 def _(S, w):
@@ -1155,18 +1192,22 @@ def _(S, w):
 
 @shot("F1-JKL_stockings", mat=True)
 def _(S, w):
-    """the shop (Met 788230) small at left; 6 Dalton holds the stockings up"""
+    """SCENE: Dalton standing (carved from the 1834 print, Wellcome V0006734) holds the stockings out; the Rowlandson
+    caricature hangs on the shop wall behind; the stockings are the only colour"""
     tag_on_mat(S, "PERIOD SCENE"); tag_on_mat(S, right=1630)
-    painting(S, "rowlandson", ROWL, (1450, 280, 2950, 2330), 420, 560, 380, PCY + 60, 0.0)   # Rowlandson caricature, 1816 (Met 788984)
-    big_type(S, "bt_cherry", "“RED AS A CHERRY”", w("mother") - 0.1, 640, 128, size=54, lift=w("both", 156.0) - 0.2)
-    d, hx, hy = bust(S, "dalton", 1460, 0.05, height=780)
-    st = S.figure("stock_key", STOCK, (0, 0, 2421, 3400), 330, mode="ink", colour=False)
+    painting(S, "rowlandson", ROWL, (1450, 280, 2950, 2330), 400, 530, 420, PCY - 10, 0.0)
+    big_type(S, "bt_cherry", "“RED AS A CHERRY”", w("mother") - 0.1, 1000, 128, size=54, lift=w("both", 156.0) - 0.2)
+    d = dalton_pose(S, "dalton", "stand", 900); dx, dy = 1500, HOLE[3] + 90 - 450
+    S.land(d, 0.05, dx, dy, sound="set")
+    hx, hy = dx - d.w / 2 + 0.16 * d.w, dy - d.h / 2 + 0.53 * d.h
+    st = S.figure("stock_key", STOCK, (0, 0, 2421, 3400), 300, mode="ink", colour=False)
     dr = S.reink(st, DRAB, "stock_drab", subject=set(), cut=0.25); ch = S.reink(st, CHERRY, "stock_cherry", subject=set(), cut=0.25)
-    S.land(dr, w("stockings") - 0.1, hx + 10, hy + 120, sound="set"); touch(S, d, dr); touch(S, d, ch)
+    S.land(dr, w("stockings") - 0.1, hx - 10, hy + 130, sound="set"); touch(S, d, dr); touch(S, d, ch)
     S.ink_swap(dr, ch, w("red", 154.0) - 0.1, 0.9)
-    S._key(ch, w("both", 156.0) - 0.1, travel=False, a=0.0); dr2 = S.clone(dr, "stock_drab2"); S.land(dr2, w("both", 156.0) - 0.1, hx + 10, hy + 120, sound=None); touch(S, d, dr2)
+    S._key(ch, w("both", 156.0) - 0.1, travel=False, a=0.0); dr2 = S.clone(dr, "stock_drab2"); S.land(dr2, w("both", 156.0) - 0.1, hx - 10, hy + 130, sound=None); touch(S, d, dr2)
     return [(0.0, "He buys his mother stockings: to him, a sensible dark colour."), (w("mother") - 0.1, "“They’re as red as a cherry, John.”"),
             (w("both", 156.0) - 0.1, "Both sons just see dark.")]
+
 
 @shot("F1-M_grid", mat=True, chart=True)
 def _(S, w):
@@ -1212,11 +1253,13 @@ def _(S, w):
 
 @shot("F1-R_litphil", mat=True)
 def _(S, w):
-    """the Surrey Institution lecture hall, hand-coloured, 1809 (Met 398722): a learned society of the day"""
-    tag_on_mat(S, "PERIOD SCENE")
-    painting(S, "surrey", ENG + "met398722_surrey_institution_1809.jpg", (130, 380, 2270, 1700), 1300, 660, PCX, PCY, 0.0)
-    S.camera(0.2, 6.0, 1.10, 960, 480)
+    """SCENE with depth: Dalton standing large in the foreground, cut by the window's bottom edge, turned to the room; the
+    Surrey Institution hall (Met 398722, muted) framed on the wall behind"""
+    tag_on_mat(S, "PERIOD SCENE"); tag_on_mat(S, right=1630)
+    painting(S, "surrey", ENG + "met398722_surrey_institution_1809.jpg", (130, 380, 2270, 1700), 1040, 560, 1200, PCY - 55, 0.0)
+    d = dalton_pose(S, "dalton", "stand", 1000, mirror=True); S.land(d, 0.3, 400, HOLE[3] + 160 - 500, sound="set")
     return [(0.0, "He stands up in front of the town’s Literary and Philosophical Society: the Lit and Phil.")]
+
 
 @shot("F1-ST_paper", mat=True)
 def _(S, w):
