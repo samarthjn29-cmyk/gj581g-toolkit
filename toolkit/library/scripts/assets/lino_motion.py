@@ -582,13 +582,15 @@ class Scene:
             out[fib] = PAPER * 0.92
         return out
 
-    def mat(self, captions=(), hole=(64, 44, 1856, 866), cap_y=932, size=34):
+    def mat(self, captions=(), hole=(64, 44, 1856, 866), cap_y=932, size=34, tint=None, cap_colour=None):
         """THE PRINT ON ITS PAPER (study B, E): a paper mat over the picture with a window, a faint plate mark around it,
         and the caption as one small serif line in the margin under the picture (Hattin, The Sacrifice). captions:
         [(t, text), ...]; each replaces the last. Call LAST in a shot so it sits on top of every piece."""
         paper = np.asarray(Image.open(os.path.join(HERE, "..", "..", "public", "assets", "sources", "linocut", "paper.jpg")).convert("RGB").resize((1920, 1080)), float)
         a = np.full((1080, 1920), 255.); x0, y0, x1, y1 = hole; a[y0:y1, x0:x1] = 0
         rgb = paper.copy()
+        if tint is not None:                                                    # a coloured or dark mat (v4.2c backgrounds)
+            g = paper.mean(-1, keepdims=True) / 230.0; rgb = np.clip(np.array(tint, float) * (0.9 + 0.1 * g), 0, 255)
         for d, k in ((10, 0.90), (11, 0.93)):                                   # the plate mark pressed into the paper
             rgb[y0 - d, x0 - d:x1 + d] *= k; rgb[y1 + d - 1, x0 - d:x1 + d] *= k; rgb[y0 - d:y1 + d, x0 - d] *= k; rgb[y0 - d:y1 + d, x1 + d - 1] *= k
         m = Piece("mat", [np.dstack([rgb, a]).astype(np.uint8)], boil=0); m.subject = set(); m.is_mat = True; m.hole = hole
@@ -596,7 +598,7 @@ class Scene:
         self.spec.append(["mat", hole])
         caps = []
         for k, (t, text) in enumerate(captions):
-            c = self.caption(f"cap{k}", text, size=size, font="headline", colour=INK_C, max_w=1500)
+            c = self.caption(f"cap{k}", text, size=size, font="headline", colour=cap_colour or INK_C, max_w=1500)
             c.on_mat = True; self._key(c, t, travel=False, x=960, y=cap_y, s=1.0, r=0.0, a=1.0)
             if k + 1 < len(captions): self._key(c, captions[k + 1][0], travel=False, a=0.0)
             caps.append(c)

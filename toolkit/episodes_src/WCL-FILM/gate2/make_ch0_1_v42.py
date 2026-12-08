@@ -451,7 +451,14 @@ def ink_page(S, name, path, h, x, y, t, crop=None, sound="set"):
     size = (int(h * cw / ch), h)
     col, key = S.photo_blocks(name, path, size, fit="contain", crop=crop)
     S.pieces.remove(col)
-    S.land(key, t, x, y, sound=sound)
+    # v4.2c: the page is a real sheet of paper lying on the ground (opaque, a hair lighter, a soft edge), so a coloured
+    # ground never shows through the type
+    pw_, ph_ = size[0] + 40, size[1] + 40
+    sheet = np.clip(np.asarray(Image.open(PAPER).convert("RGB").resize((pw_, ph_)), float) * 1.04, 0, 255)
+    sheet[:3], sheet[-3:], sheet[:, :3], sheet[:, -3:] = sheet[:3] * 0.8, sheet[-3:] * 0.8, sheet[:, :3] * 0.8, sheet[:, -3:] * 0.8
+    sh_ = Piece(name + "_sheet", [np.dstack([sheet, np.full((ph_, pw_), 255.)]).astype(np.uint8)], boil=0); sh_.subject = set()
+    S.pieces.insert(S.pieces.index(key), sh_); S.spec.append(["sheet", name])
+    S.land(sh_, t, x, y, sound=None); S.land(key, t, x, y, sound=sound); touch(S, sh_, key); key.sheet = sh_
     def m(ix, iy):
         bx, by = key.fit_map(ix, iy); return x - size[0] / 2 + bx, y - size[1] / 2 + by
     return key, m
@@ -500,10 +507,112 @@ def colour_eye(d, w, h):
     d.ellipse((cx - r * 0.6, cy - r * 0.62, cx - r * 0.3, cy - r * 0.32), fill=WH)
 
 
+# ---------------------------------------------------------------- v4.2c backgrounds (Sam, 8 Dec 2026: "Almost all the frames have similar
+# kind of background ... bring more character and variety". Adopted: paper stocks per world + a wash inside the window + surfaces the
+# scene belongs to (table, wallpaper, ledger lines, the bare lino block) + mat colour at night and at the turns; no more than three
+# shots in a row on the same ground.)
+from scipy import ndimage as _ndi
+GW, GH = PW + 44, PHH + 44                                   # the window's ground, 22 px under the mat on every side
+STOCK_C = {"cream": PAPER_TXT, "blue": (158, 176, 188), "buff": (226, 204, 164), "greygreen": (196, 205, 186), "umber": (92, 64, 42)}
+def _grain():
+    return np.asarray(Image.open(PAPER).convert("L").resize((GW, GH)), float)[..., None] / 230.0
+def _noise(seed, scale=90, n=1):
+    rng = np.random.default_rng(seed); out = 0
+    for k in range(n):
+        z = rng.random((GH // scale + 3, GW // scale + 3)); z = _ndi.zoom(z, scale, order=3)[:GH, :GW]; out = out + z / (k + 1); scale = max(8, scale // 3)
+    out = (out - out.min()) / (out.max() - out.min() + 1e-9); return out
+def stock(c):
+    return np.clip(np.array(STOCK_C.get(c, c), float) * (0.86 + 0.14 * _grain()), 0, 255)
+def glow(base, colour, strength=0.7, centre=(900, 400), radius=900):
+    """candlelight: a smooth warm falloff (no tide-lines, so it reads as light, not a stain)"""
+    yy, xx = np.mgrid[:GH, :GW]; a = (strength * np.clip(1 - np.hypot(xx - centre[0], yy - centre[1]) / radius, 0, 1) ** 1.6)[..., None]
+    return base * (1 - a) + np.array(colour, float) * a
+def wash(base, colour, strength=0.45, seed=1, centre=None, radius=700):
+    """a loose watercolour wash: blotchy, darker at its tide-lines; centre=(x, y) in window coords makes it a glow"""
+    n = _noise(seed, 140, 3); a = strength * (0.55 + 0.45 * n)
+    edge = np.abs(np.gradient(_ndi.gaussian_filter((n > 0.55).astype(float), 3))[0]) * 6; a = np.clip(a + 0.25 * edge * strength, 0, 1)
+    if centre is not None:
+        yy, xx = np.mgrid[:GH, :GW]; r = np.hypot(xx - centre[0], yy - centre[1]); a = a * np.clip(1 - r / radius, 0, 1) ** 1.4
+    col = np.array(colour, float) / 255; a = a[..., None]
+    return base * (1 - a) + base * col * a
+def table(base, y_top, colour=(146, 98, 58), seed=3):
+    """a wooden table top or sill from y_top down: grain lines, an ink edge (objects stand on it)"""
+    out = base.copy(); h = GH - y_top; yy, xx = np.mgrid[:h, :GW]
+    g = np.sin((yy + 18 * _noise(seed, 120)[:h] ) / 5.5) * 0.5 + 0.5
+    wood = np.array(colour, float) * (0.82 + 0.18 * g[..., None]) * (0.9 + 0.1 * _grain()[:h])
+    out[y_top:] = wood; out[y_top:y_top + 7] = INK; return out
+def wallpaper(base, colour=(150, 120, 90), step=120, seed=5):
+    """a quiet Georgian wallpaper: thin stripes and a small sprig between them, printed faintly"""
+    im = Image.new("L", (GW, GH), 0); d = ImageDraw.Draw(im)
+    for x in range(0, GW, step):
+        d.line((x, 0, x, GH), fill=255, width=3)
+        for y in range(step // 2 if (x // step) % 2 else 0, GH, step):
+            cx = x + step / 2; d.polygon([(cx, y - 14), (cx + 9, y), (cx, y + 14), (cx - 9, y)], fill=255)
+            d.line((cx - 18, y + 22, cx + 18, y + 22), fill=255, width=2)
+    m = _ndi.gaussian_filter(np.asarray(im, float) / 255, 0.8)[..., None] * 0.22
+    return base * (1 - m) + np.array(colour, float) * m
+def ledger(base, pitch=52, margin=170):
+    out = base.copy()
+    for y in range(90, GH, pitch): out[y:y + 2] = out[y:y + 2] * 0.55 + np.array((92, 128, 168), float) * 0.45
+    for x in (margin, margin + 8): out[:, x:x + 2] = out[:, x:x + 2] * 0.4 + np.array((178, 52, 44), float) * 0.6
+    return out
+def lino(seed=7):
+    """the bare lino block: warm grey-brown, with gouge marks where earlier cuts went"""
+    base = np.array((150, 128, 104), float) * (0.88 + 0.12 * _noise(seed, 60, 2)[..., None]) * (0.92 + 0.08 * _grain())
+    im = Image.new("L", (GW, GH), 0); d = ImageDraw.Draw(im); rng = np.random.default_rng(seed)
+    for _ in range(70):                                      # gouge strokes in small parallel runs, like real clearing cuts
+        x, y = rng.uniform(0, GW), rng.uniform(0, GH); a = rng.uniform(-0.4, 0.4); L = rng.uniform(40, 90)
+        for k in range(int(rng.integers(3, 7))):
+            ox, oy = -math.sin(a) * 11 * k, math.cos(a) * 11 * k
+            d.line((x + ox, y + oy, x + ox + L * math.cos(a), y + oy + L * math.sin(a)), fill=255, width=5)
+    m = _ndi.gaussian_filter(np.asarray(im, float), 1.2)[..., None] / 255 * 0.22
+    return base * (1 - m) + np.array((214, 196, 170), float) * m
+def cork(seed=8):
+    """a cork pin-board: warm tan, fine dark and light flecks"""
+    rng = np.random.default_rng(seed); base = np.array((190, 146, 98), float) * (0.9 + 0.1 * _noise(seed, 40, 2)[..., None])
+    f = rng.random((GH, GW)); base[f > 0.985] *= 0.62; base[f < 0.012] = base[f < 0.012] * 0.6 + 90
+    return base * (0.94 + 0.06 * _grain())
+def ground_in(S, rgb, name="bg"):
+    q = Piece(name, [np.dstack([np.clip(rgb, 0, 255), np.full((GH, GW), 255.)]).astype(np.uint8)], boil=0)
+    q.subject = set(); q.is_ground = True; S.pieces.insert(0, q); S.spec.append(["bgv42c", name, float(rgb.mean())])
+    S._key(q, 0.0, travel=False, x=(HOLE[0] + HOLE[2]) / 2, y=(HOLE[1] + HOLE[3]) / 2, s=1.0, r=0.0, a=1.0); return q
+DARK_MAT, SAGE_MAT = ((40, 31, 26), PAPER_TXT), ((150, 162, 132), INK)
+CANDLE_W = (156, 96, 44)                                   # the umber of candlelight
+BG = {                                                      # sid -> window ground
+    "F0-F_flower": lambda S: ground_in(S, wash(stock("cream"), (246, 214, 150), 0.45, seed=11)),     # daylight, warm, so the sky-blue flower stands out
+    "F0-G_promise": lambda S: ground_in(S, wallpaper(stock("buff"))),
+    "F0-K_suspects": lambda S: ground_in(S, lino()),
+    "F1-BC_window": lambda S: ground_in(S, glow(stock("blue"), (232, 170, 98), 0.75, centre=(700, 420), radius=1200)),
+    "F1-D_diary": lambda S: ground_in(S, ledger(stock("buff"))),
+    "F1-EF_flower": lambda S: ground_in(S, table(glow(stock("blue"), (232, 170, 98), 0.8, centre=(1436, 470), radius=1100), PHH - 62 + 22)),
+    "F1-WX_section": lambda S: ground_in(S, wash(stock("greygreen"), (120, 160, 190), 0.4, seed=9)),
+    "F1-Y_glass": lambda S: ground_in(S, wash(stock("greygreen"), (150, 170, 140), 0.3, seed=12)),
+}
+CREAM = lambda S: ground_in(S, wash(stock("cream"), (236, 220, 190), 0.25, seed=21))
+BG.update({                                                  # the rest of the film (rule: no more than three in a row on one ground)
+    "F0-CD_guess": lambda S: ground_in(S, cork()),
+    "F0-E_dalton": CREAM,
+    "F0-H_shelf": lambda S: ground_in(S, wash(stock("greygreen"), (140, 170, 160), 0.35, seed=13)),
+    "F0-I_empty": CREAM,
+    "F1-H_brothers": lambda S: ground_in(S, wallpaper(stock("blue"), colour=(90, 110, 130))),
+    "F1-I_lonsdale": lambda S: ground_in(S, wash(stock("buff"), (210, 180, 130), 0.3, seed=14)),
+    "F1-JKL_stockings": lambda S: ground_in(S, table(stock("buff"), PHH - 70 + 22, colour=(120, 84, 52))),
+    "F1-M_grid": CREAM,
+    "F1-O_words": lambda S: ground_in(S, table(wash(stock("greygreen"), (170, 196, 210), 0.3, seed=15), PHH - 150 + 22)),
+    "F1-P_dalton": lambda S: ground_in(S, wallpaper(stock("buff"))),
+    "F1-ST_paper": lambda S: ground_in(S, table(stock("buff"), 0)),
+    "F1-U_laurel": lambda S: ground_in(S, wash(stock("blue"), (200, 210, 214), 0.3, seed=16)),
+    "F1-Z_wish": lambda S: ground_in(S, wash(stock("umber"), (60, 40, 26), 0.35, seed=17)),
+    "F1-AC_newton": lambda S: ground_in(S, wallpaper(stock("greygreen"), colour=(110, 124, 100))),
+})
+MAT = {"F1-BC_window": DARK_MAT, "F1-EF_flower": DARK_MAT, "F1-A_kendal": SAGE_MAT}
+
+
 def tag_on_mat(S, text="ILLUSTRATION"):
     """honesty tag in the margin: ILLUSTRATION (our figure) or PERIOD SCENE (a real painting or print of the time that
     stands in for a place or moment it does not show)"""
-    c = S.caption("tag_" + text.split()[0].lower(), text, size=20, font="mono"); c.on_mat = True
+    dark = MAT.get(getattr(S, "_sid", ""), (None, None))[1]
+    c = S.caption("tag_" + text.split()[0].lower(), text, size=20, font="mono", colour=dark or INK); c.on_mat = True
     S._key(c, 0.0, travel=False, x=1824 - c.w / 2, y=HOLE[3] + 26, s=1.0, r=0.0, a=1.0); return c   # bottom-right margin, title-safe
 
 
@@ -769,7 +878,7 @@ def _(S, w):
     cr2 = para_crop(P2, ["white, yellow, or green", "Blue, purple, pink, and crimson"], (1300, 780), above=2, below=2)
     t2 = w("careful") - 0.2
     for p_ in [q for q in S.pieces if q.name.startswith("p28") or q.name.startswith("hlt")]: S.move(p_, t2, 0.6, x=-1200)
-    k29, m29 = ink_page(S, "p29", P2, 780, PCX + 2000, PCY, t2, crop=cr2, sound="lift"); S.move(k29, t2, 0.6, x=PCX); touch(S, k28, k29)   # one page slides in as the other goes
+    k29, m29 = ink_page(S, "p29", P2, 780, PCX + 2000, PCY, t2, crop=cr2, sound="lift"); S.move(k29, t2, 0.6, x=PCX); S.move(k29.sheet, t2, 0.6, x=PCX); touch(S, k28, k29); touch(S, k28.sheet, k29.sheet); touch(S, k28, k29.sheet); touch(S, k28.sheet, k29)   # one page slides in as the other goes
     hl(S, "hl1", P2, (lambda ix, iy, m=m29: (m(ix, iy)[0] - 2000, m(ix, iy)[1])), "white, yellow, or green", w("colors") - 0.1)
     hl(S, "hl2", P2, (lambda ix, iy, m=m29: (m(ix, iy)[0] - 2000, m(ix, iy)[1])), "Blue, purple, pink, and crimson", w("check") - 0.4)
     return [(0.0, "His first paper. Its subject: his own eyes."), (t2, "Careful work: colours listed one by one, with examples anyone can check.")]
@@ -813,7 +922,7 @@ def _(S, w):
     cx, cy = m(1150, 1750)
     rg = S.piece("rg", ring_mark, (300, 300)); S.carve_on(rg, w("jelly") - 0.1, 0.6, cx, cy)
     tint = S.piece("tint", lambda d, ww, hh: d.ellipse((0, 0, ww, hh), fill=SKY), (320, 340), blend="multiply", boil=0, calm=True)
-    S.ink_in(tint, w("tinted") - 0.1, 0.8, cx, cy + 20, sound="roller"); touch(S, key, rg); touch(S, key, tint); touch(S, rg, tint)
+    S.ink_in(tint, w("tinted") - 0.1, 0.8, cx, cy + 20, sound="roller"); touch(S, key, rg); touch(S, key, tint); touch(S, rg, tint); touch(S, key.sheet, rg); touch(S, key.sheet, tint)
     return [(0.0, "Your eye isn’t hollow: it’s filled with a clear jelly."), (w("guess") - 0.1, "His guess: in his eyes the jelly is tinted, “probably some modification of blue”.")]
 
 
@@ -909,8 +1018,10 @@ for sid in ORDER:
         fn, kw = SHOTS[sid]
         S = Scene(round(t1 - t0, 3), CACHE, reverse=kw.get("reverse", False), shown=shown["ch1" if sid.startswith("F1") else "ch0"])
         w = lambda word, after=None, t0=t0: round(gw(word, t0 if after is None else after) - t0, 3)
+        S._sid = sid
         res = fn(S, w)
-        if kw.get("mat"): S.mat(res or [], hole=HOLE)
+        if sid in BG: BG[sid](S)
+        if kw.get("mat"): S.mat(res or [], hole=HOLE, tint=MAT.get(sid, (None, None))[0], cap_colour=MAT.get(sid, (None, None))[1])
         if os.environ.get("STILLS"):                     # look-sheet mode: settled stills only, no video (v2)
             S.check_colour_events()
             pimg = np.asarray(Image.open(reverse_ground if kw.get("reverse") else PAPER).convert("RGB").resize((1920, 1080)), float)
