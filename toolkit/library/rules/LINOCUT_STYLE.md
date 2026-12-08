@@ -77,8 +77,10 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
   shift up to 1 px; 3-15% of the picture changes, never a whole-picture strobe). One piece travels at a time; the rest
   hold. Print to print: hard cut or a shape match; no designed wipes. Labels and quotes: one short clean line on the paper
   (lower band or beside the picture), never over cuts; titles carved. Narrated chapters change shot about 10-16 times a
-  minute. Pending Sam: portraits carry their own objects and carved name; places printed over the real old map; a peel
-  reveal at chapter turns.
+  minute. **Adopted by Sam (8 Dec 2026, 12:00: "yes to all"):** the 10/s clock and print breath for the whole film;
+  carved people carry their own objects and their name carved at the foot (Dalton with his geranium and diary); places
+  are printed over the real old map (the map keeps its own paper; our saffron ring / pins / names on it); chapter turns
+  reveal the next chapter card by peeling the sheet off the block (to build: `S.peel`, chapter turns only).
 - "What we know" is set on the paper (`LinoAct.know`: WhatWeKnow `style: board`, `field: "paper"`, no field of its own).
 
 ## 5. Sound (built 7 Dec 2026: SFX-030 LinoPress)
