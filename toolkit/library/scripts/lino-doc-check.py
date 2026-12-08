@@ -8,7 +8,7 @@ W, H = 1920, 1080
 SAFE = (96, 54, W - 96, H - 54)
 FADE = 8 / 30
 EXCLUSIVE = {"lower_third", "quote_card", "chapter_card", "pull_quote", "number"}
-TYPES = {"place", "document", "portrait", "painting", "object", "reconstruction", "diagram", "quote_card", "chapter_card", "footage"}
+TYPES = {"map", "place", "document", "portrait", "painting", "object", "reconstruction", "diagram", "quote_card", "chapter_card", "footage"}
 
 
 def need(words, kind):                             # D4: time fully visible to read it (a name or place is a glance)
@@ -22,7 +22,8 @@ def check(meta):
         sid, dur, tx, mv = s["id"], s["dur"], s.get("text", []), s.get("move", {})
         F = lambda m: fails.append(f"{sid}: {m}")
         if s.get("type") not in TYPES: F(f"D1 unknown shot type {s.get('type')}")
-        lo, hi = (2.4, 9.0) if s.get("type") not in ("quote_card", "chapter_card") else (3.0, 12.0)
+        spoken = any(t.get("spoken") for t in tx)
+        lo, hi = (2.4, 9.0) if s.get("type") not in ("quote_card", "chapter_card") else ((2.0 if spoken else 3.0), 12.0)
         if not lo <= dur <= hi: F(f"D2 shot lasts {dur:.1f}s (band {lo}-{hi}s)")
         src = [t for t in tx if t["kind"] == "source_label"]
         if s.get("type") not in ("quote_card", "chapter_card"):
@@ -33,16 +34,39 @@ def check(meta):
             if t.get("anim", "fade") not in ("fade", "none", "print"): F(f"D7 '{t['text'][:30]}' animates ({t['anim']}); fade only")
             if t["kind"] in EXCLUSIVE:
                 full = t["t_out"] - t["t_in"] - (2 * FADE if t.get("anim") == "fade" else 0)
-                if full < need(len(re.findall(r"[A-Za-z0-9]+", t["text"])), t["kind"]) - 1e-6: F(f"D4 '{t['text'][:30]}' fully visible {full:.1f}s < {need(len(re.findall(r"[A-Za-z0-9]+", t['text'])), t['kind']):.1f}s")
-            if t["kind"] == "lower_third" and (t["t_in"] < 0.4 or t["t_out"] > dur - 0.3): F("D5 lower third must start >=0.4s after the cut and end >=0.3s before it")
+                if t.get("spoken"): need_ = 1.5                                         # a card the narrator says as it shows is read with the voice
+                else: need_ = None
+                if need_ is not None:
+                    if full < need_: F(f"D4 spoken card '{t['text'][:30]}' fully visible {full:.1f}s < 1.5s")
+                elif full < need(len(re.findall(r"[A-Za-z0-9]+", t["text"])), t["kind"]) - 1e-6: F(f"D4 '{t['text'][:30]}' fully visible {full:.1f}s < {need(len(re.findall(r"[A-Za-z0-9]+", t['text'])), t['kind']):.1f}s")
+            if t["kind"] == "lower_third" and (t["t_in"] < 0.4 - 1e-6 or t["t_out"] > dur - 0.3 + 1e-6): F("D5 lower third must start >=0.4s after the cut and end >=0.3s before it")
         ex = sorted([t for t in tx if t["kind"] in EXCLUSIVE], key=lambda t: t["t_in"])
         for a, b in zip(ex, ex[1:]):
             if b["t_in"] < a["t_out"]: F(f"D8 two text elements at once: '{a['text'][:20]}' and '{b['text'][:20]}'")
         sc = mv.get("scale", [1, 1]); sh = mv.get("shift_px", [0, 0])
         if mv.get("rot", 0): F("D9 the camera never rotates")
-        if abs(sc[1] - sc[0]) > 0.10: F(f"D9 scale change {abs(sc[1]-sc[0]):.2f} > 0.10")
+        if abs(sc[1] - sc[0]) > (0.80 if s.get("type") == "map" else 0.10): F(f"D9 scale change {abs(sc[1]-sc[0]):.2f} too big")   # a map may travel
         if max(abs(sh[0]), abs(sh[1])) > 0.15 * W: F(f"D9 shift {sh} > 15% of the frame")
         if mv.get("kind") not in ("push", "pull", "drift", "locked", "reveal"): F(f"D9 one move per shot; got {mv.get('kind')}")
+    # D10/D11 rhythm (8 Dec 2026): no more than two documents in a row; two shots of one type in a row change scale
+    run_ = 0
+    for a, b in zip(shots, shots[1:]):
+        run_ = run_ + 1 if b.get("type") == "document" and a.get("type") == "document" else 0
+        if run_ >= 2: fails.append(f"{b['id']}: D10 three documents in a row")
+        if a.get("type") == b.get("type") and a.get("type") not in ("quote_card", "chapter_card") and a.get("scale") == b.get("scale"):
+            fails.append(f"{b['id']}: D11 two {b['type']} shots in a row at the same scale ({b.get('scale')})")
+    # D12 (Sam, 8 Dec 2026: "we are using pages of books for frames a little too much"): documents are at most 20% of
+    # shots and of screen time, and one page is shown at most once in a sequence (same source label)
+    docs = [x for x in shots if x.get("type") == "document"]
+    if shots and len(docs) / len(shots) > 0.20: fails.append(f"film: D12 {len(docs)} of {len(shots)} shots are documents (max 20%)")
+    tot = sum(x["dur"] for x in shots)
+    if tot and sum(x["dur"] for x in docs) / tot > 0.20: fails.append(f"film: D12 documents fill {sum(x['dur'] for x in docs) / tot:.0%} of the time (max 20%)")
+    seen = {}
+    for x in docs:
+        lab = [t["text"] for t in x.get("text", []) if t["kind"] == "source_label"]; ph = x.get("phrase")
+        key_ = (lab[0] if lab else "", x.get("page", ""))
+        if x.get("page") and key_ in seen: fails.append(f"{x['id']}: D12 page {x['page']} already shown at {seen[key_]}")
+        seen.setdefault(key_, x["id"])
     locked = sum(1 for s in shots if s.get("move", {}).get("kind") == "locked") / max(1, len(shots))
     if len(shots) >= 8 and locked < 0.2: warns.append(f"film: only {locked:.0%} of shots are locked (aim >= 20%)")
     return fails, warns
