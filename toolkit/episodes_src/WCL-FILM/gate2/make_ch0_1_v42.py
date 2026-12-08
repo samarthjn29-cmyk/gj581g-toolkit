@@ -1,0 +1,916 @@
+"""WCL-FILM v4.2 (8 Dec 2026): opening + chapter 1 rebuilt on the linocut animation study (A-G adopted by Sam).
+Run from toolkit/library: python3 ../episodes_src/WCL-FILM/gate2/make_ch0_1_v42.py OUT [SHOT ...] (STILLS=0.25,0.5,0.92)."""
+
+import json, math, os, subprocess, sys, re
+import numpy as np
+from PIL import Image
+
+LIB = os.path.abspath(os.getcwd())
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(LIB, "scripts", "assets")); sys.path.insert(0, HERE)
+from lino_motion import Scene, Piece, PAPER as PAPER_ARR
+from drawings import *
+import grounds as GR
+import ocr_boxes
+
+OUT = sys.argv[1]; ONLY = set(sys.argv[2:])
+os.makedirs(OUT, exist_ok=True)
+CACHE = os.path.join(OUT, "blocks")
+PAPER = os.path.join(LIB, "public/assets/sources/linocut/paper.jpg")
+SRC = os.path.join(LIB, "public/assets/sources") + "/"
+ENG = SRC + "engr/"                                             # SRC-168..174, public-domain period plates (v2)
+PAPER_TXT = (239, 230, 210)
+
+G1 = os.path.join(HERE, "..", "gate1")
+D = json.load(open(os.path.join(G1, "film_timed_ch0-1.json")))
+ROWS = json.load(open(os.path.join(G1, "ch0_1_rows.json")))
+norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+WORDS = [(norm(w), a) for w, a, b, c in D["words"]]
+END = 308.31                                                    # the ch2 card starts here (Gate 1 ch2-3)
+
+
+def gw(word, after=0.0):
+    word = norm(word)
+    for w, a in WORDS:
+        if a >= after - 1e-6 and w.startswith(word):
+            return a
+    raise KeyError((word, after))
+
+
+STARTS = {}
+for r in ROWS:
+    sid = r[21].split("]")[0][1:]
+    STARTS.setdefault(sid, float(r[2]))
+ORDER = list(STARTS)
+SPAN = {sid: (STARTS[sid], STARTS[ORDER[i + 1]] if i + 1 < len(ORDER) else END) for i, sid in enumerate(ORDER)}
+
+SHOTS = {}
+
+
+def shot(sid, **kw):
+    def deco(fn):
+        SHOTS[sid] = (fn, kw); return fn
+    return deco
+
+
+# ---------------------------------------------------------------- helpers
+def soft_key(S, key, f):
+    """colour is the point: the key ink printed lighter so the picture's own colours read (tones keep their order)"""
+    a = key.v[0].copy(); a[..., 3] = (a[..., 3] * f).astype(np.uint8); key.v = [a]; S.spec.append(["softkey", key.name, f])
+
+
+def page(S, name, path, size, x, y, t, crop=None, sound="set", soft=None, backing=False):
+    """a real page printed on the paper at its own shape (its own colour block + key ink, never boiled). backing: a
+    sheet of our paper under it, so it reads over a carved ground (v2)"""
+    if backing:
+        cw, ch = crop[2] - crop[0], crop[3] - crop[1]
+        sc = min(size[0] / cw, size[1] / ch); bw, bh = round(cw * sc) + 36, round(ch * sc) + 36
+        bk = solid(S, name + "_bk", (bw, bh)); S.cutout(bk, 6, colour=INK); S.land(bk, t - 0.05, x, y, sound=None)
+    col, key = S.photo_blocks(name, path, size, fit="contain", crop=crop)
+    if soft: soft_key(S, key, soft)
+    S.land(col, t, x, y, sound=None); S.land(key, t, x, y, sound=sound)
+    def m(ix, iy):
+        bx, by = key.fit_map(ix, iy); return x - size[0] / 2 + bx, y - size[1] / 2 + by
+    return col, key, m
+
+
+def photo(S, name, path, t_col, t_key, sound_key="set", soft=None):
+    """a full-frame real photo: its own colour block rolls in, then the key ink is pressed"""
+    col, key = S.photo_blocks(name, path)
+    if soft: soft_key(S, key, soft)
+    S.ink_in(col, t_col, 0.8, 960, 540); S.land(key, t_key, 960, 540, sound=sound_key)
+    return col, key
+
+
+def hl(S, name, path, m, phrase, t, sec=0.45, pad=(10, 6)):
+    """flat highlighter on the phrase (OCR boxes of the real page), drawn on in the page's own place"""
+    bxs, sc = ocr_boxes.boxes(path, phrase)
+    out = []
+    for i, (x0, y0, x1, y1) in enumerate(bxs):
+        a, b = m(x0, y0), m(x1, y1)
+        w, h = max(20, int(b[0] - a[0]) + 2 * pad[0]), max(14, int(b[1] - a[1]) + 2 * pad[1])
+        p = S.piece(f"{name}{i}", rect_fill(SF), (w, h), variants=2, boil=6, calm=True, blend="multiply")
+        S.carve_on(p, t + i * sec, sec, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        out.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, w, h))
+    return out
+
+
+def chip(S, name, text, t, x, y, size=40, max_w=820, sound=None):
+    c = S.caption(name, text, size=size, max_w=max_w, bg=True); S.land(c, t, x, y, sound=sound); return c
+
+
+def label(S, name, text, t, x, y, size=44, colour=INK, sound=None, max_w=900):
+    c = S.caption(name, text, size=size, colour=colour, max_w=max_w); S.land(c, t, x, y, sound=sound); return c
+
+
+def exhibit(S, text, t, x=None, y=1040, right=False):
+    c = S.caption("exhibit", text, size=24, font="mono", bg=True)
+    if x is None: x = 1900 - c.w / 2 if right else 20 + c.w / 2
+    S.land(c, t, x, y, sound=None); return c
+
+
+def solid(S, name, size, colour=PAPER_TXT):
+    arr = np.zeros((size[1], size[0], 4), np.uint8); arr[..., :3] = colour; arr[..., 3] = 255
+    p = Piece(name, [arr], boil=0); p.subject = set(); S.pieces.append(p); S.spec.append(["solid", name, size, colour]); return p
+
+
+def img_piece(S, name, path, size, mode="carve", crop=None, variants=3, boil=8):
+    def make():
+        im = Image.open(path).convert("RGB")
+        if crop: im = im.crop(crop)
+        s = min(size[0] / im.width, size[1] / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        c = Image.new("RGB", size, WH); c.paste(im, ((size[0] - im.width) // 2, (size[1] - im.height) // 2)); return c
+    key = f"{path}|{crop}|{size}|{mode}"
+    p = Piece(name, S._printed(key, make, mode, (), variants), boil=boil)
+    p.subject = set(); S.pieces.append(p); S.spec.append(["img", name, key, mode, variants]); return p
+
+
+def draw_mask_piece(S, name, path, size, x0frac, test, colour, crop=None, keep="right"):
+    """a subject-ink block cut to a real photo's own shapes (the petals where `test` holds), cover-fit like photo_blocks"""
+    def dr(d, w, h):
+        im = Image.open(path).convert("RGB")
+        s = max(w / im.width, h / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+        ox, oy = (im.width - w) // 2, (im.height - h) // 2; a = np.asarray(im.crop((ox, oy, ox + w, oy + h)), float)
+        m = test(a)
+        if keep == "right": m[:, :int(w * x0frac)] = False
+        else: m[:, int(w * x0frac):] = False
+        c = np.full((h, w, 3), 255, np.uint8); c[m] = colour
+        d._image.paste(Image.fromarray(c), (0, 0))
+    return S.piece(name, dr, size, variants=2, boil=0, calm=True)
+
+
+def para_crop(path, phrases, size, above=2.0, below=2.0, xpad=30):
+    """v2 frame upgrade: a page cropped to its paragraph so it fills 70%+ of the frame height. The crop holds the
+    highlighted phrases with `above`/`below` lines around them and is widened or heightened to the box's shape."""
+    W = ocr_boxes.words(path); bx = [b for ph in phrases for b in ocr_boxes.boxes(path, ph)[0]]
+    lh = sorted(w[4] for w in W)[len(W) // 2] * 1.6
+    y0 = min(b[1] for b in bx) - above * lh; y1 = max(b[3] for b in bx) + below * lh
+    band = [w for w in W if y0 <= w[2] <= y1 and w[4] < lh * 1.5]
+    x0 = min(w[1] for w in band) - xpad; x1 = max(w[1] + w[3] for w in band) + xpad
+    from PIL import Image as _I
+    iw, ih = _I.open(path).size
+    asp = size[0] / size[1]; cw, ch = x1 - x0, y1 - y0
+    if cw / ch > asp:
+        grow = cw / asp - ch; y0 -= grow / 2; y1 += grow / 2
+    else:
+        grow = ch * asp - cw; x0 -= grow / 2; x1 += grow / 2
+    x0, y0 = max(0, x0), max(0, y0); x1, y1 = min(iw, x1), min(ih, y1)
+    return tuple(int(v) for v in (x0, y0, x1, y1))
+
+
+def eng_ground(S, name, file, crop, t_pale, t_full, sec=1.0, tag=None, **kw):
+    """CARVED FROM REAL ENGRAVINGS + PROOF STATES: the period plate carved through the press over its own colours; the
+    pale first pull lands, then the key block rolls over it on the word"""
+    full, pale = S.ground(name, ENG + file, crop=crop, press_mode="plate", proof=True, **kw)
+    S.proof_in(full, pale, t_pale, t_full, sec)
+    if tag: exhibit(S, tag, t_full + 0.3, right=True, y=40)
+    return full
+
+
+def drawn_ground(S, name, fn, t=0.0, sound=None):
+    g = S.ground(name, draw=fn); S.land(g, t, 960, 540, sound=sound); return g
+
+
+def roll(S, t, y=540, sec=1.0, sound=None):
+    """PRINT-CRAFT MOVE: the brayer rolls ink across the block on a turn"""
+    br = S.piece("brayer", brayer, (520, 300), variants=2, boil=4, calm=True)
+    S.land(br, t, -300, y, sound=sound); S.move(br, t, sec, x=2250); return br
+
+
+def put(S, p, t, x, y, s=1.0, sound=None, px=10, r=0.0):
+    S.cutout(p, px); S.land(p, t, x, y, s=s, r=r, sound=sound); return p
+
+
+
+# ================================================================= v3 (8 Dec 2026): helpers
+import grounds_v3 as G3
+REMB = SRC + "engr/met373045_rembrandt_scholar_study.jpg"        # SRC-176 Rembrandt, A Scholar in His Study, c.1652 (Met CC0)
+
+
+def seat(S, p, t, x, y, s=1.0, r=0.0, sound=None, light=(-1, -1), dist=22, a=0.42):
+    """ONE PICTURE, NOT A COLLAGE (upgrade 1): the object is set INTO the scene, no paper halo: it casts a soft
+    key-ink shadow away from the scene's light (light = direction the light comes FROM, as a unit-ish vector)"""
+    from scipy import ndimage as ndi
+    al = p.v[0][..., 3].astype(float) / 255
+    sh = ndi.gaussian_filter(al, 6) * a
+    arr = np.zeros(al.shape + (4,), np.uint8); arr[..., :3] = INK; arr[..., 3] = (sh * 255).astype(np.uint8)
+    q = Piece(p.name + "_shadow", [arr], blend="multiply", boil=0); q.subject = set()
+    S.pieces.insert(S.pieces.index(p), q); S.spec.append(["shadow", p.name, dist, a, light])
+    S.land(q, t, x - light[0] * dist * s, y - light[1] * dist * s, s=s, r=r, sound=None)
+    S.land(p, t, x, y, s=s, r=r, sound=sound); return p
+
+
+def cbox(S, name, text, t, where="ll", size=44, sound=None, frame=True):
+    """TYPE BELONGS TO THE PRINT (upgrade 6, study LC8): words cut into a framed block at a fixed place: ll = Vallotton's
+    title box lower left, ul / ur = cartouche, lr, top = band. Returns the piece."""
+    c = S.words(name, text, size=size, frame=frame)
+    pos = {"ll": (24 + c.w / 2, 1056 - c.h / 2), "lr": (1896 - c.w / 2, 1056 - c.h / 2), "ul": (24 + c.w / 2, 24 + c.h / 2),
+           "ur": (1896 - c.w / 2, 24 + c.h / 2), "top": (960, 24 + c.h / 2), "bottom": (960, 1056 - c.h / 2)}
+    x, y = pos[where] if isinstance(where, str) else where
+    S.land(c, t, x, y, sound=sound); return c
+
+
+_chip_v2 = chip
+def chip(S, name, text, t, x, y, size=40, max_w=820, sound=None):
+    """v3: a chip is printed: carved words in a cut frame (no UI sticker); quotes stay clean"""
+    if text[:1] in "“\"": return _chip_v2(S, name, text, t, x, y, size, max_w, sound)
+    c = S.words(name, text, size=max(30, int(size * 0.85)), frame=True); S.land(c, t, x, y, sound=sound); return c
+
+
+_label_v2 = label
+def label(S, name, text, t, x, y, size=44, colour=INK, sound=None, max_w=900):
+    """v3: non-quote labels are printed words; quotes and long explanations stay clean type"""
+    if text[:1] in "“\"" or len(text) > 34 or tuple(colour) != tuple(INK): return _label_v2(S, name, text, t, x, y, size, colour, sound, max_w)
+    c = S.words(name, text, size=int(size * 0.95)); S.land(c, t, x, y, sound=sound); return c
+
+
+def proof_lift(S, t, sec=0.8):
+    """MOTION INSIDE THE PRINT (upgrade 7): the proof is pulled: a sheet of paper lies on the block and is lifted off,
+    corner first, showing the print"""
+    sh = solid(S, "proof_sheet", (2100, 1240)); S.pieces.remove(sh); S.pieces.append(sh)
+    S.land(sh, 0.0, 960, 540, sound=None); S.move(sh, t, sec, x=1500, y=-900, r=-14); S.events.append((t, "lift"))
+
+
+def night(S, name, fn):
+    g = S.ground(name, draw=fn, press_mode="reverse"); S.land(g, 0.0, 960, 540, sound=None); return g
+
+
+
+
+# ================================================================= v4 (8 Dec 2026): every shot from the director table
+# claude/ONE_FILM_V4_SHOTS.md (Sam, 16:41: "Apply them"; 16:40: "someone needs to think through those and correct them
+# properly"). Rules: one subject; max 3 made elements (ground + subject + one word block); words on a paper strip over
+# plates; title-safe (96 px sides, 54 px top); the bottom 90 px clear; 4 reverse (night) shots only.
+from lino_motion import SUBJECT_C, INK_EXTRA
+CH = (157, 36, 11)
+M_INK = SUBJECT_C[1]
+DRAB, CHERRY, RED = INK_EXTRA["drab"], INK_EXTRA["cherry"], INK_EXTRA["red"]
+PEL = ENG + "wellcome_V0044440_pelargonium_three.jpg"; PEL_CROP = (150, 130, 1380, 1330)        # SRC-178 flower 1 (whole outline; flower 3 tucks behind flower 2)
+JARS = ENG + "wellcome_V0007819ER_specimen_jars.jpg"; JAR_CROP = (690, 640, 900, 1125)         # SRC-179 Fig. 5 (empty)
+EYES = ENG + "wellcome_V0008056EB_eye_seven_figures.jpg"; EYE_CROP = (1230, 1440, 1670, 1880)   # SRC-180 fig. II
+CHER = ENG + "cma380086_brookshaw_cherries_1812.jpg"; CHER_CROP = (1050, 2200, 2000, 2980); LEAF_CROP = (1680, 1520, 2560, 2260)  # SRC-181
+STOCK = ENG + "cma101583_stockings_1790.jpg"                                                    # SRC-182
+SAFE_L, SAFE_R, SAFE_T, SAFE_B = 96, 1824, 54, 975                                              # title-safe + the 90 px player band
+PH = 918                                                                                        # pages at 85% of the height
+
+
+def strip(S, name, text, t, x=None, y=None, where="bl", size=40, max_w=1100):
+    """the one word block: clean Fraunces on a paper strip, always inside title-safe, never in the bottom 90 px"""
+    c = S.caption(name, text, size=size, max_w=max_w, bg=True)
+    if x is None:
+        x = {"bl": SAFE_L + c.w / 2, "br": SAFE_R - c.w / 2, "bc": 960, "tl": SAFE_L + c.w / 2, "tr": SAFE_R - c.w / 2, "tc": 960}[where]
+    if y is None:
+        y = SAFE_B - c.h / 2 - 6 if where[0] == "b" else SAFE_T + 80 + c.h / 2      # top strips sit under the tag row
+    assert SAFE_L - 1 <= x - c.w / 2 and x + c.w / 2 <= SAFE_R + 1 and SAFE_T - 1 <= y - c.h / 2 and y + c.h / 2 <= SAFE_B + 1, (name, x, y, c.w, c.h)
+    S.land(c, t, x, y, sound=None); return c
+
+
+def illus(S, t=0.0):
+    """honesty tag wherever the Dalton figure acts (top-left, fixed; not counted as an element)"""
+    c = S.caption("tag_illus", "ILLUSTRATION", size=22, font="mono", bg=True)
+    S.land(c, t, SAFE_L + c.w / 2, SAFE_T + c.h / 2, sound=None); return c
+
+
+def ground_plate(S, name, file, crop, depth=0.0, s=1.0, t=0.0):
+    g = S.ground(name, file, crop=crop, press_mode="plate")
+    if depth: S.layer(g, depth)
+    S.land(g, t, 960, 540, s=s, sound=None); return g
+
+
+_NIGHT = {}
+def night_ground(S, rays_from=(-80, 420), n=5):
+    """the four night shots: flat key ink, the only cuts are a fan of light rays from one side (no wavy fill)"""
+    p = os.path.join(OUT, f"night_{rays_from[0]}_{rays_from[1]}_{n}.png")
+    if not os.path.exists(p):
+        im = Image.new("RGB", (1920, 1080), INK); d = ImageDraw.Draw(im)
+        import math as _m
+        cx, cy = rays_from
+        for k in range(n):
+            a = _m.radians(-22 + 44 * k / max(1, n - 1)); w_ = 0.018
+            d.polygon([(cx, cy), (cx + 2600 * _m.cos(a - w_), cy + 2600 * _m.sin(a - w_)), (cx + 2600 * _m.cos(a + w_), cy + 2600 * _m.sin(a + w_))], fill=(84, 74, 64))
+        im.save(p)
+    g = S.ground("night", p, press_mode="plate"); S.land(g, 0.0, 960, 540, sound=None); return g
+
+
+def own(S, name, path, crop, height, mask=True):
+    """a real object cut from its plate, printed in its OWN colours (cherries red, leaves green)"""
+    return S.figure(name, path, crop, height, mode="own")
+
+
+def rgba_piece(S, name, png, height):
+    """a cut-out photo already saved with its alpha (laurel, sealing wax), in its own colours on our paper"""
+    im = Image.open(png).convert("RGBA"); s = height / im.height; im = im.resize((round(im.width * s), height), Image.LANCZOS)
+    a = np.asarray(im, float); rgb = a[..., :3] / 255 * np.array(PAPER_TXT, float)
+    p = Piece(name, [np.dstack([rgb, a[..., 3]]).astype(np.uint8)], boil=0); p.subject = set(); S.pieces.append(p)
+    S.spec.append(["rgba", name, png, height]); return p
+
+
+def ger_key(S, height=460):
+    return S.figure("ger_key", PEL, PEL_CROP, height, mode="ink", colour=False)
+
+
+def dalton_at(S, name, x, t, height=820, mirror=False, paler=False, sound="set"):
+    """Dalton enters from the bottom edge (the bust's cut foot stays below the frame); returns (piece, hand x, hand y)"""
+    d = S.dalton(name, height=height, mirror=mirror, paler=paler)
+    y = 1080 - height / 2 + 30; S.land(d, t, x, y, sound=sound)
+    hx, hy = S.at_hand(d, x, y); return d, hx, hy
+
+
+def eyeball(d, w, h):
+    """an eyeball seen from the front: white, a carved iris ring, a dark pupil, one catch-light (reads as an eye at once)"""
+    d.ellipse((4, 4, w - 4, h - 4), fill=WH, outline=INK, width=max(4, w // 28))
+    r = w * 0.27; cx, cy = w / 2, h / 2
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=GREY, outline=INK, width=max(3, w // 40))
+    for k in range(10):
+        import math as _m; a = 2 * _m.pi * k / 10
+        d.line((cx + r * 0.45 * _m.cos(a), cy + r * 0.45 * _m.sin(a), cx + r * 0.95 * _m.cos(a), cy + r * 0.95 * _m.sin(a)), fill=INK, width=2)
+    d.ellipse((cx - r * 0.42, cy - r * 0.42, cx + r * 0.42, cy + r * 0.42), fill=INK)
+    d.ellipse((cx - r * 0.6, cy - r * 0.62, cx - r * 0.3, cy - r * 0.32), fill=WH)
+
+
+def candle2(d, w, h):
+    """a plain tallow candle in a pewter stick: cream stick, ink outline, one drip, the stick's dish"""
+    cx = w / 2; sw = w * 0.34
+    d.rectangle((cx - sw / 2, h * 0.08, cx + sw / 2, h * 0.80), fill=(244, 236, 214), outline=INK, width=max(3, w // 30))
+    d.polygon([(cx + sw / 2, h * 0.12), (cx + sw / 2 + 6, h * 0.30), (cx + sw / 2 - 4, h * 0.34)], fill=(244, 236, 214), outline=INK)
+    d.line((cx, h * 0.02, cx, h * 0.09), fill=INK, width=max(2, w // 40))
+    d.ellipse((w * 0.05, h * 0.80, w * 0.95, h * 0.92), fill=GREY, outline=INK, width=max(3, w // 30))
+    d.rectangle((cx - w * 0.12, h * 0.86, cx + w * 0.12, h * 0.99), fill=GREY, outline=INK, width=max(3, w // 30))
+
+
+def card(S, name, inner, t, x, y, size=(250, 330)):
+    c = S.piece(name, frame_box, size, calm=True); S.cutout(c, 6); S.land(c, t, x, y, sound=None)
+    if inner is not None:
+        S.pieces.remove(inner); S.pieces.append(inner); S.land(inner, t + 0.05, x, y - 20, sound="set"); touch(S, c, inner)
+    return c
+
+
+
+# ---------------------------------------------------------------- v4 cleanliness study (8 Dec 2026): layout dump for lino-clean-check
+TOUCH = {}                       # shot -> set of (a, b) piece names allowed to overlap / touch (held, stacked, on a page)
+def touch(S, a, b):
+    S.__dict__.setdefault("touch", set()).add(tuple(sorted((a.name, b.name)))); return b
+
+
+def _cut_metrics(p):
+    from scipy import ndimage as _nd
+    al = p.v[0][..., 3] > 127
+    if not al.any(): return [0, 0, 0, 0], 0
+    runs = []
+    for edge in (al[0], al[-1], al[:, 0], al[:, -1]):           # alpha running along the piece's own border = a crop cut (top, bottom, left, right)
+        e = np.r_[0, edge.astype(int), 0]; d = np.diff(e); st, en = np.where(d == 1)[0], np.where(d == -1)[0]
+        runs.append(int((en - st).max()) if len(st) else 0)
+    if not al.any(): return [0, 0, 0, 0], 0
+    lab, n = _nd.label(al); sz = _nd.sum(al, lab, range(1, n + 1)) if n else np.array([0])
+    big = sz.max() if n else 1
+    frags = int(((sz > al.sum() * 0.002) & (sz < big * 0.05)).sum()) if n else 0
+    return runs, frags
+
+
+def dump_layout(S, tf, kw):
+    kinds = {}
+    for e in S.spec:
+        if isinstance(e, list) and len(e) > 1 and isinstance(e[1], str) and e[0] in ("figure", "reink", "rgba", "piece", "caption", "words", "photo", "solid", "cutout"):
+            kinds.setdefault(e[1], e[0])
+    tq = math.floor(tf * S.clock + 1e-6) / S.clock if S.clock else tf
+    dx, dy = S._drift(tf) if S.drifts else (0, 0)
+    out = []
+    for p in S.pieces:
+        if getattr(p, "is_ground", False): continue
+        st = p.state(tq)
+        if not st or st["a"] <= 0.5: continue
+        nm = p.name; base = nm.rsplit("_colour", 1)[0].rsplit("_key", 1)[0]
+        kind = kinds.get(nm) or kinds.get(base) or "piece"
+        if nm.startswith("brayer") or nm.endswith("_shadow"): continue
+        sc = st["s"]; w_, h_ = p.w * sc, p.h * sc
+        x0 = st["x"] - w_ / 2 - dx * p.depth; y0 = st["y"] - h_ / 2 - dy * p.depth
+        al = Image.fromarray(p.v[0][..., 3]).resize((max(1, int(w_ / 4)), max(1, int(h_ / 4))))
+        fp = os.path.join(OUT, "layout", f"{S._sid}_{nm}_{int(tf*100)}.png"); os.makedirs(os.path.dirname(fp), exist_ok=True); al.save(fp)
+        run, frags = _cut_metrics(p) if kind in ("figure", "reink", "rgba") else ([0, 0, 0, 0], 0)
+        out.append({"name": nm, "group": base, "kind": kind, "box": [round(x0), round(y0), round(x0 + w_), round(y0 + h_)], "alpha": fp,
+                    "cut_runs": [round(r * sc) for r in run], "frags": frags, "allowed_cut": "_cut" in nm or nm in getattr(S, "allow_cut", ()), "tag": nm.startswith("tag_"),
+                    "is_mat": bool(getattr(p, "is_mat", False)), "on_mat": bool(getattr(p, "on_mat", False))})
+    mt = [p for p in S.pieces if getattr(p, "is_mat", False)]
+    return {"pieces": out, "touch": sorted(getattr(S, "touch", set())), "camera": [list(c) for c in S.cam], "hole": list(mt[0].hole) if mt else None}
+
+
+
+def held(S, fig, item, hx, hy, t, dx=0, dy=0, sound=None, colour=False):
+    """an object IN the hand: its lower part overlaps the fingers (declared touching for the clean check)"""
+    x, y = hx + dx, hy + dy - item.h / 2 + 30
+    (S.colour_in(item, t, 0.7, x, y) if colour else S.land(item, t, x, y, sound=sound))
+    touch(S, fig, item); return item
+
+
+
+def side(S, name, text, t, px, pw, size=44, y=None):
+    """a strip set close beside a page (40 px off its right edge, bottom-aligned with the page)"""
+    c = S.caption(name, text, size=size, max_w=760, bg=True)
+    x = px + pw / 2 + 40 + c.w / 2; x = min(x, SAFE_R - c.w / 2)
+    y = y if y is not None else 540 + PH / 2 - c.h / 2 - 10
+    S.land(c, t, x, y, sound=None); return c
+
+
+
+def window_ring(d, w, h):
+    d.ellipse((6, 6, w - 6, h - 6), fill=WH, outline=INK, width=8)
+    d.ellipse((w * 0.22, h * 0.22, w * 0.78, h * 0.78), fill=INK)
+    d.ellipse((w * 0.22 + 8, h * 0.22 + 8, w * 0.78 - 8, h * 0.78 - 8), fill=WH)
+
+
+KIRT = SRC + "eye_section_kirtland_hooper1803_wellcome.jpg"     # SRC-076
+# ================================================================= v4.2 (8 Dec 2026): the linocut animation study, A-G adopted
+# Sam's card after styles/LINOCUT_ANIMATION_STUDY_2026-12-08.md: one cut language (evidence in key ink, plates carved,
+# Dalton carved), the picture is a print on its paper (mat) or a full-bleed black frame, two scales + ground line,
+# captions as one line in the paper margin, hard cuts + a black breath + print moves only at turns + metamorphosis, fewer
+# longer shots (42 -> 34). Director table: claude/ONE_FILM_V4_SHOTS.md (v4.2 section).
+GROUPS = [
+    ("F0-AB_eye", ["F0-A_cut", "F0-B_window"]), ("F0-CD_guess", ["F0-C_guess", "F0-D_pin"]), ("F0-E_dalton", ["F0-E_dalton"]),
+    ("F0-F_flower", ["F0-F_flower"]), ("F0-G_promise", ["F0-G_promise"]), ("F0-H_shelf", ["F0-H_shelf"]), ("F0-I_empty", ["F0-I_empty"]),
+    ("F0-J_question", ["F0-J_question"]), ("F0-K_suspects", ["F0-K_suspects"]), ("F0-L_flower", ["F0-L_flower"]), ("F1-CARD", ["F1-CARD"]),
+    ("F1-A_kendal", ["F1-A_kendal"]), ("F1-BC_window", ["F1-B_window", "F1-C_quaker"]), ("F1-D_diary", ["F1-D_diary"]),
+    ("F1-EF_flower", ["F1-E_daylight", "F1-F_p30"]), ("F1-G_friends", ["F1-G_friends"]), ("F1-H_brothers", ["F1-H_brothers"]),
+    ("F1-I_lonsdale", ["F1-I_lonsdale"]), ("F1-JKL_stockings", ["F1-J_stockings", "F1-K_p99", "F1-L_three"]), ("F1-M_grid", ["F1-M_grid"]),
+    ("F1-N_you", ["F1-N_you"]), ("F1-O_words", ["F1-O_words"]), ("F1-P_dalton", ["F1-P_dalton"]), ("F1-Q_manchester", ["F1-Q_manchester"]),
+    ("F1-R_litphil", ["F1-R_litphil"]), ("F1-ST_paper", ["F1-S_p28", "F1-T_p29"]), ("F1-U_laurel", ["F1-U_laurel"]), ("F1-V_prism", ["F1-V_prism"]),
+    ("F1-WX_section", ["F1-W_section", "F1-X_p43"]), ("F1-Y_glass", ["F1-Y_glass"]), ("F1-Z_wish", ["F1-Z_wish"]), ("F1-AA_not", ["F1-AA_not"]),
+    ("F1-AB_board", ["F1-AB_board"]), ("F1-AC_newton", ["F1-AC_newton"]),
+]
+_old = dict(SPAN)
+ORDER = [g for g, _ in GROUPS]
+SPAN = {g: (_old[m[0]][0], _old[m[-1]][1]) for g, m in GROUPS}
+SHOTS.clear()
+HOLE = (64, 44, 1856, 866); PCX, PCY = 960, 455; PW, PHH = HOLE[2] - HOLE[0], HOLE[3] - HOLE[1]     # the print's window
+BASE = HOLE[3]                                                                                    # its bottom edge (a ground line for busts)
+
+
+def ink_page(S, name, path, h, x, y, t, crop=None, sound="set"):
+    """real evidence in ONE cut language: the page / portrait printed in our key ink only (no colour block), its own shape"""
+    iw, ih = Image.open(path).size
+    cw, ch = (crop[2] - crop[0], crop[3] - crop[1]) if crop else (iw, ih)
+    size = (int(h * cw / ch), h)
+    col, key = S.photo_blocks(name, path, size, fit="contain", crop=crop)
+    S.pieces.remove(col)
+    S.land(key, t, x, y, sound=sound)
+    def m(ix, iy):
+        bx, by = key.fit_map(ix, iy); return x - size[0] / 2 + bx, y - size[1] / 2 + by
+    return key, m
+
+
+def carved_ground(S, name, path, crop, levels="0.12,0.48"):
+    """a period plate CARVED in our key ink (carve mode, no colour) as the scene, full frame under the mat"""
+    g = S.ground(name, path, crop=crop, colour=False, levels=levels); S.land(g, 0.0, 960, 540, sound=None); return g
+
+
+def bust(S, name, x, t, height=760, mirror=False, paler=False, sound="set"):
+    """Dalton CARVED (carve mode, our cut), standing on the print's bottom edge (huge scale)"""
+    d = S.dalton(name, height=height, mirror=mirror, paler=paler, mode="carve")
+    y = BASE - height / 2 + 30; S.land(d, t, x, y, sound=sound)
+    hx, hy = S.at_hand(d, x, y); return d, hx, hy
+
+
+def tag_on_mat(S):
+    c = S.caption("tag_illus", "ILLUSTRATION", size=20, font="mono"); c.on_mat = True
+    S._key(c, 0.0, travel=False, x=1824 - c.w / 2, y=HOLE[3] + 26, s=1.0, r=0.0, a=1.0); return c   # bottom-right margin, title-safe
+
+
+def card_rules(S, lines, t=0.0, y=470, size=86, sub=None):
+    """a title/quote card (Hattin): serif words on black between two rules"""
+    ws = [S.words(f"cl{k}", l, size=size) for k, l in enumerate(lines)]
+    tot = sum(p.h for p in ws) + 12 * (len(ws) - 1); yy = y - tot / 2
+    for k, p in enumerate(ws):
+        S.land(p, t + 0.1 * k, 960, yy + p.h / 2, sound="thump" if k == 0 else None); yy += p.h + 12
+    wmax = max(p.w for p in ws)
+    for k, ry in enumerate((y - tot / 2 - 40, y + tot / 2 + 40)):
+        r = S.piece(f"rule{k}", rect_fill(INK), (int(wmax * 0.9), 8), boil=0, calm=True); S.land(r, t, 960, ry, sound=None); touch(S, ws[0], r)
+    for a_ in ws[1:]: touch(S, ws[0], a_)                                     # the card is one element: rules + its lines
+    if sub:
+        c = S.words("sub", sub, size=40); S.land(c, t + 0.3, 960, y + tot / 2 + 110, sound=None); touch(S, ws[0], c)
+    return ws
+
+
+def scarlet_square(S, name, size=420):
+    return S.piece(name, rect_fill(SC), (size, size), calm=True, boil=0)
+
+
+# ---------------------------------------------------------------- opening
+@shot("F0-AB_eye", reverse=True)
+def _(S, w):
+    """night surgery, full bleed: the real 1803 section carved as a paper shape; the blade cuts; the back lifts away; the
+    front re-carves into the little window; scarlet shows only inside it; the camera pushes in"""
+    night_ground(S, (-80, 380))
+    fr = S.figure("eye_front_cut", KIRT, (150, 350, 2250, 2150), 620, mode="carve", colour=False)
+    bk = S.figure("eye_back_cut", KIRT, (150, 2150, 2250, 2900), 258, mode="carve", colour=False)
+    S.land(fr, 0.05, 900, 130 + 310, sound="set"); S.land(bk, 0.05, 900, 130 + 620 + 129, sound=None)
+    bl = S.piece("blade", rect_fill(SF), (880, 10), boil=0, calm=True); S.carve_on(bl, w("cuts") - 0.05, 0.45, 900, 130 + 620)
+    S.events.append((w("cuts"), "gouge"))
+    S.move(bk, w("back"), 0.8, x=1250, y=1000, r=-10); S.lift(bl, w("back") + 0.6, sound=None)
+    rgi = Image.new("RGBA", (430, 430), (0, 0, 0, 0)); dd = ImageDraw.Draw(rgi)
+    dd.ellipse((4, 4, 426, 426), fill=PAPER_TXT + (255,), outline=INK + (255,), width=8)
+    dd.ellipse((95, 95, 335, 335), fill=(0, 0, 0, 0), outline=INK + (255,), width=8)
+    rg = Piece("ring", [np.asarray(rgi)], boil=0); rg.subject = set(); S.pieces.append(rg); S.spec.append(["ringv42", "ring"])
+    S.metamorph(fr, rg, w("window") - 0.2, 0.9, x=960, y=470, s=1.0)
+    inner = S.piece("inner", lambda d, ww, hh: d.ellipse((0, 0, ww, hh), fill=SC), (250, 250), boil=0, calm=True)
+    S.pieces.remove(inner); S.pieces.insert(S.pieces.index(rg), inner)
+    S.land(inner, w("scarlet") - 0.2, 960, 470, sound=None)
+    touch(S, fr, rg); touch(S, fr, inner); touch(S, rg, inner)               # the scarlet shows inside the ring the eye became
+    S.camera(w("scarlet") + 0.3, 2.4, 1.7, 960, 470)
+
+
+@shot("F0-CD_guess", mat=True)
+def _(S, w):
+    sq = scarlet_square(S, "scarlet"); S.land(sq, 0.05, PCX, PCY, sound="set")
+    S.move(sq, w("pin") - 0.1, 0.8, x=1600, y=250, s=0.42)
+    p = S.piece("pin", pin, (80, 130), calm=True); S.land(p, w("somewhere") - 0.05, 1600, 200, sound="set"); touch(S, sq, p)
+    return [(0.0, "Make your guess: does the scarlet still look scarlet to him?"), (w("pin") - 0.1, "Pin your guess somewhere. You’ll need it later.")]
+
+
+@shot("F0-E_dalton", mat=True)
+def _(S, w):
+    ink_page(S, "turner", SRC + "dalton_turner1834.jpg", 760, PCX, PCY, w("dead") - 0.1)
+    return [(w("dalton") - 0.1, "John Dalton, 1766–1844")]
+
+
+@shot("F0-F_flower", mat=True)
+def _(S, w):
+    g = ger_key(S, 600); pk = S.reink(g, PINK, "ger_pink"); sk = S.reink(g, SKY, "ger_sky")
+    S.colour_in(pk, w("pink") - 0.1, 0.7, PCX, PCY)
+    S.ink_swap(pk, sk, w("sky") - 0.1, 0.9)
+    return [(0.0, "To him, a pink flower looked almost sky-blue by day.")]
+
+
+@shot("F0-G_promise", mat=True)
+def _(S, w):
+    tag_on_mat(S)
+    d, hx, hy = bust(S, "dalton", 1240, 0.05, height=820)
+    eyes = []
+    for k in range(2):
+        e = S.piece(f"eye{k}", eyeball, (110, 110), calm=True); S.cutout(e, 4)
+        S.land(e, w("eyes") - 0.05 + 0.12 * k, hx - 45 + 115 * k, hy - 30, sound="set" if k == 0 else None); eyes.append(e); touch(S, d, e)   # held in his hand
+        if k: touch(S, eyes[0], e)
+    return [(0.0, "He gave his eyes to science to find out.")]
+
+
+@shot("F0-H_shelf", mat=True)
+def _(S, w):
+    sh = S.piece("shelf", rect_fill(INK), (900, 20), boil=0, calm=True); S.land(sh, 0.0, PCX, 760, sound=None)
+    j = S.figure("jar_carved", JARS, JAR_CROP, 560, mode="carve", colour=False)
+    S.land(j, 0.05, PCX, 760 - 280 + 26, sound="set"); touch(S, sh, j)       # the jar stands ON the shelf
+    for k in range(2):
+        e = S.piece(f"eye{k}", eyeball, (84, 84), calm=True); S.cutout(e, 3); touch(S, j, e)
+        if k: touch(S, e, [q for q in S.pieces if q.name == "eye0"][0])
+        S.land(e, w("eyes") - 0.05 + 0.15 * k, PCX - 35 + 70 * k, 600 + 26 * k, sound=None)
+    return [(0.0, "He never found out."), (w("eyes") - 0.2, "But his eyes held the real answer, for about 150 years.")]
+
+
+@shot("F0-I_empty", mat=True)
+def _(S, w):
+    eb = S.piece("empty", empty_block, (560, 560), calm=True); S.land(eb, w("answer") - 0.1, PCX, PCY, sound="set")
+    m = S.piece("m_guess", rect_fill(M_INK), (190, 190), calm=True, boil=0); S.colour_in(m, w("blue") - 0.1, 0.7, PCX, PCY)
+    return [(0.0, "That answer leads somewhere he never pictured:"), (w("blue") - 0.1, "a blue-green five people called “unprecedented”.")]
+
+
+@shot("F0-J_question", reverse=True)
+def _(S, w):
+    night_ground(S, (2000, 300), n=0)
+    card_rules(S, ["Where is the colour you see", "actually made?"], w("where") - 0.2, y=520, size=84)
+
+
+@shot("F0-K_suspects", mat=True)
+def _(S, w):
+    xs = [PCX + (k - 2) * 320 for k in range(5)]
+    gk = ger_key(S, 190)
+    sun = lambda d, ww, hh: ([d.line((ww / 2, hh / 2, ww / 2 + ww * 0.48 * math.cos(a), hh / 2 + hh * 0.48 * math.sin(a)), fill=INK, width=8) for a in [i * math.pi / 6 for i in range(12)]], d.ellipse((ww * 0.3, hh * 0.3, ww * 0.7, hh * 0.7), fill=WH, outline=INK, width=6))
+    inners = [gk, S.piece("c1_light", sun, (180, 180), calm=True), S.piece("c2_eye", eyeball, (160, 160), calm=True),
+              S.piece("c3_q", glyph("?", 180, INK), (140, 210), calm=True), S.piece("c4_q", glyph("?", 180, INK), (140, 210), calm=True)]
+    times = [w("flower") - 0.1, w("light") - 0.1, w("fluid") - 0.1, w("two") - 0.1, w("more") - 0.1]
+    for k in range(5): card(S, f"c{k}", inners[k], times[k], xs[k], PCY)
+    cs = [q for q in S.pieces if q.name in [f"c{k}" for k in range(5)]]
+    for a_, b_ in zip(cs, cs[1:]): touch(S, a_, b_)                         # a row of five like cards reads as one set
+    return [(0.0, "Five suspects: the flower, the light, the fluid in the eye, and two more further in.")]
+
+
+# F0-L_flower: footage (SRC-128), printed in key ink
+
+# ---------------------------------------------------------------- chapter 1
+@shot("F1-CARD", reverse=True)
+def _(S, w):
+    night_ground(S, (2000, 300), n=0)
+    card_rules(S, ["1", "The flower that changed colour"], 0.0, y=500, size=84)
+    S.peel(0.15, 1.1, os.path.join(OUT, "peel_F0-L.png"))
+
+
+@shot("F1-A_kendal", mat=True)
+def _(S, w):
+    crop = os.path.join(OUT, "kendal_crop.png")
+    if not os.path.exists(crop):
+        Image.open(SRC + "bowen1760_cumberland_westmorland.jpg").convert("RGB").crop((1200, 3270, 2800, 4170)).resize((1920, 1080), Image.LANCZOS).save(crop)
+    col, key = S.photo_blocks("map", crop); S.pieces.remove(col)
+    S.land(key, w("story") - 0.2, 960, 540, sound="set")
+    rgm = S.piece("ring_k", ring_mark, (320, 240)); S.carve_on(rgm, w("kendal"), 0.5, 940, 690); touch(S, key, rgm)
+    S.camera(w("kendal") + 0.6, 5.0, 1.3, 940, 640)
+    return [(w("kendal") - 0.1, "Kendal, in the north of England · an autumn evening, 1792")]
+
+
+@shot("F1-BC_window", mat=True)
+def _(S, w):
+    """Dalton's room carved (the Breakfast plate's window corner, in our cut); Dalton carved, huge, holding the geranium
+    (pink rolls in on 'geranium'); the candle on the sill line"""
+    tag_on_mat(S)
+    carved_ground(S, "room", ENG + "met788227_the_breakfast_1813.jpg", (1500, 160, 2220, 565))
+    d, hx, hy = bust(S, "dalton", 1340, w("young") - 0.2, height=780)
+    cd = S.piece("candle", candle2, (130, 260), calm=True); S.land(cd, w("candlelight") - 0.3, 360, BASE - 130 - 40, sound=None)
+    fl = S.piece("flame", flame, (52, 78)); S.ink_in(fl, w("candlelight"), 0.4, 360, BASE - 260 - 40 - 28, sound=None); touch(S, cd, fl)
+    g = ger_key(S, 300); pk = S.reink(g, PINK, "ger_pink")
+    S.colour_in(pk, w("geranium") - 0.1, 0.7, hx + 10, hy - 150 + 30); touch(S, d, pk)   # held
+    return [(w("young") - 0.2, "John Dalton, a young Quaker teacher, looks at a geranium by candlelight."),
+            (w("quick") - 0.1, "Quakers keep things plain: plain clothes, plain words. And he writes everything down.")]
+
+
+@shot("F1-D_diary", mat=True)
+def _(S, w):
+    ink_page(S, "met", SRC + "dalton1793_meteorological_title.jpg", 780, PCX, PCY, w("50") - 0.2)
+    return [(w("50") - 0.2, "Meteorological Observations, 1793: a weather diary he kept every day for over 50 years")]
+
+
+@shot("F1-EF_flower", mat=True)
+def _(S, w):
+    g = ger_key(S, 600); pk = S.reink(g, PINK, "ger_pink"); sk = S.reink(g, SKY, "ger_sky"); rd = S.reink(g, RED, "ger_red", subject=set())
+    S.land(pk, 0.05, PCX - 120, PCY, sound="set")
+    S.ink_swap(pk, sk, w("sky") - 0.1, 0.9)
+    cd = S.piece("candle", candle2, (150, 300), calm=True); S.land(cd, w("candle") - 0.2, 1480, BASE - 150 - 50, sound=None)
+    fl = S.piece("flame", flame, (60, 90)); S.ink_in(fl, w("candle"), 0.4, 1480, BASE - 300 - 50 - 32, sound=None); touch(S, cd, fl)
+    S.ink_swap(sk, rd, w("now", 114.0) - 0.1, 0.9)
+    return [(0.0, "By day: almost exactly sky-blue."), (w("tonight") - 0.1, "By the candle: “astonishingly changed”."), (w("now", 114.0) - 0.1, "Now it is what he calls red.")]
+
+
+@shot("F1-G_friends", mat=True)
+def _(S, w):
+    carved_ground(S, "lloyds", ENG + "met744543_lloyds_subscription_room_1809.jpg", (200, 700, 2300, 1880))
+    S.camera(0.2, 10.0, 1.15, 960, 520)
+    return [(0.0, "He asks around. His friends see much the same by day as by candle."), (w("only") - 0.1, "Only one of them sees what Dalton sees.")]
+
+
+@shot("F1-H_brothers", mat=True)
+def _(S, w):
+    tag_on_mat(S)
+    d, hx, hy = bust(S, "john", 1500, 0.05, height=740)
+    bust(S, "jonathan", 420, w("jonathan") - 0.15, height=720, mirror=True, paler=True)
+    g = ger_key(S, 280); sk = S.reink(g, SKY, "ger_sky")
+    S.land(sk, w("same") - 0.2, hx + 10, hy - 140 + 30, sound=None); touch(S, d, sk)
+    return [(0.0, "His brother, Jonathan: “he saw it in the same light as myself”.")]
+
+
+@shot("F1-I_lonsdale", mat=True)
+def _(S, w):
+    ink_page(S, "lons", SRC + "lonsdale1874_title.jpg", 780, PCX, PCY, w("another") - 0.1)
+    S.move_in(0.0, 0.9, os.path.join(OUT, "last_F1-H_brothers.png"), kind="tear")
+    return [(w("another") - 0.1, "A story from a biography written 30 years after he died. It may have grown in the telling.")]
+
+
+@shot("F1-JKL_stockings", mat=True)
+def _(S, w):
+    tag_on_mat(S)
+    carved_ground(S, "shop", ENG + "met788230_boot_shoe_shop_1813.jpg", (150, 150, 1250, 770))
+    d, hx, hy = bust(S, "dalton", 1400, 0.1, height=780)
+    st = S.figure("stock_key", STOCK, (0, 0, 2421, 3400), 360, mode="ink", colour=False)
+    dr = S.reink(st, DRAB, "stock_drab", subject=set(), cut=0.25); ch = S.reink(st, CHERRY, "stock_cherry", subject=set(), cut=0.25)
+    S.land(dr, w("stockings") - 0.1, hx + 30, hy + 100, sound="set")
+    S.ink_swap(dr, ch, w("red", 154.0) - 0.1, 0.9); touch(S, d, dr); touch(S, d, ch)
+    S._key(ch, w("both", 156.0) - 0.1, travel=False, a=0.0); dr2 = S.clone(dr, "stock_drab2"); S.land(dr2, w("both", 156.0) - 0.1, hx + 30, hy + 100, sound=None); touch(S, d, dr2)
+    return [(0.0, "He buys his mother stockings: to him, a sensible dark colour."), (w("mother") - 0.1, "“They’re as red as a cherry, John.”"),
+            (w("both", 156.0) - 0.1, "Both sons just see dark.")]
+
+
+@shot("F1-M_grid", mat=True)
+def _(S, w):
+    RING = [3, 17, 24, 38, 51, 66, 72, 89]
+    def grid(d, ww, hh, col=INK, only=None):
+        for k in range(100):
+            if only is not None and k not in only: continue
+            x, y = (k % 10) * ww / 10, (k // 10) * hh / 10
+            sub = Image.new("RGB", (int(ww / 10 - 16), int(hh / 10 - 12)), WH); man_icon(ImageDraw.Draw(sub), sub.width, sub.height, col)
+            d._image.paste(sub, (int(x + 8), int(y + 6)))
+    g = S.piece("grid", grid, (800, 700), calm=True); S.land(g, w("thing") - 0.1, PCX, PCY, sound="set")
+    hi = S.piece("eight", lambda d, ww, hh: grid(d, ww, hh, col=SF, only=RING), (800, 700), boil=0, calm=True)
+    S.land(hi, w("eight") - 0.05, PCX, PCY, sound="set"); touch(S, g, hi)   # the eight are printed over the hundred
+    return [(0.0, "And they aren’t rare:"), (w("eight") - 0.1, "about 8 in 100 men of European descent have trouble telling some reds and greens apart.")]
+
+
+@shot("F1-O_words", mat=True)
+def _(S, w):
+    xs = [PCX - 460, PCX, PCX + 460]
+    objs = [S.figure("o0", CHER, LEAF_CROP, 240, mode="carve", colour=False), S.figure("o1", CHER, CHER_CROP, 230, mode="carve", colour=False),
+            S.piece("o2", sky_icon, (240, 220), calm=True)]
+    for k, word in enumerate(("grass", "cherries", "sky")):
+        S.land(objs[k], w(word) - 0.15, xs[k], PCY - 80, sound="set")
+        t = S.words(f"w{k}", word, size=80); S.land(t, w(word) - 0.1, xs[k], PCY + 170, sound=None); touch(S, objs[k], t)   # an object and its name: one element
+    return [(0.0, "They use the same colour names as everyone else.")]
+
+
+@shot("F1-P_dalton", mat=True)
+def _(S, w):
+    ink_page(S, "steph", SRC + "dalton_stephenson1842_litphil_wellcome.jpg", 780, PCX, PCY, w("dalton") - 0.1)
+    return [(0.0, "Dalton, though, is a scientist. Knowing he’s different isn’t enough.")]
+
+
+@shot("F1-Q_manchester", mat=True)
+def _(S, w):
+    S.black_breath(0.6)
+    col, key = S.photo_blocks("plan", SRC + "manchester_plan_1794.jpg"); S.pieces.remove(col)
+    S.pieces.remove(key); S.pieces.insert(0, key); S.land(key, 0.0, 960, 540, sound="set")
+    rgm = S.piece("ring_m", ring_mark, (300, 240)); S.carve_on(rgm, w("manchester") - 0.1, 0.5, 1000, 520); touch(S, key, rgm)   # the ring is drawn ON the plan
+    return [(0.6, "Manchester, the last day of October, 1794")]
+
+
+@shot("F1-R_litphil", mat=True)
+def _(S, w):
+    carved_ground(S, "surrey", ENG + "met398722_surrey_institution_1809.jpg", (130, 560, 2270, 1764))
+    S.camera(0.2, 6.0, 1.12, 960, 480)
+    return [(0.0, "He stands up in front of the town’s Literary and Philosophical Society: the Lit and Phil.")]
+
+
+@shot("F1-ST_paper", mat=True)
+def _(S, w):
+    P = SRC + "dalton1798_p28.jpg"
+    cr = para_crop(P, ["Extraordinary facts relating to the vision of colours"], (1300, 780), above=3, below=5)
+    k28, m28 = ink_page(S, "p28", P, 780, PCX, PCY, w("reads") - 0.1, crop=cr)
+    hl(S, "hlt", P, m28, "Extraordinary facts relating to the vision of colours", w("eyes") - 0.6, sec=0.3)
+    P2 = SRC + "dalton1798_p29.jpg"
+    cr2 = para_crop(P2, ["white, yellow, or green", "Blue, purple, pink, and crimson"], (1300, 780), above=2, below=2)
+    t2 = w("careful") - 0.2
+    for p_ in [q for q in S.pieces if q.name.startswith("p28") or q.name.startswith("hlt")]: S.move(p_, t2, 0.6, x=-1200)
+    k29, m29 = ink_page(S, "p29", P2, 780, PCX + 2000, PCY, t2, crop=cr2, sound="lift"); S.move(k29, t2, 0.6, x=PCX); touch(S, k28, k29)   # one page slides in as the other goes
+    hl(S, "hl1", P2, (lambda ix, iy, m=m29: (m(ix, iy)[0] - 2000, m(ix, iy)[1])), "white, yellow, or green", w("colors") - 0.1)
+    hl(S, "hl2", P2, (lambda ix, iy, m=m29: (m(ix, iy)[0] - 2000, m(ix, iy)[1])), "Blue, purple, pink, and crimson", w("check") - 0.4)
+    return [(0.0, "His first paper. Its subject: his own eyes."), (t2, "Careful work: colours listed one by one, with examples anyone can check.")]
+
+
+@shot("F1-U_laurel", mat=True)
+def _(S, w):
+    lk = S.figure("leaf_k", SRC + "laurel_runicearth_leaf_cutout.png", (0, 0, 800, 700), 460, mode="carve", colour=False)
+    wk = S.figure("wax_k", SRC + "sealingwax_petrik_cutout.png", (0, 0, 438, 497), 460, mode="carve", colour=False)
+    lf = S.reink(lk, LEAF, "leaf_green", subject=set(), cut=0.35); wx = S.reink(wk, SC, "wax_red", subject=set(), cut=0.35)
+    S.allow_cut = {"leaf_green", "leaf_drab"}                               # the leaf's stalk is cut, as a picked leaf is
+    S.land(lf, w("laurel") - 0.2, PCX - 380, PCY, sound="set"); S.land(wx, w("wax", 219.0) - 0.2, PCX + 380, PCY, sound="set")
+    l2 = S.reink(lk, DRAB, "leaf_drab", subject=set(), cut=0.35); w2 = S.reink(wk, DRAB, "wax_drab", subject=set(), cut=0.35)
+    S.ink_swap(lf, l2, w("him", 226.0) - 0.4, 0.6); S.ink_swap(wx, w2, w("him", 226.0) + 0.0, 0.6)
+    return [(0.0, "The face of a laurel leaf, he says, matches a stick of red sealing-wax."), (w("you", 223.0) - 0.1, "To you, far apart. To him, a match.")]
+
+
+@shot("F1-V_prism", mat=True)
+def _(S, w):
+    """our carved prism on a dark wall: the band of colours as flat inks; the red end goes dark on 'shade'"""
+    night_ground(S, (2000, 300), n=0)
+    band = [RED, SC, SF, M_INK, BLUE, SUBJECT_C[2]]
+    pr = S.piece("prism", lambda d, ww, hh: d.polygon([(ww / 2, 4), (ww - 4, hh - 4), (4, hh - 4)], fill=WH, outline=INK, width=6), (260, 230), calm=True); S.cutout(pr, 3)
+    S.land(pr, w("prism") - 0.3, 560, 520, sound="set")
+    bars = []
+    for k, c in enumerate(band):
+        b = S.piece(f"band{k}", rect_fill(c), (110, 300), boil=0, calm=True); S.colour_in(b, w("band") - 0.2 + 0.08 * k, 0.4, 1040 + k * 112, 420); bars.append(b)
+    dk = S.piece("dark", rect_fill(INK), (112, 300), boil=0, calm=True, blend="multiply"); S.ink_in(dk, w("shade") - 0.2, 0.8, 1040, 420, sound=None)
+    for a_, b_ in zip(bars, bars[1:] + [dk]): touch(S, a_, b_)
+    touch(S, bars[0], dk); touch(S, bars[1], dk)           # one band, printed in six inks
+    return [(0.0, "The band of colours from a prism, thrown on a wall."), (w("red", 235.0) - 0.1, "The red end, he wrote, is “little more than a shade, or defect of light”.")]
+
+
+def _section42(S, t):
+    return ink_page(S, "sec", KIRT, 790, PCX, PCY, t)
+
+
+@shot("F1-WX_section", mat=True)
+def _(S, w):
+    key, m = _section42(S, 0.05)
+    cx, cy = m(1150, 1750)
+    rg = S.piece("rg", ring_mark, (300, 300)); S.carve_on(rg, w("jelly") - 0.1, 0.6, cx, cy)
+    tint = S.piece("tint", lambda d, ww, hh: d.ellipse((0, 0, ww, hh), fill=SKY), (320, 340), blend="multiply", boil=0, calm=True)
+    S.ink_in(tint, w("tinted") - 0.1, 0.8, cx, cy + 20, sound="roller"); touch(S, key, rg); touch(S, key, tint); touch(S, rg, tint)
+    return [(0.0, "Your eye isn’t hollow: it’s filled with a clear jelly."), (w("guess") - 0.1, "His guess: in his eyes the jelly is tinted, “probably some modification of blue”.")]
+
+
+@shot("F1-Y_glass", mat=True)
+def _(S, w):
+    ck = S.figure("cher_k", CHER, CHER_CROP, 380, mode="carve", colour=False); lk = S.figure("leaf_k2", CHER, LEAF_CROP, 380, mode="carve", colour=False)
+    c = S.reink(ck, SC, "cher_red", subject=set(), cut=0.35); lf = S.reink(lk, LEAF, "leaf_green2", subject=set(), cut=0.35)
+    S.land(lf, 0.05, PCX - 300, PCY, sound=None); S.land(c, 0.05, PCX + 300, PCY, sound=None)
+    pn = S.piece("pane", lambda d, ww, hh: d.rectangle((0, 0, ww, hh), fill=BLUE, outline=INK, width=10), (1200, 560), blend="multiply", boil=0, calm=True)
+    S.land(pn, w("glass") - 1.8, 2700, PCY, sound=None); S.move(pn, w("glass") - 0.6, 0.9, x=PCX); touch(S, pn, c); touch(S, pn, lf)   # seen through the glass
+    return [(0.0, "Think of looking at the world through blue glass."), (w("soaks") - 0.1, "The tint soaks up much of the red and green: both look duller, and more alike.")]
+
+
+@shot("F1-Z_wish", mat=True)
+def _(S, w):
+    P = SRC + "henry1854_p25.jpg"
+    py = ocr_boxes.boxes(P, "The vitreous humour was of a pale yellow")[0][0][1]
+    cr = para_crop(P, ["strongly expressed wish"], (1100, 780), above=9, below=2)
+    cr = (cr[0], cr[1], cr[2], min(cr[3], py - 12))
+    key, m = ink_page(S, "h25", P, 780, PCX, PCY, w("tested") - 0.1, crop=cr)
+    hl(S, "hlw", P, m, "strongly expressed wish", w("dies") - 0.2)
+    return [(0.0, "He asks for his eyes to be examined after he dies: his “strongly expressed wish”.")]
+
+
+@shot("F1-AA_not", reverse=True)
+def _(S, w):
+    night_ground(S, (2000, 300), n=0)
+    card_rules(S, ["Where colour is made"], w("where") - 0.1, y=500, size=96, sub="not colour names · not paint")
+
+
+@shot("F1-AB_board", reverse=True)
+def _(S, w):
+    night_ground(S, (2000, 300), n=0)
+    xs = [960 + (k - 2) * 320 for k in range(5)]
+    cards, labels = [], []
+    for k, l in enumerate(["FLOWER", "LIGHT", "FLUID", "?", "?"]):
+        c = S.piece(f"c{k}", frame_box, (250, 330), calm=True); S.land(c, w("where") - 0.2 + 0.08 * k, xs[k], 470, sound=None)
+        t = S.words(f"l{k}", l, size=36); S.land(t, w("where") + 0.08 * k, xs[k], 470 + 120, sound=None); cards.append(c); labels.append(t); touch(S, c, t)
+        if k: touch(S, cards[k - 1], c)                                      # the row of cards: one set
+    g = ger_key(S, 700); pk = S.reink(g, PINK, "ger_pink")
+    S.land(pk, w("flower", 296.0) - 0.1, xs[0], 450, s=0.25, sound="set"); S.move(pk, w("flower", 296.0) + 0.05, 0.7, x=960, y=540, s=1.0)
+    for c in cards + labels: S._key(c, w("flower", 296.0) + 0.05, travel=False, a=0.0)
+
+
+@shot("F1-AC_newton", mat=True)
+def _(S, w):
+    ink_page(S, "newton", SRC + "newton_swaine_after_seeman1726.jpg", 780, PCX, PCY, w("leans") - 0.1)
+    S.move_in(0.0, 0.9, os.path.join(OUT, "last_F1-AB_board.png"), kind="slide")
+    return [(0.0, "But a blue tint only explains colours if we know what colour is."), (w("leans") - 0.1, "Isaac Newton, 1643–1727")]
+
+
+# ---------------------------------------------------------------- footage (SRC-128, SRC-071)
+def footage(sid, src, ss, colour):
+    t0, t1 = SPAN[sid]; dur = round(t1 - t0, 3)
+    out = os.path.join(OUT, f"{sid}_foot_{dur}.mp4")
+    if not os.path.exists(out):
+        pp = os.path.join(OUT, "paper_1080.jpg")
+        if not os.path.exists(pp): Image.open(PAPER).convert("RGB").resize((1920, 1080)).save(pp)
+        if colour:          # its own colours, printed on the paper (multiply), nothing added or removed
+            fc = "[0]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=gbrp[d];[1]format=gbrp[p];[d][p]blend=all_mode=multiply:all_opacity=0.45:shortest=1,format=yuv420p"
+        else:
+            I, Pp = (30, 23, 18), (239, 230, 210)
+            lut = "lutrgb=r='%d+val*%d/255':g='%d+val*%d/255':b='%d+val*%d/255'" % (I[0], Pp[0] - I[0], I[1], Pp[1] - I[1], I[2], Pp[2] - I[2])
+            fc = f"[0]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=gray,format=gbrp,{lut}[d];[1]format=gbrp[p];[d][p]blend=all_mode=multiply:all_opacity=0.35:shortest=1,format=yuv420p"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(ss), "-t", str(dur), "-i", src, "-loop", "1", "-t", str(dur), "-i", pp,
+                        "-filter_complex", fc, "-an", "-r", "30", "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-frames:v", str(round(dur * 30)), out], check=True)
+    return out
+
+
+FOOT = {"F0-L_flower": (SRC + "pink_geranium_pexels29703775.mp4", 0.0, False), "F1-N_you": (SRC + "friends_sky_meadow_mixkit36828.mp4", 1.5, False)}   # v4.2: footage printed in key ink (one cut language)
+
+# ---------------------------------------------------------------- render
+reverse_ground = os.path.join(OUT, "reverse_ground.jpg")
+if not os.path.exists(reverse_ground):
+    blank = os.path.join(OUT, "reverse_blank_src.png"); Image.new("RGB", (1920, 1080), WH).save(blank)
+    subprocess.run(["python3", "linocut.py", "reverse", blank, reverse_ground, "--quiet", "0:0:1920:200,0:840:1920:1080"], check=True, cwd=os.path.join(LIB, "scripts/assets"))
+
+shown = {"ch0": set(), "ch1": set()}
+INTRO = {"F0-F_flower": {"geranium", "dalton_sky"}, "F0-I_empty": {"cone_M"}, "F1-BC_window": {"geranium"}, "F1-EF_flower": {"dalton_sky"}, "F1-V_prism": {"cone_M", "cone_S"}}
+plan = []
+for sid in ORDER:
+    t0, t1 = SPAN[sid]
+    if ONLY and sid not in ONLY and not (sid == "F0-L_flower" and "F1-CARD" in ONLY):
+        shown["ch1" if sid.startswith("F1") else "ch0"].update(INTRO.get(sid, ()))   # inks this skipped shot introduced
+        continue
+    if sid in FOOT and os.environ.get("STILLS") and not os.path.exists(FOOT[sid][0]):
+        print("skip footage (missing)", sid); continue
+    if sid in FOOT:
+        src, ss, colour = FOOT[sid]; clip = footage(sid, src, ss, colour); ev = [(0.05, "roller")]
+        if sid == "F0-L_flower":
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-sseof", "-0.1", "-i", clip, "-frames:v", "1", os.path.join(OUT, "peel_F0-L.png")], check=True)
+    else:
+        fn, kw = SHOTS[sid]
+        S = Scene(round(t1 - t0, 3), CACHE, reverse=kw.get("reverse", False), shown=shown["ch1" if sid.startswith("F1") else "ch0"])
+        w = lambda word, after=None, t0=t0: round(gw(word, t0 if after is None else after) - t0, 3)
+        res = fn(S, w)
+        if kw.get("mat"): S.mat(res or [], hole=HOLE)
+        if os.environ.get("STILLS"):                     # look-sheet mode: settled stills only, no video (v2)
+            S.check_colour_events()
+            pimg = np.asarray(Image.open(reverse_ground if kw.get("reverse") else PAPER).convert("RGB").resize((1920, 1080)), float)
+            fr = [float(f) for f in os.environ["STILLS"].split(",")]
+            for f in fr:
+                tf = min(t1 - t0 - 0.05, (t1 - t0) * f)
+                Image.fromarray(S.frame(tf, pimg)).save(os.path.join(OUT, f"still_{sid}_{int(f * 100)}.jpg"), quality=88)
+                # word blocks on screen at this moment, for scripts/lino-legibility-check.py (v4: the legibility check)
+                texts = {e[1]: e[0] for e in S.spec if e[0] in ("caption", "words")}
+                boxes = []
+                for p_ in S.pieces:
+                    st_ = p_.state(math.floor(tf * S.clock + 1e-6) / S.clock if S.clock else tf)
+                    if p_.name in texts and st_ and st_["a"] > 0.5:
+                        ww_, hh_ = p_.w * st_["s"], p_.h * st_["s"]
+                        boxes.append({"name": p_.name, "kind": texts[p_.name], "bg": bool(getattr(p_, "caption", False)) and any(e[0] == "caption" and e[1] == p_.name and e[-1] for e in S.spec),
+                                      "box": [round(st_["x"] - ww_ / 2), round(st_["y"] - hh_ / 2), round(st_["x"] + ww_ / 2), round(st_["y"] + hh_ / 2)],
+                                      "camera": S._cam(tf)[0] > 1.001, "reverse": bool(kw.get("reverse"))})
+                S._sid = sid
+                json.dump({"shot": sid, "frac": f, "boxes": boxes, "mirrored_blocks": [e[1] for e in S.spec if e[0] == "block"], "layout": dump_layout(S, tf, kw)},
+                          open(os.path.join(OUT, f"still_{sid}_{int(f * 100)}.json"), "w"))
+            Image.fromarray(S.frame(t1 - t0 - 0.05, pimg)).save(os.path.join(OUT, f"last_{sid}.png"))
+            print("still", sid, flush=True); continue
+        clip, ev = S.render(OUT, sid, reverse_ground if kw.get("reverse") else PAPER)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-sseof", "-0.1", "-i", clip, "-frames:v", "1", os.path.join(OUT, f"last_{sid}.png")], check=True)
+    plan.append({"sid": sid, "t0": t0, "t1": t1, "clip": clip, "events": [[round(t0 + t, 3), k] for t, k in ev]})
+    print(f"{sid}: {t0:.2f}-{t1:.2f}  {os.path.basename(clip)}", flush=True)
+
+if not ONLY:
+    json.dump(plan, open(os.path.join(OUT, "plan.json"), "w"), indent=1)
+    lst = os.path.join(OUT, "clips.txt"); open(lst, "w").write("".join(f"file '{p['clip']}'\n" for p in plan))
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", os.path.join(OUT, "video.mp4")], check=True)
+    print("joined", os.path.join(OUT, "video.mp4"))

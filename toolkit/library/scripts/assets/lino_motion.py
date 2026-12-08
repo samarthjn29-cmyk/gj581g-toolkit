@@ -49,6 +49,17 @@ def _press(mode, src_png, out, *flags):
     subprocess.run(["python3", PRESS, mode, src_png, out, *flags], check=True, cwd=HERE)
 
 
+_SPECK = {}
+def _speck(shape, key):
+    """a fixed field of carved flecks (0..1) per piece: blobs, not pixels, so the change reads as cut marks"""
+    k = (shape, key)
+    if k not in _SPECK:
+        rng = np.random.default_rng(zlib.crc32(key.encode()))
+        h, w = shape; sm = rng.random((max(2, h // 14), max(2, w // 14)))
+        _SPECK[k] = np.asarray(Image.fromarray((sm * 255).astype(np.uint8)).resize((w, h), Image.NEAREST), float) / 255
+    return _SPECK[k]
+
+
 class Piece:
     def __init__(self, name, variants, blend="normal", boil=8):
         self.name, self.v, self.blend, self.boil = name, variants, blend, boil     # variants: list of RGBA uint8 arrays
@@ -502,7 +513,7 @@ class Scene:
         p.subject = set()
         return p
 
-    def dalton(self, name, height=560, mirror=False, paler=False):
+    def dalton(self, name, height=560, mirror=False, paler=False, mode="ink"):
         """DALTON (upgrade 1): the one figure the viewer follows, carved from J. Stephenson's etching of John Dalton
         holding a glass to the light (Wellcome V0001449, public domain, drawn from life; SRC-177), with the glass painted
         out so his raised hand can hold what the shot needs. Profile facing left. mirror=True + paler=True = Jonathan.
@@ -510,7 +521,7 @@ class Scene:
         The bust is cut flat at its foot: land it so its bottom edge sits at or below the frame (y >= 1080 - height/2)."""
         src = os.path.join(HERE, "..", "..", "public", "assets", "sources", "dalton_stephenson_V0001449_bust_noglass.png")
         w_, h_ = Image.open(src).size
-        p = self.figure(name, src, (0, 0, w_, h_), height, mirror=mirror, mode="ink", colour=False,
+        p = self.figure(name, src, (0, 0, w_, h_), height, mirror=mirror, mode=mode, colour=False,
                         mask_path=src.replace(".png", "_mask.png"))
         if paler:
             p.v = [np.dstack([(v[..., :3].astype(float) * 0.62 + PAPER[None, None, :] * 0.38), v[..., 3]]).astype(np.uint8) for v in p.v]
@@ -521,6 +532,75 @@ class Scene:
     def at_hand(self, fig, x, y):
         """screen point of the figure's raised hand when the figure is landed at (x, y) at scale 1"""
         return x + (fig.hand[0] - 0.5) * fig.w, y + (fig.hand[1] - 0.5) * fig.h
+
+    # ---------------------------------------------------------------- v4.2 (Sam, 8 Dec 2026: linocut animation study A-G adopted)
+    def metamorph(self, a, b, t, sec=0.8, x=None, y=None, s=None):
+        """METAMORPHOSIS (Webber, Dehisce): block a breaks into carved flecks while block b is cut in, fleck by fleck, in
+        its place (motif links: the eye's front becomes the window, the jelly takes its tint)."""
+        st = a.state(t) or {"x": 960, "y": 540, "s": 1.0}
+        self._key(b, t, travel=False, x=st["x"] if x is None else x, y=st["y"] if y is None else y, s=st["s"] if s is None else s, r=0.0, a=1.0)
+        b.reveal = (t, sec, "speck"); a.vanish = (t, sec)
+        if getattr(b, "entry", None) is None: b.entry = (t, "colour" if b.subject else "land")
+        self.__dict__.setdefault("touch", set()).add(tuple(sorted((a.name, b.name))))
+        self.events.append((t, "gouge")); self.spec.append(["metamorph", a.name, b.name, t, sec])
+
+    def black_breath(self, sec=0.6):
+        """A BLACK BREATH before a new place (Hattin 26 s, The Sacrifice 124 s): the shot opens on black for `sec`"""
+        p = Piece("breath", [np.dstack([np.zeros((1080, 1920, 3)) + np.array(INK_C, float), np.full((1080, 1920), 255.)]).astype(np.uint8)], boil=0)
+        p.subject = set(); p.is_ground = False; self.pieces.append(p); p.breath = True
+        self._key(p, 0.0, travel=False, x=960, y=540, s=1.0, r=0.0, a=1.0); self._key(p, sec, travel=False, a=0.0)
+        self.spec.append(["breath", sec]); return p
+
+    def move_in(self, t, sec, sheet_path, kind="slide", sound="lift"):
+        """PRINT MOVES at big turns only (Hattin): kind "slide" = the next print slides in from the right over the last,
+        its paper edge throwing a dark shadow; kind "tear" = the last print tears away along a ragged edge, right to left,
+        showing this one under it. `sheet_path` = the last frame of the shot before."""
+        self.move_spec = (t, sec, sheet_path, kind)
+        self.spec.append(["move_in", t, sec, kind, hashlib.sha1(open(sheet_path, "rb").read()).hexdigest()[:12]])
+        if sound: self.events.append((t, sound))
+
+    def _move_in(self, canvas, t):
+        t0, sec, path, kind = self.move_spec
+        if t >= t0 + sec: return canvas
+        if not hasattr(self, "_msheet"):
+            self._msheet = np.asarray(Image.open(path).convert("RGB").resize((1920, 1080)), float)
+            rng = np.random.default_rng(3); self._rag = np.interp(np.arange(1080), np.linspace(0, 1080, 60), rng.normal(0, 1, 60).cumsum() * 9)
+        if t < t0: return self._msheet.copy()
+        u = ease((t - t0) / sec); out = self._msheet.copy()
+        if kind == "slide":
+            bx = int(round(1920 * (1 - u)))
+            if bx < 1920:
+                out[:, bx:] = canvas[:, :1920 - bx]
+                sh = np.clip(np.arange(60) / 60, 0, 1)[None, :, None]            # the new sheet's edge shadows the old print
+                x0 = max(0, bx - 60); out[:, x0:bx] = out[:, x0:bx] * (0.55 + 0.45 * sh[:, 60 - (bx - x0):])
+                if bx + 6 <= 1920: out[:, bx:bx + 6] = PAPER * 0.97
+        else:                                                                    # tear: the old sheet is ripped away right to left
+            edge = 1920 * (1 - u) + self._rag[:, None]
+            xx = np.arange(1920)[None, :]
+            gone = xx >= edge; out[gone] = canvas[gone]
+            fib = (xx >= edge - 10) & (xx < edge)
+            out[fib] = PAPER * 0.92
+        return out
+
+    def mat(self, captions=(), hole=(64, 44, 1856, 866), cap_y=932, size=34):
+        """THE PRINT ON ITS PAPER (study B, E): a paper mat over the picture with a window, a faint plate mark around it,
+        and the caption as one small serif line in the margin under the picture (Hattin, The Sacrifice). captions:
+        [(t, text), ...]; each replaces the last. Call LAST in a shot so it sits on top of every piece."""
+        paper = np.asarray(Image.open(os.path.join(HERE, "..", "..", "public", "assets", "sources", "linocut", "paper.jpg")).convert("RGB").resize((1920, 1080)), float)
+        a = np.full((1080, 1920), 255.); x0, y0, x1, y1 = hole; a[y0:y1, x0:x1] = 0
+        rgb = paper.copy()
+        for d, k in ((10, 0.90), (11, 0.93)):                                   # the plate mark pressed into the paper
+            rgb[y0 - d, x0 - d:x1 + d] *= k; rgb[y1 + d - 1, x0 - d:x1 + d] *= k; rgb[y0 - d:y1 + d, x0 - d] *= k; rgb[y0 - d:y1 + d, x1 + d - 1] *= k
+        m = Piece("mat", [np.dstack([rgb, a]).astype(np.uint8)], boil=0); m.subject = set(); m.is_mat = True; m.hole = hole
+        self.pieces.append(m); self._key(m, 0.0, travel=False, x=960, y=540, s=1.0, r=0.0, a=1.0)
+        self.spec.append(["mat", hole])
+        caps = []
+        for k, (t, text) in enumerate(captions):
+            c = self.caption(f"cap{k}", text, size=size, font="headline", colour=INK_C, max_w=1500)
+            c.on_mat = True; self._key(c, t, travel=False, x=960, y=cap_y, s=1.0, r=0.0, a=1.0)
+            if k + 1 < len(captions): self._key(c, captions[k + 1][0], travel=False, a=0.0)
+            caps.append(c)
+        return m, caps
 
     def camera(self, t, sec, zoom, cx, cy):
         self.cam.append((t, sec, zoom, cx, cy)); self.spec.append(["cam", t, sec, zoom, cx, cy])
@@ -543,7 +623,9 @@ class Scene:
         else:
             canvas = (paper_img[0] if isinstance(paper_img, list) else paper_img).copy()
         t_real, t = t, tc
+        over = [q for q in self.pieces if getattr(q, "is_mat", False)] + [q for q in self.pieces if getattr(q, "on_mat", False)]   # mat first, then the words on it
         for p in self.pieces:
+            if p in over: continue
             st = p.state(t)
             if not st or st["a"] <= 0.01:
                 continue
@@ -564,7 +646,13 @@ class Scene:
                 yy, xx = np.mgrid[0:hh, 0:ww].astype(float)
                 rng = np.random.default_rng(hash(p.name) % 2 ** 32)
                 wob = np.interp(yy, np.linspace(0, hh, 40), rng.normal(0, 1, 40).cumsum() * (8 if p.reveal[2] == "carve" else 3))
-                alpha = alpha * ((xx + wob) < u * (ww + 60) - 30)
+                if p.reveal[2] == "speck":                                     # metamorphosis: the new block is cut in fleck by fleck
+                    alpha = alpha * (_speck(alpha.shape, p.name) < u)
+                else:
+                    alpha = alpha * ((xx + wob) < u * (ww + 60) - 30)
+            if getattr(p, "vanish", None) and t >= p.vanish[0]:                  # ... while the old one breaks into flecks
+                u2 = ease((t - p.vanish[0]) / p.vanish[1])
+                alpha = alpha * (_speck(alpha.shape, p.name + "v") >= u2)
             x0, y0 = round(st["x"] - a.shape[1] / 2), round(st["y"] - a.shape[0] / 2)
             if p.depth and self.drifts:                                          # parallax: near layers travel further
                 ddx, ddy = self._drift(t_real); x0 -= round(ddx * p.depth); y0 -= round(ddy * p.depth)
@@ -586,8 +674,17 @@ class Scene:
             w, h = 1920 / z, 1080 / z
             x0 = min(max(cx - w / 2, 0), 1920 - w); y0 = min(max(cy - h / 2, 0), 1080 - h)
             im = Image.fromarray(canvas.astype(np.uint8)).crop((round(x0), round(y0), round(x0 + w), round(y0 + h))).resize((1920, 1080), Image.BICUBIC)
-            return np.asarray(im)
-        return canvas.astype(np.uint8)
+            canvas = np.asarray(im, float)
+        for p in over:                                                           # the mat and its margin caption never move with the camera
+            st = p.state(t)
+            if not st or st["a"] <= 0.01: continue
+            a = p.v[0].astype(float); al = a[..., 3:] / 255 * st["a"]
+            x0, y0 = round(st["x"] - a.shape[1] / 2), round(st["y"] - a.shape[0] / 2)
+            X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(1920, x0 + a.shape[1]), min(1080, y0 + a.shape[0])
+            canvas[Y0:Y1, X0:X1] = canvas[Y0:Y1, X0:X1] * (1 - al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]) + a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, :3] * al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
+        if getattr(self, "move_spec", None):
+            canvas = self._move_in(canvas, t_real if False else t)
+        return np.asarray(canvas).astype(np.uint8)
 
     def check_colour_events(self):
         """colour as an event: each subject ink new to the act first appears by colour_in, on its word"""

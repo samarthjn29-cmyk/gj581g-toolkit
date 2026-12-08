@@ -24,27 +24,30 @@ for jp in sorted(glob.glob(os.path.join(D, "still_*.json"))):
     J = json.load(open(jp)); L = J.get("layout")
     if not L: continue
     n += 1; tag = os.path.basename(jp)[6:-5]; issues = []
-    P = [p for p in L["pieces"] if not p["name"].startswith("hl")]
+    hole = L.get("hole")                                                  # v4.2 print on its mat (study B): the window is the frame,
+    P = [p for p in L["pieces"] if not p["name"].startswith("hl") and not p.get("is_mat") and not p.get("on_mat")]   # margin words sit outside the picture
+    FX0, FY0, FX1, FY1 = hole if hole else (0, 0, 1920, 1080)
     touch = {tuple(t) for t in L["touch"]}
     for p in P:
         if p["kind"] in ("figure", "reink", "rgba"):
             x0_, y0_, x1_, y1_ = p["box"]
-            inside = [y0_ >= 0, y1_ <= 1080, x0_ >= 0, x1_ <= 1920]          # top, bottom, left, right edge of the piece inside the frame
+            inside = [y0_ >= FY0, y1_ <= FY1, x0_ >= FX0, x1_ <= FX1]          # top, bottom, left, right edge of the piece inside the frame
             worst = max([r for r, ins in zip(p["cut_runs"], inside) if ins] or [0])
             if worst >= 60 and not p.get("allowed_cut"): issues.append(f"CL2 {p['name']}: straight cut edge {worst} px inside the frame")
             if p["frags"]: issues.append(f"CL2 {p['name']}: {p['frags']} stray fragment(s)")
         x0, y0, x1, y1 = p["box"]; w, h = x1 - x0, y1 - y0
-        if w >= 1820 or h >= 1030: continue                               # a full-bleed picture
-        for lo, hi, size, edge in ((x0, x1, w, 1920), (y0, y1, h, 1080)):
-            for near, out in ((lo, -lo), (edge - hi, hi - edge)):
+        if w >= (FX1 - FX0) - 100 or h >= 0.9 * (FY1 - FY0): continue         # a full-bleed picture (or a page filling the window)                               # a full-bleed picture
+        for lo, hi, size, e0, edge in ((x0, x1, w, FX0, FX1), (y0, y1, h, FY0, FY1)):
+            for near, out in ((lo - e0, e0 - lo), (edge - hi, hi - edge)):
                 if 0 <= near < 40 and not p["tag"]: issues.append(f"CL5 {p['name']}: {near} px from the frame edge (keep 40 or bleed)")
                 elif 0 < out < 0.10 * size and p["kind"] not in ("figure", "reink") : issues.append(f"CL5 {p['name']}: bleeds only {out} px (a tangent)")
     par = {}
     def f(x):
         while par.setdefault(x, x) != x: x = par[x]
         return x
+    g_of = {p["name"]: p["group"] for p in P}                            # touches name pieces; elements are counted by group
     for a_, b_ in touch:
-        par[f(a_)] = f(b_)
+        par[f(g_of.get(a_, a_))] = f(g_of.get(b_, b_))
     import re as _re
     groups = {}
     for p in P: groups.setdefault(p["group"], []).append(p)
@@ -61,7 +64,7 @@ for jp in sorted(glob.glob(os.path.join(D, "still_*.json"))):
             if dist.size and dist.min() < need: issues.append(f"CL5 {a} and {b}: {int(dist.min() * 4)} px apart (< {int(need * 4)})")
     made = {f(g) for g in G if not any(p["tag"] for p in groups[g])}
     if len(made) > 3: issues.append(f"CL6 {len(made)} elements: {', '.join(sorted(made))}")
-    if L["camera"] and any(p["kind"] == "caption" and not p["tag"] for p in P): issues.append("CL9 a camera push in a shot with a word block")
+    if L["camera"] and not hole and any(p["kind"] == "caption" and not p["tag"] for p in P): issues.append("CL9 a camera push in a shot with a word block")
     if issues: fails += 1; print(f"FAIL {tag}: " + " | ".join(issues))
 if n == 0: print("FAIL: no layout blocks found"); sys.exit(1)
 print(f"\n{n} stills checked, {fails} FAIL" + ("" if fails else ": PASS")); sys.exit(1 if fails else 0)
