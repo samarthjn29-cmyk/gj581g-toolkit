@@ -78,7 +78,9 @@ def lower_third(im, title, sub=None):
 def kind_label(im, text, colour=CREAM):
     """what the viewer is looking at, top-right, always: ENGRAVING · 1834 / PERIOD SCENE / RECONSTRUCTION"""
     d = ImageDraw.Draw(im); f = F("mono", 22); w_ = d.textlength(text, font=f)
-    if colour == CREAM: d.text((W - 96 - w_ + 2, 72), text, font=f, fill=(0, 0, 0))      # legible on a bright picture
+    if colour == CREAM:                                                                 # a quiet dark tab: legible on any picture or page
+        t_ = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(t_).rounded_rectangle((W - 96 - w_ - 14, 62, W - 96 + 14, 104), radius=6, fill=(16, 14, 12, 190))
+        im.paste(t_, (0, 0), t_); d = ImageDraw.Draw(im)
     d.text((W - 96 - w_, 70), text, font=f, fill=colour); return im
 
 
@@ -303,12 +305,79 @@ def R_candle():
     return recon([(Yl, "yellow"), (P, "pink"), (K, "black")], 17)
 
 
+# v2 reconstructions (Sam, 8 Dec: the first two looked weak). Rule: a reconstruction is ONE full, lit print built from a
+# real period plate (its engraved line is the key drum), framed close, with night or day as a field of ink, never an icon
+# floating on empty paper.
+def night(glow_xy=None, r=900, k=0.9):
+    """the black drum as a night field; a candle opens it into a yellow-lit pool"""
+    b = np.full((H, W), k); y_ = np.zeros((H, W))
+    if glow_xy:
+        yy, xx = np.mgrid[:H, :W]; g = np.clip(1 - np.hypot(xx - glow_xy[0], yy - glow_xy[1]) / r, 0, 1) ** 1.4
+        b = b * (1 - 0.92 * g); y_ = 0.85 * g
+    return b, y_
+
+
+def plate_cut(path, box, h, mask=None):
+    """a period plate's own drawing: (key from its engraved darks, alpha of the object, rgb)"""
+    im = Image.open(path).convert("RGB").crop(box); s = h / im.height; size = (int(im.width * s), h)
+    im = im.resize(size, Image.LANCZOS); f = np.asarray(im, float)
+    if mask:
+        al = np.asarray(Image.open(mask).convert("L").crop(box).resize(size, Image.LANCZOS), float) / 255
+    else:
+        al = np.ones(f.shape[:2])
+    lum = f.mean(-1); key = np.clip((150 - lum) / 90, 0, 1) * al
+    return key, al, f
+
+
+def R_window2():
+    """the front of the eye from the 1809 anatomy plate, huge in the dark; its centre is the cut window, scarlet behind"""
+    key, al, f = plate_cut(SRC + "engr/wellcome_V0008056EB_eye_seven_figures.jpg", (1580, 1230, 2140, 1790), 980)
+    h, w = key.shape; yy, xx = np.mgrid[:h, :w]; rr = np.hypot(xx - w / 2, yy - h / 2)
+    disc = (rr < w * 0.47).astype(float); win = (rr < w * 0.17).astype(float)
+    win = gaussian_filter(win, 1.2)
+    B, Y = night(); A = np.zeros((H, W))
+    D = paste_cov(np.zeros((H, W)), disc, 960, 540); WN = paste_cov(np.zeros((H, W)), win, 960, 540)
+    K = paste_cov(np.zeros((H, W)), key * disc * (1 - win), 960, 540)
+    B = B * (1 - D)                                                                  # the eye is paper in the night
+    edge = paste_cov(np.zeros((H, W)), np.clip(1 - np.abs(rr - w * 0.17) / 5, 0, 1), 960, 540)   # the cut rim
+    return recon([(B, "black"), (WN, "pink"), (WN * 0.9, "yellow"), (np.maximum(K, edge), "black")], 21)
+
+
+def R_candle2():
+    """night by one candle: the geranium from the 1840s plate big and close, lit from the left; the candlestick a
+    silhouette in its own light"""
+    fx, fy = 560, 300
+    B, Y = night((fx, fy), 1150, 0.9)
+    key, al, f = plate_cut(SRC + "engr/wellcome_V0044747_pelargonium_the_baron.jpg", (60, 40, 1560, 1900), 860,
+                           SRC + "engr/wellcome_V0044747_pelargonium_the_baron_mask.png")
+    red = np.clip((f[..., 0] - f[..., 1]) / 110, 0, 1) * al
+    green = np.clip((f[..., 1] - f[..., 0] + 10) / 60, 0, 1) * al
+    key = key * (red < 0.3)
+    px, py = 1240, 940 - 430 + 10                                                   # the plant stands on the table
+    AL = paste_cov(np.zeros((H, W)), al, px, py); B = B * (1 - AL)
+    P = paste_cov(np.zeros((H, W)), red, px, py)
+    G = paste_cov(np.zeros((H, W)), green * 0.75, px, py)
+    K = paste_cov(np.zeros((H, W)), key, px, py)
+    yy, xx = np.mgrid[:H, :W]; shade = np.clip((xx - 1050) / 650, 0, 1) * AL        # the side away from the flame
+    K = np.maximum(K, shade * 0.45 * (np.random.default_rng(3).uniform(0, 1, (H, W)) > 0.5))
+    cs = Image.open(SRC + "engr/met_candlestick_brass_1700s_126269_mask.png").convert("L")
+    bb = cs.getbbox(); cs = cs.crop(bb); s = 560 / cs.height; cs = cs.resize((int(cs.width * s), 560))
+    c = np.asarray(cs, float) / 255; cand = np.zeros((H, W)); paste_cov(cand, c, fx, 940 - 280)
+    wax = canvas(); ImageDraw.Draw(wax).rectangle((fx - 26, fy + 20, fx + 26, 940 - 545), fill=255)
+    WX = cov(wax); B = np.maximum(B * (1 - WX), cand * 0.95); B = B * (1 - WX)
+    fl = canvas(); ImageDraw.Draw(fl).ellipse((fx - 18, fy - 48, fx + 18, fy + 16), fill=255); FL = gaussian_filter(cov(fl), 2)
+    Y = np.maximum(Y, FL) + G * 0.9; A = G
+    tb = canvas(); ImageDraw.Draw(tb).rectangle((0, 940, W, H), fill=255); TB = cov(tb)
+    B = np.maximum(B, TB * 0.95)
+    return recon([(B, "black"), (np.clip(Y, 0, 1), "yellow"), (A, "aqua"), (np.maximum(P, FL * 0.35), "pink"), (K, "black")], 23)
+
+
 # ---------------------------------------------------------------- the sequence, 0:00-2:15
 E = SRC + "engr/"; PNT = SRC + "paint/"
 SEQ = [
     (0.0, "Archive", "A surgeon cuts the back off a dead man's eye.",
      lambda: PLACE(SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", (150, 250, 2250, 1500), "Manchester, July 1844", "THE EYES OF THE DEAD MAN", "ENGRAVING · KIRTLAND, 1803", (0.5, 0.4))),
-    (3.4, "Reconstruction", "Now it's a little window. He holds it up, and looks through it, at something scarlet.", R_window),
+    (3.4, "Reconstruction", "Now it's a little window. He holds it up, and looks through it, at something scarlet.", R_window2),
     (10.0, "Document", "The dead man asked him to.",
      lambda: DOCUMENT(SRC + "henry1854_p25.jpg", "in conformity with his strongly expressed wish", "HENRY, MEMOIRS OF DALTON · 1854", 1100)),
     (12.3, "Quote card", "Make your guess. Does the scarlet still look scarlet to him?",
@@ -333,7 +402,7 @@ SEQ = [
      lambda: DOCUMENT(SRC + "bowen1760_cumberland_westmorland.jpg", None, "BOWEN, MAP OF WESTMORLAND · 1760", 1500, crop=(3420, 3080, 3870, 3560), tilt=0.8)),
     (79.1, "Painting", "A young teacher named John Dalton is looking at a flower by candlelight.",
      lambda: PAINTING(PNT + "cma539189_therbusch_scientist_candlelight_1755.jpg", (0, 300, 2750, 2500), "PERIOD SCENE · THERBUSCH, 1755", (0.5, 0.4))),
-    (83.0, "Reconstruction", "A geranium. Nothing rare.", R_candle),
+    (83.0, "Reconstruction", "A geranium. Nothing rare.", R_candle2),
     (88.2, "Painting", "He's a Quaker, and Quakers keep things plain.",
      lambda: PAINTING(E + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720), "QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809")),
     (92.0, "Document", "Plain clothes, plain words.",

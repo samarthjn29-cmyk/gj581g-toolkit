@@ -42,3 +42,21 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 - Props (candle, pot, shelf, jar, plant, book) may be a rough cut outline with a few interior cuts: the gesture of the object, not its detail. Detail is spent only on what the story is about (the flower, Dalton's face, the page that is read).
 - "Not too different" is the test: a sketched prop uses the same key ink, the same line weight band and the same paper as the frame's figures, so it reads as cut on the same block. A prop more detailed than the figure beside it is the error, not one that is rougher.
 - So: when a period plate or photo of an object is hard to cut cleanly, cut a simple outline instead of fighting the mask; never mix a photo-detailed prop with sketched ones in one frame.
+
+## Documentary: picture (8 Dec 2026, test of 0:00-2:15; Sam: "turn this into something like a documentary"; "Paintings should stay in their colors"; "i can't shoot any stuff myself")
+- **Real material first** (about 70-80% of screen time): period paintings and prints in their own colours (never desaturated), real documents, real objects, period maps. Inserts we cannot film come from free stock footage or the archive, never from Sam.
+- **Seven shot types, every shot one of them:** place, document, portrait/painting, object, reconstruction, diagram, quote card (+ chapter card). Builder: `episodes_src/WCL-FILM/gate2/doc_test.py` (stills), `doc_motion.py` (motion).
+- **Our linocut-riso prints only for what no picture shows**, labelled RECONSTRUCTION. Drums: black key, fluorescent pink, aqua, yellow; overprint, 2-3 px misregistration, grain. Pink and aqua appear nowhere else.
+- **A reconstruction is one full, lit print built from a real period plate** (its engraved line is the key drum), framed close, with night or day as a field of ink; never an icon floating on empty paper (Sam, 8 Dec: the ring and the clip-art candle "look weak").
+- **One finish over everything:** light animated film grain and a soft vignette.
+
+## Documentary: camera and text (checked by `library/scripts/lino-doc-check.py` on the builder's *_meta.json)
+- D1 every shot has one of the shot types. D2 shots hold 3.5-9 s (cards by reading time, up to 12 s); cuts fall on the narrator's phrase breaks; hard cuts, dissolves only for time passing, match cuts between related material.
+- D3 a **source label** top-right on every shot for its whole length (mono caps on a quiet dark tab): what it is and its date, or PERIOD SCENE, or RECONSTRUCTION.
+- D4 any other text is fully visible for at least max(3 s, words/3 + 1 s).
+- D5 lower thirds (place + date; a person's name on first appearance) start >= 0.4 s after the cut and end >= 0.3 s before it.
+- D6 all text inside the 5% safe area. D7 text only fades (8 frames) or is printed into a reconstruction; no slides, bounces or typewriters.
+- D8 never two of: lower third, quote card, chapter card, pull quote, big number at once.
+- D9 one camera move per shot (push, pull, drift, reveal or locked); scale change <= 10%, shift <= 15% of the frame, never a rotation; aim for >= 20% locked shots across the film.
+- Quoted words: a highlighter wipes on the real page as the narrator reads them; a pull quote in serif italic only when the old type is hard to read.
+- Narration is not burned in: it goes in the YouTube captions file. Fonts: Fraunces and IBM Plex Mono only.
