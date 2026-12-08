@@ -164,21 +164,34 @@ class Scene:
         p = Piece(name, [np.asarray(im)], boil=0); p.caption = True
         self.pieces.append(p); self.spec.append(["caption", name, text, size, font, tuple(colour), bg]); return p
 
-    def photo_blocks(self, name, image_path, size=(1920, 1080)):
-        """a REAL photo as its two print blocks (colour, then key ink); they never boil (evidence stays still)"""
+    def photo_blocks(self, name, image_path, size=(1920, 1080), fit="cover", crop=None):
+        """a REAL photo as its two print blocks (colour, then key ink); they never boil (evidence stays still).
+        fit="contain": the picture keeps its own shape inside `size` (a page on the paper; the rest of the block is
+        bare paper, not printed); crop=(x0, y0, x1, y1) in the image's own px first. After the call, p.fit_map(x, y)
+        maps image px to block px (add the block's land position minus half its size for screen px)."""
+        src_w, src_h = Image.open(image_path).size
+        cx0, cy0, cx1, cy1 = crop or (0, 0, src_w, src_h)
+        cw, ch = cx1 - cx0, cy1 - cy0
+        s = (max if fit == "cover" else min)(size[0] / cw, size[1] / ch)
+        nw, nh = round(cw * s), round(ch * s)
+        ox, oy = (size[0] - nw) // 2, (size[1] - nh) // 2
         def make():
-            im = Image.open(image_path).convert("RGB")
-            s = max(size[0] / im.width, size[1] / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
-            x0, y0 = (im.width - size[0]) // 2, (im.height - size[1]) // 2
-            return im.crop((x0, y0, x0 + size[0], y0 + size[1]))
-        key = hashlib.sha1(open(image_path, "rb").read()).hexdigest()
+            im = Image.open(image_path).convert("RGB").crop((cx0, cy0, cx1, cy1)).resize((nw, nh), Image.LANCZOS)
+            c = Image.new("RGB", size, WHITE); c.paste(im, (ox, oy)); return c
+        key = hashlib.sha1(open(image_path, "rb").read()).hexdigest() + (f"|{size}|{fit}|{crop}" if (fit != "cover" or crop or tuple(size) != (1920, 1080)) else "")
         col = self._printed(key + "c", make, "ink", ("--block", "colour"), 1)[0].copy()
         col[..., 3] = 255                                                       # the colour block is a full sheet, multiplied
+        if fit != "cover":                                                      # only the picture's own area is printed
+            col[..., 3] = 0; col[max(0, oy):oy + nh, max(0, ox):ox + nw, 3] = 255
         key_ink = self._printed(key + "k", make, "ink", (), 1)[0].copy()
         lum = key_ink[..., :3].astype(float).mean(-1)
         key_ink[..., 3] = (np.clip((PAPER.mean() - lum) / (PAPER.mean() - 24), 0, 1) * 255).astype(np.uint8)
         key_ink[..., :3] = np.array(INK_C, np.uint8)
+        if fit != "cover":
+            outside = np.ones(key_ink.shape[:2], bool); outside[max(0, oy):oy + nh, max(0, ox):ox + nw] = False; key_ink[outside, 3] = 0
         a = Piece(name + "_colour", [col], blend="multiply", boil=0); b = Piece(name + "_key", [key_ink], boil=0)
+        a.fit_map = b.fit_map = lambda x, y: (ox + (x - cx0) * s, oy + (y - cy0) * s)
+        a.subject = b.subject = set()
         self.pieces += [a, b]; self.spec.append(["photo", name, key]); return a, b
 
     def clone(self, p, name=None):
@@ -215,6 +228,45 @@ class Scene:
     def lift(self, p, t, sec=0.3, sound="lift"):
         self._key(p, t, sec=sec, a=0.0)
         if sound: self.events.append((t, sound))
+
+    def peel(self, t, sec, sheet_path, sound="lift"):
+        """MOT-019 LinoPeel (Sam, 8 Dec 2026: chapter turns reveal the next card by peeling the sheet off the block):
+        `sheet_path` (the last frame of the shot before) covers the frame at t and is peeled off from the bottom-right
+        corner along a straight fold, its back showing as a curling flap, uncovering this shot; steps on the drawing
+        clock like every piece. Chapter turns only (max 10 per episode)."""
+        self.peel_spec = (t, sec, sheet_path)
+        self.spec.append(["peel", t, sec, hashlib.sha1(open(sheet_path, "rb").read()).hexdigest()[:12]])
+        if sound: self.events.append((t, sound))
+
+    def _peel(self, canvas, t):
+        t0, sec, path = self.peel_spec
+        if t >= t0 + sec:
+            return canvas
+        if not hasattr(self, "_sheet"):
+            self._sheet = np.asarray(Image.open(path).convert("RGB").resize((1920, 1080)), float)
+            yy, xx = np.mgrid[0:1080, 0:1920].astype(float)
+            self._n = np.array([0.8, 0.6]); self._proj = xx * 0.8 + yy * 0.6; self._xx, self._yy = xx, yy
+        if t < t0:
+            return self._sheet.copy()
+        u = ease((t - t0) / sec)
+        dmax = 1920 * 0.8 + 1080 * 0.6
+        d = dmax * (1 - u) - 8
+        sd = self._proj - d                                     # > 0: peeled (the card shows)
+        out = canvas.copy()
+        cover = sd <= 0
+        out[cover] = self._sheet[cover]
+        # the flap: the peeled part of the sheet folded back over the line (its back: plain paper, shaded at the fold)
+        rx, ry = self._xx - 2 * sd * 0.8, self._yy - 2 * sd * 0.6     # reflected point for sd < 0
+        flap = (sd < 0) & (-sd <= d) & (rx >= 0) & (rx < 1920) & (ry >= 0) & (ry < 1080)
+        if flap.any():
+            back = PAPER * 0.93
+            shade = np.clip(1 - 0.22 * np.exp(sd[flap] / 60), 0.7, 1)[:, None]          # darker near the fold
+            out[flap] = back[None, :] * shade
+        sh = (sd > 0) & (sd < 70) & (d > 0)                     # the flap's shadow on the card
+        out[sh] = out[sh] * (1 - 0.28 * (1 - sd[sh] / 70))[:, None]
+        edge = flap & (sd > -3)
+        out[edge] = out[edge] * 0.6
+        return out
 
     def camera(self, t, sec, zoom, cx, cy):
         self.cam.append((t, sec, zoom, cx, cy)); self.spec.append(["cam", t, sec, zoom, cx, cy])
@@ -271,6 +323,8 @@ class Scene:
                 canvas[Y0:Y1, X0:X1] = dst * (1 - al) + dst * src / 255 * al
             else:
                 canvas[Y0:Y1, X0:X1] = dst * (1 - al) + src * al
+        if getattr(self, "peel_spec", None):
+            canvas = self._peel(canvas, t)
         z, cx, cy = self._cam(t_real)                                            # the camera glides on every frame
         if z > 1.001:
             w, h = 1920 / z, 1080 / z
