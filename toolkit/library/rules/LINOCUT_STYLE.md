@@ -71,6 +71,14 @@ join). Every later act and video is built in this style. Samplers: projects\WCL_
 - **From the Pinterest study (7 Dec 2026; project `styles/LINOCUT_PINTEREST_STUDY_2026-12-07.md`):** titles may sit
   in a carved border (`frame=True`); an overprint (`S.piece(..., blend="multiply")`) shows two inks making a third
   where they cross, for colour-mixing beats. Planned: proof states, the block beside its print, contour cuts.
+- **From the motion study (8 Dec 2026; project `styles/LINOCUT_MOTION_STUDY_2026-12-08.md`, 8 pieces + ~130 pins):**
+  every print steps on ONE drawing clock, 10 drawings a second (band 8-12; Webber 12, Decker 10, Kruus 8); only the
+  camera glides on every frame (The Sacrifice). Each new drawing the print breathes (paper grain swaps, boiling blocks
+  shift up to 1 px; 3-15% of the picture changes, never a whole-picture strobe). One piece travels at a time; the rest
+  hold. Print to print: hard cut or a shape match; no designed wipes. Labels and quotes: one short clean line on the paper
+  (lower band or beside the picture), never over cuts; titles carved. Narrated chapters change shot about 10-16 times a
+  minute. Pending Sam: portraits carry their own objects and carved name; places printed over the real old map; a peel
+  reveal at chapter turns.
 - "What we know" is set on the paper (`LinoAct.know`: WhatWeKnow `style: board`, `field: "paper"`, no field of its own).
 
 ## 5. Sound (built 7 Dec 2026: SFX-030 LinoPress)
@@ -110,4 +118,8 @@ Real pages and photos are exempt from the dull share (Sam, 7 Dec 2026).
   ink_in (rolled on), move (puppetry), lift, one camera push. Blocks boil through their variants on twos so stills look
   hand-printed; real photos enter only as their own colour + key blocks (photo_blocks), never boiled. Render such acts
   in parts of about 320 frames (memory).
+  Motion study (8 Dec 2026): `Scene(clock=10, breath=True)` are the defaults (every piece's position, boil and reveal on
+  one 10-a-second clock; the camera on every frame; paper grain + 1 px re-registration per drawing). `clock=0,
+  breath=False` gives the 7 Dec behaviour. `S.caption(name, text)`: clean words on the paper (never pressed or boiled).
+  Measure a render with `study/motion_burst_local.py CLIP.mp4 t0 t1 ...` (hold runs of 3 outside camera moves).
 - Test: `episodes_src/WCL-E02/lino_sampler/make_lino_story_test.py` (word-cued); `make_lino_kit_test.py` (act 4 window 17.41-48.86 s, built only from the kit).

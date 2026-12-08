@@ -15,11 +15,18 @@ Moves (t = seconds from the shot's start; use the word times the kit passes in):
   move(p, t, sec, x, y, scale, rot)   eased travel (puppetry)
   lift(p, t)              the block lifts off ('paper_lift')
   camera(t, sec, zoom, cx, cy)        a push into a point of the sheet
-Boil: every block cycles its printed variants on twos (default 8 a second), so a still block looks hand-printed and
-alive; set boil=0 for a block that must stay dead still (a real photo's blocks never boil: they are evidence).
+Boil: every block cycles its printed variants so a still block looks hand-printed and alive; set boil=0 for a block that
+must stay dead still (a real photo's blocks never boil: they are evidence).
+Drawing clock (linocut motion study, 8 Dec 2026; project styles/LINOCUT_MOTION_STUDY_2026-12-08.md): hand-made print
+animation holds every drawing an EVEN number of frames (Webber 12 drawings/s, Lisa Decker 10/s, Kruus 8/s; ours was a
+1/3/4-frame mix). Every piece's position, boil and reveal now step together on one clock (`clock`, default 10 drawings a
+second = a new drawing every 3rd frame at 30 fps); only the camera glides on every frame (The Sacrifice: the pan runs on
+ones while the figures step). Print breath: each new drawing the paper swaps grain and every boiling block shifts by
+up to 1 px, as a re-pulled print does (references change 8-15% of the picture per drawing; ours changed 1-4%);
+`breath=False` turns it off. caption(): clean words set on the paper (captions stay clean, never pressed).
 Output: an mp4 (30 fps, 1920x1080) + the sound events [(t, kind)] for LinoAct.sound().
 Run as a library: from lino_motion import Scene (scripts/assets on sys.path)."""
-import hashlib, json, math, os, subprocess, tempfile
+import hashlib, json, math, os, subprocess, tempfile, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -27,8 +34,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PRESS = os.path.join(HERE, "linocut.py")
 PAPER = np.array([239, 230, 210.])
 INK_C, SAFF_C, WHITE = (30, 23, 18), (232, 169, 42), (255, 255, 255)
-SUBJECT_C = [(157, 36, 11), (83, 145, 100), (21, 77, 174), (235, 127, 172)]   # linocut_kit.INKS subject inks
-SUBJECT_N = ["cone_L", "cone_M", "cone_S", "geranium"]
+SUBJECT_C = [(157, 36, 11), (83, 145, 100), (21, 77, 174), (235, 127, 172), (142, 197, 234)]   # linocut_kit.INKS subject inks
+SUBJECT_N = ["cone_L", "cone_M", "cone_S", "geranium", "dalton_sky"]
 FONTS = {"headline": os.path.join(HERE, "..", "..", "public", "fonts", "fraunces-latin-600-normal.woff2"),
          "mono": os.path.join(HERE, "..", "..", "public", "fonts", "jetbrains-mono-latin-500-normal.woff2")}
 ease = lambda u: 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, u)))
@@ -62,7 +69,7 @@ class Piece:
 
 
 class Scene:
-    def __init__(self, dur, cache, fps=30, seed=7, reverse=False, shown=None):
+    def __init__(self, dur, cache, fps=30, seed=7, reverse=False, shown=None, clock=10, breath=True):
         """reverse: a white-line shot on a solid ink ground (pieces print as cut paper lines). shown: the set of
         subject inks already introduced earlier in the act (LinoAct passes one set per act): a subject colour's
         FIRST appearance in an act must roll in on its word with colour_in (Sam, 7 Dec 2026, recommendation 5)"""
@@ -72,6 +79,7 @@ class Scene:
         self.pieces, self.events, self.cam = [], [], []
         self.spec = []          # what defines the render (hashed for the cache)
         self.seed = seed
+        self.clock, self.breath = clock, breath
         os.makedirs(cache, exist_ok=True)
 
     # ---------------------------------------------------------------- printing the blocks (once each)
@@ -137,6 +145,25 @@ class Scene:
         a subject ink in an act must use this; later appearances may land or move normally)"""
         self.ink_in(p, t, sec, x, y, s, sound="roller"); p.entry = (t, "colour")
 
+    def caption(self, name, text, size=40, font="headline", colour=INK_C, max_w=1500, bg=False):
+        """clean words on the paper (motion study, 8 Dec 2026: The Sacrifice sets one short line of small serif on the
+        paper under the picture; editorial prints set words on the margin, never over busy cuts). Not pressed, never
+        boils or breathes. Wraps to max_w; returns a piece to land / lift like any other."""
+        f = ImageFont.truetype(FONTS[font], size); dd = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+        lines, cur = [], ""
+        for wd in text.split():
+            t2 = (cur + " " + wd).strip()
+            if dd.textlength(t2, font=f) > max_w and cur: lines.append(cur); cur = wd
+            else: cur = t2
+        lines.append(cur)
+        lh = int(size * 1.3); w = int(max(dd.textlength(l, font=f) for l in lines)) + 8; h = lh * len(lines) + 8
+        if bg: w, h = w + int(size * 0.9), h + int(size * 0.4)          # bg: a strip of the paper under the words (clean ground on a map or photo)
+        im = Image.new("RGBA", (w, h), tuple(int(v) for v in PAPER) + (255,) if bg else (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        for k, l in enumerate(lines):
+            d.text(((w - dd.textlength(l, font=f)) / 2, (h - lh * len(lines)) / 2 + k * lh), l, font=f, fill=tuple(colour) + (255,))
+        p = Piece(name, [np.asarray(im)], boil=0); p.caption = True
+        self.pieces.append(p); self.spec.append(["caption", name, text, size, font, tuple(colour), bg]); return p
+
     def photo_blocks(self, name, image_path, size=(1920, 1080)):
         """a REAL photo as its two print blocks (colour, then key ink); they never boil (evidence stays still)"""
         def make():
@@ -201,12 +228,20 @@ class Scene:
         return z, cx, cy
 
     def frame(self, t, paper_img):
-        canvas = paper_img.copy()
+        tc = t
+        if self.clock:                                                          # one drawing clock for every piece
+            tc = math.floor(t * self.clock + 1e-6) / self.clock
+        k_draw = int(round(tc * self.clock)) if self.clock else int(t * self.fps)
+        if self.breath and not self.reverse and isinstance(paper_img, list):
+            canvas = paper_img[k_draw % len(paper_img)].copy()
+        else:
+            canvas = (paper_img[0] if isinstance(paper_img, list) else paper_img).copy()
+        t_real, t = t, tc
         for p in self.pieces:
             st = p.state(t)
             if not st or st["a"] <= 0.01:
                 continue
-            k = 0 if p.boil <= 0 else int(t * p.boil) % len(p.v)
+            k = 0 if p.boil <= 0 else (k_draw % len(p.v) if self.clock else int(t * p.boil) % len(p.v))
             arr = p.v[k]
             s = st["s"]
             if p.land_t is not None and 0 <= t - p.land_t < 0.2:             # pressed down: a 3% settle
@@ -225,6 +260,8 @@ class Scene:
                 wob = np.interp(yy, np.linspace(0, hh, 40), rng.normal(0, 1, 40).cumsum() * (8 if p.reveal[2] == "carve" else 3))
                 alpha = alpha * ((xx + wob) < u * (ww + 60) - 30)
             x0, y0 = round(st["x"] - a.shape[1] / 2), round(st["y"] - a.shape[0] / 2)
+            if self.breath and p.boil > 0:                                       # a re-pulled print sits up to 1 px off
+                hh_ = zlib.crc32(f"{p.name}|{k_draw}".encode()) & 0xffff; x0 += (hh_ % 3) - 1; y0 += ((hh_ // 3) % 3) - 1
             X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(1920, x0 + a.shape[1]), min(1080, y0 + a.shape[0])
             if X1 <= X0 or Y1 <= Y0:
                 continue
@@ -234,7 +271,7 @@ class Scene:
                 canvas[Y0:Y1, X0:X1] = dst * (1 - al) + dst * src / 255 * al
             else:
                 canvas[Y0:Y1, X0:X1] = dst * (1 - al) + src * al
-        z, cx, cy = self._cam(t)
+        z, cx, cy = self._cam(t_real)                                            # the camera glides on every frame
         if z > 1.001:
             w, h = 1920 / z, 1080 / z
             x0 = min(max(cx - w / 2, 0), 1920 - w); y0 = min(max(cy - h / 2, 0), 1080 - h)
@@ -259,10 +296,12 @@ class Scene:
     def render(self, out_dir, name, paper_path):
         """renders once per spec (hash-named): returns (mp4 path, events)"""
         self.check_colour_events()
-        h = hashlib.sha1(json.dumps([self.dur, self.spec], default=str).encode()).hexdigest()[:10]
+        h = hashlib.sha1(json.dumps([self.dur, self.spec, self.clock, self.breath, 2], default=str).encode()).hexdigest()[:10]
         out = os.path.join(out_dir, f"{name}_motion_{h}.mp4")
         if not os.path.exists(out):
             paper = np.asarray(Image.open(paper_path).convert("RGB").resize((1920, 1080)), float)
+            if self.breath and not self.reverse:                                 # the paper's grain changes each drawing
+                paper = [paper, np.roll(paper, (7, 11), (0, 1)), np.roll(paper[:, ::-1], (3, -5), (0, 1))]
             n = int(round(self.dur * self.fps))
             ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1920x1080", "-r", str(self.fps), "-i", "-",
                                    "-c:v", "libx264", "-crf", "17", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
