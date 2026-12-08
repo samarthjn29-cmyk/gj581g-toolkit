@@ -43,6 +43,11 @@ SAFF = np.array([232, 169, 42], float)
 # flat prints each as its own second block (rough edge, 3 px misregistration, under the key block)
 SUBJECT = {"cone_L": (157, 36, 11), "cone_M": (83, 145, 100), "cone_S": (21, 77, 174), "geranium": (235, 127, 172),
            "dalton_sky": (142, 197, 234)}
+# object inks (Sam, 8 Dec 2026, v1 notes: "show other things with their color itself instead of using black everywhere"):
+# a drawn object prints in its own colour (scarlet cloth and cherries, green leaves, brown wood). Natural colour only,
+# never a meaning cue on its own (scarlet and leaf look alike to a deutan: the film's own point; labels carry the name).
+OBJECT = {"obj_scarlet": (222, 79, 44), "obj_leaf": (134, 154, 58), "obj_wood": (110, 68, 38), "obj_blue": (68, 137, 204), "obj_jelly": (127, 196, 174)}
+SUBJECT.update(OBJECT)
 args = sys.argv[1:]
 mode = args[0]
 opt = lambda k, d: type(d)(args[args.index(k) + 1]) if k in args else d

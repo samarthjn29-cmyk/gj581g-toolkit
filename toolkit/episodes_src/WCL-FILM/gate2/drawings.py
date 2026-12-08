@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 INK, SF, WH, GREY, LGREY = (30, 23, 18), (232, 169, 42), (255, 255, 255), (128, 128, 128), (185, 185, 185)
 PINK, SKY = (235, 127, 172), (142, 197, 234)
+# object inks (Sam, 8 Dec 2026: "show other things with their color itself instead of using black everywhere")
+SC, LEAF, WOOD, BLUE, JELLY = (222, 79, 44), (134, 154, 58), (110, 68, 38), (68, 137, 204), (127, 196, 174)
 
 
 # ---------------------------------------------------------------- the eye and the window
@@ -49,12 +51,14 @@ def forceps(d, w, h):
     for k in range(6): d.line([(w * (0.47 - k * 0.03), h * (0.15 + k * 0.12)), (w * (0.53 + k * 0.03), h * (0.15 + k * 0.12))], fill=WH, width=3)
 
 
-def swatch_cloth(d, w, h):
-    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).ellipse((0, 0, w, h), fill=255)
+def swatch_cloth(d, w, h, col=SC, clip=True):
+    """the scarlet cloth (v2: printed in its own scarlet, Sam's v1 note), weave cut in key-ink lines"""
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).ellipse((0, 0, w, h), fill=255) if clip else ImageDraw.Draw(m).rectangle((0, 0, w, h), fill=255)
     c = Image.new("RGB", (w, h), WH); dd = ImageDraw.Draw(c)
-    pts = [(w * x / 20, h * 0.22 + 26 * math.sin(x / 3)) for x in range(21)] + [(w * x / 20, h * 0.78 + 26 * math.sin(x / 3)) for x in range(20, -1, -1)]
-    dd.polygon(pts, fill=INK)
-    for x in range(1, 20, 2): dd.line([(w * x / 20, h * 0.3), (w * x / 20 + 34, h * 0.7)], fill=GREY, width=9)
+    pts = [(w * x / 20, h * 0.18 + 22 * math.sin(x / 3)) for x in range(21)] + [(w * x / 20, h * 0.82 + 22 * math.sin(x / 3)) for x in range(20, -1, -1)]
+    dd.polygon(pts, fill=col)
+    for x in range(1, 20, 2): dd.line([(w * x / 20, h * 0.28), (w * x / 20 + 30, h * 0.72)], fill=INK, width=5)
+    for y in (0.36, 0.5, 0.64): dd.line([(w * 0.04, h * y + 10), (w * 0.96, h * y - 10)], fill=INK, width=3)
     d._image.paste(c, (0, 0), m)
 
 
@@ -67,7 +71,7 @@ def glyph(ch, size, col, face="headline"):
 
 
 def board(d, w, h):
-    d.rectangle((0, 0, w, h), fill=INK); d.rectangle((30, 30, w - 30, h - 30), fill=GREY)
+    d.rectangle((0, 0, w, h), fill=WOOD, outline=INK, width=10); d.rectangle((34, 34, w - 34, h - 34), fill=GREY)
     for k in range(140):
         x = 44 + (k * 97) % (w - 88); y = 44 + (k * 53) % (h - 88); d.ellipse((x, y, x + 10, y + 10), fill=INK)
 
@@ -110,13 +114,13 @@ def geranium(d, w, h, col=PINK, stem=True):
 
 
 def pot(d, w, h):
-    d.polygon([(w * 0.1, 0), (w * 0.9, 0), (w * 0.76, h), (w * 0.24, h)], fill=INK)
-    d.rectangle((w * 0.06, 0, w * 0.94, h * 0.16), fill=INK)
-    for k in range(5): d.line([(w * (0.22 + k * 0.14), h * 0.24), (w * (0.27 + k * 0.12), h * 0.92)], fill=GREY, width=10)
+    d.polygon([(w * 0.1, 0), (w * 0.9, 0), (w * 0.76, h), (w * 0.24, h)], fill=WOOD, outline=INK, width=8)
+    d.rectangle((w * 0.06, 0, w * 0.94, h * 0.16), fill=WOOD, outline=INK, width=8)
+    for k in range(5): d.line([(w * (0.22 + k * 0.14), h * 0.24), (w * (0.27 + k * 0.12), h * 0.92)], fill=INK, width=5)
 
 
 def diary(d, w, h):
-    d.rectangle((0, 0, w, h), fill=INK); d.rectangle((22, 22, w - 22, h - 22), fill=WH)
+    d.rectangle((0, 0, w, h), fill=WOOD, outline=INK, width=8); d.rectangle((26, 22, w - 22, h - 22), fill=WH)
     for k in range(9): d.line([(44, 60 + k * (h - 100) / 9), (w - 44, 60 + k * (h - 100) / 9)], fill=GREY, width=6)
     d.rectangle((0, 0, 30, h), fill=INK)
 
@@ -217,31 +221,40 @@ def man_front(d, w, h, squint=False):
     for k in range(4): d.line([(cx - w * 0.3 + k * w * 0.2, h * 0.5), (cx - w * 0.33 + k * w * 0.22, h * 0.97)], fill=GREY, width=8)
 
 
-def stockings(d, w, h, col=INK):
+def stockings(d, w, h, col=SC):
     for x0 in (0.18, 0.56):
         d.polygon([(w * x0, 0), (w * (x0 + 0.24), 0), (w * (x0 + 0.22), h * 0.8), (w * (x0 + 0.3), h * 0.92), (w * (x0 + 0.26), h), (w * (x0 + 0.04), h), (w * (x0 + 0.02), h * 0.8)], fill=col)
-        for k in range(6): d.line([(w * (x0 + 0.04), h * (0.08 + k * 0.12)), (w * (x0 + 0.2), h * (0.08 + k * 0.12))], fill=GREY, width=6)
+        for k in range(6): d.line([(w * (x0 + 0.04), h * (0.08 + k * 0.12)), (w * (x0 + 0.2), h * (0.08 + k * 0.12))], fill=INK, width=4)
 
 
 def cherry(d, w, h):
-    d.line([(w * 0.5, h * 0.05), (w * 0.3, h * 0.5)], fill=INK, width=10); d.line([(w * 0.5, h * 0.05), (w * 0.72, h * 0.52)], fill=INK, width=10)
-    d.ellipse((w * 0.5, 0, w * 0.75, h * 0.14), fill=INK)
+    """red cherries (v2, Sam's v1 note: "the cherry can actually be shown as red"): scarlet fruit with key-ink contour
+    cuts round the form, green stalks and leaf"""
+    d.line([(w * 0.5, h * 0.05), (w * 0.3, h * 0.5)], fill=LEAF, width=12); d.line([(w * 0.5, h * 0.05), (w * 0.72, h * 0.52)], fill=LEAF, width=12)
+    d.polygon([(w * 0.5, h * 0.04), (w * 0.66, -2), (w * 0.86, h * 0.05), (w * 0.68, h * 0.13)], fill=LEAF, outline=INK, width=5)
+    d.line([(w * 0.52, h * 0.05), (w * 0.84, h * 0.05)], fill=INK, width=4)
     for cx in (0.3, 0.72):
-        d.ellipse((w * cx - w * 0.22, h * 0.45, w * cx + w * 0.22, h * 0.95), fill=INK)
-        d.ellipse((w * cx - w * 0.12, h * 0.55, w * cx - w * 0.04, h * 0.65), fill=WH)
+        bb = (w * cx - w * 0.22, h * 0.45, w * cx + w * 0.22, h * 0.95)
+        d.ellipse(bb, fill=SC, outline=INK, width=8)
+        for k in range(3):                                           # contour cuts following the round fruit
+            r = 0.16 - k * 0.045
+            d.arc((w * cx - w * r, h * (0.7 - r * 1.1), w * cx + w * r, h * (0.7 + r * 1.1)), 20, 150, fill=INK, width=5)
+        d.ellipse((w * cx - w * 0.12, h * 0.55, w * cx - w * 0.04, h * 0.63), fill=WH)
 
 
 def grass(d, w, h):
     for k in range(13):
-        x = w * (0.08 + k * 0.07); d.polygon([(x - 14, h), (x + 14, h), (x + (k % 3 - 1) * 30, h * (0.1 + (k % 4) * 0.08))], fill=INK)
+        x = w * (0.08 + k * 0.07); d.polygon([(x - 26, h), (x + 26, h), (x + (k % 3 - 1) * 30, h * (0.1 + (k % 4) * 0.08))], fill=LEAF, outline=INK, width=4)
     d.rectangle((0, h * 0.9, w, h), fill=INK)
 
 
 def sky_icon(d, w, h):
-    d.rectangle((0, 0, w, h), fill=INK); d.rectangle((14, 14, w - 14, h - 14), fill=WH)
-    for k, (x, y, r) in enumerate([(0.3, 0.45, 0.14), (0.45, 0.38, 0.18), (0.6, 0.45, 0.13)]):
-        d.ellipse((w * x - w * r, h * y - w * r * 0.7, w * x + w * r, h * y + w * r * 0.7), fill=GREY)
-    for k in range(5): d.line([(30, h * (0.7 + k * 0.05)), (w - 30, h * (0.7 + k * 0.05))], fill=LGREY, width=4)
+    """a daylight sky (v2: blue, Sam's v1 note) with white cut clouds and a green hill line"""
+    d.rectangle((0, 0, w, h), fill=INK); d.rectangle((14, 14, w - 14, h - 14), fill=BLUE)
+    for k, (x, y, r) in enumerate([(0.3, 0.42, 0.14), (0.45, 0.35, 0.18), (0.62, 0.42, 0.13)]):
+        d.ellipse((w * x - w * r, h * y - w * r * 0.7, w * x + w * r, h * y + w * r * 0.7), fill=WH)
+    for k in range(4): d.line([(w * 0.2, h * (0.5 + k * 0.05)), (w * 0.8, h * (0.5 + k * 0.05))], fill=WH, width=3)
+    d.chord((-w * 0.2, h * 0.72, w * 1.2, h * 1.3), 180, 360, fill=LEAF, outline=INK, width=6)
 
 
 def man_icon(d, w, h, col=INK):
@@ -272,20 +285,30 @@ def man_front_full(d, w, h):
 
 
 def tag(d, w, h):
-    d.polygon([(0, h * 0.5), (w * 0.2, 0), (w, 0), (w, h), (w * 0.2, h)], fill=INK)
-    d.ellipse((w * 0.12, h * 0.4, w * 0.22, h * 0.6), fill=WH)
-    for k in range(3): d.line([(w * 0.34, h * (0.3 + k * 0.2)), (w * 0.9, h * (0.3 + k * 0.2))], fill=GREY, width=10)
+    """a colour-name tag (v2, Sam's v1 note "everything is just black"): a cream card tag with a key-ink edge, a string
+    through its eyelet, the name SCARLET written on it and a scarlet swatch stripe"""
+    d.polygon([(4, h * 0.5), (w * 0.2, 6), (w - 6, 6), (w - 6, h - 6), (w * 0.2, h - 6)], fill=WH, outline=INK, width=10)
+    d.ellipse((w * 0.11, h * 0.41, w * 0.21, h * 0.59), fill=INK); d.ellipse((w * 0.135, h * 0.45, w * 0.185, h * 0.55), fill=WH)
+    d.line([(w * 0.16, h * 0.5), (0, h * 0.2)], fill=WOOD, width=7)
+    d.rectangle((w * 0.3, h * 0.62, w * 0.9, h * 0.8), fill=SC, outline=INK, width=5)
+    from lino_motion import FONTS
+    f = ImageFont.truetype(FONTS["headline"], int(h * 0.26))
+    d.text((w * 0.3, h * 0.2), "scarlet", font=f, fill=INK)
 
 
 def tin(d, w, h):
-    d.rectangle((w * 0.1, h * 0.2, w * 0.9, h), fill=INK); d.ellipse((w * 0.1, h * 0.1, w * 0.9, h * 0.3), fill=GREY, outline=INK, width=10)
-    d.arc((w * 0.2, -h * 0.15, w * 0.8, h * 0.35), 180, 360, fill=INK, width=10)
-    d.polygon([(w * 0.3, h * 0.2), (w * 0.45, h * 0.2), (w * 0.4, h * 0.45)], fill=GREY)
-    for k in range(4): d.line([(w * 0.2, h * (0.45 + k * 0.13)), (w * 0.8, h * (0.45 + k * 0.13))], fill=GREY, width=8)
+    """an open tin of scarlet paint with a wooden-handled brush in it (v2): grey metal in carved tint, scarlet paint
+    surface and a drip, brush bristles dipped"""
+    d.rectangle((w * 0.1, h * 0.3, w * 0.9, h), fill=LGREY, outline=INK, width=10)
+    for k in range(4): d.line([(w * 0.14, h * (0.5 + k * 0.12)), (w * 0.86, h * (0.5 + k * 0.12))], fill=INK, width=4)
+    d.ellipse((w * 0.1, h * 0.2, w * 0.9, h * 0.4), fill=SC, outline=INK, width=10)
+    d.rounded_rectangle((w * 0.24, h * 0.36, w * 0.32, h * 0.62), 12, fill=SC)
+    d.polygon([(w * 0.52, h * 0.3), (w * 0.66, h * 0.3), (w * 0.72, h * 0.16), (w * 0.58, h * 0.14)], fill=SC, outline=INK, width=5)
+    d.polygon([(w * 0.58, h * 0.14), (w * 0.72, h * 0.16), (w * 0.9, -2), (w * 0.8, -2)], fill=WOOD, outline=INK, width=5)
 
 
-def cross(d, w, h):
-    d.line([(10, 10), (w - 10, h - 10)], fill=INK, width=26); d.line([(w - 10, 10), (10, h - 10)], fill=INK, width=26)
+def cross(d, w, h, col=INK):
+    d.line([(10, 10), (w - 10, h - 10)], fill=col, width=30); d.line([(w - 10, 10), (10, h - 10)], fill=col, width=30)
 
 
 def frame_box(d, w, h):
@@ -310,7 +333,7 @@ def arrow(d, w, h, col=SF):
 
 
 def shelf(d, w, h):
-    d.rectangle((0, h - 46, w, h - 10), fill=INK)
+    d.rectangle((0, h - 46, w, h - 10), fill=WOOD, outline=INK, width=6)
     for k in range(8): d.line([(k * w / 8, h - 40), (k * w / 8 + 40, h - 16)], fill=GREY, width=5)
 
 
@@ -323,7 +346,7 @@ def jar(d, w, h):
 
 
 def ruler(d, w, h):
-    d.rectangle((0, h * 0.45, w, h * 0.56), fill=INK)
+    d.rectangle((0, h * 0.45, w, h * 0.6), fill=WOOD, outline=INK, width=5)
     for k in range(16): x = w * k / 15; d.rectangle((x - 4, h * 0.18 if k in (0, 15) else h * 0.32, x + 4, h * 0.45), fill=INK)
 
 
@@ -361,8 +384,8 @@ def shop_window(d, w, h):
 
 
 def shutter(d, w, h):
-    d.rectangle((0, 0, w, h), fill=INK)
-    for k in range(7): d.line([(20, 30 + k * (h - 60) / 7), (w - 20, 30 + k * (h - 60) / 7)], fill=GREY, width=8)
+    d.rectangle((0, 0, w, h), fill=WOOD, outline=INK, width=14)
+    for k in range(7): d.line([(20, 30 + k * (h - 60) / 7), (w - 20, 30 + k * (h - 60) / 7)], fill=INK, width=6)
     d.ellipse((w * 0.6, h * 0.4, w * 0.68, h * 0.46), fill=WH)
 
 
@@ -379,3 +402,63 @@ def neq(d, w, h, eq=False):
 
 def tick(d, w, h):
     d.line([(w * 0.08, h * 0.55), (w * 0.38, h * 0.88), (w * 0.94, h * 0.08)], fill=INK, width=30)
+
+
+# ---------------------------------------------------------------- v2 additions (8 Dec 2026)
+def surgeon_profile(d, w, h):
+    """a man in profile facing right, bringing something up to his eye (v2: Sam's v1 note, the viewer must see someone
+    looking THROUGH the window): brow, nose, lips, chin, ear, tied-back hair, stock and coat collar; eye open, saffron
+    sight line is a separate piece"""
+    f = lambda pts: [(w * x, h * y) for x, y in pts]
+    d.polygon(f([(0.30, 0.06), (0.52, 0.03), (0.66, 0.10), (0.72, 0.22), (0.72, 0.30), (0.80, 0.38), (0.74, 0.41), (0.75, 0.46),
+                 (0.72, 0.49), (0.73, 0.53), (0.68, 0.58), (0.60, 0.60), (0.55, 0.70), (0.30, 0.72), (0.22, 0.50), (0.20, 0.25)]), fill=WH, outline=INK)
+    d.polygon(f([(0.30, 0.06), (0.52, 0.03), (0.62, 0.08), (0.50, 0.12), (0.36, 0.20), (0.30, 0.36), (0.20, 0.42), (0.14, 0.30), (0.18, 0.14)]), fill=INK)   # hair
+    d.ellipse(f([(0.06, 0.34), (0.18, 0.46)])[0] + f([(0.18, 0.46)])[0], fill=INK)                                                                        # queue
+    for k in range(5):
+        d.line(f([(0.22 + k * 0.05, 0.10 + k * 0.01), (0.20 + k * 0.03, 0.36)]), fill=WH, width=4)
+    d.ellipse(f([(0.32, 0.30)])[0] + f([(0.40, 0.42)])[0], fill=INK); d.arc(f([(0.34, 0.32)])[0] + f([(0.38, 0.40)])[0], 300, 120, fill=WH, width=4)  # ear
+    d.line(f([(0.58, 0.24), (0.70, 0.22)]), fill=INK, width=9)                                                                                            # brow
+    d.ellipse(f([(0.62, 0.26)])[0] + f([(0.68, 0.30)])[0], fill=INK)                                                                                      # eye
+    d.line(f([(0.70, 0.49), (0.66, 0.50)]), fill=INK, width=6)                                                                                            # lips
+    d.polygon(f([(0.26, 0.66), (0.60, 0.62), (0.66, 0.74), (0.30, 0.80)]), fill=WH, outline=INK, width=10)                                                # stock
+    d.polygon(f([(0.0, 1.0), (0.10, 0.74), (0.30, 0.70), (0.70, 0.78), (0.95, 1.0)]), fill=INK)                                                          # coat
+    for k in range(5): d.line(f([(0.12 + k * 0.14, 0.84), (0.10 + k * 0.16, 1.0)]), fill=GREY, width=8)
+    for k in range(4): d.line(f([(0.66 - k * 0.02, 0.30 + k * 0.06), (0.62 - k * 0.03, 0.34 + k * 0.06)]), fill=LGREY, width=4)                       # cheek cuts
+
+
+def sightline(d, w, h, col=SF):
+    for k in range(0, int(w), 46): d.rectangle((k, h * 0.3, min(w, k + 26), h * 0.7), fill=col)
+
+
+def brayer(d, w, h):
+    """the hand roller that inks the block: a black rubber roller in a wooden handle (rolled across on the turns)"""
+    d.rounded_rectangle((w * 0.02, h * 0.55, w * 0.62, h * 0.95), 30, fill=INK)
+    for k in range(6): d.line([(w * (0.06 + k * 0.1), h * 0.6), (w * (0.08 + k * 0.1), h * 0.9)], fill=GREY, width=5)
+    d.line([(w * 0.62, h * 0.75), (w * 0.72, h * 0.75), (w * 0.86, h * 0.2)], fill=INK, width=14)
+    d.line([(w * 0.02, h * 0.75), (w * -0.02, h * 0.75)], fill=INK, width=14)
+    d.rounded_rectangle((w * 0.80, 0, w * 0.98, h * 0.3), 20, fill=WOOD, outline=INK, width=6)
+
+
+def eye_clean(d, w, h, part="whole", jelly=False):
+    """a CLEAN linocut eye in section, side-on, cornea to the left (Sam, 8 Dec 2026: "make the eye a much cleaner linocut
+    picture"; "to show the liquid in the eye we can use a different color"): bold flat shapes, a thick key-ink wall,
+    three contour cuts only, the lens and iris clear, the optic nerve to the right; jelly=True fills the inside with
+    the jelly ink. part: 'whole', 'front' (all left of the cut) or 'back' (right of it), for the opening cut."""
+    cx, cy, r = w * 0.52, h * 0.5, min(w, h) * 0.42
+    wall = r * 0.11
+    d.rectangle((cx + r * 0.7, cy - r * 0.13, w, cy + r * 0.13), fill=INK)                       # optic nerve
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=INK)                                        # the wall (sclera)
+    d.ellipse((cx - r * 1.16, cy - r * 0.5, cx - r * 0.62, cy + r * 0.5), fill=INK)              # cornea bulge
+    d.ellipse((cx - r * 1.16 + wall * 0.8, cy - r * 0.5 + wall * 0.8, cx - r * 0.62 - wall * 0.2, cy + r * 0.5 - wall * 0.8), fill=WH)
+    d.ellipse((cx - r + wall, cy - r + wall, cx + r - wall, cy + r - wall), fill=JELLY if jelly else WH)
+    d.rectangle((cx - r * 0.86, cy - r * 0.62, cx - r * 0.74, cy - r * 0.2), fill=INK)          # iris, top and bottom
+    d.rectangle((cx - r * 0.86, cy + r * 0.2, cx - r * 0.74, cy + r * 0.62), fill=INK)
+    d.ellipse((cx - r * 0.78, cy - r * 0.3, cx - r * 0.42, cy + r * 0.3), fill=WH, outline=INK, width=int(wall * 0.55))   # lens
+    for k in range(3):                                                                           # three clean contour cuts in the wall
+        rr = r - wall * (0.28 + k * 0.22)
+        d.arc((cx - rr, cy - rr, cx + rr, cy + rr), 215 + k * 6, 325 - k * 6, fill=WH, width=3)
+        d.arc((cx - rr, cy - rr, cx + rr, cy + rr), 35 + k * 6, 145 - k * 6, fill=WH, width=3)
+    d.ellipse((cx + r * 0.62, cy - r * 0.08, cx + r * 0.78, cy + r * 0.08), fill=SF)              # where the nerve leaves (the one saffron)
+    cut = cx + r * 0.35
+    if part == "front": d.rectangle((cut, 0, w, h), fill=WH)
+    if part == "back": d.rectangle((0, 0, cut + 6, h), fill=WH)

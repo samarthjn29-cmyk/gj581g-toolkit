@@ -36,6 +36,7 @@ PAPER = np.array([239, 230, 210.])
 INK_C, SAFF_C, WHITE = (30, 23, 18), (232, 169, 42), (255, 255, 255)
 SUBJECT_C = [(157, 36, 11), (83, 145, 100), (21, 77, 174), (235, 127, 172), (142, 197, 234)]   # linocut_kit.INKS subject inks
 SUBJECT_N = ["cone_L", "cone_M", "cone_S", "geranium", "dalton_sky"]
+OBJECT_C = [(222, 79, 44), (134, 154, 58), (110, 68, 38), (68, 137, 204), (127, 196, 174)]           # linocut.OBJECT: scarlet, leaf, wood (8 Dec 2026)
 FONTS = {"headline": os.path.join(HERE, "..", "..", "public", "fonts", "fraunces-latin-600-normal.woff2"),
          "mono": os.path.join(HERE, "..", "..", "public", "fonts", "jetbrains-mono-latin-500-normal.woff2")}
 ease = lambda u: 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, u)))
@@ -84,7 +85,7 @@ class Scene:
 
     # ---------------------------------------------------------------- printing the blocks (once each)
     def _printed(self, key, make_src, mode, flags, n):
-        out = []
+        out, files = [], []
         for k in range(n):
             h = hashlib.sha1(f"{key}|{mode}|{flags}|{k}|{'rev' if self.reverse else ''}".encode()).hexdigest()[:12]
             p = os.path.join(self.cache, f"{h}.png")
@@ -100,13 +101,15 @@ class Scene:
                 ink_a = np.clip((PAPER.mean() - lum - 45) / 35, 0, 1)
                 saff_a = np.clip((70 - np.sqrt(((im - np.array(SAFF_C, float)) ** 2).sum(-1))) / 30, 0, 1)
                 # subject-ink blocks (cone inks, geranium pink: colour study 7 Dec 2026) are printed too, light or dark
-                subj_a = np.max([np.clip((70 - np.sqrt(((im - np.array(c, float)) ** 2).sum(-1))) / 30, 0, 1) for c in SUBJECT_C], axis=0)
+                subj_a = np.max([np.clip((70 - np.sqrt(((im - np.array(c, float)) ** 2).sum(-1))) / 30, 0, 1) for c in SUBJECT_C + OBJECT_C], axis=0)
                 alpha = np.maximum(np.maximum(ink_a, saff_a), subj_a)
                 if self.reverse:                                   # white-line shot: the key ink prints as cut paper lines
                     k_ = np.clip(ink_a - np.maximum(saff_a, subj_a), 0, 1)[..., None]
                     im = im * (1 - k_) + PAPER[None, None, :] * k_
                 Image.fromarray(np.dstack([im, alpha * 255]).astype(np.uint8), "RGBA").save(p)
             out.append(np.asarray(Image.open(p).convert("RGBA")))
+            files.append(os.path.basename(p))
+        self._last_files = files
         return out
 
     def piece(self, name, draw, size, variants=3, boil=8, cuts=1.0, calm=False, blend="normal"):
@@ -193,6 +196,151 @@ class Scene:
         a.fit_map = b.fit_map = lambda x, y: (ox + (x - cx0) * s, oy + (y - cy0) * s)
         a.subject = b.subject = set()
         self.pieces += [a, b]; self.spec.append(["photo", name, key]); return a, b
+
+    # ---------------------------------------------------------------- v2 frame upgrades (Sam, 8 Dec 2026, all four chosen)
+    def ground(self, name, image_path=None, draw=None, crop=None, levels="0.12,0.48", colour=True, variants=3, boil=4,
+               proof=False, press_mode=None, quiet=None):
+        """FULL FRAMES: a carved scene behind the shot (room, street, sky, desk), so no made shot is one drawing on bare
+        paper. Either a public-domain period engraving carved through the press (image_path + crop, cover-fit to
+        1920x1080; CARVED FROM REAL ENGRAVINGS), or our own scene drawing (draw(d, w, h) with greys the flat press cuts
+        into line tints). Lies under every other piece; a full opaque sheet. proof=True also returns a pale first proof
+        state (see proof_in)."""
+        if image_path:
+            def make():
+                im = Image.open(image_path).convert("RGB")
+                if crop: im = im.crop(crop)
+                s = max(1920 / im.width, 1080 / im.height); im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+                ox, oy = (im.width - 1920) // 2, (im.height - 1080) // 2
+                im = im.crop((ox, oy, ox + 1920, oy + 1080))
+                if press_mode == "reverse":                    # calm the plate's aquatint grain so the white lines read clean
+                    from PIL import ImageFilter, ImageOps
+                    im = ImageOps.autocontrast(im.filter(ImageFilter.MedianFilter(7)), cutoff=2)
+                return im
+            key = hashlib.sha1(open(image_path, "rb").read()).hexdigest() + f"|{crop}"
+            mode, flags = "carve", ("--levels", levels) + (("--colour",) if colour is True else ())
+        else:
+            def make():
+                c = Image.new("RGB", (1920, 1080), WHITE); draw(ImageDraw.Draw(c), 1920, 1080); return c
+            key = hashlib.sha1(make().tobytes()).hexdigest(); mode, flags = "flat", ()
+        if press_mode == "plate" and image_path:         # the period plate AS IT IS (Sam, 8 Dec 2026: "I like these old paintings and if we can
+            a_ = np.asarray(make(), float) / 255           # use them as it is anywhere then we should"): its own hand colouring printed on our paper
+            a_ = np.clip((a_ - 0.5) * 1.1 + 0.5, 0, 1); lum = a_.mean(-1, keepdims=True); a_ = np.clip(lum + (a_ - lum) * 1.25, 0, 1)
+            paper = np.asarray(Image.open(os.path.join(HERE, "..", "..", "public", "assets", "sources", "linocut", "paper.jpg")).convert("RGB").resize((1920, 1080)), float)
+            v = np.dstack([np.clip(a_ * paper, 0, 255), np.full((1080, 1920), 255.)]).astype(np.uint8)
+            p = Piece(name, [v], boil=0); p.subject = set(); p.is_ground = True
+            self.pieces.insert(0, p); self.spec.append(["plate", name, key])
+            if not proof: return p
+            q = Piece(name + "_proof1", [(v.astype(float) * [0.3, 0.3, 0.3, 1] + np.r_[PAPER, 0] * [0.7, 0.7, 0.7, 0]).astype(np.uint8)], boil=0)
+            q.subject = set(); q.is_ground = True; self.pieces.insert(0, q); self.spec.append(["proof1", name]); return p, q
+        if press_mode == "reverse":                      # a white-line scene: the whole sheet is the cut block
+            mode, flags = "reverse", (("--quiet", quiet) if quiet else ())
+        rv, self.reverse = self.reverse, False
+        raw = self._printed(key + "|ground", make, mode, flags, variants)
+        self.reverse = rv
+        # a ground is the whole printed sheet (its own paper grain, colour block and cuts), fully opaque
+        vs = [np.dstack([np.asarray(Image.open(os.path.join(self.cache, f)).convert("RGB")), np.full((1080, 1920), 255, np.uint8)])
+              for f in self._last_files]
+        if colour == "own" and image_path:               # the carved key over the plate's own hand colouring (Sam, 8 Dec 2026: more colour)
+            src = np.asarray(make(), float) / 255
+            lum = src.mean(-1, keepdims=True); src = np.clip(lum + (src - lum) * 1.6, 0, 1)
+            tintc = 0.42 + 0.58 * src                                            # printed light, like a colour block under the key
+            vs = [np.dstack([np.clip(v[..., :3].astype(float) * tintc, 0, 255), v[..., 3]]).astype(np.uint8) for v in vs]
+            self.spec.append(["ownc", name])
+        p = Piece(name, vs, boil=boil); p.subject = set(); p.is_ground = True
+        self.pieces.insert(0, p); self.spec.append(["ground", name, key, mode, flags, variants, boil])
+        if not proof:
+            return p
+        pale = []                                       # first proof state: the key block pulled pale, as a light first pull
+        for v in vs:
+            a = v.astype(float); a[..., :3] = a[..., :3] * 0.32 + PAPER[None, None, :] * 0.68
+            pale.append(a.astype(np.uint8))
+        q = Piece(name + "_proof1", pale, boil=boil); q.subject = set(); q.is_ground = True
+        self.pieces.insert(0, q); self.spec.append(["proof1", name])
+        return p, q
+
+    def figure(self, name, image_path, crop, height, mirror=False, mode="ink", colour=True, variants=2, boil=4, levels="0.12,0.48"):
+        """CARVED FROM REAL ENGRAVINGS (Sam, 8 Dec 2026: "We can draw the characters in a much better way"): a person cut
+        out of a public-domain period plate (rembg mask of the crop), printed through the press in the key ink over the
+        plate's own colours (mode ink --colour; carve for a cut look), standing on the scene as a cut-out. height: px on
+        screen. Never a likeness of a named person: the figure is a period figure."""
+        im = Image.open(image_path).convert("RGB").crop(crop)
+        if mirror: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        s = height / im.height; im = im.resize((max(1, round(im.width * s)), height), Image.LANCZOS)
+        key = hashlib.sha1(open(image_path, "rb").read()).hexdigest()[:16] + f"|{crop}|{height}|{mirror}"
+        mp = os.path.join(self.cache, "mask_" + hashlib.sha1(key.encode()).hexdigest()[:12] + ".png")
+        if not os.path.exists(mp):
+            from rembg import remove, new_session
+            if not hasattr(Scene, "_rembg"): Scene._rembg = new_session("u2net")
+            remove(im, session=Scene._rembg, only_mask=True).save(mp)
+        from scipy import ndimage as ndi
+        m = np.asarray(Image.open(mp).convert("L"), float) / 255
+        m = ndi.gaussian_filter((m > 0.5).astype(float), 1.0)
+        out = []
+        for k in range(variants):
+            h_ = hashlib.sha1(f"fig|{key}|{mode}|{colour}|{levels}|{k}".encode()).hexdigest()[:12]
+            p = os.path.join(self.cache, f"{h_}.png")
+            if not os.path.exists(p) and mode == "own":      # the plate's own hand colouring, printed on our paper (multiply), a touch richer
+                a_ = np.asarray(im, float) / 255
+                a_ = np.clip((a_ - 0.5) * 1.18 + 0.5, 0, 1)
+                lum = a_.mean(-1, keepdims=True); a_ = np.clip(lum + (a_ - lum) * 1.45, 0, 1)
+                Image.fromarray((a_ * PAPER[None, None, :]).astype(np.uint8)).save(p)
+            if not os.path.exists(p):
+                with tempfile.TemporaryDirectory() as td:
+                    src = Image.new("RGB", im.size, WHITE); src.paste(im, (0, 0), Image.fromarray((m * 255).astype(np.uint8)))
+                    sp = os.path.join(td, "s.png"); src.save(sp); op = os.path.join(td, "o.jpg")
+                    fl = ["--w", str(im.width), "--seed", str(self.seed * 100 + k)] + (["--colour"] if colour else []) + (["--levels", levels] if mode == "carve" else [])
+                    _press(mode, sp, op, *fl)
+                    Image.open(op).convert("RGB").save(p)
+            rgb = np.asarray(Image.open(p).convert("RGB"))
+            out.append(np.dstack([rgb, (m * 255).astype(np.uint8)]))
+        q = Piece(name, out, boil=boil); q.subject = set(); self.pieces.append(q)
+        self.spec.append(["figure", name, key, mode, colour, variants, levels]); return q
+
+    def proof_in(self, full, pale, t_pale, t_full, sec=1.0):
+        """PROOF STATES: the print builds state by state: the pale first pull is pressed at t_pale, then the full key
+        block is rolled over it at t_full along the gouged edge (roller sound)."""
+        self.land(pale, t_pale, 960, 540, sound="set")
+        self.ink_in(full, t_full, sec, 960, 540, sound="roller")
+
+    def cutout(self, p, px=12, colour=None):
+        """a drawing laid over a carved ground is cut out with a paper border (as a cut-paper print laid on the scene),
+        so the object reads against busy cuts. Rough edge, done once per printed variant."""
+        from scipy import ndimage as ndi
+        col = np.array(colour if colour is not None else PAPER, float)
+        out = []
+        for k, v in enumerate(p.v):
+            a = v.astype(float); al = a[..., 3] / 255
+            pad = px + 4
+            big = np.zeros((a.shape[0] + 2 * pad, a.shape[1] + 2 * pad, 4)); big[pad:-pad, pad:-pad] = a
+            alb = big[..., 3] / 255
+            yy, xx = np.mgrid[-px:px + 1, -px:px + 1]; disk = (xx ** 2 + yy ** 2) <= px * px
+            halo = ndi.binary_fill_holes(ndi.binary_dilation(alb > 0.3, structure=disk))     # the whole silhouette is backed by paper
+            rng = np.random.default_rng(k + 11)
+            halo = ndi.binary_opening(halo | (ndi.binary_dilation(halo, iterations=2) & (rng.random(halo.shape) < 0.35)), iterations=1)
+            base = np.zeros_like(big); base[..., :3] = col; base[..., 3] = halo * 255.
+            al2 = alb[..., None]
+            rgb = big[..., :3] * al2 + base[..., :3] * (1 - al2)
+            out.append(np.dstack([rgb, np.maximum(base[..., 3], big[..., 3])]).astype(np.uint8))
+        p.v = out; p.h, p.w = out[0].shape[:2]; self.spec.append(["cutout", p.name, px])
+        return p
+
+    def block_of(self, p, name=None, margin=40):
+        """BLOCK BESIDE ITS PRINT: the carved lino block that printed `p`: mirrored, its raised (printing) parts inked
+        black-brown, the cut-away parts the bare lino, on a bevelled block. Land it beside the print."""
+        a = p.v[0].astype(float); al = a[..., 3] / 255
+        al = al[:, ::-1]
+        h, w = al.shape; H, W = h + 2 * margin, w + 2 * margin
+        LINO, BEVEL, INKED = np.array([139, 118, 92.]), np.array([96, 80, 62.]), np.array([24, 19, 16.])
+        rgb = np.zeros((H, W, 3)) + LINO
+        rng = np.random.default_rng(5)
+        rgb += rng.normal(0, 5, (H, W, 1))                                    # the lino's grain
+        rgb[:10] = rgb[-10:] = BEVEL; rgb[:, :10] = rgb[:, -10:] = BEVEL       # bevelled edge
+        inner = rgb[margin:margin + h, margin:margin + w]
+        inner[:] = inner * (1 - al[..., None]) + INKED * al[..., None]
+        sheen = np.clip(1 - np.abs(np.linspace(-1, 1, W))[None, :] * 0.25, 0.75, 1)   # a soft sheen of wet ink
+        rgb = rgb * sheen[..., None]
+        q = Piece(name or p.name + "_block", [np.dstack([np.clip(rgb, 0, 255), np.full((H, W), 255.)]).astype(np.uint8)], boil=0)
+        q.subject = set(); self.pieces.append(q); self.spec.append(["block", q.name, p.name, margin]); return q
 
     def clone(self, p, name=None):
         q = Piece(name or p.name + "+", p.v, p.blend, p.boil); self.pieces.append(q); self.spec.append(["clone", q.name, p.name]); return q
