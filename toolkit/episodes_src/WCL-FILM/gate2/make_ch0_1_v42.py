@@ -473,9 +473,17 @@ HOLE = (64, 44, 1856, 866); PCX, PCY = 960, 455; PW, PHH = HOLE[2] - HOLE[0], HO
 BASE = HOLE[3]                                                                                    # its bottom edge (a ground line for busts)
 
 
+def paper_bounds(path, dark=110, pad=12):
+    """the paper of a scan: trims dark scanner/binding borders (rows and columns whose mean is below `dark`)"""
+    g = np.asarray(Image.open(path).convert("L"), float); cm, rm = g.mean(0), g.mean(1)
+    xs, ys = np.nonzero(cm > dark)[0], np.nonzero(rm > dark)[0]
+    return (int(xs[0]) + pad, int(ys[0]) + pad, int(xs[-1]) - pad, int(ys[-1]) - pad)
+
+
 def ink_page(S, name, path, h, x, y, t, crop=None, sound="set", r=0.0):
     """real evidence in ONE cut language: the page / portrait printed in our key ink only (no colour block), its own shape"""
     iw, ih = Image.open(path).size
+    if crop is None: crop = paper_bounds(path)                    # H-rule: a scanned page shows only its paper, never the scanner's black
     cw, ch = (crop[2] - crop[0], crop[3] - crop[1]) if crop else (iw, ih)
     size = (int(h * cw / ch), h)
     col, key = S.photo_blocks(name, path, size, fit="contain", crop=crop)
