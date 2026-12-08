@@ -711,6 +711,8 @@ for sid in ORDER:
     if ONLY and sid not in ONLY and not (sid == "F0-L_flower" and "F1-CARD" in ONLY):
         shown["ch1" if sid.startswith("F1") else "ch0"].update(INTRO.get(sid, ()))   # inks this skipped shot introduced
         continue
+    if sid in FOOT and os.environ.get("STILLS") and not os.path.exists(FOOT[sid][0]):
+        print("skip footage (missing)", sid); continue
     if sid in FOOT:
         src, ss, colour = FOOT[sid]; clip = footage(sid, src, ss, colour); ev = [(0.05, "roller")]
         if sid == "F0-L_flower":
