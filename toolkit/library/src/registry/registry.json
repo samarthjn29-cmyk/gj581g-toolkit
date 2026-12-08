@@ -5710,6 +5710,54 @@
    "use": "Best use: mechanisms, counts and analogies the narration describes (copying, doubling, a photocopier, a speck pushed into), each move on the word that names it. Limit: every move is placed on a narration word (no free-running motion); at most one camera push a shot; real photos only through photo_blocks (their own colour and key ink, nothing added, never boiled). Not for: dressing up a real photo or footage (they stay evidence), or text that the narration does not say.",
    "maxBeats": null,
    "maxShare": null
+  },
+  "NAR-014": {
+   "id": "NAR-014",
+   "folder": "12_Narration",
+   "name": "WCL-FILM_Ch0_Eyes_Narration",
+   "paths": [
+    "public/episodes/wcl-film/00_eyes_paced_160wpm.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-FILM chapter 0 only.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "NAR-015": {
+   "id": "NAR-015",
+   "folder": "12_Narration",
+   "name": "WCL-FILM_Ch1_Flower_Narration",
+   "paths": [
+    "public/episodes/wcl-film/01_flower_paced_160wpm.wav"
+   ],
+   "status": "Active",
+   "use": "Best use: WCL-FILM chapter 1 only.",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "MOT-019": {
+   "id": "MOT-019",
+   "folder": "3_Motion",
+   "name": "LinoPeel",
+   "paths": [
+    "scripts/assets/lino_motion.py#peel"
+   ],
+   "status": "Planned",
+   "use": "Best use: WCL-FILM chapter turns only. Limit: max 10 per episode.",
+   "maxBeats": 10,
+   "maxShare": null
+  },
+  "TXT-026": {
+   "id": "TXT-026",
+   "folder": "2_Text",
+   "name": "LinoCaption",
+   "paths": [
+    "scripts/assets/lino_motion.py#caption"
+   ],
+   "status": "Spec Ready",
+   "use": "Best use: labels, short quotes, captions in linocut shots.",
+   "maxBeats": null,
+   "maxShare": null
   }
  }
 }
