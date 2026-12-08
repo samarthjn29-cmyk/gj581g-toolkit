@@ -37,3 +37,8 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 3. **Measured contact, not guessed.** Hands are measured from the cut-out (`hand_tip()`); a held thing hangs from that point. **H9** (in `lino-harmony-check.py`) fails a frame when a held thing is more than 14 px from the fingertips. Candles sit in the socket measured from the candlestick's own pixels.
 4. **Every frame at 100%,** zoomed on hands, contacts and labels, not only on the contact sheet.
 5. **An independent reviewer** (a fresh agent with the checklist: bodies and hands, contact, objects read, overlaps, colour rule, consistency, text) reviews the stills before Sam; every defect it lists is fixed or answered before the sheet goes out.
+
+## Sketch, don't render (Sam, 8 Dec 2026: "we don't need to nail down the details of the objects. A rough sketch or outline can also be good as long as it doesn't look too different.")
+- Props (candle, pot, shelf, jar, plant, book) may be a rough cut outline with a few interior cuts: the gesture of the object, not its detail. Detail is spent only on what the story is about (the flower, Dalton's face, the page that is read).
+- "Not too different" is the test: a sketched prop uses the same key ink, the same line weight band and the same paper as the frame's figures, so it reads as cut on the same block. A prop more detailed than the figure beside it is the error, not one that is rougher.
+- So: when a period plate or photo of an object is hard to cut cleanly, cut a simple outline instead of fighting the mask; never mix a photo-detailed prop with sketched ones in one frame.
