@@ -24,6 +24,10 @@ def check(meta):
         if s.get("type") not in TYPES: F(f"D1 unknown shot type {s.get('type')}")
         spoken = any(t.get("spoken") for t in tx)
         lo, hi = (2.4, 9.0) if s.get("type") not in ("quote_card", "chapter_card") else ((2.0 if spoken else 3.0), 12.0)
+        if s.get("scale") == "detail":   # D2b (Sam, 8 Dec: closer to big channels): a detail insert of the picture just shown
+            lo, hi = 1.2, 3.0
+            prev = shots[shots.index(s) - 1] if shots.index(s) else None
+            if not prev or not s.get("detail_of") or prev.get("src_file") != s.get("detail_of"): F("D2b a detail insert must follow a shot of the same picture")
         if not lo <= dur <= hi: F(f"D2 shot lasts {dur:.1f}s (band {lo}-{hi}s)")
         src = [t for t in tx if t["kind"] == "source_label"]
         if s.get("type") not in ("quote_card", "chapter_card"):

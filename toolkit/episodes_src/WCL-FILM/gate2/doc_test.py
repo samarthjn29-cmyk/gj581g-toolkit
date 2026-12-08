@@ -741,3 +741,31 @@ def R_path(p):
         if g(k): LIT = np.maximum(LIT, np.maximum(text_cov(str(i + 1), F("mono", 30), x, 752), text_cov(t, F("mono", 28), x, 796)) * g(k))
     B = B * (1 - LIT)
     return recon([(B, "black"), (Yg, "yellow"), (Yl, "yellow"), (A_, "aqua"), (P, "pink"), (K, "black")], 13, label="RECONSTRUCTION · THE SUSPECTS")
+
+
+# ---------------------------------------------------------------- the chapter card: a print run (Sam, 8 Dec: "Bring in these improvements", 7)
+NUM_WORD = {1: "ONE", 2: "TWO", 3: "THREE", 4: "FOUR", 5: "FIVE", 6: "SIX", 7: "SEVEN", 8: "EIGHT", 9: "NINE"}
+
+
+@functools.lru_cache(None)
+def _chapter_layers(n, title, sub, subject_h=640):
+    """static coverages of a chapter card: aqua numeral, pink subject colour, black key (subject line + type)"""
+    A_ = text_cov(str(n), F("serif", 700), 560, 500)
+    K = np.zeros((H, W)); P = np.zeros((H, W))
+    key, col, keep = (lambda r: (r[0], r[1], LAST_KEEP))(flower_cov(subject_h))
+    put(K, key, 1390, 540); put(P, col, 1390, 540)
+    words = title.split(); half = (len(words) + 1) // 2; l1, l2 = " ".join(words[:half]), " ".join(words[half:])
+    for txt, y, f in ((f"CHAPTER {NUM_WORD.get(n, n)}", 360, F("mono", 30)), (l1, 470, F("serif", 92)), (l2, 580, F("serif", 92)), (sub, 690, F("mono", 30))):
+        K = np.maximum(K, text_cov(txt, f, 250, y, anchor="lm"))
+    return A_, P, K
+
+
+def CHAPTER_PRINT(n, title, sub, passes):
+    """passes: {'aqua': u, 'pink': u, 'black': u} each 0..1 -- a drum prints in as u rises (the sheet settles into register)"""
+    A_, P, K = _chapter_layers(n, title, sub); layers = []
+    for cov_, drum in ((A_, "aqua"), (P, "pink"), (K, "black")):
+        u = float(np.clip(passes.get(drum, 0), 0, 1))
+        if u <= 0: continue
+        dx = int(round(26 * (1 - u) ** 2))                          # the sheet slides the last few px into register
+        layers.append((np.roll(cov_, dx, axis=1) * min(1.0, u * 1.6), drum))
+    return vignette(riso_print(layers, 23), 0.18)
