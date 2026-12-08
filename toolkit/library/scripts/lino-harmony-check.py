@@ -35,8 +35,8 @@ for jp in sorted(glob.glob(os.path.join(D, "still_*_92.json"))):
     bt = [p for p in ps if p["name"].startswith("bt_")]                              # H6 type voices
     if len(bt) > 1: fails.append(f"H6 {sid}: {len(bt)} big-type moments in one shot")
     H["_bt"] = len(bt); seq_bt = H["_bt"]
-    if H["kind"] == "mat" and not any(k in " ".join(names) for k in ("shelf", "table", "sheet", "frame", "card", "page", "shade", "dalton", "john", "pot", "candle", "c0")):
-        warns.append(f"H7 {sid}: nothing obviously stands on a ground line (judge on the sheet)")
+    if H["kind"] == "mat" and not H.get("chart") and not H.get("ground_line") and not any(k in " ".join(names) for k in ("shelf", "sheet", "frame", "card", "page", "shade", "dalton", "john", "pot", "candle", "c0")):
+        fails.append(f"H7 {sid}: nothing stands on a ground line (table, shelf, sill, the window's edge) and the shot is not a chart, page or picture")
     globals().setdefault("TOTAL_BT", 0); globals()["TOTAL_BT"] += len(bt)
 if globals().get("TOTAL_BT", 0) > 4: fails.append(f"H6 film: {TOTAL_BT} big-type moments (at most 4)")
 run = 1                                                                              # H8 pacing of grounds
