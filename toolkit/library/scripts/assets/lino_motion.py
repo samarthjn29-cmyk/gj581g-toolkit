@@ -155,9 +155,9 @@ class Scene:
                 bw = max(10, size // 7); m = int(size * 0.2)
                 for box in ((m, m, w_ - m, m + bw), (m, h_ - m - bw, w_ - m, h_ - m), (m, m, m + bw, h_ - m), (w_ - m - bw, m, w_ - m, h_ - m)):
                     d.rectangle(box, fill=INK_C)
-            return self.piece(name, draw, (w, h), variants=variants, boil=boil, calm=True)
+            q = self.piece(name, draw, (w, h), variants=variants, boil=boil, calm=True); q.maker = "words"; return q
         q = self.piece(name, lambda d, w_, h_: d.text((pad - x0, pad - y0), text, font=f, fill=INK_C), (w, h), variants=variants, boil=boil, calm=True)
-        q.no_shadow = True; return q                                             # printed words sit IN the paper, no cast shadow
+        q.no_shadow = True; q.maker = "words"; return q                          # printed words sit IN the paper, no cast shadow
 
     def colour_in(self, p, t, sec, x=960, y=540, s=1.0):
         """a subject colour arrives: rolled on, on the word that names it, with the roller sound (first appearance of
@@ -693,6 +693,8 @@ class Scene:
             x0, y0 = round(st["x"] - a.shape[1] / 2), round(st["y"] - a.shape[0] / 2)
             X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(1920, x0 + a.shape[1]), min(1080, y0 + a.shape[0])
             canvas[Y0:Y1, X0:X1] = canvas[Y0:Y1, X0:X1] * (1 - al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]) + a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, :3] * al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
+        if getattr(self, "overgrain", None) is not None:                         # v4.2f: ONE PAPER over everything, paintings included
+            canvas = canvas * self.overgrain
         if getattr(self, "move_spec", None):
             canvas = self._move_in(canvas, t_real if False else t)
         return np.asarray(canvas).astype(np.uint8)

@@ -1,0 +1,24 @@
+# WCL-FILM harmony rules (the one colour film)
+
+Sam, 8 Dec 2026: "whatever problem gets solved at individual frame level should be solved by considering the overall look of
+the video. Whatever we introduce in the frame shouldn't be a temporary fix which impacts the harmony of the video. We need to
+bring in rules in place which maintains the overall harmony of the video."
+
+So a frame is never fixed on its own. A fix is either an application of a rule below, or a change to a rule (here, in the
+toolkit, and in `lino-harmony-check.py`) that then applies to every frame. A one-off look that no rule covers is not allowed.
+Checked by `library/scripts/lino-harmony-check.py STILLS_DIR` (exit 1 on any FAIL), run with the legibility and clean checks
+before every frame sheet goes to Sam.
+
+| # | Rule | How the build follows it | Checked by |
+|---|------|--------------------------|------------|
+| H1 | **One cut language.** Everything we draw is carved: objects, cards, notes, frames, shelves, silhouettes, swatches, spectrum bands. No smooth vector object, no soft digital shape. | `carved_obj()` (drawing -> lino press carve -> optional object ink, key lines kept); figures via `S.figure` carve/ink; words via `S.words` (pressed). Small marks allowed as flat prints: flame, pin, thread, ring marks, highlight bars, the glass and jelly overprints, card rules. | maker of every piece: carved / figure / reink / words / caption / painting / page / ground, or a listed mark |
+| H2 | **Fixed palette.** Grounds use only: cream, blue, buff, grey-green, umber, museum green, oxblood, plus the cork board, the lino block and the night plate. Objects use only the key, saffron, subject inks (pink, sky, red), object inks (scarlet, leaf, wood, blue, jelly), drab, cherry, terracotta, iris. | `stock()` / `GROUND_PALETTE`; `carved_obj(ink=...)` with named inks | ground stock is on the list |
+| H3 | **Pictures are objects.** Every painting, print or portrait sits in the carved saffron frame on a wall or ground, never full-bleed. Documents (pages, title pages, the map) are sheets of paper; the period map may fill the window. | `painting()` always calls `framed()`; `ink_page()` lays a sheet | every painting / portrait is framed |
+| H4 | **One paper.** Every made shot is a print on its mat; one paper grain lies over the whole frame, pictures included. Mats: cream; dark only for candle scenes; sage only at the chapter turn. | `S.mat()`, `S.overgrain` | overgrain on; mat colour allowed for the shot |
+| H5 | **One light.** Light comes from the left: candles and glows sit left of centre; every cast shadow has the same offset (down-right). | `glow()` centres, candle placement; one shadow offset in `lino_motion.frame` | candle pieces left of the window centre |
+| H6 | **Two type voices.** Captions and big type in the serif (Fraunces), tags in the mono. Big type is pressed (wood-type grain), at most one per shot and four in the film. | `big_type()` via `S.words` | count of `bt_` pieces |
+| H7 | **Two scales and a ground line.** A shot is close or wide; things stand on something (shelf, sill, table, the window's bottom edge) unless the shot is a page, a picture or a card. | layouts | WARN only (judged on the sheet) |
+| H8 | **Grounds are printed and pace the film.** Every ground is a printed block: rolled steps (no smooth gradient), brayer streaks, missed-ink specks. No more than three shots in a row on the same ground. | `ground_in()` -> `printed()`; `glow()` / `wash()` -> `rolled()` | ground stock sequence |
+
+Making a new kind of object, ground or device: add it to the build kit (not inside one shot), name its maker and palette entry
+here, and let the check see it. If the check needs a new allowance, add it to the table first and to the check second.
