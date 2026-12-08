@@ -64,24 +64,29 @@ def vignette(im, k=0.28):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 
+BAKE = True                                                                          # stills bake text; motion lays it on itself
+
+
 def lower_third(im, title, sub=None):
     """place / name super: bottom-left, serif title over a mono line, a short rule; a soft dark under it"""
+    if not BAKE: return im
     a = np.asarray(im, float); yy = np.arange(H)[:, None]
     a *= (1 - 0.45 * np.clip((yy - 700) / 380, 0, 1))[..., None]; im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
-    d = ImageDraw.Draw(im); x, y = 110, 930
-    d.line((x, y - 64, x + 56, y - 64), fill=CREAM, width=3)
-    d.text((x, y - 50), title, font=F("serif", 46), fill=CREAM)
-    if sub: d.text((x, y + 8), sub, font=F("mono", 22), fill=CREAM + (0,))
+    d = ImageDraw.Draw(im); x, y = 110, 912
+    d.line((x, y - 80, x + 64, y - 80), fill=CREAM, width=4)
+    d.text((x, y - 64), title, font=F("serif", 60), fill=CREAM)
+    if sub: d.text((x, y + 12), sub, font=F("mono", 29), fill=CREAM)
     return im
 
 
 def kind_label(im, text, colour=CREAM):
     """what the viewer is looking at, top-right, always: ENGRAVING · 1834 / PERIOD SCENE / RECONSTRUCTION"""
-    d = ImageDraw.Draw(im); f = F("mono", 22); w_ = d.textlength(text, font=f)
+    if not BAKE: return im
+    d = ImageDraw.Draw(im); f = F("mono", 28); w_ = d.textlength(text, font=f)
     if colour == CREAM:                                                                 # a quiet dark tab: legible on any picture or page
-        t_ = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(t_).rounded_rectangle((W - 96 - w_ - 14, 62, W - 96 + 14, 104), radius=6, fill=(16, 14, 12, 190))
+        t_ = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(t_).rounded_rectangle((W - 96 - w_ - 16, 58, W - 96 + 16, 110), radius=7, fill=(16, 14, 12, 190))
         im.paste(t_, (0, 0), t_); d = ImageDraw.Draw(im)
-    d.text((W - 96 - w_, 70), text, font=f, fill=colour); return im
+    d.text((W - 96 - w_, 66), text, font=f, fill=colour); return im
 
 
 # ---------------------------------------------------------------- riso: our prints only
@@ -128,7 +133,7 @@ def text_cov(text, font, x, y, anchor="mm"):
 
 
 def recon(layers, seed=1, label="RECONSTRUCTION"):
-    im = riso_print(layers, seed); return kind_label(im, label, colour=(60, 52, 50))
+    im = riso_print(layers, seed); return kind_label(im, label)                     # reconstructions live in the dark: cream tab
 
 
 # ---------------------------------------------------------------- the seven shot types
@@ -153,8 +158,9 @@ def PORTRAIT(path, box, title, sub, label, h=1000, x=700):
     im.putalpha(Image.fromarray((a * 255).astype(np.uint8)))
     out = vignette(on_dark(im, (x, H / 2 + 10), shadow=False), 0.35)
     d = ImageDraw.Draw(out); tx = x + im.width / 2 + 90
-    d.line((tx, 470, tx + 56, 470), fill=CREAM, width=3)
-    d.text((tx, 486), title, font=F("serif", 58), fill=CREAM); d.text((tx, 562), sub, font=F("mono", 24), fill=CREAM)
+    if title and BAKE:
+        d.line((tx, 450, tx + 64, 450), fill=CREAM, width=4)
+        d.text((tx, 468), title, font=F("serif", 74), fill=CREAM); d.text((tx, 566), sub, font=F("mono", 31), fill=CREAM)
     return kind_label(out, label)
 
 
@@ -189,26 +195,43 @@ def OBJECT(rgba, label, title=None, sub=None, x=W / 2, y=H / 2):
     return kind_label(out, label)
 
 
-def QUOTE(lines, attrib=None, size=76, italic=False, label=None):
-    bg = Image.new("RGB", (W, H), DARK); g = (np.asarray(bg, float) * (0.92 + 0.16 * PAPER_TEX[..., None])).clip(0, 255).astype(np.uint8)
+def tracked(d, xy, text, font, fill, track=0.18):
+    """mono caps with letter-spacing, centred"""
+    ws = [d.textlength(c, font=font) for c in text]; sp = font.size * track; tot = sum(ws) + sp * (len(text) - 1)
+    x = xy[0] - tot / 2
+    for c, w_ in zip(text, ws): d.text((x, xy[1]), c, font=font, fill=fill, anchor="lm"); x += w_ + sp
+
+
+def QUOTE(lines, attrib=None, size=88, italic=False, label=None, kicker=None):
+    bg = Image.new("RGB", (W, H), DARK); g = (np.asarray(bg, float) * (0.86 + 0.28 * PAPER_TEX[..., None])).clip(0, 255).astype(np.uint8)
     im = Image.fromarray(g); d = ImageDraw.Draw(im); f = F("serif_i" if italic else "serif", size)
-    lh = size * 1.25; y = H / 2 - lh * len(lines) / 2 + lh / 2 - (30 if attrib else 0)
+    lh = size * 1.22; top = H / 2 - lh * len(lines) / 2 - (24 if attrib else 0); y = top + lh / 2
+    MUTE = (176, 165, 148)
+    if kicker: tracked(d, (W / 2, top - 70), kicker, F("mono", 28), MUTE)
+    d.line((W / 2 - 36, top - 28, W / 2 + 36, top - 28), fill=CREAM, width=3)
     for l in lines:
         d.text((W / 2, y), l, font=f, fill=CREAM, anchor="mm"); y += lh
-    if attrib: d.text((W / 2, y + 30), attrib, font=F("mono", 24), fill=(170, 160, 145), anchor="mm")
+    d.line((W / 2 - 36, y - lh / 2 + 34, W / 2 + 36, y - lh / 2 + 34), fill=CREAM, width=3)
+    if attrib: tracked(d, (W / 2, y - lh / 2 + 84), attrib, F("mono", 28), MUTE)
     if label: kind_label(im, label)
-    return vignette(im, 0.3)
+    return vignette(im, 0.32)
 
 
 def CHAPTER(num, title, sub):
-    im = QUOTE([title], size=84); d = ImageDraw.Draw(im)
-    d.text((W / 2, 400), num, font=F("mono", 30), fill=(170, 160, 145), anchor="mm")
-    d.line((W / 2 - 40, 650, W / 2 + 40, 650), fill=CREAM, width=3)
-    d.text((W / 2, 690), sub, font=F("mono", 26), fill=CREAM, anchor="mm"); return im
+    return QUOTE([title], attrib=sub, size=96, kicker=num)
 
 
 # ---------------------------------------------------------------- reconstructions (our prints)
 FLOWER = Image.open(SRC + "engr/wellcome_V0044440_pelargonium_three.jpg").convert("RGB").crop((150, 130, 1380, 1225))   # SRC-178, flower 1 (flower 2 below cut away)
+
+
+def tidy(keep, core_px, close=12, grow=5):
+    """a clean cut: the flood mask, limited to the art itself (no paper stains or flecks), holes filled, largest part"""
+    from scipy.ndimage import binary_closing, binary_fill_holes, binary_dilation, label
+    core = binary_fill_holes(binary_closing(core_px, iterations=close))
+    lab, _ = label(core)
+    if lab.max(): core = lab == (np.argmax(np.bincount(lab.ravel())[1:]) + 1)
+    return keep.astype(bool) & binary_dilation(core, iterations=grow)
 
 
 def flower_cov(h):
@@ -224,8 +247,13 @@ def flower_cov(h):
     lab, _ = label(paper); edge = set(np.unique(np.concatenate([lab[0], lab[:, 0], lab[:, -1], lab[-1, int(lab.shape[1] * 0.66):]]))) - {0}    # not the bottom: the cut petal runs off it
     keep = ~np.isin(lab, list(edge))
     lab2, _ = label(keep); big = np.argmax(np.bincount(lab2.ravel())[1:]) + 1; keep = lab2 == big          # flower 1 only
+    keep = tidy(keep, (redness > 0.06) | (lum < bg.mean() - 40))
+    from scipy.ndimage import binary_dilation as _bd                                # the flower is near-symmetric: its clean left
+    cx_ = keep.shape[1] // 2; mir = keep[:, ::-1]                                    # half limits the right, where the plate is stained
+    keep[:, cx_:] &= _bd(mir, iterations=14)[:, cx_:]
     key = np.clip((120 - lum) / 70, 0, 1) * (redness < 0.35) * keep
     col = np.clip(redness * 1.25 + np.clip((bg.mean() - lum) / 160, 0, 1) * (redness > 0.12), 0, 1) * keep
+    global LAST_KEEP; LAST_KEEP = gaussian_filter(keep.astype(float), 0.8)
     return gaussian_filter(key, 0.5), gaussian_filter(col, 0.7)
 
 
@@ -329,7 +357,7 @@ def plate_cut(path, box, h, mask=None):
     return key, al, f
 
 
-def R_window2():
+def R_window2(scarlet=True):
     """the front of the eye from the 1809 anatomy plate, huge in the dark; its centre is the cut window, scarlet behind"""
     key, al, f = plate_cut(SRC + "engr/wellcome_V0008056EB_eye_seven_figures.jpg", (1580, 1230, 2140, 1790), 980)
     h, w = key.shape; yy, xx = np.mgrid[:h, :w]; rr = np.hypot(xx - w / 2, yy - h / 2)
@@ -340,6 +368,7 @@ def R_window2():
     K = paste_cov(np.zeros((H, W)), key * disc * (1 - win), 960, 540)
     B = B * (1 - D)                                                                  # the eye is paper in the night
     edge = paste_cov(np.zeros((H, W)), np.clip(1 - np.abs(rr - w * 0.17) / 5, 0, 1), 960, 540)   # the cut rim
+    if not scarlet: WN = WN * 0
     return recon([(B, "black"), (WN, "pink"), (WN * 0.9, "yellow"), (np.maximum(K, edge), "black")], 21)
 
 
@@ -372,6 +401,134 @@ def R_candle2():
     return recon([(B, "black"), (np.clip(Y, 0, 1), "yellow"), (A, "aqua"), (np.maximum(P, FL * 0.35), "pink"), (K, "black")], 23)
 
 
+# v3 reconstructions (Sam, 8 Dec: "do 1 to 4"). RULE: every reconstruction lives in the film's dark world. The black drum
+# prints the field (night), and the subject is the paper left bare and lit, carrying its own drums. Day is a dimmer field
+# with yellow in it, never bare cream. Every object is cut from a period plate, so all things in one print share one line.
+def field(kind="night", glow=None, r=1000):
+    yy, xx = np.mgrid[:H, :W]
+    b = np.full((H, W), 0.9 if kind == "night" else 0.42); y_ = np.zeros((H, W)) if kind == "night" else np.full((H, W), 0.38)
+    if glow:
+        g = np.clip(1 - np.hypot(xx - glow[0], yy - glow[1]) / r, 0, 1) ** 1.4; b = b * (1 - 0.9 * g); y_ = np.maximum(y_, 0.8 * g)
+    return b, y_
+
+
+def cutout(f, edges="tlr", tol=30, close=2, keep_largest=True):
+    """a period plate's object, cut from its paper: flood the paper from the given edges, stopped by the engraved line"""
+    from scipy.ndimage import label, binary_dilation
+    bg = np.median(np.concatenate([f[:12, :12].reshape(-1, 3), f[:12, -12:].reshape(-1, 3)]), 0); lum = f.mean(-1)
+    line = binary_dilation(lum < bg.mean() - 22, iterations=close)
+    paper = ~line & (np.abs(f - bg).max(-1) < tol)
+    lab, _ = label(paper); E = []
+    if "t" in edges: E.append(lab[0])
+    if "b" in edges: E.append(lab[-1])
+    if "l" in edges: E.append(lab[:, 0])
+    if "r" in edges: E.append(lab[:, -1])
+    keep = ~np.isin(lab, list(set(np.unique(np.concatenate(E))) - {0}))
+    if keep_largest:
+        lab2, _ = label(keep); keep = lab2 == (np.argmax(np.bincount(lab2.ravel())[1:]) + 1)
+    return gaussian_filter(keep.astype(float), 0.8), np.clip((bg.mean() - 20 - lum) / 90, 0, 1)
+
+
+def load(path, box, h):
+    im = Image.open(path).convert("RGB").crop(box); s = h / im.height
+    return np.asarray(im.resize((int(im.width * s), h), Image.LANCZOS), float)
+
+
+def put(dst, arr, x, y):
+    return paste_cov(dst, arr, x, y)
+
+
+def R_split3(stage=9):
+    key, col = flower_cov(760); keep = LAST_KEEP; h, w = key.shape; half = w // 2; x, y = 960, 470
+    Z = lambda: np.zeros((H, W))
+    B, _ = field("night"); AL, K, P, A = Z(), Z(), Z(), Z()
+    for arr, dst in ((keep, AL), (key, K)):
+        put(dst, arr[:, :half], x - half / 2 - 8, y); put(dst, arr[:, half:], x + (w - half) / 2 + 8, y)
+    put(P, col[:, :half], x - half / 2 - 8, y); put(A, col[:, half:], x + (w - half) / 2 + 8, y)
+    lb = np.maximum(text_cov("to you", F("serif_i", 56), x - half / 2 - 8, 950), text_cov("to him", F("serif_i", 56), x + half / 2 + 8, 950))
+    if stage < 3: lb = lb * 0
+    if stage < 2: A, P = A * 0, P + 0                                                 # stage 1: both halves pink
+    if stage == 1: P = np.maximum(P, put(np.zeros((H, W)), col[:, half:], x + (w - half) / 2 + 8, y))
+    if stage < 1: P = P * 0
+    B = np.clip(B * (1 - AL) - lb * 0.9, 0, 1)                                       # the words are paper, cut out of the night
+    return recon([(B, "black"), (P, "pink"), (A, "aqua"), (K, "black")], 5)
+
+
+def R_day3():
+    key, col = flower_cov(820); keep = LAST_KEEP
+    B, Y = field("day"); AL = put(np.zeros((H, W)), keep, 960, 540)
+    B = B * (1 - AL); Y = Y * (1 - AL)
+    return recon([(B, "black"), (Y, "yellow"), (put(np.zeros((H, W)), col, 960, 540), "aqua"), (put(np.zeros((H, W)), key, 960, 540), "black")], 9)
+
+
+def iris(hpx):
+    f = load(SRC + "engr/wellcome_V0008056EB_eye_seven_figures.jpg", (1580, 1230, 2140, 1790), hpx)
+    yy, xx = np.mgrid[:hpx, :f.shape[1]]; d = (np.hypot(xx - f.shape[1] / 2, yy - hpx / 2) < f.shape[1] * 0.47).astype(float)
+    return gaussian_filter(d, 0.8), np.clip((150 - f.mean(-1)) / 90, 0, 1) * d
+
+
+def R_jar3():
+    """his jar: the empty period jar (Fig. 4), lit in the dark; two small eye remains (the 1809 plate's own eye, small)
+    in pale-yellow fluid (Henry 1854: the vitreous humour 'of a pale yellow colour')"""
+    f = load(SRC + "engr/wellcome_V0007819ER_specimen_jars.jpg", (700, 665, 905, 1100), 860)
+    al, key = cutout(f, "tlrb"); al = gaussian_filter(tidy(al > 0.5, key > 0.35, close=8, grow=3).astype(float), 0.8); x, y = 960, 520
+    B, _ = field("night", glow=(960, 380), r=700); AL = put(np.zeros((H, W)), al, x, y); B = B * (1 - AL)
+    K = put(np.zeros((H, W)), key * al, x, y)
+    Y = np.zeros((H, W)); lq = canvas(); ImageDraw.Draw(lq).rectangle((x - 150, y - 40, x + 150, y + 380), fill=255); Y = cov(lq) * 0.32 * (AL > 0.5)
+    for (ex, ey, s) in ((935, 640, 92), (1010, 700, 74)):
+        dsk, ik = iris(s); m = put(np.zeros((H, W)), dsk, ex, ey); Y = Y * (1 - m); K = np.maximum(K * (1 - m), put(np.zeros((H, W)), ik, ex, ey))
+    K = np.maximum(K, text_cov("J. DALTON · 1844", F("mono", 30), x, 990)); B = np.clip(B - text_cov("J. DALTON · 1844", F("mono", 30), x, 990), 0, 1)
+    return recon([(B, "black"), (Y, "yellow"), (K, "black")], 11)
+
+
+def R_suspects3():
+    Z = lambda: np.zeros((H, W)); B, _ = field("night"); K, P, Yl = Z(), Z(), Z()
+    xs = [260 + 350 * i for i in range(5)]; card = canvas(); dc = ImageDraw.Draw(card); fr = canvas(); df = ImageDraw.Draw(fr)
+    for x in xs: dc.rectangle((x - 150, 280, x + 150, 720), fill=255); df.rectangle((x - 150, 280, x + 150, 720), outline=255, width=6)
+    B = B * (1 - cov(card)); K = np.maximum(K, cov(fr))
+    key, col = flower_cov(250); keep = LAST_KEEP; put(K, key, xs[0], 480); put(P, col, xs[0], 480)
+    r = canvas(); dr = ImageDraw.Draw(r)
+    for a in np.linspace(-0.5, 0.5, 7): dr.line((xs[1] - 110, 480, xs[1] + 120 * np.cos(a), 480 + 150 * np.sin(a)), fill=255, width=10)
+    Yl = np.maximum(Yl, cov(r))
+    e = load(SRC + "eye_section_kirtland_hooper1803_wellcome.jpg", (0, 0, 2338, 2700), 300)
+    put(K, np.clip((170 - e.mean(-1)) / 90, 0, 1), xs[2], 480)
+    for x in xs[3:]: K = np.maximum(K, text_cov("?", F("serif", 220), x, 470))
+    for x, t in zip(xs, ["THE FLOWER", "THE LIGHT", "THE FLUID", "", ""]): K = np.maximum(K, text_cov(t, F("mono", 28), x, 680))
+    return recon([(B, "black"), (P, "pink"), (Yl, "yellow"), (K, "black")], 13, label="RECONSTRUCTION · THE SUSPECTS")
+
+
+def R_candle3():
+    """night by one candle, every object from a period plate: the candlestick with its snuffers (Wellcome V0039265) and the
+    geranium (V0044747), both lit paper in the dark, on one table line; light from the left"""
+    fx, base = -40, 930
+    B, Y = field("night", glow=(fx, 420), r=1500)
+    AL = np.zeros((H, W)); K = np.zeros((H, W)); WX = np.zeros((H, W)); FL = np.zeros((H, W))   # the candle is off-frame: only its light
+    g = load(SRC + "engr/wellcome_V0044747_pelargonium_the_baron.jpg", (60, 40, 1560, 1900), 880)
+    gm = np.asarray(Image.open(SRC + "engr/wellcome_V0044747_pelargonium_the_baron_mask.png").convert("L").crop((60, 40, 1560, 1900)).resize((g.shape[1], 880)), float) / 255
+    red = np.clip((g[..., 0] - g[..., 1]) / 110, 0, 1) * gm; green = np.clip((g[..., 1] - g[..., 0] + 10) / 60, 0, 1) * gm
+    gk = np.clip((150 - g.mean(-1)) / 90, 0, 1) * gm * (red < 0.3)
+    px, py = 1060, base - 440
+    GM = put(np.zeros((H, W)), gm, px, py); AL = np.maximum(AL, GM)
+    P = put(np.zeros((H, W)), red, px, py); G = put(np.zeros((H, W)), green * 0.7, px, py); K = np.maximum(K, put(np.zeros((H, W)), gk, px, py))
+    yy, xx = np.mgrid[:H, :W]; shade = np.clip((xx - 1000) / 500, 0, 1) * GM * 0.4       # the far side of the plant, away from the flame
+    tb = canvas(); ImageDraw.Draw(tb).rectangle((0, base, W, H), fill=255); TB = cov(tb)
+    edge = canvas(); ImageDraw.Draw(edge).line((0, base, W, base), fill=255, width=5)
+    B = np.maximum(B * (1 - AL) * (1 - WX) + shade, TB * 0.93)
+    Y = np.maximum(Y * (1 - TB), FL) + G * 0.9
+    return recon([(B, "black"), (np.clip(Y, 0, 1), "yellow"), (G, "aqua"), (np.maximum(P, FL * 0.3), "pink"), (np.maximum(K, cov(edge) * 0.6), "black")], 23)
+
+
+def R_olo():
+    """2025: the colour 'olo'. A screen cannot show it, so the print shows the nearest blue-green our drums make, and says so;
+    the paper's own words beneath (Fong et al., Science Advances 2025: 'blue-green of unprecedented saturation')"""
+    B, _ = field("night"); sw = canvas(); ImageDraw.Draw(sw).rectangle((960 - 260, 170, 960 + 260, 690), fill=255); S_ = cov(sw)
+    B = B * (1 - S_)
+    t1 = text_cov("\u201cblue-green of unprecedented saturation\u201d", F("serif_i", 50), 960, 800)
+    t2 = text_cov("THE NEAREST A SCREEN CAN GET", F("mono", 26), 960, 880)
+    B = np.clip(B - t1 - t2 * 0.85, 0, 1)
+    return recon([(B, "black"), (S_, "aqua"), (S_, "aqua"), (S_ * 0.16, "yellow")], 29, label="RECONSTRUCTION · AN APPROXIMATION")   # aqua twice: as deep a blue-green as the drums go
+
+
 # ---------------------------------------------------------------- the sequence, 0:00-2:15
 E = SRC + "engr/"; PNT = SRC + "paint/"
 SEQ = [
@@ -381,42 +538,42 @@ SEQ = [
     (10.0, "Document", "The dead man asked him to.",
      lambda: DOCUMENT(SRC + "henry1854_p25.jpg", "in conformity with his strongly expressed wish", "HENRY, MEMOIRS OF DALTON · 1854", 1100)),
     (12.3, "Quote card", "Make your guess. Does the scarlet still look scarlet to him?",
-     lambda: QUOTE(["Does the scarlet", "still look scarlet to him?"], "MAKE YOUR GUESS", size=80)),
+     lambda: QUOTE(["Does the scarlet", "still look scarlet to him?"], kicker="MAKE YOUR GUESS")),
     (19.1, "Portrait", "The dead man is John Dalton.",
      lambda: PORTRAIT(SRC + "dalton_turner1834.jpg", None, "John Dalton", "1766 – 1844", "MEZZOTINT · C. TURNER, 1834")),
-    (21.6, "Reconstruction", "To him, a pink flower looked almost sky-blue by day.", R_split),
+    (21.6, "Reconstruction", "To him, a pink flower looked almost sky-blue by day.", R_split3),
     (27.3, "Document", "So badly that he gave his eyes to science to find out.",
      lambda: DOCUMENT(SRC + "henry1854_p25.jpg", "an examination of the eye, which was carefully made after Dalton's death", "HENRY, MEMOIRS OF DALTON · 1854", 1250)),
-    (31.5, "Reconstruction", "He never found out. But his eyes held the real answer ... for about 150 years.", R_jar),
-    (40.2, "Archive", "... a blue-green so saturated that the five people who saw it called it unprecedented.",
-     lambda: PAINTING(SRC + "fong2025_fig1b.png", None, "FONG ET AL., SCIENCE ADVANCES · 2025", title="Berkeley, 2025", sub="THE CONES OF A LIVING EYE")),
+    (31.5, "Reconstruction", "He never found out. But his eyes held the real answer ... for about 150 years.", R_jar3),
+    (40.2, "Reconstruction", "... a blue-green so saturated that the five people who saw it called it unprecedented.",
+     R_olo),
     (49.8, "Quote card", "Where the colour you see, right now, on this screen, is actually made.",
-     lambda: QUOTE(["Where is the colour you see", "actually made?"], size=84)),
-    (57.9, "Diagram", "We'll test five suspects. The flower. The light. The fluid inside the eye. And two more.", R_suspects),
+     lambda: QUOTE(["Where is the colour you see", "actually made?"], kicker="THE QUESTION")),
+    (57.9, "Diagram", "We'll test five suspects. The flower. The light. The fluid inside the eye. And two more.", R_suspects3),
     (67.9, "Painting", "It starts with a flower.",
      lambda: PAINTING(E + "wellcome_V0044440_pelargonium_three.jpg", (100, 150, 2025, 2500), "PELARGONIUMS · COLOURED ENGRAVING, 1830s", (0.5, 0.25))),
     (69.5, "Chapter card", "(chapter 1)", lambda: CHAPTER("CHAPTER 1", "The flower that changed colour", "KENDAL · 1792")),
     (71.9, "Place", "So, here's the story. Kendal, in the north of England.",
-     lambda: PLACE(PNT + "met662613_dayes_honister_pass.jpg", (60, 120, 3300, 2350), "Kendal, Westmorland", "AUTUMN 1792", "PERIOD SCENE · DAYES, THE LAKE DISTRICT")),
+     lambda: PLACE(E + "allom1833_kendal_from_the_castle_rose_ia.jpg", None, "Kendal, Westmorland", "AUTUMN 1792", "ENGRAVING · KENDAL FROM THE CASTLE, 1833", (0.5, 0.55))),
     (75.0, "Document", "(the town, as a 1760 map describes it)",
      lambda: DOCUMENT(SRC + "bowen1760_cumberland_westmorland.jpg", None, "BOWEN, MAP OF WESTMORLAND · 1760", 1500, crop=(3420, 3080, 3870, 3560), tilt=0.8)),
-    (79.1, "Painting", "A young teacher named John Dalton is looking at a flower by candlelight.",
-     lambda: PAINTING(PNT + "cma539189_therbusch_scientist_candlelight_1755.jpg", (0, 300, 2750, 2500), "PERIOD SCENE · THERBUSCH, 1755", (0.5, 0.4))),
-    (83.0, "Reconstruction", "A geranium. Nothing rare.", R_candle2),
+    (79.1, "Portrait", "A young teacher named John Dalton is looking at a flower by candlelight.",
+     lambda: PORTRAIT(E + "wellcome_V0006489_dalton_worthington_after_allen_1814.jpg", (250, 200, 1550, 1700), "", "", "ENGRAVING · AFTER J. ALLEN, 1814", x=960)),
+    (83.0, "Reconstruction", "A geranium. Nothing rare.", R_candle3),
     (88.2, "Painting", "He's a Quaker, and Quakers keep things plain.",
      lambda: PAINTING(E + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720), "QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809")),
     (92.0, "Document", "Plain clothes, plain words.",
-     lambda: DOCUMENT(SRC + "quaker_advices_plainness.jpg", "keep to truth and plainness, in language, habit, deportment, and behaviour", "QUAKER ADVICES · c. 1800", 1300, crop=(110, 330, 1740, 1500))),
+     lambda: DOCUMENT(SRC + "quaker_advices1802_p130_plainness_ia.jpg", "keep to truth and plainness, in language, habit, deportment, and behaviour", "QUAKER ADVICES · 1802", 1300)),
     (96.0, "Document", "For more than fifty years, he'll keep a diary of the weather.",
      lambda: DOCUMENT(SRC + "dalton1793_meteorological_title.jpg", None, "DALTON · 1793", 820, crop=(40, 40, 1500, 1700), tilt=1.0)),
-    (103.6, "Reconstruction", "By day, this flower has always looked to him almost exactly sky-blue.", R_day),
+    (103.6, "Reconstruction", "By day, this flower has always looked to him almost exactly sky-blue.", R_day3),
     (108.6, "Document", "In his own words, it is 'astonishingly changed'.",
      lambda: DOCUMENT(SRC + "dalton1798_p30.jpg", "it was astonishingly changed", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1250)),
     (117.8, "Painting", "He takes it for granted that everyone will see the same change. So he asks around.",
      lambda: PAINTING(PNT + "cma543981_zoffany_dutton_family_1772.jpg", (0, 500, 3400, 2707), "PERIOD SCENE · ZOFFANY, 1772", (0.6, 0.5))),
-    (123.0, "Quote card", "So who's right about this flower?", lambda: QUOTE(["So who's right", "about this flower?"], size=84)),
-    (125.4, "Painting", "His friends say it looks much the same by candle as by day.",
-     lambda: PAINTING(E + "met788238_the_library_1813.jpg", (60, 60, 2340, 1400), "PERIOD SCENE · ROWLANDSON & PUGIN, 1813")),
+    (123.0, "Quote card", "So who's right about this flower?", lambda: QUOTE(["So who's right", "about this flower?"])),
+    (125.4, "Document", "His friends say it looks much the same by candle as by day.",
+     lambda: DOCUMENT(SRC + "dalton1798_p30.jpg", "they all agreed, that the colour was not materially different", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1250)),
     (131.6, "Document", "His brother, Jonathan ... 'saw it in the same light as myself'.",
      lambda: DOCUMENT(SRC + "dalton1798_p30.jpg", "saw it in the same light as myself", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1250)),
 ]

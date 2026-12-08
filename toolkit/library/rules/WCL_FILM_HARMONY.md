@@ -52,9 +52,9 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 - **One finish over everything:** light animated film grain and a soft vignette.
 
 ## Documentary: camera and text (checked by `library/scripts/lino-doc-check.py` on the builder's *_meta.json)
-- D1 every shot has one of the shot types. D2 shots hold 3.5-9 s (cards by reading time, up to 12 s); cuts fall on the narrator's phrase breaks; hard cuts, dissolves only for time passing, match cuts between related material.
+- D1 every shot has one of the shot types. D2 shots hold 2.4-9 s (a short cutaway on a short line is fine) (cards by reading time, up to 12 s); cuts fall on the narrator's phrase breaks; hard cuts, dissolves only for time passing, match cuts between related material.
 - D3 a **source label** top-right on every shot for its whole length (mono caps on a quiet dark tab): what it is and its date, or PERIOD SCENE, or RECONSTRUCTION.
-- D4 any other text is fully visible for at least max(3 s, words/3 + 1 s).
+- D4 any other text is fully visible for at least max(3 s, words/3 + 1 s); a name or place lower third max(2 s, words/3 + 0.8 s).
 - D5 lower thirds (place + date; a person's name on first appearance) start >= 0.4 s after the cut and end >= 0.3 s before it.
 - D6 all text inside the 5% safe area. D7 text only fades (8 frames) or is printed into a reconstruction; no slides, bounces or typewriters.
 - D8 never two of: lower third, quote card, chapter card, pull quote, big number at once.

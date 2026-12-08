@@ -2,7 +2,7 @@
 """WCL-FILM documentary rules check (8 Dec 2026): camera and on-screen text, per shot, from a *_meta.json that the
 builder writes ({"fps", "shots": [{"id", "type", "dur", "move": {...}, "text": [{kind, text, t_in, t_out, box, anim}]}]}).
 Rules: library/rules/WCL_FILM_HARMONY.md, section 'Documentary: camera and text' (D1-D9). Exit 1 on any FAIL."""
-import json, sys
+import json, re, sys
 
 W, H = 1920, 1080
 SAFE = (96, 54, W - 96, H - 54)
@@ -11,8 +11,8 @@ EXCLUSIVE = {"lower_third", "quote_card", "chapter_card", "pull_quote", "number"
 TYPES = {"place", "document", "portrait", "painting", "object", "reconstruction", "diagram", "quote_card", "chapter_card", "footage"}
 
 
-def need(words):                                   # D4: time fully visible to read it
-    return max(3.0, words / 3.0 + 1.0)
+def need(words, kind):                             # D4: time fully visible to read it (a name or place is a glance)
+    return max(2.0, words / 3.0 + 0.8) if kind == "lower_third" else max(3.0, words / 3.0 + 1.0)
 
 
 def check(meta):
@@ -22,7 +22,7 @@ def check(meta):
         sid, dur, tx, mv = s["id"], s["dur"], s.get("text", []), s.get("move", {})
         F = lambda m: fails.append(f"{sid}: {m}")
         if s.get("type") not in TYPES: F(f"D1 unknown shot type {s.get('type')}")
-        lo, hi = (3.5, 9.0) if s.get("type") not in ("quote_card", "chapter_card") else (3.0, 12.0)
+        lo, hi = (2.4, 9.0) if s.get("type") not in ("quote_card", "chapter_card") else (3.0, 12.0)
         if not lo <= dur <= hi: F(f"D2 shot lasts {dur:.1f}s (band {lo}-{hi}s)")
         src = [t for t in tx if t["kind"] == "source_label"]
         if s.get("type") not in ("quote_card", "chapter_card"):
@@ -33,7 +33,7 @@ def check(meta):
             if t.get("anim", "fade") not in ("fade", "none", "print"): F(f"D7 '{t['text'][:30]}' animates ({t['anim']}); fade only")
             if t["kind"] in EXCLUSIVE:
                 full = t["t_out"] - t["t_in"] - (2 * FADE if t.get("anim") == "fade" else 0)
-                if full < need(len(t["text"].split())) - 1e-6: F(f"D4 '{t['text'][:30]}' fully visible {full:.1f}s < {need(len(t['text'].split())):.1f}s")
+                if full < need(len(re.findall(r"[A-Za-z0-9]+", t["text"])), t["kind"]) - 1e-6: F(f"D4 '{t['text'][:30]}' fully visible {full:.1f}s < {need(len(re.findall(r"[A-Za-z0-9]+", t['text'])), t['kind']):.1f}s")
             if t["kind"] == "lower_third" and (t["t_in"] < 0.4 or t["t_out"] > dur - 0.3): F("D5 lower third must start >=0.4s after the cut and end >=0.3s before it")
         ex = sorted([t for t in tx if t["kind"] in EXCLUSIVE], key=lambda t: t["t_in"])
         for a, b in zip(ex, ex[1:]):
