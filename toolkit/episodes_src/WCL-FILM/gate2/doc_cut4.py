@@ -231,7 +231,7 @@ def build():
     def susf(t, d):
         tt = CUT[13] + t
         return T.R_path({k: ease((tt - a) / s_) for k, a, s_ in zip(("flower", "light", "fluid", "q4", "q5"), th, SUS_SPAN)})
-    run(13, "diagram", susf, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(13, [150, 770, 1830, 810])
+    run(13, "diagram", susf, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(13, [160, 730, 1760, 812])
     pl = T.PAINTING(E + "wellcome_V0044440_pelargonium_three.jpg", (100, 150, 2025, 2500), "", (0.5, 0.25))
     run(14, "painting", lambda t, d: push(pl, t, d, 1.06, (700, 260)), move=PUSH(1.06), src="PELARGONIUMS · COLOURED ENGRAVING, 1830s", scale="close")
     PASS = {"aqua": 0.15, "pink": 0.5, "black": 0.85}                              # v4 chapter card: the print run (improvement 7)
@@ -252,7 +252,7 @@ def build():
     yd = T.PORTRAIT(E + "wellcome_V0006489_dalton_worthington_after_allen_1814.jpg", (250, 200, 1550, 1700), "", "", "", x=960)
     run(20, "portrait", lambda t, d: push(yd, t, d, 1.05, (960, 360)), move=PUSH(1.05), src="ENGRAVING · AFTER J. ALLEN, 1814", scale="medium")
     qm = T.cover(E + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720)); qmd = depth_of(qm)
-    SPL21 = wt("plain", 94.5) - 0.12                                                # v4 detail insert: the plain hats, on "plain clothes"
+    SPL21 = CUT[21] + 2.4                                                          # v4 detail insert: the plain hats ("plain words"); wide holds 2.4 s (D2)
     run_seg(21, CUT[21], SPL21, "painting", lambda t, d: parallax(qm, qmd, t, d, 30, 0, 1.03), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [30, 0], "rot": 0}, src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="wide", extra={"src_file": "quakers"})
     run_seg(21, SPL21, CUT[22], "painting", lambda t, d: cam(qm, 2.3 + 0.1 * ease(t / d), 1450, 860), move=PUSH(1.04), src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="detail", extra={"detail_of": "quakers"})
     doc_shot(22, S + "henry1854_p199.jpg", "added the word day, which was the last word that was traced by his tremulous pen", "HENRY, MEMOIRS OF DALTON · 1854 · HIS LAST ENTRY", 1150, 0.6, wt("diary", 99.0 + S2), 1.05, "close")
