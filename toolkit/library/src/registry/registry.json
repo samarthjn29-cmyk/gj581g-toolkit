@@ -5742,7 +5742,7 @@
       "paths": [
         "scripts/assets/lino_motion.py#peel"
       ],
-      "status": "Planned",
+      "status": "Active",
       "use": "Best use: WCL-FILM chapter turns only. Limit: max 10 per episode.",
       "maxBeats": 10,
       "maxShare": null
