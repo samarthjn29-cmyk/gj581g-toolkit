@@ -28,7 +28,7 @@ Output: an mp4 (30 fps, 1920x1080) + the sound events [(t, kind)] for LinoAct.so
 Run as a library: from lino_motion import Scene (scripts/assets on sys.path)."""
 import hashlib, json, math, os, subprocess, tempfile, zlib
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageFilter, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRESS = os.path.join(HERE, "linocut.py")
@@ -156,7 +156,8 @@ class Scene:
                 for box in ((m, m, w_ - m, m + bw), (m, h_ - m - bw, w_ - m, h_ - m), (m, m, m + bw, h_ - m), (w_ - m - bw, m, w_ - m, h_ - m)):
                     d.rectangle(box, fill=INK_C)
             return self.piece(name, draw, (w, h), variants=variants, boil=boil, calm=True)
-        return self.piece(name, lambda d, w_, h_: d.text((pad - x0, pad - y0), text, font=f, fill=INK_C), (w, h), variants=variants, boil=boil, calm=True)
+        q = self.piece(name, lambda d, w_, h_: d.text((pad - x0, pad - y0), text, font=f, fill=INK_C), (w, h), variants=variants, boil=boil, calm=True)
+        q.no_shadow = True; return q                                             # printed words sit IN the paper, no cast shadow
 
     def colour_in(self, p, t, sec, x=960, y=540, s=1.0):
         """a subject colour arrives: rolled on, on the word that names it, with the roller sound (first appearance of
@@ -663,6 +664,14 @@ class Scene:
             X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(1920, x0 + a.shape[1]), min(1080, y0 + a.shape[0])
             if X1 <= X0 or Y1 <= Y0:
                 continue
+            if getattr(p, "shadow", 0) and p.blend != "multiply":               # v4.2c foreground: a soft contact shadow, so a
+                pad, ox, oy = 34, 9, 13                                          # paper piece sits ON its ground instead of floating
+                sh = Image.fromarray((np.pad(alpha, pad) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(11))
+                sh = np.asarray(sh, float) / 255 * p.shadow
+                sx0, sy0 = x0 - pad + ox, y0 - pad + oy
+                SX0, SY0, SX1, SY1 = max(0, sx0), max(0, sy0), min(1920, sx0 + sh.shape[1]), min(1080, sy0 + sh.shape[0])
+                if SX1 > SX0 and SY1 > SY0:
+                    canvas[SY0:SY1, SX0:SX1] *= (1 - sh[SY0 - sy0:SY1 - sy0, SX0 - sx0:SX1 - sx0, None] * 0.75)
             src = a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, :3]; al = alpha[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None]
             dst = canvas[Y0:Y1, X0:X1]
             if p.blend == "multiply":
