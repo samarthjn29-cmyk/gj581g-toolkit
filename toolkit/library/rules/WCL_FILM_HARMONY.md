@@ -82,3 +82,8 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 - "AI images will always be the last resort." Order of preference for any shot: real archive (scans, engravings, paintings, documents) > free footage (Mixkit Free licence) > our own sketched or built reconstruction (templates, depth parallax) > AI image. An AI image is used only when none of the first three can show the beat, and the reason is written in ai/CREDITS.md.
 - Every AI image is printed through the riso drums (key from luminance, misregistered, grain), never shown as a clean "engraving": it must not pass for a real archive print. Pink and yellow go only on the story's subjects (flower, candle); the rest stays black key on paper.
 - It keeps its "AI RECONSTRUCTION" tab and its D13 caption. At most 3 AI shots per 2-minute sequence.
+
+## Animated diagrams for the science (Sam, 8 Dec 2026: "Bring in these improvements", point 3)
+- A science beat that names parts or a process is an **animated diagram**, not a row of still cards. Pattern: `doc_test.R_path` (the path of colour): everything is lit paper cut out of the night ink; light travels as drawn rays (yellow from the candle, then the flower's pink); each part prints in on the word that names it, numbered in spoken order, with a mono label under it.
+- Sketch rule applies: parts are rough cut outlines (the eye is a circle, cornea, lens and nerve), detail only on the story's subject (the period flower). Never reveal an answer early: unknown parts stay "?" until the film reaches them.
+- Labels sit on one line below the subjects, at least 280 px apart, inside the safe area; checked by D6 and D13 like any reconstruction.

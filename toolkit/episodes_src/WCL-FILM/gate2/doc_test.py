@@ -677,3 +677,67 @@ def ai_riso(name, seed=41):
             c = gaussian_filter(m * dense, 3) * (a > 150) * k
         layers.append((c, drum))
     return riso_print(layers + [(K, "black")], seed)
+
+
+# ---------------------------------------------------------------- animated diagram: the path of colour (Sam: "Bring in these improvements", 3)
+PATH_XY = {"light": 250, "flower": (560, 470), "eye": (1090, 470), "retina": (1400, 470), "brain": (1640, 470)}
+
+
+import functools
+
+
+@functools.lru_cache(None)
+def _flower_300():
+    key, col = flower_cov(300); return key, col, LAST_KEEP
+
+
+@functools.lru_cache(None)
+def _eye_sketch():
+    """a rough cut eye section (sketch rule): cornea to the left, lens, the round body of fluid, the nerve leaving right.
+    returns (lit outline lines, fluid disc, lens key line)"""
+    o = canvas(); d = ImageDraw.Draw(o); fl = canvas(); df = ImageDraw.Draw(fl); ln = canvas(); dl = ImageDraw.Draw(ln)
+    cx, cy = PATH_XY["eye"]; r = 175
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=255, width=10)
+    d.arc((cx - r - 52, cy - 105, cx - r + 70, cy + 105), 100, 260, fill=255, width=8)         # cornea bulge
+    d.line((cx + r - 4, cy + 10, cx + r + 70, cy + 34, cx + r + 120, cy + 30), fill=255, width=12, joint="curve")   # nerve stub
+    df.ellipse((cx - r + 10, cy - r + 10, cx + r - 10, cy + r - 10), fill=255)
+    dl.ellipse((cx - r + 28, cy - 62, cx - r + 92, cy + 62), outline=255, width=7)              # lens
+    for a in np.linspace(-1.1, 1.1, 9):                                                          # a few hatch cuts on the wall
+        dl.line((cx + (r - 14) * np.cos(a), cy + (r - 14) * np.sin(a), cx + (r - 32) * np.cos(a), cy + (r - 32) * np.sin(a)), fill=255, width=4)
+    return cov(o), cov(fl), cov(ln)
+
+
+def R_path(p):
+    """p: progress 0..1 per beat: flower, light, fluid, q4, q5 (each suspect prints as it is named).
+    Everything in the dark is lit paper cut out of the night ink (the reconstruction rule); the light travels from the
+    candle (off-frame, left) to the flower, then as the flower's pink light into the eye and on, further in."""
+    Z = lambda: np.zeros((H, W)); g = lambda k: float(np.clip(p.get(k, 0), 0, 1))
+    B, Yg = field("night", glow=(-60, 470), r=700 * (0.35 + 0.65 * g("light")))
+    K, P, Yl, A_, LIT = Z(), Z(), Z(), Z(), Z(); fx, fy = PATH_XY["flower"]
+    ex, ey = PATH_XY["eye"]; rx, ry = PATH_XY["retina"]; bx, by = PATH_XY["brain"]
+    def ray(colour, x0, y0, x1, y1, u, w=9, dash=False):
+        if u <= 0: return
+        r = canvas(); d = ImageDraw.Draw(r); n = 26
+        for i in range(n):
+            a, b = i / n, (i + (0.55 if dash else 1)) / n
+            if a >= u: break
+            b = min(b, u); d.line((x0 + (x1 - x0) * a, y0 + (y1 - y0) * a, x0 + (x1 - x0) * b, y0 + (y1 - y0) * b), fill=255, width=w)
+        c = cov(r); np.maximum(LIT, c, out=LIT); np.maximum(colour, c * 0.85, out=colour)
+    for dy in (-60, 0, 60): ray(Yl, 40, fy + dy * 1.5, fx - 125, fy + dy * 0.45, g("light") * 2)        # candlelight reaches the flower
+    ray(P, fx + 125, fy, ex - 235, ey, g("light") * 2 - 1, 11)                                            # the flower's light travels on
+    if g("fluid"):
+        eo, ef, el = _eye_sketch(); f_ = g("fluid")
+        LIT = np.maximum(LIT, np.maximum(eo, ef) * f_); A_ = ef * 0.5 * f_; K = np.maximum(K, el * f_)
+        ray(P, ex - 235, ey, ex + 160, ey, g("q4") * 1.6, 9, dash=True)                                  # ... through the eye
+        ray(P, ex + 180, ey, rx - 70, ry, g("q4") * 1.6 - 0.6, 7, dash=True)
+    if g("q5"): ray(Yl, rx + 70, ry, bx - 80, by, g("q5"), 7, dash=True)
+    for k, (x, y), sz in (("q4", (rx, ry), 170), ("q5", (bx, by), 210)):
+        if g(k): LIT = np.maximum(LIT, text_cov("?", F("serif", sz), x, y - 10) * g(k))
+    if g("flower"):
+        key, col, keep = _flower_300(); m = Z(); put(m, keep, fx, fy)
+        LIT = np.maximum(LIT, m * g("flower")); put(K, key * g("flower"), fx, fy); put(P, col * g("flower"), fx, fy)
+    labels = [("flower", "THE FLOWER", fx), ("light", "THE LIGHT", PATH_XY["light"]), ("fluid", "THE FLUID", ex), ("q4", "FURTHER IN", rx), ("q5", "FURTHER STILL", bx)]
+    for i, (k, t, x) in enumerate(labels):
+        if g(k): LIT = np.maximum(LIT, np.maximum(text_cov(str(i + 1), F("mono", 30), x, 752), text_cov(t, F("mono", 28), x, 796)) * g(k))
+    B = B * (1 - LIT)
+    return recon([(B, "black"), (Yg, "yellow"), (Yl, "yellow"), (A_, "aqua"), (P, "pink"), (K, "black")], 13, label="RECONSTRUCTION · THE SUSPECTS")

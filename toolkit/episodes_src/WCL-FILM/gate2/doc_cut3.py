@@ -216,12 +216,12 @@ def build():
     run(10, "reconstruction", lambda t, d: blend(o0, o1, ease((t - tb) / 0.6)), src="RECONSTRUCTION · AN APPROXIMATION", scale="close"); cap(10, [520, 810, 1400, 930])
     run(11, "footage", footage("4257.mp4", 0.5, CUT[12] - CUT[11]), src="FOOTAGE", scale="close")
     card(12)
-    sus = [A(T.R_suspects3(k)) for k in range(6)]
     th = [wt("flower", 60.0), wt("light", 61.0), wt("fluid", 61.5), wt("two", 63.0), wt("more", 63.5)]
+    SUS_SPAN = (0.5, 1.4, 0.5, 0.9, 0.9)            # the light travels; the rest print in (animated diagram, improvement 3)
     def susf(t, d):
-        tt = CUT[13] + t; n = sum(1 for x in th if tt >= x)
-        return blend(sus[n - 1], sus[n], ease((tt - th[n - 1]) / 0.4)) if n else Image.fromarray(sus[0].astype(np.uint8))
-    run(13, "diagram", susf, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(13, [250, 660, 1650, 700])
+        tt = CUT[13] + t
+        return T.R_path({k: ease((tt - a) / s_) for k, a, s_ in zip(("flower", "light", "fluid", "q4", "q5"), th, SUS_SPAN)})
+    run(13, "diagram", susf, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(13, [150, 770, 1830, 810])
     pl = T.PAINTING(E + "wellcome_V0044440_pelargonium_three.jpg", (100, 150, 2025, 2500), "", (0.5, 0.25))
     run(14, "painting", lambda t, d: push(pl, t, d, 1.06, (700, 260)), move=PUSH(1.06), src="PELARGONIUMS · COLOURED ENGRAVING, 1830s", scale="close")
     card(15, 0.2, 0.3)
