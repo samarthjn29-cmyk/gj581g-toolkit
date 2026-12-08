@@ -44,6 +44,7 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 - So: when a period plate or photo of an object is hard to cut cleanly, cut a simple outline instead of fighting the mask; never mix a photo-detailed prop with sketched ones in one frame.
 
 ## Documentary: picture (8 Dec 2026, test of 0:00-2:15; Sam: "turn this into something like a documentary"; "Paintings should stay in their colors"; "i can't shoot any stuff myself")
+- **This supersedes** H3 (pictures framed on a wall: archive now fills the frame or lies on the archive black), H4 (mats: only reconstructions are prints on paper), v4.3 A's painting muting (paintings keep their colours) and v4.3 D (the seven shot types replace the four). H1, H2, H5-H9 and the sketch rule still hold inside reconstructions.
 - **Real material first** (about 70-80% of screen time): period paintings and prints in their own colours (never desaturated), real documents, real objects, period maps. Inserts we cannot film come from free stock footage or the archive, never from Sam.
 - **Seven shot types, every shot one of them:** place, document, portrait/painting, object, reconstruction, diagram, quote card (+ chapter card). Builder: `episodes_src/WCL-FILM/gate2/doc_test.py` (stills), `doc_motion.py` (motion).
 - **Our linocut-riso prints only for what no picture shows**, labelled RECONSTRUCTION. Drums: black key, fluorescent pink, aqua, yellow; overprint, 2-3 px misregistration, grain. Pink and aqua appear nowhere else.
