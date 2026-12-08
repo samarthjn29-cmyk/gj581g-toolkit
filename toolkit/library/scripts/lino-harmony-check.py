@@ -6,7 +6,7 @@ Exit 1 on any FAIL; an empty input FAILs."""
 import glob, json, os, re, sys
 
 D = sys.argv[1]
-MAKERS = {"carved", "figure", "reink", "words", "caption", "painting", "page", "ground", "photo", "sheet", "ringv42", "own", "clone"}
+MAKERS = {"sketch", "carved", "figure", "reink", "words", "caption", "painting", "page", "ground", "photo", "sheet", "ringv42", "own", "clone"}
 MARKS = re.compile(r"^(\w*_?flame|flame|pin|breath|thread|ring|rg|rgm|ring_[a-z]|hl|band|dark|tint|pane|inner|rule|blade|brayer|night|peel|key$|plan|map|tag_|cl\d|sub$|bt_|w_|w\d)")
 GROUNDS = {"cream", "buff", "greygreen", "dusk", "cork", "lino", "night", "map"}       # v4.3 (A): quiet walls only
 CANDLE_SHOTS = re.compile(r"candle")

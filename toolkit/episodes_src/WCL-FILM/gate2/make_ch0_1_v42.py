@@ -976,15 +976,11 @@ def woodcut_candle(d, w, h):
 def plate(S, name, size, text):
     """the one label: a paper plate with a key-ink rule, its words printed clean"""
     q = fine_print(S, name, plate_g, size); _finish(S, q, lambda d, w_, h_: d.text((22, 8), text, font=font("mono", 26 if size[1] >= 46 else 24), fill=INK + (255,))); return q
-def real_candle(S, t, x, base_y, height=250, name="candle"):
-    """THE candlestick of the film (one design everywhere): the Met brass stick, the woodcut candle seated in its measured socket, the flame"""
-    cs = S.figure(name + "stick", CANDLESTICK_PHOTO, CANDLESTICK_PHOTO_CROP, height, mode="ink", colour=False, mask_path=CANDLESTICK_PHOTO.replace(".jpg", "_mask.png")); cs.maker = "figure"
-    S.land(cs, t, x, base_y - cs.h / 2, sound=None)
-    rows = np.where(cs.v[0][..., 3].max(1) > 128)[0]; top = base_y - cs.h + rows[0]
-    cols = np.where(cs.v[0][rows[0]:rows[0] + 12, :, 3].max(0) > 128)[0]; sx = x - cs.w / 2 + cols.mean()
-    cd = fine_print(S, name, woodcut_candle, (int(height * 0.16), int(height * 0.48))); S.land(cd, t, sx, top - cd.h / 2 + 8, sound=None)
-    fl = S.piece(name + "_flame", flame, (int(height * 0.16), int(height * 0.26))); S.land(fl, t, sx, top - cd.h + 8 - fl.h * 0.4, sound=None)
-    touch(S, cs, cd); touch(S, cd, fl); touch(S, cs, fl); return cs, cd, fl
+def real_candle(S, t, x, base_y, height=300, name="candle"):
+    """THE candlestick of the film (one design everywhere, Sam 8 Dec 2026: a rough sketch suffices): the sketched stick and candle, the flame"""
+    cd = sketch(S, name, (int(height * 0.43), height), sketch_candle, seed=4); S.land(cd, t, x, base_y - cd.h / 2, sound=None)
+    fl = S.piece(name + "_flame", flame, (int(height * 0.12), int(height * 0.19))); S.land(fl, t, x, base_y - cd.h + cd.h * 0.02 - fl.h * 0.4, sound=None)
+    touch(S, cd, fl); return cd, cd, fl
 def geranium_plant(S, name, height):
     """the real plant: leaves and stems in key ink (ink mode), the flower head printed in the story pink"""
     q = S.figure(name, BARON, BARON_CROP, height, mode="ink", colour=False, mask_path=BARON.replace(".jpg", "_mask.png")); q.maker = "figure"
@@ -997,6 +993,83 @@ def geranium_plant(S, name, height):
     for v in q.v:
         v[red, :3] = tint[red].astype(np.uint8)
     q.subject = {"geranium"}; q.ink = None; return q          # its flowers ARE the story pink (colour as event)
+
+
+# ---------------------------------------------------------------- v4.3d SKETCHED PROPS (Sam, 8 Dec 2026: "For the circled items, a rough
+# sketch would suffice"): props are a quick cut outline in key ink on paper, a few cuts for shade, colour only on the story part
+def _wob(pts, rng, amp=2.2, n=6):
+    """a hand-cut line: each segment subdivided and nudged, so no edge is ruler-straight"""
+    out = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        for k in range(n):
+            u = k / n; out.append((x0 + (x1 - x0) * u + rng.normal(0, amp), y0 + (y1 - y0) * u + rng.normal(0, amp)))
+    out.append(pts[-1]); return out
+def sketch(S, name, size, fn, seed=3, subject=None):
+    """build a sketched prop: fn(d, w, h, rng) draws in INK / PAPER_TXT / story inks; the cut gets a little ink grain"""
+    rng = np.random.default_rng(seed); w_, h_ = size
+    im = Image.new("RGBA", size, (0, 0, 0, 0)); fn(ImageDraw.Draw(im), w_, h_, rng, im); a = np.asarray(im, float)
+    g = np.asarray(Image.open(PAPER).convert("L").resize(size), float)[..., None] / 230
+    inkish = (a[..., :3].mean(-1, keepdims=True) < 90)
+    a[..., :3] = np.where(inkish, a[..., :3] + 22 * (1 - g), a[..., :3] * (0.9 + 0.1 * g))       # ink sits a touch uneven, paper keeps its grain
+    q = Piece(name, [np.clip(a, 0, 255).astype(np.uint8)], boil=0); q.subject = set(subject or ()); q.maker = "sketch"
+    S.pieces.append(q); S.spec.append(["sketch", name, seed]); S.allow_cut = set(getattr(S, "allow_cut", set())) | {name}; return q
+K_ = INK + (255,); P_ = PAPER_TXT + (255,)
+def hatch(im, shape_pts, angle=0.0, spacing=7, width=2, frac=(0.0, 1.0), colour=INK, rng=None, ellipse=False):
+    """engraver's shading: parallel cuts inside a shape, only across part of it (frac = left..right share, the shade side)"""
+    w_, h_ = im.size; m = Image.new("L", im.size, 0); dm = ImageDraw.Draw(m)
+    (dm.ellipse if ellipse else dm.polygon)(shape_pts, fill=255)
+    m = np.asarray(m) > 0
+    ys, xs = np.nonzero(m)
+    if not len(xs): return
+    x0, x1 = xs.min(), xs.max(); lo, hi = x0 + (x1 - x0) * frac[0], x0 + (x1 - x0) * frac[1]
+    yy, xx = np.mgrid[:h_, :w_]; u = (yy * np.cos(angle) - xx * np.sin(angle)) / spacing
+    if rng is not None: u = u + np.interp(xx, np.linspace(0, w_, 9), rng.normal(0, 0.15, 9))
+    lines = (u - np.floor(u)) < (width / spacing)
+    sel = m & lines & (xx >= lo) & (xx <= hi)
+    a = np.array(im); a[sel] = list(colour) + [255]; im.paste(Image.fromarray(a))
+def sketch_candle(d, w, h, rng, im=None):
+    """candlestick and candle as a quick engraver's sketch: dished foot, turned stem, socket, the candle; cuts on the shade side"""
+    cx = w / 2; foot = h - 6
+    parts = [[(cx - w * 0.44, foot), (cx - w * 0.30, foot - h * 0.07), (cx + w * 0.30, foot - h * 0.07), (cx + w * 0.44, foot)],
+             [(cx - w * 0.09, h * 0.86), (cx - w * 0.07, h * 0.50), (cx + w * 0.07, h * 0.50), (cx + w * 0.09, h * 0.86)],
+             [(cx - w * 0.17, h * 0.53), (cx - w * 0.15, h * 0.47), (cx + w * 0.15, h * 0.47), (cx + w * 0.17, h * 0.53)],
+             [(cx - w * 0.07, h * 0.47), (cx - w * 0.08, h * 0.40), (cx + w * 0.08, h * 0.40), (cx + w * 0.07, h * 0.47)],
+             [(cx - w * 0.19, h * 0.40), (cx - w * 0.15, h * 0.36), (cx + w * 0.15, h * 0.36), (cx + w * 0.19, h * 0.40)],
+             [(cx - w * 0.26, h * 0.90), (cx - w * 0.18, h * 0.86), (cx + w * 0.18, h * 0.86), (cx + w * 0.26, h * 0.90)]]
+    for pts in parts:
+        pw = _wob(pts + [pts[0]], rng, 1.2, 3); d.polygon(pw, fill=P_); hatch(im, pw, 0.0, 6, 2, (0.55, 1.0), rng=rng); d.line(pw, fill=K_, width=4)
+    cand = [(cx - w * 0.10, h * 0.36), (cx - w * 0.10, h * 0.07), (cx + w * 0.10, h * 0.07), (cx + w * 0.10, h * 0.36)]
+    pw = _wob(cand + [cand[0]], rng, 1.0, 3); d.polygon(pw, fill=P_); hatch(im, pw, np.pi / 2, 6, 2, (0.6, 1.0), rng=rng); d.line(pw, fill=K_, width=4)
+    d.line((cx, h * 0.02, cx, h * 0.07), fill=K_, width=3)
+    d.line(_wob([(cx - w * 0.44, foot), (cx + w * 0.44, foot)], rng), fill=K_, width=5)
+def sketch_geranium(d, w, h, rng, im=None):
+    """the potted geranium as an engraver's sketch: woodcut pot, stems, round zonal leaves shaded in cuts, a dome of small
+    five-petal flowers (the only colour)"""
+    G = PINK + (255,); GD = tuple(int(c * 0.72) for c in PINK) + (255,); cx = w / 2; ptop, pbot = h * 0.68, h * 0.98
+    for ang in (-1.0, -0.4, 0.4, 1.0, 0.0):
+        d.line(_wob([(cx + ang * w * 0.05, ptop), (cx + ang * w * 0.20, h * 0.46), (cx + ang * w * 0.06, h * 0.30)], rng, 1.5), fill=K_, width=5)
+    leaves = ((0.34, 0.45, 0.16, 0.4), (0.66, 0.46, 0.16, -0.4), (0.18, 0.55, 0.19, 0.5), (0.82, 0.55, 0.19, -0.5), (0.5, 0.58, 0.17, 0.0))
+    for lx, ly, r, ang in sorted(leaves, key=lambda q: q[1]):                              # back leaves first, front ones over them
+        sc = lambda t: 1 + 0.08 * np.sin(7 * t)                                               # the scalloped edge
+        X, Y, R = w * lx, h * ly, w * r
+        pts = [(X + R * np.cos(t) * sc(t), Y + R * 0.72 * np.sin(t) * sc(t)) for t in np.linspace(0, 2 * np.pi, 72)]
+        band = [(X + R * 0.72 * np.cos(t), Y + R * 0.52 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 48)]
+        inner = [(X + R * 0.50 * np.cos(t), Y + R * 0.36 * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 48)]
+        d.polygon(pts, fill=P_); hatch(im, pts, 0.9, 8, 2, (0.62, 1.0), rng=rng)            # a plain leaf, shaded on its lower side only
+        hatch(im, band, 0.9, 4, 2, (0.0, 1.0), rng=rng); d.polygon(inner, fill=P_)          # the dark zonal ring, light centre
+        for t in np.linspace(0, 2 * np.pi, 8)[:-1]:                                           # veins as fine ink lines
+            d.line((X, Y, X + R * 0.82 * np.cos(t), Y + R * 0.59 * np.sin(t)), fill=K_, width=1)
+        d.line(pts + [pts[0]], fill=K_, width=4)
+    heads = sorted([(cx + rr * np.cos(a_), h * 0.22 + rr * 0.72 * np.sin(a_)) for a_, rr in zip(rng.uniform(0, 2 * np.pi, 15), np.sqrt(rng.uniform(0, 1, 15)) * w * 0.22)], key=lambda p: p[1])
+    for fx, fy in heads:
+        fr = w * 0.065
+        for k in range(5):
+            t = 2 * np.pi * k / 5 + rng.uniform(0, 0.6); px, py = fx + fr * 0.62 * np.cos(t), fy + fr * 0.62 * np.sin(t)
+            d.ellipse((px - fr * 0.55, py - fr * 0.55, px + fr * 0.55, py + fr * 0.55), fill=G, outline=K_, width=2)
+        d.ellipse((fx - fr * 0.2, fy - fr * 0.2, fx + fr * 0.2, fy + fr * 0.2), fill=GD)
+    pot = [(cx - w * 0.30, ptop), (cx + w * 0.30, ptop), (cx + w * 0.22, pbot), (cx - w * 0.22, pbot)]
+    pw = _wob(pot + [pot[0]], rng, 1.2, 4); d.polygon(pw, fill=P_); hatch(im, pw, 0.0, 7, 3, (0.5, 1.0), rng=rng); d.line(pw, fill=K_, width=5)
+    d.line(_wob([(cx - w * 0.34, ptop), (cx + w * 0.34, ptop)], rng), fill=K_, width=10)
 
 
 def tag_on_mat(S, text="ILLUSTRATION", right=1824):
@@ -1196,21 +1269,20 @@ def _(S, w):
 
 @shot("F1-BC_window", mat=True)
 def _(S, w):
-    """SCENE: Dalton himself behind his table (Worthington after Allen, 1814); a real candlestick with a woodcut-cut candle at
-    left; the geranium a real plant in the woodcut pot, only its flowers pink; then Quakers' Meeting (Met 744469) on 'quick'"""
+    """SCENE: Dalton himself behind his table (Worthington after Allen, 1814); a sketched candlestick and a sketched potted
+    geranium (only its flowers pink); then Quakers' Meeting (Met 744469) on 'quick'"""
     tag_on_mat(S)
     TY = HOLE[3] - 130
     d = dalton_pose(S, "dalton", "seat", 560); S.land(d, w("young") - 0.3, 1440, TY + 8 - d.h / 2, sound="set")
-    cs, cd, fl = real_candle(S, w("candlelight") - 0.3, 330, TY + 6)
-    pot = carved_obj(S, "pot", woodcut_pot, (230, 200), levels="0.30,0.60"); S.land(pot, w("young") - 0.1, 780, TY + 6 - pot.h / 2, sound=None)
-    pl = geranium_plant(S, "geranium", 430); S.colour_in(pl, w("geranium") - 0.1, 0.7, 780, TY + 6 - pot.h + 40 - pl.h / 2 + 20)
-    S.pieces.remove(pl); S.pieces.insert(S.pieces.index(pot), pl); touch(S, pot, pl)
-    S.allow_cut = set(getattr(S, "allow_cut", set())) | {"dalton", "pot", "candle", "geranium"}
+    _, cd, fl = real_candle(S, w("candlelight") - 0.3, 330, TY + 6)
+    pl = sketch(S, "geranium", (330, 440), sketch_geranium, seed=7, subject={"geranium"})
+    S.colour_in(pl, w("geranium") - 0.1, 0.7, 790, TY + 6 - pl.h / 2)
+    touch(S, pl, d)
+    S.allow_cut = set(getattr(S, "allow_cut", set())) | {"dalton"}               # seated behind the table: his waist meets its edge
     q = painting(S, "quakers", ENG + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720), 1300, 640, PCX, PCY, w("quick") - 0.3)
-    gone = (d, cs, cd, fl, pot, pl)
+    gone = (d, cd, fl, pl)
     for p_ in gone: S._key(p_, w("quick") - 0.3, travel=False, a=0.0)
     for p_ in gone: touch(S, q, p_); touch(S, q.frame, p_)
-    touch(S, pl, d); touch(S, pot, d)
     return [(w("young") - 0.2, "John Dalton, a young Quaker teacher, looks at a geranium by candlelight."),
             (w("quick") - 0.1, "Quakers keep things plain: plain clothes, plain words. And he writes everything down.")]
 
