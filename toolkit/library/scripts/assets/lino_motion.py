@@ -37,6 +37,8 @@ INK_C, SAFF_C, WHITE = (30, 23, 18), (232, 169, 42), (255, 255, 255)
 SUBJECT_C = [(157, 36, 11), (83, 145, 100), (21, 77, 174), (235, 127, 172), (142, 197, 234)]   # linocut_kit.INKS subject inks
 SUBJECT_N = ["cone_L", "cone_M", "cone_S", "geranium", "dalton_sky"]
 OBJECT_C = [(222, 79, 44), (134, 154, 58), (110, 68, 38), (68, 137, 204), (127, 196, 174)]           # linocut.OBJECT: scarlet, leaf, wood (8 Dec 2026)
+DALTON_HAND = (0.14, 0.50)     # the raised hand's fingertips in dalton_stephenson_V0001449_bust_noglass.png (x, y fraction)
+INK_EXTRA = {"drab": (92, 80, 62), "cherry": (178, 24, 42), "red": (186, 40, 30)}   # v4 two-ink pulls: Dalton's dark, the mother's cherry, the candle red
 FONTS = {"headline": os.path.join(HERE, "..", "..", "public", "fonts", "fraunces-latin-600-normal.woff2"),
          "mono": os.path.join(HERE, "..", "..", "public", "fonts", "jetbrains-mono-latin-500-normal.woff2")}
 ease = lambda u: 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, u)))
@@ -53,6 +55,7 @@ class Piece:
         self.keys = []          # (t, {x, y, s, r, a}) keyframes, eased between
         self.reveal = None      # (t0, sec, kind) carve_on / ink_in
         self.land_t = None
+        self.depth = 0.0        # parallax (v4): 1 = near layer moves the full drift, 0 = does not move
         self.h, self.w = variants[0].shape[:2]
 
     def state(self, t):
@@ -78,6 +81,7 @@ class Scene:
         self.reverse = reverse
         self.shown = shown if shown is not None else set()
         self.pieces, self.events, self.cam = [], [], []
+        self.drifts = []        # parallax travel (v4): (t, sec, dx, dy)
         self.spec = []          # what defines the render (hashed for the cache)
         self.seed = seed
         self.clock, self.breath = clock, breath
@@ -101,7 +105,7 @@ class Scene:
                 ink_a = np.clip((PAPER.mean() - lum - 45) / 35, 0, 1)
                 saff_a = np.clip((70 - np.sqrt(((im - np.array(SAFF_C, float)) ** 2).sum(-1))) / 30, 0, 1)
                 # subject-ink blocks (cone inks, geranium pink: colour study 7 Dec 2026) are printed too, light or dark
-                subj_a = np.max([np.clip((70 - np.sqrt(((im - np.array(c, float)) ** 2).sum(-1))) / 30, 0, 1) for c in SUBJECT_C + OBJECT_C], axis=0)
+                subj_a = np.max([np.clip((70 - np.sqrt(((im - np.array(c, float)) ** 2).sum(-1))) / 30, 0, 1) for c in SUBJECT_C + OBJECT_C + list(INK_EXTRA.values())], axis=0)
                 alpha = np.maximum(np.maximum(ink_a, saff_a), subj_a)
                 if self.reverse:                                   # white-line shot: the key ink prints as cut paper lines
                     k_ = np.clip(ink_a - np.maximum(saff_a, subj_a), 0, 1)[..., None]
@@ -258,7 +262,7 @@ class Scene:
         self.pieces.insert(0, q); self.spec.append(["proof1", name])
         return p, q
 
-    def figure(self, name, image_path, crop, height, mirror=False, mode="ink", colour=True, variants=2, boil=4, levels="0.12,0.48"):
+    def figure(self, name, image_path, crop, height, mirror=False, mode="ink", colour=True, variants=2, boil=4, levels="0.12,0.48", mask_path=None):
         """CARVED FROM REAL ENGRAVINGS (Sam, 8 Dec 2026: "We can draw the characters in a much better way"): a person cut
         out of a public-domain period plate (rembg mask of the crop), printed through the press in the key ink over the
         plate's own colours (mode ink --colour; carve for a cut look), standing on the scene as a cut-out. height: px on
@@ -268,6 +272,10 @@ class Scene:
         s = height / im.height; im = im.resize((max(1, round(im.width * s)), height), Image.LANCZOS)
         key = hashlib.sha1(open(image_path, "rb").read()).hexdigest()[:16] + f"|{crop}|{height}|{mirror}"
         mp = os.path.join(self.cache, "mask_" + hashlib.sha1(key.encode()).hexdigest()[:12] + ".png")
+        if mask_path:                                    # a hand-checked mask saved beside the source (v4: Dalton's raised hand)
+            mk = Image.open(mask_path).convert("L").crop(crop)
+            if mirror: mk = mk.transpose(Image.FLIP_LEFT_RIGHT)
+            mk.resize(im.size, Image.LANCZOS).save(mp)
         if not os.path.exists(mp):
             from rembg import remove, new_session
             if not hasattr(Scene, "_rembg"): Scene._rembg = new_session("u2net")
@@ -416,6 +424,99 @@ class Scene:
         out[edge] = out[edge] * 0.6
         return out
 
+    # ---------------------------------------------------------------- v4 devices (Sam, 8 Dec 2026 16:41: "Apply them")
+    def layer(self, p, depth):
+        """PARALLAX (upgrade 5): put a piece on a depth layer: 1.0 = the near layer (moves the full drift), 0.33 = the
+        room/sky behind (a third). A ground on a layer moves too: land it at s >= 1 + 2*|drift|*depth/1920 so no edge shows
+        (drift() checks this at render)."""
+        p.depth = float(depth); self.spec.append(["depth", p.name, round(depth, 3)]); return p
+
+    def drift(self, t, sec, dx, dy=0.0):
+        """PARALLAX: the camera slides sideways through the layers (Within Motion / Johnny Harris): every piece moves
+        -dx*depth over sec, eased; runs on every frame like the camera. Calm limits (director table): one drift a shot,
+        near layer 6-14 px/s, never in the same second as a camera push."""
+        assert abs(dx) / max(sec, 1e-6) <= 16 and abs(dy) / max(sec, 1e-6) <= 16, "drift faster than 16 px/s on the near layer"
+        for t0, s0, zz, _x, _y in self.cam:
+            assert not (t0 < t + sec and t < t0 + s0), "a drift and a camera push overlap"
+        self.drifts.append((t, sec, dx, dy)); self.spec.append(["drift", t, sec, dx, dy])
+
+    def _drift(self, t):
+        dx = dy = 0.0
+        for t0, sec, x, y in self.drifts:
+            u = ease((t - t0) / sec) if t >= t0 else 0
+            dx += x * u; dy += y * u
+        return dx, dy
+
+    def reink(self, p, rgb, name=None, subject=None):
+        """TWO-INK PRINT (upgrade 2): the SAME block printed again in another ink: same cuts, same grain, same size;
+        only the ink changes. rgb: the new ink (e.g. SUBJECT_C[4] dalton_sky). The printed texture of the first pull is
+        kept (darker cuts stay darker) so it reads as one block, two pulls."""
+        ink = np.array(rgb, float); out = []
+        for v in p.v:
+            a = v.astype(float); m = a[..., 3] > 128
+            lum = a[..., :3].mean(-1)
+            lo, hi = (np.percentile(lum[m], 5), np.percentile(lum[m], 95)) if m.any() else (0, 255)
+            l = np.clip((lum - lo) / max(1, hi - lo), 0, 1)[..., None]           # 0 = the key's ink, 1 = its cut-away paper
+            cut = np.clip((l - 0.45) / 0.55, 0, 1) * 0.6                          # cut lines print pale: the same cuts, new ink
+            rgb_ = ink[None, None, :] * (1 - cut) + PAPER[None, None, :] * cut
+            out.append(np.dstack([rgb_, a[..., 3]]).astype(np.uint8))
+        q = Piece(name or p.name + "_reink", out, blend=p.blend, boil=p.boil); q.ink = tuple(int(c) for c in rgb)
+        q.subject = set(subject) if subject is not None else {k for k, c in zip(SUBJECT_N, SUBJECT_C) if np.linalg.norm(ink - np.array(c, float)) < 40}
+        self.pieces.append(q); self.spec.append(["reink", q.name, p.name, tuple(int(c) for c in rgb)]); return q
+
+    def ink_swap(self, a, b, t, sec=0.9, roller=True):
+        """THE SIGNATURE MOVE: the brayer rolls across block `a` and it prints again as `b` (a reink of the same block)
+        on the word. b is inked in along the roller's edge from left to right; a lifts away when the roller has passed.
+        Both must be landed at the same place (b is placed where a is at t)."""
+        st = a.state(t) or {"x": 960, "y": 540, "s": 1.0}
+        self.ink_in(b, t, sec, st["x"], st["y"], st["s"], sound="roller")
+        b.entry = (t, "colour")
+        self._key(a, t + sec, travel=False, a=0.0)
+        if roller:
+            hh = int(a.h * st["s"] * 1.08); ww = int(hh * 0.9)
+            br = self._brayer(b, hh)
+            x_from = st["x"] - a.w * st["s"] / 2 - ww * 0.2; x_to = st["x"] + a.w * st["s"] / 2 + ww * 0.6
+            self._key(br, t - 0.12, travel=False, x=x_from, y=st["y"] + hh * 0.06, s=1.0, r=0.0, a=1.0)
+            self._key(br, t + sec, travel=True, x=x_to, y=st["y"] + hh * 0.06, s=1.0, r=0.0, a=1.0)
+            self._key(br, t + sec + 0.25, travel=True, x=x_to + 260, y=st["y"] + hh * 0.06, s=1.0, r=0.0, a=0.0)
+        return b
+
+    def _brayer(self, b, hh):
+        """a printmaker's roller seen from above, its drum wet with b's ink; printed through the press once per size"""
+        inkc = getattr(b, "ink", INK_C)
+        w = int(hh * 0.9)
+        def draw(d, W, H):                                   # drum (axis vertical) wet with the ink, the yoke and a handle trailing back
+            dw = W * 0.34
+            d.rounded_rectangle([W * 0.05, H * 0.02, W * 0.05 + dw, H * 0.98], radius=int(dw * 0.45), fill=inkc, outline=INK_C, width=max(4, W // 30))
+            d.line([W * 0.05 + dw * 0.28, H * 0.08, W * 0.05 + dw * 0.28, H * 0.92], fill=WHITE, width=max(3, W // 45))   # the drum's wet shine
+            ax = W * 0.05 + dw / 2
+            d.line([ax, H * 0.02, W * 0.62, H * 0.5], fill=INK_C, width=max(6, W // 16))                                # yoke arms meet
+            d.line([ax, H * 0.98, W * 0.62, H * 0.5], fill=INK_C, width=max(6, W // 16))
+            d.rounded_rectangle([W * 0.6, H * 0.44, W * 0.98, H * 0.56], radius=int(H * 0.05), fill=INK_C)               # the handle
+        p = self.piece(f"brayer_{w}_{inkc}", draw, (w, hh), variants=2, boil=6)
+        p.subject = set()
+        return p
+
+    def dalton(self, name, height=560, mirror=False, paler=False):
+        """DALTON (upgrade 1): the one figure the viewer follows, carved from J. Stephenson's etching of John Dalton
+        holding a glass to the light (Wellcome V0001449, public domain, drawn from life; SRC-177), with the glass painted
+        out so his raised hand can hold what the shot needs. Profile facing left. mirror=True + paler=True = Jonathan.
+        Shots where it acts carry the ILLUSTRATION tag. Hand position (fraction of the piece): DALTON_HAND.
+        The bust is cut flat at its foot: land it so its bottom edge sits at or below the frame (y >= 1080 - height/2)."""
+        src = os.path.join(HERE, "..", "..", "public", "assets", "sources", "dalton_stephenson_V0001449_bust_noglass.png")
+        w_, h_ = Image.open(src).size
+        p = self.figure(name, src, (0, 0, w_, h_), height, mirror=mirror, mode="ink", colour=False,
+                        mask_path=src.replace(".png", "_mask.png"))
+        if paler:
+            p.v = [np.dstack([(v[..., :3].astype(float) * 0.62 + PAPER[None, None, :] * 0.38), v[..., 3]]).astype(np.uint8) for v in p.v]
+            self.spec.append(["paler", name])
+        p.hand = ((1 - DALTON_HAND[0]) if mirror else DALTON_HAND[0], DALTON_HAND[1])
+        return p
+
+    def at_hand(self, fig, x, y):
+        """screen point of the figure's raised hand when the figure is landed at (x, y) at scale 1"""
+        return x + (fig.hand[0] - 0.5) * fig.w, y + (fig.hand[1] - 0.5) * fig.h
+
     def camera(self, t, sec, zoom, cx, cy):
         self.cam.append((t, sec, zoom, cx, cy)); self.spec.append(["cam", t, sec, zoom, cx, cy])
 
@@ -460,6 +561,8 @@ class Scene:
                 wob = np.interp(yy, np.linspace(0, hh, 40), rng.normal(0, 1, 40).cumsum() * (8 if p.reveal[2] == "carve" else 3))
                 alpha = alpha * ((xx + wob) < u * (ww + 60) - 30)
             x0, y0 = round(st["x"] - a.shape[1] / 2), round(st["y"] - a.shape[0] / 2)
+            if p.depth and self.drifts:                                          # parallax: near layers travel further
+                ddx, ddy = self._drift(t_real); x0 -= round(ddx * p.depth); y0 -= round(ddy * p.depth)
             if self.breath and p.boil > 0:                                       # a re-pulled print sits up to 1 px off
                 hh_ = zlib.crc32(f"{p.name}|{k_draw}".encode()) & 0xffff; x0 += (hh_ % 3) - 1; y0 += ((hh_ // 3) % 3) - 1
             X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(1920, x0 + a.shape[1]), min(1080, y0 + a.shape[0])
