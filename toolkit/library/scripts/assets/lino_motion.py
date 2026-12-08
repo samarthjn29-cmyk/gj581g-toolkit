@@ -283,6 +283,9 @@ class Scene:
         from scipy import ndimage as ndi
         m = np.asarray(Image.open(mp).convert("L"), float) / 255
         if trim_left: m[:, :int(m.shape[1] * trim_left)] = 0           # drop a neighbour the cut caught at the left
+        lab, nl = ndi.label(m > 0.5)                                    # cleanliness study CL2: no stray fragments of neighbours
+        if nl > 1:
+            sz = ndi.sum(m > 0.5, lab, range(1, nl + 1)); m = m * np.isin(lab, 1 + np.where(sz >= 0.05 * sz.max())[0])
         m = ndi.gaussian_filter((m > 0.5).astype(float), 1.0)
         out = []
         for k in range(variants):
@@ -303,7 +306,7 @@ class Scene:
             rgb = np.asarray(Image.open(p).convert("RGB"))
             out.append(np.dstack([rgb, (m * 255).astype(np.uint8)]))
         q = Piece(name, out, boil=boil); q.subject = set(); self.pieces.append(q)
-        self.spec.append(["figure", name, key, mode, colour, variants, levels, trim_left]); return q
+        self.spec.append(["figure", name, key, mode, colour, variants, levels, trim_left, "nofrag"]); return q
 
     def proof_in(self, full, pale, t_pale, t_full, sec=1.0):
         """PROOF STATES: the print builds state by state: the pale first pull is pressed at t_pale, then the full key
@@ -470,6 +473,7 @@ class Scene:
         on the word. b is inked in along the roller's edge from left to right; a lifts away when the roller has passed.
         Both must be landed at the same place (b is placed where a is at t)."""
         st = a.state(t) or {"x": 960, "y": 540, "s": 1.0}
+        self.__dict__.setdefault("touch", set()).add(tuple(sorted((a.name, b.name))))     # two pulls of one block overlap by design
         self.ink_in(b, t, sec, st["x"], st["y"], st["s"], sound="roller")
         b.entry = (t, "colour")
         self._key(a, t + sec, travel=False, a=0.0)
