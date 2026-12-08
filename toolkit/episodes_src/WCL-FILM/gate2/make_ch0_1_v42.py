@@ -583,7 +583,7 @@ BG = {                                                      # sid -> window grou
     "F0-G_promise": lambda S: ground_in(S, wallpaper(stock("buff"))),
     "F0-K_suspects": lambda S: ground_in(S, lino()),
     "F1-BC_window": lambda S: ground_in(S, glow(stock("blue"), (232, 170, 98), 0.75, centre=(700, 420), radius=1200)),
-    "F1-D_diary": lambda S: ground_in(S, ledger(stock("buff"))),
+    "F1-D_diary": lambda S: ground_in(S, wash(wash(stock("blue"), (236, 240, 244), 0.55, seed=31), (120, 140, 160), 0.25, seed=32)),   # a weather diary: a cloudy sky wash (Sam disliked the ledger lines)
     "F1-EF_flower": lambda S: ground_in(S, table(glow(stock("blue"), (232, 170, 98), 0.8, centre=(1436, 470), radius=1100), PHH - 62 + 22)),
     "F1-WX_section": lambda S: ground_in(S, wash(stock("greygreen"), (120, 160, 190), 0.4, seed=9)),
     "F1-Y_glass": lambda S: ground_in(S, wash(stock("greygreen"), (150, 170, 140), 0.3, seed=12)),
