@@ -38,6 +38,7 @@ def fr(t): return round(t * FPS) / FPS
 
 
 CH3 = fr(LE["f2-25"] + 0.55)
+EYE27 = (610, 515, 115, 66)                                       # his eye in the profile crop
 B = [0.0, 4.7, c("f2-02"), c("f2-03"), c("f2-05"), c("f2-06"), c("f2-07"), c("f2-09"), c("f2-11"), c("f2-12"), c("f2-15"),
      c("f2-16"), c("f2-17"), c("f2-18"), fr(min(wt("kind", 116.0) - 0.5, c("f2-19") - 2.45)), c("f2-19"), c("f2-20"), c("f2-21"), c("f2-22"), c("f2-24"),
      c("f2-25"), CH3, fr(O3 - 0.2), c("f3-02"), c("f3-03"), c("f3-04"), c("f3-05"), c("f3-06"), c("f3-07"), c("f3-08"),
@@ -63,7 +64,7 @@ def memo(fn):
     def f(u):
         key = tuple(sorted((k, round(float(v) * 20) / 20) for k, v in u.items()))          # states in 0.05 steps (riso prints move in steps anyway)
         if key not in cache:
-            if len(cache) > 300: cache.clear()
+            if len(cache) > 40: cache.clear()
             cache[key] = fn(dict(key))
         return cache[key]
     return f
@@ -176,9 +177,10 @@ def build23():
     split(10, s10, dict(kind="object", render=lambda t, d: push(rw, t, d, 1.05, (950, 640)), move=PUSH(1.05), src=RWL, scale="medium", extra={"src_file": "rainbow"}),
           dict(kind="object", render=lambda t, d: cam(rw, 2.0 + 0.1 * ease(t / d), 900, 620), move=PUSH(1.05), src=RWL, scale="detail", extra={"detail_of": "rainbow"}))
     ot = sheet(S + "newton_opticks1704_title.jpg", 1040, -1.0, (960, 600))
-    s11 = fr(CUT[12] - 2.9)
-    split(11, s11, dict(kind="object", render=lambda t, d: tdark(cam(ot, 1.55 + 0.08 * ease(t / (wt("optic", 95.0) - CUT[11] + 0.6)), 960, 560)), move=PUSH(1.07), src="NEWTON, OPTICKS · LONDON, 1704", scale="medium", foley="page", extra={"src_file": "opticks"}),
-          dict(kind="object", render=lambda t, d: tdark(cam(ot, 2.6 + 0.1 * ease(t / d), 960, 250)), move=PUSH(1.05), src="NEWTON, OPTICKS · LONDON, 1704", scale="detail", extra={"detail_of": "opticks"}))
+    s11 = fr(CUT[12] - 2.9); OTP = S + "newton_opticks1704_title.jpg"
+    otw, otd = T.cover(OTP, (100, 90, 1500, 877)), T.cover(OTP, (200, 860, 1400, 1535))      # the title, then LIGHT (the page fills the frame)
+    split(11, s11, dict(kind="object", render=lambda t, d: tdark(push(otw, t, d, 1.05, (960, 360), land=wt("optic", 95.0) - CUT[11] + 0.6)), move=PUSH(1.07), src="NEWTON, OPTICKS · LONDON, 1704", scale="medium", foley="page", extra={"src_file": "opticks"}),
+          dict(kind="object", render=lambda t, d: tdark(push(otd, t, d, 1.05, (960, 540))), move=PUSH(1.05), src="NEWTON, OPTICKS · LONDON, 1704", scale="detail", extra={"detail_of": "opticks"}))
     pg12 = doc_shot(12, S + "newton_opticks1704_p90.jpg", "For the Rays to speak properly are not coloured", "", 1250, 0.5, wt("for", 100.3), 1.05, "close", isolate=True, go=False)
     s12 = fr(wt("in", 104.0) - 0.3); D_push_ = memo(DG.D_push)
     f12b, b12b = keyed(12, D_push_, {"rays": (s12 + 0.2, 1.2), "label": (wt("no", 106.9), 0.5)}, t0=s12)
@@ -241,22 +243,30 @@ def build23():
                         texts=[(name_side("John Dalton", "AGED 77", 1185), 0.45, s23 - CUT[23] - 0.35, "lower_third", "John Dalton aged 77", [1185, 440, 1700, 610])]),
           dict(kind="portrait", render=lambda t, d: cam(st, 2.0 + 0.1 * ease(t / d), 700, 330), move=PUSH(1.05), src=STL, scale="detail", extra={"detail_of": "steph45"}))
     doc_shot(24, S + "henry1854_p199.jpg", "Little rain this day", "DALTON'S BIOGRAPHY · W. HENRY, 1854", 1150, -0.8, wt("little", 193.0), 1.05, "close", isolate=True)
-    inf = T.cover(E + "wellcome_V0013918_manchester_infirmary_arnout.jpg", (20, 40, 1980, 1142)); infd = depth_of(inf)
-    s25 = fr(CUT[26] - 2.6); INL = "MANCHESTER ROYAL INFIRMARY · LITHOGRAPH AFTER J. ARNOUT · WELLCOME COLLECTION"
-    split(25, s25, dict(kind="place", render=lambda t, d: parallax(inf, infd, t, d, 28, 0, 1.03), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [28, 0], "rot": 0}, src=INL, scale="wide", extra={"src_file": "infirmary"}),
-          dict(kind="place", render=lambda t, d: cam(inf, 2.1 + 0.1 * ease(t / d), 765, 520), move=PUSH(1.05), src=INL, scale="detail", extra={"detail_of": "infirmary"}))
+    inf = T.cover(S + "manchester_royal_institution_winkles_wellcome.jpg", (0, 40, 1690, 990)); infd = depth_of(inf)      # reviewer: not the Infirmary (he died at home)
+    s25 = fr(CUT[26] - 2.6); INL = "PERIOD SCENE · MANCHESTER, 1830s · ENGRAVING AFTER H. WINKLES · WELLCOME COLLECTION"
+    lightsdown = lambda im, t, d: Image.fromarray((np.asarray(im, float) * (1 - 0.3 * ease(t / d))).astype(np.uint8))
+    split(25, s25, dict(kind="place", render=lambda t, d: parallax(inf, infd, t, d, 28, 0, 1.03), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [28, 0], "rot": 0}, src=INL, scale="wide", extra={"src_file": "street"}),
+          dict(kind="place", render=lambda t, d: lightsdown(cam(inf, 2.2 + 0.1 * ease(t / d), 1500, 560), t, d), move=PUSH(1.05), src=INL, scale="detail", extra={"detail_of": "street"}))
     # the surgeon again, but new: close on his face and the eyepiece (the opening showed him whole)
     sgr = T.ai_riso("surgeon_v41.png"); sgc = sgr.crop((780, 20, 1620, 493)).resize((W, H), Image.LANCZOS); dsc = ImageDraw.Draw(sgc); fcap = T.F("mono", 28)
     ctx = "RANSOME, THE SURGEON FROM THE START OF THIS FILM"; wc = dsc.textlength(ctx, font=fcap)
     dsc.rounded_rectangle((W / 2 - wc / 2 - 18, 968, W / 2 + wc / 2 + 18, 1014), radius=6, fill=(236, 228, 210)); dsc.text((W / 2 - wc / 2, 974), ctx, font=fcap, fill=(40, 34, 30))
     run(26, "reconstruction", lambda t, d: push(sgc, t, d, 1.05, (1000, 420)), [(lower3("Joseph Ransome", "SURGEON · MANCHESTER"), wt("joseph", 203.0) - CUT[26], CUT[27] - CUT[26] - 0.35, "lower_third", "Joseph Ransome surgeon Manchester", [110, 832, 900, 960])],
         PUSH(1.05), "AI RECONSTRUCTION", "close"); cap(26, [560, 960, 1360, 1016])
-    sgh = sgr.crop((1100, 300, 1900, 750)).resize((W, H), Image.LANCZOS); dsh = ImageDraw.Draw(sgh)
-    ctx2 = "HE LOOKS AT THE EYES WHERE THEY ARE"; wc2 = dsh.textlength(ctx2, font=fcap)
-    dsh.rounded_rectangle((W / 2 - wc2 / 2 - 18, 968, W / 2 + wc2 / 2 + 18, 1014), radius=6, fill=(236, 228, 210)); dsh.text((W / 2 - wc2 / 2, 974), ctx2, font=fcap, fill=(40, 34, 30))
-    nlab = tlayer("they look normal", T.F("serif_i", 56), 560, 160); tno = wt("normal", 214.3) - CUT[27]
-    run(27, "reconstruction", lambda t, d: over(push(sgh, t, d, 1.05, (900, 500)), nlab, min(ease((t - tno + 0.1) / 0.35), 1 - ease((t - tno - 2.4) / 0.3))), move=PUSH(1.05),
-        src="AI RECONSTRUCTION", scale="medium", extra={"build": [round(tno, 2)]}); cap(27, [560, 960, 1360, 1016])
+    pf = T.cover(E + "wellcome_V0001448EL_dalton_profile_litphil_president.jpg", (330, 380, 1050, 785)); tey = wt("eyes", 211.5) - CUT[27]; tno = wt("normal", 214.3) - CUT[27]
+    def ring27(L, u):
+        d = ImageDraw.Draw(L); cx, cy, rx, ry = EYE27
+        d.line([(cx + rx * np.cos(a_), cy + ry * np.sin(a_)) for a_ in np.linspace(-2.2, -2.2 + 2 * np.pi * 1.05 * u, 80)], fill=T.COBALT + (255,), width=9, joint="curve")
+    NTAB = layer(lambda L: (ImageDraw.Draw(L).rounded_rectangle((110, 120, 560, 196), radius=8, fill=(16, 14, 12, 225)),
+                            ImageDraw.Draw(L).text((335, 158), "they look normal", font=T.F("serif_i", 48), fill=T.CREAM + (255,), anchor="mm")))
+    def f27(t, d):
+        im = push(pf, t, d, 1.05, (EYE27[0], EYE27[1])).convert("RGBA"); u = ease((t - tey + 0.2) / 0.7)
+        if u > 0: L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ring27(L, u); im = Image.alpha_composite(im, L)
+        return over(im.convert("RGB"), NTAB, ease((t - tno + 0.1) / 0.35))
+    run(27, "portrait", f27, move=PUSH(1.05), src="JOHN DALTON · ENGRAVING · WELLCOME COLLECTION", scale="close", extra={"build": [round(tey, 2), round(tno, 2)]})
+    META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "they look normal", "t_in": round(tno, 2), "t_out": round(CUT[28] - CUT[27] - 0.3, 2), "box": [110, 120, 560, 196], "anim": "fade", "spoken": True})
+    FOLEY_AT.append((CUT[27] + tey, "pen_stroke_v1", -20))
     wg = sheet(S + "watchglass_lab_nested_navpreet_ccbysa.jpg", 900, 1.2, (960, 560)); pw = T.OBJECT(T._rgba(S + "pocketwatch_roskell1820_met199408_cutout.png", 820), "")
     s28 = fr(min(wt("pocket", 223.5) - 0.5, CUT[29] - 2.45))
     split(28, s28, dict(kind="object", render=lambda t, d: push(wg, t, d, 1.05, (960, 540)), move=PUSH(1.05), src="PHOTOGRAPH · WATCH-GLASSES · N. SINGH, CC BY-SA", scale="close", foley="glass"),
@@ -280,21 +290,21 @@ def build23():
         move=PUSH(1.05), src="RECONSTRUCTION · THE SECOND EYE", scale="medium", extra={"build": [round(tg_, 2), round(tcu, 2), round(tsc, 2)]}); cap(30, [400, 990, 1520, 1034 - 10])
     tdl, tdn, twa = wt("dull", 259.5) - CUT[31], wt("doesnt", 261.8) - CUT[31], wt("was", 265.5) - CUT[31]
     ifl = tlayer("if Dalton\nis right", T.F("serif_i", 46), 300, 420)
-    RQ = layer(lambda L: (ImageDraw.Draw(L).text((960, 876), "“was as great as ever”", font=T.F("fell_i", 64), fill=T.CREAM + (255,), anchor="mm"),
-                          ImageDraw.Draw(L).text((960, 940), "JOSEPH RANSOME, LOOKING THROUGH IT · 1844", font=T.F("mono", 26), fill=T.CREAM + (255,), anchor="mm")))
+    RQ = layer(lambda L: (ImageDraw.Draw(L).multiline_text((300, 380), "“was as great\nas ever”", font=T.F("fell_i", 64), fill=T.CREAM + (255,), anchor="ma", align="center", spacing=12),
+                          ImageDraw.Draw(L).multiline_text((300, 560), "JOSEPH RANSOME\nLOOKING THROUGH IT\n1844", font=T.F("mono", 24), fill=T.CREAM + (255,), anchor="ma", align="center", spacing=8)))
     def f31(t, d):
         im = blend(w1, w0, ease((t - tdl + 0.2) / 0.6) * (1 - ease((t - tdn) / 0.5)))
         im = over(cam(im, 1.32 + 0.06 * ease(t / d), 960, 470), ECC, 1.0); im = over(im, ifl, min(ease((t - 0.4) / 0.35), 1 - ease((t - tdn) / 0.3)))
         return over(im, RQ, ease((t - twa + 0.1) / 0.4))
     run(31, "reconstruction", f31, move={"kind": "push", "scale": [1.32, 1.38], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION · THE SECOND EYE", scale="close", extra={"build": [round(tdl, 2), round(tdn, 2), round(twa, 2)]})
-    cap(31, [400, 990, 1520, 1024]); META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "was as great as ever", "t_in": round(twa + 0.3, 2), "t_out": round(CUT[32] - CUT[31] - 0.2, 2), "box": [560, 840, 1360, 960], "anim": "print", "spoken": True})
+    cap(31, [400, 990, 1520, 1024]); META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "was as great as ever", "t_in": round(twa + 0.3, 2), "t_out": round(CUT[32] - CUT[31] - 0.2, 2), "box": [110, 370, 500, 660], "anim": "print", "spoken": True})
     FOLEY_AT.append((CUT[31] + tdn, "paper_sheet_v1", -22))
     ey = T.cover(S + "photo/unsplash_In4XVKhYaiI_eye_v2osk.jpg", None, (0.5, 0.45))
     s32 = fr(CUT[33] - 2.9)
     split(32, s32, dict(kind="object", render=lambda t, d: push(ey, t, d, 1.05, (960, 520)), move=PUSH(1.05), src="PHOTO TODAY · V2OSK / UNSPLASH", scale="medium", extra={"src_file": "eye_today"}),
           dict(kind="object", render=lambda t, d: cam(ey, 2.2 + 0.1 * ease(t / d), 1010, 560), move=PUSH(1.05), src="PHOTO TODAY · V2OSK / UNSPLASH", scale="detail", extra={"detail_of": "eye_today"}))
     tw_ = wt("wrong", 277.6)
-    run(33, "diagram", lambda t, d: DG.board(("fluid",), {"fluid": ease((CUT[33] + t - tw_) / 0.5)}), src="RECONSTRUCTION · THE SUSPECTS", scale="wide",
+    run(33, "diagram", lambda t, d: DG.board(("flower", "light", "fluid"), {"fluid": ease((CUT[33] + t - tw_) / 0.5)}), src="RECONSTRUCTION · THE SUSPECTS", scale="wide",
         extra={"build": [round(tw_ - CUT[33], 2)], "returns": "board", "adds": "Dalton's fluid ticked: wrong"}); cap(33, [160, 730, 1760, 812])
     FOLEY_AT.append((tw_ + 0.1, "pen_stroke_v1", -20))
     hl = ["You can be completely sure of what you see,", "and completely wrong about why."]
@@ -314,7 +324,7 @@ def build23():
           dict(kind="portrait", render=lambda t, d: cam(sv, 2.4 + 0.1 * ease(t / d), 980, 260), move=PUSH(1.04), src="STATUE OF THE LATE DR DALTON · ENGRAVING · WELLCOME COLLECTION", scale="detail", extra={"detail_of": "statue"}))
     f39, b39 = keyed(39, memo(DG.D_crowd), {"crowd": (CUT[39] + 0.1, 1.6), "few": (wt("few", 317.8), 0.5), "ring": (wt("taken", 319.8), 0.6)})
     run(39, "diagram", f39, src="RECONSTRUCTION · THE FUNERAL", scale="wide", extra={"build": b39}); cap(39, CAPB)
-    f40, m40 = quote(40, ["He keeps them dried, in air,", "not in any fluid."], CUT[40] + 0.1, dict(kicker="AND FRAGMENTS SURVIVE", size=80))
+    f40, m40 = quote(40, ["He keeps them dried, in air,", "not in any fluid."], CUT[40] + 0.1, dict(size=80))
     run(40, "quote_card", f40); META["shots"][-1]["text"].append(m40)
     bm = T.cover(S + "bradshaw1854_manchester_salford_map_commons.jpg", (900, 900, 2900, 2025)); s41 = fr(wt("then", 332.8) - 0.3)
     lp = T.PORTRAIT(E + "wellcome_V0001448EL_dalton_profile_litphil_president.jpg", (150, 300, 1300, 1950), "", "", "", h=1000, x=960)
@@ -323,7 +333,7 @@ def build23():
     f42, b42 = keyed(42, memo(DG.D_raid), {"beams": (CUT[42] + 0.2, 0.8), "sweep": (CUT[42] + 0.4, CUT[43] - CUT[42] - 0.6)})
     run(42, "diagram", f42, src="RECONSTRUCTION · AIR RAIDS", scale="wide", extra={"build": [0.2, round((CUT[43] - CUT[42]) / 2, 2)]}); cap(42, CAPB)
     # the jar returns, now with what it is called today: the museum's own label (no text card)
-    jar = A(T.R_jar3()); tli = wt("listed", 345.4) - CUT[43]
+    jar = A(T.R_jar3(dry=True, caption=False)); tli = wt("listed", 345.4) - CUT[43]
     def tagl(L):
         d = ImageDraw.Draw(L); x0, y0 = 1250, 360
         d.line((1080, 300, x0 + 40, y0 + 10), fill=T.CREAM + (255,), width=3)
@@ -333,17 +343,16 @@ def build23():
         d.line((x0 + 60, y0 + 158, x0 + 500, y0 + 158), fill=(40, 34, 30, 255), width=2)
         d.text((x0 + 280, y0 + 192), "SCIENCE MUSEUM GROUP", font=T.F("mono", 26), fill=(40, 34, 30, 255), anchor="mm")
     TAG = layer(tagl)
-    run(43, "reconstruction", lambda t, d: over(push(Image.fromarray(jar.astype(np.uint8)), t, d, 1.04, (1100, 540)), TAG, ease((t - tli + 0.1) / 0.4)), move=PUSH(1.04), src="RECONSTRUCTION", scale="medium",
-        extra={"build": [round(tli, 2)], "returns": "jar", "adds": "its museum label today"}); cap(43, [560, 900, 1360, 1012])
+    JCAP = layer(lambda L: ImageDraw.Draw(L).text((960, 1000), "WHAT SURVIVES: DRIED FRAGMENTS", font=T.F("mono", 28), fill=T.CREAM + (255,), anchor="mm"))
+    run(43, "reconstruction", lambda t, d: over(over(push(Image.fromarray(jar.astype(np.uint8)), t, d, 1.04, (1100, 540)), JCAP, 1.0), TAG, ease((t - tli + 0.1) / 0.4)), move=PUSH(1.04), src="RECONSTRUCTION", scale="medium",
+        extra={"build": [round(tli, 2)], "returns": "jar", "adds": "its museum label today"}); cap(43, [660, 975, 1260, 1025])
     META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "Remains of John Dalton's eyes Science Museum Group", "t_in": round(tli + 0.3, 2), "t_out": round(CUT[44] - CUT[43] - 0.2, 2), "box": [1250, 360, 1810, 590], "anim": "print", "spoken": True})
     FOLEY_AT.append((CUT[43] + tli, "paper_handle_v2", -20))
     t3 = wt("three", 349.4)
     run(44, "diagram", lambda t, d: DG.board(("flower", "light", "fluid"), {}, "THREE DOWN, TWO TO GO", ease((CUT[44] + t - t3) / 0.4), ring=ease((CUT[44] + t - t3 - 0.4) / 0.6)), src="RECONSTRUCTION · THE SUSPECTS", scale="wide",
         extra={"build": [round(t3 - CUT[44], 2)], "returns": "board", "adds": "three ticks; the last two ringed"}); cap(44, [160, 730, 1760, 812])
     # the end of the chapter: the best microscope of the decade, and still not close enough (it goes out of focus)
-    mi = Image.open(E + "wellcome_M0018156_microscope_powell_lealand1849_ccby.jpg").convert("RGB"); ma = np.asarray(mi, float)
-    al = np.clip((246 - ma.mean(-1)) / 22, 0, 1); al = (gaussian_filter(al, 1.5) * 255).astype(np.uint8)
-    mic = T.OBJECT(Image.merge("RGBA", (*mi.split(), Image.fromarray(al))).resize((int(mi.width * 900 / mi.height), 900), Image.LANCZOS), "")
+    mic = sheet(E + "wellcome_M0018156_microscope_powell_lealand1849_ccby.jpg", 940, -1.0, (960, 560))   # a print on the dark, like the watch-glasses
     tnb, tcl = wt("nobody", 356.3) - CUT[45], wt("closely", 357.4) - CUT[45]
     def f45(t, d):
         im = push(mic, t, d, 1.06, (1000, 420)); b = 9 * ease((t - tcl) / 1.2)

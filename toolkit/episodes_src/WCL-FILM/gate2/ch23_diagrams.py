@@ -96,9 +96,10 @@ def D_room(u):
 def D_crucis(u):
     g = lambda k: cl(u.get(k, 0))
     B = np.full((H, W), 0.9); P, A, Y, K, LIT = Z(), Z(), Z(), Z(), Z()
-    p1, bx, hy, p2 = (260, 540), 720, 560, (1180, 560)
+    p1, bx = (300, 500), 720; hy = int(380 + 360 * spec_rgb_index(0.78)); p2 = (1180, hy)
+    LIT = np.maximum(LIT, ray_cov(30, p1[1], p1[0] - 90, p1[1], 1.0, 18))                                              # sunlight in
     LIT = np.maximum(LIT, prism_cov(*p1, 110, fill=True) * 0.55); K = np.maximum(K, prism_cov(*p1, 110))
-    LIT = np.maximum(LIT, fan(P, A, Y, p1[0] + 70, p1[1] + 10, bx, (380, 740), 1.0, 10))                                                  # the spread colours
+    LIT = np.maximum(LIT, fan(P, A, Y, p1[0] + 70, p1[1] + 10, bx, (380, 740), 1.0, 10))                              # the spread colours
     if g("board"):
         brd = draw(lambda d: (d.rectangle((bx - 14, 220, bx + 14, hy - 22), fill=255), d.rectangle((bx - 14, hy + 22, bx + 14, 900), fill=255)))
         LIT = np.maximum(LIT, brd * g("board")); K = np.maximum(K, brd * g("board") * 0.25)
@@ -108,12 +109,16 @@ def D_crucis(u):
     sh = g("should") * (1 - g("stays"))
     for k, (dy, d_) in enumerate(((-150, "pink"), (150, "yellow"))):                                              # what it 'should' do
         r = ray_cov(p2[0] + 90, p2[1], 1720, p2[1] + dy, sh, 8, dash=True); LIT = np.maximum(LIT, r * 0.7); {"pink": P, "yellow": Y}[d_][:] += r
-    b2 = ray_cov(p2[0] + 90, p2[1], 1740, p2[1], g("through"), 34); LIT = np.maximum(LIT, b2); A += b2 * 0.95; P += b2 * 0.12
+    b2 = ray_cov(p2[0] + 90, p2[1] + 10, 1740, p2[1] + 130, g("through"), 34); LIT = np.maximum(LIT, b2); A += b2 * 0.95; P += b2 * 0.12   # bent, still blue
     B = B * (1 - LIT)
-    B = label_cut(B, "BLUE", 960, hy - 50, 30, g("blue")); B = label_cut(B, "STILL BLUE", 1560, hy - 50, 30, g("stays"))
-    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board"))
-    B = label_cut(B, "IF THE GLASS MADE COLOUR", 1500, 770, 24, sh)
+    B = label_cut(B, "BLUE", 960, hy - 50, 30, g("blue")); B = label_cut(B, "STILL BLUE", 1520, hy - 40, 30, g("stays"))
+    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 150, p1[1] - 50, 26, 1.0)
+    B = label_cut(B, "IF THE GLASS MADE COLOUR", 1500, 360, 24, sh)
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "THE CRUCIAL EXPERIMENT", 32)
+
+
+def spec_rgb_index(x):
+    return x
 
 
 # ---------------------------------------------------------------- f2-11: backwards, through a lens, to white
@@ -141,27 +146,29 @@ NAMES = ("RED", "ORANGE", "YELLOW", "GREEN", "BLUE", "INDIGO", "VIOLET")
 
 
 def D_sort(u):
+    """f2-12..14 (v8.1, reviewer: white light never leaves a prism unspread): the fan after the prism stays; on 'every
+    kind of ray ... all along' the incoming sunlight opens to show its seven strands inside it. keys: sort, slots, merge"""
     g = lambda k: cl(u.get(k, 0))
     B = np.full((H, W), 0.9); P, A, Y, K, LIT = Z(), Z(), Z(), Z(), Z()
-    px, py = 520, 540; n = 7; slots_x = 1420
-    LIT = np.maximum(LIT, ray_cov(60, py, px - 90, py, 1.0, 14))
+    px, py = 620, 540; n = 7; slots_x = 1420
     LIT = np.maximum(LIT, prism_cov(px, py, 120, fill=True) * 0.55); K = np.maximum(K, prism_cov(px, py, 120))
-    merge = g("merge")
+    inside = g("merge")
     for k in range(n):
-        x = k / (n - 1); p, a, y_ = spec_rgb(x); yt = 200 + 680 * x; ym = yt + (py - yt) * merge
-        r = ray_cov(px + 80, py, slots_x, ym, g("sort"), 26); LIT = np.maximum(LIT, r)
-        r = r * (1 - merge) ** 1.5                                                    # merged, they are white light again
-        P += r * p; A += r * a; Y += r * y_
+        x = k / (n - 1); p, a, y_ = spec_rgb(x); yt = 200 + 680 * x
+        r = ray_cov(px + 80, py, slots_x, yt, g("sort"), 26); LIT = np.maximum(LIT, r); P += r * p; A += r * a; Y += r * y_
+        ys = py - 45 + 90 * x                                                          # the strand inside the incoming beam
+        st = ray_cov(60, ys, px - 95, py - 6 + 12 * x, 1.0, 12) * inside; P += st * p; A += st * a; Y += st * y_
         if g("slots"):
-            box = draw(lambda d, yt=yt: d.rectangle((slots_x, yt - 38, slots_x + 300, yt + 38), fill=255)) * cl(g("slots") * 7 - k) * (1 - merge)
+            box = draw(lambda d, yt=yt: d.rectangle((slots_x, yt - 38, slots_x + 300, yt + 38), fill=255)) * cl(g("slots") * 7 - k)
             LIT = np.maximum(LIT, box); P += box * p * 0.9; A += box * a * 0.9; Y += box * y_ * 0.9
-    if merge:
-        LIT = np.maximum(LIT, ray_cov(slots_x, py, 1860, py, merge, 16))
+    beam = draw(lambda d: d.polygon([(60, py - 16 - 40 * inside), (px - 95, py - 10), (px - 95, py + 10), (60, py + 16 + 40 * inside)], fill=255))
+    LIT = np.maximum(LIT, beam * (1 - 0.35 * inside))
     B = B * (1 - LIT)
     for k, nm in enumerate(NAMES):
-        B = np.clip(B + T.text_cov(nm, T.F("mono", 26), slots_x + 150, 200 + 680 * k / 6) * 0.9 * cl(g("slots") * 7 - k) * (1 - merge), 0, 1)
-    B = label_cut(B, "SUNLIGHT", 230, py - 50, 28, 1.0); B = label_cut(B, "ALL OF THEM, ALL ALONG", 1600, py - 60, 28, merge)
-    return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "THE PRISM SORTS THE RAYS", 34)
+        B = np.clip(B + T.text_cov(nm, T.F("mono", 26), slots_x + 150, 200 + 680 * k / 6) * 0.9 * cl(g("slots") * 7 - k), 0, 1)
+    B = label_cut(B, "SUNLIGHT", 300, py - 90, 28, 1 - inside); B = label_cut(B, "ALL OF THEM, ALL ALONG", 330, py - 110, 28, inside)
+    cap_ = "THE PRISM SORTS THE RAYS" if g("slots") > 0.05 else "SUNLIGHT THROUGH A PRISM"
+    return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], cap_, 34)
 
 
 # ---------------------------------------------------------------- f2-18: a kind of push
@@ -183,7 +190,8 @@ def D_push(u):
         yy, xx = np.mgrid[:H, :W]; gl = np.clip(1 - np.hypot(xx - ex, yy - ey) / (er - 14), 0, 1) ** 0.8 * g("feel")
         P += gl * 0.95; LIT = np.maximum(LIT, gl * 0.9)
     B = B * (1 - LIT); B = label_cut(B, "NO COLOUR IN THE RAYS", 650, 220, 32, g("label")); B = label_cut(B, "A SENSATION", ex, ey + er + 60, 32, g("feel"))
-    return finish(B, [(P, "pink"), (Y, "yellow"), (K, "black")], "ONLY A PUSH TOWARDS A SENSATION", 35)
+    cap_ = "ONLY A PUSH TOWARDS A SENSATION" if g("push") > 0.05 else "NEWTON: THE RAYS THEMSELVES HAVE NO COLOUR"
+    return finish(B, [(P, "pink"), (Y, "yellow"), (K, "black")], cap_, 35)
 
 
 # ---------------------------------------------------------------- f2-19/20: each thing chooses from the light
@@ -243,6 +251,8 @@ def board(cleared=(), ticks=None, tag=None, tag_u=0.0, ring=0.0):
     if ring > 0:                                                                      # v8: the sensing part ringed (retina, brain)
         x0, x1 = pos["q4"] - 120, pos["q5"] + 120; c = Image.new("L", (W, H), 0); d = ImageDraw.Draw(c)
         q = [((x0 + x1) / 2 + (x1 - x0) / 2 * np.cos(a), 480 + 190 * np.sin(a)) for a in np.linspace(-2.0, -2.0 + 2 * np.pi * 1.05 * cl(ring), 90)]
+        fl = Image.new("L", (W, H), 0); ImageDraw.Draw(fl).ellipse((x0, 480 - 190, x1, 480 + 190), fill=255)   # the two left, washed in pink
+        fw = (gaussian_filter(np.asarray(fl, float) / 255, 6) * 0.38 * cl(ring))[..., None]; base = base * (1 - fw) + np.array((214, 96, 128), float) * fw
         d.line(q, fill=255, width=16, joint="curve"); rm = gaussian_filter(np.asarray(c, float) / 255, 1.0)[..., None]
         base = base * (1 - rm) + np.array((214, 96, 128), float) * rm                  # the two left, ringed in pink
     m = (m * 0.92)[..., None]

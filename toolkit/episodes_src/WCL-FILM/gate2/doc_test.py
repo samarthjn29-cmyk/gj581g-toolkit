@@ -518,17 +518,26 @@ def iris(hpx):
     return gaussian_filter(d, 0.8), np.clip((150 - f.mean(-1)) / 90, 0, 1) * d
 
 
-def R_jar3():
+def R_jar3(dry=False, caption=True):
     """his jar: the empty period jar (Fig. 4), lit in the dark; two small eye remains (the 1809 plate's own eye, small)
-    in pale-yellow fluid (Henry 1854: the vitreous humour 'of a pale yellow colour')"""
+    in pale-yellow fluid (Henry 1854: the vitreous humour 'of a pale yellow colour').
+    dry=True (9 Dec 2026, reviewer: Ransome kept them "dried, in air, not in any fluid"; fragments survive): no fluid,
+    a few small dark dried fragments on the jar's floor. caption=False leaves the printed name off (a label carries it)."""
     f = load(SRC + "engr/wellcome_V0007819ER_specimen_jars.jpg", (716, 770, 905, 1100), 700)
     al, key = cutout(f, "tlrb"); al = gaussian_filter(tidy(al > 0.5, key > 0.35, close=8, grow=3).astype(float), 0.8); x, y = 960, 470
     B, _ = field("night", glow=(960, 330), r=700); AL = put(np.zeros((H, W)), al, x, y); B = B * (1 - AL)
     K = put(np.zeros((H, W)), key * al, x, y)
     Y = np.zeros((H, W)); lq = canvas(); ImageDraw.Draw(lq).rectangle((x - 150, y - 40, x + 150, y + 380), fill=255); Y = cov(lq) * 0.32 * (AL > 0.5)
-    for (ex, ey, s) in ((930, 560, 96), (1010, 640, 78)):
-        dsk, ik = iris(s); m = put(np.zeros((H, W)), dsk, ex, ey); Y = Y * (1 - m); K = np.maximum(K * (1 - m), put(np.zeros((H, W)), ik, ex, ey))
-    for txt, fnt, yy_ in (("The remains of John Dalton\u2019s eyes", F("serif", 52), 930), ("KEPT IN A JAR SINCE 1844", F("mono", 28), 995)):
+    if dry:
+        Y = np.zeros((H, W)); fr_ = canvas(); dfr = ImageDraw.Draw(fr_); rng_ = np.random.default_rng(7)
+        for k in range(9):
+            cx, cy = x - 95 + rng_.uniform(0, 190), y + 315 + rng_.uniform(-18, 14); r_ = rng_.uniform(16, 34)
+            dfr.polygon([(cx + r_ * np.cos(a_) * rng_.uniform(0.6, 1.2), cy + 0.6 * r_ * np.sin(a_) * rng_.uniform(0.6, 1.2)) for a_ in np.linspace(0, 2 * np.pi, 7)[:-1]], fill=255)
+        K = np.maximum(K, cov(fr_) * 0.55 * (AL > 0.5)); Y = np.maximum(Y, gaussian_filter(cov(fr_), 2) * 0.95 * (AL > 0.5))
+    else:
+        for (ex, ey, s) in ((930, 560, 96), (1010, 640, 78)):
+            dsk, ik = iris(s); m = put(np.zeros((H, W)), dsk, ex, ey); Y = Y * (1 - m); K = np.maximum(K * (1 - m), put(np.zeros((H, W)), ik, ex, ey))
+    for txt, fnt, yy_ in ((("The remains of John Dalton\u2019s eyes", F("serif", 52), 930), ("KEPT IN A JAR SINCE 1844", F("mono", 28), 995)) if caption else ()):
         B = np.clip(B - text_cov(txt, fnt, x, yy_) * 0.95, 0, 1)                   # named in print: the viewer must know what this is
     return recon([(B, "black"), (Y, "yellow"), (K, "black")], 11)
 
