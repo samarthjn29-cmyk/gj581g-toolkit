@@ -94,7 +94,7 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 
 ## Perception reconstructions on real pictures (9 Dec 2026, the first 5 minutes)
 - What Dalton *reports seeing* is shown on the real thing, never redrawn: the real photo or plate on the archive ground, then recoloured to his report (`doc_test.seen_as`: the object's own light and shade carried in one colour, DRAB or CHERRY). Used for the stockings, the laurel leaf and the sealing wax.
-- Optics are simulated as optics: blue glass is a real multiply (`BLUE_GLASS` = 0.30, 0.48, 1.0) slid over the 1812 cherries plate (`R_blueglass`), never a tint painted on.
+- Optics are simulated as optics: blue glass is a real multiply (`BLUE_GLASS` = 0.30, 0.30, 1.0) slid over the 1812 cherries plate (`R_blueglass`), never a tint painted on.
 - These are reconstructions: RECONSTRUCTION tab plus a caption on a paper tab. A changing caption is never crossfaded (the two tabs double up); keep one caption and fade in one extra line of serif words.
 - Diagrams (8-in-100 grid, colour names, the prism's band, the eye's fluids) stay riso prints, from the four drums only: red = pink + yellow, green = aqua + yellow, blue = aqua + a little pink.
 - The through-line map continues on Kitchin's 1794 map: the route draws in a deeper saffron (the pale highlighter vanishes on yellowed paper), earlier rings stay, and the new place is ringed on its word.
