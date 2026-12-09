@@ -79,6 +79,34 @@ def check(meta):
         key_ = (lab[0] if lab else "", x.get("page", ""))
         if x.get("page") and key_ in seen: fails.append(f"{x['id']}: D12 page {x['page']} already shown at {seen[key_]}")
         seen.setdefault(key_, x["id"])
+    # Long-doc study (styles/LONGDOC_STUDY_2026-12-09.md; Sam, 9 Dec 2026: "A, B, D now (Recommended)").
+    # Chapter-level, from meta: "science" (chapters 2-9), "returns_carry" (s since the last through-line return before
+    # this chapter, default 0), "ref_mean_shot" (chapter 1's story mean shot). Shots may carry "returns": map|board|jar,
+    # with "adds" (the new piece shown on that return).
+    tot_t = sum(x["dur"] for x in shots)
+    # D14 (A): LEMMiNO holds 83-85% of time in shots >= 10 s, JH 11-38%, Fern 0-21%, ours 13%: science chapters 25-40%
+    held_t = sum(x["dur"] for x in shots if x["dur"] >= 10)
+    if meta.get("science") and tot_t and not 0.25 <= held_t / tot_t <= 0.40:
+        warns.append(f"chapter: D14 {held_t / tot_t:.0%} of the time is in held shots of 10 s+ (science band 25-40%)")
+    # D15 (B): a through-line (map, suspects board, eye jar) returns at least every 6 min of film, adding a piece
+    t, last = 0.0, -float(meta.get("returns_carry", 0.0))
+    for x in shots:
+        if x.get("returns"):
+            if x["returns"] not in ("map", "board", "jar"): fails.append(f"{x['id']}: D15 unknown through-line {x['returns']}")
+            if t - last > 360: fails.append(f"{x['id']}: D15 {t - last:.0f}s since the last through-line return (max 360 s)")
+            if not x.get("adds"): warns.append(f"{x['id']}: D15 a return should add a new piece ('adds')")
+            last = t
+        t += x["dur"]
+    if tot_t and t - last > 360: fails.append(f"chapter: D15 {t - last:.0f}s without a through-line return at the end (max 360 s; carry it with returns_carry)")
+    # D16 (D): one pace across the film: story shots (not builds, bursts, details or cards) average 3-5 s, and no
+    # chapter more than 1.5x slower than chapter 1
+    story = [x["dur"] for x in shots if not x.get("build") and not x.get("burst") and x.get("scale") != "detail"
+             and x.get("type") not in ("quote_card", "chapter_card")]
+    if story:
+        m = sum(story) / len(story)
+        if not 3.0 <= m <= 5.0: warns.append(f"chapter: D16 story shots average {m:.1f}s (band 3-5 s)")
+        if meta.get("ref_mean_shot") and m > 1.5 * meta["ref_mean_shot"]:
+            fails.append(f"chapter: D16 story shots average {m:.1f}s, more than 1.5x chapter 1 ({meta['ref_mean_shot']:.1f}s)")
     locked = sum(1 for s in shots if s.get("move", {}).get("kind") == "locked") / max(1, len(shots))
     if len(shots) >= 8 and locked < 0.2: warns.append(f"film: only {locked:.0%} of shots are locked (aim >= 20%)")
     return fails, warns
