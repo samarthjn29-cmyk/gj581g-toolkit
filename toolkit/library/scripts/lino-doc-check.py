@@ -57,9 +57,9 @@ def check(meta):
             F("D13 a reconstruction must say what it shows (a printed caption): the viewer cannot know otherwise")
         sc = mv.get("scale", [1, 1]); sh = mv.get("shift_px", [0, 0])
         if mv.get("rot", 0): F("D9 the camera never rotates")
-        if abs(sc[1] - sc[0]) > (0.80 if s.get("type") == "map" else 0.10): F(f"D9 scale change {abs(sc[1]-sc[0]):.2f} too big")   # a map may travel
-        if max(abs(sh[0]), abs(sh[1])) > 0.15 * W: F(f"D9 shift {sh} > 15% of the frame")
-        if mv.get("kind") not in ("push", "pull", "drift", "locked", "reveal", "tilt"): F(f"D9 one move per shot; got {mv.get('kind')}")
+        if abs(sc[1] - sc[0]) > (0.80 if s.get("type") == "map" else 0.35 if mv.get("kind") == "pull" else 0.10): F(f"D9 scale change {abs(sc[1]-sc[0]):.2f} too big")   # a map may travel; a pull-back may reveal
+        if max(abs(sh[0]), abs(sh[1])) > (1.5 * W if mv.get("kind") in ("pan", "tilt") else 0.15 * W): F(f"D9 shift {sh} too far for a {mv.get('kind')}")
+        if mv.get("kind") not in ("push", "pull", "drift", "locked", "reveal", "tilt", "pan", "rack"): F(f"D9 one move per shot; got {mv.get('kind')}")
     # D10/D11 rhythm (8 Dec 2026): no more than two documents in a row; two shots of one type in a row change scale
     run_ = 0
     for a, b in zip(shots, shots[1:]):
@@ -100,8 +100,10 @@ def check(meta):
     if tot_t and t - last > 360: fails.append(f"chapter: D15 {t - last:.0f}s without a through-line return at the end (max 360 s; carry it with returns_carry)")
     # D16 (D): one pace across the film: story shots (not builds, bursts, details or cards) average 3-5 s, and no
     # chapter more than 1.5x slower than chapter 1
+    # v8.2: a shot whose camera travels (pan, tilt, pull, rack) is paced by its motion, like a build (the channels hold a
+    # moving map 10-17 s, LONGDOC study); D22 checks it never sits idle instead
     story = [x["dur"] for x in shots if not x.get("build") and not x.get("burst") and x.get("scale") != "detail"
-             and x.get("type") not in ("quote_card", "chapter_card")]
+             and x.get("type") not in ("quote_card", "chapter_card") and x.get("move", {}).get("kind") not in ("pan", "tilt", "pull", "rack")]
     if story:
         m = sum(story) / len(story)
         if not 3.0 <= m <= 5.0: warns.append(f"chapter: D16 story shots average {m:.1f}s (band 3-5 s)")
@@ -124,6 +126,21 @@ def check(meta):
     for d, n in (("probe", 1), ("surround", 1)):
         k = sum(1 for x in shots if x.get("demo") == d)
         if k > n: fails.append(f"chapter: {d} demo used {k} times (max {n} a chapter)")
+    # D23 move variety (Sam, 10 Dec 2026: "showing something on screen and then zooming in more on that ... reduce that
+    # and have some different types of effects"; chapters 2-3 v1 were 66% push-ins and zoom-in inserts): over the
+    # chapter's picture shots (not cards), push-ins + detail inserts <= 30%, never two push-ins in a row, detail inserts
+    # <= 1 per 60 s, at least 4 kinds of move (push, pull, pan, tilt, drift, rack, reveal, locked with moving things).
+    pic = [x for x in shots if x.get("type") not in ("quote_card", "chapter_card")]
+    if pic:
+        isz = lambda x: x.get("scale") == "detail" or x.get("move", {}).get("kind") == "push"
+        nz = sum(1 for x in pic if isz(x))
+        if nz / len(pic) > 0.30: fails.append(f"chapter: D23 {nz}/{len(pic)} picture shots push in or zoom in ({nz / len(pic):.0%}; max 30%)")
+        for a_, b_ in zip(pic, pic[1:]):
+            if isz(a_) and isz(b_) and abs(a_["t0"] + a_["dur"] - b_["t0"]) < 0.05: fails.append(f"{b_['id']}: D23 two push-ins/zoom-ins in a row")
+        nd = sum(1 for x in pic if x.get("scale") == "detail"); mins = max(1.0, tot_t / 60)
+        if nd > mins + 1e-6: fails.append(f"chapter: D23 {nd} detail inserts in {tot_t:.0f} s (max 1 a minute)")
+        kinds = {("detail" if x.get("scale") == "detail" else x.get("move", {}).get("kind")) for x in pic}
+        if len(kinds - {"detail"}) < 4: fails.append(f"chapter: D23 only {len(kinds - {'detail'})} kinds of move ({sorted(k for k in kinds if k)}; need 4+)")
     locked = sum(1 for s in shots if s.get("move", {}).get("kind") == "locked") / max(1, len(shots))
     if len(shots) >= 8 and locked < 0.2: warns.append(f"film: only {locked:.0%} of shots are locked (aim >= 20%)")
     return fails, warns

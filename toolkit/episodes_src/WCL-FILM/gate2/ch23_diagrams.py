@@ -23,8 +23,12 @@ def draw(fn):
     c = T.canvas(); fn(ImageDraw.Draw(c)); return T.cov(c)
 
 
+RAYS = []                                                                          # v8.2: rays as drawn, for doc_life.pulses
+
+
 def ray_cov(x0, y0, x1, y1, u, w=9, dash=False):
     if u <= 0: return Z()
+    if not dash: RAYS.append((x0, y0, x0 + (x1 - x0) * min(u, 1), y0 + (y1 - y0) * min(u, 1), w))
     def f(d):
         n = 30
         for i in range(n):
@@ -363,6 +367,7 @@ def D_crowd(u):
     g = lambda k: cl(u.get(k, 0)); rng = np.random.default_rng(44)
     B = np.full((H, W), 0.9); Y, P = Z(), Z(); LIT = Z()
     pts = np.c_[rng.uniform(110, 1810, 2600), rng.uniform(130, 860, 2600)]; n = int(len(pts) * g("crowd"))
+    pts[:, 0] = 110 + (pts[:, 0] - 110 + 260 * float(u.get("flow", 0.0))) % 1700           # v8.2: they file past, slowly
     c = Image.new("L", (W, H), 0); d = ImageDraw.Draw(c)
     for x, y in pts[:n]: d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=210)
     LIT = np.asarray(c, float) / 255

@@ -14,12 +14,16 @@ D19 no repeated frame: the settled frame must differ from every earlier shot of 
 D20 dull: the colour-range measure (colour-range-check.py: FLAT, ONE-TONE, NO-ACCENT, calibrated on the vivid channels).
     Made frames (reconstructions, diagrams; text cards are D21's) dull <= 15% of a chapter's made shots; a real picture (page, photo,
     painting, portrait, map, object) that is dull is a WARN: look for a richer real picture first.
+D22 never idle (Sam, 10 Dec 2026: "the objects on some frames just sit idle which looks weird"; v1 was 48% idle): on
+    blurred 192x108 frames every 0.5 s, a window is idle when the mean change is under 0.6 grey levels (grain filtered
+    out). FAIL: any shot with more than 2.5 s idle in a row (chapter cards and text cards: 4 s), or a chapter idle more
+    than 35% of its time (the channels' still share: 22-43%, MOTION_TRANSITIONS_SIX_CHANNELS).
 D21 text cards: plain quote cards (text on the night ink) are at most 15% of a chapter's screen time and never two within
     20 s; each one must say something the picture can't (the meta's "spoken" words, Dalton's or a source's own words).
 usage: doc-picture-check.py META.json FRAMES_DIR [--film EARLIER.mp4] [--sheet OUT.jpg]   (exit 1 on any FAIL)"""
 import sys, os, json, glob, subprocess
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 from skimage import color
 
 FPS = 30
@@ -90,6 +94,27 @@ def main():
     nd = sum(1 for s in made if s.get("_dull"))
     if made and nd / len(made) > 0.15:
         fails.append(f"chapter: D20 {nd}/{len(made)} made shots are dull ({nd / len(made):.0%}; max 15%): " + ", ".join(f"{s['id']}({s['_dull']})" for s in made if s.get("_dull")))
+    # D22 never idle
+    def small(k):
+        if not files: return None
+        near = min(files, key=lambda x: abs(x - k))
+        if abs(near - k) > 2: return None
+        return np.asarray(Image.open(files[near]).convert("L").resize((192, 108)).filter(ImageFilter.GaussianBlur(1.5)), np.float32)
+    idle_t = 0.0; judged = 0.0
+    for s in shots:
+        k0 = int(round(s["t0"] * FPS)); n = int(round(s["dur"] * FPS)); ks = list(range(k0 + 2, k0 + n - 2, 15)); run_, worst, idle_w = 0, 0, 0; prev = None
+        for k in ks:
+            cur = small(k)
+            if cur is None: prev = None; continue
+            if prev is not None:
+                c = float(np.abs(cur - prev).mean()); judged += 0.5
+                if c < 0.6: run_ += 1; idle_w += 1; idle_t += 0.5; worst = max(worst, run_)
+                else: run_ = 0
+            prev = cur
+        lim = 4.0 if s["type"] in ("quote_card", "chapter_card") else 2.5
+        if worst * 0.5 > lim: fails.append(f"{s['id']} @ {s['t0']:.1f}s: D22 nothing moves for {worst * 0.5:.1f} s (max {lim} s); give it motion")
+    if judged and idle_t / judged > 0.35: fails.append(f"chapter: D22 idle {idle_t / judged:.0%} of the time (max 35%)")
+    if judged: print(f"D22: idle {idle_t / judged:.0%} of {judged:.0f} s judged")
     cards = [s for s in shots if s["type"] == "quote_card"]; tot = sum(s["dur"] for s in shots) or 1
     if sum(s["dur"] for s in cards) / tot > 0.15: fails.append(f"chapter: D21 text cards fill {sum(s['dur'] for s in cards) / tot:.0%} of the time (max 15%)")
     for a, b in zip(cards, cards[1:]):
