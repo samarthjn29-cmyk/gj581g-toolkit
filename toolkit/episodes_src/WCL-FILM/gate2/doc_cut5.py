@@ -88,6 +88,7 @@ def darken_bottom(im):
 
 def cam(plate, sc, cx, cy):
     vw, vh = W / sc, H / sc
+    cx = min(max(cx, vw / 2), plate.width - vw / 2); cy = min(max(cy, vh / 2), plate.height - vh / 2)   # v7: never past the picture's edge (black bars)
     return plate.crop((int(cx - vw / 2), int(cy - vh / 2), int(cx + vw / 2), int(cy + vh / 2))).resize((W, H), Image.LANCZOS)
 
 
@@ -121,13 +122,15 @@ def split(i, s_, a, b):
     run_seg(i, CUT[i], s_, n=n1, **a); run_seg(i, s_, CUT[i + 1], n=ntot - n1, **b)
 
 
+TAB_SEEN = set()
 DV_AT = []                                                                        # v6: Dalton-vision wipe start times (for their sound)
 
 
-def dv(render, t_wipe, dur=1.1):
-    """v6: wrap a shot's render with the Dalton-vision wipe starting t_wipe seconds into the shot"""
+def dv(render, t_wipe, dur=1.1, keep=False):
+    """v6: wrap a shot's render with the Dalton-vision wipe starting t_wipe seconds into the shot (v7: its tab only rides
+    the line; the film names the device in full once, on the stockings)"""
     def f(t, d):
-        return T.dv_wipe(render(t, d), ease((t - t_wipe) / dur))
+        return T.dv_wipe(render(t, d), ease((t - t_wipe) / dur), keep=keep)
     return f
 
 
@@ -144,23 +147,56 @@ def words_at(text, t_from):
     return [first if x is None else x for x in out]                                 # unspoken leading words wait for the first spoken one
 
 
+PHOTO_KINDS = {"painting", "portrait", "object", "place", "document", "map", "footage"}
+_EDGE = None
+
+
+def edge_soft(im):
+    """v7 finish: the frame's far corners go a little soft, as through a lens (never where the tab or captions sit:
+    overlays are laid on after this)"""
+    global _EDGE
+    if _EDGE is None:
+        r = np.hypot((_xx - W / 2) / (W / 2), (_yy - H / 2) / (H / 2)); _EDGE = (np.clip((r - 0.95) / 0.35, 0, 1) * 0.75)[..., None].astype(np.float32)
+    a = np.asarray(im, np.float32); b = cv2.GaussianBlur(a, (0, 0), 3.0)
+    return Image.fromarray((a + (b - a) * _EDGE).clip(0, 255).astype(np.uint8))
+
+
+def arrive_in(im, e):
+    """v7: a still arrives over 8 frames: from 34 px low and 3.5% large, out of a soft blur, easing to rest"""
+    s = 1 + 0.035 * (1 - e); dy = 34 * (1 - e); M = np.float32([[s, 0, (1 - s) * W / 2], [0, s, (1 - s) * H / 2 + dy]])
+    a = cv2.warpAffine(np.asarray(im), M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    if e < 1: a = cv2.GaussianBlur(a, (0, 0), 0.1 + 7 * (1 - e))
+    return Image.fromarray(a)
+
+
 def run(i, kind, render, texts=(), move=None, src=None, scale="medium", foley=None, extra=None):
     run_seg(i, CUT[i], CUT[i + 1], kind, render, texts, move, src, scale, foley, extra)
 
 
 def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="medium", foley=None, extra=None, n=None):
     """one shot between any two times (v4: a shot of the plan may be split into a wide and a detail insert)"""
-    dur = t1 - t0
-    sl = src_label(src) if src else None
-    meta_t = [{"kind": "source_label", "text": src, "t_in": 0, "t_out": dur, "box": [1100, 58, 1824, 110], "anim": "none"}] if src else []
+    dur = t1 - t0; tab_once = False
+    if src and src.startswith("RECONSTRUCTION") and kind in ("reconstruction", "diagram") and not (extra or {}).get("keep_tab"):
+        ch_ = 0 if t0 < 69.3 else 1                                                  # v7: a riso print's tab once per chapter
+        if ch_ in TAB_SEEN: tab_once = True
+        else: TAB_SEEN.add(ch_)
+    sl = src_label(src) if src and not tab_once else None
+    riso = kind in ("reconstruction", "diagram") and not (extra or {}).get("keep_tab") and not (src or "").startswith("AI"); last_fr = None
+    arrive = (kind in PHOTO_KINDS and kind != "footage" and abs(t0 - CUT[i]) < 1e-6 and not (extra or {}).get("detail_of")
+              and (move or {}).get("kind") != "reveal")                             # v7: a still arrives (rise, settle, de-blur)
+    meta_t = [{"kind": "source_label", "text": src, "t_in": 0, "t_out": dur, "box": [1100, 58, 1824, 110], "anim": "none"}] if src and not tab_once else []
     for (L, a, b, kk, txt, box) in texts: meta_t.append({"kind": kk, "text": txt, "t_in": a, "t_out": b, "box": box, "anim": "fade"})
     for k in range(n if n is not None else int(round(dur * FPS))):
         if (i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3): NF[0] += 1; continue   # v5: frame already made (resume / patch)
-        t = k / FPS; fr = render(t, dur)
+        t = k / FPS
+        if riso and k % 2 and last_fr is not None: fr = last_fr                       # v7: riso prints move on twos
+        else: fr = render(t, dur); last_fr = fr
+        if kind in PHOTO_KINDS: fr = edge_soft(fr)
+        if arrive and k < 8: fr = arrive_in(fr, ease((k + 1) / 8))
         if sl: fr = over(fr, sl, 1.0)
         for (L, a, b, kk, txt, box) in texts: fr = over(fr, L, fade(t, a, b))
         emit(fr)
-    META["shots"].append({**(extra or {}), "id": f"D{i:02d}" + ("b" if (extra or {}).get("detail_of") else ""), "type": kind, "scale": scale, "dur": round(dur, 3), "t0": round(t0, 3),
+    META["shots"].append({**(extra or {}), **({"tab_once": True} if tab_once else {}), "id": f"D{i:02d}" + ("b" if (extra or {}).get("detail_of") else ""), "type": kind, "scale": scale, "dur": round(dur, 3), "t0": round(t0, 3),
                           "move": move or {"kind": "locked", "scale": [1, 1], "shift_px": [0, 0], "rot": 0}, "text": meta_t})
     if foley: FOLEY.append((t0, foley))
     print(f"D{i:02d} {kind:15s} {t0:7.2f}-{t1:7.2f}", flush=True)
@@ -173,29 +209,44 @@ LOCK = None
 TOPDARK = (0.38 + 0.62 * np.clip((_yy - 120) / 110, 0, 1))[..., None]          # v6 review: the source tab never sits on type
 
 
-def doc_shot(i, path, phrase, label, line_w, tilt, hl_word, s1=1.05, scale="medium", crop=None, isolate=False, wipe=1.3):
+def doc_shot(i, path, phrase, label, line_w, tilt, hl_word, s1=1.05, scale="medium", crop=None, isolate=False, wipe=1.3, go=True):
     """DOCUMENT: push to the line; the highlighter wipes on as the narrator reaches the quoted words, line by line
     (v6 review); isolate: the rest of the page sinks back (blurred, dimmed) so only the quoted line reads"""
     mk = T.MARK; T.MARK = (255, 255, 255); a0 = A(T.DOCUMENT(path, phrase, "", line_w, crop=crop, tilt=tilt)); T.MARK = mk
     a1 = A(T.DOCUMENT(path, phrase, "", line_w, crop=crop, tilt=tilt))
     diff = np.abs(a1 - a0).sum(-1) > 12; ys, xs = np.nonzero(diff); x0, x1 = xs.min(), xs.max(); yc = ys.mean()
-    rows = np.nonzero(diff.any(1))[0]; groups = np.split(rows, np.nonzero(np.diff(rows) > 12)[0] + 1)
-    lines = []
-    for g in groups:
-        sub = diff[g[0]:g[-1] + 1]; gx = np.nonzero(sub.any(0))[0]; lines.append((g[0], g[-1], gx.min(), gx.max()))
+    from scipy.ndimage import label as _lab                                         # v7: one highlighted line = one connected bar
+    lab_, nl_ = _lab(diff); lines, LM = [], []
+    for j in range(1, nl_ + 1):
+        ys_, xs_ = np.nonzero(lab_ == j)
+        if len(ys_) < 200: continue
+        lines.append((ys_.min(), ys_.max(), xs_.min(), xs_.max())); LM.append(j)
+    order = sorted(range(len(lines)), key=lambda q: (lines[q][0] // 25, lines[q][2])); lines = [lines[q] for q in order]; LM = [LM[q] for q in order]
     tot = sum(l[3] - l[2] for l in lines)
     if isolate:
         band = np.zeros((H, W)); band[max(0, ys.min() - 26):ys.max() + 26] = 1; band = gaussian_filter(band, 10)[..., None]
         soft = lambda a: np.asarray(Image.fromarray(a.clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), float) * 0.35
         a0, a1 = a0 * band + soft(a0) * (1 - band), a1 * band + soft(a1) * (1 - band)
     tw = hl_word - CUT[i]
+    U = np.zeros((H, W)); rng_ = np.random.default_rng(i)                          # v7: a cobalt pencil underline, not a yellow bar
+    for (r0, r1, c0, c1), j in zip(lines, LM):
+        sub = (lab_ == j)[r0:r1 + 1]; cols = np.arange(c0, c1 + 1)                          # the bar's own bottom edge, column by column
+        bot = np.array([r0 + (np.nonzero(sub[:, x_])[0].max() if sub[:, x_].any() else r1 - r0) for x_ in cols], float)
+        bot = gaussian_filter(bot, 25) - 0.22 * np.array([(np.ptp(np.nonzero(sub[:, x_])[0]) if sub[:, x_].any() else 0) for x_ in cols])
+        xs_ = np.arange(c0 - 4, c1 + 6); ys_ = np.interp(xs_, cols, bot) + np.cumsum(rng_.normal(0, 0.25, len(xs_))).clip(-3, 3)
+        for x_, y_ in zip(xs_, ys_):
+            if 0 <= x_ < W: U[int(y_) - 2:int(y_) + 3, x_] = 1
+    U = gaussian_filter(U, 0.8) * (0.75 + 0.25 * gaussian_filter(rng_.uniform(0, 1, (H, W)), 1.2)); U = np.clip(U * 1.3, 0, 0.92)
+    a0c = a0.copy()
     def f(t, d):
-        done = ease((t - tw) / wipe) * tot; m = np.zeros((H, W), bool)
+        done = ease((t - tw) / wipe) * tot; m = np.zeros((H, W))
         for (r0, r1, c0, c1) in lines:
             if done <= 0: break
-            w_ = c1 - c0; m[r0:r1 + 1, c0:c0 + int(min(done, w_)) + 1] = True; done -= w_
-        im = Image.fromarray(np.where((diff & m)[..., None], a1, a0).clip(0, 255).astype(np.uint8))
+            w_ = c1 - c0 + 10; m[r0 - 6:r1 + 8, c0 - 4:c0 - 4 + int(min(done, w_))] = 1; done -= w_
+        u_ = (U * m)[..., None]
+        im = Image.fromarray((a0c * (1 - u_) + np.array(T.COBALT, float) * u_).clip(0, 255).astype(np.uint8))
         return Image.fromarray((np.asarray(push(im, t, d, s1, ((x0 + x1) / 2, yc)), float) * TOPDARK).astype(np.uint8))
+    if not go: return f                                                              # v7: the render, for a held rebuild
     run(i, "document", f, move=PUSH(s1), src=label, scale=scale, foley="page"); META["shots"][-1]["page"] = os.path.basename(path)
 
 
@@ -247,7 +298,7 @@ FOLEY_AT = []                                                                   
 
 
 def build():
-    S = T.SRC; E = S + "engr/"; P = S + "paint/"
+    S = T.SRC; E = S + "engr/"; P = S + "paint/"; T.BAKE = False                  # v7: tabs are laid on by run_seg only
     eye = darken_bottom(T.PLACE(S + "eye_section_kirtland_hooper1803_wellcome.jpg", (150, 250, 2250, 1500), "", "", "", (0.5, 0.4)))
     run(0, "place", lambda t, d: push(eye, t, d, 1.06, (960, 380)), [(lower3("Manchester, July 1844", "THE EYES OF THE DEAD MAN"), 0.4, CUT[1] - 0.35, "lower_third", "Manchester, July 1844", [110, 832, 900, 960])],
         PUSH(1.06), "ENGRAVING · KIRTLAND, 1803", "wide")
@@ -258,13 +309,13 @@ def build():
     doc_shot(3, S + "henry1854_p25.jpg", "in conformity with his strongly expressed wish", "DALTON'S BIOGRAPHY · W. HENRY, 1854", 1100, -1.2, wt("asked", 10.0), isolate=True)
     blank = A(T.QUOTE([])); T.BAKE = True
     cards = {4: (T.QUOTE(["Does the scarlet", "still look scarlet to him?"], kicker="MAKE YOUR GUESS"), "Does the scarlet still look scarlet to him?", True),
-             12: (T.QUOTE(["Where is the colour you see", "actually made?"], kicker="THE QUESTION"), "Where is the colour you see actually made?", True),
+             12: (T.QUOTE(["Where is the colour you see", "actually made?"], kicker="THE QUESTION"), "Where the colour you see, right now, on this screen, is actually made.", True),
              15: (T.CHAPTER("CHAPTER 1", "The flower that changed colour", "KENDAL · 1792"), "Chapter 1 The flower that changed colour Kendal 1792", False),
              29: (T.QUOTE(["So who's right", "about this flower?"]), "So who's right about this flower?", True),
              31: (T.QUOTE(["“… except my brother who saw it", "in the same light as myself.”"], "JOHN DALTON · 1798", size=76, italic=True), "except my brother who saw it in the same light as myself John Dalton 1798", False)}
     T.BAKE = False
     WCARD = {4: (["Does the scarlet", "still look scarlet to him?"], dict(kicker="MAKE YOUR GUESS")),
-             12: (["Where is the colour you see", "actually made?"], dict(kicker="THE QUESTION")),
+             12: (["Where the colour you see,", "right now, on this screen,", "is actually made."], dict(kicker="THE QUESTION")),   # v7: the words as spoken
              29: (["So who's right", "about this flower?"], {}),
              31: (["\u201c\u2026 except my brother who saw it", "in the same light as myself.\u201d"], dict(attrib="JOHN DALTON \u00b7 1798", size=80, font="fell_i"))}
     def card(i, a_=0.15, b_=0.2):
@@ -301,7 +352,9 @@ def build():
           dict(kind="reconstruction", render=lambda t, d: push(jar_c, t, d, 1.05, (960, 520)), move=PUSH(1.05), src="RECONSTRUCTION", scale="close"))
     META["shots"][-2]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-2]["dur"], "box": [560, 900, 1360, 1012], "anim": "print"})
     cap(8, [700, 968, 1220, 1014]); META["shots"][-1]["text"][-1]["t_out"] = META["shots"][-1]["dur"]
-    run(9, "footage", footage("4773.mp4", 2.0, CUT[10] - CUT[9]), src="FOOTAGE · A LAB TODAY", scale="wide")
+    fg = Image.open(S + "fong2025_sciadv_fig1_ccby.jpg").convert("RGB"); fg = fg.resize((1140, int(fg.height * 1140 / fg.width)), Image.LANCZOS)
+    fgb = T._lay(T._ground(), Image.merge("RGBA", (*fg.split(), Image.new("L", fg.size, 255))), (960, 575))
+    run(9, "document", lambda t, d: Image.fromarray((np.asarray(push(fgb, t, d, 1.08, (680, 800)), float) * TOPDARK).astype(np.uint8)), move=PUSH(1.08), src="FONG ET AL., SCIENCE ADVANCES · 2025 · CC BY", scale="medium", foley="page")   # v7: the 2025 experiment itself, not a stock lab
     o0, o1 = A(T.R_olo(False)), A(T.R_olo(True)); tb = wt("blue", 43.0) - CUT[10]
     run(10, "reconstruction", lambda t, d: blend(o0, o1, ease((t - tb) / 0.6)), src="RECONSTRUCTION · AN APPROXIMATION", scale="close"); cap(10, [520, 810, 1400, 930])
     run(11, "footage", footage("4257.mp4", 0.5, CUT[12] - CUT[11]), src="FOOTAGE", scale="close")
@@ -335,9 +388,12 @@ def build():
     SPL21 = CUT[21] + 2.4                                                          # v4 detail insert: the plain hats ("plain words"); wide holds 2.4 s (D2)
     run_seg(21, CUT[21], SPL21, "painting", lambda t, d: parallax(qm, qmd, t, d, 30, 0, 1.03), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [30, 0], "rot": 0}, src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="wide", extra={"src_file": "quakers"})
     run_seg(21, SPL21, CUT[22], "painting", lambda t, d: cam(qm, 2.3 + 0.1 * ease(t / d), 1450, 840), move=PUSH(1.04), src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="detail", extra={"detail_of": "quakers"})
-    mt = T.cover(S + "dalton1793_meteorological_title.jpg", (140, 230, 1440, 961))     # v6 review: his weather book, not the page of his death
-    run(22, "object", lambda t, d: Image.fromarray((np.asarray(push(mt, t, d, 1.06, (790, 420)), float) * TOPDARK).astype(np.uint8)), move=PUSH(1.06), src="DALTON, METEOROLOGICAL OBSERVATIONS · 1793", scale="close", foley="page")
-    run(23, "footage", footage("18312.mp4", 2.0, CUT[24] - CUT[23]), src="FOOTAGE", scale="close")
+    mp = T.grade(Image.open(S + "dalton1793_meteorological_title.jpg").convert("RGB")); mp = mp.resize((int(mp.width * 1180 / mp.height), 1180), Image.LANCZOS)
+    mp = Image.merge("RGBA", (*mp.split(), Image.new("L", mp.size, 255))).rotate(-1.2, expand=True, resample=Image.BICUBIC)
+    mt = T._lay(T._ground(), mp, (960, 620))                                         # v7: the book as an object, a sheet on the dark
+    run(22, "object", lambda t, d: Image.fromarray((np.asarray(push(mt, t, d, 1.06, (960, 380)), float) * TOPDARK).astype(np.uint8)), move=PUSH(1.06), src="DALTON, METEOROLOGICAL OBSERVATIONS · 1793", scale="close", foley="page")
+    wt91 = T.cover(S + "dalton1834_meteorological_1791_table_ia.jpg", (90, 330, 1410, 1072))       # v7: his own weather table, not rain
+    run(23, "document", lambda t, d: Image.fromarray((np.asarray(push(wt91, t, d, 1.05, (900, 560)), float) * TOPDARK).astype(np.uint8)), move=PUSH(1.05), src="DALTON'S WEATHER TABLES · KENDAL, 1791", scale="close", foley="page")
     d0, d1 = A(T.R_day3(False)), A(T.R_day3(True)); tsky = wt("sky", 105.0 + S2) - CUT[24]
     run(24, "reconstruction", lambda t, d: blend(d0, d1, ease((t - tsky) / 0.6)), src="RECONSTRUCTION", scale="close"); cap(24, [560, 975, 1360, 1015])
     run(25, "footage", footage("3458.mp4", 3.0, CUT[26] - CUT[25], crop_y=0.42, vertical=True), src="FOOTAGE", scale="close")

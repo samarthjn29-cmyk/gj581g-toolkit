@@ -8,7 +8,7 @@ W, H = 1920, 1080
 SAFE = (96, 54, W - 96, H - 54)
 FADE = 8 / 30
 EXCLUSIVE = {"lower_third", "quote_card", "chapter_card", "pull_quote", "number"}
-TYPES = {"footage", "map", "place", "document", "portrait", "painting", "object", "reconstruction", "diagram", "quote_card", "chapter_card", "footage"}
+TYPES = {"burst", "footage", "map", "place", "document", "portrait", "painting", "object", "reconstruction", "diagram", "quote_card", "chapter_card", "footage"}
 
 
 def need(words, kind):                             # D4: time fully visible to read it (a name or place is a glance)
@@ -28,10 +28,16 @@ def check(meta):
             lo, hi = 1.2, 3.0
             prev = shots[shots.index(s) - 1] if shots.index(s) else None
             if not prev or not s.get("detail_of") or prev.get("src_file") != s.get("detail_of"): F("D2b a detail insert must follow a shot of the same picture")
+        if s.get("build"):   # v7 (Sam, 9 Dec): a held build (channels hold 10-35 s, a new thing every 2-5 s)
+            hi = 35.0; pts = [0.0] + sorted(s["build"]) + [dur]
+            if max(b - a for a, b in zip(pts, pts[1:])) > 5.5: F("D2c a held build needs a new thing at least every 5.5 s")
+        if s.get("burst"):   # v7: a rhythmic burst (Search Party: 10-13 cuts at 0.12-0.4 s), at most 2 s
+            lo, hi = 0.6, 2.0
         if not lo <= dur <= hi: F(f"D2 shot lasts {dur:.1f}s (band {lo}-{hi}s)")
         src = [t for t in tx if t["kind"] == "source_label"]
         if s.get("type") not in ("quote_card", "chapter_card"):
-            if len(src) != 1 or src[0]["t_in"] > 0.01 or src[0]["t_out"] < dur - 0.01: F("D3 needs one source label for the whole shot")
+            tab_ok = s.get("tab_once") and s.get("type") in ("reconstruction", "diagram") and any(t["kind"] in ("print_label", "lower_third") for t in tx)
+            if not tab_ok and (len(src) != 1 or src[0]["t_in"] > 0.01 or src[0]["t_out"] < dur - 0.01): F("D3 needs one source label for the whole shot")
         for t in tx:
             b = t["box"]
             if b[0] < SAFE[0] or b[1] < SAFE[1] or b[2] > SAFE[2] or b[3] > SAFE[3]: F(f"D6 '{t['text'][:30]}' outside the 5% safe area {b}")

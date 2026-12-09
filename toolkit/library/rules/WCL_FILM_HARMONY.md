@@ -122,3 +122,21 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 - **Science pictures are right:** a prism band ends in violet, not magenta; a blue glass passes little green (0.30) as well as little red.
 - **No black waits:** a card's words start within about 0.3 s of the cut (CUT[31] moved to 136.1; Jonathan gets his own flower on his name).
 - **Speed:** riso grain is made once per seed and layer (`_grain`), so per-frame riso shots render about 10x faster with the same look.
+
+## v7: closer to the documentary channels (Sam, 9 Dec 2026: "Do 4,5,6,8 and 9 too in addition to the above")
+- **Held builds** (channels hold one ground 10-35 s and add a thing every 2-5 s): a shot marked `build` (its build times) may run to 35 s if no gap between builds passes 5.5 s (checker D2c). First: the stockings (34-37 as one shot): John's view, the wipe back to red on "opens", the 1812 cherry on "cherry", the sons' view again, then the pair split down the middle.
+- **Recolouring keeps the object's own texture** (`dyed`: its knit and folds carried in the dye); what Dalton saw is shown with the Dalton-vision simulation, never a hand-picked colour.
+- **Name a device once.** A riso print's RECONSTRUCTION tab shows on its first use per chapter, then only its printed caption (`tab_once`, checker D3 allowance); photo composites keep their tab (`keep_tab`); AI RECONSTRUCTION always. The Dalton-vision tab stays only on its first, full use (the stockings); later it rides the wipe line.
+- **Specific pictures over generic footage:** the 2025 experiment's own figure (Fong et al., Sci. Adv., CC BY) for the stock lab; his own 1791 weather table for rain; Manchester's King Street in 1823 (Ralston, a founder's house) for the London lecture print. Kept as generic on purpose: the eye (0:49), the candle, geraniums today, a London street.
+- **Maps carry more:** a portrait chip (Dalton, 1814) pinned to each of his places with a year stamp, small place chips as the route passes (`_pin`, `_chip`).
+- **The suspects board returns** at each step of the argument, the suspect in question ringed and tagged (4:06: "DALTON'S SUSPECT, 1794", the fluid).
+- **A burst** (type `burst`, 0.6-2 s, ~8 cuts at ~0.14 s) at most once per few minutes, on a line about many things ("one by one": Werner's four plates).
+- **Source, then rebuild:** a page is shown, then its words rebuilt clean on the same ground in one held shot (p31 -> the prism band).
+- **Finish:** stills arrive over 8 frames (34 px rise, 3.5% settle, out of a soft blur), never detail inserts, reveals or footage; photographic frames get a lens-soft far corner (overlays laid on after it). No arrival sound (Sam's "fewer effects").
+- **`cam` never crops past a picture's edge** (the v6 black strips on the stockings close-ups).
+- **Music cue timeline** (`doc_cues.py`): one cue per section entering on its turn line, music alone and +3 dB under the chapter card; Sam's Suno files CUE-A..H replace their stand-ins automatically.
+- **Riso prints move on twos** (a new drawing every other frame); archive, photo composites, AI plates and camera moves stay smooth.
+- **Sound when things land, inside held builds only** (cherry, map chips, the board's ring), about 3-5 a minute, within the "fewer effects" rule.
+- **Evidence as an object:** title pages and figures sit as sheets on the dark ground with a shadow; pages read closely stay full frame.
+- **Cobalt pencil marks** (Sam, 9 Dec 2026: "Pick b"): every page mark is a hand-pulled cobalt underline along each highlighted line's own baseline, drawn as the words are said; map routes and rings are cobalt too (`T.COBALT`). No yellow marker anywhere.
+- **Music:** Sam's own E02 Suno beds, one per section (doc_cues.py); new Suno only where the library runs thin (12 downloads a month; suites built with Extend, one download per chapter).

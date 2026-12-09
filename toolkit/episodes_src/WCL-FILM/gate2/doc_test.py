@@ -21,7 +21,8 @@ F = lambda k, s: ImageFont.truetype(FONT[k], s)
 # ---------------------------------------------------------------- the look, as numbers
 DARK = (22, 20, 18)                    # the archive ground (documentary black, a touch warm)
 CREAM = (238, 230, 212)                # supers and quote text
-MARK = (250, 222, 120)                 # the document highlighter
+MARK = (250, 222, 120)                 # the document highlighter (v7: only its mask is used; the mark is a cobalt pencil line)
+COBALT = (38, 70, 160)                 # v7 (Sam, 9 Dec 2026: "Pick b"): our marking colour, a cobalt pencil, not a yellow marker
 PAPER_RGB = np.array((242, 235, 218), float)
 RISO = {"black": (38, 34, 36), "pink": (255, 72, 176), "aqua": (94, 200, 229), "yellow": (255, 226, 0)}   # the three drums + key
 OFFSET = {"black": (0, 0), "pink": (3, -2), "aqua": (-2, 3), "yellow": (2, 2)}                       # misregistration, px
@@ -598,7 +599,7 @@ def MAPSHOT(where, ring=1.0, zoom=1.0, label="BOWEN, MAP OF CUMBERLAND & WESTMOR
         cx, cy = (KENDAL_XY[0] - (x - vw / 2)) * s_, (KENDAL_XY[1] - (y - vh / 2)) * s_; r = 95 * s_ / 1.28
         pts = [(cx + r * np.cos(t) * (1 + 0.04 * np.sin(3 * t)), cy + r * 0.8 * np.sin(t)) for t in np.linspace(-2.0, -2.0 + 2 * np.pi * 1.06 * ring, 90)]
         d.line(pts, fill=255, width=int(12 * s_ / 1.28) + 6, joint="curve"); mm = np.asarray(m.filter(ImageFilter.GaussianBlur(2)), float)[..., None] / 255
-        a = np.asarray(c, float); c = Image.fromarray((a * (1 - mm) + a * (np.array(MARK) / 255) * mm).clip(0, 255).astype(np.uint8))
+        a = np.asarray(c, float); c = Image.fromarray((a * (1 - mm) + a * (np.array(COBALT) / 255) * mm).clip(0, 255).astype(np.uint8))
     c = vignette(c)
     if title: c = lower_third(c, title, sub)
     return kind_label(c, label)
@@ -1003,7 +1004,7 @@ def dalton_vision(im):
     return Image.fromarray((_srgb(np.clip(a, 0, 1)) * 255).clip(0, 255).astype(np.uint8))
 
 
-def dv_wipe(im, u, dv=None):
+def dv_wipe(im, u, dv=None, keep=True):
     """the Dalton-vision wipe: a cream line crosses left to right; behind it (left) the world as Dalton saw it.
     u: 0..1 position of the line; dv: precomputed dalton_vision(im) (else computed)"""
     if u <= 0: return im
@@ -1015,7 +1016,7 @@ def dv_wipe(im, u, dv=None):
         d = ImageDraw.Draw(o); f = F("mono", 26); t = "DALTON VISION · A SIMULATION"; tw = d.textlength(t, font=f)
         tx = min(max(x - tw - 30, 40), W - tw - 60)
         d.rounded_rectangle((tx, 118, tx + tw + 24, 158), radius=5, fill=(242, 234, 216)); d.text((tx + 12, 124), t, font=f, fill=(40, 34, 30))
-    else:
+    elif keep:                                                                       # v7: after the first use the tab rides the line only
         d = ImageDraw.Draw(o); f = F("mono", 26); t = "DALTON VISION · A SIMULATION"; tw = d.textlength(t, font=f)
         d.rounded_rectangle((W - tw - 120, 118, W - 96, 158), radius=5, fill=(242, 234, 216)); d.text((W - tw - 108, 124), t, font=f, fill=(40, 34, 30))
     return o
@@ -1104,3 +1105,47 @@ def QUOTE_WORDS(lines, reveal, attrib=None, size=88, font="serif", kicker=None, 
     d.line((W / 2 - 36, y - lh / 2 + 34, W / 2 + 36, y - lh / 2 + 34), fill=CREAM + (int(255 * u0),), width=3)
     if attrib and attrib_u > 0: tracked(d, (W / 2, y - lh / 2 + 84), attrib, F("mono", 28), MUTE + (int(255 * attrib_u),))
     im.alpha_composite(ov); return vignette(im.convert("RGB"), 0.32)
+
+
+# ================================================================ v7 (Sam, 9 Dec 2026: "Do 4,5,6,8 and 9 too in addition to the above")
+CHERRY_CUT = SRC + "cherry_brookshaw1812_cutout.png"                       # Brookshaw, Pomona Britannica, 1812 (CMA, CC0)
+MADDER = (172, 30, 36)                                                     # a period madder red
+
+
+def dyed(im, base, k_tex=3.0):
+    """recolour a real object to a dye, keeping its own knit and folds (texture from its own light, no edge halo)"""
+    a = np.asarray(im, float); al = a[..., 3] / 255; lum = (a[..., :3] @ [0.3, 0.55, 0.15]) / 255
+    m = lum[al > 0.5].mean() if (al > 0.5).any() else 0.5; lf = lum * al + m * (1 - al)
+    hp = lf - gaussian_filter(lf, 6); lo = gaussian_filter(lf, 40); lo = (lo - lo.mean()) / (lo.std() + 1e-6)
+    s = np.clip(0.88 + 0.04 * lo + k_tex * hp, 0.6, 1.12)[..., None]
+    return Image.fromarray(np.concatenate([np.clip(np.array(base, float) * s, 0, 255), a[..., 3:]], -1).astype(np.uint8), "RGBA")
+
+
+@functools.lru_cache(None)
+def _stock_build_layers():
+    """the dyed stockings on the archive ground, and the 1812 cherry (cropped to itself) to arrive beside them"""
+    st = dyed(_rgba(STOCK[0], 600, STOCK[1]), MADDER); base = _lay(_ground(), st, (760, 470))
+    c = Image.open(CHERRY_CUT); c = c.crop(c.split()[-1].getbbox()); c = c.resize((int(c.width * 330 / c.height), 330), Image.LANCZOS)
+    return vignette(base, 0.4).convert("RGB"), c
+
+
+def STOCK_BUILD(t, T_):
+    """one held build (channels hold a ground 10-35 s and add a thing every 2-5 s). t: seconds into the shot; T_: dict of
+    times (seconds into the shot): dv0 (wipe back to true colour), cherry, dv1 (both sons: dark), split (back to the middle),
+    plus label windows. Returns the frame and the Dalton-vision line position."""
+    base, ch = _stock_build_layers(); im = base.copy()
+    uc = ease((t - T_["cherry"]) / 0.6)
+    if uc > 0:
+        c = ch.copy(); c.putalpha(c.split()[-1].point(lambda v: int(v * uc))); im = _lay(im, c, (1580, 490 - 30 * (1 - uc)))
+    if t < T_["dv0"]: x = W + 10
+    elif t < T_["dv1"]: x = (W + 10) * (1 - ease((t - T_["dv0"]) / 1.1))
+    elif t < T_["split"]: x = (W + 10) * ease((t - T_["dv1"]) / 1.1)
+    else: x = (W + 10) - (W + 10 - 770) * ease((t - T_["split"]) / 0.9)
+    if x > 0:
+        a, b = np.asarray(im, float), np.asarray(dalton_vision(im), float); m = (np.arange(W)[None, :, None] < x)
+        o = np.where(m, b, a)
+        if 0 < x < W: o[:, max(0, int(x) - 2):min(W, int(x) + 2)] = (242, 234, 216)
+        im = Image.fromarray(o.astype(np.uint8))
+        d = ImageDraw.Draw(im); f = F("mono", 26); tx = "DALTON VISION · A SIMULATION"; tw = d.textlength(tx, font=f)
+        d.rounded_rectangle((W - tw - 120, 118, W - 96, 158), radius=5, fill=(242, 234, 216)); d.text((W - tw - 108, 124), tx, font=f, fill=(40, 34, 30))
+    return im

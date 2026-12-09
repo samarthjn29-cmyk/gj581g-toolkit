@@ -3,13 +3,44 @@
 # diagrams as riso prints; no AI.
 KIT_MAP = T.SRC + "kitchin1794_full_3840.jpg"
 KENDAL, MANC = (1616, 1254), (1837, 1798)
-MAP_INK = (214, 120, 20)                   # deeper saffron: the pale highlighter disappears on this map's yellowed paper
+MAP_INK = (38, 70, 160)                    # v7: cobalt, the film's marking colour (was a deeper saffron)
 ROUTE = [KENDAL, (1612, 1340), (1629, 1435), (1649, 1643), (1739, 1735), MANC]       # by Lancaster, Preston and Bolton
 
 
 def _route_pts(n=120):
     p = np.array(ROUTE, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; s = np.linspace(0, d[-1], n)
     return np.c_[np.interp(s, d, p[:, 0]), np.interp(s, d, p[:, 1])]
+
+
+_FACE = None
+
+
+def _face():
+    global _FACE
+    if _FACE is None:                                                               # Dalton's face, Worthington after Allen, 1814
+        f = Image.open(T.SRC + "engr/wellcome_V0006489_dalton_worthington_after_allen_1814.jpg").convert("RGB").crop((509, 400, 949, 840)).resize((112, 112), Image.LANCZOS)
+        f = T.grade(f); m = Image.new("L", (112, 112), 0); ImageDraw.Draw(m).ellipse((0, 0, 111, 111), fill=255); f.putalpha(m); _FACE = f
+    return _FACE
+
+
+def _pin(im, p, stamp, u, side=(-70, -120)):
+    """a portrait chip pinned to a place: a cream ring, the face, a short stem to the point; a year stamp beside it.
+    The chip hangs below the point when the point is near the top of the frame (never cut by the edge)"""
+    if u <= 0: return im
+    L = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); x, y = p
+    dx, dy = side; dy = -dy if y + dy < 190 else dy; cx, cy = x + dx, y + dy
+    d.line((cx, cy, x, y), fill=T.CREAM + (255,), width=4); d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=T.CREAM + (255,))
+    d.ellipse((cx - 62, cy - 62, cx + 62, cy + 62), fill=T.CREAM + (255,)); L.paste(_face(), (int(cx - 56), int(cy - 56)), _face())
+    if stamp:
+        f = T.F("mono", 30); w_ = d.textlength(stamp, font=f)
+        d.rounded_rectangle((cx + 72, cy - 22, cx + 72 + w_ + 24, cy + 22), radius=6, fill=(16, 14, 12, 220)); d.text((cx + 84, cy - 17), stamp, font=f, fill=T.CREAM + (255,))
+    L.putalpha(L.split()[-1].point(lambda v: int(v * u))); return Image.alpha_composite(im, L)
+
+
+def _chip(im, p, name, u, sc):
+    L = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L); x, y = p; f = T.F("mono", 24); w_ = d.textlength(name, font=f)
+    d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(16, 14, 12, 230)); d.rounded_rectangle((x + 14, y - 18, x + 14 + w_ + 18, y + 18), radius=5, fill=(16, 14, 12, 215))
+    d.text((x + 23, y - 13), name, font=f, fill=T.CREAM + (255,)); L.putalpha(L.split()[-1].point(lambda v: int(v * u))); return Image.alpha_composite(im, L)
 
 
 def map_route():
@@ -34,7 +65,14 @@ def map_route():
             dm.line(q, fill=255, width=12, joint="curve")
         ring(KENDAL, 1.0); ring(MANC, ease((t - t_ring) / 0.8), 58)
         mm = (np.asarray(m, float) / 255 * 0.92)[..., None]; a = np.asarray(im, float)
-        return darken_bottom(Image.fromarray((a * (1 - mm) + a * (np.array(MAP_INK) / 255) * mm).clip(0, 255).astype(np.uint8)))
+        out = darken_bottom(Image.fromarray((a * (1 - mm) + a * (np.array(MAP_INK) / 255) * mm).clip(0, 255).astype(np.uint8))).convert("RGBA")
+        # v7 (channels' maps carry more): a portrait chip pinned to each of Dalton's places, place chips as the route passes
+        fr = k / len(pts)
+        for name, p, at in (("LANCASTER", ROUTE[2], 0.30), ("PRESTON", ROUTE[3], 0.55), ("BOLTON", ROUTE[4], 0.80)):
+            if fr >= at: out = _chip(out, S_(p), name, 1.0, sc)
+        out = _pin(out, S_(KENDAL), "/1792", ease((t - 0.3) / 0.5))
+        out = _pin(out, S_(MANC), "", ease((t - t_ring - 0.2) / 0.5), side=(110, -110))
+        return out.convert("RGB")
     return f, t_ring
 
 
@@ -44,15 +82,29 @@ def build_ext():
     doc_shot(32, S + "lonsdale1874_title.jpg", "JOHN DALTON", "LONSDALE, WORTHIES OF CUMBERLAND · 1874", 430, 0.8, wt("biography", 143.0), 1.05, "medium")   # v6 review: smaller, the title clear of the tab
     sh = T.cover(E + "met788230_boot_shoe_shop_1813.jpg", (190, 170, 2210, 1306)); shd = depth_of(sh)      # v6 review: no plate border; no wipe here
     run(33, "painting", lambda t, d: parallax(sh, shd, t, d, 34, 0, 1.04), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [34, 0], "rot": 0}, src="A SHOP · ENGRAVING, 1813", scale="wide")
-    s0, s1 = A(T.R_stockings("drab", 0.0)), A(T.R_stockings("drab", 1.0)); tdk = wt("dark", 153.0) - CUT[34] - 0.5
-    run(34, "reconstruction", lambda t, d: push(blend(s0, s1, ease((t - tdk) / 0.6)), t, d, 1.04, (960, 500)), move=PUSH(1.04), src="RECONSTRUCTION", scale="medium"); cap(34, [700, 960, 1220, 1016])
-    doc_shot(35, S + "lonsdale1874_p99.jpg", "They're as red as a cherry, John", "LONSDALE, WORTHIES OF CUMBERLAND · 1874", 1150, -0.8, wt("cherry", 156.5) - 0.6, 1.05, "close")
-    stc = T.R_stockings("compare")
-    run(36, "reconstruction", lambda t, d: push(stc, t, d, 1.03, (960, 470)), move=PUSH(1.03), src="RECONSTRUCTION", scale="wide", extra={"src_file": "stk"}); cap(36, [740, 960, 1180, 1016])
-    sm = 164.55                                                                     # v6 review: no Zoffany (not Quaker); the two pairs close up
-    split(37, sm, dict(kind="reconstruction", render=lambda t, d: cam(stc, 1.7 + 0.08 * ease(t / d), 1400, 520), move=PUSH(1.05), src="RECONSTRUCTION", scale="close", extra={"src_file": "stk"}),
-          dict(kind="reconstruction", render=lambda t, d: cam(stc, 1.7 + 0.08 * ease(t / d), 520, 520), move=PUSH(1.05), src="RECONSTRUCTION", scale="detail", extra={"detail_of": "stk"}))
-    for s_ in META["shots"][-2:]: s_["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": s_["dur"], "box": [560, 900, 1360, 990], "anim": "print"})
+    # v7: 34-37 are one held build (the channels hold a ground 10-35 s, adding a thing every 2-5 s): John's view first
+    # (Dalton vision), the wipe back to true red on "opens", the 1812 cherry on "cherry", both sons' view again, then the
+    # pair split down the middle: his mother's red and the sons' olive (Sam, 9 Dec 2026: "Do 4,5,6,8 and 9 too")
+    c0 = CUT[34]; TB = {"dv0": wt("opens", 154.5) - c0, "cherry": wt("cherry", 157.0) - c0 - 0.3, "dv1": wt("both", 159.0) - c0, "split": wt("pair", 163.3) - c0}
+    def tlayer(txt, font, x, y):
+        return layer(lambda L: ImageDraw.Draw(L).text((x, y), txt, font=font, fill=T.CREAM + (255,), anchor="mm"))
+    qw = ["\u201cThey\u2019re", "as", "red", "as", "a", "cherry,", "John.\u201d"]; qt = words_at(" ".join(qw), 156.0)
+    fq = T.F("fell_i", 58); dq = ImageDraw.Draw(Image.new("L", (10, 10))); xs_, x_ = [], 960 - dq.textlength(" ".join(qw), font=fq) / 2
+    for w_ in qw: xs_.append(x_); x_ += dq.textlength(w_ + " ", font=fq)
+    QL = [(layer(lambda L, w_=w_, x0=x0: ImageDraw.Draw(L).text((x0, 860), w_, font=fq, fill=T.CREAM + (255,), anchor="lm")), tq - c0 - 0.08) for w_, x0, tq in zip(qw, xs_, qt)]
+    q_end = TB["dv1"] - 0.1
+    LABS = [(tlayer("to John: a sensible dark colour", T.F("serif_i", 52), 760, 860), wt("dark", 153.0) - c0 - 0.3, TB["dv0"] - 0.1),
+            (tlayer("HIS MOTHER \u00b7 AS TOLD BY LONSDALE, 1874", T.F("mono", 24), 960, 930), max(qt) - c0 + 0.3, q_end),
+            (tlayer("to John and Jonathan", T.F("serif_i", 50), 420, 860), TB["split"] + 0.4, 99),
+            (tlayer("to his mother", T.F("serif_i", 50), 1300, 860), wt("mother", 164.5) - c0 - 0.1, 99)]
+    def fsb(t, d):
+        im = T.STOCK_BUILD(t, TB)
+        for L, a_, b_ in LABS: im = over(im, L, min(ease((t - a_) / 0.35), 1 - ease((t - b_) / 0.3)))
+        for L, a_ in QL: im = over(im, L, min(ease((t - a_) / 0.3), 1 - ease((t - q_end) / 0.3)))
+        return push(im, t, d, 1.05, (900, 520))
+    FOLEY_AT.append((c0 + TB["cherry"] + 0.45, "paper_sheet_v2", -20))            # v7: the cherry lands
+    run_seg(34, CUT[34], CUT[38], "reconstruction", fsb, move=PUSH(1.05), src="RECONSTRUCTION · PERIOD STOCKINGS, AN 1812 CHERRY", scale="medium", extra={"keep_tab": True, "build": sorted(TB.values())})
+    META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": CUT[38] - CUT[34], "box": [200, 820, 1720, 960], "anim": "print"})
     # 38-42: not rare; the same names
     tg, t8 = wt("rare", 169.0) - CUT[38], wt("eight", 170.3) - CUT[38]
     run(38, "diagram", lambda t, d: T.R_grid8(ease((t - tg + 1.2) / 1.6), ease((t - t8) / 0.6)), src="RECONSTRUCTION · 8 IN 100", scale="wide"); cap(38, [500, 905, 1420, 955])
@@ -65,48 +117,77 @@ def build_ext():
     run(42, "portrait", lambda t, d: push(T.anim_bend(dg, T.GLASS_ARM, T.GLASS_PIVOT, -4.5 * ease((t - 0.4) / (d - 0.8)), 560, 780), t, d, 1.05, (960, 420)), move=PUSH(1.05), src="ETCHING · JOHN DALTON · WELLCOME COLLECTION", scale="medium")
     # 43-46: to the experts
     mf, t_ring = map_route()
+    _d0, _d1 = wt("two", 192.0), wt("experts", 194.5) + 0.3                          # v7: a soft paper tap as each place chip lands
+    for at in (0.30, 0.55, 0.80): FOLEY_AT.append((_d0 + at * (_d1 - _d0), "paper_handle_v2", -24))
     run(43, "map", mf, [(lower3("Manchester", "31 OCTOBER 1794"), t_ring + 0.2, CUT[44] - CUT[43] - 0.35, "lower_third", "Manchester 31 October 1794", [110, 832, 900, 960])],
         {"kind": "push", "scale": [1.0, 1.48], "shift_px": [0, 0], "rot": 0}, "KITCHIN, MAP OF NORTHERN ENGLAND · 1794", "wide", foley="paper")
-    ri = T.cover(E + "met398722_surrey_institution_1809.jpg", (130, 560, 2270, 1764)); rid = depth_of(ri)
-    sl44 = wt("lit", 203.3) - 0.3                                                   # v6 detail: the audience, on "the Lit and Phil"
-    rv = lambda im, t: Image.fromarray((np.asarray(im, float) * (0.05 + 0.95 * ease(t / 1.1))).astype(np.uint8))   # lights come up
-    LEC = "A LECTURE OF THE PERIOD · SURREY INSTITUTION, LONDON, 1809"               # v6 review: a stand-in, labelled as one; no Lit & Phil lower third
+    ri = T.cover(E + "wellcome_V0018951_king_street_manchester_ralston1823.jpg", (40, 120, 2300, 1391)); rid = depth_of(ri)
+    sl44 = wt("lit", 203.3) - 0.3                                                   # v7: Manchester itself (the 1823 King Street of
+    rv = lambda im, t: Image.fromarray((np.asarray(im, float) * (0.05 + 0.95 * ease(t / 1.1))).astype(np.uint8))   # Dr White, a founder), lights up
+    LEC = "PERIOD SCENE · KING STREET, MANCHESTER · J. RALSTON, 1823"
     split(44, sl44, dict(kind="painting", render=lambda t, d: rv(parallax(ri, rid, t, d, 26, 0, 1.03), t),
-                         move={"kind": "reveal", "scale": [1, 1.03], "shift_px": [26, 0], "rot": 0}, src=LEC, scale="wide", extra={"src_file": "surrey"}),
-          dict(kind="painting", render=lambda t, d: cam(ri, 2.2 + 0.1 * ease(t / d), 760, 760), move=PUSH(1.05), src=LEC, scale="detail", extra={"detail_of": "surrey"}))
+                         move={"kind": "reveal", "scale": [1, 1.03], "shift_px": [26, 0], "rot": 0}, src=LEC, scale="wide", extra={"src_file": "kingst"}),
+          dict(kind="painting", render=lambda t, d: cam(ri, 2.0 + 0.1 * ease(t / d), 1071, 810), move=PUSH(1.05), src=LEC, scale="detail", extra={"detail_of": "kingst"}))
     doc_shot(45, S + "dalton1798_p28.jpg", "Vision of Colours", "DALTON'S FIRST PAPER · MANCHESTER, 1798", 1150, -0.6, wt("eyes", 208.5) - 0.4, 1.05, "medium")
     wg = T.cover(S + "werner1821_greens_getty_ia.jpg", (790, 1975, 2610, 2999))      # v6 review: a period colour list, not a modern love letter
-    run(46, "object", lambda t, d: Image.fromarray((np.asarray(push(wg, t, d, 1.06, (960, 600)), float) * TOPDARK).astype(np.uint8)), move=PUSH(1.06), src="WERNER'S NOMENCLATURE OF COLOURS · 1821 · GREENS", scale="close", foley="page")
+    tdark = lambda im: Image.fromarray((np.asarray(im, float) * TOPDARK).astype(np.uint8))
+    WER = "WERNER'S NOMENCLATURE OF COLOURS · 1821"
+    # v7: a burst on "one by one" (the channels' rare rhythmic punctuation: ~8 cuts at ~0.14 s), through Werner's four plates
+    BW = [("reds", (260, 1000, 1160, 1506)), ("blues", (885, 800, 1785, 1306)), ("yellows", (442, 870, 1342, 1376)), ("greens", (919, 900, 1819, 1406)),
+          ("reds", (260, 1900, 1160, 2406)), ("blues", (885, 1700, 1785, 2206)), ("yellows", (442, 1700, 1342, 2206)), ("greens", (919, 1950, 1819, 2456))]
+    bur = [tdark(T.cover(S + f"werner1821_{p}_getty_ia.jpg", b)) for p, b in BW]
+    n46 = int(round((CUT[47] - CUT[46]) * FPS)); sb0, sb1 = 212.85, 214.0; nb0 = int(round((sb0 - CUT[46]) * FPS)); nb = int(round((sb1 - sb0) * FPS))
+    run_seg(46, CUT[46], sb0, "object", lambda t, d: tdark(push(wg, t, d, 1.05, (960, 600))), move=PUSH(1.05), src=WER + " · GREENS", scale="medium", foley="page", n=nb0)
+    run_seg(46, sb0, sb1, "burst", lambda t, d: bur[min(len(bur) - 1, int(t / (sb1 - sb0) * len(bur)))], src=WER, scale="close", n=nb, extra={"burst": True})
+    wex = T.cover(S + "werner1821_greens_getty_ia.jpg", (1200, 1980, 2480, 2700))     # "examples anyone can check": his animal, plant, mineral
+    run_seg(46, sb1, CUT[47], "object", lambda t, d: tdark(push(wex, t, d, 1.05, (900, 540))), move=PUSH(1.05), src=WER + " · GREENS", scale="close", n=n46 - nb0 - nb)
     # 47-52: his examples
     tl, tx = wt("laurel", 218.5) - CUT[47], wt("wax", 221.5) - CUT[47]
-    run(47, "reconstruction", lambda t, d: T.R_leafwax(1.0, ease((t - tx + 0.6) / 0.5)), src="RECONSTRUCTION", scale="wide"); cap(47, [520, 960, 1400, 1016])
+    run(47, "reconstruction", lambda t, d: T.R_leafwax(1.0, ease((t - tx + 0.6) / 0.5)), src="RECONSTRUCTION", scale="wide", extra={"keep_tab": True}); cap(47, [520, 960, 1400, 1016])
     wx = T.OBJECT(T._rgba(T.WAX, 760), "")
     run(48, "object", lambda t, d: push(wx, t, d, 1.05, (960, 540)), move=PUSH(1.05), src="PHOTOGRAPH · RED SEALING WAX", scale="close")
     lw0, lw1 = A(T.R_leafwax(1, 1, 0.0, "HIS EXAMPLE: A LEAF AND RED SEALING WAX")), A(T.word_under(T.R_leafwax(1, 1, 1.0, "HIS EXAMPLE: A LEAF AND RED SEALING WAX"), "to him, a match", 960, 830, 56)); thm = wt("him", 229.5) - CUT[49] - 0.2
-    run(49, "reconstruction", lambda t, d: blend(lw0, lw1, ease((t - thm) / 0.7)), src="RECONSTRUCTION", scale="medium"); cap(49, [600, 960, 1320, 1016])
+    run(49, "reconstruction", lambda t, d: blend(lw0, lw1, ease((t - thm) / 0.7)), src="RECONSTRUCTION", scale="medium", extra={"keep_tab": True}); cap(49, [600, 960, 1320, 1016])
     pr = T.cover(S + "prism_evies.jpg"); prd = depth_of(pr)
     sb = 234.4                                                                      # v6 detail: the band, on "throws colours on a wall"
     split(50, sb, dict(kind="object", render=lambda t, d: parallax(pr, prd, t, d, 24, 0, 1.04), move={"kind": "push", "scale": [1, 1.04], "shift_px": [24, 0], "rot": 0}, src="PHOTOGRAPH · A PRISM", scale="medium", extra={"src_file": "prism"}),
           dict(kind="object", render=dv(lambda t, d: cam(pr, 2.0 + 0.08 * ease(t / d), 760, 800), 0.4), move=PUSH(1.04), src="PHOTOGRAPH · A PRISM", scale="detail", extra={"detail_of": "prism"})); DV_AT.append(sb + 0.4)
-    doc_shot(51, S + "dalton1798_p31.jpg", "little more than a shade, or defect of light", "DALTON'S FIRST PAPER · MANCHESTER, 1798", 1250, 0.6, wt("shade", 240.0) - 0.5, 1.05, "close")
-    sp0, sp1 = A(T.R_spectrum(0.0)), A(T.R_spectrum(1.0))
-    run(52, "reconstruction", lambda t, d: blend(sp0, sp1, ease((t - 0.2) / 0.8)), src="RECONSTRUCTION", scale="wide"); cap(52, [520, 880, 1400, 920])
+    # v7: the real page, then the same words rebuilt clean on the same ground (channels: the source, then the rebuild)
+    pg = doc_shot(51, S + "dalton1798_p31.jpg", "little more than a shade, or defect of light", "", 1250, 0.6, wt("shade", 240.0) - 0.5, 1.05, "close", go=False)
+    sp0, sp1 = A(T.R_spectrum(0.0)), A(T.R_spectrum(1.0)); trb = CUT[52] - CUT[51] - 0.5
+    def f51(t, d):
+        if t < trb: return pg(t, d)
+        u = ease((t - trb) / 0.7); p = A(pg(trb, d)); p = A(Image.fromarray(p.astype(np.uint8)).filter(ImageFilter.GaussianBlur(float(6 * u)))) * (1 - 0.7 * u)
+        sp = sp0 + (sp1 - sp0) * ease((t - trb - 0.9) / 0.8)
+        return Image.fromarray((p * (1 - u) + sp * u).clip(0, 255).astype(np.uint8))
+    run_seg(51, CUT[51], CUT[53], "reconstruction", f51, move=PUSH(1.05), src="DALTON'S FIRST PAPER · MANCHESTER, 1798", scale="medium", foley="page", extra={"keep_tab": True, "build": [CUT[52] - CUT[51] - 3.0, trb]})
+    META["shots"][-1]["page"] = "dalton1798_p31.jpg"; META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": trb, "t_out": CUT[53] - CUT[51], "box": [520, 880, 1400, 920], "anim": "print"})
     # 53-58: the explanation
-    eysrc = T.grade(Image.open(E + "wellcome_V0008056EB_eye_seven_figures.jpg").convert("RGB"))
-    EYE_SRC, EYE_R = (1437.0, 834.0), 145.6                                         # the plate's eyeball (source px)
-    def f53(t, d):                                                                  # v6 match cut: ends with the eyeball at (900,500), r 290 = R_eye
-        k = (290 / EYE_R) / (1.08 - 0.08 * ease(t / d)); x0 = EYE_SRC[0] - 900 / k; y0 = EYE_SRC[1] - 500 / k
-        return eysrc.crop((int(x0), int(y0), int(x0 + W / k), int(y0 + H / k))).resize((W, H), Image.LANCZOS)
-    run(53, "painting", f53, move={"kind": "push", "scale": [1, 1.08], "shift_px": [0, 0], "rot": 0}, src="ENGRAVING · THE EYE, 1800s · WELLCOME COLLECTION", scale="medium", foley="page")
+    # v7: the suspects board returns (channels' running list), Dalton's suspect ringed: the fluid
+    brd0 = A(T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1})); brd1 = brd0 * 0.4 + A(T.R_path({"fluid": 1})) * 0.6
+    def f53(t, d):
+        u = ease((t - 0.4) / 0.7); im = Image.fromarray((brd0 + (brd1 - brd0) * u).astype(np.uint8)); dr = ImageDraw.Draw(im)
+        r_ = ease((t - 0.9) / 0.9)
+        if r_ > 0:
+            ex, ey = T.PATH_XY["eye"]; pts_ = [(ex + 235 * np.cos(a_), ey + 215 * np.sin(a_)) for a_ in np.linspace(-2.2, -2.2 + 2 * np.pi * 1.04 * r_, 80)]
+            dr.line(pts_, fill=(255, 226, 0), width=9, joint="curve")
+        if t > 1.6:
+            f_ = T.F("mono", 28); tx = "DALTON'S SUSPECT, 1794"; tw_ = dr.textlength(tx, font=f_); ex, ey = T.PATH_XY["eye"]
+            al = int(255 * ease((t - 1.6) / 0.4)); L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl_ = ImageDraw.Draw(L)
+            dl_.rounded_rectangle((ex - tw_ / 2 - 14, ey - 290, ex + tw_ / 2 + 14, ey - 246), radius=6, fill=(242, 234, 216, al)); dl_.text((ex - tw_ / 2, ey - 284), tx, font=f_, fill=(40, 34, 30, al))
+            im = Image.alpha_composite(im.convert("RGBA"), L).convert("RGB")
+        return push(im, t, d, 1.06, (1090, 470))
+    FOLEY_AT.append((CUT[53] + 0.9, "pen_stroke_v1", -20))                         # v7: the suspect is ringed
+    run(53, "diagram", f53, move=PUSH(1.06), src="RECONSTRUCTION · THE SUSPECTS", scale="medium"); cap(53, [160, 730, 1760, 812])
     tfl, tjl = wt("fluids", 250.3) - CUT[54], wt("jelly", 252.5) - CUT[54]
     run(54, "diagram", lambda t, d: T.R_eye(ease((t - tfl + 0.6) / 0.8), ease((t - tjl) / 0.7), 0.0), src="RECONSTRUCTION · THE EYE", scale="wide"); cap(54, [600, 980, 1320, 1020])
     ttn = wt("tinted", 259.8) - CUT[55]
     run(55, "diagram", lambda t, d: T.R_eye(1.0, 0.0, ease((t - ttn + 0.1) / 0.6), close=True), src="RECONSTRUCTION · THE EYE", scale="close"); cap(55, [600, 980, 1320, 1020])
     doc_shot(56, S + "dalton1798_p43.jpg", "probably some modification of blue", "DALTON'S FIRST PAPER · MANCHESTER, 1798", 1250, -0.6, wt("modification", 261.5) - 0.5, 1.05, "close")
     tgl = wt("glass", 268.5) - CUT[57]
-    run(57, "reconstruction", lambda t, d: T.R_blueglass(np.clip((t - tgl + 1.6) / 2.8, 0, 1)), src="RECONSTRUCTION · THROUGH BLUE GLASS", scale="wide"); cap(57, [560, 960, 1360, 1016])
+    run(57, "reconstruction", lambda t, d: T.R_blueglass(np.clip((t - tgl + 1.6) / 2.8, 0, 1)), src="RECONSTRUCTION · THROUGH BLUE GLASS", scale="wide", extra={"keep_tab": True}); cap(57, [560, 960, 1360, 1016])
     tdl = wt("duller", 275.5) - CUT[58]
-    run(58, "reconstruction", lambda t, d: T.R_blueglass(np.clip((t - tdl + 0.6) / 0.9, 0, 1), close=True, lab=np.clip((t - tdl + 0.6) / 0.9, 0, 1)), src="RECONSTRUCTION · THROUGH BLUE GLASS", scale="close"); cap(58, [560, 960, 1360, 1016])
+    run(58, "reconstruction", lambda t, d: T.R_blueglass(np.clip((t - tdl + 0.6) / 0.9, 0, 1), close=True, lab=np.clip((t - tdl + 0.6) / 0.9, 0, 1)), src="RECONSTRUCTION · THROUGH BLUE GLASS", scale="close", extra={"keep_tab": True}); cap(58, [560, 960, 1360, 1016])
     # 59-64: the wish, the question, Newton
     ds = T.PORTRAIT(S + "dalton_stephenson1842_litphil_wellcome.jpg", (80, 120, 1180, 1350), "", "", "", h=1000, x=960)
     jr = T.R_jar3(); s59 = CUT[60] - 2.42                                 # v6 review: shorter portrait; the jar returns on "asks for his eyes"
