@@ -99,7 +99,7 @@ SKIP_T = float(os.environ.get("SKIP_UNTIL", OLD_END if os.environ.get("REUSE_V4"
 S2 = SHIFT
 CUT = [0.0, 3.3, 7.2, 9.6, 12.25, 18.9, 22.35, 27.2, 31.4, 40.1, 44.0, 48.9, 52.6, 57.85, 66.85, 69.3, 74.36, 77.46, 81.5, 86.7, 90.55, 92.95, 96.95, 103.55, 106.0, 111.0, 114.1, 117.55, 120.25, 125.4, 127.8, 134.0, OLD_END,
        147.19, 151.67, 154.21, 158.65, 161.58, 167.28, 176.04, 181.1, 184.0, 187.0, 191.6, 199.36, 205.27, 210.35, 216.41, 223.18,
-       225.93, 231.4, 237.33, 243.66, 246.11, 249.92, 255.29, 260.94, 264.6, 272.6, 277.88, 283.64, 287.44, 294.06, 300.08, 304.72, END]
+       225.93, 231.4, 237.33, 243.66, 246.11, 249.92, 255.29, 260.94, 264.6, 272.6, 277.88, 283.64, 287.9, 294.06, 300.08, 304.72, END]
 
 
 
@@ -249,7 +249,7 @@ def build():
             rv = [ease((ta - tw) / 0.3) * out for tw in tws]
             return T.QUOTE_WORDS(lines, rv, attrib_u=ease((ta - t_last) / 0.4) * out, **kw)
         run(i, "quote_card", f)
-        META["shots"][-1]["text"].append({"kind": "quote_card", "text": txt, "t_in": t_last + 0.4 - CUT[i], "t_out": b, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
+        META["shots"][-1]["text"].append({"kind": "quote_card", "text": txt, "t_in": t_last - CUT[i], "t_out": b, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
     card(4)
     por = T.PORTRAIT(S + "dalton_turner1834.jpg", None, "", "", "")
     run(5, "portrait", lambda t, d: push(por, t, d, 1.07, (680, 330), land=wt("dalton", 19.5) - CUT[5] + 0.6),

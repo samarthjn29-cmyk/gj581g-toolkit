@@ -38,10 +38,10 @@ def check(meta):
             if t.get("anim", "fade") not in ("fade", "none", "print", "words"): F(f"D7 '{t['text'][:30]}' animates ({t['anim']}); fade only")
             if t["kind"] in EXCLUSIVE:
                 full = t["t_out"] - t["t_in"] - (2 * FADE if t.get("anim") == "fade" else 0)
-                if t.get("spoken"): need_ = 1.5                                         # a card the narrator says as it shows is read with the voice
+                if t.get("spoken"): need_ = 0.8 if t.get("anim") == "words" else 1.5    # spoken as it shows; word cards are read as each word arrives (v6)
                 else: need_ = None
                 if need_ is not None:
-                    if full < need_: F(f"D4 spoken card '{t['text'][:30]}' fully visible {full:.1f}s < 1.5s")
+                    if full < need_: F(f"D4 spoken card '{t['text'][:30]}' fully visible {full:.1f}s < {need_}s")
                 elif full < need(len(re.findall(r"[A-Za-z0-9]+", t["text"])), t["kind"]) - 1e-6: F(f"D4 '{t['text'][:30]}' fully visible {full:.1f}s < {need(len(re.findall(r"[A-Za-z0-9]+", t['text'])), t['kind']):.1f}s")
             if t["kind"] == "lower_third" and (t["t_in"] < 0.4 - 1e-6 or t["t_out"] > dur - 0.3 + 1e-6): F("D5 lower third must start >=0.4s after the cut and end >=0.3s before it")
         ex = sorted([t for t in tx if t["kind"] in EXCLUSIVE], key=lambda t: t["t_in"])

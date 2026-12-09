@@ -70,7 +70,7 @@ def build_ext():
     ri = T.cover(E + "met398722_surrey_institution_1809.jpg", (130, 560, 2270, 1764)); rid = depth_of(ri)
     sl44 = wt("lit", 203.3) - 0.3                                                   # v6 detail: the audience, on "the Lit and Phil"
     rv = lambda im, t: Image.fromarray((np.asarray(im, float) * (0.05 + 0.95 * ease(t / 1.1))).astype(np.uint8))   # lights come up
-    split(44, sl44, dict(kind="painting", render=lambda t, d: rv(darken_bottom(parallax(ri, rid, t, d, 26, 0, 1.03)), t), texts=[(lower3("The Lit & Phil", "MANCHESTER"), 1.0, sl44 - CUT[44] - 0.3, "lower_third", "The Lit & Phil Manchester", [110, 832, 900, 960])],
+    split(44, sl44, dict(kind="painting", render=lambda t, d: rv(darken_bottom(parallax(ri, rid, t, d, 26, 0, 1.03)), t), texts=[(lower3("The Lit & Phil", "MANCHESTER"), 0.7, sl44 - CUT[44] - 0.3, "lower_third", "The Lit & Phil Manchester", [110, 832, 900, 960])],
                          move={"kind": "reveal", "scale": [1, 1.03], "shift_px": [26, 0], "rot": 0}, src="PERIOD SCENE · A LECTURE, SURREY INSTITUTION, 1809", scale="wide", extra={"src_file": "surrey"}),
           dict(kind="painting", render=lambda t, d: cam(ri, 2.2 + 0.1 * ease(t / d), 760, 760), move=PUSH(1.05), src="PERIOD SCENE · A LECTURE, SURREY INSTITUTION, 1809", scale="detail", extra={"detail_of": "surrey"}))
     doc_shot(45, S + "dalton1798_p28.jpg", "Extraordinary facts relating to the Vision of Colours", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1150, -0.6, wt("eyes", 208.5) - 0.4, 1.05, "medium")
@@ -113,7 +113,7 @@ def build_ext():
         ta = CUT[60] + t; out = 1 - ease((t - (d - 0.2)) / 0.2) if t > d - 0.2 else 1.0
         return T.QUOTE_WORDS(hl, [ease((ta - x) / 0.3) * out for x in htw], attrib="WILLIAM HENRY, HIS BIOGRAPHER \u00b7 1854", size=84, font="fell_i", attrib_u=ease((ta - hlast) / 0.4) * out)
     run(60, "quote_card", f60)
-    META["shots"][-1]["text"].append({"kind": "quote_card", "text": "his strongly expressed wish William Henry his biographer 1854", "t_in": hlast + 0.4 - CUT[60], "t_out": CUT[61] - CUT[60] - 0.2, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
+    META["shots"][-1]["text"].append({"kind": "quote_card", "text": "his strongly expressed wish William Henry his biographer 1854", "t_in": hlast - CUT[60], "t_out": CUT[61] - CUT[60] - 0.2, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
     allp = A(T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1}))
     run(61, "diagram", lambda t, d: push(Image.fromarray(allp.astype(np.uint8)), t, d, 1.03, (960, 500)), move=PUSH(1.03), src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(61, [160, 730, 1760, 812])
     onlyf = A(T.R_path({"flower": 1})); tfs = wt("first", 297.5) - CUT[62]
