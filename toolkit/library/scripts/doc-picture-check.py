@@ -15,7 +15,8 @@ D20 dull: the colour-range measure (colour-range-check.py: FLAT, ONE-TONE, NO-AC
     Made frames (reconstructions, diagrams; text cards are D21's) dull <= 15% of a chapter's made shots; a real picture (page, photo,
     painting, portrait, map, object) that is dull is a WARN: look for a richer real picture first.
 D22 never idle (Sam, 10 Dec 2026: "the objects on some frames just sit idle which looks weird"; v1 was 48% idle): on
-    blurred 192x108 frames every 0.5 s, a window is idle when the mean change is under 0.6 grey levels (grain filtered
+    blurred 192x108 frames every 0.5 s, a window is idle when the mean change is under 0.6 grey levels; a shot of 6 s or more
+    also fails when over half its windows are idle (10 Dec review: events between still stretches hid D29, D45) (grain filtered
     out). FAIL: any shot with more than 2.5 s idle in a row (chapter cards and text cards: 4 s), or a chapter idle more
     than 35% of its time (the channels' still share: 22-43%, MOTION_TRANSITIONS_SIX_CHANNELS).
 D21 text cards: plain quote cards (text on the night ink) are at most 15% of a chapter's screen time and never two within
@@ -113,6 +114,9 @@ def main():
             prev = cur
         lim = 4.0 if s["type"] in ("quote_card", "chapter_card") else 2.5
         if worst * 0.5 > lim: fails.append(f"{s['id']} @ {s['t0']:.1f}s: D22 nothing moves for {worst * 0.5:.1f} s (max {lim} s); give it motion")
+        nw = max(1, len(ks) - 1)                                                       # review 10 Dec: a label or one fade-in resets the run, so a
+        if s["type"] not in ("quote_card", "chapter_card") and s["dur"] >= 6 and idle_w / nw > 0.5:   # long shot can sit mostly still yet pass
+            fails.append(f"{s['id']} @ {s['t0']:.1f}s: D22 still for {idle_w / nw:.0%} of a {s['dur']:.1f} s shot (max 50%); keep something moving throughout")
     if judged and idle_t / judged > 0.35: fails.append(f"chapter: D22 idle {idle_t / judged:.0%} of the time (max 35%)")
     if judged: print(f"D22: idle {idle_t / judged:.0%} of {judged:.0f} s judged")
     cards = [s for s in shots if s["type"] == "quote_card"]; tot = sum(s["dur"] for s in shots) or 1

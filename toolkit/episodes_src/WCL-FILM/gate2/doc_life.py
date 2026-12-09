@@ -23,7 +23,7 @@ def _screen(base, over, a):
     return Image.fromarray((out * 255).clip(0, 255).astype(np.uint8))
 
 
-def pulses(im, segs, t, speed=300.0, gap=240.0, length=90.0, strength=0.85, min_w=8):
+def pulses(im, segs, t, speed=320.0, gap=1150.0, length=240.0, strength=0.75, min_w=4):
     """segs: (x0, y0, x1, y1, w) of rays as drawn now; a train of soft pulses runs from (x0, y0) to (x1, y1)"""
     if not segs: return im
     s = 2; L = Image.new("L", (W // s, H // s), 0); d = ImageDraw.Draw(L)
@@ -36,21 +36,22 @@ def pulses(im, segs, t, speed=300.0, gap=240.0, length=90.0, strength=0.85, min_
         while p < n:
             a_, b_ = max(0.0, p - length), min(n, p)
             if b_ > a_:
-                d.line(((x0 + ux * a_) / s, (y0 + uy * a_) / s, (x0 + ux * b_) / s, (y0 + uy * b_) / s), fill=255, width=max(2, int(w * 0.5 / s)))
+                d.line(((x0 + ux * a_) / s, (y0 + uy * a_) / s, (x0 + ux * b_) / s, (y0 + uy * b_) / s), fill=255, width=max(3, int(w * 1.05 / s)))
             p += gap
-    L = L.filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
-    a = np.asarray(L, np.float32) / 255 * strength
-    over = Image.new("RGB", (W, H), CREAM)
-    return _screen(im, over, a)
+    L = L.filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BILINEAR)              # v3 (review 10 Dec): one soft swell per ray, staggered,
+    a = np.asarray(L, np.float32) / 255 * strength                                        # in the ray's own colour lifted toward cream, never white dashes
+    base = np.asarray(im.convert("RGB"), np.float32)
+    over = Image.fromarray((base * 0.55 + np.array(CREAM, np.float32) * 0.45).clip(0, 255).astype(np.uint8))
+    return _screen(im.convert("RGB"), over, a)
 
 
-def motes(im, poly, t, n=70, seed=3, strength=0.75):
+def motes(im, poly, t, n=170, seed=3, strength=0.95):
     """dust in a beam: particles inside polygon `poly` (a list of points) drift slowly and twinkle"""
     rng = np.random.default_rng(seed); m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).polygon(poly, fill=255)
     mask = np.asarray(m) > 0; ys, xs = np.nonzero(mask)
     if len(xs) == 0: return im
     k = rng.integers(0, len(xs), n); bx, by = xs[k].astype(float), ys[k].astype(float)
-    ph = rng.uniform(0, 2 * np.pi, n); sp = rng.uniform(6, 18, n); sz = rng.uniform(1.5, 3.5, n)
+    ph = rng.uniform(0, 2 * np.pi, n); sp = rng.uniform(6, 18, n); sz = rng.uniform(2.5, 5.5, n)
     px = bx + 30 * np.sin(t * 0.35 + ph) + sp * 0.4 * t % 40; py = by + 22 * np.cos(t * 0.27 + ph * 1.3) - sp * 0.3 * t % 30
     L = Image.new("L", (W, H), 0); d = ImageDraw.Draw(L)
     for x, y, r, p in zip(px, py, sz, ph):
@@ -62,9 +63,9 @@ def motes(im, poly, t, n=70, seed=3, strength=0.75):
     return _screen(im, Image.new("RGB", (W, H), CREAM), a)
 
 
-def glint(im, box, t, period=4.5, width=110, strength=0.42, phase=0.0, lit_only=True):
+def glint(im, box, t, period=3.0, width=150, strength=0.62, phase=0.0, lit_only=True):
     """a soft diagonal band of light sweeps once across `box` (x0, y0, x1, y1) every `period` s (on the lit parts only)"""
-    x0, y0, x1, y1 = box; u = ((t + phase) % period) / 1.4                          # the sweep takes 1.4 s, then rests
+    x0, y0, x1, y1 = box; u = ((t + phase) % period) / 1.2                          # the sweep takes 1.2 s, then rests
     if u > 1: return im
     yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
     c = (x0 - (y1 - y0)) + u * ((x1 - x0) + 2 * (y1 - y0)); dist = (xx + (yy - y0)) - c
