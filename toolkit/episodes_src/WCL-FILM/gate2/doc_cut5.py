@@ -55,9 +55,20 @@ def src_label(text):
     return layer(f)
 
 
+_SCRIM = None
+
+
+def _scrim():
+    global _SCRIM
+    if _SCRIM is None:                                                          # v6 review: a soft dark scrim under every lower third
+        a = np.zeros((H, W)); a[790:1010, 40:1040] = 1; a = gaussian_filter(a, 45) * 0.62
+        _SCRIM = Image.fromarray(np.dstack([np.zeros((H, W, 3)), a * 255]).astype(np.uint8), "RGBA")
+    return _SCRIM
+
+
 def lower3(title, sub):
     def f(L):
-        d = ImageDraw.Draw(L); x, y = 110, 912; c = T.CREAM + (255,)
+        L.alpha_composite(_scrim()); d = ImageDraw.Draw(L); x, y = 110, 912; c = T.CREAM + (255,)
         d.line((x, y - 80, x + 64, y - 80), fill=c, width=4); d.text((x, y - 64), title, font=T.F("serif", 60), fill=c)
         d.text((x, y + 12), sub, font=T.F("mono", 29), fill=c)
     return layer(f)
@@ -97,9 +108,9 @@ END = wt("newton", 309.0, end=True) + 3.0                       # v5: to "Isaac 
 ONLY = {int(x) for x in os.environ.get("ONLY", "").split(",") if x}       # patch: re-render only these shots
 SKIP_T = float(os.environ.get("SKIP_UNTIL", OLD_END if os.environ.get("REUSE_V4") else -1.0))   # resume: shots ending before this are already rendered
 S2 = SHIFT
-CUT = [0.0, 3.3, 7.2, 9.6, 12.25, 18.9, 22.35, 27.2, 31.4, 40.1, 44.0, 48.9, 52.6, 57.85, 66.85, 69.3, 74.36, 77.46, 81.5, 86.7, 90.55, 92.95, 96.95, 103.55, 106.0, 111.0, 114.1, 117.55, 120.25, 125.4, 127.8, 134.0, OLD_END,
+CUT = [0.0, 3.3, 7.2, 9.6, 12.25, 18.9, 22.35, 27.2, 31.4, 40.1, 44.0, 48.9, 52.6, 57.85, 66.85, 69.3, 74.36, 77.46, 81.5, 86.7, 90.55, 92.95, 96.95, 103.55, 106.0, 111.0, 114.1, 117.55, 120.25, 125.4, 127.8, 136.1, OLD_END,
        147.19, 151.67, 154.21, 158.65, 161.58, 167.28, 176.04, 181.1, 184.0, 187.0, 191.6, 199.36, 205.27, 210.35, 216.41, 223.18,
-       225.93, 231.4, 237.33, 243.66, 246.11, 249.92, 255.29, 260.94, 264.6, 272.6, 277.88, 283.64, 287.9, 294.06, 300.08, 304.72, END]
+       225.93, 231.4, 237.33, 243.66, 246.11, 249.92, 255.29, 260.94, 264.6, 272.6, 277.88, 283.64, 287.9, 294.45, 300.08, 304.72, END]
 
 
 
@@ -159,15 +170,32 @@ PUSH = lambda s1: {"kind": "push", "scale": [1, s1], "shift_px": [0, 0], "rot": 
 LOCK = None
 
 
-def doc_shot(i, path, phrase, label, line_w, tilt, hl_word, s1=1.05, scale="medium", crop=None):
-    """DOCUMENT: push to the line; the highlighter wipes on as the narrator reaches the quoted words"""
+TOPDARK = (0.38 + 0.62 * np.clip((_yy - 120) / 110, 0, 1))[..., None]          # v6 review: the source tab never sits on type
+
+
+def doc_shot(i, path, phrase, label, line_w, tilt, hl_word, s1=1.05, scale="medium", crop=None, isolate=False, wipe=1.3):
+    """DOCUMENT: push to the line; the highlighter wipes on as the narrator reaches the quoted words, line by line
+    (v6 review); isolate: the rest of the page sinks back (blurred, dimmed) so only the quoted line reads"""
     mk = T.MARK; T.MARK = (255, 255, 255); a0 = A(T.DOCUMENT(path, phrase, "", line_w, crop=crop, tilt=tilt)); T.MARK = mk
     a1 = A(T.DOCUMENT(path, phrase, "", line_w, crop=crop, tilt=tilt))
     diff = np.abs(a1 - a0).sum(-1) > 12; ys, xs = np.nonzero(diff); x0, x1 = xs.min(), xs.max(); yc = ys.mean()
+    rows = np.nonzero(diff.any(1))[0]; groups = np.split(rows, np.nonzero(np.diff(rows) > 12)[0] + 1)
+    lines = []
+    for g in groups:
+        sub = diff[g[0]:g[-1] + 1]; gx = np.nonzero(sub.any(0))[0]; lines.append((g[0], g[-1], gx.min(), gx.max()))
+    tot = sum(l[3] - l[2] for l in lines)
+    if isolate:
+        band = np.zeros((H, W)); band[max(0, ys.min() - 26):ys.max() + 26] = 1; band = gaussian_filter(band, 10)[..., None]
+        soft = lambda a: np.asarray(Image.fromarray(a.clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)), float) * 0.35
+        a0, a1 = a0 * band + soft(a0) * (1 - band), a1 * band + soft(a1) * (1 - band)
     tw = hl_word - CUT[i]
     def f(t, d):
-        p = ease((t - tw) / 1.3); m = (diff & (_xx <= x0 + (x1 - x0) * p))[..., None]
-        return push(Image.fromarray(np.where(m, a1, a0).clip(0, 255).astype(np.uint8)), t, d, s1, ((x0 + x1) / 2, yc))
+        done = ease((t - tw) / wipe) * tot; m = np.zeros((H, W), bool)
+        for (r0, r1, c0, c1) in lines:
+            if done <= 0: break
+            w_ = c1 - c0; m[r0:r1 + 1, c0:c0 + int(min(done, w_)) + 1] = True; done -= w_
+        im = Image.fromarray(np.where((diff & m)[..., None], a1, a0).clip(0, 255).astype(np.uint8))
+        return Image.fromarray((np.asarray(push(im, t, d, s1, ((x0 + x1) / 2, yc)), float) * TOPDARK).astype(np.uint8))
     run(i, "document", f, move=PUSH(s1), src=label, scale=scale, foley="page"); META["shots"][-1]["page"] = os.path.basename(path)
 
 
@@ -227,7 +255,7 @@ def build():
     run(1, "reconstruction", lambda t, d: parallax(sg, sgd, t, d, 30, 0, 1.05), move={"kind": "push", "scale": [1, 1.05], "shift_px": [30, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide"); cap(1, [600, 960, 1320, 1016])
     w0, w1 = A(T.R_window2(False)), A(T.R_window2(True)); ts = wt("scarlet", 7.0) - CUT[2]
     run(2, "reconstruction", lambda t, d: push(blend(w0, w1, ease((t - ts) / 0.5)), t, d, 1.04, (960, 470)), move=PUSH(1.04), src="RECONSTRUCTION", scale="close"); cap(2, [600, 975, 1320, 1015])
-    doc_shot(3, S + "henry1854_p25.jpg", "in conformity with his strongly expressed wish", "HENRY, MEMOIRS OF DALTON · 1854", 1100, -1.2, wt("asked", 10.0))
+    doc_shot(3, S + "henry1854_p25.jpg", "in conformity with his strongly expressed wish", "DALTON'S BIOGRAPHY · W. HENRY, 1854", 1100, -1.2, wt("asked", 10.0), isolate=True)
     blank = A(T.QUOTE([])); T.BAKE = True
     cards = {4: (T.QUOTE(["Does the scarlet", "still look scarlet to him?"], kicker="MAKE YOUR GUESS"), "Does the scarlet still look scarlet to him?", True),
              12: (T.QUOTE(["Where is the colour you see", "actually made?"], kicker="THE QUESTION"), "Where is the colour you see actually made?", True),
@@ -267,7 +295,8 @@ def build():
     run_seg(7, CUT[7], SPL7, "object", lambda t, d: push(em, t, d, 1.04, (980, 300)), move=PUSH(1.04), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="medium", foley="glass", extra={"src_file": "eye_model"})
     run_seg(7, SPL7, CUT[8], "object", lambda t, d: cam(em, 2.5 + 0.12 * ease(t / d), 790, 215), move=PUSH(1.05), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="detail", extra={"detail_of": "eye_model"})
     jar = T.R_jar3()
-    jar_c = T.tab_caption(cam(jar, 2.0, 960, 600), "THE REMAINS OF JOHN DALTON'S EYES")         # v6: close on the eyes
+    jar_c = cam(jar, 2.0, 960, 600); dj = ImageDraw.Draw(jar_c)                                # v6: close on the eyes, named in print
+    dj.text((960, 930), "The remains of John Dalton\u2019s eyes", font=T.F("serif", 52), fill=T.CREAM, anchor="mm"); dj.text((960, 995), "KEPT IN A JAR SINCE 1844", font=T.F("mono", 28), fill=T.CREAM, anchor="mm")
     split(8, 35.9, dict(kind="reconstruction", render=lambda t, d: push(jar, d - t, d, 1.04, (960, 560)), move={"kind": "pull", "scale": [1.04, 1], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION", scale="medium"),
           dict(kind="reconstruction", render=lambda t, d: push(jar_c, t, d, 1.05, (960, 520)), move=PUSH(1.05), src="RECONSTRUCTION", scale="close"))
     META["shots"][-2]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-2]["dur"], "box": [560, 900, 1360, 1012], "anim": "print"})
@@ -283,7 +312,7 @@ def build():
         tt = CUT[13] + t
         return T.R_path({k: ease((tt - a) / s_) for k, a, s_ in zip(("flower", "light", "fluid", "q4", "q5"), th, SUS_SPAN)})
     run(13, "diagram", susf, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(13, [160, 730, 1760, 812])
-    pl = T.PAINTING(E + "wellcome_V0044440_pelargonium_three.jpg", (100, 150, 2025, 2500), "", (0.5, 0.25))
+    pl = T.PAINTING(E + "wellcome_V0044440_pelargonium_three_nonum.jpg", (100, 150, 2025, 2500), "", (0.5, 0.25))
     run(14, "painting", lambda t, d: push(pl, t, d, 1.06, (700, 260)), move=PUSH(1.06), src="PELARGONIUMS · COLOURED ENGRAVING, 1830s", scale="close")
     PASS = {"aqua": 0.15, "pink": 0.5, "black": 0.85}                              # v4 chapter card: the print run (improvement 7)
     run(15, "chapter_card", lambda t, d: T.CHAPTER_PRINT(1, "The flower that changed colour", "KENDAL · 1792", {k: ease((t - a) / 0.3) for k, a in PASS.items()}))
@@ -305,21 +334,23 @@ def build():
     qm = T.cover(E + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720)); qmd = depth_of(qm)
     SPL21 = CUT[21] + 2.4                                                          # v4 detail insert: the plain hats ("plain words"); wide holds 2.4 s (D2)
     run_seg(21, CUT[21], SPL21, "painting", lambda t, d: parallax(qm, qmd, t, d, 30, 0, 1.03), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [30, 0], "rot": 0}, src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="wide", extra={"src_file": "quakers"})
-    run_seg(21, SPL21, CUT[22], "painting", lambda t, d: cam(qm, 2.3 + 0.1 * ease(t / d), 1450, 860), move=PUSH(1.04), src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="detail", extra={"detail_of": "quakers"})
-    doc_shot(22, S + "henry1854_p199.jpg", "added the word day, which was the last word that was traced by his tremulous pen", "HENRY, MEMOIRS OF DALTON · 1854 · HIS LAST ENTRY", 1150, 0.6, wt("diary", 99.0 + S2), 1.05, "close")
+    run_seg(21, SPL21, CUT[22], "painting", lambda t, d: cam(qm, 2.3 + 0.1 * ease(t / d), 1450, 840), move=PUSH(1.04), src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="detail", extra={"detail_of": "quakers"})
+    mt = T.cover(S + "dalton1793_meteorological_title.jpg", (140, 230, 1440, 961))     # v6 review: his weather book, not the page of his death
+    run(22, "object", lambda t, d: Image.fromarray((np.asarray(push(mt, t, d, 1.06, (790, 420)), float) * TOPDARK).astype(np.uint8)), move=PUSH(1.06), src="DALTON, METEOROLOGICAL OBSERVATIONS · 1793", scale="close", foley="page")
     run(23, "footage", footage("18312.mp4", 2.0, CUT[24] - CUT[23]), src="FOOTAGE", scale="close")
     d0, d1 = A(T.R_day3(False)), A(T.R_day3(True)); tsky = wt("sky", 105.0 + S2) - CUT[24]
     run(24, "reconstruction", lambda t, d: blend(d0, d1, ease((t - tsky) / 0.6)), src="RECONSTRUCTION", scale="close"); cap(24, [560, 975, 1360, 1015])
     run(25, "footage", footage("3458.mp4", 3.0, CUT[26] - CUT[25], crop_y=0.42, vertical=True), src="FOOTAGE", scale="close")
-    doc_shot(26, S + "dalton1798_p30.jpg", "it was astonishingly changed", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1250, -1.2, wt("astonishingly", 111.0 + S2), 1.05, "medium")
+    doc_shot(26, S + "dalton1798_p30.jpg", "it was astonishingly changed", "DALTON'S FIRST PAPER · MANCHESTER, 1798", 1250, -1.2, wt("astonishingly", 111.0 + S2), 1.05, "medium")
     r0, r1 = A(T.R_red(False)), A(T.R_red(True)); trd = wt("red", 115.0 + S2) - CUT[27]
     run(27, "reconstruction", lambda t, d: blend(r0, r1, ease((t - trd) / 0.5)), src="RECONSTRUCTION", scale="close"); cap(27, [700, 975, 1220, 1015])
     fr_ = ai_plate("friends_v41.png", "HE ASKS HIS FRIENDS"); frd = depth_of(fr_)
     run(28, "reconstruction", lambda t, d: parallax(fr_, frd, t, d, 30, 0, 1.05), move={"kind": "push", "scale": [1, 1.05], "shift_px": [30, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide"); cap(28, [740, 960, 1180, 1016])
     card(29, 0.12, 0.2)
-    cp = T.R_compare()
-    run(30, "reconstruction", lambda t, d: push(cp, t, d, 1.04, (960, 480)), move=PUSH(1.04), src="RECONSTRUCTION", scale="wide"); cap(30, [600, 830, 1320, 975])
-    card(31, wt("jonathan", 131.0 + S2) - CUT[31], 0.2)
+    tjo = wt("jonathan", 131.0 + S2) - CUT[30] - 0.15                                # v6 review: Jonathan's flower prints in on his name
+    cp0, cp1 = A(T.R_compare(0.0)), A(T.R_compare(1.0))
+    run(30, "reconstruction", lambda t, d: push(blend(cp0, cp1, ease((t - tjo) / 0.5)), t, d, 1.04, (960, 480)), move=PUSH(1.04), src="RECONSTRUCTION", scale="wide"); cap(30, [400, 800, 1720, 930])
+    card(31, 0.15, 0.2)
 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "doc_ext5.py")).read())

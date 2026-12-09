@@ -109,3 +109,16 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 - **Moving words** (`QUOTE_WORDS`): a card's words arrive one by one as Sam says them (anim "words"); the rules come with the first word, the attribution after the last. Words quoted from period sources (Dalton, Henry) are set in IM Fell English italic (OFL; the third and last type voice); our own words stay in Fraunces.
 - **Camera**: tilts (vertical only, within the 15% shift), lights-up reveals from black, and match cuts where a shape carries across the cut (the eye engraving's eyeball lands exactly on the diagram's eye: same centre and size at the cut).
 - **Review**: every cut gets the independent reviewer (a fresh agent that has seen nothing of the build) before Sam sees it; findings are fixed or answered.
+
+## v6 review rules (9 Dec 2026, from the independent reviewer's findings, fixed before Sam saw v6)
+- **The source tab never sits on type.** Document and object shots of pages get a dark top band (`TOPDARK`, about 38% at the tab); a title page is shown small enough that its title sits below the tab (Lonsdale: line_w 430).
+- **A page shows the answer only when the narration gives it.** `doc_shot(..., isolate=True)` blurs and dims everything but the highlighted line (Henry p25 at 0:10 had told the ending).
+- **Highlights wipe line by line in reading order** (doc_shot groups the highlighted rows into lines).
+- **Every picture matches its words and place.** No modern footage with legible text (a 2020 love letter played under "careful work"); no footage from another continent for a European point (Tokyo -> London 4263); a stand-in print is labelled as one ("A LECTURE OF THE PERIOD · SURREY INSTITUTION, LONDON, 1809"), never given another place's lower third; a family portrait must fit the people (no aristocratic Zoffany for Quakers).
+- **The story's flower keeps its colour in every picture,** AI plates included (candle-yellow is kept off the pink flower box in `ai_riso`).
+- **Captions say what is on screen now:** a caption that changes meaning switches when the picture does (eye: "THE CLEAR JELLY" -> "HIS GUESS: THE JELLY IS TINTED BLUE"; stockings: cherry red -> as John saw them); labels fade in with what they label.
+- **Cut-outs are whole:** no flat crop edges, stems or shards (flower_cov rounds the cropped petal and drops the stem); a leaf that is not the named species is captioned generically ("A GREEN LEAF").
+- **Lower thirds sit on a soft dark scrim.** Plate numbers and margins are cleaned or cropped out (pelargonium _nonum copy; tighter crops on the shop and Newton plates).
+- **Science pictures are right:** a prism band ends in violet, not magenta; a blue glass passes little green (0.30) as well as little red.
+- **No black waits:** a card's words start within about 0.3 s of the cut (CUT[31] moved to 136.1; Jonathan gets his own flower on his name).
+- **Speed:** riso grain is made once per seed and layer (`_grain`), so per-frame riso shots render about 10x faster with the same look.

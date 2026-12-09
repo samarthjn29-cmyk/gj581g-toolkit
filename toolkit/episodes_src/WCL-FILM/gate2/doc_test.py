@@ -105,14 +105,29 @@ def kind_label(im, text, colour=CREAM):
 
 
 # ---------------------------------------------------------------- riso: our prints only
+_GRAIN = {}
+
+
+def _grain(seed, k):
+    """layer k's grain for a print with this seed: identical to drawing them in order from default_rng(seed)"""
+    if (seed, k) not in _GRAIN:
+        rng = np.random.default_rng(seed)
+        for j in range(max(k + 1, 7)):
+            n = gaussian_filter(rng.normal(0, 1, (H, W)), 0.8); n /= n.std()
+            low = gaussian_filter(rng.normal(0, 1, (H, W)), 90); low /= (low.std() + 1e-9)
+            un = rng.uniform(0, 1, (H, W))
+            if (seed, j) not in _GRAIN: _GRAIN[(seed, j)] = (n.astype(np.float32), low.astype(np.float32), un.astype(np.float32))
+        while len(_GRAIN) > 30: _GRAIN.pop(next(iter(_GRAIN)))
+    return _GRAIN[(seed, k)]
+
+
 def riso_print(layers, seed=1):
     """layers: [(coverage HxW 0..1, drum)] -> a print on paper: drums overprint (multiply), miss register, carry grain"""
-    rng = np.random.default_rng(seed); out = np.ones((H, W, 3))
-    for cov, drum in layers:
+    out = np.ones((H, W, 3))
+    for k, (cov, drum) in enumerate(layers):
         c = nshift(cov.astype(float), OFFSET[drum][::-1], order=1, mode="constant")
-        n = gaussian_filter(rng.normal(0, 1, (H, W)), 0.8); n /= n.std()
-        low = gaussian_filter(rng.normal(0, 1, (H, W)), 90); low /= (low.std() + 1e-9)
-        c = np.clip(c * (1 + 0.14 * n + 0.035 * low), 0, 1) * (rng.uniform(0, 1, (H, W)) > 0.012 * c)
+        n, low, un = _grain(seed, k)                                               # the same grain as before, made once (speed)
+        c = np.clip(c * (1 + 0.14 * n + 0.035 * low), 0, 1) * (un > 0.012 * c)
         t = np.array(RISO[drum], float) / 255
         out *= 1 - c[..., None] * (1 - t)[None, None, :]
     paper = PAPER_RGB * (0.93 + 0.09 * PAPER_TEX[..., None])
@@ -267,6 +282,12 @@ def flower_cov(h):
     from scipy.ndimage import binary_dilation as _bd                                # the flower is near-symmetric: its clean left
     cx_ = keep.shape[1] // 2; mir = keep[:, ::-1]                                    # half limits the right, where the plate is stained
     keep[:, cx_:] &= _bd(mir, iterations=14)[:, cx_:]
+    hh, ww = keep.shape; yy_, xx_ = np.mgrid[:hh, :ww]                              # v6 review: the plate's crop cuts the lower
+    stem = binary_dilation((f[..., 1] > f[..., 0] + 6) & (yy_ > 0.8 * hh), iterations=4)   # petal flat and leaves a stem stub: round the
+    band = (np.abs(xx_ - 0.513 * ww) < 0.20 * hh) & (yy_ > 0.86 * hh)                 # petal off and drop the green stem
+    circ = np.hypot(xx_ - 0.513 * ww, yy_ - 0.771 * hh) < 0.219 * hh
+    keep = keep & ~stem & ~(band & ~circ)
+    keep = binary_opening(keep, iterations=2)
     key = np.clip((120 - lum) / 70, 0, 1) * (redness < 0.35) * keep
     col = np.clip(redness * 1.25 + np.clip((bg.mean() - lum) / 160, 0, 1) * (redness > 0.12), 0, 1) * keep
     global LAST_KEEP; LAST_KEEP = gaussian_filter(keep.astype(float), 0.8)
@@ -583,15 +604,27 @@ def MAPSHOT(where, ring=1.0, zoom=1.0, label="BOWEN, MAP OF CUMBERLAND & WESTMOR
     return kind_label(c, label)
 
 
-def R_compare():
-    """TEMPLATE 'compare': what his friends see: the same pink flower by day and by candle (no change)"""
-    key, col = flower_cov(560); keep = LAST_KEEP; Z = lambda: np.zeros((H, W)); B, _ = field("night"); AL, K, P = Z(), Z(), Z()
-    for x in (620, 1300):
-        put(AL, keep, x, 460); put(K, key, x, 460); put(P, col, x, 460)
-    lb = np.maximum(text_cov("by day", F("serif_i", 54), 620, 860), text_cov("by candle", F("serif_i", 54), 1300, 860))
-    lb = np.maximum(lb, text_cov("WHAT HIS FRIENDS SEE", F("mono", 28), 960, 950))
-    B = np.clip(B * (1 - AL) - lb * 0.9, 0, 1)
-    return recon([(B, "black"), (P, "pink"), (K, "black")], 31)
+import functools
+
+
+@functools.lru_cache(None)
+def _compare_layers():
+    key, col = flower_cov(470); keep = LAST_KEEP; Z = lambda: np.zeros((H, W)); AL, K, P = Z(), Z(), Z(); AL3, K3, P3 = Z(), Z(), Z()
+    for x in (400, 960):
+        put(AL, keep, x, 470); put(K, key, x, 470); put(P, col, x, 470)
+    put(AL3, keep, 1520, 470); put(K3, key, 1520, 470); put(P3, col, 1520, 470)
+    lb = np.maximum(text_cov("by day", F("serif_i", 50), 400, 830), text_cov("by candle", F("serif_i", 50), 960, 830))
+    lb = np.maximum(lb, text_cov("WHAT HIS FRIENDS SEE", F("mono", 28), 680, 905))
+    lb3 = np.maximum(text_cov("Jonathan, by candle", F("serif_i", 50), 1520, 830), text_cov("WHAT HIS BROTHER SEES", F("mono", 28), 1520, 905))
+    return AL, K, P, lb, AL3, K3, P3, lb3
+
+
+def R_compare(u3=0.0):
+    """TEMPLATE 'compare': what his friends see: the same pink flower by day and by candle (no change); v6 review: a third
+    flower prints in (u3) on 'Jonathan': his brother's, by candle, red as John's"""
+    AL, K, P, lb, AL3, K3, P3, lb3 = _compare_layers(); B, _ = field("night")
+    B = np.clip(B * (1 - AL) * (1 - AL3 * u3) - lb * 0.9 - lb3 * 0.9 * u3, 0, 1)
+    return recon([(B, "black"), (P, "pink"), (P3 * u3, "pink"), (P3 * u3 * 0.85, "yellow"), (K, "black"), (K3 * u3, "black")], 31)
 
 
 EYE_MODEL = SRC + "eye_model_wellcome_cutout_full.png"
@@ -677,6 +710,9 @@ def ai_riso(name, seed=41):
             x0, y0, x1, y1, k = p; m = np.zeros((H, W)); m[y0:y1, x0:x1] = 1; dense = gaussian_filter(K, 7) > 0.16   # only where the plate's own lines are dense (petals), never the bare wall
             c = gaussian_filter(m * dense, 3) * (a > 150) * k
         layers.append((c, drum))
+    boxes = [gaussian_filter(np.pad(np.ones((p[3] - p[1], p[2] - p[0])), ((p[1], H - p[3]), (p[0], W - p[2]))), 25) for d_, k_, p in AI_SPOTS.get(name, []) if k_ == "box"]
+    if boxes:                                                                       # v6 review: no candle-yellow over the pink flower
+        hole = np.clip(np.maximum.reduce(boxes) * 1.6, 0, 1); layers = [(c * (1 - hole) if d == "yellow" else c, d) for c, d in layers]
     return riso_print(layers + [(K, "black")], seed)
 
 
@@ -822,19 +858,20 @@ STOCK = (SRC + "period_stockings_flat.jpg", SRC + "period_stockings_flat_mask.pn
 
 def R_stockings(mode, k=1.0):
     """'drab': the stockings as John saw them (k: from their own colour to his); 'compare': to his mother / to John and Jonathan"""
-    if mode == "drab":
-        st = _rgba(STOCK[0], 620, STOCK[1]); bg = _lay(_ground(), seen_as(st, DRAB, k), (960, 500))
-        return kind_label(tab_caption(vignette(bg, 0.4), "THE STOCKINGS, AS JOHN SAW THEM"), "RECONSTRUCTION")
+    if mode == "drab":                                                              # v6 review: cherry red first, then his drab
+        st = _rgba(STOCK[0], 620, STOCK[1]); a = np.asarray(seen_as(st, CHERRY, 1.0), float) * (1 - k) + np.asarray(seen_as(st, DRAB, 1.0), float) * k
+        bg = _lay(_ground(), Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA"), (960, 500))
+        return kind_label(tab_caption(vignette(bg, 0.4), "THE STOCKINGS, AS JOHN SAW THEM" if k >= 0.5 else "A PAIR OF CHERRY-RED STOCKINGS"), "RECONSTRUCTION")
     st = _rgba(STOCK[0], 420, STOCK[1]); bg = _ground()
     bg = _lay(bg, seen_as(st, CHERRY, 1.0), (520, 470)); bg = _lay(bg, seen_as(st, DRAB, 1.0), (1400, 470))
     word_under(bg, "to his mother", 520, 760, 50); word_under(bg, "to John and Jonathan", 1400, 760, 50)
     return kind_label(tab_caption(vignette(bg, 0.4), "THE SAME PAIR OF STOCKINGS"), "RECONSTRUCTION")
 
 
-LEAF, WAX = SRC + "laurel_runicearth_leaf_cutout.png", SRC + "sealingwax_petrik_cutout.png"
+LEAF, WAX = SRC + "leaf_unsplash_1591495746097_cutout.png", SRC + "sealingwax_petrik_cutout.png"
 
 
-def R_leafwax(u_leaf, u_wax, k=0.0, cap="A LAUREL LEAF AND A STICK OF RED SEALING WAX"):
+def R_leafwax(u_leaf, u_wax, k=0.0, cap="A GREEN LEAF AND RED SEALING WAX"):
     """his example: the face of a laurel leaf 'a good match' to red sealing wax. Real photos in their own colours; k -> both
     carried in one drab (to him, a match)"""
     bg = _ground(); lf = _rgba(LEAF, 520); wx = _rgba(WAX, 470)
@@ -845,10 +882,10 @@ def R_leafwax(u_leaf, u_wax, k=0.0, cap="A LAUREL LEAF AND A STICK OF RED SEALIN
 
 
 CHERRIES = SRC + "engr/cma380086_brookshaw_cherries_1812.jpg"
-BLUE_GLASS = np.array([0.30, 0.48, 1.0])                                   # what a blue glass passes (a real filter's multiply)
+BLUE_GLASS = np.array([0.30, 0.30, 1.0])                                   # what a blue glass passes (a real filter's multiply)
 
 
-def R_blueglass(u, close=False):
+def R_blueglass(u, close=False, lab=1.0):
     """the 1812 cherries plate in its own colours; a pane of blue glass slides over it (a real multiply), so the reds and
     the greens both go dull and alike"""
     box = (1450, 2350, 2350, 2860) if close else (620, 2270, 2345, 3175)
@@ -863,7 +900,8 @@ def R_blueglass(u, close=False):
     if not close:                                                             # the glass's own edge
         rim = np.clip(1 - np.abs(np.hypot(xx - cx, yy - 540) - 400) / 3, 0, 1); out = out * (1 - 0.5 * rim[..., None]) + 230 * 0.5 * rim[..., None]
     im = vignette(Image.fromarray(out.clip(0, 255).astype(np.uint8)), 0.25)
-    if close: word_under(word_under(im, "without", 480, 900, 46), "through blue glass", 1440, 900, 46)
+    if close and lab > 0:
+        wl = word_under(word_under(im.copy(), "without", 480, 900, 46), "through blue glass", 1440, 900, 46); im = Image.blend(im, wl, min(1.0, lab))
     return kind_label(tab_caption(im, "REDS AND GREENS, DULLER AND ALIKE" if close else "THE 1812 CHERRIES, THROUGH BLUE GLASS"), "RECONSTRUCTION")
 
 
@@ -901,7 +939,7 @@ def R_names(us):
     return recon([(B, "black"), (np.clip(Y, 0, 1), "yellow"), (np.clip(A_, 0, 1), "aqua"), (np.clip(P, 0, 1), "pink")], 53)
 
 
-_SPEC = [(0.00, 1.0, 0.0, 0.9), (0.16, 0.55, 0.0, 1.0), (0.33, 0.0, 0.0, 1.0), (0.50, 0.0, 0.9, 0.8), (0.70, 0.35, 1.0, 0.0), (0.86, 0.85, 0.55, 0.0), (1.0, 0.9, 0.4, 0.0)]   # (x, pink, aqua, yellow)
+_SPEC = [(0.00, 1.0, 0.0, 0.9), (0.16, 0.55, 0.0, 1.0), (0.33, 0.0, 0.0, 1.0), (0.50, 0.0, 0.9, 0.8), (0.70, 0.35, 1.0, 0.0), (0.86, 0.35, 1.0, 0.0), (1.0, 0.65, 0.85, 0.0)]   # (x, pink, aqua, yellow)
 
 
 def R_spectrum(k):
@@ -943,9 +981,10 @@ def R_eye(fl, hi, tint, close=False):
     lx = cx + r + 60; labs = []
     if fl > 0 and not close: labs.append(text_cov("CLEAR FLUIDS", F("mono", 30), cx - r - 40, cy + r + 70) * fl)
     if hi > 0 and not close: labs.append(text_cov("THE CLEAR JELLY", F("mono", 30), cx + 0.25 * r, cy + r + 70) * hi)
-    if tint > 0: labs.append(text_cov("HIS GUESS: TINTED", F("mono", 30), cx + 0.25 * r, cy - r - 40) * tint)
     if labs: B = np.clip(B - np.maximum.reduce(labs) * 0.9, 0, 1)
-    B = caption_cut(B, "YOUR EYE, FILLED WITH CLEAR FLUIDS" if not close else "THE JELLY, AS DALTON GUESSED IT", y=1000)
+    if close:                                                                         # v6 review: the caption says what is shown
+        s_ = ease((tint - 0.3) / 0.4); B = caption_cut(B, "THE CLEAR JELLY", y=1000) * (1 - s_) + caption_cut(B, "HIS GUESS: THE JELLY IS TINTED BLUE", y=1000) * s_
+    else: B = caption_cut(B, "YOUR EYE, FILLED WITH CLEAR FLUIDS", y=1000)
     return recon([(B, "black"), (np.clip(Yr, 0, 1), "yellow"), (np.clip(A_, 0, 1), "aqua"), (np.clip(P, 0, 1), "pink")], 59)
 
 
@@ -1003,7 +1042,7 @@ def anim_part(plate, poly, pivot, angle, dy=0.0):
     return Image.fromarray((base * (1 - k) + part * k).astype(np.uint8))
 
 
-BEAM = ((540, -10), (1345, 300), 95)                         # Newton's room: the beam's centre line and half-width (px)
+BEAM = ((499, -11), (1393, 333), 105)                        # v6 review: re-measured for the tighter crop (no plate margins)                         # Newton's room: the beam's centre line and half-width (px)
 _RNG = np.random.default_rng(7); _MOTES = _RNG.uniform(0, 1, (46, 3))
 
 
