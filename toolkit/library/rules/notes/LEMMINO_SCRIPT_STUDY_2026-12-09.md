@@ -104,9 +104,9 @@ That keeps Sam's re-recording to roughly 20 short passages.
   **After:** "He collects the fluids of the first eye into watch-glasses, the small curved dishes that once covered a pocket watch's face."
 
 ## Picture side, from the same capture (for the long-documentary study)
-- **Opening.** Bygone holds one shot for 30 s at the start, then cuts at about 1–3 s through the cold open (12 cuts in the first 100 s).
-- **Middle.** At 0.50–0.53 of the runtime there are 11 cuts in about 60 s, a mean shot of about 5.6 s.
-- **Ending.** The last 100 s has no cuts; one slow move carries it.
+- **Opening.** Bygone holds its first image for about 33 s, then cuts through the cold open: 6 hard cuts in the first 102 s (corrected 9 Dec; an earlier count of 12 included fast camera moves at 30-34 s and 91-94 s).
+- **Middle.** At 0.50–0.53 of the runtime there are 8 hard cuts in about 61 s, a mean shot of about 6.8 s (corrected 9 Dec from 11 cuts and 5.6 s, which counted camera moves).
+- **Ending.** Corrected 9 Dec: the last 100 s of the file are the patrons credit roll (32:31-34:10), not a held shot. The story's ending (30:00-32:26) changes picture every 5-10 s. See `styles/LONGDOC_STUDY_2026-12-09.md`.
 - **Grammar.** A dark ground, an archival portrait card, the person's quote set as text beside it, held for 10–20 s while it is read. Maps and drawings are pushed in slowly. This matches our evidence-as-objects rule, and it shows a portrait-plus-quote card can hold for 15 s or more without losing people.
 
 ## Sources
