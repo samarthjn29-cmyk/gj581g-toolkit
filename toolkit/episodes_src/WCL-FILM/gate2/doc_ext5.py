@@ -43,31 +43,36 @@ def build_ext():
     # 32-37: the stockings
     doc_shot(32, S + "lonsdale1874_title.jpg", "JOHN DALTON", "LONSDALE, WORTHIES OF CUMBERLAND · 1874", 700, 0.8, wt("biography", 143.0), 1.05, "medium")
     sh = T.cover(E + "met788230_boot_shoe_shop_1813.jpg", (70, 60, 2330, 1330)); shd = depth_of(sh)
-    run(33, "painting", lambda t, d: parallax(sh, shd, t, d, 34, 0, 1.04), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [34, 0], "rot": 0}, src="A SHOP · ENGRAVING, 1813", scale="wide")
+    run(33, "painting", dv(lambda t, d: parallax(sh, shd, t, d, 34, 0, 1.04), 2.2), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [34, 0], "rot": 0}, src="A SHOP · ENGRAVING, 1813", scale="wide"); DV_AT.append(CUT[33] + 2.2)
     s0, s1 = A(T.R_stockings("drab", 0.0)), A(T.R_stockings("drab", 1.0)); tdk = wt("dark", 153.0) - CUT[34] - 0.5
     run(34, "reconstruction", lambda t, d: push(blend(s0, s1, ease((t - tdk) / 0.6)), t, d, 1.04, (960, 500)), move=PUSH(1.04), src="RECONSTRUCTION", scale="medium"); cap(34, [700, 960, 1220, 1016])
     doc_shot(35, S + "lonsdale1874_p99.jpg", "They're as red as a cherry, John", "LONSDALE, WORTHIES OF CUMBERLAND · 1874", 1150, -0.8, wt("cherry", 156.5) - 0.6, 1.05, "close")
     stc = T.R_stockings("compare")
     run(36, "reconstruction", lambda t, d: push(stc, t, d, 1.03, (960, 470)), move=PUSH(1.03), src="RECONSTRUCTION", scale="wide"); cap(36, [740, 960, 1180, 1016])
     zf = T.cover(PP + "cma543981_zoffany_dutton_family_1772.jpg", (120, 160, 3300, 1950)); zfd = depth_of(zf)
-    run(37, "painting", lambda t, d: parallax(zf, zfd, t, d, -30, 0, 1.04), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [30, 0], "rot": 0}, src="A FAMILY AT HOME · J. ZOFFANY, 1760s", scale="wide")
+    sm = wt("mother", 164.5) - 0.35                                                 # v6 detail: the mother, on "a mother"
+    split(37, sm, dict(kind="painting", render=lambda t, d: parallax(zf, zfd, t, d, -26, 0, 1.03), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [26, 0], "rot": 0}, src="A FAMILY AT HOME · J. ZOFFANY, 1760s", scale="wide", extra={"src_file": "zoffany"}),
+          dict(kind="painting", render=lambda t, d: cam(zf, 2.4 + 0.1 * ease(t / d), 1250, 700), move=PUSH(1.04), src="A FAMILY AT HOME · J. ZOFFANY, 1760s", scale="detail", extra={"detail_of": "zoffany"}))
     # 38-42: not rare; the same names
     tg, t8 = wt("rare", 169.0) - CUT[38], wt("eight", 170.3) - CUT[38]
     run(38, "diagram", lambda t, d: T.R_grid8(ease((t - tg + 1.2) / 1.6), ease((t - t8) / 0.6)), src="RECONSTRUCTION · 8 IN 100", scale="wide"); cap(38, [500, 905, 1420, 955])
-    run(39, "footage", footage("4401.mp4", 2.0, CUT[40] - CUT[39]), src="FOOTAGE · A STREET TODAY", scale="wide")
+    run(39, "footage", dv(footage("4401.mp4", 2.0, CUT[40] - CUT[39]), 1.6), src="FOOTAGE · A STREET TODAY", scale="wide"); DV_AT.append(CUT[39] + 1.6)
     wr = T.cover(S + "werner1821_reds_getty_ia.jpg", (420, 1150, 2420, 2275))
-    run(40, "object", lambda t, d: push(wr, t, d, 1.05, (960, 540)), move=PUSH(1.05), src="WERNER'S NOMENCLATURE OF COLOURS · 1821", scale="close", foley="page")
+    run(40, "object", dv(lambda t, d: push(wr, t, d, 1.05, (960, 540)), 0.5, 1.0), move=PUSH(1.05), src="WERNER'S NOMENCLATURE OF COLOURS · 1821", scale="close", foley="page"); DV_AT.append(CUT[40] + 0.5)
     tw = [wt("grass", 184.2), wt("cherries", 185.0), wt("sky", 185.7)]
     run(41, "reconstruction", lambda t, d: T.R_names([ease((CUT[41] + t - a + 0.15) / 0.35) for a in tw]), src="RECONSTRUCTION", scale="wide"); cap(41, [560, 880, 1360, 920])
     dg = T.PORTRAIT(S + "wellcome_V0001449_dalton_etching_glass.jpg", (300, 450, 2050, 2450), "", "", "", h=1000, x=960)
-    run(42, "portrait", lambda t, d: push(dg, t, d, 1.05, (960, 420)), move=PUSH(1.05), src="ETCHING · JOHN DALTON · WELLCOME COLLECTION", scale="medium")
+    run(42, "portrait", lambda t, d: push(T.anim_bend(dg, T.GLASS_ARM, T.GLASS_PIVOT, -4.5 * ease((t - 0.4) / (d - 0.8)), 560, 780), t, d, 1.05, (960, 420)), move=PUSH(1.05), src="ETCHING · JOHN DALTON · WELLCOME COLLECTION", scale="medium")
     # 43-46: to the experts
     mf, t_ring = map_route()
     run(43, "map", mf, [(lower3("Manchester", "31 OCTOBER 1794"), t_ring + 0.2, CUT[44] - CUT[43] - 0.35, "lower_third", "Manchester 31 October 1794", [110, 832, 900, 960])],
         {"kind": "push", "scale": [1.0, 1.48], "shift_px": [0, 0], "rot": 0}, "KITCHIN, MAP OF NORTHERN ENGLAND · 1794", "wide", foley="paper")
     ri = T.cover(E + "met398722_surrey_institution_1809.jpg", (130, 560, 2270, 1764)); rid = depth_of(ri)
-    run(44, "painting", lambda t, d: darken_bottom(parallax(ri, rid, t, d, 30, 0, 1.04)), [(lower3("The Lit & Phil", "LITERARY AND PHILOSOPHICAL SOCIETY, MANCHESTER"), 0.5, CUT[45] - CUT[44] - 0.3, "lower_third", "The Lit & Phil Literary and Philosophical Society Manchester", [110, 832, 1200, 960])],
-        {"kind": "drift", "scale": [1, 1.04], "shift_px": [30, 0], "rot": 0}, "PERIOD SCENE · A LECTURE, SURREY INSTITUTION, 1809", "wide")
+    sl44 = wt("lit", 203.3) - 0.3                                                   # v6 detail: the audience, on "the Lit and Phil"
+    rv = lambda im, t: Image.fromarray((np.asarray(im, float) * (0.05 + 0.95 * ease(t / 1.1))).astype(np.uint8))   # lights come up
+    split(44, sl44, dict(kind="painting", render=lambda t, d: rv(darken_bottom(parallax(ri, rid, t, d, 26, 0, 1.03)), t), texts=[(lower3("The Lit & Phil", "MANCHESTER"), 1.0, sl44 - CUT[44] - 0.3, "lower_third", "The Lit & Phil Manchester", [110, 832, 900, 960])],
+                         move={"kind": "reveal", "scale": [1, 1.03], "shift_px": [26, 0], "rot": 0}, src="PERIOD SCENE · A LECTURE, SURREY INSTITUTION, 1809", scale="wide", extra={"src_file": "surrey"}),
+          dict(kind="painting", render=lambda t, d: cam(ri, 2.2 + 0.1 * ease(t / d), 760, 760), move=PUSH(1.05), src="PERIOD SCENE · A LECTURE, SURREY INSTITUTION, 1809", scale="detail", extra={"detail_of": "surrey"}))
     doc_shot(45, S + "dalton1798_p28.jpg", "Extraordinary facts relating to the Vision of Colours", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1150, -0.6, wt("eyes", 208.5) - 0.4, 1.05, "medium")
     run(46, "footage", footage("49557.mp4", 3.0, CUT[47] - CUT[46]), src="FOOTAGE", scale="close")
     # 47-52: his examples
@@ -78,13 +83,19 @@ def build_ext():
     lw0, lw1 = A(T.R_leafwax(1, 1, 0.0, "HIS EXAMPLE: A LAUREL LEAF AND RED SEALING WAX")), A(T.word_under(T.R_leafwax(1, 1, 1.0, "HIS EXAMPLE: A LAUREL LEAF AND RED SEALING WAX"), "to him, a match", 960, 830, 56)); thm = wt("him", 229.5) - CUT[49] - 0.2
     run(49, "reconstruction", lambda t, d: blend(lw0, lw1, ease((t - thm) / 0.7)), src="RECONSTRUCTION", scale="medium"); cap(49, [600, 960, 1320, 1016])
     pr = T.cover(S + "prism_evies.jpg"); prd = depth_of(pr)
-    run(50, "object", lambda t, d: parallax(pr, prd, t, d, 28, 0, 1.05), move={"kind": "push", "scale": [1, 1.05], "shift_px": [28, 0], "rot": 0}, src="PHOTOGRAPH · A PRISM", scale="medium")
+    sb = 234.4                                                                      # v6 detail: the band, on "throws colours on a wall"
+    split(50, sb, dict(kind="object", render=lambda t, d: parallax(pr, prd, t, d, 24, 0, 1.04), move={"kind": "push", "scale": [1, 1.04], "shift_px": [24, 0], "rot": 0}, src="PHOTOGRAPH · A PRISM", scale="medium", extra={"src_file": "prism"}),
+          dict(kind="object", render=lambda t, d: cam(pr, 2.0 + 0.08 * ease(t / d), 760, 800), move=PUSH(1.04), src="PHOTOGRAPH · A PRISM", scale="detail", extra={"detail_of": "prism"}))
     doc_shot(51, S + "dalton1798_p31.jpg", "little more than a shade, or defect of light", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1250, 0.6, wt("shade", 240.0) - 0.5, 1.05, "close")
     sp0, sp1 = A(T.R_spectrum(0.0)), A(T.R_spectrum(1.0))
     run(52, "reconstruction", lambda t, d: blend(sp0, sp1, ease((t - 0.2) / 0.8)), src="RECONSTRUCTION", scale="wide"); cap(52, [520, 880, 1400, 920])
     # 53-58: the explanation
-    ey = T.cover(E + "wellcome_V0008056EB_eye_seven_figures.jpg", (1050, 380, 2350, 1110)); eyd = depth_of(ey)
-    run(53, "painting", lambda t, d: parallax(ey, eyd, t, d, 24, 0, 1.05), move={"kind": "push", "scale": [1, 1.05], "shift_px": [24, 0], "rot": 0}, src="ENGRAVING · THE EYE, 1800s · WELLCOME COLLECTION", scale="medium", foley="page")
+    eysrc = T.grade(Image.open(E + "wellcome_V0008056EB_eye_seven_figures.jpg").convert("RGB"))
+    EYE_SRC, EYE_R = (1437.0, 834.0), 145.6                                         # the plate's eyeball (source px)
+    def f53(t, d):                                                                  # v6 match cut: ends with the eyeball at (900,500), r 290 = R_eye
+        k = (290 / EYE_R) / (1.08 - 0.08 * ease(t / d)); x0 = EYE_SRC[0] - 900 / k; y0 = EYE_SRC[1] - 500 / k
+        return eysrc.crop((int(x0), int(y0), int(x0 + W / k), int(y0 + H / k))).resize((W, H), Image.LANCZOS)
+    run(53, "painting", f53, move={"kind": "push", "scale": [1, 1.08], "shift_px": [0, 0], "rot": 0}, src="ENGRAVING · THE EYE, 1800s · WELLCOME COLLECTION", scale="medium", foley="page")
     tfl, tjl = wt("fluids", 250.3) - CUT[54], wt("jelly", 252.5) - CUT[54]
     run(54, "diagram", lambda t, d: T.R_eye(ease((t - tfl + 0.6) / 0.8), ease((t - tjl) / 0.7), 0.0), src="RECONSTRUCTION · THE EYE", scale="wide"); cap(54, [600, 980, 1320, 1020])
     ttn = wt("tinted", 259.8) - CUT[55]
@@ -96,11 +107,13 @@ def build_ext():
     run(58, "reconstruction", lambda t, d: T.R_blueglass(np.clip((t - tdl + 0.6) / 0.9, 0, 1), close=True), src="RECONSTRUCTION · THROUGH BLUE GLASS", scale="close"); cap(58, [560, 960, 1360, 1016])
     # 59-64: the wish, the question, Newton
     ds = T.PORTRAIT(S + "dalton_stephenson1842_litphil_wellcome.jpg", (80, 120, 1180, 1350), "", "", "", h=1000, x=960)
-    run(59, "portrait", lambda t, d: push(ds, t, d, 1.05, (960, 400)), move=PUSH(1.05), src="ENGRAVING · J. STEPHENSON, 1842", scale="medium")
-    T.BAKE = True; wc = A(T.QUOTE(["“his strongly expressed wish”"], "WILLIAM HENRY, HIS BIOGRAPHER · 1854", size=84, italic=True)); T.BAKE = False
-    blank = A(T.QUOTE([]))
-    run(60, "quote_card", lambda t, d: blend(blank, wc, fade(t, 0.12, d - 0.2)))
-    META["shots"][-1]["text"].append({"kind": "quote_card", "text": "his strongly expressed wish William Henry his biographer 1854", "t_in": 0.12, "t_out": CUT[61] - CUT[60] - 0.2, "box": [400, 380, 1520, 720], "anim": "fade", "spoken": True})
+    run(59, "portrait", lambda t, d: cam(ds, 1.12, 960, 483 + 112 * ease(t / d)), move={"kind": "tilt", "scale": [1.12, 1.12], "shift_px": [0, 112], "rot": 0}, src="ENGRAVING · J. STEPHENSON, 1842", scale="medium")
+    hl = ["\u201chis strongly expressed wish\u201d"]; htw = [max(CUT[60] + 0.12, x - 0.08) for x in words_at(hl[0], CUT[60] + 0.1)]; hlast = max(htw) + 0.3
+    def f60(t, d):
+        ta = CUT[60] + t; out = 1 - ease((t - (d - 0.2)) / 0.2) if t > d - 0.2 else 1.0
+        return T.QUOTE_WORDS(hl, [ease((ta - x) / 0.3) * out for x in htw], attrib="WILLIAM HENRY, HIS BIOGRAPHER \u00b7 1854", size=84, font="fell_i", attrib_u=ease((ta - hlast) / 0.4) * out)
+    run(60, "quote_card", f60)
+    META["shots"][-1]["text"].append({"kind": "quote_card", "text": "his strongly expressed wish William Henry his biographer 1854", "t_in": hlast + 0.4 - CUT[60], "t_out": CUT[61] - CUT[60] - 0.2, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
     allp = A(T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1}))
     run(61, "diagram", lambda t, d: push(Image.fromarray(allp.astype(np.uint8)), t, d, 1.03, (960, 500)), move=PUSH(1.03), src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(61, [160, 730, 1760, 812])
     onlyf = A(T.R_path({"flower": 1})); tfs = wt("first", 297.5) - CUT[62]
@@ -109,7 +122,7 @@ def build_ext():
         sc = 1.0 + 0.09 * ease((t - tfs) / (d - tfs)); return cam(im, sc, max(W / 2 / sc + 1, 700), 470) if t > tfs else im
     run(62, "diagram", f62, move=PUSH(1.09), src="RECONSTRUCTION · THE SUSPECTS", scale="close"); cap(62, [160, 730, 1760, 812])
     nx = T.cover(E + "wellcome_V0004278_newton_optical_experiments.jpg", (40, 40, 2360, 1600)); nxd = depth_of(nx)
-    run(63, "painting", lambda t, d: parallax(nx, nxd, t, d, -26, 0, 1.04), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [26, 0], "rot": 0}, src="NEWTON'S OPTICAL EXPERIMENTS · ENGRAVING · WELLCOME COLLECTION", scale="wide")
+    run(63, "painting", lambda t, d: parallax(T.anim_beam(nx, t), nxd, t, d, -26, 0, 1.04), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [26, 0], "rot": 0}, src="NEWTON'S OPTICAL EXPERIMENTS · ENGRAVING · WELLCOME COLLECTION", scale="wide")
     nw = T.cover(PP + "wellcome_thornhill_newton_oil.jpg", (330, 300, 2070, 2400), (0.5, 0.32))
     tn = wt("isaac", 309.5) - CUT[64]
     run(64, "portrait", lambda t, d: push(nw, t, d, 1.07, (960, 400), land=tn + 0.6),

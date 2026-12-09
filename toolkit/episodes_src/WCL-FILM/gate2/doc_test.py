@@ -11,7 +11,8 @@ LIB = os.path.abspath(os.path.join(HERE, "..", "..", "..", "library"))
 SRC = os.path.join(LIB, "public/assets/sources") + "/"
 FONT = {k: os.path.join(LIB, "public/fonts", v) for k, v in {
     "serif": "fraunces-latin-600-normal.woff2", "serif_r": "fraunces-latin-400-normal.woff2",
-    "serif_i": "fraunces-latin-400-italic.woff2", "mono": "ibm-plex-mono-latin-500-normal.woff2"}.items()}
+    "serif_i": "fraunces-latin-400-italic.woff2", "mono": "ibm-plex-mono-latin-500-normal.woff2",
+    "fell_i": "im-fell-english-latin-400-italic.woff"}.items()}   # IM Fell English: Dalton's own words only (v6)
 sys.path.insert(0, HERE)
 import ocr_boxes
 W, H = 1920, 1080
@@ -946,3 +947,121 @@ def R_eye(fl, hi, tint, close=False):
     if labs: B = np.clip(B - np.maximum.reduce(labs) * 0.9, 0, 1)
     B = caption_cut(B, "YOUR EYE, FILLED WITH CLEAR FLUIDS" if not close else "THE JELLY, AS DALTON GUESSED IT", y=1000)
     return recon([(B, "black"), (np.clip(Yr, 0, 1), "yellow"), (np.clip(A_, 0, 1), "aqua"), (np.clip(P, 0, 1), "pink")], 59)
+
+
+# ================================================================ v6 devices (Sam, 9 Dec 2026: "Let's do 1,3,4,5,6,7,8, and 10")
+# DALTON VISION: what a deuteranope sees (Dalton's DNA, Hunt et al., Science 1995: deuteranope), Machado, Oliveira &
+# Fernandes 2009 simulation matrix at severity 1.0, applied in linear RGB. Always labelled as a simulation.
+MACHADO_DEUTAN = np.array([[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]])
+
+
+def _lin(a): return np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+def _srgb(a): return np.where(a <= 0.0031308, a * 12.92, 1.055 * np.clip(a, 0, None) ** (1 / 2.4) - 0.055)
+
+
+def dalton_vision(im):
+    a = _lin(np.asarray(im.convert("RGB"), float) / 255) @ MACHADO_DEUTAN.T
+    return Image.fromarray((_srgb(np.clip(a, 0, 1)) * 255).clip(0, 255).astype(np.uint8))
+
+
+def dv_wipe(im, u, dv=None):
+    """the Dalton-vision wipe: a cream line crosses left to right; behind it (left) the world as Dalton saw it.
+    u: 0..1 position of the line; dv: precomputed dalton_vision(im) (else computed)"""
+    if u <= 0: return im
+    dv = dv or dalton_vision(im); x = int(round(-6 + (W + 12) * u))
+    a, b = np.asarray(im, float), np.asarray(dv, float); m = (np.arange(W)[None, :, None] < x)
+    out = np.where(m, b, a); out[:, max(0, x - 2):min(W, x + 2)] = (242, 234, 216)
+    o = Image.fromarray(out.astype(np.uint8))
+    if 0 < x < W:                                                                    # the tab rides on the line
+        d = ImageDraw.Draw(o); f = F("mono", 26); t = "DALTON VISION · A SIMULATION"; tw = d.textlength(t, font=f)
+        tx = min(max(x - tw - 30, 40), W - tw - 60)
+        d.rounded_rectangle((tx, 118, tx + tw + 24, 158), radius=5, fill=(242, 234, 216)); d.text((tx + 12, 124), t, font=f, fill=(40, 34, 30))
+    else:
+        d = ImageDraw.Draw(o); f = F("mono", 26); t = "DALTON VISION · A SIMULATION"; tw = d.textlength(t, font=f)
+        d.rounded_rectangle((W - tw - 120, 118, W - 96, 158), radius=5, fill=(242, 234, 216)); d.text((W - tw - 108, 124), t, font=f, fill=(40, 34, 30))
+    return o
+
+
+# ANIMATED ENGRAVINGS (v6, Sam's point 3): a part of a real plate is cut loose and moves a little; what it uncovers is
+# filled from the plate's own paper (inpaint). Small moves only: the picture breathes, it does not perform.
+import cv2 as _cv2
+GLASS_ARM = [(626, 388), (738, 388), (782, 596), (796, 700), (800, 770), (704, 790), (676, 724), (620, 584)]
+GLASS_PIVOT = (752, 782)
+_CLEAN = {}
+
+
+def anim_part(plate, poly, pivot, angle, dy=0.0):
+    """rotate the polygon's part of the plate by angle (deg) about pivot, lift it dy px; fill the gap from the paper"""
+    a = np.asarray(plate.convert("RGB")); m = np.zeros(a.shape[:2], np.uint8); _cv2.fillPoly(m, [np.array(poly, np.int32)], 255)
+    M = _cv2.getRotationMatrix2D(pivot, angle, 1.0); M[1, 2] += dy
+    part = _cv2.warpAffine(a, M, (W, H), flags=_cv2.INTER_LINEAR); mm = _cv2.warpAffine(m, M, (W, H))
+    key = (tuple(map(tuple, poly)), a.shape)
+    if key not in _CLEAN:                                                            # the plate with the part removed (once)
+        _CLEAN[key] = _cv2.inpaint(a, _cv2.dilate(m, np.ones((9, 9), np.uint8)), 9, _cv2.INPAINT_TELEA)
+    base = np.where((m > 0)[..., None], _CLEAN[key], a)
+    k = _cv2.GaussianBlur(mm, (5, 5), 0)[..., None] / 255.0
+    return Image.fromarray((base * (1 - k) + part * k).astype(np.uint8))
+
+
+BEAM = ((540, -10), (1345, 300), 95)                         # Newton's room: the beam's centre line and half-width (px)
+_RNG = np.random.default_rng(7); _MOTES = _RNG.uniform(0, 1, (46, 3))
+
+
+def anim_beam(plate, t):
+    """the light in the Newton plate shimmers a little and dust drifts down it"""
+    a = np.asarray(plate.convert("RGB"), float); (x0, y0), (x1, y1), hw = BEAM
+    yy, xx = np.mgrid[:H, :W]; dx, dy = x1 - x0, y1 - y0; L = np.hypot(dx, dy)
+    s = ((xx - x0) * dx + (yy - y0) * dy) / L; dist = np.abs((xx - x0) * dy - (yy - y0) * dx) / L
+    band = np.clip(1 - dist / hw, 0, 1) ** 1.5 * (s > 0) * (s < L)
+    shimmer = 1 + 0.07 * np.sin(2 * np.pi * (0.35 * t - s / 520)) 
+    a = a * (1 + ((shimmer - 1) * band)[..., None]) + 10 * band[..., None] * (0.5 + 0.5 * np.sin(1.3 * t))
+    for u, v, ph in _MOTES:
+        p = (u + 0.035 * t) % 1.0; q = (v - 0.5) * 1.4
+        cx = x0 + dx * p - dy / L * hw * q; cy = y0 + dy * p + dx / L * hw * q
+        al = 0.55 * (0.5 + 0.5 * np.sin(2 * np.pi * (ph + 0.6 * t)))
+        r0 = int(cy), int(cx)
+        if 2 <= r0[0] < H - 2 and 2 <= r0[1] < W - 2: a[r0[0] - 1:r0[0] + 2, r0[1] - 1:r0[1] + 2] += 70 * al
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+def candle_flicker(im, t, cx, cy, r=620, k=0.10):
+    """a candle's light breathes: two slow, out-of-step waves (never a strobe)"""
+    a = np.asarray(im, float); yy, xx = np.mgrid[:H, :W]; g = np.clip(1 - np.hypot(xx - cx, yy - cy) / r, 0, 1) ** 1.6
+    f = 0.6 * np.sin(2 * np.pi * 1.7 * t) + 0.4 * np.sin(2 * np.pi * 2.9 * t + 1.3)
+    return Image.fromarray((a * (1 + k * f * g[..., None])).clip(0, 255).astype(np.uint8))
+
+
+def anim_bend(plate, poly, pivot, angle, y_top, y_fixed):
+    """a soft bend instead of a rigid cut: the part turns by angle about pivot at full strength above y_top, fading to
+    nothing at y_fixed (a wrist bends; the sleeve stays). No holes, no seams."""
+    a = np.asarray(plate.convert("RGB")); m = np.zeros(a.shape[:2], np.uint8); _cv2.fillPoly(m, [np.array(poly, np.int32)], 255)
+    soft = _cv2.GaussianBlur(_cv2.dilate(m, np.ones((15, 15), np.uint8)), (31, 31), 0).astype(np.float32) / 255
+    yy, xx = np.mgrid[:H, :W].astype(np.float32)
+    ramp = np.clip((y_fixed - yy) / max(1, y_fixed - y_top), 0, 1) ** 1.2; w = soft * ramp
+    th = np.deg2rad(-angle); c, s_ = np.cos(th), np.sin(th); px, py = pivot           # inverse rotation for the source map
+    sx = px + (xx - px) * c - (yy - py) * s_; sy = py + (xx - px) * s_ + (yy - py) * c
+    mx = xx + w * (sx - xx); my = yy + w * (sy - yy)
+    return Image.fromarray(_cv2.remap(a, mx.astype(np.float32), my.astype(np.float32), _cv2.INTER_LINEAR, borderMode=_cv2.BORDER_REFLECT))
+
+
+# MOVING WORDS (v6, point 7): a card's words arrive one by one as they are spoken; the rules arrive with the first word,
+# the attribution after the last. Dalton's own words are set in IM Fell English (period type); ours in Fraunces.
+def QUOTE_WORDS(lines, reveal, attrib=None, size=88, font="serif", kicker=None, attrib_u=0.0):
+    """reveal: one value 0..1 per word (reading order); a word rises 10 px as it fades in"""
+    bg = Image.new("RGB", (W, H), DARK); g = (np.asarray(bg, float) * (0.86 + 0.28 * PAPER_TEX[..., None])).clip(0, 255).astype(np.uint8)
+    im = Image.fromarray(g).convert("RGBA"); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov); f = F(font, size)
+    lh = size * 1.22; top = H / 2 - lh * len(lines) / 2 - (24 if attrib else 0); y = top + lh / 2; MUTE = (176, 165, 148)
+    u0 = reveal[0] if reveal else 0.0; k = 0
+    if kicker: tracked(d, (W / 2, top - 70), kicker, F("mono", 28), MUTE + (int(255 * u0),))
+    d.line((W / 2 - 36, top - 28, W / 2 + 36, top - 28), fill=CREAM + (int(255 * u0),), width=3)
+    sp = f.getlength(" ")
+    for l in lines:
+        ws = l.split(" "); lw = f.getlength(l); x = W / 2 - lw / 2
+        for wd in ws:
+            u = reveal[k] if k < len(reveal) else 1.0; k += 1
+            if u > 0: d.text((x, y + 10 * (1 - u)), wd, font=f, fill=CREAM + (int(255 * u),), anchor="lm")
+            x += f.getlength(wd) + sp
+        y += lh
+    d.line((W / 2 - 36, y - lh / 2 + 34, W / 2 + 36, y - lh / 2 + 34), fill=CREAM + (int(255 * u0),), width=3)
+    if attrib and attrib_u > 0: tracked(d, (W / 2, y - lh / 2 + 84), attrib, F("mono", 28), MUTE + (int(255 * attrib_u),))
+    im.alpha_composite(ov); return vignette(im.convert("RGB"), 0.32)

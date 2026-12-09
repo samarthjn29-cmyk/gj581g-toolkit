@@ -103,17 +103,47 @@ CUT = [0.0, 3.3, 7.2, 9.6, 12.25, 18.9, 22.35, 27.2, 31.4, 40.1, 44.0, 48.9, 52.
 
 
 
+def split(i, s_, a, b):
+    """v6: shot i of the plan as two segments cut at s_, frame-exact (the two together keep the plan's frame count),
+    a and b: dicts of run_seg arguments (kind, render, ...)"""
+    ntot = int(round((CUT[i + 1] - CUT[i]) * FPS)); n1 = int(round((s_ - CUT[i]) * FPS))
+    run_seg(i, CUT[i], s_, n=n1, **a); run_seg(i, s_, CUT[i + 1], n=ntot - n1, **b)
+
+
+DV_AT = []                                                                        # v6: Dalton-vision wipe start times (for their sound)
+
+
+def dv(render, t_wipe, dur=1.1):
+    """v6: wrap a shot's render with the Dalton-vision wipe starting t_wipe seconds into the shot"""
+    def f(t, d):
+        return T.dv_wipe(render(t, d), ease((t - t_wipe) / dur))
+    return f
+
+
+def words_at(text, t_from):
+    """v6: the time each word of a card is spoken (matched in order after t_from); unspoken words take the previous time"""
+    out, last, j = [], t_from, 0
+    seq = [(re.sub(r"[^a-z0-9]", "", w.lower()), a) for w, a, b in WORDS if a >= t_from - 0.05]
+    for wd in text.split():
+        key = re.sub(r"[^a-z0-9]", "", wd.lower())
+        hit = next((k for k in range(j, min(j + 6, len(seq))) if seq[k][0] == key), None) if key else None
+        if hit is not None: last, j = seq[hit][1], hit + 1
+        out.append(last if hit is not None or j > 0 else None)
+    first = next((x for x in out if x is not None), t_from)
+    return [first if x is None else x for x in out]                                 # unspoken leading words wait for the first spoken one
+
+
 def run(i, kind, render, texts=(), move=None, src=None, scale="medium", foley=None, extra=None):
     run_seg(i, CUT[i], CUT[i + 1], kind, render, texts, move, src, scale, foley, extra)
 
 
-def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="medium", foley=None, extra=None):
+def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="medium", foley=None, extra=None, n=None):
     """one shot between any two times (v4: a shot of the plan may be split into a wide and a detail insert)"""
     dur = t1 - t0
     sl = src_label(src) if src else None
     meta_t = [{"kind": "source_label", "text": src, "t_in": 0, "t_out": dur, "box": [1100, 58, 1824, 110], "anim": "none"}] if src else []
     for (L, a, b, kk, txt, box) in texts: meta_t.append({"kind": kk, "text": txt, "t_in": a, "t_out": b, "box": box, "anim": "fade"})
-    for k in range(int(round(dur * FPS))):
+    for k in range(n if n is not None else int(round(dur * FPS))):
         if (i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3): NF[0] += 1; continue   # v5: frame already made (resume / patch)
         t = k / FPS; fr = render(t, dur)
         if sl: fr = over(fr, sl, 1.0)
@@ -205,10 +235,21 @@ def build():
              29: (T.QUOTE(["So who's right", "about this flower?"]), "So who's right about this flower?", True),
              31: (T.QUOTE(["“… except my brother who saw it", "in the same light as myself.”"], "JOHN DALTON · 1798", size=76, italic=True), "except my brother who saw it in the same light as myself John Dalton 1798", False)}
     T.BAKE = False
+    WCARD = {4: (["Does the scarlet", "still look scarlet to him?"], dict(kicker="MAKE YOUR GUESS")),
+             12: (["Where is the colour you see", "actually made?"], dict(kicker="THE QUESTION")),
+             29: (["So who's right", "about this flower?"], {}),
+             31: (["\u201c\u2026 except my brother who saw it", "in the same light as myself.\u201d"], dict(attrib="JOHN DALTON \u00b7 1798", size=80, font="fell_i"))}
     def card(i, a_=0.15, b_=0.2):
-        c, txt, spoken = cards[i]; c = A(c); dur = CUT[i + 1] - CUT[i]; b = dur - b_
-        run(i, "chapter_card" if i == 15 else "quote_card", lambda t, d: blend(blank, c, fade(t, a_, b)))
-        META["shots"][-1]["text"].append({"kind": "chapter_card" if i == 15 else "quote_card", "text": txt, "t_in": a_, "t_out": b, "box": [400, 380, 1520, 720], "anim": "fade", **({"spoken": True} if spoken else {})})
+        """v6: the card's words arrive as they are spoken (QUOTE_WORDS); Dalton's own words in IM Fell"""
+        c, txt, spoken = cards[i]; dur = CUT[i + 1] - CUT[i]; b = dur - b_
+        lines, kw = WCARD[i]; wl = " ".join(lines); tws = words_at(wl, CUT[i] + a_)
+        tws = [max(CUT[i] + a_, tw - 0.08) for tw in tws]; t_last = max(tws) + 0.3
+        def f(t, d):
+            ta = CUT[i] + t; out = 1 - ease((t - b) / 0.2) if t > b else 1.0
+            rv = [ease((ta - tw) / 0.3) * out for tw in tws]
+            return T.QUOTE_WORDS(lines, rv, attrib_u=ease((ta - t_last) / 0.4) * out, **kw)
+        run(i, "quote_card", f)
+        META["shots"][-1]["text"].append({"kind": "quote_card", "text": txt, "t_in": t_last + 0.4 - CUT[i], "t_out": b, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
     card(4)
     por = T.PORTRAIT(S + "dalton_turner1834.jpg", None, "", "", "")
     run(5, "portrait", lambda t, d: push(por, t, d, 1.07, (680, 330), land=wt("dalton", 19.5) - CUT[5] + 0.6),
@@ -226,7 +267,11 @@ def build():
     run_seg(7, CUT[7], SPL7, "object", lambda t, d: push(em, t, d, 1.04, (980, 300)), move=PUSH(1.04), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="medium", foley="glass", extra={"src_file": "eye_model"})
     run_seg(7, SPL7, CUT[8], "object", lambda t, d: cam(em, 2.5 + 0.12 * ease(t / d), 790, 215), move=PUSH(1.05), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="detail", extra={"detail_of": "eye_model"})
     jar = T.R_jar3()
-    run(8, "reconstruction", lambda t, d: push(jar, d - t, d, 1.06, (960, 560)), move={"kind": "pull", "scale": [1.06, 1], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION", scale="medium"); cap(8, [560, 900, 1360, 1012])
+    jar_c = T.tab_caption(cam(jar, 2.0, 960, 600), "THE REMAINS OF JOHN DALTON'S EYES")         # v6: close on the eyes
+    split(8, 35.9, dict(kind="reconstruction", render=lambda t, d: push(jar, d - t, d, 1.04, (960, 560)), move={"kind": "pull", "scale": [1.04, 1], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION", scale="medium"),
+          dict(kind="reconstruction", render=lambda t, d: push(jar_c, t, d, 1.05, (960, 520)), move=PUSH(1.05), src="RECONSTRUCTION", scale="close"))
+    META["shots"][-2]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-2]["dur"], "box": [560, 900, 1360, 1012], "anim": "print"})
+    cap(8, [700, 968, 1220, 1014]); META["shots"][-1]["text"][-1]["t_out"] = META["shots"][-1]["dur"]
     run(9, "footage", footage("4773.mp4", 2.0, CUT[10] - CUT[9]), src="FOOTAGE · A LAB TODAY", scale="wide")
     o0, o1 = A(T.R_olo(False)), A(T.R_olo(True)); tb = wt("blue", 43.0) - CUT[10]
     run(10, "reconstruction", lambda t, d: blend(o0, o1, ease((t - tb) / 0.6)), src="RECONSTRUCTION · AN APPROXIMATION", scale="close"); cap(10, [520, 810, 1400, 930])
@@ -253,8 +298,8 @@ def build():
     run(17, "place", lambda t, d: darken_bottom(parallax(kd, kdd, t, d, 40, 0, 1.03)), [(lower3("Kendal, Westmorland", "AUTUMN 1792"), 0.5, CUT[18] - CUT[17] - 0.35, "lower_third", "Kendal, Westmorland autumn 1792", [110, 832, 900, 960])],
         {"kind": "drift", "scale": [1, 1.03], "shift_px": [40, 0], "rot": 0}, "ENGRAVING · KENDAL FROM THE CASTLE, 1833", "wide")
     dc = ai_plate("dalton_candle_v41.png", "DALTON AND THE GERANIUM, 1792"); dcd = depth_of(dc)
-    run(18, "reconstruction", lambda t, d: parallax(dc, dcd, t, d, -34, 0, 1.06), move={"kind": "push", "scale": [1, 1.06], "shift_px": [34, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide", foley="candle"); cap(18, [640, 960, 1280, 1016])
-    run(19, "footage", footage("1186.mp4", 6.0, CUT[20] - CUT[19], crop_y=0.62, vertical=True), src="FOOTAGE · GERANIUMS TODAY", scale="close")
+    run(18, "reconstruction", lambda t, d: T.candle_flicker(parallax(dc, dcd, t, d, -34, 0, 1.06), t, 1270, 300), move={"kind": "push", "scale": [1, 1.06], "shift_px": [34, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide", foley="candle"); cap(18, [640, 960, 1280, 1016])
+    run(19, "footage", footage("1186.mp4", 6.0, CUT[20] - CUT[19], crop_y=0.62, vertical=True), src="FOOTAGE · GERANIUMS TODAY", scale="close")   # no Dalton vision: this salmon geranium would go cream, his pink one looked sky blue
     yd = T.PORTRAIT(E + "wellcome_V0006489_dalton_worthington_after_allen_1814.jpg", (250, 200, 1550, 1700), "", "", "", x=960)
     run(20, "portrait", lambda t, d: push(yd, t, d, 1.05, (960, 360)), move=PUSH(1.05), src="ENGRAVING · AFTER J. ALLEN, 1814", scale="medium")
     qm = T.cover(E + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720)); qmd = depth_of(qm)
@@ -326,6 +371,7 @@ for t0, kind in FOLEY:
 for t, fn, g in FOLEY_AT:
     a = load(KIT + fn + ".wav")[:int(0.9 * SR)]; a[-int(0.15 * SR):] *= np.linspace(1, 0, int(0.15 * SR))[:, None]; put(fx, a, t, g); placed.append((round(t, 2), fn))
 print("foley", placed)
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "doc_amb6.py")).read())       # v6 sound world
 act = voice + fx
 from scipy.io import wavfile
 wavfile.write(f"{OUT}/act_audio.wav", SR, act.astype(np.float32)); wavfile.write(f"{OUT}/voice.wav", SR, voice.astype(np.float32))

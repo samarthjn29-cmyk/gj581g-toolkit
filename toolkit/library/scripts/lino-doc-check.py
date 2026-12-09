@@ -35,7 +35,7 @@ def check(meta):
         for t in tx:
             b = t["box"]
             if b[0] < SAFE[0] or b[1] < SAFE[1] or b[2] > SAFE[2] or b[3] > SAFE[3]: F(f"D6 '{t['text'][:30]}' outside the 5% safe area {b}")
-            if t.get("anim", "fade") not in ("fade", "none", "print"): F(f"D7 '{t['text'][:30]}' animates ({t['anim']}); fade only")
+            if t.get("anim", "fade") not in ("fade", "none", "print", "words"): F(f"D7 '{t['text'][:30]}' animates ({t['anim']}); fade only")
             if t["kind"] in EXCLUSIVE:
                 full = t["t_out"] - t["t_in"] - (2 * FADE if t.get("anim") == "fade" else 0)
                 if t.get("spoken"): need_ = 1.5                                         # a card the narrator says as it shows is read with the voice
@@ -53,7 +53,7 @@ def check(meta):
         if mv.get("rot", 0): F("D9 the camera never rotates")
         if abs(sc[1] - sc[0]) > (0.80 if s.get("type") == "map" else 0.10): F(f"D9 scale change {abs(sc[1]-sc[0]):.2f} too big")   # a map may travel
         if max(abs(sh[0]), abs(sh[1])) > 0.15 * W: F(f"D9 shift {sh} > 15% of the frame")
-        if mv.get("kind") not in ("push", "pull", "drift", "locked", "reveal"): F(f"D9 one move per shot; got {mv.get('kind')}")
+        if mv.get("kind") not in ("push", "pull", "drift", "locked", "reveal", "tilt"): F(f"D9 one move per shot; got {mv.get('kind')}")
     # D10/D11 rhythm (8 Dec 2026): no more than two documents in a row; two shots of one type in a row change scale
     run_ = 0
     for a, b in zip(shots, shots[1:]):
