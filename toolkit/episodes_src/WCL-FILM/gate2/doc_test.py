@@ -769,3 +769,180 @@ def CHAPTER_PRINT(n, title, sub, passes):
         dx = int(round(26 * (1 - u) ** 2))                          # the sheet slides the last few px into register
         layers.append((np.roll(cov_, dx, axis=1) * min(1.0, u * 1.6), drum))
     return vignette(riso_print(layers, 23), 0.18)
+
+
+# ================================================================ 2:22-5:13 (Sam, 9 Dec 2026: "Complete the first 5 mins of the documentary")
+def ease(u):
+    u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
+
+
+def _rgba(path, h, mask=None, box=None):
+    im = Image.open(path).convert("RGBA")
+    if mask:
+        m = Image.open(mask); im.putalpha(m.split()[-1] if m.mode in ("RGBA", "LA") else m.convert("L"))
+    if box: im = im.crop(box)
+    return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
+
+
+def _ground():
+    bg = Image.new("RGB", (W, H), DARK); return Image.fromarray((np.asarray(bg, float) * (0.92 + 0.16 * PAPER_TEX[..., None])).clip(0, 255).astype(np.uint8))
+
+
+def _lay(bg, im, centre):
+    x, y = int(centre[0] - im.width / 2), int(centre[1] - im.height / 2)
+    a = im.split()[-1].point(lambda v: int(v * 0.55)); sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); sh.putalpha(a)
+    sh = sh.filter(ImageFilter.GaussianBlur(18)); bg.paste(sh, (x + 10, y + 16), sh); bg.paste(im, (x, y), im); return bg
+
+
+def seen_as(im, colour, k=1.0):
+    """a reconstruction of what a colour-blind eye reports: the object's own light and shade, carried in one colour
+    (Dalton's 'dark' or 'drab'); k blends from the object's own colours (0) to the reported colour (1)"""
+    a = np.asarray(im, float); lum = (a[..., :3] @ [0.3, 0.55, 0.15]) / 255
+    rec = np.clip((0.35 + 0.9 * lum)[..., None] * np.array(colour, float), 0, 255)
+    out = a.copy(); out[..., :3] = a[..., :3] * (1 - k) + rec * k; return Image.fromarray(out.clip(0, 255).astype(np.uint8), "RGBA")
+
+
+DRAB, CHERRY = (92, 80, 58), (190, 28, 34)
+
+
+def tab_caption(im, text, y=968):
+    """D13: a reconstruction says what it shows, on its own paper tab (the same tab as the AI plates)"""
+    d = ImageDraw.Draw(im); f = F("mono", 28); w_ = d.textlength(text, font=f)
+    d.rounded_rectangle((W / 2 - w_ / 2 - 18, y, W / 2 + w_ / 2 + 18, y + 46), radius=6, fill=(236, 228, 210)); d.text((W / 2 - w_ / 2, y + 6), text, font=f, fill=(40, 34, 30))
+    return im
+
+
+def word_under(im, text, x, y, size=34, italic=True):
+    d = ImageDraw.Draw(im); d.text((x, y), text, font=F("serif_i" if italic else "mono", size), fill=CREAM, anchor="mm"); return im
+
+
+STOCK = (SRC + "period_stockings_flat.jpg", SRC + "period_stockings_flat_mask.png")
+
+
+def R_stockings(mode, k=1.0):
+    """'drab': the stockings as John saw them (k: from their own colour to his); 'compare': to his mother / to John and Jonathan"""
+    if mode == "drab":
+        st = _rgba(STOCK[0], 620, STOCK[1]); bg = _lay(_ground(), seen_as(st, DRAB, k), (960, 500))
+        return kind_label(tab_caption(vignette(bg, 0.4), "THE STOCKINGS, AS JOHN SAW THEM"), "RECONSTRUCTION")
+    st = _rgba(STOCK[0], 420, STOCK[1]); bg = _ground()
+    bg = _lay(bg, seen_as(st, CHERRY, 1.0), (520, 470)); bg = _lay(bg, seen_as(st, DRAB, 1.0), (1400, 470))
+    word_under(bg, "to his mother", 520, 760, 50); word_under(bg, "to John and Jonathan", 1400, 760, 50)
+    return kind_label(tab_caption(vignette(bg, 0.4), "THE SAME PAIR OF STOCKINGS"), "RECONSTRUCTION")
+
+
+LEAF, WAX = SRC + "laurel_runicearth_leaf_cutout.png", SRC + "sealingwax_petrik_cutout.png"
+
+
+def R_leafwax(u_leaf, u_wax, k=0.0, cap="A LAUREL LEAF AND A STICK OF RED SEALING WAX"):
+    """his example: the face of a laurel leaf 'a good match' to red sealing wax. Real photos in their own colours; k -> both
+    carried in one drab (to him, a match)"""
+    bg = _ground(); lf = _rgba(LEAF, 520); wx = _rgba(WAX, 470)
+    if k > 0: lf, wx = seen_as(lf, DRAB, k), seen_as(wx, DRAB, k)
+    if u_leaf > 0: lf.putalpha(lf.split()[-1].point(lambda v: int(v * u_leaf))); bg = _lay(bg, lf, (620, 480))
+    if u_wax > 0: wx.putalpha(wx.split()[-1].point(lambda v: int(v * u_wax))); bg = _lay(bg, wx, (1320, 480))
+    return kind_label(tab_caption(vignette(bg, 0.4), cap), "RECONSTRUCTION")
+
+
+CHERRIES = SRC + "engr/cma380086_brookshaw_cherries_1812.jpg"
+BLUE_GLASS = np.array([0.30, 0.48, 1.0])                                   # what a blue glass passes (a real filter's multiply)
+
+
+def R_blueglass(u, close=False):
+    """the 1812 cherries plate in its own colours; a pane of blue glass slides over it (a real multiply), so the reds and
+    the greens both go dull and alike"""
+    box = (1450, 2350, 2350, 2860) if close else (620, 2270, 2345, 3175)
+    pl = np.asarray(cover(CHERRIES, box), float)
+    yy, xx = np.mgrid[:H, :W]
+    if close:                                                                 # left half clear, right half through the glass
+        m = np.clip((xx - (960 - 3)) / 6, 0, 1) * ease(u)
+    else:
+        cx = -420 + (960 + 420) * ease(u); m = np.clip((400 - np.hypot(xx - cx, yy - 540)) / 4, 0, 1)
+    filt = pl * BLUE_GLASS[None, None, :] * 1.18
+    out = pl * (1 - m[..., None]) + filt * m[..., None]
+    if not close:                                                             # the glass's own edge
+        rim = np.clip(1 - np.abs(np.hypot(xx - cx, yy - 540) - 400) / 3, 0, 1); out = out * (1 - 0.5 * rim[..., None]) + 230 * 0.5 * rim[..., None]
+    im = vignette(Image.fromarray(out.clip(0, 255).astype(np.uint8)), 0.25)
+    if close: word_under(word_under(im, "without", 480, 900, 46), "through blue glass", 1440, 900, 46)
+    return kind_label(tab_caption(im, "REDS AND GREENS, DULLER AND ALIKE" if close else "THE 1812 CHERRIES, THROUGH BLUE GLASS"), "RECONSTRUCTION")
+
+
+def _man(d, x, y, s=1.0):
+    d.ellipse((x - 9 * s, y - 30 * s, x + 9 * s, y - 12 * s), fill=255)
+    d.rounded_rectangle((x - 15 * s, y - 9 * s, x + 15 * s, y + 26 * s), radius=int(9 * s), fill=255)
+
+
+def R_grid8(u, u8):
+    """about 8 in 100 men: a 10x10 grid of small cut figures prints in row by row (u), then 8 of them print in pink (u8)"""
+    B, _ = field("night"); P = np.zeros((H, W)); Y = np.zeros((H, W)); LIT = np.zeros((H, W))
+    eight = {7, 19, 26, 43, 58, 61, 84, 95}
+    for k in range(100):
+        if k >= u * 100: break
+        r, c = divmod(k, 10); x, y = 250 + c * 92, 135 + r * 80
+        m = canvas(); _man(ImageDraw.Draw(m), x, y, 1.35); mc = cov(m); LIT = np.maximum(LIT, mc)
+        if k in eight: P = np.maximum(P, mc * u8); Y = np.maximum(Y, mc * u8 * 0.55)
+    t = np.maximum.reduce([text_cov("ABOUT", F("mono", 30), 1450, 330), text_cov("8 in 100", F("serif", 130), 1450, 450),
+                           text_cov("MEN OF EUROPEAN DESCENT", F("mono", 28), 1450, 570)]) * u8
+    LIT = np.maximum(LIT, t); B = B * (1 - LIT)
+    B = caption_cut(B, "TROUBLE TELLING CERTAIN REDS AND GREENS APART", y=930)
+    return recon([(B, "black"), (Y, "yellow"), (P, "pink")], 51)
+
+
+def R_names(us):
+    """the same names as everyone else: grass, cherries, sky; each swatch prints on its word (drum mixes)"""
+    B, _ = field("night"); LIT = np.zeros((H, W)); A_, P, Y = np.zeros((H, W)), np.zeros((H, W)), np.zeros((H, W))
+    spec = [("grass", 480, {"aqua": 0.95, "yellow": 0.9}), ("cherries", 960, {"pink": 1.0, "yellow": 0.75}), ("sky", 1440, {"aqua": 0.75})]
+    for (word, x, mix), u in zip(spec, us):
+        if u <= 0: continue
+        sw = canvas(); ImageDraw.Draw(sw).rectangle((x - 170, 250, x + 170, 590), fill=255); s_ = cov(sw) * u
+        LIT = np.maximum(LIT, np.maximum(s_, text_cov(word, F("serif_i", 70), x, 690) * u))
+        A_ += s_ * mix.get("aqua", 0); P += s_ * mix.get("pink", 0); Y += s_ * mix.get("yellow", 0)
+    B = caption_cut(B * (1 - LIT), "THE SAME COLOUR NAMES AS EVERYONE ELSE", y=900)
+    return recon([(B, "black"), (np.clip(Y, 0, 1), "yellow"), (np.clip(A_, 0, 1), "aqua"), (np.clip(P, 0, 1), "pink")], 53)
+
+
+_SPEC = [(0.00, 1.0, 0.0, 0.9), (0.16, 0.55, 0.0, 1.0), (0.33, 0.0, 0.0, 1.0), (0.50, 0.0, 0.9, 0.8), (0.70, 0.35, 1.0, 0.0), (0.86, 0.85, 0.55, 0.0), (1.0, 0.9, 0.4, 0.0)]   # (x, pink, aqua, yellow)
+
+
+def R_spectrum(k):
+    """the prism's band: to you (top) and as he describes it (bottom): the red end 'little more than a shade, or defect of
+    light', then orange, yellow and green 'one colour'; k fades the lower band from yours to his"""
+    B, _ = field("night"); xs = np.linspace(0, 1, 1400); LIT = np.zeros((H, W)); D = {d: np.zeros((H, W)) for d in ("pink", "aqua", "yellow", "black")}
+    stops = np.array(_SPEC)
+    mix = {d: np.interp(xs, stops[:, 0], stops[:, i + 1]) for i, d in enumerate(("pink", "aqua", "yellow"))}
+    his = {"pink": mix["pink"].copy(), "aqua": mix["aqua"].copy(), "yellow": mix["yellow"].copy()}; dark = np.zeros(1400)
+    r = xs < 0.2; dark[r] = 0.85 * (1 - xs[r] / 0.2) ** 0.5; his["pink"][r] *= 0.2
+    g = (xs >= 0.12) & (xs < 0.62); his["pink"][g] = 0.12; his["aqua"][g] = 0.18; his["yellow"][g] = 0.75
+    for y0, src, kk in ((300, mix, 0.0), (620, his, k)):
+        band = np.zeros((H, W)); band[y0:y0 + 170, 260:1660] = 1; LIT = np.maximum(LIT, band)
+        for d in ("pink", "aqua", "yellow"):
+            row = mix[d] * (1 - kk) + src[d] * kk; D[d][y0:y0 + 170, 260:1660] = row[None, :]
+        if y0 == 620: D["black"][y0:y0 + 170, 260:1660] = (dark * kk)[None, :]
+    lab = np.maximum(text_cov("to you", F("serif_i", 46), 960, 250), text_cov("to Dalton", F("serif_i", 46), 960, 570))
+    B = caption_cut(B * (1 - LIT) - lab * 0.9, "A PRISM'S BAND OF COLOURS, AS HE DESCRIBED IT", y=900)
+    return recon([(np.clip(B, 0, 1), "black"), (D["yellow"], "yellow"), (D["aqua"], "aqua"), (D["pink"], "pink"), (D["black"] * 0.9, "black")], 57)
+
+
+def R_eye(fl, hi, tint, close=False):
+    """the eye is not hollow: lit paper outlines in the night; fl fills its clear fluids, hi rings the big clear jelly,
+    tint makes the jelly blue (Dalton's guess)"""
+    cx, cy, r = (1010, 520, 400) if close else (900, 500, 290); B, _ = field("night")
+    o, j, ln, fr = canvas(), canvas(), canvas(), canvas(); do, dj, dl, df = (ImageDraw.Draw(x) for x in (o, j, ln, fr))
+    do.ellipse((cx - r, cy - r, cx + r, cy + r), outline=255, width=11)
+    do.arc((cx - r - 0.3 * r, cy - 0.6 * r, cx - r + 0.4 * r, cy + 0.6 * r), 100, 260, fill=255, width=9)
+    do.line((cx + r - 4, cy + 12, cx + r + 0.4 * r, cy + 40, cx + r + 0.62 * r, cy + 34), fill=255, width=14, joint="curve")
+    dl.ellipse((cx - r + 0.16 * r, cy - 0.36 * r, cx - r + 0.52 * r, cy + 0.36 * r), fill=255)                 # lens
+    df.chord((cx - r - 0.3 * r + 6, cy - 0.58 * r, cx - r + 0.4 * r, cy + 0.58 * r), 100, 260, fill=255)      # the front fluid
+    dj.ellipse((cx - r + 0.5 * r, cy - r + 14, cx + r - 14, cy + r - 14), fill=255)                          # the big clear jelly
+    O, J, LN, FR = cov(o), cov(j), cov(ln), cov(fr)
+    LIT = np.maximum.reduce([O, LN * fl, FR * fl, J * fl]); B = B * (1 - LIT)
+    A_ = (J + FR) * 0.16 * fl + J * 0.85 * tint; P = J * 0.35 * tint
+    Yr = np.zeros((H, W))
+    if hi > 0:
+        rr = canvas(); ImageDraw.Draw(rr).ellipse((cx - r + 0.5 * r - 14, cy - r, cx + r, cy + r), outline=255, width=12); Yr = cov(rr) * hi
+    lx = cx + r + 60; labs = []
+    if fl > 0 and not close: labs.append(text_cov("CLEAR FLUIDS", F("mono", 30), cx - r - 40, cy + r + 70) * fl)
+    if hi > 0 and not close: labs.append(text_cov("THE CLEAR JELLY", F("mono", 30), cx + 0.25 * r, cy + r + 70) * hi)
+    if tint > 0: labs.append(text_cov("HIS GUESS: TINTED", F("mono", 30), cx + 0.25 * r, cy - r - 40) * tint)
+    if labs: B = np.clip(B - np.maximum.reduce(labs) * 0.9, 0, 1)
+    B = caption_cut(B, "YOUR EYE, FILLED WITH CLEAR FLUIDS" if not close else "THE JELLY, AS DALTON GUESSED IT", y=1000)
+    return recon([(B, "black"), (np.clip(Yr, 0, 1), "yellow"), (np.clip(A_, 0, 1), "aqua"), (np.clip(P, 0, 1), "pink")], 59)

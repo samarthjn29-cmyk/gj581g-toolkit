@@ -1,0 +1,337 @@
+"""WCL-FILM documentary cut v3 (8 Dec 2026, Sam: "go ahead with all these": real footage, depth parallax, labelled AI reconstructions). Based on the v2 cut 0:00-2:21 (8 Dec 2026; Sam: "Let's go with working on points 1 to 8").
+Picture: the 26 shots of doc_test.SEQ (map, archive grade, templates, sequence rules), each with ONE camera move timed to
+its stressed word, a match cut eye -> window, candle flicker, a two-layer parallax on the Kendal engraving; text laid on
+with fades. Sound: Sam's narration (NAR-014 at 0, NAR-015 after the chapter card), period room tone, sparse paper/glass/
+candle foley in pauses, MUS-020 Quiet Wonder in the pocket with one drop at the turn and music alone at the end.
+Run (v5): REUSE_V4=1 python3 doc_cut5.py OUTDIR VOICE_DIR MUSIC_FILE SFX_DIR"""
+import os, sys, json, subprocess, re
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy.ndimage import gaussian_filter
+import doc_test as T
+
+FPS, W, H = 30, 1920, 1080
+OUT, VDIR, MUSIC, SFX = sys.argv[1:5]; os.makedirs(OUT + "/f", exist_ok=True)
+CH1 = 74.40                                                     # chapter 1's narration starts here (card 69.60-74.40: read in full)
+SHIFT = CH1 - 71.94
+D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "gate1", "film_timed_ch0-1.json")))
+WORDS = [(re.sub(r"[^a-z0-9]", "", w.lower()), a + (SHIFT if a >= 71.0 else 0), b + (SHIFT if a >= 71.0 else 0)) for w, a, b, c in D["words"]]
+
+
+def wt(word, after=0.0, end=False):
+    word = re.sub(r"[^a-z0-9]", "", word.lower())
+    for w, a, b in WORDS:
+        if a >= after - 1e-6 and w.startswith(word): return b if end else a
+    raise KeyError(word)
+
+
+ease = lambda u: 0.5 - 0.5 * np.cos(np.pi * min(1.0, max(0.0, u)))
+FD = 8 / FPS
+fade = lambda t, a, b: min(1, max(0, (t - a) / FD)) * min(1, max(0, (b - t) / FD))
+RNG = np.random.default_rng(1)
+GRAIN = [gaussian_filter(RNG.normal(0, 1, (H, W)), 0.7) for _ in range(12)]
+_yy, _xx = np.mgrid[:H, :W]
+VIG = (1 - 0.2 * np.clip(np.hypot((_xx - W / 2) / (W / 2), (_yy - H / 2) / (H / 2)) - 0.6, 0, 1) ** 1.5)[..., None]
+NF = [0]; META = {"fps": FPS, "shots": []}; FOLEY = []
+
+
+def emit(fr):
+    k = NF[0]; a = np.asarray(fr, float) * VIG + GRAIN[k % 12][..., None] * 5.5
+    Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(f"{OUT}/f/{k:05d}.jpg", quality=90); NF[0] += 1
+
+
+def layer(fn):
+    L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); fn(L); return L
+
+
+def over(im, L, a):
+    if a <= 0: return im
+    l = L.copy(); l.putalpha(L.split()[-1].point(lambda v: int(v * a))); im = im.copy(); im.paste(l, (0, 0), l); return im
+
+
+def src_label(text):
+    def f(L):
+        T.BAKE = True; T.kind_label(L, text); T.BAKE = False
+    return layer(f)
+
+
+def lower3(title, sub):
+    def f(L):
+        d = ImageDraw.Draw(L); x, y = 110, 912; c = T.CREAM + (255,)
+        d.line((x, y - 80, x + 64, y - 80), fill=c, width=4); d.text((x, y - 64), title, font=T.F("serif", 60), fill=c)
+        d.text((x, y + 12), sub, font=T.F("mono", 29), fill=c)
+    return layer(f)
+
+
+def name_side(title, sub, tx):
+    def f(L):
+        d = ImageDraw.Draw(L); c = T.CREAM + (255,)
+        d.line((tx, 450, tx + 64, 450), fill=c, width=4); d.text((tx, 468), title, font=T.F("serif", 74), fill=c); d.text((tx, 566), sub, font=T.F("mono", 31), fill=c)
+    return layer(f)
+
+
+def darken_bottom(im):
+    a = np.asarray(im, float); yy = np.arange(H)[:, None]; a *= (1 - 0.45 * np.clip((yy - 700) / 380, 0, 1))[..., None]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
+def cam(plate, sc, cx, cy):
+    vw, vh = W / sc, H / sc
+    return plate.crop((int(cx - vw / 2), int(cy - vh / 2), int(cx + vw / 2), int(cy + vh / 2))).resize((W, H), Image.LANCZOS)
+
+
+def push(plate, t, dur, s1=1.05, focus=(960, 540), land=None):
+    """one push, eased so it settles on the stressed word (land, seconds into the shot) and holds there"""
+    u = ease(t / (land if land else dur)); sc = 1 + (s1 - 1) * u
+    return cam(plate, sc, W / 2 + (focus[0] - W / 2) * (1 - 1 / sc), H / 2 + (focus[1] - H / 2) * (1 - 1 / sc))
+
+
+def blend(a, b, u):
+    return Image.fromarray((a + (b - a) * u).clip(0, 255).astype(np.uint8))
+
+
+A = lambda im: np.asarray(im, float)
+T.BAKE = False
+OLD_END = wt("myself", 133.0 + SHIFT, end=True) + 3.0           # where the v4 opening ended (its frames are reused)
+END = wt("newton", 309.0, end=True) + 3.0                       # v5: to "Isaac Newton", then music alone
+ONLY = {int(x) for x in os.environ.get("ONLY", "").split(",") if x}       # patch: re-render only these shots
+SKIP_T = float(os.environ.get("SKIP_UNTIL", OLD_END if os.environ.get("REUSE_V4") else -1.0))   # resume: shots ending before this are already rendered
+S2 = SHIFT
+CUT = [0.0, 3.3, 7.2, 9.6, 12.25, 18.9, 22.35, 27.2, 31.4, 40.1, 44.0, 48.9, 52.6, 57.85, 66.85, 69.3, 74.36, 77.46, 81.5, 86.7, 90.55, 92.95, 96.95, 103.55, 106.0, 111.0, 114.1, 117.55, 120.25, 125.4, 127.8, 134.0, OLD_END,
+       147.19, 151.67, 154.21, 158.65, 161.58, 167.28, 176.04, 181.1, 184.0, 187.0, 191.6, 199.36, 205.27, 210.35, 216.41, 223.18,
+       225.93, 231.4, 237.33, 243.66, 246.11, 249.92, 255.29, 260.94, 264.6, 272.6, 277.88, 283.64, 287.44, 294.06, 300.08, 304.72, END]
+
+
+
+def run(i, kind, render, texts=(), move=None, src=None, scale="medium", foley=None, extra=None):
+    run_seg(i, CUT[i], CUT[i + 1], kind, render, texts, move, src, scale, foley, extra)
+
+
+def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="medium", foley=None, extra=None):
+    """one shot between any two times (v4: a shot of the plan may be split into a wide and a detail insert)"""
+    dur = t1 - t0
+    sl = src_label(src) if src else None
+    meta_t = [{"kind": "source_label", "text": src, "t_in": 0, "t_out": dur, "box": [1100, 58, 1824, 110], "anim": "none"}] if src else []
+    for (L, a, b, kk, txt, box) in texts: meta_t.append({"kind": kk, "text": txt, "t_in": a, "t_out": b, "box": box, "anim": "fade"})
+    for k in range(int(round(dur * FPS))):
+        if (i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3): NF[0] += 1; continue   # v5: frame already made (resume / patch)
+        t = k / FPS; fr = render(t, dur)
+        if sl: fr = over(fr, sl, 1.0)
+        for (L, a, b, kk, txt, box) in texts: fr = over(fr, L, fade(t, a, b))
+        emit(fr)
+    META["shots"].append({**(extra or {}), "id": f"D{i:02d}" + ("b" if (extra or {}).get("detail_of") else ""), "type": kind, "scale": scale, "dur": round(dur, 3), "t0": round(t0, 3),
+                          "move": move or {"kind": "locked", "scale": [1, 1], "shift_px": [0, 0], "rot": 0}, "text": meta_t})
+    if foley: FOLEY.append((t0, foley))
+    print(f"D{i:02d} {kind:15s} {t0:7.2f}-{t1:7.2f}", flush=True)
+
+
+PUSH = lambda s1: {"kind": "push", "scale": [1, s1], "shift_px": [0, 0], "rot": 0}
+LOCK = None
+
+
+def doc_shot(i, path, phrase, label, line_w, tilt, hl_word, s1=1.05, scale="medium", crop=None):
+    """DOCUMENT: push to the line; the highlighter wipes on as the narrator reaches the quoted words"""
+    mk = T.MARK; T.MARK = (255, 255, 255); a0 = A(T.DOCUMENT(path, phrase, "", line_w, crop=crop, tilt=tilt)); T.MARK = mk
+    a1 = A(T.DOCUMENT(path, phrase, "", line_w, crop=crop, tilt=tilt))
+    diff = np.abs(a1 - a0).sum(-1) > 12; ys, xs = np.nonzero(diff); x0, x1 = xs.min(), xs.max(); yc = ys.mean()
+    tw = hl_word - CUT[i]
+    def f(t, d):
+        p = ease((t - tw) / 1.3); m = (diff & (_xx <= x0 + (x1 - x0) * p))[..., None]
+        return push(Image.fromarray(np.where(m, a1, a0).clip(0, 255).astype(np.uint8)), t, d, s1, ((x0 + x1) / 2, yc))
+    run(i, "document", f, move=PUSH(s1), src=label, scale=scale, foley="page"); META["shots"][-1]["page"] = os.path.basename(path)
+
+
+
+# ---------------------------------------------------------------- v3 additions
+import onnxruntime as ort, cv2
+DEPTH = ort.InferenceSession("/home/claude/depth/model.onnx")
+MK = "/home/claude/mk/"; AI = T.SRC + "ai/"
+
+
+def depth_of(img):
+    """relative depth (1 = near) of a plate, from Depth Anything V2 small"""
+    a = np.asarray(img.convert("RGB").resize((518, 294)), np.float32) / 255
+    a = (a - [0.485, 0.456, 0.406]) / [0.229, 0.224, 0.225]
+    d = DEPTH.run(None, {"pixel_values": a.transpose(2, 0, 1)[None].astype(np.float32)})[0][0]
+    d = cv2.resize(d, (W, H)); d = (d - np.percentile(d, 2)) / max(1e-6, np.percentile(d, 98) - np.percentile(d, 2))
+    return gaussian_filter(np.clip(d, 0, 1), 3).astype(np.float32)
+
+
+def parallax(plate, depth, t, dur, dx=26, dy=0, s1=1.04):
+    """2.5D: near things drift further than far ones (camera slides and pushes a little); one move"""
+    u = ease(t / dur); sc = 1 + (s1 - 1) * u
+    yy, xx = np.mgrid[:H, :W].astype(np.float32)
+    mx = (xx - W / 2) / sc + W / 2 + (dx * (u - 0.5)) * (0.25 + depth)
+    my = (yy - H / 2) / sc + H / 2 + (dy * (u - 0.5)) * (0.25 + depth)
+    return Image.fromarray(cv2.remap(np.asarray(plate), mx.astype(np.float32), my.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT))
+
+
+def footage(clip, start, dur, crop_y=0.5, vertical=False):
+    """real moving footage (Mixkit Free License only), cropped to 16:9, graded gently toward the archive's warmth"""
+    vf = (f"crop=iw:iw*9/16:0:(ih-iw*9/16)*{crop_y}," if vertical else "") + "scale=1920:1080,fps=30,eq=saturation=0.82:contrast=1.03,colorchannelmixer=rr=1.03:bb=0.94"
+    n = int(round(dur * FPS)) + 2
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(start), "-i", MK + clip, "-vf", vf, "-frames:v", str(n), "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+    return lambda t, d: Image.fromarray(fr[min(len(fr) - 1, int(t * FPS))])
+
+
+def ai_plate(name, caption):
+    """AI reconstruction (Recraft v4.1, labelled, last resort): printed through the riso drums, captioned in ink on its own paper"""
+    im = T.ai_riso(name); d = ImageDraw.Draw(im); f = T.F("mono", 28); w_ = d.textlength(caption, font=f)
+    d.rounded_rectangle((W / 2 - w_ / 2 - 18, 968, W / 2 + w_ / 2 + 18, 1014), radius=6, fill=(236, 228, 210)); d.text((W / 2 - w_ / 2, 974), caption, font=f, fill=(40, 34, 30))
+    return im
+
+
+def cap(i, box): META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": CUT[i + 1] - CUT[i], "box": box, "anim": "print"})
+
+
+FOLEY_AT = []                                                                     # v4: sounds placed at an exact time
+
+
+def build():
+    S = T.SRC; E = S + "engr/"; P = S + "paint/"
+    eye = darken_bottom(T.PLACE(S + "eye_section_kirtland_hooper1803_wellcome.jpg", (150, 250, 2250, 1500), "", "", "", (0.5, 0.4)))
+    run(0, "place", lambda t, d: push(eye, t, d, 1.06, (960, 380)), [(lower3("Manchester, July 1844", "THE EYES OF THE DEAD MAN"), 0.4, CUT[1] - 0.35, "lower_third", "Manchester, July 1844", [110, 832, 900, 960])],
+        PUSH(1.06), "ENGRAVING · KIRTLAND, 1803", "wide")
+    sg = ai_plate("surgeon_v41.png", "THE SURGEON LOOKS THROUGH THE EYE"); sgd = depth_of(sg)
+    run(1, "reconstruction", lambda t, d: parallax(sg, sgd, t, d, 30, 0, 1.05), move={"kind": "push", "scale": [1, 1.05], "shift_px": [30, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide"); cap(1, [600, 960, 1320, 1016])
+    w0, w1 = A(T.R_window2(False)), A(T.R_window2(True)); ts = wt("scarlet", 7.0) - CUT[2]
+    run(2, "reconstruction", lambda t, d: push(blend(w0, w1, ease((t - ts) / 0.5)), t, d, 1.04, (960, 470)), move=PUSH(1.04), src="RECONSTRUCTION", scale="close"); cap(2, [600, 975, 1320, 1015])
+    doc_shot(3, S + "henry1854_p25.jpg", "in conformity with his strongly expressed wish", "HENRY, MEMOIRS OF DALTON · 1854", 1100, -1.2, wt("asked", 10.0))
+    blank = A(T.QUOTE([])); T.BAKE = True
+    cards = {4: (T.QUOTE(["Does the scarlet", "still look scarlet to him?"], kicker="MAKE YOUR GUESS"), "Does the scarlet still look scarlet to him?", True),
+             12: (T.QUOTE(["Where is the colour you see", "actually made?"], kicker="THE QUESTION"), "Where is the colour you see actually made?", True),
+             15: (T.CHAPTER("CHAPTER 1", "The flower that changed colour", "KENDAL · 1792"), "Chapter 1 The flower that changed colour Kendal 1792", False),
+             29: (T.QUOTE(["So who's right", "about this flower?"]), "So who's right about this flower?", True),
+             31: (T.QUOTE(["“… except my brother who saw it", "in the same light as myself.”"], "JOHN DALTON · 1798", size=76, italic=True), "except my brother who saw it in the same light as myself John Dalton 1798", False)}
+    T.BAKE = False
+    def card(i, a_=0.15, b_=0.2):
+        c, txt, spoken = cards[i]; c = A(c); dur = CUT[i + 1] - CUT[i]; b = dur - b_
+        run(i, "chapter_card" if i == 15 else "quote_card", lambda t, d: blend(blank, c, fade(t, a_, b)))
+        META["shots"][-1]["text"].append({"kind": "chapter_card" if i == 15 else "quote_card", "text": txt, "t_in": a_, "t_out": b, "box": [400, 380, 1520, 720], "anim": "fade", **({"spoken": True} if spoken else {})})
+    card(4)
+    por = T.PORTRAIT(S + "dalton_turner1834.jpg", None, "", "", "")
+    run(5, "portrait", lambda t, d: push(por, t, d, 1.07, (680, 330), land=wt("dalton", 19.5) - CUT[5] + 0.6),
+        [(name_side("John Dalton", "1766 – 1844", 1185), 0.42, CUT[6] - CUT[5] - 0.3, "lower_third", "John Dalton 1766 – 1844", [1185, 440, 1640, 610])], PUSH(1.07), "MEZZOTINT · C. TURNER, 1834", "medium")
+    st = [A(T.R_split3(k)) for k in range(4)]; sched = [wt("pink", 21.6), wt("sky", 22.0), wt("day", 24.0)]
+    def flw(t, d):
+        a = st[0]
+        for k, ts_ in enumerate(sched):
+            u = ease((t - (ts_ - CUT[6])) / 0.5)
+            if u > 0: a = st[k] + (st[k + 1] - st[k]) * u
+        return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    run(6, "reconstruction", flw, src="RECONSTRUCTION", scale="close"); cap(6, [500, 910, 1420, 990])
+    em = T.OBJECT(Image.open(T.EYE_MODEL).convert("RGBA").crop((206, 81, 1920, 1278)).resize((1371, 958)), "")
+    SPL7 = 29.6                                                                   # v4 detail insert: the eyepiece, on "science"
+    run_seg(7, CUT[7], SPL7, "object", lambda t, d: push(em, t, d, 1.04, (980, 300)), move=PUSH(1.04), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="medium", foley="glass", extra={"src_file": "eye_model"})
+    run_seg(7, SPL7, CUT[8], "object", lambda t, d: cam(em, 2.5 + 0.12 * ease(t / d), 790, 215), move=PUSH(1.05), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="detail", extra={"detail_of": "eye_model"})
+    jar = T.R_jar3()
+    run(8, "reconstruction", lambda t, d: push(jar, d - t, d, 1.06, (960, 560)), move={"kind": "pull", "scale": [1.06, 1], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION", scale="medium"); cap(8, [560, 900, 1360, 1012])
+    run(9, "footage", footage("4773.mp4", 2.0, CUT[10] - CUT[9]), src="FOOTAGE · A LAB TODAY", scale="wide")
+    o0, o1 = A(T.R_olo(False)), A(T.R_olo(True)); tb = wt("blue", 43.0) - CUT[10]
+    run(10, "reconstruction", lambda t, d: blend(o0, o1, ease((t - tb) / 0.6)), src="RECONSTRUCTION · AN APPROXIMATION", scale="close"); cap(10, [520, 810, 1400, 930])
+    run(11, "footage", footage("4257.mp4", 0.5, CUT[12] - CUT[11]), src="FOOTAGE", scale="close")
+    card(12)
+    th = [wt("flower", 60.0), wt("light", 61.0), wt("fluid", 61.5), wt("two", 63.0), wt("more", 63.5)]
+    SUS_SPAN = (0.5, 1.4, 0.5, 0.9, 0.9)            # the light travels; the rest print in (animated diagram, improvement 3)
+    def susf(t, d):
+        tt = CUT[13] + t
+        return T.R_path({k: ease((tt - a) / s_) for k, a, s_ in zip(("flower", "light", "fluid", "q4", "q5"), th, SUS_SPAN)})
+    run(13, "diagram", susf, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(13, [160, 730, 1760, 812])
+    pl = T.PAINTING(E + "wellcome_V0044440_pelargonium_three.jpg", (100, 150, 2025, 2500), "", (0.5, 0.25))
+    run(14, "painting", lambda t, d: push(pl, t, d, 1.06, (700, 260)), move=PUSH(1.06), src="PELARGONIUMS · COLOURED ENGRAVING, 1830s", scale="close")
+    PASS = {"aqua": 0.15, "pink": 0.5, "black": 0.85}                              # v4 chapter card: the print run (improvement 7)
+    run(15, "chapter_card", lambda t, d: T.CHAPTER_PRINT(1, "The flower that changed colour", "KENDAL · 1792", {k: ease((t - a) / 0.3) for k, a in PASS.items()}))
+    META["shots"][-1]["text"].append({"kind": "chapter_card", "text": "Chapter one The flower that changed colour Kendal 1792", "t_in": 1.0, "t_out": CUT[16] - CUT[15], "box": [250, 330, 1760, 720], "anim": "print"})
+    for k, a in PASS.items(): FOLEY_AT.append((CUT[15] + a, ("paper_handle_v1", "paper_sheet_v1", "paper_sheet_v2")[list(PASS).index(k)], -14))
+    tk = wt("kendall", 73.0) - CUT[16]
+    def mapf(t, d):
+        z = 0.62 + 0.38 * ease(t / (tk + 0.6)); r = ease((t - tk) / 0.9); y = 3700 - 260 * (1 - ease(t / (tk + 0.6)))
+        return T.MAPSHOT((1990, y), r, z)
+    run(16, "map", mapf, move={"kind": "push", "scale": [1.0, 1.61], "shift_px": [0, 0], "rot": 0}, src="BOWEN, MAP OF CUMBERLAND & WESTMORLAND · 1760", scale="wide", foley="paper")
+    kd = T.cover(E + "allom1833_kendal_from_the_castle_rose_ia.jpg", None, (0.5, 0.55), 1.06); kdd = depth_of(kd)
+    run(17, "place", lambda t, d: darken_bottom(parallax(kd, kdd, t, d, 40, 0, 1.03)), [(lower3("Kendal, Westmorland", "AUTUMN 1792"), 0.5, CUT[18] - CUT[17] - 0.35, "lower_third", "Kendal, Westmorland autumn 1792", [110, 832, 900, 960])],
+        {"kind": "drift", "scale": [1, 1.03], "shift_px": [40, 0], "rot": 0}, "ENGRAVING · KENDAL FROM THE CASTLE, 1833", "wide")
+    dc = ai_plate("dalton_candle_v41.png", "DALTON AND THE GERANIUM, 1792"); dcd = depth_of(dc)
+    run(18, "reconstruction", lambda t, d: parallax(dc, dcd, t, d, -34, 0, 1.06), move={"kind": "push", "scale": [1, 1.06], "shift_px": [34, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide", foley="candle"); cap(18, [640, 960, 1280, 1016])
+    run(19, "footage", footage("1186.mp4", 6.0, CUT[20] - CUT[19], crop_y=0.62, vertical=True), src="FOOTAGE · GERANIUMS TODAY", scale="close")
+    yd = T.PORTRAIT(E + "wellcome_V0006489_dalton_worthington_after_allen_1814.jpg", (250, 200, 1550, 1700), "", "", "", x=960)
+    run(20, "portrait", lambda t, d: push(yd, t, d, 1.05, (960, 360)), move=PUSH(1.05), src="ENGRAVING · AFTER J. ALLEN, 1814", scale="medium")
+    qm = T.cover(E + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720)); qmd = depth_of(qm)
+    SPL21 = CUT[21] + 2.4                                                          # v4 detail insert: the plain hats ("plain words"); wide holds 2.4 s (D2)
+    run_seg(21, CUT[21], SPL21, "painting", lambda t, d: parallax(qm, qmd, t, d, 30, 0, 1.03), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [30, 0], "rot": 0}, src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="wide", extra={"src_file": "quakers"})
+    run_seg(21, SPL21, CUT[22], "painting", lambda t, d: cam(qm, 2.3 + 0.1 * ease(t / d), 1450, 860), move=PUSH(1.04), src="QUAKERS' MEETING · ROWLANDSON & PUGIN, 1809", scale="detail", extra={"detail_of": "quakers"})
+    doc_shot(22, S + "henry1854_p199.jpg", "added the word day, which was the last word that was traced by his tremulous pen", "HENRY, MEMOIRS OF DALTON · 1854 · HIS LAST ENTRY", 1150, 0.6, wt("diary", 99.0 + S2), 1.05, "close")
+    run(23, "footage", footage("18312.mp4", 2.0, CUT[24] - CUT[23]), src="FOOTAGE", scale="close")
+    d0, d1 = A(T.R_day3(False)), A(T.R_day3(True)); tsky = wt("sky", 105.0 + S2) - CUT[24]
+    run(24, "reconstruction", lambda t, d: blend(d0, d1, ease((t - tsky) / 0.6)), src="RECONSTRUCTION", scale="close"); cap(24, [560, 975, 1360, 1015])
+    run(25, "footage", footage("3458.mp4", 3.0, CUT[26] - CUT[25], crop_y=0.42, vertical=True), src="FOOTAGE", scale="close")
+    doc_shot(26, S + "dalton1798_p30.jpg", "it was astonishingly changed", "DALTON, MEMOIRS OF THE LIT. & PHIL. · 1798", 1250, -1.2, wt("astonishingly", 111.0 + S2), 1.05, "medium")
+    r0, r1 = A(T.R_red(False)), A(T.R_red(True)); trd = wt("red", 115.0 + S2) - CUT[27]
+    run(27, "reconstruction", lambda t, d: blend(r0, r1, ease((t - trd) / 0.5)), src="RECONSTRUCTION", scale="close"); cap(27, [700, 975, 1220, 1015])
+    fr_ = ai_plate("friends_v41.png", "HE ASKS HIS FRIENDS"); frd = depth_of(fr_)
+    run(28, "reconstruction", lambda t, d: parallax(fr_, frd, t, d, 30, 0, 1.05), move={"kind": "push", "scale": [1, 1.05], "shift_px": [30, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide"); cap(28, [740, 960, 1180, 1016])
+    card(29, 0.12, 0.2)
+    cp = T.R_compare()
+    run(30, "reconstruction", lambda t, d: push(cp, t, d, 1.04, (960, 480)), move=PUSH(1.04), src="RECONSTRUCTION", scale="wide"); cap(30, [600, 830, 1320, 975])
+    card(31, wt("jonathan", 131.0 + S2) - CUT[31], 0.2)
+
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "doc_ext5.py")).read())
+
+
+build()
+build_ext()
+json.dump(META, open(f"{OUT}/doc_cut_meta.json", "w"), indent=1)
+
+# ---------------------------------------------------------------- sound
+SR = 48000; N = int(END * SR) + SR
+
+
+def load(p, start=0.0, dur=None):
+    args = ["ffmpeg", "-loglevel", "error", "-y", "-ss", str(start)] + (["-t", str(dur)] if dur else []) + ["-i", p, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
+    return np.frombuffer(subprocess.run(args, capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+
+
+def put(dst, a, t, gain_db=0.0):
+    i = int(t * SR); m = min(len(a), len(dst) - i)
+    if m > 0: dst[i:i + m] += a[:m] * 10 ** (gain_db / 20)
+
+
+voice = np.zeros((N, 2), np.float32)
+put(voice, load(os.path.join(VDIR, "00_eyes_paced_160wpm.mp3")), 0.0)
+put(voice, load(os.path.join(VDIR, "01_flower_paced_160wpm.mp3"), 0, wt("newton", 309.0, end=True) - CH1 + 0.6), CH1)
+fx = np.zeros((N, 2), np.float32)
+room = load(os.path.join(SFX, "SFX-014_room_tone_mk3080.wav"))
+reps = int(np.ceil(N / len(room))) + 1; room = np.tile(room, (reps, 1))[:N]
+fx += room * 10 ** (-24 / 20)                                       # room tone, far under everything (kit files ~ -20 LUFS)
+KIT = os.path.join(SFX, "SFX-028_PixabayFoleyKit/pixabay/")
+FILE = {"page": ["page_flip_v1", "paper_sheet_v1", "page_flip_v2", "paper_handle_v1", "page_flip_v3", "paper_sheet_v2", "page_turn_single"],
+        "glass": ["glass_clink"], "paper": ["paper_rustle_v1"], "candle": None}
+pauses = []
+ws = sorted((a, b) for _, a, b in WORDS)
+for (a1, b1), (a2, b2) in zip(ws, ws[1:]):
+    if a2 - b1 >= 0.35: pauses.append((b1 + 0.05, a2 - 0.05))
+used = 0; placed = []
+for t0, kind in FOLEY:
+    pz = [p for p in pauses if p[0] >= t0 - 0.05 and p[0] < t0 + 2.5]
+    if not pz: continue
+    t = pz[0][0]
+    if kind == "candle": a = load(os.path.join(SFX, "SFX-013_candle_strike_mk2590.wav")); g = -16
+    else:
+        fl = FILE[kind]; a = load(KIT + fl[used % len(fl)] + ".wav"); used += 1; g = -12 if kind != "glass" else -16
+    room_ = pz[0][1] - t; a = a[:int(max(0.3, room_ + 0.6) * SR)]
+    a[-int(0.1 * SR):] *= np.linspace(1, 0, int(0.1 * SR))[:, None]
+    put(fx, a, t, g); placed.append((round(t, 2), kind))
+for t, fn, g in FOLEY_AT:
+    a = load(KIT + fn + ".wav")[:int(0.9 * SR)]; a[-int(0.15 * SR):] *= np.linspace(1, 0, int(0.15 * SR))[:, None]; put(fx, a, t, g); placed.append((round(t, 2), fn))
+print("foley", placed)
+act = voice + fx
+from scipy.io import wavfile
+wavfile.write(f"{OUT}/act_audio.wav", SR, act.astype(np.float32)); wavfile.write(f"{OUT}/voice.wav", SR, voice.astype(np.float32))
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{OUT}/f/%05d.jpg", "-i", f"{OUT}/act_audio.wav", "-t", f"{NF[0] / FPS:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", f"{OUT}/act.mp4"], check=True)
+brk_a = wt("blue", 106.5 + SHIFT, end=True) + 0.1; brk_b = wt("tonight", 107.0 + SHIFT) - 0.05
+last = wt("newton", 309.0, end=True)
+json.dump({"break": [brk_a, brk_b], "lift": last, "end": END, "frames": NF[0]}, open(f"{OUT}/mixplan.json", "w"))
+print("BREAK", brk_a, brk_b, "LIFT", last, "END", END)

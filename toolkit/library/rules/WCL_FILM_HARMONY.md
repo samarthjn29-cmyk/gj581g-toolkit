@@ -91,3 +91,11 @@ Labels on things (a portrait's name, a jar's year) are the same small brass plat
 ## Detail inserts and the chapter print run (Sam, 8 Dec 2026, points 6 and 7)
 - **D2b detail inserts:** right after a wide or medium shot of a picture, a 1.2-3 s close-up of the same picture (a face, the hats, the eyepiece) on the word it shows. Marked `scale: "detail"`, `detail_of` the parent's `src_file`; the checker fails an insert that does not follow its own picture. About one per 30-40 s; never on documents or cards.
 - **The chapter card is a print run** (`doc_test.CHAPTER_PRINT`): cream paper; the drums print in one at a time, the sheet sliding the last few px into register: aqua numeral, then the chapter's subject (its own period plate) in pink + key, then the black key with the type (CHAPTER ONE, the title in two serif lines, place · date). Each pass has a paper sound (paper_handle, paper_sheet x2, -14 dB). Every chapter uses it, changing only the number, the subject and the words; the title is readable for at least 4 s.
+
+## Perception reconstructions on real pictures (9 Dec 2026, the first 5 minutes)
+- What Dalton *reports seeing* is shown on the real thing, never redrawn: the real photo or plate on the archive ground, then recoloured to his report (`doc_test.seen_as`: the object's own light and shade carried in one colour, DRAB or CHERRY). Used for the stockings, the laurel leaf and the sealing wax.
+- Optics are simulated as optics: blue glass is a real multiply (`BLUE_GLASS` = 0.30, 0.48, 1.0) slid over the 1812 cherries plate (`R_blueglass`), never a tint painted on.
+- These are reconstructions: RECONSTRUCTION tab plus a caption on a paper tab. A changing caption is never crossfaded (the two tabs double up); keep one caption and fade in one extra line of serif words.
+- Diagrams (8-in-100 grid, colour names, the prism's band, the eye's fluids) stay riso prints, from the four drums only: red = pink + yellow, green = aqua + yellow, blue = aqua + a little pink.
+- The through-line map continues on Kitchin's 1794 map: the route draws in a deeper saffron (the pale highlighter vanishes on yellowed paper), earlier rings stay, and the new place is ringed on its word.
+- Long builds resume: `SKIP_UNTIL=<t>` skips shots already rendered, and `ONLY=i,j` re-renders only those shots (doc_cut5.py).
