@@ -9,6 +9,7 @@ window.__cap3 = async function (STEP, NAME, WINS) {
     for (let i = 0; i < 180; i++) {
       v = document.querySelector('video'); if (v) { v.muted = true; v.volume = 0; }
       if (!p.classList.contains('ad-showing') && v && v.duration > 60) break;
+      if (p.classList.contains('ad-showing') && v && v.paused) v.play().catch(() => {});   // 9 Dec: a paused pre-roll never counts down
       const s = document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern'); if (s) s.click();
       await new Promise(r => setTimeout(r, 1000));
     }
@@ -18,7 +19,7 @@ window.__cap3 = async function (STEP, NAME, WINS) {
     const c = document.createElement('canvas'); c.width = 480; c.height = 270; const g = c.getContext('2d');
     const s2 = document.createElement('canvas'); s2.width = 64; s2.height = 36; const g2 = s2.getContext('2d', { willReadFrequently: true });
     const seek = t => new Promise(r => { const h = () => { v.removeEventListener('seeked', h); setTimeout(r, 250); }; v.addEventListener('seeked', h); v.currentTime = t; setTimeout(r, 5000); });
-    const out = [];
+    const out = window.__OUT = [];   // 9 Dec: kept in the page, so a dropped download can be retried from window.__BLOB
     for (let t = 1; t < dur - 1; t += STEP) {
       await seek(t);
       if (p.classList.contains('ad-showing')) { t -= STEP; await new Promise(r => setTimeout(r, 2000)); const s = document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern'); if (s) s.click(); continue; }
@@ -37,7 +38,7 @@ window.__cap3 = async function (STEP, NAME, WINS) {
     }
     F.status = 'saving';
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ dur, frames: out, cuts: F.cuts })], { type: 'application/json' }));
-    a.download = NAME + '.json'; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 15000));
+    window.__BLOB = a.href; a.download = NAME + '.json'; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 15000));
     F.status = 'done'; F.done = true;
   } catch (e) { F.err = String(e); F.status = 'error'; }
 };
