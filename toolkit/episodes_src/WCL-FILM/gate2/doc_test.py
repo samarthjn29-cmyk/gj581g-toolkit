@@ -127,6 +127,8 @@ def riso_print(layers, seed=1):
     out = np.ones((H, W, 3))
     for k, (cov, drum) in enumerate(layers):
         c = nshift(cov.astype(float), OFFSET[drum][::-1], order=1, mode="constant")
+        if drum != "black":                                                         # v7 (Sam, 9 Dec: "colour spilling outside the border"):
+            c = np.maximum(c * np.clip(gaussian_filter((cov > 0.02).astype(float), 0.8) * 2.0, 0, 1), cov * 0.85)   # misregistration stays inside the shape (no spill, no paper sliver)
         n, low, un = _grain(seed, k)                                               # the same grain as before, made once (speed)
         c = np.clip(c * (1 + 0.14 * n + 0.035 * low), 0, 1) * (un > 0.012 * c)
         t = np.array(RISO[drum], float) / 255
@@ -282,13 +284,18 @@ def flower_cov(h):
     keep = tidy(keep, (redness > 0.06) | (lum < bg.mean() - 40))
     from scipy.ndimage import binary_dilation as _bd                                # the flower is near-symmetric: its clean left
     cx_ = keep.shape[1] // 2; mir = keep[:, ::-1]                                    # half limits the right, where the plate is stained
-    keep[:, cx_:] &= _bd(mir, iterations=14)[:, cx_:]
+    keep[:, cx_:] &= _bd(mir, iterations=2)[:, cx_:]
     hh, ww = keep.shape; yy_, xx_ = np.mgrid[:hh, :ww]                              # v6 review: the plate's crop cuts the lower
     stem = binary_dilation((f[..., 1] > f[..., 0] + 6) & (yy_ > 0.8 * hh), iterations=4)   # petal flat and leaves a stem stub: round the
     band = (np.abs(xx_ - 0.513 * ww) < 0.20 * hh) & (yy_ > 0.86 * hh)                 # petal off and drop the green stem
     circ = np.hypot(xx_ - 0.513 * ww, yy_ - 0.771 * hh) < 0.219 * hh
     keep = keep & ~stem & ~(band & ~circ)
     keep = binary_opening(keep, iterations=2)
+    from scipy.ndimage import binary_opening as _bo, label as _lb                 # v7 (Sam, 9 Dec: "Check the area around geranium flower"):
+    rr = max(2, int(round(hh * 0.014))); yk, xk = np.mgrid[-rr:rr + 1, -rr:rr + 1]  # no stain shards or spikes on the edge:
+    keep = _bo(keep, structure=(xk ** 2 + yk ** 2) <= rr * rr)                    # open with a disc 1.4% of the flower,
+    lb_, n_ = _lb(keep); keep = lb_ == (np.argmax(np.bincount(lb_.ravel())[1:]) + 1) if n_ else keep   # keep the flower only,
+    keep = gaussian_filter(keep.astype(float), max(1.0, hh * 0.006)) > 0.5       # and smooth the outline
     key = np.clip((120 - lum) / 70, 0, 1) * (redness < 0.35) * keep
     col = np.clip(redness * 1.25 + np.clip((bg.mean() - lum) / 160, 0, 1) * (redness > 0.12), 0, 1) * keep
     global LAST_KEEP; LAST_KEEP = gaussian_filter(keep.astype(float), 0.8)
