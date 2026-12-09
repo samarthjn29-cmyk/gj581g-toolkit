@@ -107,6 +107,23 @@ def check(meta):
         if not 3.0 <= m <= 5.0: warns.append(f"chapter: D16 story shots average {m:.1f}s (band 3-5 s)")
         if meta.get("ref_mean_shot") and m > 1.5 * meta["ref_mean_shot"]:
             fails.append(f"chapter: D16 story shots average {m:.1f}s, more than 1.5x chapter 1 ({meta['ref_mean_shot']:.1f}s)")
+    # Colour-science demonstrations (styles/COLOUR_SCIENCE_VISUALS_STUDY_2026-12-09.md; Sam, 9 Dec 2026: "Yes" to A and C)
+    for x in shots:
+        d = x.get("demo")
+        if not d: continue
+        has_cap = any(t["kind"] in ("print_label", "lower_third") for t in x.get("text", []))
+        if d == "probe":   # D17 (A): L/M/S curves print in spoken order, then a probe prints the mixed colour as a dot
+            if x.get("type") != "diagram" or not x.get("build"): fails.append(f"{x['id']}: D17 a probe demo is a diagram held build")
+            if not 15 <= x["dur"] <= 30: fails.append(f"{x['id']}: D17 probe demo lasts {x['dur']:.1f}s (band 15-30 s)")
+            if not has_cap: fails.append(f"{x['id']}: D17 probe demo needs a printed caption")
+        elif d == "surround":   # D18 (C): one patch held still while only its surround changes; pixels checked by patch-hold-check.py
+            if not 20 <= x["dur"] <= 40: fails.append(f"{x['id']}: D18 surround test lasts {x['dur']:.1f}s (band 20-40 s)")
+            if not x.get("patch_box") or not x.get("patch_rgb"): fails.append(f"{x['id']}: D18 needs patch_box and patch_rgb for patch-hold-check.py")
+            if not has_cap: fails.append(f"{x['id']}: D18 needs the caption that says the patch has not changed")
+        else: fails.append(f"{x['id']}: unknown demo {d} (only probe, surround)")
+    for d, n in (("probe", 1), ("surround", 1)):
+        k = sum(1 for x in shots if x.get("demo") == d)
+        if k > n: fails.append(f"chapter: {d} demo used {k} times (max {n} a chapter)")
     locked = sum(1 for s in shots if s.get("move", {}).get("kind") == "locked") / max(1, len(shots))
     if len(shots) >= 8 and locked < 0.2: warns.append(f"film: only {locked:.0%} of shots are locked (aim >= 20%)")
     return fails, warns
