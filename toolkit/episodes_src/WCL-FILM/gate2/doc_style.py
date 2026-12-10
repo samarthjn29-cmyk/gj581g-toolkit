@@ -28,7 +28,7 @@ _EDGE = np.clip((_e - 30 - 9 * _noise(5, 23) - 6 * _noise(1.5, 24)) / 10, 0, 1)[
 del _yy, _xx, _e
 
 
-def cyan(im, keep_colour=True, edge=True, negative=False):
+def cyan(im, keep_colour=True, edge=True, negative=False, sat0=0.12):
     """a frame as a cyanotype: light = paper left white, dark = Prussian blue; saturated story colours overprint.
     negative=True for a printed plate (dark lines on paper): contact-printed, its lines come out white on blue"""
     rgb = np.asarray(im.convert("RGB"), np.float32)
@@ -39,7 +39,7 @@ def cyan(im, keep_colour=True, edge=True, negative=False):
     out = PRUSSIAN * (1 - a) + CREAMW * a
     if keep_colour:
         sat = (rgb.max(-1) - rgb.min(-1)) / 255
-        m = gaussian_filter(np.clip((sat - 0.12) / 0.16, 0, 1), 1.2)[..., None].astype(np.float32)
+        m = gaussian_filter(np.clip((sat - sat0) / 0.16, 0, 1), 1.2)[..., None].astype(np.float32)
         out = out * (1 - m) + rgb * m
     if edge: out = out * _EDGE + CREAMW * (1 - _EDGE)
     return Image.fromarray(out.clip(0, 255).astype(np.uint8))

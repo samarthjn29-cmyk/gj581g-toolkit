@@ -110,19 +110,19 @@ def D_crucis(u):
     b1 = ray_cov(bx, hy, p2[0] - 90, p2[1], g("blue"), 34); LIT = np.maximum(LIT, b1); A += b1 * 0.95; P += b1 * 0.12
     if g("prism2"):
         LIT = np.maximum(LIT, prism_cov(*p2, 120, fill=True) * g("prism2") * 0.55); K = np.maximum(K, prism_cov(*p2, 120) * g("prism2"))
-    sh = g("should") * (1 - g("stays"))
+    sh = g("should") * (1 - 0.45 * g("cross"))                                                    # v3.1 (Sam): the struck beams stay, dimmed, under the X
     for k, (dy, d_) in enumerate(((-230, "pink"), (-120, "yellow"))):                                     # v3: both above the real (bent) beam                                              # what it 'should' do
-        r = ray_cov(p2[0] + 90, p2[1], 1720, p2[1] + dy, sh, 8, dash=True); LIT = np.maximum(LIT, r * 0.7); {"pink": P, "yellow": Y}[d_][:] += r
-    xu = g("through") * g("should") * (1 - g("stays") * 0.6)                                            # v3 review: the 'should' beams are crossed out
+        r = ray_cov(p2[0] + 90, p2[1], 1720, p2[1] + dy, g("should"), 8, dash=True) * (sh / max(g("should"), 1e-6)); LIT = np.maximum(LIT, r * 0.7); {"pink": P, "yellow": Y}[d_][:] += r
+    xu = g("cross") * g("should")                                            # v3 review: the 'should' beams are crossed out
     if xu > 0:                                                                                            # as the real beam comes through, so they never read as the result
-        xx = draw(lambda d: (d.line((1450, hy - 270, 1450 + 180 * min(1, xu * 2), hy - 270 + 190 * min(1, xu * 2)), fill=255, width=14),     # an X through both
-                             d.line((1630, hy - 270, 1630 - 180 * max(0, min(1, xu * 2 - 1)), hy - 270 + 190 * max(0, min(1, xu * 2 - 1))), fill=255, width=14)))
+        xx = draw(lambda d: (d.line((1470, hy - 210, 1470 + 180 * min(1, xu * 2), hy - 210 + 190 * min(1, xu * 2)), fill=255, width=14),     # an X on both beams
+                             d.line((1650, hy - 210, 1650 - 180 * max(0, min(1, xu * 2 - 1)), hy - 210 + 190 * max(0, min(1, xu * 2 - 1))), fill=255, width=14)))
         LIT = np.maximum(LIT, xx * 0.95)
     b2 = ray_cov(p2[0] + 90, p2[1] + 10, 1740, p2[1] + 130, g("through"), 34); LIT = np.maximum(LIT, b2); A += b2 * 0.95; P += b2 * 0.12   # bent, still blue
     B = B * (1 - LIT)
-    B = label_cut(B, "BLUE", 960, hy - 50, 30, g("blue")); B = label_cut(B, "STILL BLUE", 1520, hy - 40, 30, g("stays"))
-    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 150, p1[1] + 50, 26, 1.0)
-    B = label_cut(B, "IF THE GLASS MADE COLOUR?", 1500, hy - 300, 30, sh)
+    B = label_cut(B, "BLUE", 960, hy - 50, 30, g("blue")); B = label_cut(B, "STILL BLUE", 1560, hy + 165, 30, g("stays"))
+    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 128, p1[1] - 46, 26, 1.0)                                           # v3.1 (Sam): above the beam, clear of the prism
+    B = label_cut(B, "IF THE GLASS MADE COLOUR?", 1500, hy - 300, 30, g("should"))
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "THE CRUCIAL EXPERIMENT", 32)
 
 

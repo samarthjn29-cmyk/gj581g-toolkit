@@ -252,7 +252,7 @@ def build23():
     META["shots"][-1]["text"].append(quote(4, ["White light is pure.", "The glass changes it,", "and that makes the colours."], s4, dict(kicker="THE OLD IDEA", size=80), t0=s4)[1])
     doc_shot(5, S + "newton1672_p3078.jpg", "Experimentum Crucis", "NEWTON'S FIRST PAPER · PHIL. TRANS., 1672", 1100, 0.6, wt("crucial", 44.0), 1.05, "close", isolate=True, mode="pan")
     f6, b6 = keyed(6, D_crucis, {"board": (wt("hole", 48.0), 0.6), "blue": (wt("blue", 49.5), 0.8), "prism2": (wt("second", 51.8), 0.6),
-                                 "should": (wt("should", 55.5), 1.0), "through": (wt("doesnt", 58.0), 0.8), "stays": (wt("doesnt", 58.0) + 0.5, 0.4)})
+                                 "should": (wt("should", 55.5), 1.0), "through": (wt("it", 58.16), 0.45), "cross": (wt("it", 58.16), 0.3), "stays": (wt("doesnt", 58.44), 0.3)})   # v3.1: the X is whole by 58.5 s and holds to the cut
     run(6, "diagram", DS.cy(drift(f6, dx=0, dy=90)), move=PAN(1.07, 0, 90), src="RECONSTRUCTION · THE CRUCIAL EXPERIMENT", scale="wide", extra={"build": b6}); cap(6, CAPB)
     pg7 = doc_shot(7, S + "newton1672_p3082.jpg", "obstinately retained its colour", "", 1250, -0.6, wt("obstinately", 60.0), 1.05, "medium", isolate=True, go=False, mode="pan")
     s7 = fr(wt("stubborn", 66.0) - 0.3); f7b, m7b = quote(7, ["Stubborn stuff, light."], s7 + 0.1, dict(size=96), t0=s7)
@@ -285,7 +285,7 @@ def build23():
         u = {"sort": ease((tt - wt("prism", 76.0)) / 0.9), "slots": ease((tt - wt("sorting", 78.5)) / 1.4),
              "merge": ease((tt - ta) / 0.9) * (1 - ease((tt - tsp) / 0.9))}
         return L_.pulses(D_sort(u), LIFE["segs"], tt)
-    run(9, "diagram", DS.cy(f9), src="RECONSTRUCTION · SORTING", scale="wide", extra={"build": sorted(round(x - CUT[9], 2) for x in (wt("prism", 76.0), wt("sorting", 78.5), ta, tsp))}); cap(9, CAPB)
+    run(9, "diagram", DS.cy(f9, sat0=0.05), src="RECONSTRUCTION · SORTING", scale="wide", extra={"build": sorted(round(x - CUT[9], 2) for x in (wt("prism", 76.0), wt("sorting", 78.5), ta, tsp))}); cap(9, CAPB)
     rw = T.cover(S + "glass_rainbow_hollos_exstrom.jpg", None, (0.5, 0.45)); s10 = fr(CUT[11] - 2.9)
     RWL = "PHOTO TODAY · R. & S. HOLLOS / EXSTROM, CC BY 4.0"
     run(10, "object", lambda t, d: panc(rw, t, d, 1.25, (780, 560), (1140, 560)), move=PAN(1.25, 360), src=RWL, scale="medium")
@@ -421,9 +421,9 @@ def build23():
     def f31(t, d):
         im = blend(w1, w0, ease((t - tdl + 0.2) / 0.6) * (1 - ease((t - tdn) / 0.5)))
         im = L_.sway(im, CUT[31] + t, (960, 440), 3.4, 5.0)
-        im = over(cam(im, 1.32, 900 + 120 * ease(t / d), 470), ECC, 1.0); im = over(im, ifl, min(ease((t - 0.4) / 0.35), 1 - ease((t - tdn) / 0.3)))
+        im = over(cam(im, 1.75, 900 + 120 * ease(t / d), 450), ECC, 1.0)          # v3.1: closer than D30 (not the same composition twice); im = over(im, ifl, min(ease((t - 0.4) / 0.35), 1 - ease((t - tdn) / 0.3)))
         return over(im, RQ, ease((t - twa + 0.1) / 0.4))
-    run(31, "reconstruction", f31, move=PAN(1.32, 120), src="RECONSTRUCTION · THE SECOND EYE", scale="close", extra={"build": [round(tdl, 2), round(tdn, 2), round(twa, 2)]})
+    run(31, "reconstruction", f31, move=PAN(1.75, 120), src="RECONSTRUCTION · THE SECOND EYE", scale="close", extra={"build": [round(tdl, 2), round(tdn, 2), round(twa, 2)]})
     cap(31, [400, 990, 1520, 1024]); META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "was as great as ever", "t_in": round(twa + 0.3, 2), "t_out": round(CUT[32] - CUT[31] - 0.2, 2), "box": [110, 370, 500, 660], "anim": "print", "spoken": True})
     FOLEY_AT.append((CUT[31] + tdn, "paper_sheet_v1", -22))
     ey = T.cover(S + "photo/unsplash_In4XVKhYaiI_eye_v2osk.jpg", None, (0.5, 0.45))
