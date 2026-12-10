@@ -121,7 +121,7 @@ def D_crucis(u):
     b2 = ray_cov(p2[0] + 90, p2[1] + 10, 1740, p2[1] + 130, g("through"), 34); LIT = np.maximum(LIT, b2); A += b2 * 0.95; P += b2 * 0.12   # bent, still blue
     B = B * (1 - LIT)
     B = label_cut(B, "BLUE", 960, hy - 50, 30, g("blue")); B = label_cut(B, "STILL BLUE", 1520, hy - 40, 30, g("stays"))
-    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 130, p1[1] + 50, 26, 1.0)
+    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 150, p1[1] + 50, 26, 1.0)
     B = label_cut(B, "IF THE GLASS MADE COLOUR?", 1500, hy - 300, 30, sh)
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "THE CRUCIAL EXPERIMENT", 32)
 

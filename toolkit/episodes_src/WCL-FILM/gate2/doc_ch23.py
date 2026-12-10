@@ -253,7 +253,7 @@ def build23():
     doc_shot(5, S + "newton1672_p3078.jpg", "Experimentum Crucis", "NEWTON'S FIRST PAPER · PHIL. TRANS., 1672", 1100, 0.6, wt("crucial", 44.0), 1.05, "close", isolate=True, mode="pan")
     f6, b6 = keyed(6, D_crucis, {"board": (wt("hole", 48.0), 0.6), "blue": (wt("blue", 49.5), 0.8), "prism2": (wt("second", 51.8), 0.6),
                                  "should": (wt("should", 55.5), 1.0), "through": (wt("doesnt", 58.0), 0.8), "stays": (wt("doesnt", 58.0) + 0.5, 0.4)})
-    run(6, "diagram", DS.cy(drift(f6)), move=PAN(1.07, 120), src="RECONSTRUCTION · THE CRUCIAL EXPERIMENT", scale="wide", extra={"build": b6}); cap(6, CAPB)
+    run(6, "diagram", DS.cy(drift(f6, dx=0, dy=90)), move=PAN(1.07, 0, 90), src="RECONSTRUCTION · THE CRUCIAL EXPERIMENT", scale="wide", extra={"build": b6}); cap(6, CAPB)
     pg7 = doc_shot(7, S + "newton1672_p3082.jpg", "obstinately retained its colour", "", 1250, -0.6, wt("obstinately", 60.0), 1.05, "medium", isolate=True, go=False, mode="pan")
     s7 = fr(wt("stubborn", 66.0) - 0.3); f7b, m7b = quote(7, ["Stubborn stuff, light."], s7 + 0.1, dict(size=96), t0=s7)
     # v3: a cut-paper collage (Newton, hand-coloured; his plate as a cyanotype; his own words cut from the page) replaces the third page shot
