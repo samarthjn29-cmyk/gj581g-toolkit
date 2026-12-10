@@ -51,7 +51,7 @@ def inset(im, k=0.93, pad=14):
     c.paste(im.convert("RGB").resize((w, h), Image.LANCZOS), ((W - w) // 2, (H - h) // 2)); return c
 
 
-def cy(fn, k=0.93, **kw):
+def cy(fn, k=0.9, **kw):
     """wrap a shot renderer so every frame prints as a cyanotype"""
     pad = 240 if kw.get("negative") else 14
     return lambda t, d: cyan(inset(fn(t, d), k, pad) if k < 1 else fn(t, d), **kw)
@@ -72,7 +72,12 @@ def wash(im, regions, strength=0.62, seed=5):
     """regions: [(mask (h, w) 0..1, colour)]; the wash pools at its edges and the engraved line stays on top"""
     base = np.asarray(im.convert("RGB"), np.float32) / 255; h, w = base.shape[:2]
     L = base.mean(-1, keepdims=True); out = base.copy(); r = np.random.default_rng(seed)
-    for k, (m, col) in enumerate(regions):
+    ink = None
+    for k, reg in enumerate(regions):
+        m, col = reg[0], reg[1]
+        if len(reg) > 2 and reg[2] == "ink":                                                     # v3 review: a coat wash follows the engraved hatching,
+            if ink is None: ink = np.clip(gaussian_filter(1 - L[..., 0], 9) * 3.2 - 0.25, 0, 1)   # so its edge is the drawing's edge, not a polygon
+            m = m * ink
         mm = m * (0.85 + 0.3 * gaussian_filter(r.normal(0, 1, (h, w)), 10))
         rim = np.clip(gaussian_filter(m, 2) - gaussian_filter(m, 9), 0, 1) * 1.6                   # pigment pools at the edge
         kk = np.clip(mm + rim * 0.5, 0, 1)[..., None] * strength

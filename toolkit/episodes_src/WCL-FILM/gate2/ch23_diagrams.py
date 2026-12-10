@@ -76,22 +76,22 @@ def fan(P, A, Y, x0, y0, x1, ys, us, w=12, n=7):
 def D_room(u):
     g = lambda k: cl(u.get(k, 0))
     B = np.full((H, W), 0.55 + 0.35 * g("dark")); P, A, Y, K, LIT = Z(), Z(), Z(), Z(), Z()
-    hx, hy, px, py, wx = 150, 360, 860, 560, 1680
+    hx, hy, px, py, wx = 150, 380, 860, 420, 1680                                  # v3 review: prism physics (apex up: all colours bend down)
     sh = draw(lambda d: d.rectangle((100, 200, 200, 560), outline=255, width=8)); LIT = np.maximum(LIT, sh * 0.85)   # the shutter
     if g("hole"):
         hole = draw(lambda d: d.ellipse((hx - 16, hy - 16, hx + 16, hy + 16), fill=255)); LIT = np.maximum(LIT, hole * g("hole")); Y += hole * g("hole")
-    LIT = np.maximum(LIT, ray_cov(hx, hy, px - 120, py - 40, g("beam"), 12))                                      # one thin beam
+    LIT = np.maximum(LIT, ray_cov(hx, hy, px - 62, py - 24, g("beam"), 12))                                      # one thin beam
     if g("prism"):
         LIT = np.maximum(LIT, prism_cov(px, py, 130, fill=True) * g("prism") * 0.55); K = np.maximum(K, prism_cov(px, py, 130) * g("prism"))
     if g("band"):
-        LIT = np.maximum(LIT, fan(P, A, Y, px + 90, py + 20, wx, (250, 830), g("band"), 14))
-        wall = Z(); wall[200:880, wx:wx + 70] = 1; LIT = np.maximum(LIT, wall * g("band"))
-        xs = np.linspace(0, 1, 680)
+        LIT = np.maximum(LIT, fan(P, A, Y, px + 60, py - 24, wx, (480, 880), g("band"), 14))
+        wall = Z(); wall[430:930, wx:wx + 70] = 1; LIT = np.maximum(LIT, wall * g("band"))
+        xs = np.linspace(0, 1, 500)
         for i, d_ in enumerate(("pink", "aqua", "yellow")):
-            col = np.array([spec_rgb(x)[i] for x in xs]); band = Z(); band[200:880, wx:wx + 70] = col[:, None] * g("band")
+            col = np.array([spec_rgb(x)[i] for x in xs]); band = Z(); band[430:930, wx:wx + 70] = col[:, None] * g("band")
             {"pink": P, "aqua": A, "yellow": Y}[d_][:] = np.maximum({"pink": P, "aqua": A, "yellow": Y}[d_], band)
     B = B * (1 - LIT)
-    B = label_cut(B, "RED", wx + 35, 175, 30, g("red")); B = label_cut(B, "VIOLET", wx + 35, 912, 30, g("violet"))
+    B = label_cut(B, "RED", wx + 35, 402, 30, g("red")); B = label_cut(B, "VIOLET", wx + 35, 960, 30, g("violet"))
     B = label_cut(B, "SHUTTER", 150, 600, 26, 1.0)
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "NEWTON'S DARK ROOM, 1666", 31)
 
@@ -100,10 +100,10 @@ def D_room(u):
 def D_crucis(u):
     g = lambda k: cl(u.get(k, 0))
     B = np.full((H, W), 0.9); P, A, Y, K, LIT = Z(), Z(), Z(), Z(), Z()
-    p1, bx = (300, 500), 720; hy = int(380 + 360 * spec_rgb_index(0.78)); p2 = (1180, hy)
-    LIT = np.maximum(LIT, ray_cov(30, p1[1], p1[0] - 90, p1[1], 1.0, 18))                                              # sunlight in
+    p1, bx = (300, 470), 720; hy = int(540 + 320 * spec_rgb_index(0.78)); p2 = (1180, hy)       # v3 review: the fan bends down
+    LIT = np.maximum(LIT, ray_cov(30, p1[1], p1[0] - 60, p1[1], 1.0, 18))                                              # sunlight in
     LIT = np.maximum(LIT, prism_cov(*p1, 110, fill=True) * 0.55); K = np.maximum(K, prism_cov(*p1, 110))
-    LIT = np.maximum(LIT, fan(P, A, Y, p1[0] + 70, p1[1] + 10, bx, (380, 740), 1.0, 10))                              # the spread colours
+    LIT = np.maximum(LIT, fan(P, A, Y, p1[0] + 58, p1[1], bx, (540, 860), 1.0, 10))                              # the spread colours
     if g("board"):
         brd = draw(lambda d: (d.rectangle((bx - 14, 220, bx + 14, hy - 22), fill=255), d.rectangle((bx - 14, hy + 22, bx + 14, 900), fill=255)))
         LIT = np.maximum(LIT, brd * g("board")); K = np.maximum(K, brd * g("board") * 0.25)
@@ -115,12 +115,13 @@ def D_crucis(u):
         r = ray_cov(p2[0] + 90, p2[1], 1720, p2[1] + dy, sh, 8, dash=True); LIT = np.maximum(LIT, r * 0.7); {"pink": P, "yellow": Y}[d_][:] += r
     xu = g("through") * g("should") * (1 - g("stays") * 0.6)                                            # v3 review: the 'should' beams are crossed out
     if xu > 0:                                                                                            # as the real beam comes through, so they never read as the result
-        xx = draw(lambda d: d.line((1520, hy - 250, 1520 + 120 * xu, hy - 250 + 200 * xu), fill=255, width=12))     # one cream strike through both
+        xx = draw(lambda d: (d.line((1450, hy - 270, 1450 + 180 * min(1, xu * 2), hy - 270 + 190 * min(1, xu * 2)), fill=255, width=14),     # an X through both
+                             d.line((1630, hy - 270, 1630 - 180 * max(0, min(1, xu * 2 - 1)), hy - 270 + 190 * max(0, min(1, xu * 2 - 1))), fill=255, width=14)))
         LIT = np.maximum(LIT, xx * 0.95)
     b2 = ray_cov(p2[0] + 90, p2[1] + 10, 1740, p2[1] + 130, g("through"), 34); LIT = np.maximum(LIT, b2); A += b2 * 0.95; P += b2 * 0.12   # bent, still blue
     B = B * (1 - LIT)
     B = label_cut(B, "BLUE", 960, hy - 50, 30, g("blue")); B = label_cut(B, "STILL BLUE", 1520, hy - 40, 30, g("stays"))
-    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 150, p1[1] - 50, 26, 1.0)
+    B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 112, p1[1] - 50, 26, 1.0)
     B = label_cut(B, "IF THE GLASS MADE COLOUR?", 1500, hy - 300, 30, sh)
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "THE CRUCIAL EXPERIMENT", 32)
 
@@ -162,18 +163,18 @@ def D_sort(u):
     LIT = np.maximum(LIT, prism_cov(px, py, 120, fill=True) * 0.55); K = np.maximum(K, prism_cov(px, py, 120))
     inside = g("merge")
     for k in range(n):
-        x = k / (n - 1); p, a, y_ = spec_rgb(x); yt = 200 + 680 * x
-        r = ray_cov(px + 80, py, slots_x, yt, g("sort"), 26); LIT = np.maximum(LIT, r); P += r * p; A += r * a; Y += r * y_
+        x = k / (n - 1); p, a, y_ = spec_rgb(x); yt = 440 + 470 * x                              # v3 review: bent down, red least
+        r = ray_cov(px + 60, py - 10, slots_x, yt, g("sort"), 26); LIT = np.maximum(LIT, r); P += r * p; A += r * a; Y += r * y_
         ys = py - 45 + 90 * x                                                          # the strand inside the incoming beam
         st = ray_cov(60, ys, px - 95, py - 6 + 12 * x, 1.0, 12) * inside; P += st * p; A += st * a; Y += st * y_
         if g("slots"):
-            box = draw(lambda d, yt=yt: d.rectangle((slots_x, yt - 38, slots_x + 300, yt + 38), fill=255)) * cl(g("slots") * 7 - k)
+            box = draw(lambda d, yt=yt: d.rectangle((slots_x, yt - 34, slots_x + 300, yt + 34), fill=255)) * cl(g("slots") * 7 - k)
             LIT = np.maximum(LIT, box); P += box * p * 0.9; A += box * a * 0.9; Y += box * y_ * 0.9
     beam = draw(lambda d: d.polygon([(60, py - 16 - 40 * inside), (px - 95, py - 10), (px - 95, py + 10), (60, py + 16 + 40 * inside)], fill=255))
     LIT = np.maximum(LIT, beam * (1 - 0.35 * inside))
     B = B * (1 - LIT)
     for k, nm in enumerate(NAMES):
-        B = np.clip(B + T.text_cov(nm, T.F("mono", 26), slots_x + 150, 200 + 680 * k / 6) * 0.9 * cl(g("slots") * 7 - k), 0, 1)
+        B = np.clip(B + T.text_cov(nm, T.F("mono", 26), slots_x + 150, 440 + 470 * k / 6) * 0.9 * cl(g("slots") * 7 - k), 0, 1)
     B = label_cut(B, "SUNLIGHT", 300, py - 90, 28, 1 - inside); B = label_cut(B, "ALL OF THEM, ALL ALONG", 330, py - 110, 28, inside)
     cap_ = "THE PRISM SORTS THE RAYS" if g("slots") > 0.05 else "SUNLIGHT THROUGH A PRISM"
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], cap_, 34)
@@ -331,14 +332,15 @@ def D_tint(u):
     B = np.full((H, W), 0.9); P, A, Y, K, LIT = Z(), Z(), Z(), Z(), Z(); ex, ey, er = 1260, 540, 360
     o = _eye_outline(ex, ey, er); LIT = np.maximum(LIT, o)
     jel = draw(lambda d: d.ellipse((ex - er + 40, ey - er + 40, ex + er - 40, ey + er - 40), fill=255))
-    A += jel * 0.75 * g("tint"); LIT = np.maximum(LIT, jel * 0.55 * g("tint"))
+    LIT = np.maximum(LIT, jel * 0.55 * g("tint")); RM = Z()
     n = 7; filt = g("filter")
     for k in range(n):
         x = k / (n - 1); p, a, y_ = spec_rgb(x); y0 = ey - 150 + 300 * x
         r = ray_cov(60, 220 + 640 * x, ex - er + 60, y0, g("rays"), 30)                   # into the eye
         stop = 1.0 - cl((0.55 - x) * 3) * filt                                          # red..yellow stop at the jelly
-        r2 = ray_cov(ex - er + 60, y0, ex + er - 50, ey - 60 + 120 * x, g("rays") * stop, 22)
-        for rr in (r, r2): LIT = np.maximum(LIT, rr); P += rr * p; A += rr * a; Y += rr * y_
+        r2 = ray_cov(ex - er + 60, y0, ex + er - 50, ey - 10 + 20 * x, g("rays") * stop, 22)   # v3 review: the rays that get through converge on the back
+        for rr in (r, r2): LIT = np.maximum(LIT, rr); P += rr * p; A += rr * a; Y += rr * y_; RM = np.maximum(RM, rr)
+    A += jel * 0.75 * g("tint") * (1 - np.clip(RM * 1.2, 0, 1))                          # v3 review: the jelly prints around the rays, so a ray keeps its colour
     B = B * (1 - LIT)
     B = label_cut(B, "A BLUE JELLY?", ex, ey - er - 50, 32, g("tint")); B = label_cut(B, "THE RED END STOPS HERE", 560, 150, 30, filt)
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "IF THE JELLY WERE TINTED, SOME RAYS WOULD NEVER ARRIVE", 41)

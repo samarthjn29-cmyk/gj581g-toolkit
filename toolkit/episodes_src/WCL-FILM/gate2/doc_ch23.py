@@ -47,7 +47,7 @@ def fr(t): return round(t * FPS) / FPS
 
 
 CH3 = fr(LE["f2-25"] + 0.55)
-EYE27 = (610, 515, 115, 66)                                       # his eye in the profile crop
+EYE27 = (560, 520, 112, 62)                                                   # in the engraving's own pixels (the closed lid spans x 480-640, y 480-560)                                       # his eye in the profile crop
 B = [0.0, 4.7, c("f2-02"), c("f2-03"), c("f2-05"), c("f2-06"), c("f2-07"), c("f2-09"), c("f2-11"), c("f2-12"), c("f2-15"),
      c("f2-16"), c("f2-17"), c("f2-18"), fr(min(wt("kind", 116.0) - 0.5, c("f2-19") - 2.45)), c("f2-19"), c("f2-20"), c("f2-21"), c("f2-22"), c("f2-24"),
      c("f2-25"), CH3, fr(O3 - 0.2), c("f3-02"), c("f3-03"), c("f3-04"), c("f3-05"), c("f3-06"), c("f3-07"), c("f3-08"),
@@ -240,7 +240,7 @@ def build23():
         return L_.motes(im, [(185, 150), (620, 120), (620, 640), (185, 590)], tt, n=90, seed=7)
     f3_, b3_ = keyed(3, D_room, {"dark": (wt("darkens", 15.5), 0.9), "hole": (wt("hole", 17.5), 0.5), "beam": (wt("beam", 21.0), 1.0),
                                  "prism": (wt("prism", 23.3), 0.6), "band": (wt("band", 26.7), 1.4), "red": (wt("red", 28.7), 0.4), "violet": (wt("violet", 29.4), 0.4)},
-                    post=lambda im, t, d: cam(leak(im, CUT[3] + t) if CUT[3] + t < wt("beam", 21.0) + 1.0 else L_.motes(im, [(150, 330), (760, 480), (760, 560), (150, 390)], CUT[3] + t, n=60) if CUT[3] + t > wt("beam", 21.0) else im,
+                    post=lambda im, t, d: cam(leak(im, CUT[3] + t) if CUT[3] + t < wt("beam", 21.0) + 1.0 else L_.motes(im, [(150, 345), (800, 370), (800, 425), (150, 415)], CUT[3] + t, n=60) if CUT[3] + t > wt("beam", 21.0) else im,
                                                          1.08, 889 + 36 * ease(t / d), 552 - 30 * ease(t / d)))      # the room drifts while it darkens: never idle before the beam
     run(3, "diagram", DS.cy(f3_), move=PAN(1.08, 36, -30), src="RECONSTRUCTION · NEWTON'S ROOM", scale="wide", extra={"build": b3_}); cap(3, CAPB)
     FOLEY_AT.append((wt("hole", 17.5), "paper_handle_v2", -22))
@@ -264,11 +264,11 @@ def build23():
                               DS.mask_poly(nw.size, Q_([(80, 330), (120, 250), (300, 260), (300, 360), (90, 360)]), 6)])
     nw = DS.wash(T.grade(nw), [(DS.mask_ellipse(nw.size, tuple(v * kn - o for v, o in zip((138, 108, 213, 203), (100, 90, 100, 90))), 7), (228, 176, 146)),   # face
                                (DS.mask_poly(nw.size, Q_([(108, 100), (150, 65), (222, 70), (262, 120), (258, 250), (228, 245), (214, 205), (138, 205), (110, 255), (98, 200)]), 7), (172, 148, 118)),  # wig
-                               (DS.mask_poly(nw.size, Q_([(80, 335), (118, 258), (165, 248), (190, 300), (250, 245), (300, 285), (300, 355), (220, 378), (90, 362)]), 7), (126, 58, 54)),  # coat
+                               (DS.mask_poly(nw.size, Q_([(80, 335), (118, 258), (165, 248), (190, 300), (250, 245), (300, 285), (300, 355), (220, 378), (90, 362)]), 14), (126, 58, 54), "ink"),  # coat
                                (DS.mask_ellipse(nw.size, tuple(v * kn - o for v, o in zip((40, 35, 315, 375), (100, 90, 100, 90))), 10) * (1 - nfig), (176, 196, 210))], strength=0.58)
     pn = DS.piece(nw, 800, -3.0, seed=3)
     pp = DS.piece(DS.cyan(p4, keep_colour=False, edge=False, negative=True).crop((900, 120, 1880, 760)), 330, 4.0, seed=4, torn="top")
-    pa = DS.piece(pgf.crop((1316, 456, 1694, 548)), 104, 1.5, border=10, torn="none", seed=5)
+    pa = DS.piece(pgf.crop((1342, 456, 1694, 548)), 104, 1.5, border=10, torn="none", seed=5)
     pb = DS.piece(pgf.crop((0, 526, 552, 604)), 96, -1.0, border=10, torn="none", seed=6)
     t_ob = wt("obstinately", 60.0) - CUT[7]; G7 = T._ground()
     col7 = lambda t, d: L_.glint(slide(G7, [(pn, (-500, 560), (560, 545), 0.0, 0.9), (pp, (1420, -320), (1400, 300), 0.5, 0.9),
@@ -380,9 +380,11 @@ def build23():
     NTAB = layer(lambda L: (ImageDraw.Draw(L).rounded_rectangle((110, 120, 560, 196), radius=8, fill=(16, 14, 12, 225)),
                             ImageDraw.Draw(L).text((335, 158), "they look normal", font=T.F("serif_i", 48), fill=T.CREAM + (255,), anchor="mm")))
     def f27(t, d):
-        im = panc(pf, t, d, 1.1, (900, 560), (1020, 540)).convert("RGBA"); u = ease((t - tey + 0.2) / 0.7)
-        if u > 0: L = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ring27(L, u); im = Image.alpha_composite(im, L)
-        return over(im.convert("RGB"), NTAB, ease((t - tno + 0.1) / 0.35))
+        u = ease((t - tey + 0.2) / 0.7); base = pf
+        if u > 0:                                                          # Sam, 10 Dec: the ring is drawn on the engraving, round his eye, so it pans with him
+            base = pf.convert("RGBA"); L = Image.new("RGBA", base.size, (0, 0, 0, 0)); ring27(L, u); base = Image.alpha_composite(base, L).convert("RGB")
+        im = panc(base, t, d, 1.1, (900, 560), (1020, 540))
+        return over(im, NTAB, ease((t - tno + 0.1) / 0.35))
     run(27, "portrait", f27, move=PAN(1.1, 120), src="JOHN DALTON · ENGRAVING · WELLCOME COLLECTION", scale="close", extra={"build": [round(tey, 2), round(tno, 2)]})
     META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "they look normal", "t_in": round(tno, 2), "t_out": round(CUT[28] - CUT[27] - 0.3, 2), "box": [110, 120, 560, 196], "anim": "fade", "spoken": True})
     FOLEY_AT.append((CUT[27] + tey, "pen_stroke_v1", -20))
@@ -428,7 +430,7 @@ def build23():
     run(32, "object", lambda t, d: pull_(ey, t, d, 1.32, (1010, 560)), move=PULL(1.32), src="PHOTO TODAY · V2OSK / UNSPLASH", scale="close")   # from the iris, out to the eye
     tw_ = wt("wrong", 277.6)
     run(33, "diagram", lambda t, d: cam(L_.pulses(DG.board(("flower", "light", "fluid"), {"fluid": ease((CUT[33] + t - tw_) / 0.5)}), BOARD_SEGS, CUT[33] + t),
-                                        1.5, 900 + 180 * ease(t / d), 520), move=PAN(1.5, 180), src="RECONSTRUCTION · THE SUSPECTS", scale="close",   # v3: close on the fluid's tick
+                                        1.5, 780 + 160 * ease(t / d), 520), move=PAN(1.5, 160), src="RECONSTRUCTION · THE SUSPECTS", scale="close",   # v3: close on the fluid's tick
         extra={"build": [round(tw_ - CUT[33], 2)], "returns": "board", "adds": "Dalton's fluid ticked: wrong"}); cap(33, [160, 730, 1760, 812])
     FOLEY_AT.append((tw_ + 0.1, "pen_stroke_v1", -20))
     hl = ["You can be completely sure of what you see,", "and completely wrong about why."]
@@ -438,14 +440,14 @@ def build23():
     bri = T.grade(Image.open(E + "wellcome_V0000766_brewster_croll.jpg").convert("RGB").crop((250, 120, 1560, 1560))); bri = bri.resize((int(bri.width * 880 / bri.height), 880), Image.LANCZOS)
     fig_ = np.maximum.reduce([DS.mask_ellipse(bri.size, (270, 150, 545, 470), 6), DS.mask_poly(bri.size, [(100, 500), (200, 440), (300, 390), (560, 410), (660, 560), (660, 880), (100, 880)], 6)])
     bri = DS.wash(bri, [(DS.mask_ellipse(bri.size, (338, 250, 492, 452), 7), (228, 172, 142)),                                                             # skin
-                        (DS.mask_poly(bri.size, [(110, 500), (200, 450), (300, 400), (380, 470), (425, 560), (470, 470), (560, 420), (640, 560), (640, 800), (130, 800)], 7), (66, 92, 122)),   # coat
+                        (DS.mask_poly(bri.size, [(110, 500), (200, 450), (300, 400), (380, 470), (425, 560), (470, 470), (560, 420), (640, 560), (640, 800), (130, 800)], 16), (66, 92, 122), "ink"),   # coat
                         (DS.mask_ellipse(bri.size, (30, 40, 770, 850), 10) * (1 - fig_), (214, 194, 156))], strength=0.55)                         # v3: hand-coloured
     brr = Image.merge("RGBA", (*bri.split(), Image.new("L", bri.size, 255))).rotate(-1.0, expand=True, resample=Image.BICUBIC); G35 = T._ground()
-    run(35, "portrait", lambda t, d: slide(G35, [(brr, (700, 1560), (700, 545), 0.05, 1.0)], t), [(name_side("David Brewster", "SCIENTIST OF LIGHT", 1185), 0.45, CUT[36] - CUT[35] - 0.35, "lower_third", "David Brewster scientist of light", [1185, 440, 1760, 610])],
+    run(35, "portrait", lambda t, d: slide(G35, [(brr, (700, 1600), (700, 590), 0.05, 1.0)], t), [(name_side("David Brewster", "SCIENTIST OF LIGHT", 1185), 0.45, CUT[36] - CUT[35] - 0.35, "lower_third", "David Brewster scientist of light", [1185, 440, 1760, 610])],
         LOCKM, "ENGRAVING · F. CROLL · WELLCOME COLLECTION", "medium", extra={"build": [0.05, 1.05]})
     doc_shot(36, S + "henry1854_p203.jpg", "deficient sensorial or perceptive power", "RANSOME AND BREWSTER · IN W. HENRY, 1854", 1250, -0.6, wt("deficient", 296.5), 1.05, "close", isolate=True, mode="pan")
     rt = T.cover(S + "photo/wellcome_B0006228_retina_optic_disc_mowat_ccby.jpg", None, (0.5, 0.5))
-    RTL = "PHOTO TODAY · THE BACK OF AN EYE · F. MOWAT, WELLCOME COLLECTION, CC BY"
+    RTL = "PHOTO TODAY · THE BACK OF AN EYE · STAINED, FALSE COLOUR · F. MOWAT, WELLCOME COLLECTION, CC BY"
     run(37, "object", lambda t, d: panc(rt, t, d, 1.3, (760, 540), (1160, 540)), move=PAN(1.3, 400), src=RTL, scale="medium")
     svt = tall(E + "wellcome_V0001450_statue_late_dr_dalton.jpg", (0, 0, 1600, 2199), 1000); SVL = "STATUE OF THE LATE DR DALTON · ENGRAVING · WELLCOME COLLECTION"
     # v3: the funeral as a cut-paper collage: the town (Winkles' street, a narrow strip) under the statue made for him
@@ -455,7 +457,7 @@ def build23():
     dsl.text((380, 82), "JOHN DALTON", font=T.F("serif", 56), fill=(24, 22, 20), anchor="mm"); dsl.text((380, 158), "DIED 27 JULY 1844 · AGED 77", font=T.F("mono", 30), fill=(24, 22, 20), anchor="mm")
     psl = DS.piece(slip, 200, -4.0, border=6, torn="none", seed=12)
     G38 = T._ground()
-    col38 = lambda t, d: slide(G38, [(pst, (-900, 640), (720, 660), 0.0, 1.0), (ps_, (1420, 1700), (1380, 540), 0.5, 1.1), (psl, (640, -200), (640, 300), 3.6, 0.8)], t, drift=(8.0, -3.0))
+    col38 = lambda t, d: slide(G38, [(pst, (-900, 640), (720, 660), 0.0, 1.0), (ps_, (1420, 1740), (1380, 585), 0.5, 1.1), (psl, (640, -200), (640, 300), 3.6, 0.8)], t, drift=(8.0, -3.0))
     run(38, "collage", col38, [(lower3("Manchester", "HIS FUNERAL · 12 AUGUST 1844"), 0.5, CUT[39] - CUT[38] - 0.35, "lower_third", "Manchester his funeral 12 August 1844", [110, 832, 900, 960])],
         LOCKM, "STATUE OF THE LATE DR DALTON · ROYAL INSTITUTION, AFTER WINKLES · WELLCOME COLLECTION", "medium", extra={"build": [0.0, 0.5, 3.6]})
     f39, b39 = keyed(39, memo(DG.D_crowd, res=400), {"crowd": (CUT[39] + 0.1, 1.6), "few": (wt("few", 317.8), 0.5), "ring": (wt("taken", 319.8), 0.6)},
