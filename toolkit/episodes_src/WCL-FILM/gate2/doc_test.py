@@ -761,7 +761,7 @@ def _eye_sketch():
     return cov(o), cov(fl), cov(ln)
 
 
-def R_path(p):
+def R_path(p, numbers=True):
     """p: progress 0..1 per beat: flower, light, fluid, q4, q5 (each suspect prints as it is named).
     Everything in the dark is lit paper cut out of the night ink (the reconstruction rule); the light travels from the
     candle (off-frame, left) to the flower, then as the flower's pink light into the eye and on, further in."""
@@ -792,7 +792,7 @@ def R_path(p):
         LIT = np.maximum(LIT, m * g("flower")); put(K, key * g("flower"), fx, fy); put(P, col * g("flower"), fx, fy)
     labels = [("flower", "THE FLOWER", fx), ("light", "THE LIGHT", PATH_XY["light"]), ("fluid", "THE FLUID", ex), ("q4", "FURTHER IN", rx), ("q5", "FURTHER STILL", bx)]
     for i, (k, t, x) in enumerate(labels):
-        if g(k): LIT = np.maximum(LIT, np.maximum(text_cov(str(i + 1), F("mono", 30), x, 752), text_cov(t, F("mono", 28), x, 796)) * g(k))
+        if g(k): LIT = np.maximum(LIT, np.maximum(text_cov(str(i + 1), F("mono", 30), x, 752) if numbers else 0, text_cov(t, F("mono", 28), x, 796)) * g(k))   # numbers=False: v3 review, "2 THE LIGHT" before "1 THE FLOWER" read as an error
     B = B * (1 - LIT)
     return recon([(B, "black"), (Yg, "yellow"), (Yl, "yellow"), (A_, "aqua"), (P, "pink"), (K, "black")], 13, label="RECONSTRUCTION · THE SUSPECTS")
 

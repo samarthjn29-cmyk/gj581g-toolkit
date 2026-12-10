@@ -111,13 +111,17 @@ def D_crucis(u):
     if g("prism2"):
         LIT = np.maximum(LIT, prism_cov(*p2, 120, fill=True) * g("prism2") * 0.55); K = np.maximum(K, prism_cov(*p2, 120) * g("prism2"))
     sh = g("should") * (1 - g("stays"))
-    for k, (dy, d_) in enumerate(((-150, "pink"), (150, "yellow"))):                                              # what it 'should' do
+    for k, (dy, d_) in enumerate(((-230, "pink"), (-120, "yellow"))):                                     # v3: both above the real (bent) beam                                              # what it 'should' do
         r = ray_cov(p2[0] + 90, p2[1], 1720, p2[1] + dy, sh, 8, dash=True); LIT = np.maximum(LIT, r * 0.7); {"pink": P, "yellow": Y}[d_][:] += r
+    xu = g("through") * g("should") * (1 - g("stays") * 0.6)                                            # v3 review: the 'should' beams are crossed out
+    if xu > 0:                                                                                            # as the real beam comes through, so they never read as the result
+        xx = draw(lambda d: d.line((1520, hy - 250, 1520 + 120 * xu, hy - 250 + 200 * xu), fill=255, width=12))     # one cream strike through both
+        LIT = np.maximum(LIT, xx * 0.95)
     b2 = ray_cov(p2[0] + 90, p2[1] + 10, 1740, p2[1] + 130, g("through"), 34); LIT = np.maximum(LIT, b2); A += b2 * 0.95; P += b2 * 0.12   # bent, still blue
     B = B * (1 - LIT)
     B = label_cut(B, "BLUE", 960, hy - 50, 30, g("blue")); B = label_cut(B, "STILL BLUE", 1520, hy - 40, 30, g("stays"))
     B = label_cut(B, "A HOLE IN A BOARD", bx, 940, 26, g("board")); B = label_cut(B, "SUNLIGHT", 150, p1[1] - 50, 26, 1.0)
-    B = label_cut(B, "IF THE GLASS MADE COLOUR", 1500, 360, 24, sh)
+    B = label_cut(B, "IF THE GLASS MADE COLOUR?", 1500, hy - 300, 30, sh)
     return finish(B, [(P, "pink"), (A, "aqua"), (Y, "yellow"), (K, "black")], "THE CRUCIAL EXPERIMENT", 32)
 
 
@@ -220,7 +224,7 @@ def D_choose(u):
     m = Z(); T.put(m, fkeep, *F1); LIT = np.maximum(LIT, m); T.put(K, fk, *F1); T.put(P, fc, *F1)
     for tgt in (L1, F1):
         for dx in (-60, 0, 60):
-            LIT = np.maximum(LIT, ray_cov(140, 140, tgt[0] + dx, tgt[1] - 170, g("rays"), 6) * 0.8)
+            LIT = np.maximum(LIT, ray_cov(140, 140, tgt[0] + dx, tgt[1] - 95, g("rays"), 6) * 0.8)
     for k, (dx, dy) in enumerate(((-260, -150), (-300, 40), (-220, 220))):                                     # what comes back
         r = ray_cov(L1[0] - 90, L1[1], L1[0] + dx, L1[1] + dy, g("leaf"), 9); LIT = np.maximum(LIT, r * 0.5); A += r * 0.6; Y += r * 0.7
         r = ray_cov(F1[0] + 110, F1[1], F1[0] - dx, F1[1] + dy, g("flower"), 9); LIT = np.maximum(LIT, r * 0.5); P += r * 0.9
@@ -234,12 +238,14 @@ def D_choose(u):
 def board(cleared=(), ticks=None, tag=None, tag_u=0.0, ring=0.0):
     """the film's suspects board (T.R_path, all five printed); each cleared suspect gets a cobalt pencil tick
     (the film's marking colour); ticks: progress per cleared suspect; tag: a cobalt line of words under the board"""
-    base = np.asarray(T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1}), float)
+    base = np.asarray(T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1}, numbers=False), float)
     pos = {"flower": T.PATH_XY["flower"][0], "light": T.PATH_XY["light"], "fluid": T.PATH_XY["eye"][0], "q4": T.PATH_XY["retina"][0], "q5": T.PATH_XY["brain"][0]}
     dm_ = np.zeros((H, W))
     for s in cleared:                                                                 # v8: a cleared suspect fades back into the ink
         u = cl((ticks or {}).get(s, 1.0)); x = int(pos[s]); dm_[260:670, max(0, x - 150):x + 150] = np.maximum(dm_[260:670, max(0, x - 150):x + 150], u)
-    if cleared: base *= (1 - 0.45 * gaussian_filter(dm_, 28))[..., None]
+    if cleared:                                                                       # v3 review: dim only the printed marks (no grey box)
+        low = np.minimum(base, gaussian_filter(base, (24, 24, 0))); k_ = (0.55 * gaussian_filter(dm_, 10))[..., None]
+        base = low + (base - low) * (1 - k_)
     m = np.zeros((H, W))
     for k, s in enumerate(cleared):
         u = cl((ticks or {}).get(s, 1.0))

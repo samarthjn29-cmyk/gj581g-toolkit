@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from skimage import color
 
 FPS = 30
-REAL = {"document", "painting", "portrait", "place", "object", "map", "footage"}
+REAL = {"document", "painting", "portrait", "place", "collage", "object", "map", "footage"}
 MADE = {"reconstruction", "diagram", "quote_card", "chapter_card", "burst"}
 
 

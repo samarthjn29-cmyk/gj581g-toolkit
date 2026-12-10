@@ -171,3 +171,22 @@ Measured on chapters 2-3 v1: 48% of the time nothing visibly moved for 0.5 s or 
 - **The move kit** (`doc_ch23.py`, one helper each): `panc` (pan or tilt across a picture; `tall()` makes a tall plate for a tilt down a page or a print), `pull_` (start close, pull back to reveal the whole), `rack` (the plane of focus travels through the depth map), `slide` (things arrive and settle while the camera rests), `doc_shot(mode="pan"|"pull")` (the camera reads along the underlined line, or pulls back from it). A map may still fly in.
 - **Things move while the camera rests** (`doc_life.py`): light pulses travel along every ray a diagram has drawn; dust turns in a beam; a glint sweeps across glass and metal; a held object sways in the hand; a crowd files past. Drawn in the film's own light (cream, the riso drums), never a new look.
 - D16 (story pace) no longer counts shots whose camera travels (pan, tilt, pull, rack): like builds, they are paced by their motion and checked by D22.
+
+## Three print styles beside the linocut (Sam, 10 Dec 2026: "apply new art style of cyanotype, cut paper collage and hand colouring")
+Each style treats material the film already uses, on the same paper, grain and type. The style follows the story's world, never decoration. The code is in `gate2/doc_style.py`.
+- **Cyanotype = Newton's optics.** Use it for the chapter-2 optics diagrams, Newton's plates, and Dalton's idea "in Newton's terms" (D19).
+  - The ground is Prussian blue, and lit lines are left as white paper.
+  - The story colours (spectrum, flower pink, sunlight) overprint in their own colour.
+  - The picture sits inset inside a coated sheet with a brushed edge.
+  - A printed plate prints as a negative (`negative=True`): white lines on blue.
+  - Tags and captions sit on top in the film's mono.
+- **Cut-paper collage = people and places.** Use it for Newton's words (D07), the funeral (D38), and where the fragments went (D41).
+  - Real archive pieces are cut with a paper margin, one torn edge and a real drop shadow.
+  - They arrive one by one on the spoken word (each arrival is a build, D2c) and keep drifting.
+  - At most one collage every 60 s.
+  - A collage may hold a cyanotype or a hand-coloured piece.
+- **Hand colouring = engraved portraits.** It is on Dalton's profile (D27), Brewster (D35), and Newton in the D07 collage.
+  - Period watercolour washes are laid by hand-drawn regions: skin, coat, sky.
+  - The wash pools at its edges, and the engraved line stays on top.
+  - Never wash a whole frame as a filter. Paintings keep their own colours.
+- **Untouched:** the suspects board, the chapter cards and the opening's linocut prints stay in the film's own riso style. They are the through-line.

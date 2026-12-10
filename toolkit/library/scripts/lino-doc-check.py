@@ -8,7 +8,7 @@ W, H = 1920, 1080
 SAFE = (96, 54, W - 96, H - 54)
 FADE = 8 / 30
 EXCLUSIVE = {"lower_third", "quote_card", "chapter_card", "pull_quote", "number"}
-TYPES = {"burst", "footage", "map", "place", "document", "portrait", "painting", "object", "reconstruction", "diagram", "quote_card", "chapter_card", "footage"}
+TYPES = {"burst", "footage", "map", "place", "collage", "document", "portrait", "painting", "object", "reconstruction", "diagram", "quote_card", "chapter_card", "footage"}
 
 
 def need(words, kind):                             # D4: time fully visible to read it (a name or place is a glance)
