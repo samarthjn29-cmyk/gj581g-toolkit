@@ -190,7 +190,7 @@ def build_ext():
     run(58, "reconstruction", lambda t, d: T.R_blueglass(np.clip((t - tdl + 0.6) / 0.9, 0, 1), close=True, lab=np.clip((t - tdl + 0.6) / 0.9, 0, 1)), src="RECONSTRUCTION · THROUGH BLUE GLASS", scale="close", extra={"keep_tab": True}); cap(58, [560, 960, 1360, 1016])
     # 59-64: the wish, the question, Newton
     ds = T.PORTRAIT(S + "dalton_stephenson1842_litphil_wellcome.jpg", (80, 120, 1180, 1350), "", "", "", h=1000, x=960)
-    jr = T.R_jar3(); s59 = CUT[60] - 2.42                                 # v6 review: shorter portrait; the jar returns on "asks for his eyes"
+    jr = capt(cam(T.R_jar3(dry=True, caption=False), 2.6, 960, 840), "HIS EYES, TO BE EXAMINED AFTER HE DIES"); s59 = CUT[60] - 2.42                                 # v6 review: shorter portrait; the jar returns on "asks for his eyes"
     split(59, s59, dict(kind="portrait", render=lambda t, d: cam(ds, 1.12, 960, 483 + 112 * ease(t / d)), move={"kind": "tilt", "scale": [1.12, 1.12], "shift_px": [0, 112], "rot": 0}, src="ENGRAVING · J. STEPHENSON, 1842", scale="medium"),
           dict(kind="reconstruction", render=lambda t, d: push(jr, t, d, 1.04, (960, 560)), move=PUSH(1.04), src="RECONSTRUCTION", scale="medium"))
     META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-1]["dur"], "box": [560, 900, 1360, 1012], "anim": "print"})
@@ -207,15 +207,18 @@ def build_ext():
         ta = s61 + t; out = 1 - ease((t - (d - 0.2)) / 0.2) if t > d - 0.2 else 1.0
         return T.QUOTE_WORDS(nl, [ease((ta - x) / 0.3) * out for x in ntw], size=96)
     split(61, s61, dict(kind="diagram", render=lambda t, d: push(Image.fromarray(allp.astype(np.uint8)), t, d, 1.03, (960, 500)), move=PUSH(1.03), src="RECONSTRUCTION · THE SUSPECTS", scale="wide"),
-          dict(kind="quote_card", render=f61b))
+          dict(kind="diagram", render=lambda t, d: capt(Image.fromarray(np.maximum(A(f61b(t, d)), A(cam(Image.fromarray(allp.astype(np.uint8)), 1.03 + 0.05 * ease(t / d), 960, 500)) * 0.4).astype(np.uint8)), "THE SUSPECTS"),
+               move=MOVE_V["drift"], src="RECONSTRUCTION · THE SUSPECTS", extra={"keep_tab": True}))        # v8 (D21): the words on the dimmed board, not a bare card
     META["shots"][-2]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-2]["dur"], "box": [160, 730, 1760, 812], "anim": "print"})
-    META["shots"][-1]["text"].append({"kind": "quote_card", "text": "Not colour names. Not paint.", "t_in": nlast - s61, "t_out": META["shots"][-1]["dur"] - 0.2, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
+    META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-1]["dur"], "box": [600, 980, 1320, 1020], "anim": "print"})
+    META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "Not colour names. Not paint.", "t_in": nlast - s61, "t_out": META["shots"][-1]["dur"] - 0.2, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
     onlyf = A(T.R_path({"flower": 1})); tfs = wt("first", 297.5) - CUT[62]
     def f62(t, d):
         u = ease((t - tfs) / 0.8); return blend(allp, allp * 0.4 + onlyf * 0.6, u)      # v6 review: no push; the others dim
-    run(62, "diagram", f62, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"); cap(62, [160, 730, 1760, 812])
+    run(62, "diagram", f62, src="RECONSTRUCTION · THE SUSPECTS", scale="wide", extra={"returns": "board", "adds": "the flower singled out, the others dim"}); cap(62, [160, 730, 1760, 812])
+    # v8: Newton's plate prints as a cyanotype (the film's style for Newton's optics)
     nx = T.cover(E + "wellcome_V0004278_newton_optical_experiments.jpg", (150, 167, 2238, 1341)); nxd = depth_of(nx)      # v6 review: no plate margins
-    run(63, "painting", lambda t, d: parallax(T.anim_beam(nx, t), nxd, t, d, -26, 0, 1.04), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [26, 0], "rot": 0}, src="NEWTON'S OPTICAL EXPERIMENTS · ENGRAVING · WELLCOME COLLECTION", scale="wide")
+    run(63, "painting", DS.cy(lambda t, d: parallax(T.anim_beam(nx, t), nxd, t, d, -26, 0, 1.04)), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [26, 0], "rot": 0}, src="NEWTON'S OPTICAL EXPERIMENTS · ENGRAVING · WELLCOME COLLECTION", scale="wide")
     nw = T.cover(PP + "wellcome_thornhill_newton_oil.jpg", (330, 300, 2070, 2400), (0.5, 0.32))
     tn = wt("isaac", 309.5) - CUT[64]
     run(64, "portrait", lambda t, d: push(nw, t, d, 1.07, (960, 400), land=tn + 0.6),

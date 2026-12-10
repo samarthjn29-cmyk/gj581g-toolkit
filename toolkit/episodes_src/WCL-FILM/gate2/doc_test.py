@@ -761,7 +761,7 @@ def _eye_sketch():
     return cov(o), cov(fl), cov(ln)
 
 
-def R_path(p, numbers=True):
+def R_path(p, numbers=False):                                      # v8 (Sam, 10 Dec): no suspect numbers anywhere (2 before 1 read as an error)
     """p: progress 0..1 per beat: flower, light, fluid, q4, q5 (each suspect prints as it is named).
     Everything in the dark is lit paper cut out of the night ink (the reconstruction rule); the light travels from the
     candle (off-frame, left) to the flower, then as the flower's pink light into the eye and on, further in."""

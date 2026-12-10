@@ -30,6 +30,7 @@ src = src.replace("    for k in range(n if n is not None else int(round(dur * FP
 STILLS = bool(os.environ.get("STILLS"))
 assert "CUT = []" in src and "ch_ = 2" in src and "if PLAN or" in src
 exec(src)
+VARY.clear(); DRIFTL.clear()                                                    # the opening's v8 move list is for the opening only
 FOLEY_AT = []
 exec(open(os.path.join(HERE, "doc_ext5.py")).read())          # helpers only (_pin, _chip, ROUTE, KIT_MAP); build_ext is not called
 import ch23_diagrams as DG
@@ -313,12 +314,26 @@ def build23():
     run(15, "object", lambda t, d: slide(G15, [(lf, (-320, 600), (600, 560), max(0.0, tge + 0.5), 1.0), (gr, (2240, 520), (1330, 560), max(0.0, tge - 0.35), 1.0)], t), move=LOCKM,
         src="PHOTOGRAPHS · A GERANIUM, A LAUREL LEAF", scale="wide", extra={"build": [round(max(0.0, tge - 0.35), 2), round(tge + 0.5, 2)]})
     f16, b16 = keyed(16, D_choose, {"sun": (CUT[16] + 0.1, 0.8), "rays": (wt("send", 123.5), 1.0), "leaf": (wt("leaf", 127.0), 0.7),
-                                    "flower": (wt("geranium", 128.7), 0.7), "paints": (wt("neither", 130.5), 0.5)})
-    run(16, "diagram", DS.cy(drift(f16, dx=-120)), move=PAN(1.07, -120), src="RECONSTRUCTION · WHAT A THING SENDS BACK", scale="wide", extra={"build": b16}); cap(16, CAPB)
+                                    "flower": (wt("geranium", 128.7), 0.7)})
+    # v8 (Sam, 10 Dec 2026: the new styles): "Neither paints the light. Each chooses from it." -> a colour separation in light
+    s16 = fr(wt("neither", 130.5) - 0.25); gsep = T._rgba(S + "geranium_stang_flowerhead_cutout.png", 560)
+    t3 = [wt("neither", 130.5) - s16 + 0.1 + 0.35 * k for k in range(3)]; tsum = wt("each", 132.5) - s16
+    def f16b(t, d):
+        im = DS.separation(gsep, [ease((t - a_) / 0.45) for a_ in t3], ease((t - tsum) / 0.6))
+        return capt(cam(im, 1.02 + 0.04 * ease(t / d), 960, 540), "ONE GERANIUM, AS THREE LIGHTS")
+    split(16, s16, dict(kind="diagram", render=DS.cy(drift(f16, dx=-120)), move=PAN(1.07, -120), src="RECONSTRUCTION · WHAT A THING SENDS BACK", scale="wide", extra={"build": b16}),
+          dict(kind="diagram", render=f16b, move={"kind": "push", "scale": [1.02, 1.06], "shift_px": [0, 0], "rot": 0} if False else {"kind": "drift", "scale": [1.02, 1.06], "shift_px": [0, 0], "rot": 0},
+               src="RECONSTRUCTION · THREE LIGHTS", scale="medium", extra={"build": [round(x, 2) for x in t3] + [round(tsum, 2)]}))
+    for _m in META["shots"][-2:]: _m["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": _m["dur"], "box": [500, 980, 1420, 1020], "anim": "print"})
     cd1, cd0 = A(T.R_candle3(1.0)), A(T.R_candle3(0.62)); tbl = wt("blue", 136.0) - CUT[17]
     clab = tlayer("by candle:\nless blue to choose from", T.F("serif_i", 44), 1560, 380)
-    run(17, "reconstruction", lambda t, d: over(T.candle_flicker(blend(cd1, cd0, ease((t - tbl) / 0.8)), t, 0, 420), clab, ease((t - (wt("by", 138.3) - CUT[17] - 0.2)) / 0.4)),
-        src="RECONSTRUCTION · BY CANDLE", scale="medium", foley="candle", extra={"build": [round(tbl, 2), round(wt("by", 138.3) - CUT[17] - 0.2, 2)]}); cap(17, CAPB)
+    # v8: the magic lantern: the geranium painted on a glass slide, thrown by the lantern's flame; its light turns from daylight to flame
+    gl17 = Image.new("RGB", (840, 840), (238, 230, 206)); g17 = T._rgba(S + "geranium_stang_flowerhead_cutout.png", 560); gl17.paste(g17, (140, 150), g17)
+    def f17(t, d):
+        u = ease((t - tbl) / 0.8); warm = tuple(np.array((250, 246, 238)) * (1 - u) + np.array((255, 190, 112)) * u)
+        return over(capt(DS.lantern(gl17, CUT[17] + t, warm=warm, cx=820 + int(60 * ease(t / d))), "A GERANIUM, BY FLAME LIGHT"), clab, ease((t - (wt("by", 138.3) - CUT[17] - 0.2)) / 0.4))
+    run(17, "reconstruction", f17, move={"kind": "drift", "scale": [1, 1], "shift_px": [60, 0], "rot": 0},
+        src="RECONSTRUCTION · A LANTERN SLIDE", scale="medium", foley="candle", extra={"build": [round(tbl, 2), round(wt("by", 138.3) - CUT[17] - 0.2, 2)]}); cap(17, CAPB)
     tf, tl_, th_, t2 = wt("flower", 145.5), wt("light", 146.5), wt("happens", 148.0), wt("two", 152.8)
     def f18(t, d):
         tt = CUT[18] + t
@@ -360,7 +375,7 @@ def build23():
     inf = T.cover(S + "manchester_royal_institution_winkles_wellcome.jpg", (0, 40, 1690, 990)); infd = depth_of(inf)      # reviewer: not the Infirmary (he died at home)
     INL = "PERIOD SCENE · MANCHESTER, 1830s · ENGRAVING AFTER H. WINKLES · WELLCOME COLLECTION"
     lightsdown = lambda im, t, d: Image.fromarray((np.asarray(im, float) * (1 - 0.35 * ease((t - 2.0) / (d - 2.0)))).astype(np.uint8))
-    run(25, "place", lambda t, d: lightsdown(parallax(inf, infd, t, d, 60, 0, 1.03), t, d), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [60, 0], "rot": 0}, src=INL, scale="wide")
+    run(25, "place", lambda t, d: lightsdown(parallax(inf, infd, t, d, 60, 0, 1.03), t, d), move={"kind": "drift", "scale": [1, 1.03], "shift_px": [60, 0], "rot": 0}, src=INL, scale="wide")   # toy theatre tried and dropped (Sam, 10 Dec)
     # the surgeon again, but new: close on his face and the eyepiece (the opening showed him whole)
     sgr = T.ai_riso("surgeon_v41.png"); sgc = sgr.crop((780, 20, 1620, 493)).resize((W, H), Image.LANCZOS); dsc = ImageDraw.Draw(sgc); fcap = T.F("mono", 28)
     ctx = "RANSOME, THE SURGEON FROM THE START OF THIS FILM"; wc = dsc.textlength(ctx, font=fcap)
@@ -435,7 +450,15 @@ def build23():
     FOLEY_AT.append((tw_ + 0.1, "pen_stroke_v1", -20))
     hl = ["You can be completely sure of what you see,", "and completely wrong about why."]
     f34, m34 = quote(34, hl, wt("you", 282.5) - 0.05, dict(kicker="THE HARD THING ABOUT COLOUR", size=72))
-    run(34, "quote_card", behind(f34, sft, 0.16)); META["shots"][-1]["text"].append(m34)
+    gfr = []
+    for k in range(12):                                                           # v8: a phenakistoscope disc: the geranium, pink to sky blue
+        u_ = 0.5 - 0.5 * np.cos(2 * np.pi * k / 12); g_ = np.asarray(g17, np.float32).copy(); L_ = g_[..., :3].mean(-1, keepdims=True)
+        g_[..., :3] = g_[..., :3] * (1 - u_) + (L_ / 255 * np.array((150, 190, 236))) * u_; gfr.append(Image.fromarray(g_.clip(0, 255).astype(np.uint8), "RGBA"))
+    disc = DS.phena_disc(gfr)
+    def f34b(t, d):
+        bg = A(DS.phena(disc, 24 * t)) * 0.3
+        return Image.fromarray(np.maximum(A(f34(t, d)), bg).astype(np.uint8))
+    run(34, "quote_card", f34b); META["shots"][-1]["text"].append(m34)
     br = T.PORTRAIT(E + "wellcome_V0000766_brewster_croll.jpg", (250, 120, 1560, 1560), "", "", "", h=1000, x=700)
     bri = T.grade(Image.open(E + "wellcome_V0000766_brewster_croll.jpg").convert("RGB").crop((250, 120, 1560, 1560))); bri = bri.resize((int(bri.width * 880 / bri.height), 880), Image.LANCZOS)
     fig_ = np.maximum.reduce([DS.mask_ellipse(bri.size, (270, 150, 545, 470), 6), DS.mask_poly(bri.size, [(100, 500), (200, 440), (300, 390), (560, 410), (660, 560), (660, 880), (100, 880)], 6)])
@@ -446,8 +469,8 @@ def build23():
     run(35, "portrait", lambda t, d: slide(G35, [(brr, (700, 1600), (700, 590), 0.05, 1.0)], t), [(name_side("David Brewster", "SCIENTIST OF LIGHT", 1185), 0.45, CUT[36] - CUT[35] - 0.35, "lower_third", "David Brewster scientist of light", [1185, 440, 1760, 610])],
         LOCKM, "ENGRAVING · F. CROLL · WELLCOME COLLECTION", "medium", extra={"build": [0.05, 1.05]})
     doc_shot(36, S + "henry1854_p203.jpg", "deficient sensorial or perceptive power", "RANSOME AND BREWSTER · IN W. HENRY, 1854", 1250, -0.6, wt("deficient", 296.5), 1.05, "close", isolate=True, mode="pan")
-    rt = T.cover(S + "photo/wellcome_B0006228_retina_optic_disc_mowat_ccby.jpg", None, (0.5, 0.5))
-    RTL = "PHOTO TODAY · THE BACK OF AN EYE · STAINED, FALSE COLOUR · F. MOWAT, WELLCOME COLLECTION, CC BY"
+    rt = DS.halftone(T.cover(S + "photo/wellcome_B0006228_retina_optic_disc_mowat_ccby.jpg", None, (0.5, 0.5)))      # v8: printed as a halftone plate
+    RTL = "THE BACK OF AN EYE · PRINTED AS A HALFTONE · PHOTO F. MOWAT, WELLCOME COLLECTION, CC BY"
     run(37, "object", lambda t, d: panc(rt, t, d, 1.3, (760, 540), (1160, 540)), move=PAN(1.3, 400), src=RTL, scale="medium")
     svt = tall(E + "wellcome_V0001450_statue_late_dr_dalton.jpg", (0, 0, 1600, 2199), 1000); SVL = "STATUE OF THE LATE DR DALTON · ENGRAVING · WELLCOME COLLECTION"
     # v3: the funeral as a cut-paper collage: the town (Winkles' street, a narrow strip) under the statue made for him

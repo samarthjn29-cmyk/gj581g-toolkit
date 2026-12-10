@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter
 import doc_test as T
+import doc_style as DS                                          # v8: cyanotype, collage, hand colouring (Sam, 10 Dec 2026)
 
 FPS, W, H = 30, 1920, 1080
 OUT, VDIR, MUSIC, SFX = sys.argv[1:5]; os.makedirs(OUT + "/f", exist_ok=True)
@@ -92,8 +93,34 @@ def cam(plate, sc, cx, cy):
     return plate.crop((int(cx - vw / 2), int(cy - vh / 2), int(cx + vw / 2), int(cy + vh / 2))).resize((W, H), Image.LANCZOS)
 
 
+# v8 motion pass (Sam, 10 Dec 2026: "objects ... just sit idle"; "showing something on screen and then zooming in more on that ...
+# reduce that"): the opening was built before D22/D23. Shots listed here keep their picture but change the move; every
+# move runs the whole shot (a push that lands and holds is idle after it lands). Checked by doc-gate.sh.
+VARY = {"D01": "pan", "D02": "pull", "D07": "tilt", "D09": "pan", "D16": "pan", "D18": "pull", "D21b": "pan", "D22": "tilt",
+        "D26": "pan", "D30": "pull", "D32": "pan", "D34": "drift", "D42": "tilt", "D43": "pan", "D45": "pan", "D46": "pull",
+        "D48": "tilt", "D50": "pan", "D51": "drift", "D53": "pull", "D59": "pull", "D03": "pan"}
+DRIFTL = {"D06", "D10", "D13", "D24", "D38", "D47", "D49", "D54", "D55", "D57", "D58", "D62"}   # held prints drift slowly
+CUR = [None]
+AMP = {"D22": 2.4, "D34": 2.6, "D43": 2.0, "D45": 2.2}                           # v8 gate: these read still at the standard size
+MOVE_V = {"pan": {"kind": "pan", "scale": [1.14, 1.14], "shift_px": [200, 0], "rot": 0}, "tilt": {"kind": "tilt", "scale": [1.14, 1.14], "shift_px": [0, 130], "rot": 0},
+          "pull": {"kind": "pull", "scale": [1.16, 1.0], "shift_px": [0, 0], "rot": 0}, "drift": {"kind": "drift", "scale": [1.06, 1.1], "shift_px": [70, 30], "rot": 0}}
+
+
+def capt(im, txt):
+    """v8: a printed mono caption under a words-on-picture shot (D13)"""
+    im = im.copy(); ImageDraw.Draw(im).text((960, 1000), txt, font=T.F("mono", 28), fill=T.CREAM, anchor="mm"); return im
+
+
 def push(plate, t, dur, s1=1.05, focus=(960, 540), land=None):
-    """one push, eased so it settles on the stressed word (land, seconds into the shot) and holds there"""
+    """one push, eased so it settles on the stressed word (land, seconds into the shot) and holds there.
+    v8: a shot in VARY takes its listed move instead, across the whole shot"""
+    mv = VARY.get(CUR[0]); e = ease(t / dur); k_ = AMP.get(CUR[0], 1.0)
+    if mv:
+        def at(sc, fx, fy): return cam(plate, sc, W / 2 + (fx - W / 2) * (1 - 1 / sc), H / 2 + (fy - H / 2) * (1 - 1 / sc))
+        if mv == "pan": return at(1.14 + 0.04 * (k_ > 1), focus[0] - 100 * k_ + 200 * k_ * e, focus[1])
+        if mv == "tilt": return at(1.14 + 0.04 * (k_ > 1), focus[0], focus[1] - 65 * k_ + 130 * k_ * e)
+        if mv == "pull": return at(1.16 - 0.16 * e, focus[0], focus[1])
+        return at(1.06 + 0.04 * e, focus[0] - 35 * k_ + 70 * k_ * e, focus[1] - 15 * k_ + 30 * k_ * e)
     u = ease(t / (land if land else dur)); sc = 1 + (s1 - 1) * u
     return cam(plate, sc, W / 2 + (focus[0] - W / 2) * (1 - 1 / sc), H / 2 + (focus[1] - H / 2) * (1 - 1 / sc))
 
@@ -186,6 +213,12 @@ def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="mediu
               and (move or {}).get("kind") != "reveal")                             # v7: a still arrives (rise, settle, de-blur)
     meta_t = [{"kind": "source_label", "text": src, "t_in": 0, "t_out": dur, "box": [1100, 58, 1824, 110], "anim": "none"}] if src and not tab_once else []
     for (L, a, b, kk, txt, box) in texts: meta_t.append({"kind": kk, "text": txt, "t_in": a, "t_out": b, "box": box, "anim": "fade"})
+    sid = f"D{i:02d}" + ("b" if (extra or {}).get("detail_of") else ""); CUR[0] = sid
+    if sid in VARY and (move or {}).get("kind") == "push":
+        move = dict(MOVE_V[VARY[sid]]); move["shift_px"] = [int(v * AMP.get(sid, 1.0)) for v in move["shift_px"]]
+    if sid in DRIFTL and (move or {}).get("kind", "locked") == "locked":
+        r0 = render; move = MOVE_V["drift"]
+        render = lambda t, d, r0=r0: cam(r0(t, d), 1.06 + 0.04 * ease(t / d), 925 + 70 * ease(t / d), 525 + 30 * ease(t / d))
     for k in range(n if n is not None else int(round(dur * FPS))):
         if (i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3): NF[0] += 1; continue   # v5: frame already made (resume / patch)
         t = k / FPS
@@ -316,7 +349,7 @@ def build():
     T.BAKE = False
     WCARD = {4: (["Does the scarlet", "still look scarlet to him?"], dict(kicker="MAKE YOUR GUESS")),
              12: (["Where the colour you see,", "right now, on this screen,", "is actually made."], dict(kicker="THE QUESTION")),   # v7: the words as spoken
-             29: (["So who's right", "about this flower?"], {}),
+             29: (["So who's right", "about this flower?"], {}),         # v8: over the flower itself (D21: words on a picture)
              31: (["\u201c\u2026 except my brother who saw it", "in the same light as myself.\u201d"], dict(attrib="JOHN DALTON \u00b7 1798", size=80, font="fell_i"))}
     def card(i, a_=0.15, b_=0.2):
         """v6: the card's words arrive as they are spoken (QUOTE_WORDS); Dalton's own words in IM Fell"""
@@ -327,10 +360,18 @@ def build():
             ta = CUT[i] + t; out = 1 - ease((t - b) / 0.2) if t > b else 1.0
             rv = [ease((ta - tw) / 0.3) * out for tw in tws]
             return T.QUOTE_WORDS(lines, rv, attrib_u=ease((ta - t_last) / 0.4) * out, **kw)
-        run(i, "quote_card", f)
-        META["shots"][-1]["text"].append({"kind": "quote_card", "text": txt, "t_in": t_last - CUT[i], "t_out": b, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
+        if i == 29:                                                                # v8 (D21): the question sits on the faint split flower
+            fl_ = cam(Image.fromarray(st[1].clip(0, 255).astype(np.uint8)), 1.2, 960, 520)
+            f0 = f; f = lambda t, d, f0=f0: capt(Image.fromarray(np.maximum(A(f0(t, d)), A(cam(fl_, 1.0 + 0.06 * ease(t / d), 960, 540)) * 0.42).astype(np.uint8)), "THE FLOWER, TWO WAYS")
+            run(i, "reconstruction", f, move=MOVE_V["drift"], src="RECONSTRUCTION", extra={"keep_tab": True})
+            META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": CUT[i + 1] - CUT[i], "box": [600, 980, 1320, 1020], "anim": "print"})
+        else: run(i, "quote_card", f)
+        META["shots"][-1]["text"].append({"kind": "quote_card" if i != 29 else "pull_quote", "text": txt, "t_in": t_last - CUT[i], "t_out": b, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
     card(4)
     por = T.PORTRAIT(S + "dalton_turner1834.jpg", None, "", "", "")
+    por = DS.wash(por, [(DS.mask_ellipse(por.size, (612, 292, 812, 500), 8), (228, 174, 146)),                                   # v8: hand-coloured (face,
+                        (DS.mask_poly(por.size, [(622, 802), (780, 800), (784, 962), (626, 966)], 9), (228, 174, 146)),           #  hand,
+                        (DS.mask_poly(por.size, [(360, 960), (400, 600), (580, 540), (660, 500), (880, 500), (1060, 580), (1090, 1000), (360, 1000)], 16), (70, 62, 88), "ink")], strength=0.82)   #  coat)
     run(5, "portrait", lambda t, d: push(por, t, d, 1.07, (680, 330), land=wt("dalton", 19.5) - CUT[5] + 0.6),
         [(name_side("John Dalton", "1766 – 1844", 1185), 0.42, CUT[6] - CUT[5] - 0.3, "lower_third", "John Dalton 1766 – 1844", [1185, 440, 1640, 610])], PUSH(1.07), "MEZZOTINT · C. TURNER, 1834", "medium")
     st = [A(T.R_split3(k)) for k in range(4)]; sched = [wt("pink", 21.6), wt("sky", 22.0), wt("day", 24.0)]
@@ -345,8 +386,8 @@ def build():
     SPL7 = 29.6                                                                   # v4 detail insert: the eyepiece, on "science"
     run_seg(7, CUT[7], SPL7, "object", lambda t, d: push(em, t, d, 1.04, (980, 300)), move=PUSH(1.04), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="medium", foley="glass", extra={"src_file": "eye_model"})
     run_seg(7, SPL7, CUT[8], "object", lambda t, d: cam(em, 2.5 + 0.12 * ease(t / d), 790, 215), move=PUSH(1.05), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="detail", extra={"detail_of": "eye_model"})
-    jar = T.R_jar3()
-    jar_c = cam(jar, 2.0, 960, 600); dj = ImageDraw.Draw(jar_c)                                # v6: close on the eyes, named in print
+    jar = T.R_jar3(dry=True)                                                      # v8: dried fragments, as chapter 3 says ("dried, in air, not in any fluid")
+    jar_c = cam(T.R_jar3(dry=True, caption=False), 2.0, 960, 740); dj = ImageDraw.Draw(jar_c)   # the close prints its own caption once                                # v6: close on the eyes, named in print
     dj.text((960, 930), "The remains of John Dalton\u2019s eyes", font=T.F("serif", 52), fill=T.CREAM, anchor="mm"); dj.text((960, 995), "KEPT IN A JAR SINCE 1844", font=T.F("mono", 28), fill=T.CREAM, anchor="mm")
     split(8, 35.9, dict(kind="reconstruction", render=lambda t, d: push(jar, d - t, d, 1.04, (960, 560)), move={"kind": "pull", "scale": [1.04, 1], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION", scale="medium"),
           dict(kind="reconstruction", render=lambda t, d: push(jar_c, t, d, 1.05, (960, 520)), move=PUSH(1.05), src="RECONSTRUCTION", scale="close"))
@@ -383,6 +424,12 @@ def build():
     run(18, "reconstruction", lambda t, d: T.candle_flicker(parallax(dc, dcd, t, d, -34, 0, 1.06), t, 1270, 300), move={"kind": "push", "scale": [1, 1.06], "shift_px": [34, 0], "rot": 0}, src="AI RECONSTRUCTION", scale="wide", foley="candle"); cap(18, [640, 960, 1280, 1016])
     run(19, "footage", footage("1186.mp4", 6.0, CUT[20] - CUT[19], crop_y=0.62, vertical=True), src="FOOTAGE · GERANIUMS TODAY", scale="close")   # no Dalton vision: this salmon geranium would go cream, his pink one looked sky blue
     yd = T.PORTRAIT(E + "wellcome_V0006489_dalton_worthington_after_allen_1814.jpg", (250, 200, 1550, 1700), "", "", "", x=960)
+    fig_y = np.maximum(DS.mask_ellipse(yd.size, (720, 180, 960, 500), 8), DS.mask_poly(yd.size, [(600, 660), (740, 500), (940, 460), (1000, 380), (1040, 520), (1300, 660), (1320, 1040), (640, 1040)], 8))
+    yd = DS.wash(yd, [(DS.mask_ellipse(yd.size, (770, 236, 920, 462), 7), (228, 174, 146)),                                       # v8: hand-coloured (face,
+                      (DS.mask_poly(yd.size, [(750, 400), (840, 390), (850, 560), (760, 570)], 9), (228, 174, 146)),               #  hand at his cheek,
+                      (DS.mask_poly(yd.size, [(1130, 860), (1262, 856), (1266, 962), (1134, 966)], 9), (228, 174, 146)),           #  hand on the chair,
+                      (DS.mask_poly(yd.size, [(600, 660), (740, 500), (940, 460), (1000, 380), (1040, 520), (1300, 660), (1320, 1040), (640, 1040)], 16), (112, 92, 66), "ink"),   #  coat,
+                      (DS.mask_poly(yd.size, [(560, 70), (1370, 70), (1370, 1030), (560, 1030)], 20) * (1 - fig_y), (178, 184, 164))], strength=0.75)   #  the wall)
     run(20, "portrait", lambda t, d: push(yd, t, d, 1.05, (960, 360)), move=PUSH(1.05), src="ENGRAVING · AFTER J. ALLEN, 1814", scale="medium")
     qm = T.cover(E + "met744469_quakers_meeting_1809.jpg", (60, 60, 2340, 1720)); qmd = depth_of(qm)
     SPL21 = CUT[21] + 2.4                                                          # v4 detail insert: the plain hats ("plain words"); wide holds 2.4 s (D2)
@@ -462,7 +509,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "doc_amb6.py"
 act = voice + fx
 from scipy.io import wavfile
 wavfile.write(f"{OUT}/act_audio.wav", SR, act.astype(np.float32)); wavfile.write(f"{OUT}/voice.wav", SR, voice.astype(np.float32))
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{OUT}/f/%05d.jpg", "-i", f"{OUT}/act_audio.wav", "-t", f"{NF[0] / FPS:.3f}",
+if not os.environ.get("NOENC"): subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{OUT}/f/%05d.jpg", "-i", f"{OUT}/act_audio.wav", "-t", f"{NF[0] / FPS:.3f}",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", f"{OUT}/act.mp4"], check=True)
 brk_a = wt("blue", 106.5 + SHIFT, end=True) + 0.1; brk_b = wt("tonight", 107.0 + SHIFT) - 0.05
 last = wt("newton", 309.0, end=True)
