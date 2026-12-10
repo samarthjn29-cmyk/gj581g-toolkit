@@ -100,6 +100,7 @@ def cam(plate, sc, cx, cy):
 VARY = {"D01": "pan", "D02": "pull", "D07": "tilt", "D09": "pan", "D16": "pan", "D18": "pull", "D21b": "pan", "D22": "tilt",
         "D26": "pan", "D30": "pull", "D32": "pan", "D42": "tilt", "D43": "pan", "D45": "pan", "D46": "pull",
         "D48": "tilt", "D34": "drift", "D50": "pan", "D51": "drift", "D53": "pull", "D59": "pull", "D03": "pan"}
+FDRIFT = {"D22", "D34", "D43"}
 GLINT = set()                                                                     # light sweeps retired (Sam, 10 Dec 2026)                                                    # v8 gate: light crosses the paper (they read still)
 DRIFTL = {"D06", "D10", "D13", "D24", "D38", "D47", "D49", "D54", "D55", "D57", "D58", "D62"}   # held prints drift slowly
 CUR = [None]
@@ -227,6 +228,9 @@ def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="mediu
     if sid in DRIFTL and (move or {}).get("kind", "locked") == "locked":
         r0 = render; move = MOVE_V["drift"]
         render = lambda t, d, r0=r0: cam(r0(t, d), 1.06 + 0.04 * ease(t / d), 925 + 70 * ease(t / d), 525 + 30 * ease(t / d))
+    if sid in FDRIFT:                                                           # v9: replaces the retired light sweeps with a real camera drift
+        r2_ = render; move = {"kind": "drift", "scale": [1.0, 1.08], "shift_px": [130, 50], "rot": 0}
+        render = lambda t, d, r2_=r2_: cam(r2_(t, d), 1.0 + 0.08 * ease(t / d), 895 + 130 * ease(t / d), 515 + 50 * ease(t / d))
     if sid in GLINT:
         r1_ = render; lo_ = sid != "D34"                                         # D34: a band of lamplight crosses the whole table
         render = lambda t, d, r1_=r1_, lo_=lo_: L_.glint(r1_(t, d), (0, 0, W, H), t, period=2.0 if not lo_ else 2.4, width=260 if not lo_ else 170, strength=0.5 if lo_ else 0.28, lit_only=lo_)

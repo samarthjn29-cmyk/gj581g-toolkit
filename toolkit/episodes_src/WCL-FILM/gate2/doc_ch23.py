@@ -413,14 +413,15 @@ def build23():
     agel = [(tlayer("normal at 77", T.F("serif_i", 50), 1500, 250), wt("normal", 238.0) - 0.1, wt("probably", 241.5) - 0.3),
             (tlayer("probably yours too, one day", T.F("serif_i", 50), 1500, 250), wt("probably", 241.5), wt("blue", 245.0) - 0.3)]
     def post29(im, t, d):
+        im = L_.motes(im, [(120, 40), (1800, 40), (1800, 980), (120, 980)], CUT[29] + t, n=260, seed=29)   # dust turns in the morning light over the table
         for L, a_, b_ in agel: im = over(im, L, min(ease((t + CUT[29] - a_) / 0.35), 1 - ease((t + CUT[29] - b_) / 0.3)))
         return im
     f29, b29 = keyed(29, memo(DG.D_dishes), {"d1": (CUT[29] + 0.4, 0.6), "d1q": (wt("pellucid", 228.0) - 0.1, 0.5), "d2": (wt("jelly", 231.5), 0.6),
                                             "d2q": (wt("colourless", 234.0) - 0.1, 0.5), "d3": (wt("lens", 236.3), 0.6), "noblue": (wt("blue", 245.0), 0.5)},
                      post=lambda im, t, d: post29(L_.glint(L_.glint(L_.glint(im, (180, 400, 660, 720), CUT[29] + t, phase=0.0), (720, 400, 1200, 720), CUT[29] + t, phase=-1.0), (1260, 400, 1740, 720), CUT[29] + t, phase=-2.0), t, d)
                                                   if False else cam(post29(L_.glint(L_.glint(L_.glint(im, (180, 400, 660, 720), CUT[29] + t, phase=0.0), (720, 400, 1200, 720), CUT[29] + t, phase=-1.0),
-                                                  (1260, 400, 1740, 720), CUT[29] + t, phase=-2.0), t, d), 1.1, 860 + 200 * ease(t / d), 545))     # review 10 Dec: the table drifts, dish to dish
-    run(29, "diagram", f29, move=PAN(1.1, 200), src="RECONSTRUCTION · THE FIRST EYE", scale="wide", foley="glass", extra={"build": sorted(b29 + [round(agel[0][1] - CUT[29], 2), round(agel[1][1] - CUT[29], 2)])}); cap(29, CAPB)
+                                                  (1260, 400, 1740, 720), CUT[29] + t, phase=-2.0), t, d), 1.14, 820 + 300 * ease(t / d), 530 + 30 * ease(t / d)))     # review 10 Dec: the table drifts, dish to dish
+    run(29, "diagram", f29, move=PAN(1.14, 300), src="RECONSTRUCTION · THE FIRST EYE", scale="wide", foley="glass", extra={"build": sorted(b29 + [round(agel[0][1] - CUT[29], 2), round(agel[1][1] - CUT[29], 2)])}); cap(29, CAPB)
     META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "perfectly pellucid also perfectly colourless", "t_in": round(wt("colourless", 234.0) - CUT[29] + 0.4, 2), "t_out": round(CUT[30] - CUT[29] - 0.2, 2), "box": [120, 700, 1800, 780], "anim": "print", "spoken": True})
     # the second eye: the window seen through the eye-cup Ransome held up (new framing of the window print)
     w1, w0 = A(eyecup(T.R_window2(True))), A(eyecup(T.R_window2(False)))
