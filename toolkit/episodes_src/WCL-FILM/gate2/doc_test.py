@@ -533,13 +533,13 @@ def R_jar3(dry=False, caption=True):
         for k in range(9):
             cx, cy = x - 95 + rng_.uniform(0, 190), y + 315 + rng_.uniform(-18, 14); r_ = rng_.uniform(16, 34)
             dfr.polygon([(cx + r_ * np.cos(a_) * rng_.uniform(0.6, 1.2), cy + 0.6 * r_ * np.sin(a_) * rng_.uniform(0.6, 1.2)) for a_ in np.linspace(0, 2 * np.pi, 7)[:-1]], fill=255)
-        K = np.maximum(K, cov(fr_) * 0.55 * (AL > 0.5)); Y = np.maximum(Y, gaussian_filter(cov(fr_), 2) * 0.95 * (AL > 0.5))
+        K = np.maximum(K, cov(fr_) * 0.7 * (AL > 0.5)); Y = np.maximum(Y, gaussian_filter(cov(fr_), 2) * 0.8 * (AL > 0.5)); PD = gaussian_filter(cov(fr_), 2) * 0.4 * (AL > 0.5)   # v9 review: dull amber-brown, dried tissue (not lemon pills)
     else:
         for (ex, ey, s) in ((930, 560, 96), (1010, 640, 78)):
             dsk, ik = iris(s); m = put(np.zeros((H, W)), dsk, ex, ey); Y = Y * (1 - m); K = np.maximum(K * (1 - m), put(np.zeros((H, W)), ik, ex, ey))
     for txt, fnt, yy_ in ((("The remains of John Dalton\u2019s eyes", F("serif", 52), 930), ("KEPT IN A JAR SINCE 1844", F("mono", 28), 995)) if caption else ()):
         B = np.clip(B - text_cov(txt, fnt, x, yy_) * 0.95, 0, 1)                   # named in print: the viewer must know what this is
-    return recon([(B, "black"), (Y, "yellow"), (K, "black")], 11)
+    return recon([(B, "black"), (Y, "yellow")] + ([(PD, "pink")] if dry else []) + [(K, "black")], 11)
 
 
 def R_suspects3(n=5):
@@ -1031,10 +1031,10 @@ def dv_wipe(im, u, dv=None, keep=True):
     if 0 < x < W:                                                                    # the tab rides on the line
         d = ImageDraw.Draw(o); f = F("mono", 26); t = "DALTON VISION · A SIMULATION"; tw = d.textlength(t, font=f)
         tx = min(max(x - tw - 30, 40), W - tw - 60)
-        d.rounded_rectangle((tx, 118, tx + tw + 24, 158), radius=5, fill=(242, 234, 216)); d.text((tx + 12, 124), t, font=f, fill=(40, 34, 30))
+        d.rounded_rectangle((tx, 172, tx + tw + 24, 212), radius=5, fill=(242, 234, 216)); d.text((tx + 12, 178), t, font=f, fill=(40, 34, 30))
     elif keep:                                                                       # v7: after the first use the tab rides the line only
         d = ImageDraw.Draw(o); f = F("mono", 26); t = "DALTON VISION · A SIMULATION"; tw = d.textlength(t, font=f)
-        d.rounded_rectangle((W - tw - 120, 118, W - 96, 158), radius=5, fill=(242, 234, 216)); d.text((W - tw - 108, 124), t, font=f, fill=(40, 34, 30))
+        d.rounded_rectangle((W - tw - 120, 172, W - 96, 212), radius=5, fill=(242, 234, 216)); d.text((W - tw - 108, 178), t, font=f, fill=(40, 34, 30))
     return o
 
 
@@ -1163,5 +1163,5 @@ def STOCK_BUILD(t, T_):
         if 0 < x < W: o[:, max(0, int(x) - 2):min(W, int(x) + 2)] = (242, 234, 216)
         im = Image.fromarray(o.astype(np.uint8))
         d = ImageDraw.Draw(im); f = F("mono", 26); tx = "DALTON VISION · A SIMULATION"; tw = d.textlength(tx, font=f)
-        d.rounded_rectangle((W - tw - 120, 118, W - 96, 158), radius=5, fill=(242, 234, 216)); d.text((W - tw - 108, 124), tx, font=f, fill=(40, 34, 30))
+        d.rounded_rectangle((W - tw - 120, 172, W - 96, 212), radius=5, fill=(242, 234, 216)); d.text((W - tw - 108, 178), tx, font=f, fill=(40, 34, 30))
     return im

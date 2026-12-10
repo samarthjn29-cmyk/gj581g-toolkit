@@ -160,11 +160,11 @@ def build_ext():
         u = ease((t - trb) / 0.7); p = A(pg(trb, d)); p = A(Image.fromarray(p.astype(np.uint8)).filter(ImageFilter.GaussianBlur(float(6 * u)))) * (1 - 0.7 * u)
         sp = sp0 + (sp1 - sp0) * ease((t - trb - 0.9) / 0.8)
         return Image.fromarray((p * (1 - u) + sp * u).clip(0, 255).astype(np.uint8))
-    run_seg(51, CUT[51], CUT[53], "reconstruction", f51, move=PUSH(1.05), src="DALTON'S FIRST PAPER · MANCHESTER, 1798", scale="medium", foley="page", extra={"keep_tab": True, "build": [CUT[52] - CUT[51] - 3.0, trb]})
+    run_seg(51, CUT[51], CUT[53], "reconstruction", f51, move=PUSH(1.05), src="DALTON'S FIRST PAPER, 1798 · ITS SPECTRUM REBUILT", scale="medium", foley="page", extra={"keep_tab": True, "build": [CUT[52] - CUT[51] - 3.0, trb]})
     META["shots"][-1]["page"] = "dalton1798_p31.jpg"; META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": trb, "t_out": CUT[53] - CUT[51], "box": [520, 880, 1400, 920], "anim": "print"})
     # 53-58: the explanation
     # v7: the suspects board returns (channels' running list), Dalton's suspect ringed: the fluid
-    brd0 = A(T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1})); brd1 = brd0 * 0.4 + A(T.R_path({"fluid": 1})) * 0.6
+    brd0 = A(T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1})); brd1 = brd0 * 0.68 + A(T.R_path({"fluid": 1})) * 0.32       # v8 (D20): the others dim, never to grey
     def f53(t, d):
         u = ease((t - 0.4) / 0.7); im = Image.fromarray((brd0 + (brd1 - brd0) * u).astype(np.uint8)); dr = ImageDraw.Draw(im)
         r_ = ease((t - 0.9) / 0.9)
@@ -190,9 +190,9 @@ def build_ext():
     run(58, "reconstruction", lambda t, d: T.R_blueglass(np.clip((t - tdl + 0.6) / 0.9, 0, 1), close=True, lab=np.clip((t - tdl + 0.6) / 0.9, 0, 1)), src="RECONSTRUCTION · THROUGH BLUE GLASS", scale="close", extra={"keep_tab": True}); cap(58, [560, 960, 1360, 1016])
     # 59-64: the wish, the question, Newton
     ds = T.PORTRAIT(S + "dalton_stephenson1842_litphil_wellcome.jpg", (80, 120, 1180, 1350), "", "", "", h=1000, x=960)
-    jr = capt(cam(T.R_jar3(dry=True, caption=False), 2.6, 960, 840), "HIS EYES, TO BE EXAMINED AFTER HE DIES"); s59 = CUT[60] - 2.42                                 # v6 review: shorter portrait; the jar returns on "asks for his eyes"
+    jr = capt(cam(warmpool(T.R_jar3(dry=True, caption=False), cy=880, r=300), 2.6, 960, 840), "HIS EYES, TO BE EXAMINED AFTER HE DIES", y=930); s59 = CUT[60] - 2.42                                 # v6 review: shorter portrait; the jar returns on "asks for his eyes"
     split(59, s59, dict(kind="portrait", render=lambda t, d: cam(ds, 1.12, 960, 483 + 112 * ease(t / d)), move={"kind": "tilt", "scale": [1.12, 1.12], "shift_px": [0, 112], "rot": 0}, src="ENGRAVING · J. STEPHENSON, 1842", scale="medium"),
-          dict(kind="reconstruction", render=lambda t, d: push(jr, t, d, 1.04, (960, 560)), move=PUSH(1.04), src="RECONSTRUCTION", scale="medium"))
+          dict(kind="reconstruction", render=lambda t, d: push(jr, t, d, 1.04, (960, 560)), move=PUSH(1.04), src="RECONSTRUCTION", scale="medium", extra={"keep_tab": True}))
     META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-1]["dur"], "box": [560, 900, 1360, 1012], "anim": "print"})
     hl = ["\u201chis strongly expressed wish\u201d"]; htw = [max(CUT[60] + 0.12, x - 0.08) for x in words_at(hl[0], CUT[60] + 0.1)]; hlast = max(htw) + 0.3
     def f60(t, d):
@@ -206,19 +206,23 @@ def build_ext():
     def f61b(t, d):
         ta = s61 + t; out = 1 - ease((t - (d - 0.2)) / 0.2) if t > d - 0.2 else 1.0
         return T.QUOTE_WORDS(nl, [ease((ta - x) / 0.3) * out for x in ntw], size=96)
-    split(61, s61, dict(kind="diagram", render=lambda t, d: push(Image.fromarray(allp.astype(np.uint8)), t, d, 1.03, (960, 500)), move=PUSH(1.03), src="RECONSTRUCTION · THE SUSPECTS", scale="wide"),
-          dict(kind="diagram", render=lambda t, d: capt(Image.fromarray(np.maximum(A(f61b(t, d)), A(cam(Image.fromarray(allp.astype(np.uint8)), 1.03 + 0.05 * ease(t / d), 960, 500)) * 0.4).astype(np.uint8)), "THE SUSPECTS"),
+    bc61 = Image.fromarray(allp.astype(np.uint8)).crop((0, 230, W, 830)).resize((int(W * 0.78), int(600 * 0.78)), Image.LANCZOS)   # v9 review: the board, smaller, below the words
+    mk61 = Image.new("L", bc61.size, 0); ImageDraw.Draw(mk61).rectangle((60, 40, bc61.width - 60, bc61.height - 40), fill=255); mk61 = mk61.filter(ImageFilter.GaussianBlur(40))
+    b61 = T._ground().convert("RGB"); b61.paste(bc61, ((W - bc61.width) // 2, 600), mk61)   # v9 review: the board slides down, below the words (top rows are plain ground)
+    low61 = lambda t, d: cam(b61, 1.0 + 0.05 * ease(t / d), 960, 560)
+    split(61, s61, dict(kind="diagram", render=lambda t, d: cam(Image.fromarray(allp.astype(np.uint8)), 1.45, 760 + 420 * ease(t / d), 520), move={"kind": "pan", "scale": [1.45, 1.45], "shift_px": [420, 0], "rot": 0}, src="RECONSTRUCTION · THE SUSPECTS", scale="wide"),   # v8 (D19): along the board, not the whole board again
+          dict(kind="diagram", render=lambda t, d: Image.fromarray(np.maximum(A(f61b(t, d)), A(low61(t, d)) * 0.8).astype(np.uint8)),
                move=MOVE_V["drift"], src="RECONSTRUCTION · THE SUSPECTS", extra={"keep_tab": True}))        # v8 (D21): the words on the dimmed board, not a bare card
     META["shots"][-2]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-2]["dur"], "box": [160, 730, 1760, 812], "anim": "print"})
     META["shots"][-1]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-1]["dur"], "box": [600, 980, 1320, 1020], "anim": "print"})
     META["shots"][-1]["text"].append({"kind": "pull_quote", "text": "Not colour names. Not paint.", "t_in": nlast - s61, "t_out": META["shots"][-1]["dur"] - 0.2, "box": [300, 380, 1620, 720], "anim": "words", "spoken": True})
     onlyf = A(T.R_path({"flower": 1})); tfs = wt("first", 297.5) - CUT[62]
     def f62(t, d):
-        u = ease((t - tfs) / 0.8); return blend(allp, allp * 0.4 + onlyf * 0.6, u)      # v6 review: no push; the others dim
+        u = ease((t - tfs) / 0.8); return warmpool(blend(allp, allp * 0.66 + onlyf * 0.34, u), 560, 470, 230, 0.7 * u)   # v8 (D20): light gathers on the flower as it is singled out      # v6 review: no push; the others dim
     run(62, "diagram", f62, src="RECONSTRUCTION · THE SUSPECTS", scale="wide", extra={"returns": "board", "adds": "the flower singled out, the others dim"}); cap(62, [160, 730, 1760, 812])
     # v8: Newton's plate prints as a cyanotype (the film's style for Newton's optics)
     nx = T.cover(E + "wellcome_V0004278_newton_optical_experiments.jpg", (150, 167, 2238, 1341)); nxd = depth_of(nx)      # v6 review: no plate margins
-    run(63, "painting", DS.cy(lambda t, d: parallax(T.anim_beam(nx, t), nxd, t, d, -26, 0, 1.04)), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [26, 0], "rot": 0}, src="NEWTON'S OPTICAL EXPERIMENTS · ENGRAVING · WELLCOME COLLECTION", scale="wide")
+    run(63, "painting", DS.cy(lambda t, d: parallax(T.anim_beam(nx, t), nxd, t, d, -26, 0, 1.04)), move={"kind": "drift", "scale": [1, 1.04], "shift_px": [26, 0], "rot": 0}, src="NEWTON'S OPTICAL EXPERIMENTS · ENGRAVING, AS A CYANOTYPE · WELLCOME COLLECTION", scale="wide")
     nw = T.cover(PP + "wellcome_thornhill_newton_oil.jpg", (330, 300, 2070, 2400), (0.5, 0.32))
     tn = wt("isaac", 309.5) - CUT[64]
     run(64, "portrait", lambda t, d: push(nw, t, d, 1.07, (960, 400), land=tn + 0.6),

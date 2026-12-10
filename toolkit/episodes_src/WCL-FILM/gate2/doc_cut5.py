@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter
 import doc_test as T
+import doc_life as L_
 import doc_style as DS                                          # v8: cyanotype, collage, hand colouring (Sam, 10 Dec 2026)
 
 FPS, W, H = 30, 1920, 1080
@@ -97,18 +98,25 @@ def cam(plate, sc, cx, cy):
 # reduce that"): the opening was built before D22/D23. Shots listed here keep their picture but change the move; every
 # move runs the whole shot (a push that lands and holds is idle after it lands). Checked by doc-gate.sh.
 VARY = {"D01": "pan", "D02": "pull", "D07": "tilt", "D09": "pan", "D16": "pan", "D18": "pull", "D21b": "pan", "D22": "tilt",
-        "D26": "pan", "D30": "pull", "D32": "pan", "D34": "drift", "D42": "tilt", "D43": "pan", "D45": "pan", "D46": "pull",
+        "D26": "pan", "D30": "pull", "D32": "pan", "D42": "tilt", "D43": "pan", "D45": "pan", "D46": "pull",
         "D48": "tilt", "D50": "pan", "D51": "drift", "D53": "pull", "D59": "pull", "D03": "pan"}
+GLINT = {"D22", "D34", "D43"}                                                    # v8 gate: light crosses the paper (they read still)
 DRIFTL = {"D06", "D10", "D13", "D24", "D38", "D47", "D49", "D54", "D55", "D57", "D58", "D62"}   # held prints drift slowly
 CUR = [None]
-AMP = {"D22": 2.4, "D34": 2.6, "D43": 2.0, "D45": 2.2}                           # v8 gate: these read still at the standard size
+AMP = {"D22": 2.4, "D43": 2.0, "D45": 2.2}                           # v8 gate: these read still at the standard size
 MOVE_V = {"pan": {"kind": "pan", "scale": [1.14, 1.14], "shift_px": [200, 0], "rot": 0}, "tilt": {"kind": "tilt", "scale": [1.14, 1.14], "shift_px": [0, 130], "rot": 0},
           "pull": {"kind": "pull", "scale": [1.16, 1.0], "shift_px": [0, 0], "rot": 0}, "drift": {"kind": "drift", "scale": [1.06, 1.1], "shift_px": [70, 30], "rot": 0}}
 
 
-def capt(im, txt):
+def warmpool(im, cx=960, cy=560, r=430, k=0.78):
+    """v8 (D20): the jar sits in a pool of warm museum light (the yellow drum), so the print is never one-tone"""
+    a = A(im); yy, xx = np.mgrid[:H, :W]; g = np.exp(-((xx - cx) ** 2 + ((yy - cy) * 1.3) ** 2) / (2 * r ** 2))[..., None] * k
+    y_ = np.array((236, 196, 52), float); return Image.fromarray((255 - (255 - a) * (1 - g * y_ / 255)).clip(0, 255).astype(np.uint8))
+
+
+def capt(im, txt, y=1000):
     """v8: a printed mono caption under a words-on-picture shot (D13)"""
-    im = im.copy(); ImageDraw.Draw(im).text((960, 1000), txt, font=T.F("mono", 28), fill=T.CREAM, anchor="mm"); return im
+    im = im.copy(); ImageDraw.Draw(im).text((960, y), txt, font=T.F("mono", 28), fill=T.CREAM, anchor="mm"); return im
 
 
 def push(plate, t, dur, s1=1.05, focus=(960, 540), land=None):
@@ -219,6 +227,9 @@ def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="mediu
     if sid in DRIFTL and (move or {}).get("kind", "locked") == "locked":
         r0 = render; move = MOVE_V["drift"]
         render = lambda t, d, r0=r0: cam(r0(t, d), 1.06 + 0.04 * ease(t / d), 925 + 70 * ease(t / d), 525 + 30 * ease(t / d))
+    if sid in GLINT:
+        r1_ = render; lo_ = sid != "D34"                                         # D34: a band of lamplight crosses the whole table
+        render = lambda t, d, r1_=r1_, lo_=lo_: L_.glint(r1_(t, d), (0, 0, W, H), t, period=2.0 if not lo_ else 2.4, width=260 if not lo_ else 170, strength=0.5 if lo_ else 0.28, lit_only=lo_)
     for k in range(n if n is not None else int(round(dur * FPS))):
         if (i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3): NF[0] += 1; continue   # v5: frame already made (resume / patch)
         t = k / FPS
@@ -371,7 +382,7 @@ def build():
     por = T.PORTRAIT(S + "dalton_turner1834.jpg", None, "", "", "")
     por = DS.wash(por, [(DS.mask_ellipse(por.size, (612, 292, 812, 500), 8), (228, 174, 146)),                                   # v8: hand-coloured (face,
                         (DS.mask_poly(por.size, [(622, 802), (780, 800), (784, 962), (626, 966)], 9), (228, 174, 146)),           #  hand,
-                        (DS.mask_poly(por.size, [(360, 960), (400, 600), (580, 540), (660, 500), (880, 500), (1060, 580), (1090, 1000), (360, 1000)], 16), (70, 62, 88), "ink")], strength=0.82)   #  coat)
+                        (DS.mask_poly(por.size, [(360, 960), (400, 600), (580, 540), (660, 500), (880, 500), (1060, 580), (1040, 1000), (360, 1000)], 34), (74, 62, 52), "ink")], strength=0.82)   #  coat)
     run(5, "portrait", lambda t, d: push(por, t, d, 1.07, (680, 330), land=wt("dalton", 19.5) - CUT[5] + 0.6),
         [(name_side("John Dalton", "1766 – 1844", 1185), 0.42, CUT[6] - CUT[5] - 0.3, "lower_third", "John Dalton 1766 – 1844", [1185, 440, 1640, 610])], PUSH(1.07), "MEZZOTINT · C. TURNER, 1834", "medium")
     st = [A(T.R_split3(k)) for k in range(4)]; sched = [wt("pink", 21.6), wt("sky", 22.0), wt("day", 24.0)]
@@ -386,11 +397,11 @@ def build():
     SPL7 = 29.6                                                                   # v4 detail insert: the eyepiece, on "science"
     run_seg(7, CUT[7], SPL7, "object", lambda t, d: push(em, t, d, 1.04, (980, 300)), move=PUSH(1.04), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="medium", foley="glass", extra={"src_file": "eye_model"})
     run_seg(7, SPL7, CUT[8], "object", lambda t, d: cam(em, 2.5 + 0.12 * ease(t / d), 790, 215), move=PUSH(1.05), src="A MODEL OF AN EYE · WELLCOME COLLECTION", scale="detail", extra={"detail_of": "eye_model"})
-    jar = T.R_jar3(dry=True)                                                      # v8: dried fragments, as chapter 3 says ("dried, in air, not in any fluid")
-    jar_c = cam(T.R_jar3(dry=True, caption=False), 2.0, 960, 740); dj = ImageDraw.Draw(jar_c)   # the close prints its own caption once                                # v6: close on the eyes, named in print
+    jar = warmpool(T.R_jar3(dry=True))                                                      # v8: dried fragments, as chapter 3 says ("dried, in air, not in any fluid")
+    jar_c = cam(warmpool(T.R_jar3(dry=True, caption=False)), 2.0, 960, 740); dj = ImageDraw.Draw(jar_c)   # the close prints its own caption once                                # v6: close on the eyes, named in print
     dj.text((960, 930), "The remains of John Dalton\u2019s eyes", font=T.F("serif", 52), fill=T.CREAM, anchor="mm"); dj.text((960, 995), "KEPT IN A JAR SINCE 1844", font=T.F("mono", 28), fill=T.CREAM, anchor="mm")
-    split(8, 35.9, dict(kind="reconstruction", render=lambda t, d: push(jar, d - t, d, 1.04, (960, 560)), move={"kind": "pull", "scale": [1.04, 1], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION", scale="medium"),
-          dict(kind="reconstruction", render=lambda t, d: push(jar_c, t, d, 1.05, (960, 520)), move=PUSH(1.05), src="RECONSTRUCTION", scale="close"))
+    split(8, 35.9, dict(kind="reconstruction", render=lambda t, d: push(jar, d - t, d, 1.04, (960, 560)), move={"kind": "pull", "scale": [1.04, 1], "shift_px": [0, 0], "rot": 0}, src="RECONSTRUCTION", scale="medium", extra={"keep_tab": True}),
+          dict(kind="reconstruction", render=lambda t, d: push(jar_c, t, d, 1.05, (960, 520)), move=PUSH(1.05), src="RECONSTRUCTION", scale="close", extra={"keep_tab": True}))
     META["shots"][-2]["text"].append({"kind": "print_label", "text": "caption", "t_in": 0, "t_out": META["shots"][-2]["dur"], "box": [560, 900, 1360, 1012], "anim": "print"})
     cap(8, [700, 968, 1220, 1014]); META["shots"][-1]["text"][-1]["t_out"] = META["shots"][-1]["dur"]
     fg = Image.open(S + "fong2025_sciadv_fig1_ccby.jpg").convert("RGB"); fg = fg.resize((1140, int(fg.height * 1140 / fg.width)), Image.LANCZOS)
@@ -444,7 +455,22 @@ def build():
     d0, d1 = A(T.R_day3(False)), A(T.R_day3(True)); tsky = wt("sky", 105.0 + S2) - CUT[24]
     run(24, "reconstruction", lambda t, d: blend(d0, d1, ease((t - tsky) / 0.6)), src="RECONSTRUCTION", scale="close"); cap(24, [560, 975, 1360, 1015])
     run(25, "footage", footage("3458.mp4", 3.0, CUT[26] - CUT[25], crop_y=0.42, vertical=True), src="FOOTAGE", scale="close")
-    doc_shot(26, S + "dalton1798_p30.jpg", "it was astonishingly changed", "DALTON'S FIRST PAPER · MANCHESTER, 1798", 1250, -1.2, wt("astonishingly", 111.0 + S2), 1.05, "medium")
+    pg26 = doc_shot(26, S + "dalton1798_p30.jpg", "it was astonishingly changed", "DALTON'S FIRST PAPER · MANCHESTER, 1798", 1250, -1.2, wt("astonishingly", 111.0 + S2), 1.05, "medium", go=False)
+    # v8 (D19: the page read like the weather tables before it): his words cut from the page, laid beside the flower they describe
+    d26 = CUT[27] - CUT[26]; pgx = pg26(d26 * 0.97, d26).convert("RGB")
+    p26a = DS.piece(pgx.crop((230, 455, 1720, 560)), 110, -1.2, border=10, torn="none", seed=21); p26b = DS.piece(pgx.crop((215, 565, 905, 655)), 104, 1.0, border=10, torn="none", seed=22)
+    gc26 = T._rgba(S + "geranium_stang_flowerhead_cutout.png", 520); card26 = Image.new("RGB", (620, 620), (236, 229, 211)); card26.paste(gc26, (50, 50), gc26)
+    p26g = DS.piece(card26, 470, -3.0, seed=23)
+    G26 = T._ground(); tas = wt("astonishingly", 111.0 + S2) - CUT[26]
+    def f26(t, d):
+        bg = G26.copy()
+        for k_, (p_, a_, b_, ti) in enumerate(((p26g, (-400, 560), (430, 560), 0.0), (p26a, (2500, 420), (1180, 430), 0.3), (p26b, (2500, 600), (1010, 610), max(0.7, tas - 0.3)))):
+            if t < ti: continue
+            u = ease((t - ti) / 0.7); af = max(0.0, t - ti - 0.7); sg = 1 if k_ % 2 == 0 else -1
+            T._lay(bg, p_, (a_[0] + (b_[0] - a_[0]) * u + sg * 9 * af, a_[1] + (b_[1] - a_[1]) * u - 3 * af))
+        return bg
+    run(26, "collage", f26, move={"kind": "locked", "scale": [1, 1], "shift_px": [0, 0], "rot": 0}, src="DALTON'S FIRST PAPER · MANCHESTER, 1798 · A GERANIUM", scale="medium", foley="paper",
+        extra={"build": [0.0, 0.3, round(max(0.7, tas - 0.3), 2)]})
     r0, r1 = A(T.R_red(False)), A(T.R_red(True)); trd = wt("red", 115.0 + S2) - CUT[27]
     run(27, "reconstruction", lambda t, d: blend(r0, r1, ease((t - trd) / 0.5)), src="RECONSTRUCTION", scale="close"); cap(27, [700, 975, 1220, 1015])
     fr_ = ai_plate("friends_v41.png", "HE ASKS HIS FRIENDS"); frd = depth_of(fr_)

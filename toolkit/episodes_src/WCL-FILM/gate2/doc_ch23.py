@@ -452,8 +452,8 @@ def build23():
     f34, m34 = quote(34, hl, wt("you", 282.5) - 0.05, dict(kicker="THE HARD THING ABOUT COLOUR", size=72))
     gfr = []
     for k in range(12):                                                           # v8: a phenakistoscope disc: the geranium, pink to sky blue
-        u_ = 0.5 - 0.5 * np.cos(2 * np.pi * k / 12); g_ = np.asarray(g17, np.float32).copy(); L_ = g_[..., :3].mean(-1, keepdims=True)
-        g_[..., :3] = g_[..., :3] * (1 - u_) + (L_ / 255 * np.array((150, 190, 236))) * u_; gfr.append(Image.fromarray(g_.clip(0, 255).astype(np.uint8), "RGBA"))
+        u_ = 0.5 - 0.5 * np.cos(2 * np.pi * k / 12); g_ = np.asarray(g17, np.float32).copy(); lum_ = g_[..., :3].mean(-1, keepdims=True)
+        g_[..., :3] = g_[..., :3] * (1 - u_) + (lum_ / 255 * np.array((150, 190, 236))) * u_; gfr.append(Image.fromarray(g_.clip(0, 255).astype(np.uint8), "RGBA"))
     disc = DS.phena_disc(gfr)
     def f34b(t, d):
         bg = A(DS.phena(disc, 24 * t)) * 0.3
