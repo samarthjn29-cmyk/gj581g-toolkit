@@ -63,7 +63,13 @@ def motes(im, poly, t, n=170, seed=3, strength=0.95):
     return _screen(im, Image.new("RGB", (W, H), CREAM), a)
 
 
-def glint(im, box, t, period=3.0, width=150, strength=0.62, phase=0.0, lit_only=True):
+def glint(im, *a, **k):
+    """RETIRED (Sam, 10 Dec 2026: "I don't like ... that diagonal flashing of light on the images ... Don't do it going forward.").
+    Kept as a no-op so old shot code still runs; doc-gate.sh D24 fails if it ever draws anything again."""
+    return im
+
+
+def _old_glint(im, box, t, period=3.0, width=150, strength=0.62, phase=0.0, lit_only=True):
     """a soft diagonal band of light sweeps once across `box` (x0, y0, x1, y1) every `period` s (on the lit parts only)"""
     x0, y0, x1, y1 = box; u = ((t + phase) % period) / 1.2                          # the sweep takes 1.2 s, then rests
     if u > 1: return im

@@ -99,8 +99,8 @@ def cam(plate, sc, cx, cy):
 # move runs the whole shot (a push that lands and holds is idle after it lands). Checked by doc-gate.sh.
 VARY = {"D01": "pan", "D02": "pull", "D07": "tilt", "D09": "pan", "D16": "pan", "D18": "pull", "D21b": "pan", "D22": "tilt",
         "D26": "pan", "D30": "pull", "D32": "pan", "D42": "tilt", "D43": "pan", "D45": "pan", "D46": "pull",
-        "D48": "tilt", "D50": "pan", "D51": "drift", "D53": "pull", "D59": "pull", "D03": "pan"}
-GLINT = {"D22", "D34", "D43"}                                                    # v8 gate: light crosses the paper (they read still)
+        "D48": "tilt", "D34": "drift", "D50": "pan", "D51": "drift", "D53": "pull", "D59": "pull", "D03": "pan"}
+GLINT = set()                                                                     # light sweeps retired (Sam, 10 Dec 2026)                                                    # v8 gate: light crosses the paper (they read still)
 DRIFTL = {"D06", "D10", "D13", "D24", "D38", "D47", "D49", "D54", "D55", "D57", "D58", "D62"}   # held prints drift slowly
 CUR = [None]
 AMP = {"D22": 2.4, "D43": 2.0, "D45": 2.2}                           # v8 gate: these read still at the standard size

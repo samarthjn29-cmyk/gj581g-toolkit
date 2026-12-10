@@ -190,3 +190,18 @@ Each style treats material the film already uses, on the same paper, grain and t
   - The wash pools at its edges, and the engraved line stays on top.
   - Never wash a whole frame as a filter. Paintings keep their own colours.
 - **Untouched:** the suspects board, the chapter cards and the opening's linocut prints stay in the film's own riso style. They are the through-line.
+
+## No light sweeps (Sam, 10 Dec 2026: "I don't like where you are doing that diagonal flashing of light on the images. It doesn't look good. Don't do it going forward.")
+- `doc_life.glint` is retired. It is never used on any picture, diagram or object. Motion comes from moves, drifts, sways, dust, travelling light along drawn rays, and things arriving.
+- Checked: `doc-gate.sh` fails (D24) when any WCL-FILM builder still calls `glint(`.
+
+## Attention without asking for it (Sam, 10 Dec 2026: "the attention should come without them even realising that they are paying attention"; no quizzes, nothing cheap)
+1. **Picture first.** A strange or new picture arrives 0.5-1.5 s before the words that explain it (the jar at 0:31). Planned per shot in the shot list (`"lead"`).
+2. **Open questions with a payoff.** Every chapter opens at least one question the picture raises and pays it off later in the film. Each open question is written in the chapter's plan with the time it is paid off. No chapter ends with every question closed.
+3. **The viewer's own eyes as evidence.** About once a chapter there is a demonstration that works on the viewer while they watch (the surround test, an afterimage, a colour that changes with its surround). There is no instruction to do anything.
+4. **Eye trace across cuts.** The next shot's point of interest lands within about 15% of the frame of where the last one's was, or a shape carries across the cut (match cut).
+5. **Sound pulls forward.** At least one J-cut a minute: the next scene's sound starts 0.5-1.5 s before its picture. Add a short silence (at least 0.4 s, music dipped) before each reveal.
+6. **Rhythm changes.** Story runs (about 3.5 s a shot) alternate with held builds (10-35 s); no more than 90 s at one pace (D14, D16).
+7. **Specific human things before general claims.** An object, a document or a person's own words carries each claim (watch-glasses, the mourning card, his words cut from the page).
+8. **Devices that grow.** Each return of a through-line adds one new thing (D15).
+9. **Juxtaposition with an argument.** Two pictures side by side or across a cut differ in exactly the one thing the narrator says.
