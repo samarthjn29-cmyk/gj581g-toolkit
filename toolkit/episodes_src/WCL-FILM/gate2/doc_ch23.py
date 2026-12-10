@@ -241,8 +241,8 @@ def build23():
     f3_, b3_ = keyed(3, D_room, {"dark": (wt("darkens", 15.5), 0.9), "hole": (wt("hole", 17.5), 0.5), "beam": (wt("beam", 21.0), 1.0),
                                  "prism": (wt("prism", 23.3), 0.6), "band": (wt("band", 26.7), 1.4), "red": (wt("red", 28.7), 0.4), "violet": (wt("violet", 29.4), 0.4)},
                     post=lambda im, t, d: cam(leak(im, CUT[3] + t) if CUT[3] + t < wt("beam", 21.0) + 1.0 else L_.motes(im, [(150, 345), (800, 370), (800, 425), (150, 415)], CUT[3] + t, n=60) if CUT[3] + t > wt("beam", 21.0) else im,
-                                                         1.08, 889 + 36 * ease(t / d), 552 - 30 * ease(t / d)))      # the room drifts while it darkens: never idle before the beam
-    run(3, "diagram", DS.cy(f3_), move=PAN(1.08, 36, -30), src="RECONSTRUCTION · NEWTON'S ROOM", scale="wide", extra={"build": b3_}); cap(3, CAPB)
+                                                         1.1, 873 + 70 * ease(t / d), 540))      # the room drifts while it darkens: never idle before the beam
+    run(3, "diagram", DS.cy(f3_), move=PAN(1.1, 70), src="RECONSTRUCTION · NEWTON'S ROOM", scale="wide", extra={"build": b3_}); cap(3, CAPB)
     FOLEY_AT.append((wt("hole", 17.5), "paper_handle_v2", -22))
     rb = T.cover(S + "rubens_rainbow_landscape_1636.jpg", None, (0.5, 0.35)); rbd = depth_of(rb)
     s4 = fr(wt("white", 34.5) - 0.3)
