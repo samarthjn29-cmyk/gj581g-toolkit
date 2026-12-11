@@ -441,18 +441,18 @@ def build4():
             lit = np.maximum(lit * max(0.15, 1 - s_ / 0.9), fl * 0.85)
             lit = np.maximum(lit, NEAR)
         return riso_scene(lit, lamps, extra=ex, seed=33, night=0.92 + 0.06 * (s_ > 0.5))
-    lg = DS.piece(T.grade(Image.open(S + "lagerlunda_wreck_1875.jpg").convert("RGB")), 600, -1.0, seed=25, torn="none")
+    lg = DS.piece(T.grade(Image.open(S + "lagerlunda1875_wreck_tekniska_1300.jpg").convert("RGB")), 680, -1.0, seed=25, torn="none")   # Sam, 11 Dec: the 1300 px Tekniska print (CC BY 2.0), its own 1875 caption strip kept
     t7c = LS["f4-19"] - s7c + 0.15
     def f7c(t, d):
-        g = T._ground(); T._lay(g, lg, (960, 450))
+        g = T._ground(); T._lay(g, lg, (960, 500))
         for k in range(9):
             on = 1.0 - ease((t - (t7c + 0.13 * k)) / 0.35)
-            g = glow(g, 600 + k * 90, 930, 15, k=max(0.0, on))
+            g = glow(g, 600 + k * 90, 975, 13, k=max(0.0, on))
         return g
     segs(7, [s7b, s7c], [dict(kind="map", render=f7a, texts=[(lower3("Sweden", "A NOVEMBER NIGHT · 1875"), 0.3, s7b - CUT[7] - 0.3, "lower_third", "Sweden a November night 1875", [110, 832, 900, 960])],
                               move=PUSH(1.14), src="JOHNSTON · SWEDEN & NORWAY · MAP · 1870s", scale="wide"),
                          dict(kind="reconstruction", render=f7b, move=LOCKM, src="RECONSTRUCTION · TWO TRAINS, ONE LINE", scale="wide", extra={"impact": round(tc, 2)}),
-                         dict(kind="place", render=f7c, move=SLIDEM, src="THE WRECK AT LAGERLUNDA · 1875", scale="medium")])
+                         dict(kind="place", render=f7c, move=SLIDEM, src="LAGERLUNDA, 1875 · TEKNISKA MUSEET · CC BY 2.0", scale="medium")])
     cap(7, [560, 1000, 1360, 1040])
     # ---- 8 Holmgren | his own book, "... with railways and the marine" underlined on "suspected colour blindness"
     hp = T.PORTRAIT(S + "holmgren_photo_V0026573.jpg", (0, 120, 1600, 1900), "Frithiof Holmgren", "PHYSIOLOGIST · UPPSALA", "PHOTOGRAPH · WELLCOME COLLECTION", h=1000, x=1250)
