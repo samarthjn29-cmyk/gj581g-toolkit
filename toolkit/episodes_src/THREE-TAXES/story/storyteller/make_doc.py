@@ -3,7 +3,7 @@ import json, re, sys
 from docx import Document
 from docx.shared import RGBColor
 
-d = json.load(open('draft.json'))
+d = json.load(open(sys.argv[2] if len(sys.argv)>2 else 'draft.json'))
 out = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/next_film/three_taxes_script_v1.docx'
 names = {0: "Opening", 1: "Chapter 1: Time", 2: "Chapter 2: Headroom", 3: "Chapter 3: Permission",
          4: "Chapter 4: The wanting", 5: "Ending"}
@@ -35,15 +35,15 @@ def words(t):
 
 
 def voice(l):
-    mark = ('[Sam?] ' if 'sam?' in l['notes'] else '') + ('[Your story] ' if 'sam-story' in l['notes'] else '')
+    mark = ('[Sam?] ' if 'sam?' in l['notes'] else '') + ('[Your story] ' if 'sam-story' in l['notes'] else '')+('[New, your OK?] ' if 'new' in l['notes'] else '')
     return mark + l['tag'] + ' ' + words(l['text'])
 
 
 total = sum(len(l['text'].split()) for l in d['lines'])
 doc = Document()
-doc.add_heading('The three taxes: script draft v1', 0)
-doc.add_paragraph("Draft for Sam, 11 Dec 2026. The Storyteller wrote it from the approved outline and opening A. The Story Editor's verdict was revise, and its must-fix notes are applied. The rhythm check passes.")
-doc.add_paragraph(f"Length: {total:,} words, about {total/160:.0f} minutes at 160 words a minute. That's shorter than the outline's 24 minutes because the editor cut repeated lines. Your story will add some back.")
+doc.add_heading('The three taxes: script draft v2', 0)
+doc.add_paragraph("Draft v2 for Sam, 11 Dec 2026. This is v1 after a pass against our LEMMiNO, hands and six-channel script studies. Sentences now flow at LEMMiNO's pace: a mean of 16.5 words, against 12.4 before, and only 4% are very short. The opening lands faster, and the joins between chapters no longer repeat themselves. Every fact, number, quote and hedge is unchanged, which a script check confirmed.")
+doc.add_paragraph(f"Length: {total:,} words, about {total/160:.0f} minutes at 160 words a minute. That's shorter than the outline's 24 minutes, because repeated lines were cut. Your story will add some back. Lines marked [New, your OK?] were added in this pass.")
 doc.add_paragraph("Lines marked [Sam?] are my drafts of your opinion: keep, change or cut each one. Lines marked [Your story] use only what you've told me. Numbers are written as words for ElevenLabs.")
 prev = None
 for s in range(6):
@@ -65,7 +65,14 @@ for s in range(6):
     doc.add_paragraph('Whole chapter, to paste into ElevenLabs:').runs[0].bold = True
     doc.add_paragraph(' '.join(l['tag'] + ' ' + words(l['text']) for l in L))
     prev = L[-1]['tag'] + ' ' + words(L[-1]['text'])
-doc.add_heading('Changes after the Story Editor', 1)
+doc.add_heading('Changes in v2 (study pass)', 1)
+for x in ["Rhythm: short comments after each fact are now folded into flowing spoken sentences (LEMMiNO study).",
+          "Opening: 'picked out of a hat' is now in the first line, and the promise lands at about 1:10 instead of 1:24 (openings study).",
+          "Chapter 2: the Irish figures and the quote come earlier, so a human voice arrives sooner. The Hungary study is now one sentence.",
+          "Joins: removed the doubled 'But', the guess mentioned twice, and the end announced twice.",
+          "Three new lines need your OK: a second roadmap hook (what Ireland did next), 'this isn't a productivity guide', and 'what does a patent have to do with making things?'."]:
+    doc.add_paragraph(x, style='List Bullet')
+doc.add_heading('Changes after the Story Editor (v1)', 1)
 for x in ["Cut 19 lines that repeated others or claimed more than the facts allow (e.g. 'nobody in that draw needed convincing', 'singing doesn't need a lab', a double recap).",
           "Softened: the 11 hours is now 'on average', and 'it looks as though the money bought time'. The patent-gap line and the 'first thing survival eats' line are now marked [Sam?], as your views.",
           "Woolf: 'in the book, that money frees the narrator', so it never sounds like Woolf's own life.",
