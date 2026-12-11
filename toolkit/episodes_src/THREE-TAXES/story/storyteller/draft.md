@@ -243,7 +243,7 @@ e08b | [warm] So if the sketchbook is still in that drawer somewhere, it isn't e
 e09 | [warm] And taxes, unlike talent, are something you can actually look at and name. | reflection | The four stamps again
 e09b | [warm] And each one of them asks for something different. | reflection | Stamps 1-3 lit one by one
 e10 | [warm] So work out which tax you're paying. | reflection | The sketchbook comes out
-e11 | [hopeful] And if it's the wanting, go and find someone like you who did it anyway. | reflection | Music-only out
+e11 | [hopeful] And if it's the wanting, I hope you find someone like you who did it anyway. | reflection | Music-only out
 
 - **Feeling:** warmth
 - **Peak line:** e11
