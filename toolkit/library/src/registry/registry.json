@@ -5794,6 +5794,18 @@
       "use": "Best use: WCL-FILM ch4 the wreck after the crash (and the darkened ground behind the 2012 quote). Licence: CC BY 2.0, Tekniska museet (Commons 'Järnvägsolyckan vid Lagerlunda.jpg', Flickr 12100327115); credit 'Photo: Tekniska museet, CC BY 2.0' on screen and in the description. Supplied by Sam 11 Dec 2026; replaces the 800 px copy (SRC-094) for v7. Keep its own 1875 caption strip.",
       "maxBeats": 3,
       "maxShare": null
+    },
+    "SFX-031": {
+      "id": "SFX-031",
+      "folder": "6_Sounds",
+      "name": "Train_Pixabay589541",
+      "paths": [
+        "public/sfx/train/pixabay589541_train_mohamed_hassan.mp3"
+      ],
+      "status": "Active",
+      "use": "Best use: WCL-FILM ch4 v7 crash set piece, the trains closing on each other (the file rises from near silence to full over its first ~5 s, then holds; 22 s, -9.9 LUFS, so it sits well under the voice). Cut it dead on the impact. Credit: Sound effect by mohamed_hassan from Pixabay (id 589541), Pixabay Content License. Supplied by Sam 11 Dec 2026; the only train sound he found (no signal bell). Not for: modern trains on screen.",
+      "maxBeats": 2,
+      "maxShare": null
     }
   }
 }
