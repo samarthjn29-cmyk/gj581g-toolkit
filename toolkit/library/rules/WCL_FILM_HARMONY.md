@@ -1,5 +1,7 @@
 # WCL-FILM harmony rules (the one colour film)
 
+**Read first (11 Dec 2026):** `PICTURE_STORY_FIRST.md` (project `styles/PICTURE_RULES_STORY_FIRST.md`) comes before every rule in this file: beat sheet approved by Sam before any build, every shot has a stated job, one key image plus a payoff per chapter, pictures match the line's date, no placeholders, never tweak a picture only to pass a check, review every frame before sending, no new style rendered before Sam approves its stills. Where a rule below would add a shot only to meet a pace or idle target, that file wins.
+
 Sam, 8 Dec 2026: "whatever problem gets solved at individual frame level should be solved by considering the overall look of
 the video. Whatever we introduce in the frame shouldn't be a temporary fix which impacts the harmony of the video. We need to
 bring in rules in place which maintains the overall harmony of the video."
