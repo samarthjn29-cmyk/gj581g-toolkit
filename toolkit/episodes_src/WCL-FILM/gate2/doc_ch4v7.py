@@ -392,36 +392,38 @@ def build4():
     run(4, "collage", f4, move=LOCKM, src="WILSON, 1855, P. 153 · JAMES CLERK MAXWELL · WIKIMEDIA COMMONS", scale="medium", foley="paper", extra={"build": [0.0, round(t4, 2)]})
     # ---- 5 Maxwell's plate | the disc (caption clear of it) | his old friend Tait, a badge beside him
     pl = DS.piece(T.grade(Image.open(S + "maxwell1855_plateVI.jpg").convert("RGB")).crop((150, 170, 1450, 1050)), 900, -1.0, seed=26, torn="none")
-    s5 = fr(wt("spin", 35.5) - 0.2); s5c = c("f4-11"); G5 = T._ground(); tme = wt("measure", 36.0) - s5
+    s5 = CUT[5]; s5c = c("f4-11"); G5 = T._ground(); tme = wt("measure", 36.0) - s5; tsp = wt("spin", 35.5) - 0.2 - s5   # v7 review: Plate VI was Fig. 6 (a wire loop), cut
     def f5a(t, d): return slide(G5, [(pl, (2600, 560), (960, 560), 0.0, 0.9)], t, drift=(8.0, -2.0))
     def f5b(t, d):
-        ang = 360 * 1.6 * t * (0.3 + 0.7 * ease(t / 2.0)); dsc = disc_img(ang, ease(t / min(max(0.5, tme), 4.2)))
-        g = T._ground(); k_ = 1.0 + 0.12 * ease((t - 1.0) / 2.5); dsc = dsc.resize((int(dsc.width * k_), int(dsc.height * k_)), Image.LANCZOS)
+        ts_ = max(0.0, t - tsp); ang = 8 * t + 360 * 1.6 * ts_ * (0.3 + 0.7 * ease(ts_ / 2.0)); dsc = disc_img(ang, ease(max(0.0, t - tsp) / min(max(0.5, tme - tsp), 4.2)))
+        g = T._ground(); k_ = 1.0 + 0.12 * ease((t - tsp - 1.0) / 2.5); dsc = dsc.resize((int(dsc.width * k_), int(dsc.height * k_)), Image.LANCZOS)
         T._lay(g, Image.merge("RGBA", (*dsc.split(), Image.new("L", dsc.size, 255))), (960, 500))
         if t > tme: u_ = ease((t - tme) / 0.5); ImageDraw.Draw(g).text((960, 1010), "THREE COLOURS · ONE TONE", font=T.F("mono", 28), fill=tuple(int(c * u_) for c in T.CREAM), anchor="mm")
         return g
     mx2 = DS.piece(T.grade(Image.open(S + "maxwell_with_top_commons.jpg").convert("RGB")), 420, -2.0, seed=28, torn="none")
     ta = DS.piece(T.grade(Image.open(S + "tait_hole1884_wellcome.jpg").convert("RGB")).crop((150, 200, 1500, 1500)), 640, 1.5, seed=29, torn="none")
     G5c = T._ground()
-    def f5c(t, d): return slide(G5c, [(mx2, (-400, 500), (560, 500), 0.0, 0.7), (ta, (2400, 500), (1270, 500), 0.35, 0.8)], t, drift=(6.0, -2.0))
-    segs(5, [s5, s5c], [dict(kind="object", render=f5a, move=SLIDEM, src="MAXWELL · THE COLOUR TOP · ROYAL SOCIETY OF EDINBURGH · READ 1855", scale="medium"),
-                        dict(kind="object", render=f5b, move=LOCKM, src="OUR DISC · THREE COLOURS, SPUN", scale="wide", extra={"build": [0.0, round(tme, 2)]}),
+    def f5c(t, d): return slide(G5c, [(mx2, (300, 500), (560, 500), 0.0, 0.35), (ta, (1700, 500), (1270, 500), 0.0, 0.45)], t, drift=(6.0, -2.0))
+    segs(5, [s5c], [dict(kind="object", render=f5b, move=LOCKM, src="OUR DISC · THREE COLOURS, SPUN", scale="wide", extra={"build": [0.0, round(tme, 2)]}),
                         dict(kind="collage", render=f5c, texts=[(lower3("Peter Guthrie Tait", "MAXWELL'S FRIEND SINCE SCHOOL"), 0.9, CUT[6] - s5c - 0.3, "lower_third", "Peter Guthrie Tait Maxwell's friend since school", [110, 832, 900, 960])],
                              move=SLIDEM, src="P. G. TAIT · ETCHING BY W. HOLE, 1884 · WELLCOME COLLECTION", scale="medium")])
     # ---- 6 ONE held quote card, Maxwell's own top plate faint behind; on "Then it stopped being funny" the words go out, one by one
     f6, m6 = quote(6, ["I have got a good specimen", "of colour blindness in my class.", "I experimented on him yesterday.", "He is absent today.", "I hope not in fear of the top."],
                    wt("specimen", 43.0), dict(kicker="MAXWELL TO P. G. TAIT · 1859", size=70), t1=LS["f4-16"] + 1.2)
+    JM, _ = compose([(S + "johnston_sweden_norway_1872_stanford.jpg", (1420, 4844, 4020, 6306), 1920, (960, 540))], dim=0.55)
+    JM0 = np.asarray(zoom_to(JM, 0.0, 1.0, 1.0, 1.14, 1100, 560).convert("RGB"), np.float32)
     PLB = np.asarray(slide(T._ground(), [(pl, (960, 560), (960, 560), 0.0, 0.1)], 1.0, drift=(0, 0)), np.float32)
     t6o, t6x = LS["f4-16"] - CUT[6], LE["f4-16"] - CUT[6]
+    t6q = words_at("I have got", wt("specimen", 43.0))[0] - CUT[6] - 0.15                  # v7 review: Tait holds until the quote's first word
     def f6b(t, d):
+        if t < t6q: return f5c(t + CUT[6] - s5c, d)
         q = np.asarray(f6(min(t, t6o), d).convert("RGB"), np.float32); bgk = 0.2 * (1 - ease((t - t6o) / (t6x - t6o)))
         if t > t6o:                                                                                  # the words go out left to right
             gone = ease((t - t6o) / (t6x - t6o - 0.2)); m = (XX_ < -40 + (W + 80) * gone)[..., None]
-            base = np.asarray(T._ground(), np.float32); q = np.where(m, base, q)
-        return Image.fromarray(np.maximum(q, PLB * bgk * 0.6).clip(0, 255).astype(np.uint8))
+            q = np.where(m, JM0, q)
+        return Image.fromarray(np.maximum(q, PLB * bgk * 0.6 * (XX_ >= -40 + (W + 80) * (ease((t - t6o) / (t6x - t6o - 0.2)) if t > t6o else 0.0))[..., None]).clip(0, 255).astype(np.uint8))
     run(6, "quote_card", f6b); META["shots"][-1]["text"].append(m6)
     # ---- 7 THE CRASH, one set piece: the map of Sweden | a riso night, two trains on one line, the impact, silence | the wreck, nine lights go out
-    JM, _ = compose([(S + "johnston_sweden_norway_1872_stanford.jpg", (1420, 4844, 4020, 6306), 1920, (960, 540))], dim=0.55)
     s7b, s7c = c("f4-18"), c("f4-19")
     f7a = lambda t, d: zoom_to(JM, t, d, 1.0, 1.14, 1100, 560)
     CR = crash_base(); tc = wt("collide", 58.0) - s7b; NEAR = ptxt("NEAR LAGERLUNDA, SWEDEN · NOVEMBER 1875", 28, 960, 1020)
@@ -480,13 +482,14 @@ def build4():
         return riso_scene(lit, lamps, extra={"yellow": fl, "pink": fl * 0.45}, seed=35)
     run(9, "reconstruction", f9, move=LOCKM, src="RECONSTRUCTION · TWO MEN, ONE QUESTION", scale="wide")
     # ---- 10 Holmgren's own test colours (his book's plate), a slow push to the red row
-    WP = sheet(S + "holmgren1877_wool_plate.jpg", h=1000, rot=-0.8, centre=(960, 560))
-    run(10, "object", lambda t, d: zoom_to(WP, t, d, 1.0, 1.12, 960, 760), move=PUSH(1.12), src="HOLMGREN'S TEST COLOURS · WELLCOME COLLECTION", scale="medium")
+    WP = sheet(S + "holmgren1877_wool_plate.jpg", h=1000, rot=-0.8, centre=(600, 560))
+    run(10, "object", lambda t, d: zoom_to(WP, t, d, 1.25, 1.45, 600, 760), move=PUSH(1.12), src="HOLMGREN'S TEST COLOURS · WELLCOME COLLECTION", scale="medium")
     # ---- 11 the 2012 line over the darkened wreck; its source is on screen from the first frame
     f11, m11 = quote(11, ["It “cannot be attributed to", "color blindness alone.”"], wt("cannot", 80.0), dict(kicker=None, size=84))
     W11 = np.asarray(slide(T._ground(), [(lg, (960, 540), (960, 540), 0.0, 0.1)], 1.0, drift=(0, 0)).filter(ImageFilter.GaussianBlur(4)), np.float32) * 0.13
+    t11q = wt("cannot", 80.0) - CUT[11] - 0.5
     def f11b(t, d):
-        q = Image.fromarray(np.maximum(np.asarray(f11(t, d).convert("RGB"), np.float32), W11).astype(np.uint8))
+        q = Image.fromarray(np.maximum(np.asarray(f11(t, d).convert("RGB"), np.float32), W11 * (3.2 - 2.2 * ease((t - t11q) / 0.8))).clip(0, 255).astype(np.uint8))
         u_ = ease((t - 0.2) / 0.5); ImageDraw.Draw(q).text((960, 360), "MOLLON & CAVONIUS · SURVEY OF OPHTHALMOLOGY · 2012", font=T.F("mono", 28), fill=tuple(int(c * u_) for c in (176, 165, 148)), anchor="mm")
         return q
     run(11, "quote_card", f11b, move=SLIDEM); META["shots"][-1]["text"].append(m11)
@@ -506,7 +509,7 @@ def build4():
     SC = lambda t: 1.0 + 0.05 * ease(t / d12)
     def f12a(t, d):
         p = cam(T.grade(vframe(vidx(t))), SC(t), 960, 540)
-        return T.dv_wipe(p, ease((t - tw12) / 0.7), keep=False)
+        return wipe(p, ease((t - tw12) / 0.7))                                    # v7 review: the raw dv_wipe left one cream frame
     LX, LY, LR = 960 + (1100 - 960) * SC(d12), 540 + (478 - 540) * SC(d12), int(70 * SC(d12))
     SIG = signal_base(int(LX), int(LY), LR)
     far = [(1480, 600, 13), (1640, 640, 9), (1760, 668, 6), (380, 640, 11), (230, 676, 7)]
