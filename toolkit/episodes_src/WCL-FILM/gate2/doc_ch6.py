@@ -111,7 +111,7 @@ def bench(seed=7):
 
 _BENCH = [None]
 def BENCH():
-    if _BENCH[0] is None: _BENCH[0] = bench()
+    if _BENCH[0] is None: _BENCH[0] = T._ground().copy()                              # v4: no wooden bench
     return _BENCH[0]
 
 def label_tab(im, text, y=968):
@@ -373,6 +373,124 @@ def karyo_plate():
     return P, X, Yb, Xb
 KP, XC, YBOX, XBOX = karyo_plate()
 
+# ================================================================ v4 (Sam, 13 Dec: the bench/type-frame frames "seem very cheap"; removed):
+# the letterpress beats are ink pressed into cream paper only, marked with the film's cobalt pencil
+_BIG = woodfont(330)
+def sheet(items, t, seed=4):
+    """items: (text, size, x, y, t_in, colour, font, damage) printed in when t passes t_in; damage: (dx, dy, r) a bite out of the letter"""
+    covs = []
+    for text, size, x, y, t_in, col, font, dmg in items:
+        if t < t_in: continue
+        c_, b_ = impression(text, size, x, y, anchor="lm" if size == 58 else "mm", font=font or (_BIG if size == 330 else woodfont(size)), k=ease((t - t_in) / 0.15), seed=seed + len(covs))
+        if dmg:
+            dx, dy, r = dmg; hole = np.clip(1 - np.hypot(XX_ - x - dx, YY_ - y - dy) / r, 0, 1) ** 0.4
+            rng = np.random.default_rng(9); hole = np.clip(hole + gaussian_filter(rng.normal(0, 0.6, (H, W)), 4) * 0.5 * (hole > 0.05), 0, 1)
+            c_ = c_ * (1 - hole); b_ = b_ * (1 - hole)
+        covs.append((c_, b_, col))
+    return press_paper(covs or [(np.zeros((H, W)), np.zeros((H, W)), INK)])
+def boxes(im):
+    """three hand-ruled pencil boxes down the sheet's left margin (the checks to be ticked)"""
+    for y in (380, 520, 660):
+        im = pencil_path(im, [(250, y - 34), (312, y - 36), (314, y + 30), (248, y + 32), (250, y - 38)], 1.0, width=4)
+    return im
+def pencil_ring(im, x, y, rx, ry, u, seed=1, alpha=1.0):
+    if u <= 0 or alpha <= 0: return im
+    o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); rng = np.random.default_rng(seed)
+    n = 80; th = np.linspace(-np.pi / 2, -np.pi / 2 + 2.1 * np.pi * u, n); jit = gaussian_filter(rng.normal(0, 4, n), 3)
+    pts = [(x + (rx + j) * np.cos(a), y + (ry + j) * np.sin(a)) for a, j in zip(th, jit)]
+    d.line(pts, fill=T.COBALT + (int(235 * alpha),), width=6, joint="curve")
+    im = im.convert("RGBA"); im.alpha_composite(o); return im.convert("RGB")
+def pencil_tick(im, x, y, u, seed=2):
+    if u <= 0: return im
+    d = ImageDraw.Draw(im); a, b, c = (x, y), (x + 22, y + 26), (x + 70, y - 40)
+    if u < 0.4: d.line((a, (a[0] + (b[0] - a[0]) * u / 0.4, a[1] + (b[1] - a[1]) * u / 0.4)), fill=T.COBALT, width=7)
+    else: d.line((a, b, (b[0] + (c[0] - b[0]) * (u - 0.4) / 0.6, b[1] + (c[1] - b[1]) * (u - 0.4) / 0.6)), fill=T.COBALT, width=7, joint="curve")
+    return im
+
+# ---------------------------------------------------------------- v5 kit (Sam, 13 Dec: "We can do 1 to 5 if that goes with our current style")
+HANDF = os.path.join(os.path.dirname(T.FONT["serif"]), "caveat-latin-600-normal.woff")
+def hand(s): return ImageFont.truetype(HANDF, s)
+def pencil_write(im, text, x, y, size, u, col=None, anchor="lm", rot=0.0, alpha=0.92, halo=False):
+    """handwriting in the film's cobalt pencil, written on left to right as u goes 0 -> 1 (a real mark-up of a real page)"""
+    if u <= 0: return im
+    col = col or T.COBALT; f_ = hand(size); tw = int(f_.getlength(text)) + 20; th = int(size * 1.5)
+    lay = Image.new("L", (tw, th), 0); ImageDraw.Draw(lay).text((10, th // 2), text, font=f_, fill=255, anchor="lm")
+    a = np.asarray(lay, np.float32) / 255
+    rng = np.random.default_rng(len(text)); a *= np.clip(0.78 + 0.3 * gaussian_filter(rng.normal(0, 1, a.shape), 0.7), 0, 1)   # graphite grain
+    a[:, int(tw * min(1, u)):] = 0
+    lay = Image.fromarray((a * 255 * alpha).astype(np.uint8))
+    if rot: lay = lay.rotate(rot, resample=Image.BICUBIC, expand=True)
+    ox = x if anchor[0] == "l" else x - lay.width // 2 if anchor[0] == "m" else x - lay.width
+    oy = y - lay.height // 2
+    im = im.copy()
+    if halo:                                                                              # written over dense type: the paper is rubbed clean round the words
+        hl = lay.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(9)); hl = hl.point(lambda v: int(min(255, v * 1.6) * 0.82))
+        im.paste(Image.new("RGB", lay.size, (232, 220, 196)), (int(ox), int(oy)), hl)
+    im.paste(Image.new("RGB", lay.size, col), (int(ox), int(oy)), lay); return im
+def pencil_path(im, pts, u, col=None, width=6):
+    """a hand-drawn pencil stroke along pts, drawn on as u goes 0 -> 1"""
+    if u <= 0 or len(pts) < 2: return im
+    col = col or T.COBALT; pts = np.asarray(pts, np.float32); seg = np.hypot(*np.diff(pts, axis=0).T); L = seg.sum() * min(1, u)
+    out = [tuple(pts[0])]; acc = 0
+    for (a_, b_), s_ in zip(zip(pts[:-1], pts[1:]), seg):
+        if acc + s_ >= L: f = (L - acc) / max(s_, 1e-6); out.append(tuple(a_ + (b_ - a_) * f)); break
+        out.append(tuple(b_)); acc += s_
+    im = im.copy(); ImageDraw.Draw(im).line(out, fill=col, width=width, joint="curve"); return im
+def arc_pts(x0, y0, x1, y1, lift, n=40, seed=0):
+    rng = np.random.default_rng(seed); jit = gaussian_filter(rng.normal(0, 1.5, n), 3)
+    s_ = np.linspace(0, 1, n); return [(x0 + (x1 - x0) * v, y0 + (y1 - y0) * v - lift * 4 * v * (1 - v) + j) for v, j in zip(s_, jit)]
+def traced(frame, wash=None):
+    """1. traced footage (rotoscope): the real clip redrawn as ink lines and hatching on the cream paper, on twos.
+    The footage stays real underneath (its lines come from it); only the surface is the film's print look."""
+    a = np.asarray(frame, np.float32); g = a.mean(-1).astype(np.uint8)
+    g = cv2.bilateralFilter(cv2.GaussianBlur(g, (0, 0), 2.2), 9, 50, 9)
+    ed = cv2.Canny(g, 18, 55).astype(np.float32) / 255; ed = np.clip(gaussian_filter(cv2.dilate(ed, np.ones((3, 3), np.uint8)), 1.0) * 1.5, 0, 1)
+    dark = np.clip((150 - g.astype(np.float32)) / 110, 0, 1)
+    hatch1 = (((XX_ + YY_) % 11) < 2).astype(np.float32); hatch2 = (((XX_ - YY_) % 11) < 2).astype(np.float32)
+    hat = hatch1 * (dark > 0.35) + hatch2 * (dark > 0.7); hat = gaussian_filter(hat, 0.6) * 0.45
+    paper = np.array(PAPER, np.float32) * (0.94 + 0.08 * T.PAPER_TEX[..., None])
+    lum = cv2.GaussianBlur(a.mean(-1), (0, 0), 1.2) / 255
+    tone = np.clip((lum - 0.1) / 0.8, 0, 1) ** 0.9                                          # the clip itself, printed in one ink so it stays readable
+    out = paper * (0.42 + 0.58 * tone[..., None]) + np.array(INK, np.float32) * (0.58 * (1 - tone[..., None])) * 0.0
+    if wash is not None:                                                                 # one drum, laid where the clip is mid-dark (multiply)
+        tdr = np.array(T.RISO[wash], np.float32) / 255; gf = g.astype(np.float32)
+        m = (0.3 * (gf < 160)).astype(np.float32); m = gaussian_filter(m, 1.2)[..., None]   # two flat tones, like a hand wash
+        out = out * (1 - m * (1 - tdr))
+    ink = np.clip(np.maximum(ed, hat), 0, 1)[..., None]
+    out = out * (1 - ink) + np.array(INK, np.float32) * ink
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8))
+def traced_footage(fv, wash=None):
+    cache = {}
+    def f(t, d):
+        k = int(t * 15)                                                                  # on twos, like hand rotoscoping
+        if k not in cache: cache.clear(); cache[k] = traced(fv(k / 15, d), wash)
+        return cache[k]
+    return f
+def film_edges(P, x0, w, seed=3):
+    """3. contact print: the photo's own frame printed with its film edges either side (sprocket holes, frame numbers)"""
+    a = np.asarray(P, np.float32).copy(); base = np.array((26, 22, 20), np.float32)
+    for xa, xb in ((x0 - 130, x0), (x0 + w, x0 + w + 130)):
+        xa, xb = max(0, xa), min(W, xb); a[:, xa:xb] = base
+    im = Image.fromarray(a.astype(np.uint8)); d_ = ImageDraw.Draw(im)
+    for xa in (x0 - 92, x0 + w + 40):
+        for y in range(18, H, 74): d_.rounded_rectangle((xa, y, xa + 52, y + 40), 7, fill=(214, 204, 186))
+    f_ = ffont("mono", 26)
+    for y, txt in ((300, "12"), (720, "12A")):
+        lay = Image.new("L", (120, 40), 0); ImageDraw.Draw(lay).text((60, 20), txt, font=f_, fill=255, anchor="mm"); lay = lay.rotate(90, expand=True)
+        im.paste(Image.new("RGB", lay.size, (232, 170, 60)), (x0 - 128, y), lay)
+    return im
+def grease_box(im, box, u, col=(200, 46, 52), seed=5):
+    """3b. the editor's red grease pencil: a loose box drawn round the chosen frame"""
+    if u <= 0: return im
+    x0, y0, x1, y1 = box; rng = np.random.default_rng(seed)
+    pts = [(x0, y0), (x1 + 6, y0 - 4), (x1, y1 + 5), (x0 - 5, y1), (x0 + 4, y0 - 8)]
+    pts = [(x + rng.normal(0, 3), y + rng.normal(0, 3)) for x, y in pts]
+    dense = []
+    for a_, b_ in zip(pts[:-1], pts[1:]):
+        for v in np.linspace(0, 1, 12, endpoint=False): dense.append((a_[0] + (b_[0] - a_[0]) * v, a_[1] + (b_[1] - a_[1]) * v))
+    dense.append(pts[-1])
+    return pencil_path(im, dense, u, col=col, width=11)
+
 def build6():
     T.BAKE = False
     def tr(t, kind, dur=0.5, **o): TRANS[round(t * FPS)] = (kind, dur, o)
@@ -441,16 +559,26 @@ def build6():
         return im
     run(3, "object", f3, move=PUSH(3.2), src="HUMAN CHROMOSOMES · NHGRI · TODAY", scale="close", extra={"real_share": 0.85})
 
-    # ---- 4 the genes as type: L and M slugs in a stick; the M slug is nicked on "changes", the caption prints in
-    tch = W_("changes", 4); tca = W_("colour", 4)
+    # ---- 4 (v5, mark-up of a real document): we stay on the real chromosome where shot 3 ended; on "changes" the cobalt pencil
+    #      circles the L and M pair and draws an arrow out; on "red-green" it writes the result in the margin of the plate
+    tch, trg = W_("changes", 4), W_("red", 4)
     def f4(t, d):
-        nk = t > tch
-        im = stick_scene(["L", "M"], t=t, nick_m=nk, cam=(960, 560, 1.6 - 0.06 * ease(t / d)))
-        if t > tca:
-            cv_, bt = impression("RED-GREEN COLOUR BLINDNESS", 56, 960, 900, font=ffont("mono", 56), k=ease((t - tca) / 0.3))
-            a = np.asarray(im, np.float32); a *= 1 - cv_[..., None] * (1 - np.array((238, 230, 212)) / 255) * 0 ; a = a * (1 - cv_[..., None]) + cv_[..., None] * np.array((238, 230, 212)); im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+        sc = 3.2 + 0.12 * ease(t / d); cx, cy = XC
+        im = cam(KP, sc, cx, cy)
+        gx, gy = vmap(XC[0] - 4, XC[1] + 34, cx, cy, sc)
+        im = disc_print(im, gx - 34, gy, 30, L_D, k=0.9); im = disc_print(im, gx + 34, gy, 30, M_D, k=0.9)
+        mono_cap(im, "L", gx - 34, gy + 62, 30); mono_cap(im, "M", gx + 34, gy + 62, 30)
+        a = np.asarray(im, np.float32); r = np.hypot(XX_ - W / 2, YY_ - H / 2) / 420
+        im = Image.fromarray((a * (0.72 + 0.28 * np.exp(-r * r * 1.5))[..., None]).clip(0, 255).astype(np.uint8))
+        if t > tch:
+            u = ease((t - tch) / 0.6)
+            im = pencil_ring(im, gx, gy + 14, 110, 72, u, seed=6)
+            im = pencil_path(im, arc_pts(gx + 120, gy - 30, gx + 380, gy - 200, 40, seed=2), ease((t - tch - 0.5) / 0.5))
+        if t > trg:
+            im = pencil_write(im, "red-green", gx + 400, gy - 250, 92, ease((t - trg) / 0.5))
+            im = pencil_write(im, "colour blindness", gx + 400, gy - 160, 92, ease((t - trg - 0.45) / 0.7))
         return im
-    run(4, "diagram", f4, move=PUSH(1.05), src=None, scale="close", extra={"real_share": 0.0, "new_move": "letterpress: genes as type slugs"})
+    run(4, "object", f4, move=PUSH(1.04), src="HUMAN CHROMOSOMES · NHGRI · TODAY", scale="close", extra={"real_share": 0.85, "new_move": "mark-up: cobalt pencil notes on a real document"})
 
     # ---- 5 Hunt 1995: a gloved hand at a pipette; the citation; London and Cambridge ring on an inked England
     f5v = footage(CLIP["hand"], 0.5, CUT[6] - CUT[5])
@@ -525,10 +653,17 @@ def build6():
         return copy_stack(STRIP, 14, t - tline - 0.1, at=(960, 600))
     run(9, "document", f9, move=PUSH(1.25), src="JOHNSON · A DICTIONARY OF THE ENGLISH LANGUAGE · 1755", scale="medium", extra={"real_share": 0.6, "new_move": "a line lifted off a real page and riso-copied into a stack"})
 
-    # ---- 10 the sceptic: the hum stops; an iron chase; a wood-type '?' is set in it
+    CHECKS = [("1  FROM INSIDE THE EYE", 380), ("2  SAME RESULT, EVERY RUN", 520), ("3  AN ABSENCE IS HARD TO FAKE", 660)]
+    def checks(t, n_done, t_new, q=True):
+        it = [("THE SCEPTIC'S CHECKS", 44, 760, 200, 0.0, INK, ffont("mono", 44), None)]
+        if q: it.append(("?", 330, 1560, 520, -1.0 if n_done else t_new, (200, 40, 120), None, None))
+        for k_, (txt, y) in enumerate(CHECKS[:n_done]):
+            it.append((txt, 58, 360, y, -1.0 if k_ < n_done - 1 else t_new, INK, ffont("serif", 58), None))
+        for k_ in range(len(it)): it[k_] = (it[k_][0], it[k_][1], it[k_][2] if it[k_][1] != 58 else it[k_][2], it[k_][3], it[k_][4], it[k_][5], it[k_][6], it[k_][7])
+        return it
+    # ---- 10 the sceptic: a printed sheet, THE SCEPTIC'S CHECKS; a big pink '?' presses in on "question"
     tq = W_("question", 10)
-    run(10, "reconstruction", lambda t, d: chase_scene([], q=ease((t - tq + 0.6) / 0.4), t=t, cam=(960, 540, 1.08 - 0.06 * ease(t / d))),
-        move=PULL(1.08), src=None, scale="wide", extra={"real_share": 0.0, "new_move": "letterpress tally in a printer's chase", "keep_tab": True})
+    run(10, "reconstruction", lit(lambda t, d: boxes(sheet(checks(t, 0, tq), t)), push=0.04, drift=(12, 0)), move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
 
     # ---- 11 Galton's fingerprint drifts in toward the speck and stops short
     GP = galton_print(420)
@@ -542,43 +677,45 @@ def build6():
 
     # ---- 12 check one (two lines): clean-cabinet footage, then '1' drops into the chase
     s12b = c("f6a-13"); f12v = footage(CLIP["hand"], 3.5, s12b - CUT[12]); t1_ = W_("one", 12)
+    tr12 = traced_footage(f12v, wash="aqua")                                           # v5: traced footage (rotoscope) for the clean-room check
     def f12a(t, d):
-        im = f12v(t, d)
+        im = tr12(t, d)
         if t > t1_:
-            dd = ImageDraw.Draw(im); u = ease((t - t1_) / 0.3); dd.rounded_rectangle((1600, 120, 1800, 340), 12, fill=(150, 112, 74)); dd.text((1700, 230), "1", font=woodfont(200), fill=(40, 30, 24), anchor="mm")
+            im = pencil_write(im, "1", 1660, 230, 230, ease((t - t1_) / 0.3)); im = pencil_ring(im, 1700, 240, 110, 120, ease((t - t1_ - 0.2) / 0.5), seed=12)
         return im
-    segs(12, [s12b], [dict(kind="footage", render=f12a, move=LOCKM, src="A CLEAN CABINET · TODAY · PEXELS", scale="medium", extra={"real_share": 0.9}),
-                      dict(kind="reconstruction", render=lambda t, d: chase_scene([ease(t / 0.4)], q=1.0, t=t), move=LOCKM, src=None, scale="wide", extra={"keep_tab": True})])
+    segs(12, [s12b], [dict(kind="footage", render=lit(f12a, push=0.03, drift=(10, 0)), move=LOCKM, src="A CLEAN CABINET · TODAY · PEXELS", scale="medium", extra={"real_share": 0.9}),
+                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(boxes(sheet(checks(t, 1, 0.1), t)), 258, 380, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True})])
 
     # ---- 13 check two: the robot drops into three rows; three identical band rows print in; '2'
     s13b = c("f6a-15"); f13v = footage(CLIP["robot"], 8.0, s13b - CUT[13]); tsr = W_("same", 13)
+    tr13 = traced_footage(f13v, wash="aqua")                                           # v5: the same traced hand, so the checks read as one set
+    t2_ = W_("two", 13)
     def f13a(t, d):
-        im = f13v(t, d)
-        if t > tsr:
-            a = np.asarray(im, np.float32); a[60:330, 1180:1860] *= 0.35; im = Image.fromarray(a.astype(np.uint8)); dd = ImageDraw.Draw(im)
-            for r_ in range(3):
-                if t > tsr + 0.25 * r_:
-                    y = 110 + r_ * 75
-                    for bx in (1230, 1330, 1470, 1600, 1720): dd.rectangle((bx, y, bx + 60, y + 18), fill=(238, 230, 212))
+        im = tr13(t, d)
+        if t > t2_: im = pencil_write(im, "2", 1660, 230, 230, ease((t - t2_) / 0.3))
         return im
-    segs(13, [s13b], [dict(kind="footage", render=f13a, move=LOCKM, src="A PIPETTING ROBOT · TODAY · PEXELS", scale="medium", extra={"real_share": 0.85}),
-                      dict(kind="reconstruction", render=lambda t, d: chase_scene([1.0, ease(t / 0.4)], q=1.0, t=t), move=LOCKM, src=None, scale="wide", extra={"keep_tab": True})])
+    segs(13, [s13b], [dict(kind="footage", render=lit(f13a, push=0.03, drift=(10, 0)), move=LOCKM, src="A PIPETTING ROBOT · TODAY · PEXELS", scale="medium", extra={"real_share": 0.85}),
+                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(pencil_tick(boxes(sheet(checks(t, 2, 0.1), t)), 258, 380, 1.0), 258, 520, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True})])
 
-    # ---- 14 check three: the inky thumb adds a letter but cannot lift the M slug out
+    # ---- 14 check three (v5, mark-up on the long book): back on the real LYRE page; on "add" a stray fingerprint (Galton's, real)
+    #      lands in the margin and the pencil writes "+ adds"; on "vanish" the pencil rings a word: it is still there
     tad, tva = W_("add", 14), W_("vanish", 14)
+    GP14 = galton_print(260)
     def f14(t, d):
-        ex = ease((t - tad) / 0.4) if t > tad else 0.0
-        lm = 0.25 * np.sin(np.clip((t - tva) / 0.9, 0, 1) * np.pi * 3) if t > tva else 0.0
-        im = stick_scene(["L", "M"], t=t, extra_letter=ex, lift_m=abs(lm), cam=(1060, 560, 1.4))
-        if t > tad - 0.6:
-            sc = K.Scene(im); u = ease((t - tad + 0.6) / 0.6)
-            gp = galton_print(260); sc.add(gp, (1500 - 200 * u if t < tva else 1160, 300 + 100 * u), z=0.9, lift=0.3, alpha=min(1, u * 1.5))
-            im = sc.render(cam=(960, 540, 1.0), lamp=(760, 250, 950, 0.0), t=t, focus=0.9, dof=0.0, dust=0.0)
+        im = lamp(zoom_to(PG9, t, d, 1.5, 1.58, 960, 560), t, d, 760, 1100, 320)
+        if t > tad:
+            u = ease((t - tad) / 0.4); sc_ = K.Scene(im); sc_.add(GP14, (1200, 300 - 30 * (1 - u)), z=0.97, lift=0.04 + 0.15 * (1 - u), alpha=min(1, u * 1.5))
+            im = sc_.render(cam=(960, 540, 1.0), lamp=(700, 250, 950, 0.0), t=t, focus=0.97, dof=0.0, dust=0.0)
+            im = pencil_write(im, "+ adds", 1080, 480, 96, halo=True, u=ease((t - tad - 0.3) / 0.5))
+        if t > tva:
+            im = pencil_ring(im, 860, 640, 240, 64, ease((t - tva) / 0.6), seed=14)
+            im = pencil_write(im, "still here", 760, 760, 96, halo=True, u=ease((t - tva - 0.15) / 0.45))
         return im
-    run(14, "diagram", f14, move=LOCKM, src=None, scale="close", extra={"real_share": 0.2})
+    run(14, "document", f14, move=PUSH(1.06), src="JOHNSON · A DICTIONARY OF THE ENGLISH LANGUAGE · 1755", scale="medium", extra={"real_share": 0.8})
 
-    # ---- 15 an absence is hard to fake: '3' drops in, the quoin key turns, the chase locks
-    run(15, "reconstruction", lambda t, d: chase_scene([1.0, 1.0, ease(t / 0.4)], q=1.0, t=t, lock=ease((t - 0.7) / 0.6)), move=LOCKM, src=None, scale="wide", extra={"keep_tab": True})
+    # ---- 15 an absence is hard to fake: the third check prints and is ticked
+    run(15, "reconstruction", lit(lambda t, d: pencil_tick(pencil_tick(pencil_tick(boxes(sheet(checks(t, 3, 0.1), t)), 258, 380, 1.0), 258, 520, 1.0), 258, 660, ease((t - 0.4) / 0.4)), push=0.03, drift=(10, 0)),
+        move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True})
 
     # ================================================================ movement 3: the long book (S16-S22)
     L88, R89, L90, R91 = jpage("0088", 980), jpage("0089", 980), jpage("0090", 980), jpage("0091", 980)
@@ -638,26 +775,21 @@ def build6():
         return im
     run(19, "reconstruction", f19, move={"kind": "pan", "scale": [1.45, 1.5], "shift_px": [int((PR[0] - PL[0]) * 1.45), 0], "rot": 0}, src="RECONSTRUCTION", scale="medium", extra={"real_share": 0.6, "keep_tab": True})
 
-    # ---- 20 two output trays: the L tray fills with copies on "ran fine"; the M tray stays empty
+    # ---- 20 (v5, mark-up on the long book): the L|M spread of Dalton's page; on "ran fine" pencil ticks run down the L page's margin
+    #      (each a good copy); on "never" the lamp crosses to the M page, where the pencil has nothing to mark
     trf = W_("ran", 20); tnv20 = W_("never", 20)
-    LSTRIP = riso_line("LYRE.  n.s.  A harp.", w=620, h=110)
-    def tray(w=560, h=360, seed=0):
-        tr_ = iron(w, h, seed=seed).convert("RGBA"); a = np.asarray(tr_).copy(); a[22:-22, 22:-22, :3] = (a[22:-22, 22:-22, :3] * 0.55).astype(np.uint8)
-        return Image.fromarray(a)
-    TRL, TRM = tray(seed=41), tray(seed=42)
     def f20(t, d):
-        sc = K.Scene(BENCH()); sc.add(TRL, (560, 560), z=1.0); sc.add(TRM, (1360, 560), z=1.0)
+        cx, cy, sc = 960, 540, 1.12 + 0.03 * ease(t / d)
+        lx = 700 + 600 * ease((t - tnv20) / 1.0) if t > tnv20 else 700
+        im = lamp(cam(SPD, sc, cx, cy), t, d, lx, 1100, 320, k=0.36)
+        x, y = vmap(*BARL, cx, cy, sc); im = margin_bar(im, x, y, 560 * sc, L_D, wpx=40, seed=21)
         if t > trf:
-            n = int(min(12, (t - trf) / 0.18 + 1)); rng = np.random.default_rng(3); offs = rng.normal(0, 5, (12, 2)); rots = rng.normal(0, 1.4, 12)
-            for j in range(n):
-                uu = ease((t - trf - j * 0.18) / 0.16)
-                p = DS.piece(LSTRIP, LSTRIP.height, rots[j], border=12, torn="none", seed=60 + j, shadow=False)
-                sc.add(p, (560 + offs[j, 0], 560 + offs[j, 1] - j * 2 - 50 * (1 - uu)), z=0.96, lift=0.06 + 0.2 * (1 - uu), alpha=min(1.0, uu * 2))
-        z20 = 1.22 + 0.04 * ease(t / d)
-        im = sc.render(cam=(960, 560, z20), lamp=(760 + 400 * ease((t - tnv20) / 1.0) if t > tnv20 else 760, 260, 950, 0.42), t=t, focus=0.96, dof=3.0, dust=0.0)
-        for x_, l_ in ((560, "L"), (1360, "M")): mono_cap(im, l_, 960 + (x_ - 960) * z20, 540 + (790 - 560) * z20, 44, col=T.CREAM)
+            for j in range(7):
+                u = ease((t - trf - j * 0.16) / 0.2)
+                tx, ty = vmap(BARL[0] - 70, BARL[1] - 500 + j * 75, cx, cy, sc)
+                im = pencil_path(im, [(tx, ty), (tx + 14, ty + 18), (tx + 46, ty - 26)], u, width=6)
         return im
-    run(20, "diagram", f20, move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.4, "keep_tab": True})
+    run(20, "reconstruction", f20, move=PUSH(1.03), src="RECONSTRUCTION", scale="wide", extra={"real_share": 0.6, "keep_tab": True})
 
     # ---- 21 Young's bet: his engraved portrait, hand-coloured; a red disc prints beside him on "red"
     yg = page(YOUNG); YG = fit(yg.crop((int(yg.width * 0.16), int(yg.height * 0.12), int(yg.width * 0.86), int(yg.height * 0.66))), h=1000)
@@ -686,14 +818,33 @@ def build6():
         return im
     run(22, "reconstruction", f22, move=LOCKM, src="RECONSTRUCTION", scale="close", extra={"real_share": 0.6, "keep_tab": True, "key": True})
 
-    # ---- 23 the jar again, lit; a mono tab prints 1844, then 1995 on "late"
-    tlate = W_("late", 23)
-    def f23(t, d):
-        im = lamp(zoom_to(JP, t, d, 1.08, 1.16, 700, 520), t, d, 600, 760, 280, k=0.4)
-        yr = "1995" if t > tlate else "1844"; dd = ImageDraw.Draw(im); f_ = ffont("mono", 96); tw = dd.textlength(yr, font=f_)
-        dd.rounded_rectangle((1240, 470, 1240 + tw + 70, 610), 8, fill=T.CREAM); dd.text((1275, 484), yr, font=f_, fill=INK)
+    # ---- 23 (v5, a timeline printed as an old chart): a ruled chart of years on cream; the jar engraving stands at 1844;
+    #      on "late" the pencil throws an arc to 1995 and writes the gap
+    tlate = W_("very", 23)
+    JAR = JP.crop((700 - 300, 520 - 330, 700 + 300, 520 + 270)).resize((420, 420), Image.LANCZOS)
+    X_ = lambda yr: 200 + (yr - 1780) / (2010 - 1780) * 1520
+    def chart():
+        im = Image.fromarray((np.array(PAPER, np.float32) * (0.94 + 0.08 * T.PAPER_TEX[..., None])).astype(np.uint8)); d_ = ImageDraw.Draw(im)
+        d_.line((X_(1780), 760, X_(2010), 760), fill=INK, width=4); d_.line((X_(1780), 770, X_(2010), 770), fill=INK, width=1)
+        for yr in range(1780, 2011, 10):
+            big = yr % 50 == 0; d_.line((X_(yr), 760 - (26 if big else 12), X_(yr), 760), fill=INK, width=3 if big else 2)
+            if big: d_.text((X_(yr), 815), str(yr), font=ffont("serif_r", 34), fill=INK, anchor="mm")
+        im.paste(JAR, (int(X_(1844)) - 210, 300))
+        d_.line((X_(1844), 720, X_(1844), 760), fill=INK, width=4)
+        d_.text((X_(1844), 880), "1844", font=ffont("serif", 52), fill=INK, anchor="mm"); d_.text((X_(1844), 935), "HIS EYES KEPT", font=ffont("mono", 26), fill=INK, anchor="mm")
         return im
-    run(23, "collage", f23, move=PUSH(1.16), src="SPECIMEN JARS · ENGRAVING · 1749", scale="medium", extra={"real_share": 0.8})
+    CH23 = chart()
+    def f23(t, d):
+        im = CH23.copy()
+        if t > tlate:
+            u = ease((t - tlate) / 0.8)
+            im = pencil_path(im, arc_pts(X_(1844), 700, X_(1995), 700, 300, seed=23), u, width=7)
+            if u > 0.9:
+                d_ = ImageDraw.Draw(im); d_.line((X_(1995), 720, X_(1995), 760), fill=INK, width=4)
+                d_.text((X_(1995), 880), "1995", font=ffont("serif", 52), fill=INK, anchor="mm"); d_.text((X_(1995), 935), "THE ANSWER", font=ffont("mono", 26), fill=INK, anchor="mm")
+            im = pencil_write(im, "151 years", (X_(1844) + X_(1995)) / 2, 330, 96, ease((t - tlate - 0.7) / 0.6), anchor="mm")
+        return im
+    run(23, "diagram", lit(f23, push=0.04, drift=(14, 0)), move=PUSH(1.04), src="SPECIMEN JARS · ENGRAVING · 1749", scale="wide", extra={"real_share": 0.3, "new_move": "a timeline printed as an old chart"})
 
     # ---- 24 DEUTERANOPE prints letter by letter as it is said; NO M PIGMENT under it
     tdeu, tdeu1 = W_("deuteron", 24), W_("deuteron", 24, end=True); tmis = W_("missing", 24)
@@ -707,9 +858,14 @@ def build6():
         return press_paper(covs)
     run(24, "card", f24, move=LOCKM, src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
 
-    # ---- 25 L M S slugs; the flag sits on L; on "wrong about which one" it moves to M
+    # ---- 25 (v5) L M S pressed into cream paper; the cobalt pencil ring sits on L, and on "wrong" moves to M
     twr = W_("wrong", 25)
-    run(25, "diagram", lambda t, d: stick_scene(["L", "M", "S"], t=t, flag=(0, 6.67 * ease((t - twr) / 0.6)), cam=(960, 540, 1.5 - 0.05 * ease(t / d))),
+    def f25(t, d):
+        im = sheet([("L", 330, 560, 450, -1, INK, None, None), ("M", 330, 960, 450, -1, INK, None, None), ("S", 330, 1360, 450, -1, INK, None, None)], t)
+        im = pencil_ring(im, 560, 460, 170, 200, 1.0, seed=3, alpha=1.0 - ease((t - twr) / 0.3))
+        if t > twr: im = pencil_ring(im, 960, 460, 190, 200, ease((t - twr - 0.2) / 0.5), seed=4)
+        return im
+    run(25, "diagram", lit(f25, push=0.04, drift=(12, 0)),
         move=PULL(1.06), src=None, scale="close", extra={"real_share": 0.0, "keep_tab": True})
 
     # ---- 26 Dalton's own words: "defect of light" underlined as the voice reads it
@@ -814,6 +970,7 @@ def build6():
 
     # ---- 31 a dozen men you know: the twelve men; a lamp falls on one on "at least one"
     lb = page(LABOR); LBf = fit(lb, h=H); LP = T._ground().copy(); lox = (W - LBf.width) // 2; LP.paste(LBf, (lox, 0))
+    LP = film_edges(LP, lox, LBf.width)                                              # v5: a contact print, film edges either side
     ONE = (lox + 0.524 * LBf.width, 0.515 * H)                                       # the young man seated in the middle of the front row
     tal = W_("least", 31)
     def f31(t, d):
@@ -821,6 +978,8 @@ def build6():
         if t > tal:
             u = ease((t - tal) / 0.6); r = np.hypot((XX_ - ONE[0]) / 1.0, (YY_ - ONE[1] - 90) / 1.5) / 150
             g = (1 - 0.38 * u) + 0.38 * u * 1.5 * np.exp(-r * r); a = np.asarray(im, np.float32) * g[..., None] * np.array((1.05, 1.0, 0.9)); im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+            sc_ = 1.0 + 0.06 * ease(t / d); bx0_, by0_ = zmap(ONE[0] - 120, ONE[1] - 90, ONE[0], ONE[1], sc_); bx1_, by1_ = zmap(ONE[0] + 120, ONE[1] + 230, ONE[0], ONE[1], sc_)
+            im = grease_box(im, (bx0_, by0_, bx1_, by1_), ease((t - tal - 0.3) / 0.7))
         return im
     run(31, "portrait", f31, move=PUSH(1.06), src="BRITISH TRADE UNIONISTS · 1926 · LIBRARY OF CONGRESS", scale="wide", extra={"real_share": 1.0})
 
@@ -882,10 +1041,27 @@ def build6():
         return im
     run(35, "reconstruction", f35, move=PUSH(1.05), src="THE EYE IN SECTION · ENGRAVING BY KIRTLAND · 1803", scale="wide", extra={"real_share": 0.85})
 
-    # ---- 36 nothing filters: the stick holds L and S with a gap where M should be; the lamp finds the gap on "never there"
-    tnt = W_("never", 36)
-    run(36, "diagram", lambda t, d: stick_scene(["L", "", "S"], t=t, gap_lit=ease((t - tnt) / 0.6), cam=(960, 560, 1.5 + 0.06 * ease(t / d))),
-        move=PUSH(1.05), src=None, scale="close", extra={"real_share": 0.0, "keep_tab": True})
+    # ---- 36 (v5, mark-up on the long book): Dalton's blank M page; on "filtering" the pencil writes "filter?" and strikes it;
+    #      on "never" the lamp finds the empty page and a dotted pencil outline marks where the M entries would stand
+    tfl, tnt = W_("filtering", 36), W_("never", 36)
+    def f36(t, d):
+        cx, cy, sc = PR[0], 540, 1.5 + 0.08 * ease(t / d)
+        im = lamp(cam(SPD, sc, cx, cy), t, d, 960, 560, 300, k=0.36 + 0.2 * ease((t - tnt) / 0.6) if t > tnt else 0.36)
+        if t > tfl:
+            im = pencil_write(im, "filter?", 760, 300, 96, ease((t - tfl) / 0.5))
+            im = pencil_path(im, [(740, 310), (1060, 290)], ease((t - tfl - 0.8) / 0.3), width=8)
+        if t > tnt:
+            u = ease((t - tnt) / 0.9); x0, y0, x1, y1 = 700, 420, 1220, 900; per = 2 * (x1 - x0 + y1 - y0); d_ = ImageDraw.Draw(im)
+            for k_ in range(int(60 * u)):
+                q_ = k_ / 60 * per
+                if q_ < x1 - x0: p_ = (x0 + q_, y0)
+                elif q_ < x1 - x0 + y1 - y0: p_ = (x1, y0 + q_ - (x1 - x0))
+                elif q_ < 2 * (x1 - x0) + y1 - y0: p_ = (x1 - (q_ - (x1 - x0 + y1 - y0)), y1)
+                else: p_ = (x0, y1 - (q_ - 2 * (x1 - x0) - (y1 - y0)))
+                d_.ellipse((p_[0] - 5, p_[1] - 5, p_[0] + 5, p_[1] + 5), fill=T.COBALT)
+            im = pencil_write(im, "M", 960, 660, 160, ease((t - tnt - 0.8) / 0.4), anchor="mm", alpha=0.35)
+        return im
+    run(36, "reconstruction", f36, move=PUSH(1.05), src="RECONSTRUCTION", scale="close", extra={"real_share": 0.6, "keep_tab": True})
 
     # ---- 37 many colours, one pair: real Werner swatches lift off and drop into two pockets
     # v2: clean cells, measured on each plate (column x0-x1, the swatch's rows in plate px); deuteranope side by hue
