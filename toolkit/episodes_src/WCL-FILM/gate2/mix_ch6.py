@@ -110,10 +110,10 @@ def lead_in(a):
     while l < 6 and np.sqrt((a[int(l * SR):int((l + 0.2) * SR)] ** 2).mean()) < 0.004: l += 0.1
     return a[int(l * SR):]
 tnot = W("not", T0(22)); tans = W("answer", T0(22)); t10 = T0(10); t16 = T0(16); t33 = T0(33); t50 = T0(50); t54 = T0(54)
-bedput(lead_in(bedload(os.environ.get("M25", "MUS-025_E02_act6_bed_256k.mp3"))), 0.0, t10 + 0.4,
+bedput(lead_in(bedload(os.environ.get("M25", "MUS-025_E02_act6_bed.mp3"))), 0.0, t10 + 0.4,
        [(0, -60), (0.15, 10), (4.4, 10), (5.6, 0), (t10 - 0.6, 0), (t10 + 0.4, -60)])
 bedput(bedload("MUS-021_E02_act2_bed.flac"), t10 - 0.2, t16 + 0.6, [(t10 - 0.2, -60), (t10 + 0.6, -2), (t16 - 0.4, -2), (t16 + 0.6, -60)])
-m23 = lead_in(bedload(os.environ.get("M23", "MUS-023_E02_act4_bed_256k.mp3")))
+m23 = lead_in(bedload(os.environ.get("M23", "MUS-023_E02_act4_bed.mp3")))
 bedput(m23, t16, tnot, [(t16, -60), (t16 + 1.2, -1), (T0(21), 0), (T0(21) + 1.0, 3), (tnot - 0.5, 3), (tnot - 0.05, -60)])     # lifts at Young, cuts before "Not"
 bedput(m23[int(60 * SR):], tans, t33 + 0.8, [(tans, -60), (tans + 1.5, -3), (T0(32), -3), (T0(32) + 3.0, -14), (t33 + 0.8, -60)])
 m24 = bedload("MUS-024_E02_act5_bed.flac")

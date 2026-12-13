@@ -393,6 +393,24 @@ def boxes(im):
     for y in (380, 520, 660):
         im = pencil_path(im, [(250, y - 34), (312, y - 36), (314, y + 30), (248, y + 32), (250, y - 38)], 1.0, width=4)
     return im
+def drum_over(im, layers, seed=5):
+    """v6 (gate D20): lay riso drum colour onto a finished frame, multiplied like a second pass through the press.
+    layers: [(coverage HxW 0..1, drum name)]"""
+    a = np.asarray(im, np.float32).copy(); n = gaussian_filter(np.random.default_rng(seed).normal(0, 1, (H, W)), 1.6)
+    for cov, dr in layers:
+        tt = np.array(T.RISO[dr], np.float32) / 255; c = np.clip(cov * (0.9 + 0.12 * n), 0, 1)
+        a *= 1 - c[..., None] * (1 - tt)[None, None, :]
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+def disc_cov(x, y, r, soft=1.2):
+    return gaussian_filter((np.hypot(XX_ - x, YY_ - y) <= r).astype(np.float32), soft)
+def box_cov(x0, y0, x1, y1, soft=1.2):
+    m = np.zeros((H, W), np.float32); m[int(y0):int(y1), int(x0):int(x1)] = 1; return gaussian_filter(m, soft)
+def chk_wash(im, n):
+    """v6: the checks sheet gets its drums: an aqua disc under the pink '?', and an aqua highlight band on the newest check"""
+    L = [(disc_cov(1560, 500, 230) * 0.92, "pink")]
+    if n > 0:
+        y = (380, 520, 660)[n - 1]; L.append((box_cov(330, y - 46, 1330, y + 46) * 0.8, "aqua"))
+    return drum_over(im, L, seed=10 + n)
 def pencil_ring(im, x, y, rx, ry, u, seed=1, alpha=1.0):
     if u <= 0 or alpha <= 0: return im
     o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); rng = np.random.default_rng(seed)
@@ -444,8 +462,11 @@ def traced(frame, wash=None):
     The footage stays real underneath (its lines come from it); only the surface is the film's print look."""
     a = np.asarray(frame, np.float32); g = a.mean(-1).astype(np.uint8)
     g = cv2.bilateralFilter(cv2.GaussianBlur(g, (0, 0), 2.2), 9, 50, 9)
-    ed = cv2.Canny(g, 18, 55).astype(np.float32) / 255; ed = np.clip(gaussian_filter(cv2.dilate(ed, np.ones((3, 3), np.uint8)), 1.0) * 1.5, 0, 1)
-    dark = np.clip((150 - g.astype(np.float32)) / 110, 0, 1)
+    e8 = cv2.Canny(g, 22, 60)                                                            # v6: drop short edge bits, which read as floating specks on twos
+    n_, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(e8, np.ones((3, 3), np.uint8)), 8)
+    keep = np.zeros(n_, bool); keep[1:] = st[1:, cv2.CC_STAT_AREA] >= 160; e8 = (keep[lab] & (e8 > 0)).astype(np.float32)
+    ed = np.clip(gaussian_filter(cv2.dilate(e8, np.ones((3, 3), np.uint8)), 1.0) * 1.5, 0, 1)
+    dark = np.clip((150 - cv2.GaussianBlur(g, (0, 0), 5).astype(np.float32)) / 110, 0, 1)
     hatch1 = (((XX_ + YY_) % 11) < 2).astype(np.float32); hatch2 = (((XX_ - YY_) % 11) < 2).astype(np.float32)
     hat = hatch1 * (dark > 0.35) + hatch2 * (dark > 0.7); hat = gaussian_filter(hat, 0.6) * 0.45
     paper = np.array(PAPER, np.float32) * (0.94 + 0.08 * T.PAPER_TEX[..., None])
@@ -497,7 +518,7 @@ def build6():
     # joins (rulebook T1-T4): hard cuts by default; five carries, each motivated
     tr(CUT[7], "iris", 0.5, at=(1180, 520), r0=60)       # the speck becomes the tweezer tip (the same small thing)
     tr(CUT[22], "black", 0.45)                            # the peak's black breath
-    tr(CUT[33], "black", 0.3)                             # movement 6: a breath before the geranium
+    tr(CUT[33], "halftone", 0.6)                          # movement 6: the paper man breaks into dots before the geranium (v6: not a second black in a row)
     tr(CUT[51], "ink", 0.8, at=(960, 540))                # the print fades from its plate (the motif)
     tr(CUT[55], "black", 0.3)                             # the turn to chapter 7
 
@@ -563,7 +584,7 @@ def build6():
     #      circles the L and M pair and draws an arrow out; on "red-green" it writes the result in the margin of the plate
     tch, trg = W_("changes", 4), W_("red", 4)
     def f4(t, d):
-        sc = 3.2 + 0.12 * ease(t / d); cx, cy = XC
+        sc = 3.2 + 0.4 * ease(t / d); cx, cy = XC[0] + 50 * ease(t / d), XC[1] - 30 * ease(t / d)   # v6: a real push in (gate D22: thin pencil alone reads idle)
         im = cam(KP, sc, cx, cy)
         gx, gy = vmap(XC[0] - 4, XC[1] + 34, cx, cy, sc)
         im = disc_print(im, gx - 34, gy, 30, L_D, k=0.9); im = disc_print(im, gx + 34, gy, 30, M_D, k=0.9)
@@ -578,7 +599,7 @@ def build6():
             im = pencil_write(im, "red-green", gx + 400, gy - 250, 92, ease((t - trg) / 0.5))
             im = pencil_write(im, "colour blindness", gx + 400, gy - 160, 92, ease((t - trg - 0.45) / 0.7))
         return im
-    run(4, "object", f4, move=PUSH(1.04), src="HUMAN CHROMOSOMES · NHGRI · TODAY", scale="close", extra={"real_share": 0.85, "new_move": "mark-up: cobalt pencil notes on a real document"})
+    run(4, "object", f4, move=PUSH(1.12), src="HUMAN CHROMOSOMES · NHGRI · TODAY", scale="close", extra={"real_share": 0.85, "new_move": "mark-up: cobalt pencil notes on a real document"})
 
     # ---- 5 Hunt 1995: a gloved hand at a pipette; the citation; London and Cambridge ring on an inked England
     f5v = footage(CLIP["hand"], 0.5, CUT[6] - CUT[5])
@@ -656,14 +677,14 @@ def build6():
     CHECKS = [("1  FROM INSIDE THE EYE", 380), ("2  SAME RESULT, EVERY RUN", 520), ("3  AN ABSENCE IS HARD TO FAKE", 660)]
     def checks(t, n_done, t_new, q=True):
         it = [("THE SCEPTIC'S CHECKS", 44, 760, 200, 0.0, INK, ffont("mono", 44), None)]
-        if q: it.append(("?", 330, 1560, 520, -1.0 if n_done else min(t_new, 0.5), (200, 40, 120), None, None))
+        if q: it.append(("?", 330, 1560, 520, -1.0 if n_done else min(t_new, 0.5), INK, None, None))      # v6: ink '?' on a pink disc
         for k_, (txt, y) in enumerate(CHECKS[:n_done]):
             it.append((txt, 58, 360, y, -1.0 if k_ < n_done - 1 else t_new, INK, ffont("serif", 58), None))
         for k_ in range(len(it)): it[k_] = (it[k_][0], it[k_][1], it[k_][2] if it[k_][1] != 58 else it[k_][2], it[k_][3], it[k_][4], it[k_][5], it[k_][6], it[k_][7])
         return it
     # ---- 10 the sceptic: a printed sheet, THE SCEPTIC'S CHECKS; a big pink '?' presses in on "question"
     tq = W_("question", 10)
-    run(10, "reconstruction", lit(lambda t, d: boxes(sheet(checks(t, 0, tq), t)), push=0.04, drift=(12, 0)), move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
+    run(10, "reconstruction", lit(lambda t, d: chk_wash(boxes(sheet(checks(t, 0, tq), t)), 0), push=0.04, drift=(12, 0)), move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
 
     # ---- 11 Galton's fingerprint drifts in toward the speck and stops short
     GP = galton_print(420)
@@ -684,7 +705,7 @@ def build6():
             im = pencil_write(im, "1", 1660, 230, 230, ease((t - t1_) / 0.3)); im = pencil_ring(im, 1700, 240, 110, 120, ease((t - t1_ - 0.2) / 0.5), seed=12)
         return im
     segs(12, [s12b], [dict(kind="footage", render=lit(f12a, push=0.03, drift=(10, 0)), move=LOCKM, src="A CLEAN CABINET · TODAY · PEXELS", scale="medium", extra={"real_share": 0.9}),
-                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(boxes(sheet(checks(t, 1, 0.1), t)), 258, 380, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True})])
+                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(chk_wash(boxes(sheet(checks(t, 1, 0.1), t)), 1), 258, 380, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True, "returns": "the checks sheet", "adds": "the next check, ticked and highlighted"})])
 
     # ---- 13 check two: the robot drops into three rows; three identical band rows print in; '2'
     s13b = c("f6a-15"); f13v = footage(CLIP["robot"], 8.0, s13b - CUT[13]); tsr = W_("same", 13)
@@ -695,7 +716,7 @@ def build6():
         if t > t2_: im = pencil_write(im, "2", 1660, 230, 230, ease((t - t2_) / 0.3))
         return im
     segs(13, [s13b], [dict(kind="footage", render=lit(f13a, push=0.03, drift=(10, 0)), move=LOCKM, src="A PIPETTING ROBOT · TODAY · PEXELS", scale="medium", extra={"real_share": 0.85}),
-                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(pencil_tick(boxes(sheet(checks(t, 2, 0.1), t)), 258, 380, 1.0), 258, 520, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True})])
+                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(pencil_tick(chk_wash(boxes(sheet(checks(t, 2, 0.1), t)), 2), 258, 380, 1.0), 258, 520, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True, "returns": "the checks sheet", "adds": "the next check, ticked and highlighted"})])
 
     # ---- 14 check three (v5, mark-up on the long book): back on the real LYRE page; on "add" a stray fingerprint (Galton's, real)
     #      lands in the margin and the pencil writes "+ adds"; on "vanish" the pencil rings a word: it is still there
@@ -716,8 +737,8 @@ def build6():
     run(14, "document", f14, move=PUSH(1.06), src="JOHNSON · A DICTIONARY OF THE ENGLISH LANGUAGE · 1755", scale="medium", extra={"real_share": 0.8})
 
     # ---- 15 an absence is hard to fake: the third check prints and is ticked
-    run(15, "reconstruction", lit(lambda t, d: pencil_tick(pencil_tick(pencil_tick(boxes(sheet(checks(t, 3, 0.1), t)), 258, 380, 1.0), 258, 520, 1.0), 258, 660, ease((t - 0.4) / 0.4)), push=0.03, drift=(10, 0)),
-        move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True})
+    run(15, "reconstruction", lit(lambda t, d: pencil_tick(pencil_tick(pencil_tick(chk_wash(boxes(sheet(checks(t, 3, 0.1), t)), 3), 258, 380, 1.0), 258, 520, 1.0), 258, 660, ease((t - 0.4) / 0.4)), push=0.03, drift=(10, 0)),
+        move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True, "returns": "the checks sheet", "adds": "check 3, ticked and highlighted"})
 
     # ================================================================ movement 3: the long book (S16-S22)
     L88, R89, L90, R91 = jpage("0088", 980), jpage("0089", 980), jpage("0090", 980), jpage("0091", 980)
@@ -753,7 +774,7 @@ def build6():
             if t > tt:
                 x, y = vmap(bx, by, 960, 520 + 20 * ease(t / d), s_); im = margin_bar(im, x, y, 560 * s_ * ease((t - tt) / 0.7), dr, wpx=40, seed=sd)
         return im
-    run(17, "document", f17, move=PUSH(1.12), src="JOHNSON · A DICTIONARY OF THE ENGLISH LANGUAGE · 1755", scale="wide", extra={"real_share": 0.7})
+    run(17, "document", f17, move=PUSH(1.12), src="JOHNSON · A DICTIONARY OF THE ENGLISH LANGUAGE · 1755", scale="wide", extra={"real_share": 0.7, "returns": "the long book's L|M spread", "adds": "the L and M bars ink up the margins"})
 
     # ---- 18 Dalton's page: the running head reads DALTON; the L bar rises (the camera settles on the L page)
     tr18 = W_("rises", 18)
@@ -781,17 +802,18 @@ def build6():
     #      (each a good copy); on "never" the lamp crosses to the M page, where the pencil has nothing to mark
     trf = W_("ran", 20); tnv20 = W_("never", 20)
     def f20(t, d):
-        cx, cy, sc = 960, 540, 1.12 + 0.03 * ease(t / d)
-        lx = 700 + 600 * ease((t - tnv20) / 1.0) if t > tnv20 else 700
+        un = ease((t - tnv20) / 1.2) if t > tnv20 else 0.0                       # v6: close on the L margin (not the wide spread of 17), then across to M
+        cx = PL[0] - 80 + (PR[0] - PL[0] + 80) * un; cy = 430 + 60 * un; sc = 1.5 + 0.04 * ease(t / d)
+        lx = 760 + 400 * un
         im = lamp(cam(SPD, sc, cx, cy), t, d, lx, 1100, 320, k=0.36)
         x, y = vmap(*BARL, cx, cy, sc); im = margin_bar(im, x, y, 560 * sc, L_D, wpx=40, seed=21)
         if t > trf:
             for j in range(7):
                 u = ease((t - trf - j * 0.16) / 0.2)
-                tx, ty = vmap(BARL[0] - 70, BARL[1] - 500 + j * 75, cx, cy, sc)
+                tx, ty = vmap(BARL[0] + 50, BARL[1] - 500 + j * 75, cx, cy, sc)
                 im = pencil_path(im, [(tx, ty), (tx + 14, ty + 18), (tx + 46, ty - 26)], u, width=6)
         return im
-    run(20, "reconstruction", f20, move=PUSH(1.03), src="RECONSTRUCTION", scale="wide", extra={"real_share": 0.6, "keep_tab": True})
+    run(20, "reconstruction", f20, move={"kind": "pan", "scale": [1.5, 1.54], "shift_px": [int((PR[0] - PL[0] + 80) * 1.5), 0], "rot": 0}, src="RECONSTRUCTION", scale="close", extra={"real_share": 0.6, "keep_tab": True})
 
     # ---- 21 Young's bet: his engraved portrait, hand-coloured; a red disc prints beside him on "red"
     yg = page(YOUNG); YG = fit(yg.crop((int(yg.width * 0.16), int(yg.height * 0.12), int(yg.width * 0.86), int(yg.height * 0.66))), h=1000)
@@ -840,6 +862,7 @@ def build6():
         im = CH23.copy()
         if t > tlate:
             u = ease((t - tlate) / 0.8)
+            im = drum_over(im, [(box_cov(X_(1844), 620, X_(1844) + (X_(1995) - X_(1844)) * u, 756) * 0.85, "pink")], seed=23)   # v6: the gap printed in pink
             im = pencil_path(im, arc_pts(X_(1844), 700, X_(1995), 700, 300, seed=23), u, width=7)
             if u > 0.9:
                 d_ = ImageDraw.Draw(im); d_.line((X_(1995), 720, X_(1995), 760), fill=INK, width=4)
@@ -869,6 +892,9 @@ def build6():
     twr = W_("wrong", 25)
     def f25(t, d):
         im = sheet([("L", 330, 560, 450, -1, INK, None, None), ("M", 330, 960, 450, -1, INK, None, None), ("S", 330, 1360, 450, -1, INK, None, None)], t)
+        im = drum_over(im, [(disc_cov(560, 460, 175) * 0.85, "pink"), (disc_cov(560, 460, 175) * 0.8, "yellow"),      # v6: L red, M green, S blue (drum overprints)
+                            (disc_cov(960, 460, 175) * 0.8, "aqua"), (disc_cov(960, 460, 175) * 0.75, "yellow"),
+                            (disc_cov(1360, 460, 175) * 0.85, "aqua"), (disc_cov(1360, 460, 175) * 0.6, "pink")], seed=25)
         im = pencil_ring(im, 560, 460, 170, 200, 1.0, seed=3, alpha=1.0 - ease((t - twr) / 0.3))
         if t > twr: im = pencil_ring(im, 960, 460, 190, 200, ease((t - twr - 0.2) / 0.5), seed=4)
         return im
@@ -912,7 +938,12 @@ def build6():
         for (px, py), txt in zip(pans, ("MISSING L", "MISSING M")):
             lit = np.maximum(lit, T.text_cov(txt, ffont("mono", 40), px, py + 80))
         pm = np.zeros((H, W), np.float32); pm[60:66, 160:1760] = 1; pm[1010:1016, 160:1760] = 1; pm[60:1016, 160:166] = 1; pm[60:1016, 1754:1760] = 1   # the plate-mark
-        return paper_print(np.maximum(lit, pm * 0.35) * 0.95, seed=67)
+        pan_m = [Image.new("L", (W, H), 0) for _ in pans]
+        for m_, (px, py) in zip(pan_m, pans): ImageDraw.Draw(m_).chord((px - 190, py - 100, px + 190, py + 30), 0, 180, fill=255)
+        pl, pr = T.cov(pan_m[0]), T.cov(pan_m[1])
+        for (px, py), dl in zip(pans, ("L", "M")):
+            dd_ = disc(px, py + 215, 120); pl = np.maximum(pl, dd_) if dl == "L" else pl; pr = np.maximum(pr, dd_) if dl == "M" else pr
+        return paper_print(np.maximum(lit, pm * 0.35) * 0.95, extra={"pink": pl * 0.9, "yellow": pl * 0.8 + pr * 0.75, "aqua": pr * 0.8}, seed=67)   # v6: L pan red, M pan green
     run(27, "diagram", lit(f27, push=0.04, drift=(16, 0)), move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True, "new_move": "engraved balance settling level"})
 
     # ---- 28 count your own: the real back of an eye; L, M, S dots light as said; on "Probably" the M dot flickers
@@ -940,7 +971,7 @@ def build6():
     YCUT = KP.crop(YBOX)
     def f29(t, d):
         P = KP.copy()
-        cx, cy, sc = XC[0] + 30, XC[1] - 10, 2.6 + 0.15 * ease(t / d)
+        u_ = ease(t / d); cx, cy, sc = XC[0] + 30 + 40 * u_, XC[1] - 10, 2.0 + 0.8 * u_            # v6: a slow push across the whole shot (gate D22)
         if t > t2x:
             u = ease((t - t2x) / 0.5); P.paste((242, 240, 236), YBOX)
             P.paste(YCUT, (YBOX[0] + int(70 * u), YBOX[1] - int(10 * u)))
@@ -955,25 +986,40 @@ def build6():
         return im
     run(29, "object", f29, move=PUSH(1.06), src="HUMAN CHROMOSOMES · NHGRI · TODAY", scale="close", extra={"real_share": 0.8})
 
-    # ---- 30 about one man in a hundred: a real group of working men in key + aqua duotone; one man lifted in full tone and ringed
-    t1m = W_("man", 30)
-    if os.path.exists(WORKS):
-        wk = page(WORKS); WK = fit(wk, w=W + 120); WD = duotone(WK)
-        MAN = (int(WK.width * 0.52), int(WK.height * 0.48))
-        def f30(t, d):
-            P = WD.copy()
-            if t > t1m:
-                u = ease((t - t1m) / 0.4); r_ = 70
-                m = Image.new("L", WK.size, 0); ImageDraw.Draw(m).ellipse((MAN[0] - r_, MAN[1] - r_ * 1.4, MAN[0] + r_, MAN[1] + r_ * 1.4), fill=int(255 * u))
-                P.paste(WK, (0, 0), m.filter(ImageFilter.GaussianBlur(6)))
-            im = zoom_to(P, t, d, 1.0, 1.1, MAN[0], MAN[1])
-            if t > t1m: cobalt_ring(im, MAN[0], MAN[1], 110, ease((t - t1m) / 0.5))
-            return im
-        run(30, "place", f30, move=PUSH(1.1), src="BLASTFURNACEMEN, MIDDLESBROUGH · C. 1900", scale="wide", extra={"real_share": 0.9})
-    else:
-        def f30(t, d):
-            im = T._ground().copy(); mono_cap(im, "S30 · WAITING FOR THE WORKS PHOTO", 960, 540, 40, col=T.CREAM); return im
-        run(30, "place", f30, move=LOCKM, src=None, scale="wide", extra={"real_share": 0.9, "pending": True})
+    # ---- 30 (v6, an Isotype chart in print): a hundred little ink men in ten rows, Neurath style, on cream;
+    #      on "man" one of them is pulled in cobalt and ringed in pencil. (The furnacemen photo was too small and its UK rights unclear.)
+    t1m = W_("man", 30); t1h = W_("hundred", 30)
+    ONEi = (6, 3)                                                                     # row, column of the one man
+    GX0, GY0, GDX, GDY = 520, 175, 98, 78
+    def man_cov(col_rows, k=1.0):
+        m = Image.new("L", (W, H), 0); d_ = ImageDraw.Draw(m)
+        for (r, c) in col_rows:
+            x = GX0 + c * GDX; y = GY0 + r * GDY
+            d_.ellipse((x - 11, y, x + 11, y + 22), fill=255)
+            d_.rounded_rectangle((x - 17, y + 25, x + 17, y + 52), 6, fill=255)
+            d_.rectangle((x - 13, y + 50, x - 2, y + 66), fill=255); d_.rectangle((x + 2, y + 50, x + 13, y + 66), fill=255)
+        c_ = np.asarray(m, np.float32) / 255
+        rng = np.random.default_rng(30); n = gaussian_filter(rng.normal(0, 1, (H, W)), 1.8)
+        return np.clip(c_ * (0.88 + 0.1 * n), 0, 1) * k, np.clip(gaussian_filter(np.roll(c_, 2, 0), 1.4) - c_, 0, 1) * k
+    ALL = [(r, c) for r in range(10) for c in range(10) if (r, c) != ONEi]
+    cA, bA = man_cov(ALL); cO, bO = man_cov([ONEi])
+    def f30(t, d):
+        u = ease((t - t1m) / 0.35) if t > t1m else 0.0
+        col1 = tuple(int(INK[q] + (T.COBALT[q] - INK[q]) * u) for q in range(3))
+        im = press_paper([(cA, bA, INK), (cO, bO, col1)])
+        im = drum_over(im, [(box_cov(80, 150, 320, 760) * 0.85, "pink")], seed=30)                              # v6: the ratio on a pink panel
+        d_ = ImageDraw.Draw(im)
+        d_.text((200, 300), "1", font=ffont("serif", 220), fill=INK, anchor="mm")
+        d_.text((200, 440), "IN", font=ffont("mono", 40), fill=INK, anchor="mm")
+        d_.text((200, 560), "100", font=ffont("serif", 120), fill=INK, anchor="mm")
+        d_.line((140, 640, 260, 640), fill=INK, width=3)
+        d_.text((200, 690), "MEN", font=ffont("mono", 30), fill=INK, anchor="mm")
+        d_.text((1010, 1000), "NO WORKING M PIGMENT · MEN OF EUROPEAN DESCENT", font=ffont("mono", 28), fill=INK, anchor="mm")
+        if t > t1m:
+            x = GX0 + ONEi[1] * GDX; y = GY0 + ONEi[0] * GDY + 33
+            im = pencil_ring(im.convert("RGBA"), x, y, 48, 62, ease((t - t1m - 0.15) / 0.5), seed=30).convert("RGB")
+        return im
+    run(30, "diagram", lit(f30, push=0.03, drift=(10, 0)), move=PUSH(1.03), src="ISOTYPE CHART · AFTER NEURATH", scale="wide", extra={"real_share": 0.0, "new_move": "an Isotype chart printed in ink"})
 
     # ---- 31 a dozen men you know: the twelve men; a lamp falls on one on "at least one"
     lb = page(LABOR); LBf = fit(lb, h=H); LP = T._ground().copy(); lox = (W - LBf.width) // 2; LP.paste(LBf, (lox, 0))
@@ -1029,7 +1075,7 @@ def build6():
             x, y = vmap(EYEC[0], EYEC[1], cx, cy, sc); k = ease((t - tfi) / 0.25) * (0.62 + (0.38 * ease((t - tgo) / 0.5) if t > tgo else 0))
             im = disc_print(im, x, y, 250, GREEN_D, k=k, seed=34)
         return im
-    run(34, "object", f34, move=PUSH(1.06), src="MODEL OF AN EYE · 19TH CENTURY · WELLCOME", scale="medium", extra={"real_share": 0.8})
+    run(34, "object", f34, move=PUSH(1.06), src="MODEL OF AN EYE · 19TH CENTURY · WELLCOME", scale="medium", extra={"real_share": 0.8, "undated_ok": "Wellcome dates the ivory model only to the 19th century"})
 
     # ---- 35 the callback: the 1803 eye with its humour washed blue; the cobalt cross prints again on "That went well"
     EYE = Image.open(KIRT).convert("RGB").crop((40, 100, 2300, 2950)); EYE = T.grade(EYE).resize((714, 900), Image.LANCZOS)
@@ -1104,10 +1150,11 @@ def build6():
             lift_ = ease((t - 0.3 - 0.05 * j) / 0.4) * 0.3 * (1 - u)
             x = x0 + (dest[0] - 60 + 40 * (j % 3) - x0) * u; y = y0 + (dest[1] - 30 - y0) * u
             sc.add(DS.piece(s_, 120, 0, border=8, torn="none", seed=70 + j, shadow=False), (x, y), z=0.97, lift=0.05 + lift_)
-        im = sc.render(cam=(960, 560, 1.0), lamp=(800, 240, 950, 0.38), t=t, focus=0.97, dof=2.5, dust=0.0)
-        pocket_bars(im, PA[0], PA[1] + 110, 70, 30); pocket_bars(im, PB[0], PB[1] + 110, 40, 60)
+        im = sc.render(cam=(960, 560, 1.0 + 0.06 * ease(t / d)), lamp=(800, 240, 950, 0.38), t=t, focus=0.97, dof=2.5, dust=0.0)
+        gb = 0.25 + 0.75 * ease((t - 0.2) / max(0.5, tld + 1.2))                                      # v6: the pocket bars rise through the shot
+        pocket_bars(im, PA[0], PA[1] + 110, int(70 * gb), int(30 * gb)); pocket_bars(im, PB[0], PB[1] + 110, int(40 * gb), int(60 * gb))
         return im
-    run(37, "document", f37, move=LOCKM, src="WERNER'S NOMENCLATURE OF COLOURS · 1821", scale="wide", extra={"real_share": 0.7})
+    run(37, "document", f37, move=PUSH(1.06), src="WERNER'S NOMENCLATURE OF COLOURS · 1821", scale="wide", extra={"real_share": 0.7})
 
     # ---- 38 the fold: the row of real swatches folds like a paper fan into one thin line
     tfo = W_("scale", 38) - 0.3
@@ -1132,12 +1179,16 @@ def build6():
         for x in (FX0, FX1):
             if xe >= x - 1: dr.line((x, FY - 22, x, FY + 22), fill=255, width=6)
         lit_ = T.cov(m)
-        if blue > 0: lit_ = np.maximum(lit_, T.text_cov("BLUE SIDE", ffont("mono", 36), FX0, FY + 190) * blue)
-        if red > 0: lit_ = np.maximum(lit_, T.text_cov("RED SIDE", ffont("mono", 36), FX1, FY + 190) * red)
-        if grey > 0: lit_ = np.maximum(lit_, T.text_cov("GREY", ffont("mono", 30), 960, FY + 120) * grey)
+        if blue > 0: lit_ = np.maximum(lit_, T.text_cov("BLUE SIDE", ffont("mono", 36), FX0, FY + 260) * blue)
+        if red > 0: lit_ = np.maximum(lit_, T.text_cov("RED SIDE", ffont("mono", 36), FX1, FY + 260) * red)
+        if grey > 0: lit_ = np.maximum(lit_, T.text_cov("GREY", ffont("mono", 30), 960, FY + 260) * grey)
         ex = {}
         bdisc = disc(FX0, FY - 130, 70) * blue; rdisc = disc(FX1, FY - 130, 70) * red; gdot = disc(960, FY, 22) * grey
-        ex["aqua"] = bdisc; ex["pink"] = bdisc * 0.58 + rdisc; ex["yellow"] = rdisc
+        band = box_cov(FX0, FY + 40, FX1, FY + 210, 1.5) * (XX_ <= xe)                    # v6: the scale itself, printed as a colour bar as the line is drawn
+        ramp = np.clip((XX_ - FX0) / (FX1 - FX0), 0, 1)
+        bl = band * np.clip(1 - ramp * 2, 0, 1); rd = band * np.clip(ramp * 2 - 1, 0, 1); gy = band * (1 - np.abs(ramp * 2 - 1))
+        ex["aqua"] = bdisc + bl * 0.9; ex["pink"] = bdisc * 0.58 + rdisc + bl * 0.5 + rd * 0.9; ex["yellow"] = rdisc + rd * 0.8
+        ex["black"] = gy * 0.28
         lit_ = np.maximum(lit_, gdot * 0.5)
         im = paper_print(lit_ * 0.95, extra=ex, seed=seed)
         if warm > 0:
@@ -1146,17 +1197,17 @@ def build6():
         return im
     FOLD = fold_print()
     tb39, tr39, tg39 = W_("blue", 39), W_("red", 39), W_("grey", 39)
-    run(39, "diagram", lit(lambda t, d: fold_print(min(1, t / 1.6), ease((t - tb39) / 0.3), ease((t - tr39) / 0.3), ease((t - tg39) / 0.3)), push=0.03, drift=(12, 0)),
+    run(39, "diagram", lit(lambda t, d: fold_print(min(1, t / max(1.6, tb39)), ease((t - tb39) / 0.6), ease((t - tr39) / 0.6), ease((t - tg39) / 0.6)), push=0.03, drift=(12, 0)),
         move=PUSH(1.03), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
 
-    gc = Image.open(GERCUT).convert("RGBA"); GC = gc.resize((240, int(gc.height * 240 / gc.width)), Image.LANCZOS)
+    gc = Image.open(GERCUT).convert("RGBA"); GC = gc.resize((380, int(gc.height * 380 / gc.width)), Image.LANCZOS)   # v6: bigger, so its landing reads (gate D19)
     def flower_on(im, x, y, u=1.0, lift_=0.0):
         sc = K.Scene(im); sc.add(GC, (x, y - 60 * (1 - u)), z=0.96, lift=0.05 + lift_ + 0.25 * (1 - u), alpha=min(1, u * 2))
         return sc.render(cam=(960, 540, 1.0), lamp=(700, 260, 950, 0.0), t=0, focus=0.96, dof=0.0, dust=0.0)
     tday = W_("lands", 40)
     BLUEX = FX0 + 180
-    run(40, "diagram", lit(lambda t, d: flower_on(FOLD, BLUEX, FY - 20, ease((t - tday) / 0.5)), push=0.03, drift=(12, 0)),
-        move=PUSH(1.03), src=None, scale="wide", extra={"real_share": 0.5, "keep_tab": True})
+    run(40, "diagram", lit(lambda t, d: zoom_to(flower_on(FOLD, BLUEX, FY - 20, ease((t - tday) / 0.5)), t, d, 1.0, 1.1, BLUEX, FY), push=0.0, drift=(8, 0)),
+        move=PUSH(1.1), src=None, scale="medium", extra={"real_share": 0.5, "keep_tab": True, "returns": "the fold sheet", "adds": "the geranium lands on the blue side"})
 
     # ---- 41 light a candle: real footage
     f41v = footage(CLIP["candle"], 1.0, CUT[42] - CUT[41])
@@ -1167,7 +1218,7 @@ def build6():
     tnu, tdc = W_("nudges", 42), W_("doesn", 42)
     REDX = FX1 - 180
     def f42(t, d):
-        u = ease((t - tnu) / 2.2) if t > tnu else 0.0
+        u = ease((t - tnu) / max(2.2, tdc - tnu)) if t > tnu else 0.0                    # v6: the flower keeps drifting until "doesn't" (no idle hold)
         if t > tdc:
             w_ = 0.75 + 0.25 * np.cos((t - tdc) * 2.2); base = fold_print(warm=w_) if False else Image.blend(FOLD, FOLDW, float(w_))
         else: base = FOLDW
@@ -1191,14 +1242,14 @@ def build6():
     run(43, "object", lambda t, d: zoom_to(GP, t, d, 1.0, 1.06, 960, 540), move=PUSH(1.06), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 1.0})
     tcmp = W_("computed", 44)
     def f44(t, d):
-        im = zoom_to(GP, t, d, 1.06, 1.1, 960, 540); dvz = zoom_to(GPD, t, d, 1.06, 1.1, 960, 540)
+        im = zoom_to(GP, t, d, 1.02, 1.16, 960, 540); dvz = zoom_to(GPD, t, d, 1.02, 1.16, 960, 540)       # v6: a fuller push (gate D22)
         if t > tcmp: im = T.dv_wipe(im, ease((t - tcmp) / 1.2), dv=dvz)
         dd = ImageDraw.Draw(im); f_ = ffont("mono", 30)
         if t < tcmp + 0.3: dd.rounded_rectangle((60, 940, 260, 990), 5, fill=T.CREAM); dd.text((80, 948), "TYPICAL", font=f_, fill=INK)
         if t > tcmp + 0.6:
             tx_ = "SIMULATED · NO M"; tw = dd.textlength(tx_, font=f_); dd.rounded_rectangle((W - tw - 100, 940, W - 60, 990), 5, fill=T.CREAM); dd.text((W - tw - 80, 948), tx_, font=f_, fill=INK)
         return im
-    run(44, "object", f44, move=PUSH(1.1), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 1.0})
+    run(44, "object", f44, move=PUSH(1.14), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 1.0})
     tlc = W_("light", 45)
     run(45, "object", lambda t, d: flame_glow(warm_left(zoom_to(GPD, t, d, 1.1, 1.14, 960, 540), zoom_to(GPCD, t, d, 1.1, 1.14, 960, 540), ease((t - tlc) / 2.0)), t, ease((t - tlc) / 0.6)),
         move=PUSH(1.14), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 0.9})
@@ -1261,7 +1312,7 @@ def build6():
             rank = [i for i, kk in enumerate(ORDER) if SW[kk][0] == side].index(j); u = ease((t - 0.2 - 0.12 * j) / 0.4)
             sc.add(DS.piece(s_.resize((90, 90)), 90, 0, border=5, torn="none", seed=80 + j, shadow=False), (x + (rank % 2) * 26 - 13, FY - 80 - rank * 70 - 40 * (1 - u)), z=0.97, lift=0.05 + 0.2 * (1 - u), alpha=min(1, u * 2))
         return sc.render(cam=(960, 520, 1.0 + 0.04 * ease(t / d)), lamp=(800, 240, 950, 0.3), t=t, focus=0.97, dof=2.0, dust=0.0)
-    run(50, "diagram", f50, move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.5, "keep_tab": True})
+    run(50, "diagram", f50, move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.5, "keep_tab": True, "returns": "the fold sheet", "adds": "real swatches stacked on each side"})
 
     # ---- 51 what you see is yours: the simulated print fades ink by ink until only the plate-mark is left
     PMW, PMH = 1100, 700
@@ -1325,7 +1376,7 @@ def build6():
             m = max(2, int(len(pth) * u))
             if u > 0: dd.line([zmap(px, py, 960, 540, s_) for px, py in pth[:m]], fill=TH[k_], width=6, joint="curve")
         return im
-    run(54, "object", f54, move=PUSH(1.04), src="A HUMAN RETINA · TODAY · CDC", scale="wide", extra={"real_share": 0.8})
+    run(54, "object", f54, move=PUSH(1.04), src="A HUMAN RETINA · TODAY · CDC", scale="wide", extra={"real_share": 0.8, "returns": "the real retina of shot 28", "adds": "three riso threads run to the optic disc"})
 
     # ---- 55 where does that happen? a lantern throws a warm disc; inside it the dark shape from the case board, unlabelled
     SL = Image.new("RGB", (840, 840), (236, 226, 204)); sd2 = ImageDraw.Draw(SL)
