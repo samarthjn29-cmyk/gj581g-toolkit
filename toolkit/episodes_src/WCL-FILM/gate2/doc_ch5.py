@@ -30,7 +30,7 @@ src = src.replace("        return Image.fromarray((np.asarray(push(im, t, d, s1,
                   "        if mode == 'pull': return Image.fromarray((np.asarray(push(im, d - t, d, 1.3, ((x0 + x1) / 2, yc)), float) * TOPDARK).astype(np.uint8))\n"
                   "        return Image.fromarray((np.asarray(push(im, t, d, s1, ((x0 + x1) / 2, yc)), float) * TOPDARK).astype(np.uint8))")
 src = src.replace('run(i, "document", f, move=PUSH(s1),', 'run(i, "document", f, move=MOVE_OF(mode, s1),')
-src = src.replace("if (i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3):", "if PLAN or (STILLS and k not in [min(n_ - 1, int(n_ * float(x))) for x in os.environ.get('STILLF', '0.5,1.0').split(',')]) or ((i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3)):")
+src = src.replace("if (i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3):", "if PLAN or (STILLS and k not in [min(n_ - 1, int(n_ * float(x))) for x in os.environ.get('STILLF', '0.5,1.0').split(',')]) or ((i not in ONLY) if ONLY else (t1 <= SKIP_T + 1e-3)) or (os.environ.get('RESUME') and os.path.exists(f'{OUT}/f/{NF[0]:05d}.jpg')):")
 src = src.replace("    for k in range(n if n is not None else int(round(dur * FPS))):", "    n_ = n if n is not None else int(round(dur * FPS))\n    for k in range(n_):")
 STILLS = bool(os.environ.get("STILLS"))
 src = src.replace("if riso and k % 2 and last_fr is not None:", "if riso and k % 2 and last_fr is not None and not STILLS:")

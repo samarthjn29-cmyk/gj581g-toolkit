@@ -656,7 +656,7 @@ def build6():
     CHECKS = [("1  FROM INSIDE THE EYE", 380), ("2  SAME RESULT, EVERY RUN", 520), ("3  AN ABSENCE IS HARD TO FAKE", 660)]
     def checks(t, n_done, t_new, q=True):
         it = [("THE SCEPTIC'S CHECKS", 44, 760, 200, 0.0, INK, ffont("mono", 44), None)]
-        if q: it.append(("?", 330, 1560, 520, -1.0 if n_done else t_new, (200, 40, 120), None, None))
+        if q: it.append(("?", 330, 1560, 520, -1.0 if n_done else min(t_new, 0.5), (200, 40, 120), None, None))
         for k_, (txt, y) in enumerate(CHECKS[:n_done]):
             it.append((txt, 58, 360, y, -1.0 if k_ < n_done - 1 else t_new, INK, ffont("serif", 58), None))
         for k_ in range(len(it)): it[k_] = (it[k_][0], it[k_][1], it[k_][2] if it[k_][1] != 58 else it[k_][2], it[k_][3], it[k_][4], it[k_][5], it[k_][6], it[k_][7])
@@ -703,6 +703,8 @@ def build6():
     GP14 = galton_print(260)
     def f14(t, d):
         im = lamp(zoom_to(PG9, t, d, 1.5, 1.58, 960, 560), t, d, 760, 1100, 320)
+        im = pencil_write(im, "check 3", 600, 250, 110, ease((t - 0.3) / 0.6), halo=True)
+        if t > 1.2: im = pencil_ring(im, 700, 255, 150, 70, ease((t - 1.2) / 0.5), seed=31)
         if t > tad:
             u = ease((t - tad) / 0.4); sc_ = K.Scene(im); sc_.add(GP14, (1200, 300 - 30 * (1 - u)), z=0.97, lift=0.04 + 0.15 * (1 - u), alpha=min(1, u * 1.5))
             im = sc_.render(cam=(960, 540, 1.0), lamp=(700, 250, 950, 0.0), t=t, focus=0.97, dof=0.0, dust=0.0)
@@ -849,14 +851,19 @@ def build6():
     # ---- 24 DEUTERANOPE prints letter by letter as it is said; NO M PIGMENT under it
     tdeu, tdeu1 = W_("deuteron", 24), W_("deuteron", 24, end=True); tmis = W_("missing", 24)
     WORD = "DEUTERANOPE"; fw = woodfont(150); x_left = 960 - fw.getlength(WORD) / 2
+    tent = W_("entirely", 24)
     def f24(t, d):
         n = int(np.clip((t - tdeu) / max(0.3, tdeu1 - tdeu) * len(WORD) + 0.5, 0, len(WORD)))
         covs = []
         if n > 0: c_, b_ = impression(WORD[:n], 150, x_left, 470, anchor="lm", font=fw); covs.append((c_, b_, INK))
+        elif t > 0.1:                                                                   # v5b: before the name, the missing letter itself: a big M, struck through
+            c_, b_ = impression("M", 330, 960, 440, k=ease((t - 0.1) / 0.15)); covs.append((c_, b_, INK))
         if t > tmis: c2, b2 = impression("NO  M  PIGMENT", 54, 960, 690, font=ffont("mono", 54), k=ease((t - tmis) / 0.3)); covs.append((c2, b2, (200, 40, 120)))
         if not covs: covs = [(np.zeros((H, W)), np.zeros((H, W)), INK)]
-        return press_paper(covs)
-    run(24, "card", f24, move=LOCKM, src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
+        im = press_paper(covs)
+        if n == 0 and t > tent: im = pencil_path(im, [(780, 560), (1140, 330)], ease((t - tent) / 0.35), width=14)
+        return im
+    run(24, "card", lit(f24, push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
 
     # ---- 25 (v5) L M S pressed into cream paper; the cobalt pencil ring sits on L, and on "wrong" moves to M
     twr = W_("wrong", 25)
