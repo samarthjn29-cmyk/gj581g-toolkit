@@ -13,7 +13,12 @@ Machine overrides read by `doc-gate.sh` (one `key: value` a line; keys: `pause_m
 ```gate
 ```
 
-## The look
+## Mood, period and pictures (step 1, at final script)
+- Mood:
+- Period:
+- Kinds of picture:
+
+## The look (step 2: locked by Sam's pick from the style test; frozen at the first approved chapter)
 - Palette and grounds:
 - Print or art styles, each tied to a story world:
 - Light:

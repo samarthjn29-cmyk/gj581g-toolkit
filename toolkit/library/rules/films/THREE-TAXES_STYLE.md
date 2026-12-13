@@ -7,8 +7,9 @@ The film: why so many of us stop making things, and whether it is our fault. Fou
 the Wanting) on the spine of Ireland's Basic Income for the Arts draw, braided with Satyajit Ray. Script: final v3 "book
 voice" (Sam approved 13 Dec 2026), about 26 minutes; Sam records it chapter by chapter.
 
-**Before any build (rulebook 0.8, A5):** propose this film's look at the beat-sheet stage (two or three options with
-sample stills beside each other), Sam picks, then fill the sections below and bump the version to v1. It must be its own
+**Next step (rulebook 0.8, step 2):** the script is final, so the style test comes next: 4-6 frames in motion, shown
+beside frames from Where Colour Lives so the difference is visible. Sam's pick fills the sections below and makes this v1.
+No beat sheet before that. It must be its own
 look, not Where Colour Lives' (Sam, 13 Dec: "Every video can have its unique style").
 
 ## Overrides of the channel rulebook
@@ -17,6 +18,13 @@ None.
 
 ```gate
 ```
+
+## Mood, period and pictures (step 1)
+
+- Mood: warm, reflective, a book read aloud; hopeful without denying the limits.
+- Period: today, with history strands (Woolf 1920s, Ray 1950s, Ireland's draw 2022-25).
+- Kinds of picture: real places and people (Ireland, Kolkata film sets, artists at work), documents and data from the
+  studies, and drawn or sourced pictures for the ideas (time, headroom, permission, wanting).
 
 ## What is already decided (from Sam)
 

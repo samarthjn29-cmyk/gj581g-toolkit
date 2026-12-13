@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v1-2026-12-13
+**Rulebook version:** v2-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -65,8 +65,14 @@ Skills and studies point to these files; they do not restate a rule in other wor
 0.7 **Approved videos stay as they are.** A new rule applies from the next build and never reopens an approved cut unless
 Sam reopens it. *(11 Dec 2026, Sam on WCL ch4 v8: "It's approved.")*
 
-0.8 **A new film starts with its style sheet.** Copy the template (`films/_TEMPLATE_STYLE.md`), fill it at the beat-sheet
-stage, and Sam approves its sample stills before any build (A5).
+0.8 **A new film's style sheet, in three steps** (Sam, 13 Dec 2026: "Yes."):
+  1. **When the script is final:** open a skeleton sheet from `films/_TEMPLATE_STYLE.md` with the film's mood, the period
+     it covers and the kinds of picture it will need (the script says what the film has to show).
+  2. **Before the first beat sheet:** a style test of 4-6 frames in motion, shown beside frames from our other films so
+     Sam can see it is distinct. Sam's pick locks the palette, print styles, grounds, type and signature moves into the
+     sheet (version v1). No beat sheet before this.
+  3. **When the first chapter is approved:** the sheet is frozen. Any later change goes through this protocol (0.3-0.5),
+     so it reaches Sam as a choice and can't drift.
 
 ---
 
@@ -381,3 +387,4 @@ the WCL ch5 v3 draft passed its stills and failed in motion.
   corrected), SCRIPT (9 Dec), board standing decisions, preferences and project memory; split into channel rules and
   film style sheets (Sam, 13 Dec). Added protocol 0, D0, D27-D28.
 - v1-2026-12-13 (same day, no rule change): Q1 closed by Sam's card, "Hard cuts, few better carries".
+- v2-2026-12-13: 0.8 now sets when a film's style sheet is made: skeleton at final script, style test before the first beat sheet, frozen at the first approved chapter (Sam, "Yes.").
