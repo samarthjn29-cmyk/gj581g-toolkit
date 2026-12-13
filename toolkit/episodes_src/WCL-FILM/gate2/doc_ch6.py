@@ -258,27 +258,51 @@ def riso_line(text, w=1180, h=150, drums=("black",), seed=8):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8))
 
 # ================================================================ letterpress scenes
+_FORME = {}
+def forme_bed(w=1100, h=560):
+    """v3 (Sam: fix the flat frame): a real-looking forme: lines of small metal type locked in the chase, three empty
+    slots in the middle and one at the top for the big wood letters; lead body, raised letters catching the lamp"""
+    if (w, h) in _FORME: return _FORME[(w, h)]
+    rng = np.random.default_rng(12)
+    a = np.ones((h, w, 3), np.float32) * np.array(LEAD, np.float32) * 0.62
+    m = Image.new("L", (w, h), 0); d = ImageDraw.Draw(m); f = ffont("serif_r", 30)
+    TXT = "LYRE. n.s. [lyra, Latin.] A harp; a musical instrument to which poetry is, by poetical writers, supposed to be sung. "
+    for k, y in enumerate(range(14, h - 20, 40)):
+        d.text((10 - (k * 37) % 300, y), TXT * 3, font=f, fill=255)
+    c = np.asarray(m, np.float32) / 255
+    for y in range(52, h, 40): a[y:y + 4] *= 0.55                                         # leads between the lines
+    sh = gaussian_filter(np.roll(np.roll(c, 2, 0), 2, 1), 1.2)
+    a *= (1 - 0.5 * sh)[..., None]; a = a * (1 - c[..., None]) + np.array((178, 174, 166), np.float32) * c[..., None]
+    a *= (0.92 + 0.1 * gaussian_filter(rng.normal(0, 1, (h, w)), 2))[..., None]
+    out = np.dstack([a.clip(0, 255), np.full((h, w), 255.0)]).astype(np.uint8)
+    im = Image.fromarray(out, "RGBA"); dd = ImageDraw.Draw(im)
+    for x in (w / 2 - 210, w / 2, w / 2 + 210): dd.rectangle((x - 92, h / 2 + 10, x + 92, h / 2 + 230), fill=(22, 19, 17, 255))
+    dd.rectangle((w / 2 - 118, 20, w / 2 + 118, 270), fill=(22, 19, 17, 255))
+    _FORME[(w, h)] = im; return im
+
 def chase_scene(filled, q=0.0, t=0.0, lock=0.0, cam=(960, 540, 1.0), hum=0.0):
-    """the sceptic's tally: an iron chase on the bench with a wood-type '?' and three slots; filled: list of 0..1 per slot"""
+    """the sceptic's tally: an iron chase locked round a forme of real type; the wood '?' and the check numerals drop into its slots"""
     sc = K.Scene(BENCH())
-    CH = iron(1240, 640, seed=3); sc.add(CH, (960, 540), z=1.0)
-    for k, (x, w_) in enumerate(((560, 300), (1360, 300))):
-        sc.add(wood_block(w_, 520, seed=10 + k), (x if k == 0 else x, 540), z=1.0)
+    CH = iron(1260, 700, seed=3); sc.add(CH, (960, 540), z=1.0)
+    for x, w_ in ((960 - 580, 46), (960 + 580, 46)): sc.add(wood_block(w_, 620, seed=int(x)), (x, 540), z=1.0)
+    sc.add(wood_block(1100, 34, seed=5), (960, 540 - 300), z=1.0); sc.add(wood_block(1100, 34, seed=6), (960, 540 + 300), z=1.0)
+    FB = forme_bed(); sc.add(FB, (960, 540), z=1.0)
     for k in range(3):
-        x = 860 + k * 200
-        u = filled[k] if k < len(filled) else 0.0
-        sc.add(wood_block(160, 200, seed=20 + k, tone=(120, 92, 62)), (x, 640), z=1.0, alpha=0.65)
+        x = 960 + (k - 1) * 210; u = filled[k] if k < len(filled) else 0.0
         if u > 0:
-            blk = Image.new("RGBA", (170, 210), (0, 0, 0, 0)); bd = ImageDraw.Draw(blk)
-            bd.rectangle((5, 5, 165, 205), fill=(150, 112, 74)); bd.text((85, 105), str(k + 1), font=woodfont(170), fill=(40, 30, 24), anchor="mm")
-            sc.add(blk, (x, 640 - 60 * (1 - spring(u * 1.4, 9, 4.0))), z=0.97, lift=0.25 * (1 - u))
-    qb = Image.new("RGBA", (220, 260), (0, 0, 0, 0)); qd = ImageDraw.Draw(qb)
-    qd.rectangle((6, 6, 214, 254), fill=(158, 118, 78)); qd.text((110, 130), "?", font=woodfont(230), fill=(42, 30, 24), anchor="mm")
-    if q > 0: sc.add(qb, (1060, 360 - 50 * (1 - q)), z=0.97, lift=0.2 * (1 - q), alpha=min(1, q * 2))
+            blk = Image.new("RGBA", (176, 212), (0, 0, 0, 0)); bd = ImageDraw.Draw(blk)
+            bd.rectangle((4, 4, 172, 208), fill=(150, 112, 74)); bd.text((88, 104), str(k + 1), font=woodfont(176), fill=(36, 26, 20), anchor="mm")
+            blk = Image.fromarray(np.dstack([np.asarray(wood_block(176, 212, seed=30 + k, tone=(158, 118, 78)))[..., :3] * (1 - np.asarray(blk)[..., 3:] / 255 * 0) , np.asarray(blk)[..., 3]]).astype(np.uint8), "RGBA") if False else blk
+            sc.add(blk, (x, 540 + 120 - 60 * (1 - spring(u * 1.4, 9, 4.0))), z=0.97, lift=0.25 * (1 - u))
+    qb = Image.new("RGBA", (226, 240), (0, 0, 0, 0)); qd = ImageDraw.Draw(qb)
+    qd.rectangle((4, 4, 222, 236), fill=(158, 118, 78)); qd.text((113, 118), "?", font=woodfont(220), fill=(38, 28, 22), anchor="mm")
+    if q > 0: sc.add(qb, (960, 540 - 125 - 50 * (1 - q)), z=0.97, lift=0.2 * (1 - q), alpha=min(1, q * 2))
+    for qx in (960 - 420, 960 + 420):                                                        # the quoins, keyed shut on the lock
+        qn = Image.new("RGBA", (150, 30), (0, 0, 0, 0)); ImageDraw.Draw(qn).polygon([(0, 4), (150, 0), (150, 30), (0, 26)], fill=(96, 94, 90)); sc.add(qn, (qx, 540 + 318), z=0.99)
     if lock > 0:
         key = Image.new("RGBA", (260, 60), (0, 0, 0, 0)); kd = ImageDraw.Draw(key); kd.rounded_rectangle((0, 18, 200, 42), 8, fill=(90, 88, 84)); kd.ellipse((180, 0, 260, 60), fill=(100, 98, 94))
-        sc.add(key, (1500, 820), z=0.9, lift=0.2, rot=-30 * lock)
-    return sc.render(cam=cam, lamp=(820, 260, 950, 0.42), t=t, focus=1.0, dof=3.5, dust=0.0)
+        sc.add(key, (960 + 470, 540 + 380), z=0.9, lift=0.2, rot=-30 * lock)
+    return sc.render(cam=cam, lamp=(760, 220, 900, 0.48), t=t, focus=1.0, dof=3.0, dust=0.0)
 
 def stick_scene(letters, t=0.0, flag=None, gap_lit=0.0, nick_m=False, thumb=0.0, extra_letter=0.0, cam=(960, 540, 1.0), lift_m=0.0):
     """a composing stick holding type slugs (letters); flag: index of the slug with a small paper flag; gap: '' letter"""
@@ -699,22 +723,33 @@ def build6():
 
     # ---- 27 an engraved balance: MISSING L | MISSING M; the beam swings and settles level
     tfit = W_("fit", 27)
+    HATCH = np.zeros((H, W), np.float32)
+    for k_ in range(-H, W, 7): HATCH[np.clip(np.arange(H), 0, H - 1), np.clip(np.arange(H) + k_, 0, W - 1)] = 0
+    yy27, xx27 = np.mgrid[:H, :W]; HATCH = ((xx27 + yy27) % 7 < 2).astype(np.float32); HATCH2 = ((xx27 - yy27) % 9 < 2).astype(np.float32)
     def f27(t, d):
-        m = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(m)
+        out_ = Image.new("L", (W, H), 0); fill_ = Image.new("L", (W, H), 0); dr, fr_ = ImageDraw.Draw(out_), ImageDraw.Draw(fill_)
         ang = np.radians(9 * (1 - spring((t - tfit) / 1.2)) if t > tfit else 9)
-        cx, cy = 960, 330; dx, dy = 470 * np.cos(ang), 470 * np.sin(ang)
-        dr.polygon([(cx - 60, 900), (cx + 60, 900), (cx + 14, cy), (cx - 14, cy)], fill=255); dr.rectangle((cx - 180, 900, cx + 180, 925), fill=255)
-        dr.line((cx - dx, cy - dy, cx + dx, cy + dy), fill=255, width=14); dr.ellipse((cx - 22, cy - 22, cx + 22, cy + 22), fill=255)
+        cx, cy = 960, 300; dx, dy = 470 * np.cos(ang), 470 * np.sin(ang)
+        post = [(cx - 50, 860), (cx + 50, 860), (cx + 16, cy + 20), (cx - 16, cy + 20)]
+        fr_.polygon(post, fill=255); dr.polygon(post, outline=255, width=4)
+        for k_, (hw, y0) in enumerate(((150, 860), (210, 890), (260, 920))):            # a stepped base
+            fr_.rectangle((cx - hw, y0, cx + hw, y0 + 30), fill=255 if k_ % 2 else 160); dr.rectangle((cx - hw, y0, cx + hw, y0 + 30), outline=255, width=4)
+        bx = [(cx - dx - 8 * np.sin(ang), cy - dy + 8 * np.cos(ang) * 0 - 9), (cx + dx, cy + dy - 9), (cx + dx, cy + dy + 9), (cx - dx, cy - dy + 9)]
+        fr_.polygon(bx, fill=255); dr.polygon(bx, outline=255, width=4)
+        dr.ellipse((cx - 30, cy - 30, cx + 30, cy + 30), outline=255, width=6); dr.polygon([(cx, cy - 70), (cx - 12, cy - 30), (cx + 12, cy - 30)], fill=255)
         pans = []
         for sgn in (-1, 1):
-            px, py = cx + sgn * dx, cy + sgn * dy * -1 if False else cy + sgn * dy
-            dr.line((px, py, px - 120, py + 260), fill=255, width=5); dr.line((px, py, px + 120, py + 260), fill=255, width=5)
-            dr.arc((px - 190, py + 180, px + 190, py + 340), 0, 180, fill=255, width=12); pans.append((px, py + 300))
-        for k_ in range(0, W, 9): pass
-        lit = T.cov(m)
+            px, py = cx + sgn * dx, cy + sgn * dy
+            for k_ in range(0, 26):                                                    # chains, link by link
+                for ex in (-1, 1):
+                    x_ = px + ex * 120 * k_ / 25; y_ = py + 260 * k_ / 25; dr.ellipse((x_ - 3, y_ - 5, x_ + 3, y_ + 5), outline=255, width=2)
+            pan = (px - 190, py + 200, px + 190, py + 330); fr_.chord(pan, 0, 180, fill=255); dr.chord(pan, 0, 180, outline=255, width=5); pans.append((px, py + 300))
+        o = T.cov(out_); f_ = T.cov(fill_)
+        lit = np.maximum(o, np.where(f_ > 0.9, HATCH, np.where(f_ > 0.5, HATCH2 * 0.9, 0)) * 0.85)
         for (px, py), txt in zip(pans, ("MISSING L", "MISSING M")):
-            lit = np.maximum(lit, T.text_cov(txt, ffont("mono", 40), px, py + 70))
-        return paper_print(lit * 0.95, seed=67)
+            lit = np.maximum(lit, T.text_cov(txt, ffont("mono", 40), px, py + 80))
+        pm = np.zeros((H, W), np.float32); pm[60:66, 160:1760] = 1; pm[1010:1016, 160:1760] = 1; pm[60:1016, 160:166] = 1; pm[60:1016, 1754:1760] = 1   # the plate-mark
+        return paper_print(np.maximum(lit, pm * 0.35) * 0.95, seed=67)
     run(27, "diagram", lit(f27, push=0.04, drift=(16, 0)), move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True, "new_move": "engraved balance settling level"})
 
     # ---- 28 count your own: the real back of an eye; L, M, S dots light as said; on "Probably" the M dot flickers
@@ -1076,15 +1111,15 @@ def build6():
     BOARD = T.R_path({"flower": 1, "light": 1, "fluid": 1, "q4": 1, "q5": 1})
     rx_, ry_ = T.PATH_XY["retina"]
     def f53(t, d):
-        im = zoom_to(BOARD, t, d, 1.0, 1.05, rx_, ry_)
+        im = lamp(zoom_to(BOARD, t, d, 1.35, 1.42, 1500, 520), t, d, 1300, 1600, 380, k=0.4)
         if t > tex:
             u = min(1.0, spring((t - tex) / 0.35, 9, 5)); st = Image.new("RGBA", (460, 120), (0, 0, 0, 0)); sd3 = ImageDraw.Draw(st)
             sd3.rounded_rectangle((6, 6, 454, 114), 10, outline=(255, 72, 150, int(230 * min(1, u * 2))), width=8)
             sd3.text((230, 60), "THE CONES", font=ffont("mono", 52), fill=(255, 72, 150, int(235 * min(1, u * 2))), anchor="mm")
             st = st.rotate(-6, expand=True, resample=Image.BICUBIC).resize((int(st.width * (1.3 - 0.3 * u)), int(st.height * (1.3 - 0.3 * u))))
-            x, y = zmap(rx_, ry_ + 150, rx_, ry_, 1.0 + 0.05 * ease(t / d)); ia = im.convert("RGBA"); ia.alpha_composite(st, (int(x - st.width / 2), int(y - st.height / 2))); im = ia.convert("RGB")
+            x, y = zmap(rx_, ry_ + 105, 1500, 520, 1.35 + 0.07 * ease(t / d)); ia = im.convert("RGBA"); ia.alpha_composite(st, (int(x - st.width / 2), int(y - st.height / 2))); im = ia.convert("RGB")
         return im
-    run(53, "reconstruction", f53, move=PUSH(1.05), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
+    run(53, "reconstruction", f53, move=PUSH(1.42), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
 
     # ---- 54 the hinge: three riso threads run from the cones to the optic disc and out of frame into the dark
     DISC = (rox + 0.60 * RT.width, 20 + 0.10 * RT.height)
