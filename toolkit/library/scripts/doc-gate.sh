@@ -5,6 +5,7 @@
 # usage: CUT=chapter_cut.mp4 WORDS=voice_words.json BUILDER=doc_chN.py MIX=mix_chN.py REGISTRY_DUMP=registry_dump.json [ALLOW=12.0-14.5,...] \
 #        [VOICE=voice_stem.wav VOICE_AT=0 JOINS=joins.json FACTCHECK=film_factcheck.csv] \
 #        doc-gate.sh RENDER_DIR FILM_SO_FAR.mp4 [chapter metas...]   (defaults: RENDER_DIR/ch*_meta.json)
+# D40 (rulebook v9, 13 Dec 2026): taste review of the stills (STILLS_DIR=), required from chapter 7.
 # D34-D37 (rulebook v8, 13 Dec 2026): cut scan, sound sync, on-screen numbers, voice splices. Required from chapter 7;
 # for earlier chapters they run when their inputs are set. VOICE is the voice exactly as the mix lays it (film time from
 # VOICE_AT, default 0, matching WORDS); JOINS the splice times in the voice file's own time (a JSON list, or "none").
@@ -95,5 +96,8 @@ echo "== D37 (voice splices: no clipped or doubled word at a join)"
 if [ "${JOINS:-}" = "none" ]; then echo "  no joins in this voice"
 elif [ -n "${VOICE:-}" ] && [ -n "${JOINS:-}" ] && [ -n "${WORDS:-}" ]; then python3 "$HERE/splice-check.py" "$VOICE" --joins "$JOINS" --words "$WORDS" --words-offset "-${VOICE_AT:-0}" --out "$(dirname "${CUT:-$VOICE}")/scan" || rc=1
 else need D37 "VOICE=, WORDS= and JOINS=<splice times, or none>"; fi
+echo "== D40 (taste review: the Sam reviewer passed the stills Sam saw, against the current taste board)"
+if [ -n "${STILLS_DIR:-}" ]; then python3 "$HERE/taste/taste-gate.py" check "$STILLS_DIR" || rc=1
+else need D40 "STILLS_DIR=<the stills folder Sam approved, holding taste_review.json>"; fi
 [ $rc -eq 0 ] && echo "GATE PASS" || echo "GATE FAIL: fix before any reviewer or Sam sees it"
 exit $rc

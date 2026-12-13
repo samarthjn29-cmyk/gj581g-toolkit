@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v8-2026-12-13
+**Rulebook version:** v9-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -117,6 +117,19 @@ A5. **Stills before render.** No render before Sam has seen the frame sheet. No 
 Sam approves its stills, each shown beside a frame from an approved chapter of the same film. New moves also get a short
 moves reel (in motion, with voice). *(8 Dec, Sam: "Do not render a video before showing me the frame sheet"; 11 Dec A11;
 13 Dec)*
+
+A5a. **The Sam reviewer before Sam sees stills.** After your own frame review (A6), a fresh, light reviewer (Sonnet, no
+build context) judges each still only against Sam's taste board (`rules/taste/TASTE_BOARD.json`, sheets in
+`/mnt/project-files/taste/board/`): PASS, FLAG (weaker than a kept frame) or REJECT (looks like a rejected frame or breaks
+a never line). Run the free text pass on the plan first. Every REJECT and FLAG is fixed or answered before the card; the
+card says how many passed, flagged and were thrown out. The reviewer never approves for Sam. How-to and the brief:
+`rules/taste/SAM_REVIEWER.md`. *(13 Dec 2026, Sam: "How will you get my taste? A lot of the things that you do i have to
+change it. My taste defines the quality which i want to see." and "build it."; check: D40 taste-gate.py)*
+
+A5b. **Sam's verdicts go on the board.** Each frame Sam approves or rejects, and each mark on the reference page, becomes
+a `TASTE_BOARD.json` entry with his words verbatim, in the same session; the board version is bumped and the sheets
+rebuilt. Reference frames shown to Sam are only frames we can make with our tools and real material. *(13 Dec 2026,
+Sam: "Just because i like something doesn't mean you can create it.")*
 
 A6. **Review every frame yourself before sending,** at full size, one verdict line per shot. *(11 Dec, C9)*
 
@@ -422,8 +435,9 @@ WARN is answered.
 | D35 | the voice in the cut sits where the word file says, window by window, within 40 ms (N1a); needs `VOICE=` | av-sync-check.py |
 | D36 | every number on screen is said near its shot or in the fact-check rows; drawn numbers read off made frames (P4); needs `FACTCHECK=` | onscreen-facts.py |
 | D37 | voice joins: none inside a word, no doubled word (N1a); needs `VOICE=` and `JOINS=` (or `none`); writes `scan/splices.wav` to listen in one go | splice-check.py |
+| D40 | the stills Sam saw passed the Sam reviewer against the current taste board; no REJECT or FLAG left unfixed or unanswered (A5a); needs `STILLS_DIR=` | taste/taste-gate.py |
 
-D34-D37 are required from chapter 7 and run on earlier chapters when their inputs are set. Run `cut-scan.py` straight
+D34-D37 and D40 are required from chapter 7 and run on earlier chapters when their inputs are set. Run `cut-scan.py` straight
 after every render too: it takes about 30 s and its sentence sheets are the first thing to look at.
 
 **The watch (D28), by whoever builds the chapter, before the reviewer:** play the whole cut at full speed with sound; then
@@ -464,6 +478,12 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
   T1-T4 stand as written.
 
 ## Change log
+
+- **v9-2026-12-13** (Sam: "build it.", on capturing his taste): A5a the Sam reviewer judges every still against his
+  taste board before he sees it (light: one Sonnet agent, board sheets plus stills only, after a free text pass on the
+  plan); A5b his verdicts and reference marks feed the board, and reference frames are only ones we can make; check
+  D40 `taste-gate.py`. Protocol 0.3: narrows A5 (adds a step before the frame sheet), compatible with A6, A8, P6, P7;
+  no rule replaced. Required from chapter 7; chapter 6 may use it for its v2 stills.
 
 - **v8-2026-12-13** (Sam: "If something can improve our workflow then use it", on the Reddit workflow notes): chapters
   from 7 build from the plan with `film_engine.py` (A2, D1: edit as data, per-shot cached clips, resume, foreground
