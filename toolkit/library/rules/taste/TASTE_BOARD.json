@@ -1,0 +1,692 @@
+{
+ "version": "taste-v2-2026-12-14",
+ "about": "Sam's taste, from his own words on frames he approved or rejected (WCL-FILM ch4-ch6, Three Taxes style tests). Read by the Sam reviewer (SAM_REVIEWER.md). Sheets: /mnt/project-files/taste/board/board_keep.jpg and board_reject.jpg. Add an entry every time Sam approves or rejects a frame (rulebook A5b).",
+ "frames": [
+  {
+   "id": "K01",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch4 v8 0:05 Turner",
+   "grab": {
+    "file": "WCL_ch4_v8_720p.mp4",
+    "t": 5
+   },
+   "sam": "Paintings should stay in their colors. (8 Dec) / It's approved. (ch4 v8, 11 Dec)",
+   "why": "real period painting full-frame, own colours, one quiet tab"
+  },
+  {
+   "id": "K02",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch4 v8 0:12 Wilson title page",
+   "grab": {
+    "file": "WCL_ch4_v8_720p.mp4",
+    "t": 12.5
+   },
+   "sam": "Wilson book stays still on screen while named (his v6 ask); It's approved.",
+   "why": "real book page held still and clean while it is named"
+  },
+  {
+   "id": "K03",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch4 v8 0:52 quote card",
+   "grab": {
+    "file": "WCL_ch4_v8_720p.mp4",
+    "t": 52.5
+   },
+   "sam": "It's approved. (quote over Maxwell's real letter, faint)",
+   "why": "quote in our type, the real letter faint behind it"
+  },
+  {
+   "id": "K04",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch4 v8 1:02 wreck",
+   "grab": {
+    "file": "WCL_ch4_v8_720p.mp4",
+    "t": 62.5
+   },
+   "sam": "It's approved. (full-frame wreck photo, v8 'all six')",
+   "why": "real archive photo full-frame, story peak carried by the real thing"
+  },
+  {
+   "id": "K05",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch4 v8 1:12 riso lanterns",
+   "grab": {
+    "file": "WCL_ch4_v8_720p.mp4",
+    "t": 72.5
+   },
+   "sam": "I liked the linocut and risography style and that looked nice in our color video. (13 Dec)",
+   "why": "riso night print from a real period object, warm light, two labels max"
+  },
+  {
+   "id": "K06",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch4 v8 1:32 riso signal lamp",
+   "grab": {
+    "file": "WCL_ch4_v8_720p.mp4",
+    "t": 92.5
+   },
+   "sam": "Experiment more with linocut and risography in our videos. (13 Dec)",
+   "why": "one glowing riso object on a dark field, one label"
+  },
+  {
+   "id": "K07",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch4 v8 1:55 Young 1807 plate",
+   "grab": {
+    "file": "WCL_ch4_v8_720p.mp4",
+    "t": 115
+   },
+   "sam": "Picked ending A: Young's colour-circles plate, lamp-lit, slow push.",
+   "why": "real plate as the ending, lit, slow push"
+  },
+  {
+   "id": "K08",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch5 v5 0:10 Royal Institution",
+   "grab": {
+    "file": "wcl_film/ch5/v5_cut/ch5_v5_mixed_720p.mp4",
+    "t": 10
+   },
+   "sam": "Approved ch5 v5 (13 Dec).",
+   "why": "real portrait inside a real period place (period backdrop, his v4c pick)"
+  },
+  {
+   "id": "K09",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch5 v5 1:21 light mix",
+   "grab": {
+    "file": "wcl_film/ch5/v5_cut/ch5_v5_mixed_720p.mp4",
+    "t": 81
+   },
+   "sam": "Show colours when the narration names them. (13 Dec)",
+   "why": "named colours on screen at their word, rich darks, one idea"
+  },
+  {
+   "id": "K10",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch5 v5 1:57 real cone mosaic",
+   "grab": {
+    "file": "wcl_film/ch5/v5_cut/ch5_v5_mixed_720p.mp4",
+    "t": 117
+   },
+   "sam": "Use real footage, actual pictures and photos of the actual research papers as much as possible.",
+   "why": "real scientific image instead of a drawn one"
+  },
+  {
+   "id": "K11",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch5 v5 2:15 hand-inked curves",
+   "grab": {
+    "file": "wcl_film/ch5/v5_cut/ch5_v5_mixed_720p.mp4",
+    "t": 135
+   },
+   "sam": "Picked 'All four upgrades' incl. hand-inked diagrams (13 Dec).",
+   "why": "diagram with a hand line and ink, not a coded vector"
+  },
+  {
+   "id": "K12",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch5 v5 2:30 L M S counters",
+   "grab": {
+    "file": "wcl_film/ch5/v5_cut/ch5_v5_mixed_720p.mp4",
+    "t": 150
+   },
+   "sam": "Approve as written. (key image 'One spot. Any light. Three numbers.')",
+   "why": "Swiss grid key image, drum inks, plain cream, one idea"
+  },
+  {
+   "id": "K13",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch5 v5 3:28 Dalton eye engraving",
+   "grab": {
+    "file": "wcl_film/ch5/v5_cut/ch5_v5_mixed_720p.mp4",
+    "t": 208
+   },
+   "sam": "Approved ch5 v5 (13 Dec).",
+   "why": "real engraving with one drum colour laid in"
+  },
+  {
+   "id": "K14",
+   "verdict": "keep",
+   "film": "THREE-TAXES",
+   "where": "style test room v5",
+   "grab": {
+    "file": "three_taxes/style_test/round4/TT_room_v5_end.jpg"
+   },
+   "sam": "We can go with this look. (13 Dec)",
+   "why": "real room photo full-screen, real objects printed into it, one colour, depth from the photo itself"
+  },
+  {
+   "id": "K15",
+   "verdict": "keep",
+   "film": "THREE-TAXES",
+   "where": "print family: linocut, riso, stamp",
+   "grab": {
+    "file": "three_taxes/style_test/round3/TT_print_family_stills.jpg",
+    "box": [
+     652,
+     0,
+     2610,
+     400
+    ]
+   },
+   "sam": "Picked 'All seven, with these roles' (13 Dec).",
+   "why": "print treatments of real photos and data"
+  },
+  {
+   "id": "K16",
+   "verdict": "keep",
+   "film": "WCL-FILM",
+   "where": "ch5 v5 2:54 Kirtland eye engraving",
+   "grab": {
+    "file": "wcl_film/ch5/v5_cut/ch5_v5_mixed_720p.mp4",
+    "t": 174
+   },
+   "sam": "Approved ch5 v5 (13 Dec). (real 1803 engraving replaced a drawn eye)",
+   "why": "a real engraving instead of a drawn object; one colour wash"
+  },
+  {
+   "id": "X01",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 stills v1 S10 type chase",
+   "grab": {
+    "file": "wcl_film/ch6/stills_v1/ch6_stills_1.jpg",
+    "box": [
+     965,
+     602,
+     1435,
+     866
+    ]
+   },
+   "sam": "Hates the type-frame (chase) look: very cheap. (13 Dec)",
+   "why": "built object made in code (wood tray, metal type) looks fake"
+  },
+  {
+   "id": "X02",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 stills v1 S04 slugs on bench",
+   "grab": {
+    "file": "wcl_film/ch6/stills_v1/ch6_stills_1.jpg",
+    "box": [
+     5,
+     312,
+     475,
+     576
+    ]
+   },
+   "sam": "Remove anything like them (all bench / built-object frames removed). (13 Dec)",
+   "why": "coded 3D props on a fake wood ground"
+  },
+  {
+   "id": "X03",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 v1 1:05 traced footage",
+   "grab": {
+    "file": "wcl_film/ch6/v1_cut/ch6_v1_mixed_720p.mp4",
+    "t": 67
+   },
+   "sam": "I don't like the sketching on the video. Remove that and use a different video with no effects. Do that for all similar shots.",
+   "why": "effect laid over real footage"
+  },
+  {
+   "id": "X04",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 v1 1:27 notes layout",
+   "grab": {
+    "file": "wcl_film/ch6/v1_cut/ch6_v1_mixed_720p.mp4",
+    "t": 84
+   },
+   "sam": "Things on frame around 1:27 needs to be positioned well. They are not doing a good job.",
+   "why": "marks crowd and overlap the page; no clear place for each"
+  },
+  {
+   "id": "X05",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 v1 1:43 Not red. Green.",
+   "grab": {
+    "file": "wcl_film/ch6/v1_cut/ch6_v1_mixed_720p.mp4",
+    "t": 115
+   },
+   "sam": "It feels like it just jumped to green suddenly out of nowhere.",
+   "why": "a turn shown without its set-up; the picture can't land what the story didn't set up"
+  },
+  {
+   "id": "X06",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 v1 2:51 white cut-out",
+   "grab": {
+    "file": "wcl_film/ch6/v1_cut/ch6_v1_mixed_720p.mp4",
+    "t": 172.5
+   },
+   "sam": "I don't like how you covered that man with that white thing. Do something else instead of that.",
+   "why": "a shape laid over a real person"
+  },
+  {
+   "id": "X07",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 v1 3:04 green disc on eye model",
+   "grab": {
+    "file": "wcl_film/ch6/v1_cut/ch6_v1_mixed_720p.mp4",
+    "t": 184
+   },
+   "sam": "Remove these frame and do something else here.",
+   "why": "coded disc on a coded object; reads as a placeholder"
+  },
+  {
+   "id": "X08",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch6 v1 3:16 blank page 'filter?'",
+   "grab": {
+    "file": "wcl_film/ch6/v1_cut/ch6_v1_mixed_720p.mp4",
+    "t": 194
+   },
+   "sam": "Remove these frame and do something else here.",
+   "why": "an empty page with a struck word and dotted box: tells instead of shows"
+  },
+  {
+   "id": "X09",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch5 v3 2:32 tilted card",
+   "grab": {
+    "file": "wcl_film/ch5/v3_draft/ch5_v3_draft_720p.mp4",
+    "t": 152
+   },
+   "sam": "Extremely bad work. (tilted card-on-table frames, dust, sideways wipes, 13 Dec)",
+   "why": "print tilted on a table ground"
+  },
+  {
+   "id": "X10",
+   "verdict": "reject",
+   "film": "WCL-FILM",
+   "where": "ch5 v3 1:00 tilted balance",
+   "grab": {
+    "file": "wcl_film/ch5/v3_draft/ch5_v3_draft_720p.mp4",
+    "t": 60
+   },
+   "sam": "Extremely bad work. (13 Dec)",
+   "why": "tilted card, flat coded diagram on a fake desk"
+  },
+  {
+   "id": "X11",
+   "verdict": "reject",
+   "film": "THREE-TAXES",
+   "where": "style test frame B (drawn room)",
+   "grab": {
+    "file": "three_taxes/style_test/TT_style_test_compare.jpg",
+    "box": [
+     1107,
+     1364,
+     1749,
+     1727
+    ]
+   },
+   "sam": "That frame B is not our style and we need a style in which you can be extremely good and versatile.",
+   "why": "room drawn in code (flat lamp, window, guitar)"
+  },
+  {
+   "id": "X12",
+   "verdict": "reject",
+   "film": "THREE-TAXES",
+   "where": "collage room background",
+   "grab": {
+    "file": "three_taxes/style_test/round2/TT_round2_stills.jpg",
+    "box": [
+     975,
+     50,
+     1944,
+     590
+    ]
+   },
+   "sam": "The background in this frame is not my style however i am fine with the objects.",
+   "why": "cut-paper floor and wall are fake; the real objects are fine"
+  },
+  {
+   "id": "X13",
+   "verdict": "reject",
+   "film": "THREE-TAXES",
+   "where": "room on the page",
+   "grab": {
+    "file": "three_taxes/style_test/round4/TT_room_on_page.jpg"
+   },
+   "sam": "It just feels empty and monotonous. We need more depth in this frame or just do something else.",
+   "why": "objects floating on a plain page, no depth, no place"
+  },
+  {
+   "id": "X14",
+   "verdict": "reject",
+   "film": "THREE-TAXES",
+   "where": "room v3 photo-in-frame + lamp",
+   "grab": {
+    "file": "three_taxes/style_test/round4/TT_room_v3.jpg"
+   },
+   "sam": "I don't think there is any need for the lamp... You can actually use the image on the entire screen.",
+   "why": "real photo shrunk into a frame with props in front; use the real picture full-screen"
+  },
+  {
+   "id": "X15",
+   "verdict": "reject",
+   "film": "THREE-TAXES",
+   "where": "silhouette v1",
+   "grab": {
+    "file": "three_taxes/style_test/round3/TT_print_family_stills.jpg",
+    "box": [
+     0,
+     447,
+     642,
+     810
+    ]
+   },
+   "sam": "The silhouette needs to be improved.",
+   "why": "soft, low-resolution cut edges"
+  },
+  {
+   "id": "REF-R01",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R01: One face kept warm, the rest fall to grey",
+   "grab": {
+    "file": "taste/refs/R01.jpg"
+   },
+   "sam": "Dislike: The shadow falls on two people instead of one. (14 Dec)",
+   "why": "Real 1926 photo; tone mask only, nobody covered; slow push to the face"
+  },
+  {
+   "id": "REF-R02",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R02: Page straight, underline drawn as the words are read",
+   "grab": {
+    "file": "taste/refs/R02.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real 1798 page, levelled; cobalt hand line; key words set beside it"
+  },
+  {
+   "id": "REF-R03",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R03: Pencil ring on the real page, one letter in the margin",
+   "grab": {
+    "file": "taste/refs/R03.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real 1755 spread, close crop; cobalt ring and margin note, drawn on"
+  },
+  {
+   "id": "REF-R04",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R04: Macro on a real plate, focus falling off",
+   "grab": {
+    "file": "taste/refs/R04.jpg"
+   },
+   "sam": "Dislike: The picture itself isn't telling much. (14 Dec)",
+   "why": "Real 1892 plate, 3x crop, depth-of-field band"
+  },
+  {
+   "id": "REF-R05",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R05: The key line written on screen, over the real page",
+   "grab": {
+    "file": "taste/refs/R05.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Our type (Fraunces) over a dimmed real page"
+  },
+  {
+   "id": "REF-R06",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R06: Real photo cut as a linocut: solid blacks, gouge-line greys, one pink block",
+   "grab": {
+    "file": "taste/refs/R06.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real geranium photo -> key block with carved line tones + pink block"
+  },
+  {
+   "id": "REF-R07",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R07: Key word as a carved lino block",
+   "grab": {
+    "file": "taste/refs/R07.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Type knocked out of a carved block, gouge marks left in"
+  },
+  {
+   "id": "REF-R08",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R08: Real chromosome printed as a lino block on a carved night",
+   "grab": {
+    "file": "taste/refs/R08.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real karyotype cut-out as the block; labels in our type"
+  },
+  {
+   "id": "REF-R09",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R09: Archive photo printed in two riso drums, slightly off-register",
+   "grab": {
+    "file": "taste/refs/R09.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo -> key + aqua halftone, 6 px misregistration"
+  },
+  {
+   "id": "REF-R10",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R10: Number as a riso dot chart, one dot in pink",
+   "grab": {
+    "file": "taste/refs/R10.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Drawn dots, two drums, misregistered; no figures of people"
+  },
+  {
+   "id": "REF-R11",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R11: Fluorescent pink type overprinted on a grey photo",
+   "grab": {
+    "file": "taste/refs/R11.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo in key halftone; pink drum word multiplied on top"
+  },
+  {
+   "id": "REF-R12",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R12: A real photo built up drum by drum (colour separation)",
+   "grab": {
+    "file": "taste/refs/R12.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo separated into yellow, pink and aqua screens, revealed left to right"
+  },
+  {
+   "id": "REF-R13",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R13: Push in until the print breaks into dots",
+   "grab": {
+    "file": "taste/refs/R13.jpg"
+   },
+   "sam": "Dislike: (disliked, no reason given) (14 Dec)",
+   "why": "Real 1892 plate at 5x, screen made visible"
+  },
+  {
+   "id": "REF-R14",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R14: Swiss grid counters, one slot empty and unlit",
+   "grab": {
+    "file": "taste/refs/R14.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Our grid and type; drum inks; recall of ch5 key image"
+  },
+  {
+   "id": "REF-R15",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R15: Diagram drawn with a hand line, not a coded line",
+   "grab": {
+    "file": "taste/refs/R15.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Varied line weight and wobble, drum colours, cream paper"
+  },
+  {
+   "id": "REF-R16",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R16: Cyanotype of a real photo, brushed edges",
+   "grab": {
+    "file": "taste/refs/R16.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo as a sun print; brushed paper margin"
+  },
+  {
+   "id": "REF-R17",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R17: Contact sheet, one frame boxed in red grease pencil",
+   "grab": {
+    "file": "taste/refs/R17.jpg"
+   },
+   "sam": "Dislike: The circle needs to be on one man instead of covering many faces. (14 Dec)",
+   "why": "Crops of the real photo as film frames; red box (allowed: it is the archive’s own mark)"
+  },
+  {
+   "id": "REF-R18",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R18: Mezzotint: the same flower at night, lit from the left",
+   "grab": {
+    "file": "taste/refs/R18.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo as a mezzotint dot field with one light"
+  }
+ ],
+ "never": [
+  {
+   "id": "N01",
+   "sam": "No flying dust particles (ch5 v3, 13 Dec)",
+   "check": "motion: M4 / D27"
+  },
+  {
+   "id": "N02",
+   "sam": "Transitions that all sweep sideways look bad; hard cuts by default (13 Dec; 8 Dec)",
+   "check": "T1-T4 / D25, D27"
+  },
+  {
+   "id": "N03",
+   "sam": "No diagonal light-sweep (glint) effects on pictures (10 Dec)",
+   "check": "M5 / D24"
+  },
+  {
+   "id": "N04",
+   "sam": "No tilted screens or cards (13 Dec)",
+   "check": "P7 / D27"
+  },
+  {
+   "id": "N05",
+   "sam": "No sketch/traced effects over real footage; use plain clips (13 Dec)",
+   "check": "taste review"
+  },
+  {
+   "id": "N06",
+   "sam": "Never cover a real person with a shape (13 Dec)",
+   "check": "taste review"
+  },
+  {
+   "id": "N07",
+   "sam": "Nothing that looks built or fake in code: type trays, wood benches, cardboard or cut-paper rooms, drawn rooms (13 Dec; rulebook P6)",
+   "check": "P6 / taste review"
+  },
+  {
+   "id": "N08",
+   "sam": "Not empty or monotonous: a frame needs depth and a place (13 Dec)",
+   "check": "P5 / taste review"
+  },
+  {
+   "id": "N09",
+   "sam": "Key words written on screen, not only said (13 Dec)",
+   "check": "taste review"
+  },
+  {
+   "id": "N10",
+   "sam": "Every turn needs a set-up shown before the answer (13 Dec)",
+   "check": "beat sheet / taste review"
+  },
+  {
+   "id": "N11",
+   "sam": "Frames feel monotonous: something new in every shot, fewer repeated portraits (13 Dec)",
+   "check": "P8 / D25"
+  },
+  {
+   "id": "N12",
+   "sam": "Not dull: no one-tone frame edge to edge; real darks, a bright subject, one accent (3 Dec)",
+   "check": "P9 / D20"
+  },
+  {
+   "id": "N13",
+   "sam": "No pixel, vaporwave, glitch, flat vector, Memphis, pop art, toy theatre; no Hockney joiner in WCL (10-11 Dec)",
+   "check": "WCL W6 / taste review"
+  },
+  {
+   "id": "N14",
+   "sam": "Liking a reference doesn't mean we can make it: only show what we can actually make (13 Dec)",
+   "check": "reference set"
+  },
+  {
+   "id": "N15",
+   "sam": "A highlight, ring or warm spotlight sits on exactly one person, never spilling onto a neighbour (14 Dec, on R01 and R17)",
+   "check": "taste review"
+  },
+  {
+   "id": "N16",
+   "sam": "A detail crop must tell something on its own; a pretty close-up that says nothing is out (14 Dec, on R04)",
+   "check": "taste review"
+  }
+ ],
+ "likes_words": [
+  "Real pictures, objects, items and clips wherever available and relevant (13 Dec)",
+  "Linocut and risography looked nice in our colour video; experiment more with them (13 Dec)",
+  "Old period plates and paintings used as they are, in their own colours (8 Dec)",
+  "Real objects stand on the plain page, no paper rooms; depth comes from a real photo (13 Dec)",
+  "Every frame hero quality: layered, lit, something acting (13 Dec)"
+ ]
+}

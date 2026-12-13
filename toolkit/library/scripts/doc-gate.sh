@@ -3,7 +3,12 @@
 # Enforces library/rules/CHANNEL_RULEBOOK.md plus the film's style sheet library/rules/films/<film>_STYLE.md (13 Dec 2026). Every chapter cut passes this before any reviewer or Sam
 # sees it; the hand-off pastes its output.
 # usage: CUT=chapter_cut.mp4 WORDS=voice_words.json BUILDER=doc_chN.py MIX=mix_chN.py REGISTRY_DUMP=registry_dump.json [ALLOW=12.0-14.5,...] \
+#        [VOICE=voice_stem.wav VOICE_AT=0 JOINS=joins.json FACTCHECK=film_factcheck.csv] \
 #        doc-gate.sh RENDER_DIR FILM_SO_FAR.mp4 [chapter metas...]   (defaults: RENDER_DIR/ch*_meta.json)
+# D40 (rulebook v9, 13 Dec 2026): taste review of the stills (STILLS_DIR=), required from chapter 7.
+# D34-D37 (rulebook v8, 13 Dec 2026): cut scan, sound sync, on-screen numbers, voice splices. Required from chapter 7;
+# for earlier chapters they run when their inputs are set. VOICE is the voice exactly as the mix lays it (film time from
+# VOICE_AT, default 0, matching WORDS); JOINS the splice times in the voice file's own time (a JSON list, or "none").
 # CUT is the chapter's own mixed cut (or the voice-only picture draft, with DRAFT=1); the motion watch (D27) and its signed watch
 # sheet (D28, CUT's folder/watch/WATCH.md) are part of the gate: without them the gate cannot pass.
 set -u
@@ -74,5 +79,25 @@ bad = abs(I + 16) > 1 or P > -1.5
 print(f'  integrated {I:.1f} LUFS, true peak {P:.1f} dBFS' + ('  FAIL D29 (N5: -16 LUFS, TP -1.5)' if bad else '  ok')); sys.exit(1 if bad else 0)" || rc=1
   fi
 fi
+CHN=$(python3 -c "import json,sys,re; j=json.load(open(sys.argv[1])); print(j.get('chapter') or (re.findall(r'ch(\\d+)_meta', sys.argv[1]) or [0])[0])" "${METAS[0]}")
+need() { if [ "${CHN:-0}" -ge 7 ]; then echo "FAIL $1 not run: set $2 (required from chapter 7, rulebook v8)"; rc=1; else echo "  skipped: set $2 to run it (required from chapter 7)"; fi; }
+if [ -n "${CUT:-}" ]; then
+  echo "== D34 (cut scan: lengths, sound present, unplanned black; held picture, quiet, loud jumps; a frame per sentence) -> $(dirname "$CUT")/scan"
+  python3 "$HERE/cut-scan.py" "$CUT" --out "$(dirname "$CUT")/scan" --meta "${METAS[0]}" ${WORDS:+--words "$WORDS"} ${DRAFT:+--draft} || rc=1
+fi
+echo "== D35 (sound sync: the voice in the cut sits where the word file says, window by window)"
+if [ -n "${CUT:-}" ] && [ -n "${VOICE:-}" ] && [ -z "${DRAFT:-}" ]; then python3 "$HERE/av-sync-check.py" "$CUT" "$VOICE" --at "${VOICE_AT:-0}" || rc=1
+elif [ -n "${DRAFT:-}" ]; then echo "  skipped (DRAFT=1: no sound)"; else need D35 "CUT= and VOICE=<voice stem as mixed>"; fi
+echo "== D36 (every number on screen is said or fact-checked)"
+if [ -n "${WORDS:-}" ] && [ -n "${FACTCHECK:-}" ]; then
+  for m in "${METAS[@]}"; do python3 "$HERE/onscreen-facts.py" "$m" --words "$WORDS" --factcheck "$FACTCHECK" ${CUT:+--cut "$CUT"} || rc=1; done
+else need D36 "WORDS= and FACTCHECK=<the film's factcheck CSV>"; fi
+echo "== D37 (voice splices: no clipped or doubled word at a join)"
+if [ "${JOINS:-}" = "none" ]; then echo "  no joins in this voice"
+elif [ -n "${VOICE:-}" ] && [ -n "${JOINS:-}" ] && [ -n "${WORDS:-}" ]; then python3 "$HERE/splice-check.py" "$VOICE" --joins "$JOINS" --words "$WORDS" --words-offset "-${VOICE_AT:-0}" --out "$(dirname "${CUT:-$VOICE}")/scan" || rc=1
+else need D37 "VOICE=, WORDS= and JOINS=<splice times, or none>"; fi
+echo "== D40 (taste review: the Sam reviewer passed the stills Sam saw, against the current taste board)"
+if [ -n "${STILLS_DIR:-}" ]; then python3 "$HERE/taste/taste-gate.py" check "$STILLS_DIR" || rc=1
+else need D40 "STILLS_DIR=<the stills folder Sam approved, holding taste_review.json>"; fi
 [ $rc -eq 0 ] && echo "GATE PASS" || echo "GATE FAIL: fix before any reviewer or Sam sees it"
 exit $rc

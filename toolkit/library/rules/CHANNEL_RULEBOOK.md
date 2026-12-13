@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v7-2026-12-13
+**Rulebook version:** v9-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -103,7 +103,9 @@ from section T), the layers it is built from (P5), and the sound beside it. Line
 approves it before any build. The beat sheet is also saved as data (`plan.json`: one row per shot with id, type,
 planned length, job, changes, layers, label, files, real_share) and passes `rules-check.py plan.json --plan` (D30-D33)
 before Sam sees it, so a plan that breaks a rule never reaches him. After the render, `plan-merge.py` copies the plan into
-META, so the plan is the one source. *(11 Dec,
+META, so the plan is the one source. From chapter 7 the plan is also the edit: each row gains how it is drawn (`recipe`,
+`params`, optional `at` anchor, `transition_in`, `sfx`), shots start at their lines rather than at typed times, and
+`film_engine.py` builds from it (D1). *(11 Dec,
 PICTURE_STORY_FIRST A1; 13 Dec, Sam via VARIETY 1; check: D33)*
 
 A3. **Every shot has a stated job;** a shot that repeats the job before it is cut (check: D33). Shot count comes from the beats, not
@@ -115,6 +117,19 @@ A5. **Stills before render.** No render before Sam has seen the frame sheet. No 
 Sam approves its stills, each shown beside a frame from an approved chapter of the same film. New moves also get a short
 moves reel (in motion, with voice). *(8 Dec, Sam: "Do not render a video before showing me the frame sheet"; 11 Dec A11;
 13 Dec)*
+
+A5a. **The Sam reviewer before Sam sees stills.** After your own frame review (A6), a fresh, light reviewer (Sonnet, no
+build context) judges each still only against Sam's taste board (`rules/taste/TASTE_BOARD.json`, sheets in
+`/mnt/project-files/taste/board/`): PASS, FLAG (weaker than a kept frame) or REJECT (looks like a rejected frame or breaks
+a never line). Run the free text pass on the plan first. Every REJECT and FLAG is fixed or answered before the card; the
+card says how many passed, flagged and were thrown out. The reviewer never approves for Sam. How-to and the brief:
+`rules/taste/SAM_REVIEWER.md`. *(13 Dec 2026, Sam: "How will you get my taste? A lot of the things that you do i have to
+change it. My taste defines the quality which i want to see." and "build it."; check: D40 taste-gate.py)*
+
+A5b. **Sam's verdicts go on the board.** Each frame Sam approves or rejects, and each mark on the reference page, becomes
+a `TASTE_BOARD.json` entry with his words verbatim, in the same session; the board version is bumped and the sheets
+rebuilt. Reference frames shown to Sam are only frames we can make with our tools and real material. *(13 Dec 2026,
+Sam: "Just because i like something doesn't mean you can create it.")*
 
 A6. **Review every frame yourself before sending,** at full size, one verdict line per shot. *(11 Dec, C9)*
 
@@ -141,8 +156,10 @@ creative sweep and the monthly film measure feed ideas in, through protocol 0. *
 ## P. Picture: what goes on screen
 
 P1. **Real material first, about 70-80% of screen time:** real paintings, prints, photos, documents, objects, maps and
-free footage. Order for any shot: real archive > free footage > our own built reconstruction > AI image (last resort,
-reason written in `ai/CREDITS.md`, always labelled and printed in the film's own look). A diagram drawn over a real plate counts by its META `real_share`.
+free footage. Order for any shot: real archive > free footage > licensed or commissioned illustration (people and
+places with no archive picture; credited in the description, registry row) > our own built reconstruction (objects,
+mechanisms and diagrams only) > AI image (last resort, reason written in `ai/CREDITS.md`, always labelled and printed
+in the film's own look). A diagram drawn over a real plate counts by its META `real_share`.
 Science chapters (META `"science": true`), where mechanisms need diagrams, have a 50% floor. *(8 Dec 2026, Sam: "AI
 images will always be the last resort"; 13 Dec 2026, Sam picked "Science chapters 50%"; check: D30, floors from the
 style sheet's `real_min` / `real_min_science`, defaults 70% / 50%)*
@@ -153,15 +170,20 @@ reconstruction, diagram, quote card, chapter card). *(8 Dec; check: D1)*
 P3. **The picture matches the line:** date, place and subject. A later picture only with a label that says so. Every
 real picture carries a dated source label (or TODAY). *(11 Dec, A5; 9 Dec v6 review rules; check: D31)*
 
-P4. **No placeholders; unverified facts never on screen;** a removed claim is reported to Sam. *(11 Dec, B6, B8)*
+P4. **No placeholders; unverified facts never on screen;** a removed claim is reported to Sam. Every number on screen
+(cards, captions, chart and diagram text) is said near its shot or stands in the fact-check rows. *(11 Dec, B6, B8;
+13 Dec 2026, Sam: "If something can improve our workflow then use it"; check: D36)*
 
 P5. **Every shot is hero quality.** Built in layers (foreground / subject / background), lit with real falloff, soft cast
 shadows, subtle depth of field, parallax when the camera moves, and something acting in it. Vary the intensity, not the
 quality; peaks get the biggest moves. *(13 Dec 2026, Sam: "Apply this going forward."; kit: `gate2/doc_layers.py`;
 check: D33 reads the layers the beat sheet planned; the watch-through D28 confirms them by eye)*
 
-P6. **Put the viewer somewhere:** real places and people, drawn or sourced assets for rooms, streets and hands, instead of
-ideas floating on a ground. Diagrams look drawn (varied line weight, hand wobble, ink texture), not coded. Fewer repeated
+P6. **Put the viewer somewhere:** real places and people, sourced assets for rooms, streets and hands, instead of
+ideas floating on a ground. **Code does the moving, marking and laying out, and draws only diagrams, mechanisms and
+type; it never draws people, places or other living or organic things.** Those come from real archive scans, or,
+where none exists, licensed or commissioned illustration *(13 Dec 2026, Sam picked "Yes, as proposed": code is good at
+geometry, type and motion, weak at drawing living things, which is why built frames like the type tray looked cheap)*. Diagrams look drawn (varied line weight, hand wobble, ink texture), not coded. Fewer repeated
 portraits. *(13 Dec, Sam via the picture bar)*
 
 P7. **Prints, pages and screens stay full-frame and straight.** No tilted "card on a table". A sheet may lie on a ground
@@ -300,6 +322,10 @@ attention should come without them even realising that they are paying attention
 N1. **Sam's voice only,** recorded in ElevenLabs (his Samarth voice, stability 50%), paced to 160 wpm with
 `tts/pace_even.py`; his audio is final; fix passages replace whole lines. *(7 Dec, 3 Dec, 9 Dec)*
 
+N1a. **Every join in the voice is checked:** no join inside a word, no word said on both sides of a join; the voice in
+the cut sits where the word file says (within about a frame). The mix script writes the voice stem as laid and its join
+times. *(13 Dec 2026, Sam: "see what is actually helpful"; checks: D35, D37)*
+
 N2. **Room tone under everything:** no digital silence anywhere in the mix. *(11 Dec WCL ch4 v6 review; check: D27 W4)*
 
 N3. **Fewer effects:** foley on a picture's arrival in the first pause, or when something lands inside a held build (3-5
@@ -359,7 +385,12 @@ L5. **Sam can't shoot or record assets:** never ask him to; make or gather them.
 
 ## D. Delivery and housekeeping
 
-D1. **Renders run in the cloud, in parts;** long builds resume (`SKIP_UNTIL`, `ONLY`). *(2-3 Dec, Sam)*
+D1. **Renders run in the cloud, in parts;** long builds resume (`SKIP_UNTIL`, `ONLY`). *(2-3 Dec, Sam)* From chapter 7
+(13 Dec 2026, Sam: "If something can improve our workflow then use it"): chapters build with `scripts/film_engine.py`
+from the plan (A2): each shot renders to its own cached clip, only shots whose drawing, files, length or words changed
+render again, a stopped render resumes where it stopped, renders run in foreground chunks (`--budget`), at most two
+render processes at once, and sound effects are placed from the plan's cues (`cues.json`), so they move with the edit.
+How-to: `scripts/FILM_ENGINE.md`.
 
 D2. **Every cut and the build files it depends on go to Drive** (the film's folder), the builder to project
 `claude/tools/` and the toolkit; say up front if the device bridge is down. *(10 Dec, Sam; 11 Dec D13)* From v6 (13 Dec
@@ -400,6 +431,14 @@ WARN is answered.
 | D31 | every real picture has a dated label; a label far later than the spoken year is flagged (P3) | rules-check.py |
 | D32 | every media file the chapter builder and mix script open has a registry row (L2); needs `BUILDER=`, `MIX=` and a fresh `REGISTRY_DUMP=`; an ID-named file must match its row | rules-check.py, registry-build.mjs |
 | D33 | every shot carries its beat-sheet job, what changes and 2+ layers; no two shots in a row with one job (A2, A3, P5) | rules-check.py |
+| D34 | cut scan, one ffmpeg pass: picture and sound lengths, sound present, unplanned black (FAIL); held picture, quiet, loud jumps (WARN); writes a frame per sentence and dense frames only around flags | cut-scan.py |
+| D35 | the voice in the cut sits where the word file says, window by window, within 40 ms (N1a); needs `VOICE=` | av-sync-check.py |
+| D36 | every number on screen is said near its shot or in the fact-check rows; drawn numbers read off made frames (P4); needs `FACTCHECK=` | onscreen-facts.py |
+| D37 | voice joins: none inside a word, no doubled word (N1a); needs `VOICE=` and `JOINS=` (or `none`); writes `scan/splices.wav` to listen in one go | splice-check.py |
+| D40 | the stills Sam saw passed the Sam reviewer against the current taste board; no REJECT or FLAG left unfixed or unanswered (A5a); needs `STILLS_DIR=` | taste/taste-gate.py |
+
+D34-D37 and D40 are required from chapter 7 and run on earlier chapters when their inputs are set. Run `cut-scan.py` straight
+after every render too: it takes about 30 s and its sentence sheets are the first thing to look at.
 
 **The watch (D28), by whoever builds the chapter, before the reviewer:** play the whole cut at full speed with sound; then
 step through `watch/sheets/` (every 0.5 s) and `watch/cuts/` (every cut, -3 to +12 frames); check each underline against
@@ -421,6 +460,7 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
 | Transition kit tear, whip, register/lay, lift (13 Dec) | T2, T4 | 13 Dec (sweeps) |
 | "A little air (dust, paper fibre)" in hero shots (13 Dec); dust in beams, `anim_beam` dust (9-10 Dec) | M4 | 13 Dec, Sam on WCL ch5 v3 |
 | Tilted "card on a table" frames (WCL ch5 v3) | P7 | 13 Dec, Sam |
+| "Drawn or sourced assets for rooms, streets and hands" (P6, 13 Dec morning), read as drawing people and places in code | P6 (code never draws people or places), P1 order | 13 Dec, Sam: "Yes, as proposed" |
 | `doc_life.glint` light sweeps | M5 | 10 Dec, Sam |
 | Clean AI "engravings"; Recraft/Firefly/Nano Banana first | P1 AI last resort | 8 Dec, Sam |
 | Second voice for quotes; Chatterbox clone | N1 | 7 Dec; 3 Dec |
@@ -438,6 +478,18 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
   T1-T4 stand as written.
 
 ## Change log
+
+- **v9-2026-12-13** (Sam: "build it.", on capturing his taste): A5a the Sam reviewer judges every still against his
+  taste board before he sees it (light: one Sonnet agent, board sheets plus stills only, after a free text pass on the
+  plan); A5b his verdicts and reference marks feed the board, and reference frames are only ones we can make; check
+  D40 `taste-gate.py`. Protocol 0.3: narrows A5 (adds a step before the frame sheet), compatible with A6, A8, P6, P7;
+  no rule replaced. Required from chapter 7; chapter 6 may use it for its v2 stills.
+
+- **v8-2026-12-13** (Sam: "If something can improve our workflow then use it", on the Reddit workflow notes): chapters
+  from 7 build from the plan with `film_engine.py` (A2, D1: edit as data, per-shot cached clips, resume, foreground
+  chunks, cue sheet); new N1a and checks D34 cut scan, D35 sound sync, D36 on-screen numbers (P4 extended), D37 voice
+  joins. Art direction (Sam picked "Yes, as proposed"): P6 code never draws people, places or living things; P1 order
+  adds licensed or commissioned illustration before our own reconstruction. Chapter 6 and earlier keep their builders.
 
 - **v7-2026-12-13** (Sam: "Yes."): 0.9 names who keeps the rules: the deciding thread writes them in; a weekly rulebook
   keeper (Monday sweep) checks for missed decisions, stale copies, unmerged rule PRs and clashes, and reports to Sam.

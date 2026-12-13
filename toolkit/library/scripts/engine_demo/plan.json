@@ -1,0 +1,12 @@
+{"film": "WCL-FILM", "chapter": 99, "title": "engine demo", "science": false, "fps": 30, "card": 2.0, "tail": 1.0,
+ "kit_version": "1", "encode": {"preset": "ultrafast", "crf": 23},
+ "shots": [
+  {"id": "S00", "type": "chapter_card", "recipe": "card", "params": {"colour": [230, 220, 200]}, "job": "open", "changes": "dot travels", "layers": ["ground", "dot"]},
+  {"id": "S01", "type": "document", "lines": ["d-01"], "recipe": "page", "params": {"mark_word": "window"}, "files": ["page.png"], "label": "DEMO · 1802",
+   "job": "show the page", "changes": "underline draws", "layers": ["page", "ink"], "real_share": 1.0,
+   "sfx": [{"file": "SFX-017_ink.wav", "at": {"word": "window"}, "gain_db": -8}]},
+  {"id": "S02", "type": "diagram", "lines": ["d-02"], "recipe": "card", "params": {"colour": [200, 210, 230]}, "transition_in": {"kind": "dissolve", "dur": 0.5},
+   "job": "the idea", "changes": "dot travels", "layers": ["ground", "dot"]},
+  {"id": "S03", "type": "document", "lines": ["d-03"], "recipe": "page", "params": {"mark_word": "red"}, "files": ["page.png"], "label": "DEMO · 1802",
+   "job": "back to the page", "changes": "underline draws", "layers": ["page", "ink"], "real_share": 1.0}
+ ]}
