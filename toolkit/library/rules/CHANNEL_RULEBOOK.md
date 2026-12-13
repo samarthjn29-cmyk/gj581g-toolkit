@@ -143,8 +143,10 @@ creative sweep and the monthly film measure feed ideas in, through protocol 0. *
 ## P. Picture: what goes on screen
 
 P1. **Real material first, about 70-80% of screen time:** real paintings, prints, photos, documents, objects, maps and
-free footage. Order for any shot: real archive > free footage > our own built reconstruction > AI image (last resort,
-reason written in `ai/CREDITS.md`, always labelled and printed in the film's own look). A diagram drawn over a real plate counts by its META `real_share`.
+free footage. Order for any shot: real archive > free footage > licensed or commissioned illustration (people and
+places with no archive picture; credited in the description, registry row) > our own built reconstruction (objects,
+mechanisms and diagrams only) > AI image (last resort, reason written in `ai/CREDITS.md`, always labelled and printed
+in the film's own look). A diagram drawn over a real plate counts by its META `real_share`.
 Science chapters (META `"science": true`), where mechanisms need diagrams, have a 50% floor. *(8 Dec 2026, Sam: "AI
 images will always be the last resort"; 13 Dec 2026, Sam picked "Science chapters 50%"; check: D30, floors from the
 style sheet's `real_min` / `real_min_science`, defaults 70% / 50%)*
@@ -164,8 +166,11 @@ shadows, subtle depth of field, parallax when the camera moves, and something ac
 quality; peaks get the biggest moves. *(13 Dec 2026, Sam: "Apply this going forward."; kit: `gate2/doc_layers.py`;
 check: D33 reads the layers the beat sheet planned; the watch-through D28 confirms them by eye)*
 
-P6. **Put the viewer somewhere:** real places and people, drawn or sourced assets for rooms, streets and hands, instead of
-ideas floating on a ground. Diagrams look drawn (varied line weight, hand wobble, ink texture), not coded. Fewer repeated
+P6. **Put the viewer somewhere:** real places and people, sourced assets for rooms, streets and hands, instead of
+ideas floating on a ground. **Code does the moving, marking and laying out, and draws only diagrams, mechanisms and
+type; it never draws people, places or other living or organic things.** Those come from real archive scans, or,
+where none exists, licensed or commissioned illustration *(13 Dec 2026, Sam picked "Yes, as proposed": code is good at
+geometry, type and motion, weak at drawing living things, which is why built frames like the type tray looked cheap)*. Diagrams look drawn (varied line weight, hand wobble, ink texture), not coded. Fewer repeated
 portraits. *(13 Dec, Sam via the picture bar)*
 
 P7. **Prints, pages and screens stay full-frame and straight.** No tilted "card on a table". A sheet may lie on a ground
@@ -441,6 +446,7 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
 | Transition kit tear, whip, register/lay, lift (13 Dec) | T2, T4 | 13 Dec (sweeps) |
 | "A little air (dust, paper fibre)" in hero shots (13 Dec); dust in beams, `anim_beam` dust (9-10 Dec) | M4 | 13 Dec, Sam on WCL ch5 v3 |
 | Tilted "card on a table" frames (WCL ch5 v3) | P7 | 13 Dec, Sam |
+| "Drawn or sourced assets for rooms, streets and hands" (P6, 13 Dec morning), read as drawing people and places in code | P6 (code never draws people or places), P1 order | 13 Dec, Sam: "Yes, as proposed" |
 | `doc_life.glint` light sweeps | M5 | 10 Dec, Sam |
 | Clean AI "engravings"; Recraft/Firefly/Nano Banana first | P1 AI last resort | 8 Dec, Sam |
 | Second voice for quotes; Chatterbox clone | N1 | 7 Dec; 3 Dec |
@@ -462,7 +468,8 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
 - **v8-2026-12-13** (Sam: "If something can improve our workflow then use it", on the Reddit workflow notes): chapters
   from 7 build from the plan with `film_engine.py` (A2, D1: edit as data, per-shot cached clips, resume, foreground
   chunks, cue sheet); new N1a and checks D34 cut scan, D35 sound sync, D36 on-screen numbers (P4 extended), D37 voice
-  joins. No earlier rule's meaning changed; chapter 6 and earlier keep their builders.
+  joins. Art direction (Sam picked "Yes, as proposed"): P6 code never draws people, places or living things; P1 order
+  adds licensed or commissioned illustration before our own reconstruction. Chapter 6 and earlier keep their builders.
 
 - **v7-2026-12-13** (Sam: "Yes."): 0.9 names who keeps the rules: the deciding thread writes them in; a weekly rulebook
   keeper (Monday sweep) checks for missed decisions, stale copies, unmerged rule PRs and clashes, and reports to Sam.
