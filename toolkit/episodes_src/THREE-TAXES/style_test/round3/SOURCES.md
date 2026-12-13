@@ -1,0 +1,1 @@
+Sources added for round 3: silhouette from Unsplash photo hbuTGdkli0g (Noah Page, 'person in silhouette against window', Unsplash licence, 400 px copy only). Lamp: src/Desk_lamp.jpg (Wikimedia Commons). Tram: src/Kolkata_Tram.jpg (Wikimedia Commons). Licences to record in the registry before any use in the film.
