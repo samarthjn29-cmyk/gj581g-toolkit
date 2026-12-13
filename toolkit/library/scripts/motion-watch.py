@@ -21,6 +21,9 @@ Measures (FAIL blocks the cut; WARN must be answered in the hand-off):
   W7 cuts       transitions found in the picture: how many, how long, which kind (sweep / dissolve / other)            report
 Writes DIR/sheets/sheet_NN.jpg (a frame every 0.5 s, labelled), DIR/cuts/cut_NN.jpg (every cut at full frame rate,
 -3 to +12 frames) and DIR/WATCH.md (findings plus one sign-off row per shot for the person or agent who watches it).
+Meta fields it reads: shot "breath": true (a planned long pause); shot "w2_exempt": "why" (real footage of dots, e.g.
+a magnified screen, judged at the watch instead); text item "voice": the words as spoken when the page wording differs;
+text item "w5_exempt": "why" (checked by eye). Shots with a camera move turn a W5 mismatch into a WARN.
 Needs only numpy, Pillow and ffmpeg.
 """
 import argparse, json, os, re, subprocess, sys
