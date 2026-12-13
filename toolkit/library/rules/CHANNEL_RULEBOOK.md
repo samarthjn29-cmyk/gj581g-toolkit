@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v7-2026-12-13
+**Rulebook version:** v8-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -103,7 +103,9 @@ from section T), the layers it is built from (P5), and the sound beside it. Line
 approves it before any build. The beat sheet is also saved as data (`plan.json`: one row per shot with id, type,
 planned length, job, changes, layers, label, files, real_share) and passes `rules-check.py plan.json --plan` (D30-D33)
 before Sam sees it, so a plan that breaks a rule never reaches him. After the render, `plan-merge.py` copies the plan into
-META, so the plan is the one source. *(11 Dec,
+META, so the plan is the one source. From chapter 7 the plan is also the edit: each row gains how it is drawn (`recipe`,
+`params`, optional `at` anchor, `transition_in`, `sfx`), shots start at their lines rather than at typed times, and
+`film_engine.py` builds from it (D1). *(11 Dec,
 PICTURE_STORY_FIRST A1; 13 Dec, Sam via VARIETY 1; check: D33)*
 
 A3. **Every shot has a stated job;** a shot that repeats the job before it is cut (check: D33). Shot count comes from the beats, not
@@ -153,7 +155,9 @@ reconstruction, diagram, quote card, chapter card). *(8 Dec; check: D1)*
 P3. **The picture matches the line:** date, place and subject. A later picture only with a label that says so. Every
 real picture carries a dated source label (or TODAY). *(11 Dec, A5; 9 Dec v6 review rules; check: D31)*
 
-P4. **No placeholders; unverified facts never on screen;** a removed claim is reported to Sam. *(11 Dec, B6, B8)*
+P4. **No placeholders; unverified facts never on screen;** a removed claim is reported to Sam. Every number on screen
+(cards, captions, chart and diagram text) is said near its shot or stands in the fact-check rows. *(11 Dec, B6, B8;
+13 Dec 2026, Sam: "If something can improve our workflow then use it"; check: D36)*
 
 P5. **Every shot is hero quality.** Built in layers (foreground / subject / background), lit with real falloff, soft cast
 shadows, subtle depth of field, parallax when the camera moves, and something acting in it. Vary the intensity, not the
@@ -300,6 +304,10 @@ attention should come without them even realising that they are paying attention
 N1. **Sam's voice only,** recorded in ElevenLabs (his Samarth voice, stability 50%), paced to 160 wpm with
 `tts/pace_even.py`; his audio is final; fix passages replace whole lines. *(7 Dec, 3 Dec, 9 Dec)*
 
+N1a. **Every join in the voice is checked:** no join inside a word, no word said on both sides of a join; the voice in
+the cut sits where the word file says (within about a frame). The mix script writes the voice stem as laid and its join
+times. *(13 Dec 2026, Sam: "see what is actually helpful"; checks: D35, D37)*
+
 N2. **Room tone under everything:** no digital silence anywhere in the mix. *(11 Dec WCL ch4 v6 review; check: D27 W4)*
 
 N3. **Fewer effects:** foley on a picture's arrival in the first pause, or when something lands inside a held build (3-5
@@ -359,7 +367,12 @@ L5. **Sam can't shoot or record assets:** never ask him to; make or gather them.
 
 ## D. Delivery and housekeeping
 
-D1. **Renders run in the cloud, in parts;** long builds resume (`SKIP_UNTIL`, `ONLY`). *(2-3 Dec, Sam)*
+D1. **Renders run in the cloud, in parts;** long builds resume (`SKIP_UNTIL`, `ONLY`). *(2-3 Dec, Sam)* From chapter 7
+(13 Dec 2026, Sam: "If something can improve our workflow then use it"): chapters build with `scripts/film_engine.py`
+from the plan (A2): each shot renders to its own cached clip, only shots whose drawing, files, length or words changed
+render again, a stopped render resumes where it stopped, renders run in foreground chunks (`--budget`), at most two
+render processes at once, and sound effects are placed from the plan's cues (`cues.json`), so they move with the edit.
+How-to: `scripts/FILM_ENGINE.md`.
 
 D2. **Every cut and the build files it depends on go to Drive** (the film's folder), the builder to project
 `claude/tools/` and the toolkit; say up front if the device bridge is down. *(10 Dec, Sam; 11 Dec D13)* From v6 (13 Dec
@@ -400,6 +413,13 @@ WARN is answered.
 | D31 | every real picture has a dated label; a label far later than the spoken year is flagged (P3) | rules-check.py |
 | D32 | every media file the chapter builder and mix script open has a registry row (L2); needs `BUILDER=`, `MIX=` and a fresh `REGISTRY_DUMP=`; an ID-named file must match its row | rules-check.py, registry-build.mjs |
 | D33 | every shot carries its beat-sheet job, what changes and 2+ layers; no two shots in a row with one job (A2, A3, P5) | rules-check.py |
+| D34 | cut scan, one ffmpeg pass: picture and sound lengths, sound present, unplanned black (FAIL); held picture, quiet, loud jumps (WARN); writes a frame per sentence and dense frames only around flags | cut-scan.py |
+| D35 | the voice in the cut sits where the word file says, window by window, within 40 ms (N1a); needs `VOICE=` | av-sync-check.py |
+| D36 | every number on screen is said near its shot or in the fact-check rows; drawn numbers read off made frames (P4); needs `FACTCHECK=` | onscreen-facts.py |
+| D37 | voice joins: none inside a word, no doubled word (N1a); needs `VOICE=` and `JOINS=` (or `none`); writes `scan/splices.wav` to listen in one go | splice-check.py |
+
+D34-D37 are required from chapter 7 and run on earlier chapters when their inputs are set. Run `cut-scan.py` straight
+after every render too: it takes about 30 s and its sentence sheets are the first thing to look at.
 
 **The watch (D28), by whoever builds the chapter, before the reviewer:** play the whole cut at full speed with sound; then
 step through `watch/sheets/` (every 0.5 s) and `watch/cuts/` (every cut, -3 to +12 frames); check each underline against
@@ -438,6 +458,11 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
   T1-T4 stand as written.
 
 ## Change log
+
+- **v8-2026-12-13** (Sam: "If something can improve our workflow then use it", on the Reddit workflow notes): chapters
+  from 7 build from the plan with `film_engine.py` (A2, D1: edit as data, per-shot cached clips, resume, foreground
+  chunks, cue sheet); new N1a and checks D34 cut scan, D35 sound sync, D36 on-screen numbers (P4 extended), D37 voice
+  joins. No earlier rule's meaning changed; chapter 6 and earlier keep their builders.
 
 - **v7-2026-12-13** (Sam: "Yes."): 0.9 names who keeps the rules: the deciding thread writes them in; a weekly rulebook
   keeper (Monday sweep) checks for missed decisions, stale copies, unmerged rule PRs and clashes, and reports to Sam.
