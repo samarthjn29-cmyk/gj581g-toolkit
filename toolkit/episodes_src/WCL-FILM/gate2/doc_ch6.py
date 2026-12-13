@@ -181,7 +181,7 @@ WERN = {k: S6 + f"werner1821_{k}_getty_ia.jpg" for k in ("blues", "reds", "green
 YOUNG = S6 + "young_thomson1840_lawrence_wellcome.jpg"; PELARG = S6 + "engr/wellcome_V0044440_pelargonium_three.jpg"
 CLIP = {"gel": "SRC-109_gel_pipette_pexels31767898.mp4", "hand": "SRC-121_lab_pipette_hand_pexels8863360.mp4",
         "robot": "SRC-124_machine_pipetting_vials_pexels8940765.mp4", "ger": "SRC-128_pink_geranium_pexels29703775.mp4",
-        "candle": "SRC-011_candle_lighting_mixkit3458_rev.mp4", "cycler": "SRC-166_lab_instrument_strips_pexels31767911.mp4",
+        "candle": "SRC-196_candle_match_adobestock573497951.mp4", "cycler": "SRC-166_lab_instrument_strips_pexels31767911.mp4",
         "gowned": "SRC-084_lab_tubes_dropper_mixkit17497.mp4", "rack": "SRC-125_tubes_tray_pexels8940760.mp4"}
 def have(clip): return os.path.exists(MK + clip)
 
@@ -1278,8 +1278,8 @@ def build6():
         move=PUSH(1.1), src=None, scale="medium", extra={"real_share": 0.5, "keep_tab": True, "returns": "the fold sheet", "adds": "the geranium lands on the blue side"})
 
     # ---- 41 light a candle: real footage
-    f41v = footage(CLIP["candle"], 1.0, CUT[42] - CUT[41])
-    run(41, "footage", lambda t, d: f41v(t, d), move=LOCKM, src="A CANDLE · TODAY · MIXKIT", scale="close", extra={"real_share": 1.0})
+    f41v = footage(CLIP["candle"], 2.6, CUT[42] - CUT[41])
+    run(41, "footage", lambda t, d: f41v(t, d), move=LOCKM, src="A CANDLE · TODAY · ADOBE STOCK", scale="close", extra={"real_share": 1.0})
 
     # ---- 42 the fold sheet lit warm from the left; the flower crosses the grey to the red side; then only the light shifts
     FOLDW = fold_print(warm=1.0)
