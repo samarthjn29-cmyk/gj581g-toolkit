@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v4-2026-12-13
+**Rulebook version:** v5-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -88,7 +88,10 @@ care, length, scope); Sam approves it. *(8 Dec 2026, board)*
 A2. **Beat sheet before any code.** One row per script line: the line, what the viewer must feel or understand, the ONE
 picture, its job, its **"what changes" verb** (falls, tears, pours, plots...), how it arrives (cut, or a motivated carry
 from section T), the layers it is built from (P5), and the sound beside it. Lines grouped into 3-5 movements. Sam
-approves it before any build. The builder copies each shot's `job`, `changes` and `layers` into META. *(11 Dec,
+approves it before any build. The beat sheet is also saved as data (`plan.json`: one row per shot with id, type,
+planned length, job, changes, layers, label, files, real_share) and passes `rules-check.py plan.json --plan` (D30-D33)
+before Sam sees it, so a plan that breaks a rule never reaches him. After the render, `plan-merge.py` copies the plan into
+META, so the plan is the one source. *(11 Dec,
 PICTURE_STORY_FIRST A1; 13 Dec, Sam via VARIETY 1; check: D33)*
 
 A3. **Every shot has a stated job;** a shot that repeats the job before it is cut (check: D33). Shot count comes from the beats, not
@@ -320,8 +323,8 @@ L1. **Free sources only, in order:** Pexels, Pixabay, Coverr, Mixkit (Free Licen
 Videvo/Videezy last; period material from Internet Archive, Wikimedia Commons, US archives, Europeana, Wellcome. Never
 paid or non-commercial archives. *(3 Dec, 8 Dec)*
 
-L2. **Every asset has a registry row** before use; credits go in the description. Rebuild `registry.json` from a fresh
-Master_Asset_Registry dump before the gate. *(preferences; check: D32, every media file the builder opens)*
+L2. **Every asset has a registry row** before use; credits go in the description. The gate rebuilds `registry.json` from a
+Master_Asset_Registry dump under 12 hours old (`REGISTRY_DUMP=`), so D32 never runs on a stale copy. *(preferences; check: D32, every media file the builder opens)*
 
 L3. **Footage is never passed off as another time or place;** no modern legible text in it; a stand-in is labelled as one.
 *(8-9 Dec)*
@@ -361,7 +364,7 @@ WARN is answered.
 | D29 | loudness -16 LUFS (±1) and true peak at or under -1.5 dB on a mixed cut (N5); skipped for a picture draft (`DRAFT=1`) | doc-gate.sh |
 | D30 | real material share of picture time at or over the floor (P1) | rules-check.py |
 | D31 | every real picture has a dated label; a label far later than the spoken year is flagged (P3) | rules-check.py |
-| D32 | every media file the chapter builder opens has a registry row (L2); needs `BUILDER=` | rules-check.py |
+| D32 | every media file the chapter builder opens has a registry row (L2); needs `BUILDER=` and a fresh `REGISTRY_DUMP=` | rules-check.py |
 | D33 | every shot carries its beat-sheet job, what changes and 2+ layers; no two shots in a row with one job (A2, A3, P5) | rules-check.py |
 
 **The watch (D28), by whoever builds the chapter, before the reviewer:** play the whole cut at full speed with sound; then
@@ -373,6 +376,8 @@ the WCL ch5 v3 draft passed its stills and failed in motion.
 ---
 
 ## Z. Superseded: do not follow, even if a skill, study, board line or old file says so
+
+The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "Yes."). Agents don't read them when building.
 
 | Superseded rule | Replaced by | When, why |
 |---|---|---|
@@ -399,6 +404,11 @@ the WCL ch5 v3 draft passed its stills and failed in motion.
   T1-T4 stand as written.
 
 ## Change log
+
+- **v5-2026-12-13** (Sam: "Yes." to three workflow improvements): the beat sheet is saved as `plan.json` and checked
+  (D30-D33, `--plan`) before Sam approves it; `plan-merge.py` fills META from it. The gate rebuilds the registry from a
+  dump under 12 hours old (`REGISTRY_DUMP=`). 19 old rule files moved to `rules/archive/` (CREATIVE_DIRECTOR.md stays
+  as the weekly sweep's role brief).
 
 - **v4-2026-12-13** (Sam: "Fill the gaps"): four new machine checks, D30 real material share (P1), D31 dated pictures (P3),
   D32 registry (L2), D33 shot plan in META (A2, A3, P5), in `rules-check.py`. P1: science chapters have a 50% real floor

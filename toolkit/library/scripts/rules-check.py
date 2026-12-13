@@ -15,6 +15,9 @@ D33 shot plan (A2, A3, P5)     every shot carries "job" (its story job), "change
 
 usage: rules-check.py META.json [--words W.json] [--builder doc_chN.py[,header.py,...]] [--registry registry.json]
                       [--real-types a,b,c] [--real-min 0.70] [--real-min-science 0.50]
+Plan mode (--plan): run on the beat sheet's plan.json BEFORE asking Sam to approve it; D30 uses planned durations, D31
+the planned "label", D32 each shot's "files", D33 is strict. plan-merge.py then copies job / changes / layers / real_share
+into the builder's META, so the plan is the one source.
 A chapter whose beat sheet was approved before 13 Dec 2026 may set META "legacy_plan": true: D33 then only warns.
 Exit 1 on any FAIL.
 """
@@ -25,6 +28,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("meta")
 ap.add_argument("--words")
 ap.add_argument("--builder")
+ap.add_argument("--plan", action="store_true", help="the file is the beat sheet's plan.json, checked before Sam approves it")
 ap.add_argument("--registry", default=os.path.join(HERE, "..", "src", "registry", "registry.json"))
 ap.add_argument("--real-types", default="place,document,portrait,painting,object,footage,collage")
 ap.add_argument("--real-min", type=float, default=0.70)
@@ -61,6 +65,7 @@ for sid, parts in by_id.items():
     if parts[0]["type"] not in REAL or parts[0]["type"] == "collage":
         continue
     labels = [t.get("text", "") for p in parts for t in p.get("text", []) if t.get("kind") == "source_label"]
+    labels += [p["label"] for p in parts if p.get("label")]  # plan.json carries the planned label as "label"
     if not any(YEAR.search(l) or MARK.search(l) for l in labels):
         if any(p.get("undated_ok") for p in parts):
             continue
@@ -79,10 +84,13 @@ if not any(f.startswith("D31") for f in fails):
     print("  ok D31 every real picture carries a dated label")
 
 # ---- D32 registry
-if a.builder:
+if a.plan or a.builder:
     reg = json.load(open(a.registry))["assets"]
     names = {os.path.basename(p.rstrip("/")).lower() for x in reg.values() for p in x.get("paths", [])}
-    src = "\n".join(open(b).read() for b in a.builder.split(","))  # builder plus any header it execs
+    if a.plan:  # the plan lists each shot's files
+        src = "\n".join(f'"{x}"' for sh in shots for x in sh.get("files", []))
+    else:
+        src = "\n".join(open(b).read() for b in a.builder.split(","))  # builder plus any header it execs
     # string literals (f-strings too) that end in a media file name; {...} parts become wildcards
     lits = set(re.findall(r"[\"'/}]([\w\-.{}]+\.(?:jpe?g|png|tiff?|webp|mp4|mov|webm|flac|wav|mp3|m4a))\b", src, re.I))
     # Sam's narration takes (NAR rows live on Drive only) and render outputs are not library assets
@@ -96,7 +104,7 @@ if a.builder:
         elif f.lower() not in names:
             missing.append(f)
     if missing:
-        fails.append(f"D32 {len(missing)} of {len(files)} media files in {a.builder.split(",")[0].split("/")[-1]} have no registry row "
+        fails.append(f"D32 {len(missing)} of {len(files)} media files in {"the plan" if a.plan else a.builder.split(",")[0].split("/")[-1]} have no registry row "
                      f"(L2): {', '.join(missing[:12])}{' ...' if len(missing) > 12 else ''}. Add them to the "
                      "Master_Asset_Registry, then rebuild registry.json (registry-build.mjs)")
     else:
@@ -123,7 +131,7 @@ for sid, parts in by_id.items():
 if plan_bad:
     msg = (f"D33 {len(plan_bad)} shots lack their beat-sheet plan in META (job, what changes, layers; A2, A3, P5): "
            + "; ".join(plan_bad[:8]) + (" ..." if len(plan_bad) > 8 else ""))
-    (warns if m.get("legacy_plan") else fails).append(msg + (" [legacy_plan: warning only]" if m.get("legacy_plan") else ""))
+    (warns if m.get("legacy_plan") and not a.plan else fails).append(msg + (" [legacy_plan: warning only]" if m.get("legacy_plan") else ""))
 elif not any(f.startswith("D33") for f in fails):
     print("  ok D33 every shot has a job, a change and 2+ layers")
 
