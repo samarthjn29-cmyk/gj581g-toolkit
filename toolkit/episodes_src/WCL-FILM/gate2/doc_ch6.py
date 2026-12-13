@@ -381,6 +381,36 @@ class KeyPrint:
             im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
         return im
 
+
+# ---- v3 (14 Dec): Adobe Firefly linocut prints (Sam: "use adobe for creating pictures"), flattened to ink + drum coverage
+FFDIR = os.environ.get("FFDIR", "/mnt/project-files/wcl_film/ch6/adobe/")
+_FF = {}
+def ff_layers(name, edge=40):
+    """a Firefly print photographed on paper -> (ink, pink, yellow) coverages 1920x1080; the paper and its light falloff dropped"""
+    if name in _FF: return _FF[name]
+    from scipy.ndimage import grey_closing, zoom
+    a = np.asarray(Image.open(FFDIR + name).convert("RGB").resize((W, H)), np.float32)
+    L = a.mean(2); r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    pap = zoom(gaussian_filter(grey_closing(L[::8, ::8], size=(15, 15)), 6), 8, order=1)[:H, :W]
+    pink = np.clip(((r - g) - 60) / 60, 0, 1) * (b > g)
+    yel = np.clip(((r + g) / 2 - b - 70) / 50, 0, 1) * (np.abs(r - g) < 60)
+    ink = np.clip(np.clip((pap - L - 18) / (pap - 58), 0, 1) * 1.15, 0, 1) * (1 - np.maximum(pink, yel))
+    m = np.zeros((H, W), np.float32); m[edge:-edge, edge:-edge] = 1; m = gaussian_filter(m, edge / 3)
+    _FF[name] = tuple((x * m).astype(np.float32) for x in (ink, pink, yel)); return _FF[name]
+def ff_place(name, s, c0, c, edge=40):
+    """scale the print by s about its point c0 and set that point at c (frame pixels)"""
+    out = []
+    for x in ff_layers(name, edge):
+        im = Image.fromarray((x * 255).astype(np.uint8)).transform((W, H), Image.AFFINE, (1 / s, 0, c0[0] - c[0] / s, 0, 1 / s, c0[1] - c[1] / s), resample=Image.BICUBIC)
+        out.append(np.asarray(im, np.float32) / 255)
+    return out
+def ff_pt(p, s, c0, c): return (c0 and ((p[0] - c0[0]) * s + c[0], (p[1] - c0[1]) * s + c[1]))
+LENS = None
+def lens_layers():
+    global LENS
+    if LENS is None: LENS = ff_place("ch6_lens_v3.png", 0.6, (1420, 540), (1635, 470))
+    return LENS
+
 # ================================================================ shot times (beat sheet v1: S00 card + S01-S55)
 FIRST = ["f6a-01", "f6a-02", "f6a-03", "f6a-04", "f6a-05", "f6a-06", "f6a-07", "f6a-08", "f6a-09", "f6a-10", "f6a-11", "f6a-12",
          "f6a-14", "f6a-16", "f6a-17", "f6a-18", "f6a-19", "f6a-20", "f6a-21", "f6a-22", "f6a-23", "f6a-24", "f6a-24b", "f6a-25",
@@ -452,12 +482,14 @@ def disc_cov(x, y, r, soft=1.2):
     return gaussian_filter((np.hypot(XX_ - x, YY_ - y) <= r).astype(np.float32), soft)
 def box_cov(x0, y0, x1, y1, soft=1.2):
     m = np.zeros((H, W), np.float32); m[int(y0):int(y1), int(x0):int(x1)] = 1; return gaussian_filter(m, soft)
-def chk_wash(im, n):
+def chk_wash(im, n, k_=None):
     """v6: the checks sheet gets its drums: an aqua disc under the pink '?', and an aqua highlight band on the newest check"""
-    L = [(disc_cov(1560, 500, 230) * 0.92, "pink")]
+    ink, pk, _ = lens_layers(); k = 1.0 if k_ is None else k_                 # v3: the Firefly linocut lens + vial replaces the pink '?' disc
+    L = [(pk * 0.95 * k, "pink")]
     if n > 0:
-        y = (380, 520, 660)[n - 1]; L.append((box_cov(330, y - 46, 1330, y + 46) * 0.8, "aqua"))
-    return drum_over(im, L, seed=10 + n)
+        y = (380, 520, 660)[n - 1]; L.append((box_cov(330, y - 46, 1365, y + 46) * 0.8, "aqua"))
+    a = np.asarray(im, np.float32) * (1 - (ink * 0.92 * k)[..., None] * (1 - np.array(INK, np.float32) / 255))
+    return drum_over(Image.fromarray(a.clip(0, 255).astype(np.uint8)), L, seed=10 + n)
 def pencil_ring(im, x, y, rx, ry, u, seed=1, alpha=1.0):
     if u <= 0 or alpha <= 0: return im
     o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(o); rng = np.random.default_rng(seed)
@@ -724,14 +756,14 @@ def build6():
     CHECKS = [("1  FROM INSIDE THE EYE", 380), ("2  SAME RESULT, EVERY RUN", 520), ("3  AN ABSENCE IS HARD TO FAKE", 660)]
     def checks(t, n_done, t_new, q=True):
         it = [("THE SCEPTIC'S CHECKS", 44, 760, 200, 0.0, INK, ffont("mono", 44), None)]
-        if q: it.append(("?", 330, 1560, 520, -1.0 if n_done else min(t_new, 0.5), INK, None, None))      # v6: ink '?' on a pink disc
+        # v3: no '?' any more; the Firefly lens (chk_wash) stands for the sceptic's question
         for k_, (txt, y) in enumerate(CHECKS[:n_done]):
             it.append((txt, 58, 360, y, -1.0 if k_ < n_done - 1 else t_new, INK, ffont("serif", 58), None))
         for k_ in range(len(it)): it[k_] = (it[k_][0], it[k_][1], it[k_][2] if it[k_][1] != 58 else it[k_][2], it[k_][3], it[k_][4], it[k_][5], it[k_][6], it[k_][7])
         return it
     # ---- 10 the sceptic: a printed sheet, THE SCEPTIC'S CHECKS; a big pink '?' presses in on "question"
     tq = W_("question", 10)
-    run(10, "reconstruction", lit(lambda t, d: chk_wash(boxes(sheet(checks(t, 0, tq), t)), 0), push=0.04, drift=(12, 0)), move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
+    run(10, "reconstruction", lit(lambda t, d: chk_wash(boxes(sheet(checks(t, 0, tq), t)), 0, ease((t - tq + 0.1) / 0.25)), push=0.04, drift=(12, 0)), move=PUSH(1.04), src="ILLUSTRATION", scale="wide", extra={"real_share": 0.0, "keep_tab": True, "ai": "Adobe Firefly"})
 
     # ---- 11 Galton's fingerprint drifts in toward the speck and stops short
     GP = galton_print(420)
@@ -746,12 +778,12 @@ def build6():
     # ---- 12 check one (v2, Sam 13 Dec: real footage plain, no redraw): a gowned, masked, gloved worker at clean tubes, then the checks sheet
     s12b = c("f6a-13"); f12v = footage(CLIP["gowned"], 0.6, s12b - CUT[12])
     segs(12, [s12b], [dict(kind="footage", render=lit(f12v, push=0.03, drift=(10, 0)), move=LOCKM, src="A CLEAN LAB · TODAY · MIXKIT", scale="medium", extra={"real_share": 1.0}),
-                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(chk_wash(boxes(sheet(checks(t, 1, 0.1), t)), 1), 258, 380, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True, "returns": "the checks sheet", "adds": "the next check, ticked and highlighted"})])
+                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(chk_wash(boxes(sheet(checks(t, 1, 0.1), t)), 1), 258, 380, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src="ILLUSTRATION", scale="wide", extra={"keep_tab": True, "ai": "Adobe Firefly", "returns": "the checks sheet", "adds": "the next check, ticked and highlighted"})])
 
     # ---- 13 check two (v2): a gloved hand sets separate tubes in a rack (one piece per run), plain; then the sheet
     s13b = c("f6a-15"); f13v = footage(CLIP["rack"], 0.0, s13b - CUT[13])
     segs(13, [s13b], [dict(kind="footage", render=lit(f13v, push=0.03, drift=(-10, 0)), move=LOCKM, src="SEPARATE SAMPLES · TODAY · PEXELS", scale="close", extra={"real_share": 1.0}),
-                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(pencil_tick(chk_wash(boxes(sheet(checks(t, 2, 0.1), t)), 2), 258, 380, 1.0), 258, 520, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True, "returns": "the checks sheet", "adds": "the next check, ticked and highlighted"})])
+                      dict(kind="reconstruction", render=lit(lambda t, d: pencil_tick(pencil_tick(chk_wash(boxes(sheet(checks(t, 2, 0.1), t)), 2), 258, 380, 1.0), 258, 520, ease((t - 0.35) / 0.4)), push=0.03, drift=(10, 0)), move=PUSH(1.03), src="ILLUSTRATION", scale="wide", extra={"keep_tab": True, "ai": "Adobe Firefly", "returns": "the checks sheet", "adds": "the next check, ticked and highlighted"})])
 
     # ---- 14 check three (v2, Sam: layout poor + key line wanted): a clean key-line print. "CHECK 3" heads the sheet; the line
     #      prints word by word as said; ADD on a pink lino block with a real Galton fingerprint (the stray) pressed beside it;
@@ -779,7 +811,7 @@ def build6():
     for w_ in KW15: tc_ = wt(w_, tc_); tk15.append(tc_ - CUT[15]); tc_ += 0.05
     K15 = KeyPrint([(["AN", ("ABSENCE", "pink"), "IS", "HARD", "TO", "FAKE."], 880, 74)], seed=150)
     run(15, "reconstruction", lit(lambda t, d: K15.render(tk15, t, base=pencil_tick(pencil_tick(pencil_tick(chk_wash(boxes(sheet(checks(t, 3, 0.1), t)), 3), 258, 380, 1.0), 258, 520, 1.0), 258, 660, ease((t - 0.4) / 0.4))), push=0.03, drift=(10, 0)),
-        move=PUSH(1.03), src=None, scale="wide", extra={"keep_tab": True, "returns": "the checks sheet", "adds": "check 3, ticked and highlighted"})
+        move=PUSH(1.03), src="ILLUSTRATION", scale="wide", extra={"keep_tab": True, "ai": "Adobe Firefly", "returns": "the checks sheet", "adds": "check 3, ticked and highlighted"})
 
     # ================================================================ movement 3: the long book (S16-S22)
     L88, R89, L90, R91 = jpage("0088", 980), jpage("0089", 980), jpage("0090", 980), jpage("0091", 980)
@@ -975,39 +1007,19 @@ def build6():
 
     # ---- 27 an engraved balance: MISSING L | MISSING M; the beam swings and settles level
     tfit = W_("fit", 27)
-    HATCH = np.zeros((H, W), np.float32)
-    for k_ in range(-H, W, 7): HATCH[np.clip(np.arange(H), 0, H - 1), np.clip(np.arange(H) + k_, 0, W - 1)] = 0
-    yy27, xx27 = np.mgrid[:H, :W]; HATCH = ((xx27 + yy27) % 7 < 2).astype(np.float32); HATCH2 = ((xx27 - yy27) % 9 < 2).astype(np.float32)
+    # v3 (14 Dec): the balance is now an Adobe Firefly linocut print (balance_v3); the coloured discs press into the pans
+    B27 = (1.2, (965, 675), (960, 590)); INK27 = ff_place("ch6_balance_v3.png", *B27)[0]
+    pans27 = [ff_pt(p_, *B27) for p_ in ((700, 755), (1220, 755))]
+    LBL27 = np.zeros((H, W), np.float32)
+    for (px, py), txt in zip(pans27, ("MISSING L", "MISSING M")): LBL27 = np.maximum(LBL27, T.text_cov(txt, ffont("mono", 40), px, py + 120))
+    for (px, py) in pans27: INK27[int(py + 88):int(py + 152), int(px - 150):int(px + 150)] *= 0.0   # v3: clear the lino hatching behind each label
     def f27(t, d):
-        out_ = Image.new("L", (W, H), 0); fill_ = Image.new("L", (W, H), 0); dr, fr_ = ImageDraw.Draw(out_), ImageDraw.Draw(fill_)
-        ang = np.radians(9 * (1 - spring((t - tfit) / 1.2)) if t > tfit else 9)
-        cx, cy = 960, 300; dx, dy = 470 * np.cos(ang), 470 * np.sin(ang)
-        post = [(cx - 50, 860), (cx + 50, 860), (cx + 16, cy + 20), (cx - 16, cy + 20)]
-        fr_.polygon(post, fill=255); dr.polygon(post, outline=255, width=4)
-        for k_, (hw, y0) in enumerate(((150, 860), (210, 890), (260, 920))):            # a stepped base
-            fr_.rectangle((cx - hw, y0, cx + hw, y0 + 30), fill=255 if k_ % 2 else 160); dr.rectangle((cx - hw, y0, cx + hw, y0 + 30), outline=255, width=4)
-        bx = [(cx - dx - 8 * np.sin(ang), cy - dy + 8 * np.cos(ang) * 0 - 9), (cx + dx, cy + dy - 9), (cx + dx, cy + dy + 9), (cx - dx, cy - dy + 9)]
-        fr_.polygon(bx, fill=255); dr.polygon(bx, outline=255, width=4)
-        dr.ellipse((cx - 30, cy - 30, cx + 30, cy + 30), outline=255, width=6); dr.polygon([(cx, cy - 70), (cx - 12, cy - 30), (cx + 12, cy - 30)], fill=255)
-        pans = []
-        for sgn in (-1, 1):
-            px, py = cx + sgn * dx, cy + sgn * dy
-            for k_ in range(0, 26):                                                    # chains, link by link
-                for ex in (-1, 1):
-                    x_ = px + ex * 120 * k_ / 25; y_ = py + 260 * k_ / 25; dr.ellipse((x_ - 3, y_ - 5, x_ + 3, y_ + 5), outline=255, width=2)
-            pan = (px - 190, py + 200, px + 190, py + 330); fr_.chord(pan, 0, 180, fill=255); dr.chord(pan, 0, 180, outline=255, width=5); pans.append((px, py + 300))
-        o = T.cov(out_); f_ = T.cov(fill_)
-        lit = np.maximum(o, np.where(f_ > 0.9, HATCH, np.where(f_ > 0.5, HATCH2 * 0.9, 0)) * 0.85)
-        for (px, py), txt in zip(pans, ("MISSING L", "MISSING M")):
-            lit = np.maximum(lit, T.text_cov(txt, ffont("mono", 40), px, py + 80))
-        pm = np.zeros((H, W), np.float32); pm[60:66, 160:1760] = 1; pm[1010:1016, 160:1760] = 1; pm[60:1016, 160:166] = 1; pm[60:1016, 1754:1760] = 1   # the plate-mark
-        pan_m = [Image.new("L", (W, H), 0) for _ in pans]
-        for m_, (px, py) in zip(pan_m, pans): ImageDraw.Draw(m_).chord((px - 190, py - 100, px + 190, py + 30), 0, 180, fill=255)
-        pl, pr = T.cov(pan_m[0]), T.cov(pan_m[1])
-        for (px, py), dl in zip(pans, ("L", "M")):
-            dd_ = disc(px, py + 215, 120); pl = np.maximum(pl, dd_) if dl == "L" else pl; pr = np.maximum(pr, dd_) if dl == "M" else pr
-        return paper_print(np.maximum(lit, pm * 0.35) * 0.95, extra={"pink": pl * 0.9, "yellow": pl * 0.8 + pr * 0.75, "aqua": pr * 0.8}, seed=67)   # v6: L pan red, M pan green
-    run(27, "diagram", lit(f27, push=0.04, drift=(16, 0)), move=PUSH(1.04), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True, "new_move": "engraved balance settling level"})
+        u = ease((t - tfit + 0.2) / 0.35)                                            # on "fit" the discs press in, M (green) a beat after L (red)
+        u2 = ease((t - tfit - 0.25) / 0.35)
+        (lx, ly), (rx, ry) = pans27
+        dl = disc(lx, ly - 70, 82) * u; dr_ = disc(rx, ry - 70, 82) * u2
+        return paper_print(np.maximum(INK27, LBL27 * 0.95), extra={"pink": dl * 0.9, "yellow": dl * 0.8 + dr_ * 0.75, "aqua": dr_ * 0.8}, seed=67)
+    run(27, "reconstruction", lit(f27, push=0.04, drift=(16, 0)), move=PUSH(1.04), src="ILLUSTRATION", scale="wide", extra={"real_share": 0.0, "keep_tab": True, "ai": "Adobe Firefly", "new_move": "linocut balance, discs pressed into the pans"})
 
     # ---- 28 count your own: the real back of an eye; L, M, S dots light as said; on "Probably" the M dot flickers
     ret = page(RETINA); RT = fit(ret, h=1040); RP2 = Image.new("RGB", (W, H), (0, 0, 0)); rox = (W - RT.width) // 2; RP2.paste(RT, (rox, 20))
@@ -1451,10 +1463,19 @@ def build6():
     run(54, "object", f54, move=PUSH(1.04), src="A HUMAN RETINA · TODAY · CDC", scale="wide", extra={"real_share": 0.8, "returns": "the real retina of shot 28", "adds": "three riso threads run to the optic disc"})
 
     # ---- 55 where does that happen? a lantern throws a warm disc; inside it the dark shape from the case board, unlabelled
-    SL = Image.new("RGB", (840, 840), (236, 226, 204)); sd2 = ImageDraw.Draw(SL)
-    sd2.text((420, 400), "?", font=ffont("serif", 620), fill=(40, 32, 30), anchor="mm")              # the case board's last suspect, unlabelled
-    SL = SL.filter(ImageFilter.GaussianBlur(1.5))
-    run(55, "reconstruction", lambda t, d: DS.lantern(SL, t, r=380, cx=960, cy=520), move=LOCKM, src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
+    # v3 (14 Dec): an Adobe Firefly linocut magic lantern (lantern_v2); its yellow beam opens on "where", the dark '?' printed inside it
+    L55 = (0.8, (985, 530), (700, 540)); INK55 = ff_place("ch6_lantern_v2.png", *L55)[0]
+    lx55, ly55 = ff_pt((1180, 560), *L55)
+    Q55 = T.text_cov("?", ffont("serif", 380), 1480, ly55)
+    tw55 = W_("where", 55)
+    def f55(t, d):
+        u = ease((t - tw55 + 0.3) / 0.5); x1 = lx55 + (1880 - lx55) * u
+        cone = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(cone).polygon([(lx55, ly55 - 38), (x1, ly55 - 40 - 300 * u), (x1, ly55 + 40 + 300 * u), (lx55, ly55 + 38)], fill=235)
+        cone = gaussian_filter(np.asarray(cone, np.float32) / 255, 2.0)
+        q = Q55 * ease((t - tw55 - 0.35) / 0.4) * 0.9
+        return paper_print(np.maximum(INK55, q), extra={"yellow": cone * (1 - q)}, seed=55)
+    run(55, "reconstruction", lit(f55, push=0.03, drift=(10, 0)), move=PUSH(1.03), src="ILLUSTRATION", scale="wide", extra={"real_share": 0.0, "keep_tab": True, "ai": "Adobe Firefly"})
 
 
 build6()
