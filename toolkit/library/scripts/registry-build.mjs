@@ -32,6 +32,7 @@ const noCopy = [];
 const STATUSES = new Set(["Planned", "Spec Ready", "Active", "Retired"]);
 const assets = {};
 const problems = [];
+const mediaNames = {};
 for (const r of rows.slice(1)) {
   const id = (r[A] ?? "").trim();
   if (!id) continue;
@@ -45,11 +46,22 @@ for (const r of rows.slice(1)) {
     paths: (r[E] ?? "").split(";").map((s) => s.trim()).filter(Boolean),
     status,
     use: K >= 0 ? (r[K] ?? "").trim() : "",
+    // Drive_Copy as a file name when it is a path (not a URL), so mix scripts that load the Drive name pass D32
+    drive: W >= 0 && !/^https?:/.test((r[W] ?? "").trim()) ? (r[W] ?? "").trim() : "",
     ...limits(K >= 0 ? r[K] ?? "" : ""),
   };
+  // A library file named "<ID>_..." must sit on that ID's row (rulebook v6, L2; 13 Dec 2026: SFX-031_train.mp3 was
+  // loaded as SFX-031 while row SFX-031 is RoomTone). The same media file name on two rows is only a warning.
+  for (const p of assets[id].paths) {
+    const b = path.basename(p.replace(/\/$/, ""));
+    const m = b.match(/^([A-Z]{2,4}-\d{3})_/);
+    if (m && m[1] !== id) problems.push(`${id}: file ${b} carries another asset's ID (${m[1]})`);
+    if (/\.(jpe?g|png|tiff?|webp|mp4|mov|webm|flac|wav|mp3|m4a)$/i.test(b)) (mediaNames[b.toLowerCase()] ??= new Set()).add(id);
+  }
   if (status === "Active" && K >= 0 && !(r[K] ?? "").trim() && !id.startsWith("SRC-") && !id.startsWith("NAR-")) noLimit.push(id);
   if (status === "Active" && W >= 0 && !(r[W] ?? "").trim() && !CODE_ONLY.test(id)) noCopy.push(id);
 }
+const shared = Object.entries(mediaNames).filter(([, s]) => s.size > 1).map(([b, s]) => `${b} (${[...s].join(", ")})`);
 if (problems.length) {
   console.error("Registry problems:\n- " + problems.join("\n- "));
   process.exit(1);
@@ -68,3 +80,4 @@ if (K < 0) console.log("WARN: no Best_Use_&_Limit column in the dump (dump Maste
 else if (noLimit.length) console.log(`WARN: Active assets with no Best_Use_&_Limit yet: ${noLimit.join(", ")}`);
 if (W < 0) console.log("WARN: no Drive_Copy column in the dump (dump Master_Asset_Registry!A1:W).");
 else if (noCopy.length) console.log(`WARN: Active assets with no Drive copy yet: ${noCopy.join(", ")}`);
+if (shared.length) console.log(`WARN: the same media file name sits on more than one row: ${shared.join("; ")}`);
