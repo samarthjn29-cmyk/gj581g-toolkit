@@ -1,5 +1,5 @@
 {
- "version": "taste-v1-2026-12-13",
+ "version": "taste-v2-2026-12-14",
  "about": "Sam's taste, from his own words on frames he approved or rejected (WCL-FILM ch4-ch6, Three Taxes style tests). Read by the Sam reviewer (SAM_REVIEWER.md). Sheets: /mnt/project-files/taste/board/board_keep.jpg and board_reject.jpg. Add an entry every time Sam approves or rejects a frame (rulebook A5b).",
  "frames": [
   {
@@ -400,6 +400,204 @@
    },
    "sam": "The silhouette needs to be improved.",
    "why": "soft, low-resolution cut edges"
+  },
+  {
+   "id": "REF-R01",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R01: One face kept warm, the rest fall to grey",
+   "grab": {
+    "file": "taste/refs/R01.jpg"
+   },
+   "sam": "Dislike: The shadow falls on two people instead of one. (14 Dec)",
+   "why": "Real 1926 photo; tone mask only, nobody covered; slow push to the face"
+  },
+  {
+   "id": "REF-R02",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R02: Page straight, underline drawn as the words are read",
+   "grab": {
+    "file": "taste/refs/R02.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real 1798 page, levelled; cobalt hand line; key words set beside it"
+  },
+  {
+   "id": "REF-R03",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R03: Pencil ring on the real page, one letter in the margin",
+   "grab": {
+    "file": "taste/refs/R03.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real 1755 spread, close crop; cobalt ring and margin note, drawn on"
+  },
+  {
+   "id": "REF-R04",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R04: Macro on a real plate, focus falling off",
+   "grab": {
+    "file": "taste/refs/R04.jpg"
+   },
+   "sam": "Dislike: The picture itself isn't telling much. (14 Dec)",
+   "why": "Real 1892 plate, 3x crop, depth-of-field band"
+  },
+  {
+   "id": "REF-R05",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R05: The key line written on screen, over the real page",
+   "grab": {
+    "file": "taste/refs/R05.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Our type (Fraunces) over a dimmed real page"
+  },
+  {
+   "id": "REF-R06",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R06: Real photo cut as a linocut: solid blacks, gouge-line greys, one pink block",
+   "grab": {
+    "file": "taste/refs/R06.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real geranium photo -> key block with carved line tones + pink block"
+  },
+  {
+   "id": "REF-R07",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R07: Key word as a carved lino block",
+   "grab": {
+    "file": "taste/refs/R07.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Type knocked out of a carved block, gouge marks left in"
+  },
+  {
+   "id": "REF-R08",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R08: Real chromosome printed as a lino block on a carved night",
+   "grab": {
+    "file": "taste/refs/R08.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real karyotype cut-out as the block; labels in our type"
+  },
+  {
+   "id": "REF-R09",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R09: Archive photo printed in two riso drums, slightly off-register",
+   "grab": {
+    "file": "taste/refs/R09.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo -> key + aqua halftone, 6 px misregistration"
+  },
+  {
+   "id": "REF-R10",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R10: Number as a riso dot chart, one dot in pink",
+   "grab": {
+    "file": "taste/refs/R10.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Drawn dots, two drums, misregistered; no figures of people"
+  },
+  {
+   "id": "REF-R11",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R11: Fluorescent pink type overprinted on a grey photo",
+   "grab": {
+    "file": "taste/refs/R11.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo in key halftone; pink drum word multiplied on top"
+  },
+  {
+   "id": "REF-R12",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R12: A real photo built up drum by drum (colour separation)",
+   "grab": {
+    "file": "taste/refs/R12.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo separated into yellow, pink and aqua screens, revealed left to right"
+  },
+  {
+   "id": "REF-R13",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R13: Push in until the print breaks into dots",
+   "grab": {
+    "file": "taste/refs/R13.jpg"
+   },
+   "sam": "Dislike: (disliked, no reason given) (14 Dec)",
+   "why": "Real 1892 plate at 5x, screen made visible"
+  },
+  {
+   "id": "REF-R14",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R14: Swiss grid counters, one slot empty and unlit",
+   "grab": {
+    "file": "taste/refs/R14.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Our grid and type; drum inks; recall of ch5 key image"
+  },
+  {
+   "id": "REF-R15",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R15: Diagram drawn with a hand line, not a coded line",
+   "grab": {
+    "file": "taste/refs/R15.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Varied line weight and wobble, drum colours, cream paper"
+  },
+  {
+   "id": "REF-R16",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R16: Cyanotype of a real photo, brushed edges",
+   "grab": {
+    "file": "taste/refs/R16.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo as a sun print; brushed paper margin"
+  },
+  {
+   "id": "REF-R17",
+   "verdict": "reject",
+   "film": "REF",
+   "where": "reference R17: Contact sheet, one frame boxed in red grease pencil",
+   "grab": {
+    "file": "taste/refs/R17.jpg"
+   },
+   "sam": "Dislike: The circle needs to be on one man instead of covering many faces. (14 Dec)",
+   "why": "Crops of the real photo as film frames; red box (allowed: it is the archive’s own mark)"
+  },
+  {
+   "id": "REF-R18",
+   "verdict": "keep",
+   "film": "REF",
+   "where": "reference R18: Mezzotint: the same flower at night, lit from the left",
+   "grab": {
+    "file": "taste/refs/R18.jpg"
+   },
+   "sam": "Like (14 Dec)",
+   "why": "Real photo as a mezzotint dot field with one light"
   }
  ],
  "never": [
@@ -472,6 +670,16 @@
    "id": "N14",
    "sam": "Liking a reference doesn't mean we can make it: only show what we can actually make (13 Dec)",
    "check": "reference set"
+  },
+  {
+   "id": "N15",
+   "sam": "A highlight, ring or warm spotlight sits on exactly one person, never spilling onto a neighbour (14 Dec, on R01 and R17)",
+   "check": "taste review"
+  },
+  {
+   "id": "N16",
+   "sam": "A detail crop must tell something on its own; a pretty close-up that says nothing is out (14 Dec, on R04)",
+   "check": "taste review"
   }
  ],
  "likes_words": [
