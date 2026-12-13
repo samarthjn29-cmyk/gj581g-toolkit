@@ -355,7 +355,8 @@ def main():
                 area = []
                 for f in rgb:
                     reg = f[bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)
-                    if tx.get("kind") == "underline": area.append(float((np.linalg.norm(reg - COBALT, axis=-1) < 45).mean()))
+                    mark = np.array(tx.get("colour", COBALT), np.float32)   # the film's marking colour (style sheet), cobalt for WCL
+                    if tx.get("kind") == "underline": area.append(float((np.linalg.norm(reg - mark, axis=-1) < 45).mean()))
                     else: area.append(float(np.abs(reg - rgb[0][bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)).mean()))
                 area = np.array(area)
                 if area.max() - area.min() < 1e-4: warns.append(f"W5 {s['id']}: no ink growth measured in the box"); continue
