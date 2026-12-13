@@ -64,7 +64,10 @@ else
   python3 "$HERE/motion-watch.py" "$CUT" --out "$W" ${WORDS:+--words "$WORDS"} --meta "${METAS[0]}" ${ALLOW:+--allow "$ALLOW"} ${PAUSE_MAX:+--pause-max $PAUSE_MAX} ${MARKING:+--marking $MARKING} || rc=1
   echo "== D28 (every shot watched in motion and signed: $W/WATCH.md)"
   python3 "$HERE/motion-watch.py" --signoff "$W/WATCH.md" || rc=1
-  if [ -n "${DRAFT:-}" ]; then echo "== D29 loudness skipped (DRAFT=1: picture draft, no sound)"
+  if [ -n "${DRAFT:-}" ]; then echo "== D38 (voice cuts remove only measured silence; Sam, 13 Dec 2026: words cut short)"
+if [ -n "${TIMELINE:-}" ] && [ -n "${TAKES:-}" ]; then python3 "$HERE/voice-cut-check.py" "$TIMELINE" $TAKES || rc=1
+else echo "FAIL D38 not run: set TIMELINE=<timeline.json> TAKES='key=take.wav ...'"; rc=1; fi
+echo "== D29 loudness skipped (DRAFT=1: picture draft, no sound)"
   else
     echo "== D29 (loudness -16 LUFS +-1, true peak <= -1.5 dB)"
     ffmpeg -nostats -hide_banner -i "$CUT" -af ebur128=peak=true -f null - 2>&1 | python3 -c "
