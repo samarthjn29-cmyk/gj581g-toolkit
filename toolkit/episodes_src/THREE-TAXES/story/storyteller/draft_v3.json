@@ -10,14 +10,14 @@
   {
    "id": "o01+o05",
    "scene": 0,
-   "text": "In September 2022, Ireland did something almost no government does: it picked artists out of a hat, paid them to live, and then measured what happened.",
+   "text": "In 2022, Ireland did something very few governments have done: it picked artists out of a hat, paid them to live, and then measured what happened.",
    "tag": "[matter-of-fact]",
    "src": [
     "C01"
    ],
    "notes": [],
    "tags": [],
-   "picture": "Dateline card: Ireland, September 2022 / Hat, names, a clipboard"
+   "picture": "Dateline card: Ireland, 2022 / Hat, names, a clipboard"
   },
   {
    "id": "o02",
@@ -46,7 +46,7 @@
   {
    "id": "o04",
    "scene": 0,
-   "text": "Another 1,000 people were followed as a comparison group, and they don't get the weekly money.",
+   "text": "Another 1,000 people were followed as a comparison group, and they didn't get the weekly money.",
    "tag": "[matter-of-fact]",
    "src": [
     "C01"
@@ -199,7 +199,7 @@
   {
    "id": "o18",
    "scene": 0,
-   "text": "And then there's a fourth thing, which is the one that worried me most, and I'll call it the wanting.",
+   "text": "And there's one more thing, not a tax, which is the one that worried me most, and I'll call it the wanting.",
    "tag": "[quietly]",
    "src": [
     "reflection"
@@ -215,7 +215,7 @@
   {
    "id": "o19+o20",
    "scene": 0,
-   "text": "I'm going to tell all of this next to the story of a man in Calcutta. He made a film that critics still rank among the greatest ever made, and he made it on his Sundays off.",
+   "text": "I'm going to tell all of this next to the story of a man in Calcutta. He made a film that critics still rank among the greatest ever made, and he began it on his Sundays off.",
    "tag": "[warm]",
    "src": [
     "C11"
@@ -245,7 +245,7 @@
   {
    "id": "o20c",
    "scene": 0,
-   "text": "I should also say what this film isn't: it's not a productivity guide, and nobody here is going to tell you to get up at five.",
+   "text": "I should say up front: this isn't a productivity guide, and nobody here is going to tell you to get up at five.",
    "tag": "[wry]",
    "src": [
     "C11"
@@ -278,7 +278,7 @@
   {
    "id": "c1-03+04",
    "scene": 1,
-   "text": "He has a day job as a junior visualiser at an advertising agency, designing ads, and on Sundays he shoots a film called Pather Panchali.",
+   "text": "He has a day job as a junior visualiser at an advertising agency, designing ads, and at first he shoots a film called Pather Panchali on Sundays.",
    "tag": "[matter-of-fact]",
    "src": [
     "C11"
@@ -302,7 +302,7 @@
   {
    "id": "c1-06+06b",
    "scene": 1,
-   "text": "To pay for it, he borrows against his insurance, and his wife's jewellery is pawned, the things a family keeps back for a bad day.",
+   "text": "To pay for it, he borrows money against his insurance policy, and his wife's jewellery is pawned, the things a family keeps back for a bad day.",
    "tag": "[matter-of-fact]",
    "src": [
     "C11"
@@ -480,7 +480,7 @@
   {
    "id": "c1-18c",
    "scene": 1,
-   "text": "When Americans lost work hours in the 2007-to-2009 recession, most of the lost time went to leisure, sleep, TV and housework. Hardly any of it went to job hunting.",
+   "text": "When Americans lost work hours in the 2007-to-2009 recession, most of the lost time went to leisure, sleep, TV and housework. The survey has no line for art, so it only tells us where spare hours tend to go, and that's often rest, which is perfectly fine.",
    "tag": "[matter-of-fact]",
    "src": [
     "ch1-T1"
@@ -488,18 +488,6 @@
    "notes": [],
    "tags": [],
    "picture": "Hours spilling into a sofa, a bed, a sink [n]"
-  },
-  {
-   "id": "c1-18d",
-   "scene": 1,
-   "text": "That study has no line for art, so it can't tell us about painters or poets. It only tells us where spare hours tend to go, and that's often rest, which is perfectly fine.",
-   "tag": "[thoughtful]",
-   "src": [
-    "ch1-T1"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "The word 'rest', unstruck"
   },
   {
    "id": "c1-19",
@@ -516,14 +504,14 @@
   {
    "id": "c1-20+21",
    "scene": 1,
-   "text": "In India, women spend on average nearly four hours a day on unpaid housework, against under half an hour for men. That's averaged over everyone aged six and up.",
+   "text": "In India, women spend on average nearly four hours a day on unpaid housework. Men spend under half an hour.",
    "tag": "[matter-of-fact]",
    "src": [
     "C09"
    ],
    "notes": [],
    "tags": [],
-   "picture": "Two bars: 236 vs 24 minutes [n] / Footnote on the chart"
+   "picture": "Two bars: 236 vs 24 minutes [n] / Footnote on the chart / footnote: averaged over everyone aged six and up"
   },
   {
    "id": "c1-21b",
@@ -565,7 +553,7 @@
   {
    "id": "c1-24b",
    "scene": 1,
-   "text": "Look at what that one line holds: a job, children, and a few hours taken from the dark before either of them needed her.",
+   "text": "Look at what that one line holds: a job, children, and the dark early morning, before either of them needed her.",
    "tag": "[thoughtful]",
    "src": [
     "C10"
@@ -600,31 +588,6 @@
    "picture": "Alarm clock in the dark"
   },
   {
-   "id": "c1-25d",
-   "scene": 1,
-   "text": "The poet Philip Larkin paid it at a different hour. He ran a university library full time, five days a week, and wrote in the evenings, after work, after washing up.",
-   "tag": "[matter-of-fact]",
-   "src": [
-    "ch1-T3"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "Name card: Philip Larkin; a library desk, evening light"
-  },
-  {
-   "id": "c1-25e",
-   "scene": 1,
-   "text": "Different hour, same tax, though he said the arrangement worked very well for him, and that's worth admitting, because limits don't only hurt.",
-   "tag": "[thoughtful]",
-   "src": [
-    "ch1-T3",
-    "ch1-T6"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "Larkin's name card; the day-block shrinks, the page stays"
-  },
-  {
    "id": "c1-25f",
    "scene": 1,
    "text": "Researchers who reviewed the studies on limits and creativity found conflicting results: some limits help, and some hurt. Those studies are about rules and tasks at work, not about being poor.",
@@ -639,7 +602,7 @@
   {
    "id": "c1-25g",
    "scene": 1,
-   "text": "A limit you choose is one thing, and a tax you can't refuse is another.",
+   "text": "Philip Larkin ran a university library full time and wrote in the evenings, and he said it worked very well for him. So limits don't only hurt, but a limit you choose is one thing, and a tax you can't refuse is another.",
    "tag": "[thoughtful]",
    "src": [
     "reflection"
@@ -651,7 +614,7 @@
   {
    "id": "c1-25h",
    "scene": 1,
-   "text": "Frank McCourt taught for thirty years and kept notebooks the whole time, and his first book came out when he was in his mid-sixties. He put it simply: \"I was teaching, that's what took me so long.\"",
+   "text": "Frank McCourt taught for thirty years and scribbled in notebooks all the while, and his first book came out when he was in his mid-sixties. He put it simply: \"I was teaching, that's what took me so long.\"",
    "tag": "[matter-of-fact]",
    "src": [
     "ch4-T6"
@@ -852,7 +815,7 @@
   {
    "id": "c2-19+20",
    "scene": 2,
-   "text": "Ireland's draw shows the same thing from the other side. In the two-year survey, 54% of the artists with the weekly money said they'd felt depressed or downhearted.",
+   "text": "Back to Ireland's draw, which shows the same thing from the other side. In the two-year survey, 54% of the artists with the weekly money said they'd felt depressed or downhearted.",
    "tag": "[matter-of-fact]",
    "src": [
     "C03"
@@ -925,7 +888,7 @@
   {
    "id": "c2-24c",
    "scene": 2,
-   "text": "Outside Ireland, the evidence on cash is more modest. Across 45 studies, mostly in poorer countries, cash gave a small lift to people's mood, and bigger payments did more.",
+   "text": "Outside Ireland, the evidence on cash is more modest. Across 45 studies in poorer countries, cash gave a small lift to people's mood, and bigger payments did more.",
    "tag": "[thoughtful]",
    "src": [
     "ch2-H3"
@@ -949,7 +912,7 @@
   {
    "id": "c2-07",
    "scene": 2,
-   "text": "There were lab experiments built on the same idea too, where a quick reminder about money was meant to make people think worse.",
+   "text": "There were lab experiments built on the idea that money worries make you think worse, where a quick reminder about money was meant to do it.",
    "tag": "[wry]",
    "src": [
     "C14"
@@ -1144,7 +1107,7 @@
   {
    "id": "c2-28b",
    "scene": 2,
-   "text": "That's the cruel part: pressure doesn't just take the ideas away, it also hides the fact that it's taking them.",
+   "text": "That's the cruel part: pressure seems to take the ideas away, and it also seems to hide that it's taking them.",
    "tag": "[quietly]",
    "src": [
     "C18"
@@ -1156,7 +1119,7 @@
   {
    "id": "c2-28c",
    "scene": 2,
-   "text": "To be fair, a little pressure can sharpen people, and some design limits, like a rule or a short supply of materials, help too. What hurts is heavy pressure you have no control over, and that's a point about work and tasks, not about being poor.",
+   "text": "To be fair, a little pressure can sharpen people, and some design limits, like a rule or a short supply of materials, help too. What hurts is heavy pressure you have no control over. That's a point about work and tasks, not about being poor.",
    "tag": "[thoughtful]",
    "src": [
     "ch2-H8",
@@ -1181,14 +1144,14 @@
   {
    "id": "c2-30",
    "scene": 2,
-   "text": "Low-income factory workers who got part of their pay early produced about 7% more, and made fewer mistakes.",
+   "text": "Low-income workers in India who got part of their pay early produced about 7% more, and seemed to make fewer mistakes.",
    "tag": "[matter-of-fact]",
    "src": [
     "C13"
    ],
    "notes": [],
    "tags": [],
-   "picture": "Pay envelope arrives early; +7% [n]"
+   "picture": "Pay envelope arrives early at a workshop bench; +7% [n]"
   },
   {
    "id": "c2-31",
@@ -1306,7 +1269,7 @@
   {
    "id": "c3-03",
    "scene": 3,
-   "text": "Her point is simple: a woman must have money and a room of her own to write fiction.",
+   "text": "In her book A Room of One's Own, her point is simple: a woman must have money and a room of her own to write fiction.",
    "tag": "[matter-of-fact]",
    "src": [
     "C20"
@@ -1420,7 +1383,7 @@
   {
    "id": "c3-10b",
    "scene": 3,
-   "text": "Which is a funny thing to remember, because he's exactly who people mean when they say talent finds a way.",
+   "text": "Which is a funny thing to remember, because he's one of the people we most often point to when we say talent finds a way.",
    "tag": "[wry]",
    "src": [
     "C21"
@@ -1467,22 +1430,6 @@
    "picture": "Ten patent icons vs one [n]"
   },
   {
-   "id": "c3-14",
-   "scene": 3,
-   "text": "Ten times is a very big gap to put down to talent alone.",
-   "tag": "[thoughtful]",
-   "src": [
-    "C22"
-   ],
-   "notes": [
-    "sam?"
-   ],
-   "tags": [
-    "sam?"
-   ],
-   "picture": "Hold on the ten icons"
-  },
-  {
    "id": "c3-14a",
    "scene": 3,
    "text": "And if you're wondering what a patent has to do with making things at all, that's a fair question.",
@@ -1513,6 +1460,22 @@
    "notes": [],
    "tags": [],
    "picture": "A patent page, stamped"
+  },
+  {
+   "id": "c3-14",
+   "scene": 3,
+   "text": "Ten times is a very big gap to put down to talent alone.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C22"
+   ],
+   "notes": [
+    "sam?"
+   ],
+   "tags": [
+    "sam?"
+   ],
+   "picture": "Hold on the ten icons"
   },
   {
    "id": "c3-14c",
@@ -1579,7 +1542,7 @@
   {
    "id": "c3-17d",
    "scene": 3,
-   "text": "Numbers like these show who gets in, not what anyone believes, so permission is the name we're giving to a pattern, not something anyone has measured.",
+   "text": "These numbers show who gets in, not what anyone believes. So permission is my name for a pattern, and nobody has measured it directly.",
    "tag": "[thoughtful]",
    "src": [
     "reflection",
@@ -1696,7 +1659,7 @@
   {
    "id": "c3-24",
    "scene": 3,
-   "text": "And critics still rank that film among the greatest ever made: in the Sight and Sound poll of 2022, it came 35th.",
+   "text": "And critics still rank that film among the greatest ever made: in the 2022 Sight and Sound critics' poll, it came 35th.",
    "tag": "[warm]",
    "src": [
     "C11"
@@ -1786,7 +1749,7 @@
   {
    "id": "c3-30",
    "scene": 3,
-   "text": "Talent is spread evenly, but permission isn't.",
+   "text": "I'd say talent is spread more evenly than permission is.",
    "tag": "[earnest]",
    "src": [
     "reflection"
@@ -1892,14 +1855,14 @@
   {
    "id": "c4-03",
    "scene": 4,
-   "text": "About eight in ten of the artists with the weekly money finished new work, against roughly two in three of the comparison group.",
+   "text": "About eight in ten of the artists with the weekly money said they'd finished new work in the past six months, against fewer than two in three of the comparison group.",
    "tag": "[matter-of-fact]",
    "src": [
     "C05"
    ],
    "notes": [],
    "tags": [],
-   "picture": "80% vs 65% [n]"
+   "picture": "80% vs under 65% [n]"
   },
   {
    "id": "c4-03b",
@@ -1993,7 +1956,7 @@
   {
    "id": "c4-09b",
    "scene": 4,
-   "text": "Two US studies suggest that, for people who weren't already trying to make something, money tends to buy rest first.",
+   "text": "Two US studies point the same way: when people got steady money, they worked a bit less, and where time was measured, leisure rose the most.",
    "tag": "[thoughtful]",
    "src": [
     "C26",
@@ -2006,7 +1969,7 @@
   {
    "id": "c4-10",
    "scene": 4,
-   "text": "And honestly, rest is fine, because if you've spent years tired, a slow afternoon is a perfectly good use of freedom.",
+   "text": "And rest is fine. If you've spent years tired, a slow afternoon is a perfectly good use of freedom.",
    "tag": "[warm]",
    "src": [
     "reflection"
@@ -2039,6 +2002,78 @@
    "notes": [],
    "tags": [],
    "picture": "The 8,206 dots, each holding a brush"
+  },
+  {
+   "id": "c4-32",
+   "scene": 4,
+   "text": "Still, I should be honest with you about the limits of all this.",
+   "tag": "[earnest]",
+   "src": [
+    "C06"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limits card"
+  },
+  {
+   "id": "c4-33",
+   "scene": 4,
+   "text": "The best numbers in this film are about artists who already wanted to make things. A lot of them are self-reported, so people are telling us how they think they've done.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C06"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limit 1 and 2"
+  },
+  {
+   "id": "c4-35",
+   "scene": 4,
+   "text": "And the quick lab money reminders mostly failed when other researchers repeated them.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C14"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limit 3: 4 of 20"
+  },
+  {
+   "id": "c4-35b",
+   "scene": 4,
+   "text": "Ireland's own cost-benefit study valued the benefits at about one euro forty for every euro of net cost. Much of that is a money value put on wellbeing, and critics point out that a lottery leaves most applicants with nothing.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "ch4-T12"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A balance, one side labelled 'valued at'"
+  },
+  {
+   "id": "c4-36",
+   "scene": 4,
+   "text": "If you want to check the Irish numbers yourself, the report is public.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Report cover; link in description"
+  },
+  {
+   "id": "c4-36b",
+   "scene": 4,
+   "text": "None of that makes the findings worthless; it means they're a clue, not the final word, and I'd rather you knew that.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C06"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limits card folds away"
   },
   {
    "id": "c4-13",
@@ -2084,7 +2119,7 @@
   {
    "id": "c4-15",
    "scene": 4,
-   "text": "Over years, survival can wear it down, so slowly that you might not notice it going.",
+   "text": "Over years, survival may wear it down, so slowly that you might not notice it going.",
    "tag": "[quietly]",
    "src": [
     "C29"
@@ -2122,78 +2157,6 @@
     "ear"
    ],
    "picture": "Music opens"
-  },
-  {
-   "id": "c4-32",
-   "scene": 4,
-   "text": "Still, I should be honest with you about the limits of all this.",
-   "tag": "[earnest]",
-   "src": [
-    "C06"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "Limits card"
-  },
-  {
-   "id": "c4-33",
-   "scene": 4,
-   "text": "The best numbers in this film are about artists who already wanted to make things. A lot of them are self-reported, so people are telling us how they think they've done.",
-   "tag": "[matter-of-fact]",
-   "src": [
-    "C06"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "Limit 1 and 2"
-  },
-  {
-   "id": "c4-35",
-   "scene": 4,
-   "text": "And the quick lab money reminders mostly failed when other researchers repeated them.",
-   "tag": "[matter-of-fact]",
-   "src": [
-    "C14"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "Limit 3: 4 of 20"
-  },
-  {
-   "id": "c4-35b",
-   "scene": 4,
-   "text": "Ireland's own cost-benefit study valued the benefits at about one euro forty for every euro of net cost, though much of that is a money value put on wellbeing. And critics point out that a lottery leaves most applicants with nothing.",
-   "tag": "[matter-of-fact]",
-   "src": [
-    "ch4-T12"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "A balance, one side labelled 'valued at'"
-  },
-  {
-   "id": "c4-36",
-   "scene": 4,
-   "text": "If you want to check the Irish numbers yourself, the report is public.",
-   "tag": "[matter-of-fact]",
-   "src": [
-    "C01"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "Report cover; link in description"
-  },
-  {
-   "id": "c4-36b",
-   "scene": 4,
-   "text": "None of that makes the findings worthless; it means they're a clue, not the final word, and I'd rather you knew that.",
-   "tag": "[thoughtful]",
-   "src": [
-    "C06"
-   ],
-   "notes": [],
-   "tags": [],
-   "picture": "Limits card folds away"
   },
   {
    "id": "c4-17",
@@ -2247,7 +2210,7 @@
   {
    "id": "c4-20b",
    "scene": 4,
-   "text": "India offers a hint from another direction. Where village council leadership was reserved for women at random, the gap in what parents and girls hoped for shrank by roughly a fifth to a third. Girls' extra time on chores shrank by 18 minutes a day.",
+   "text": "India offers a hint from another direction. Some village councils were made to have a woman in charge, chosen at random. There, the gap in what parents and girls hoped for shrank by roughly a fifth to a third, and girls' extra time on chores fell by 18 minutes a day.",
    "tag": "[thoughtful]",
    "src": [
     "ch4-T2"
@@ -2508,7 +2471,7 @@
   {
    "id": "e05",
    "scene": 5,
-   "text": "In every one of those stories, the room came before the work.",
+   "text": "In each of those stories, the work needed room, and someone had to make it, or be given it.",
    "tag": "[thoughtful]",
    "src": [
     "reflection"

@@ -42,7 +42,7 @@ def voice(l):
 total = sum(len(l['text'].split()) for l in d['lines'])
 doc = Document()
 doc.add_heading('The three taxes: script draft v3 (book voice)', 0)
-doc.add_paragraph("Draft v3 for Sam, 13 Dec 2026. Written to read like a book aloud: one unhurried journey, each chapter opening on an image and closing on a door into the next. It folds in the deeper research (checked by an independent fact-checker) and the Story Editor's fixes. Your [Sam?] lines, your story passage and the keeper are exactly as before.")
+doc.add_paragraph("Draft v3 for Sam, 13 Dec 2026, with the final fact-check and cold-read fixes applied. Written to read like a book aloud: one unhurried journey, each chapter opening on an image and closing on a door into the next. It folds in the deeper research (checked by an independent fact-checker) and the Story Editor's fixes. Your [Sam?] lines, your story passage and the keeper are exactly as before.")
 doc.add_paragraph(f"Length: {total:,} words, about {total/160:.0f} minutes at 160 words a minute. That's a little longer than before, because of the new research. Nothing is final until you've read the additions at the bottom.")
 doc.add_paragraph("Lines marked [Sam?] are my drafts of your opinion: keep, change or cut each one. Lines marked [Your story] use only what you've told me. Numbers are written as words for ElevenLabs.")
 prev = None

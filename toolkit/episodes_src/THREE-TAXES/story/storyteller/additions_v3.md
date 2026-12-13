@@ -81,3 +81,22 @@ Left for you or for the recording day:
 - Natasha Waugh's "gave me permission to keep going" is from the frieze.com piece of 25 March 2026 (checked in the first fact-check); the second fact-check couldn't find it in the Irish interview report. Keep it, but credit frieze in the description.
 - Irish payments: re-check gov.ie on the day you record, and say so if payments have started.
 - The "54% vs 75%" figures are from the two-year impact assessment (first fact-check, claim C03).
+
+## (f) Final gates (13 Dec 2026): fact-check and cold read
+
+An independent fact-checker went through every line; a second reader tested hooks, heart and first-time clarity. All fixes below are applied.
+
+Facts fixed:
+- The draw was on 29 August 2022 (RTE), so the film now says "In 2022", and "very few governments" instead of "almost no government".
+- Ray "began" the film on Sundays: he also took a month's unpaid leave to shoot more.
+- Irish creativity figure: 80% finished new work "in the past six months", against "fewer than two in three" (the source says under 65%).
+- The paid-early workers in India were casual laborers making leaf plates, not a factory, and the "fewer mistakes" result is weak, so it now says "seemed to".
+- "Talent is spread evenly" (your line) now reads "I'd say talent is spread more evenly than permission is", since it has no source as a fact. Change it back if you prefer.
+- "In every one of those stories, the room came before the work" was contradicted by Ray's own story; now "the work needed room, and someone had to make it, or be given it."
+- Smaller: the Sight and Sound poll is the critics' poll; "wear it down" is now "may wear it down"; Van Gogh is "one of the people we most often point to"; Woolf's book is now named.
+
+Open items settled: Natasha Waugh's quote is verbatim and said by her (frieze.com, 25 March 2026); 54% vs 75% is in the two-year assessment (October 2024); the Amabile figures, O'Donnell "4 of 20", and the Morrison, Larkin and McCourt quotes are confirmed. Irish payments: gov.ie only says "before the end of 2026", so keep "promised" and re-check on the recording day.
+
+Flow fixes from the cold read: the Larkin story is folded into one line; the American recession survey is shorter; the patent explanation now comes right after the patent is introduced; the honest limits now sit after the twist, so your "wanting" lines land cleanly; four terms in the roadmap became three plus "one more thing, not a tax"; several long or number-heavy sentences were split.
+
+Not done (your call): early guess-along questions in chapters 1 to 3; merging the opening numbers further. The opening's first turn still lands at about a minute.
