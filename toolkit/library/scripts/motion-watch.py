@@ -351,7 +351,7 @@ def main():
                 vw = cand[best[1]:best[1] + len(said)]
                 box = tx.get("box", [0, 0, 1920, 1080]); bx = [int(v * 480 / 1920) for v in box]
                 k0 = max(0, int((st0 - t0) * pf)); k1 = min(len(pg) - 1, int((st1 - t0) * pf))
-                rgb = decode(a.cut, pf, 480, 270, t0=t0 + k0 / pf, t1=t0 + k1 / pf + 0.1)
+                rgb = decode(a.cut, pf, 480, 270, t0=t0 + k0 / pf, t1=min(t0 + k1 / pf + 0.1, st1 - 0.02))   # stop before the next shot's first frame
                 area = []
                 for f in rgb:
                     reg = f[bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)
