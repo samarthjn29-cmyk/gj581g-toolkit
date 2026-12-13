@@ -1,5 +1,7 @@
 # The Creative Director (ideas, before and between episodes)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 **Learning:** before every run, read `rules/notes/CREATIVE_IDEAS.md` (every idea pitched so far, with Sam's verdicts) and the
 latest study docs in the project's `styles/`. Never pitch an idea Sam has already turned down, and never pitch a device
 already in the register, unless it is a new use of it and the pitch says so.

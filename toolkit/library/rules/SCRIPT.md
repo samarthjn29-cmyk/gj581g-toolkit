@@ -1,5 +1,7 @@
 # Script rules (from the LEMMiNO script study, 9 Dec 2026)
 
+> **Read first: `CHANNEL_RULEBOOK.md`, then the film's style sheet in `films/` (13 Dec 2026).** They are the only rules: this file keeps detail and history, a line here that is not in them is not a rule, and where it differs, they win (section Z of the rulebook lists what is superseded).
+
 Sam, 9 Dec 2026: "I think we need to review the script writing of Lemmino. It seems like people appreciate the script too much in the comments." Study: `notes/LEMMINO_SCRIPT_STUDY_2026-12-09.md` (project `styles/LEMMINO_SCRIPT_STUDY_2026-12-09.md`). These rules work alongside the plain-words rule (HANDS_SCRIPT_STYLE: about 20 words at most, one idea a sentence, everyday words). The plain-words rule caps how long a sentence can be. This file stops sentences shrinking into fragments.
 
 Each rule is written in the meta-rule form from WORKFLOW_GUARDS: what the channel does, as measured; the band we aim for; and the check that enforces it.

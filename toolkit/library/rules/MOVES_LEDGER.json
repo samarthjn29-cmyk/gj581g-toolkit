@@ -1,0 +1,119 @@
+{
+ "_about": "Every move, transition and layout the WCL film has used, by the chapter that first used it. A new chapter must bring 2+ moves new to the film and must not reuse the previous chapter's signature move (Sam, 13 Dec 2026). Checked by library/scripts/variety-check.py (V6). Chapters 1-4 entries are from the ch4 v8 builder and the style notes; add to it as each chapter is approved. Chapter 5 entries are ch5 v4's moves (ch5 thread, 13 Dec 2026); moves dropped by the rulebook are under 'retired' and never count.",
+ "moves": [
+  {
+   "name": "riso print, lit paper cut from night ink",
+   "kind": "look",
+   "first_chapter": 1
+  },
+  {
+   "name": "document push with cobalt pencil underline",
+   "kind": "move",
+   "first_chapter": 1
+  },
+  {
+   "name": "still arrives (rise, settle, de-blur)",
+   "kind": "move",
+   "first_chapter": 1
+  },
+  {
+   "name": "cut-paper collage portraits",
+   "kind": "look",
+   "first_chapter": 1
+  },
+  {
+   "name": "cyanotype optics plates",
+   "kind": "look",
+   "first_chapter": 2
+  },
+  {
+   "name": "spinning colour top disc",
+   "kind": "animation",
+   "first_chapter": 4
+  },
+  {
+   "name": "riso trains with steam, sparks, debris and impact shake",
+   "kind": "vfx",
+   "first_chapter": 4,
+   "signature": true
+  },
+  {
+   "name": "match cut traffic light -> riso lamp",
+   "kind": "transition",
+   "first_chapter": 4
+  },
+  {
+   "name": "recap joined by one cobalt line",
+   "kind": "move",
+   "first_chapter": 4
+  },
+  {
+   "name": "iris match cut from a spot",
+   "kind": "transition",
+   "first_chapter": 5
+  },
+  {
+   "name": "halftone dot breakup (carry and push)",
+   "kind": "transition",
+   "first_chapter": 5
+  },
+  {
+   "name": "ink-bleed carry",
+   "kind": "transition",
+   "first_chapter": 5
+  },
+  {
+   "name": "black breath before a big turn",
+   "kind": "transition",
+   "first_chapter": 5
+  },
+  {
+   "name": "word-synced cobalt underline",
+   "kind": "move",
+   "first_chapter": 5
+  },
+  {
+   "name": "riso colour discs (additive light: red + green = yellow)",
+   "kind": "look",
+   "first_chapter": 5
+  },
+  {
+   "name": "screen subpixel split",
+   "kind": "vfx",
+   "first_chapter": 5
+  },
+  {
+   "name": "Swiss/Bauhaus grid counters (key image)",
+   "kind": "look",
+   "first_chapter": 5,
+   "signature": true
+  }
+ ],
+ "retired": [
+  {
+   "name": "torn-paper wipe",
+   "first_chapter": 5,
+   "retired": "13 Dec 2026, sweeps (rulebook T4)"
+  },
+  {
+   "name": "camera whip between sheets",
+   "first_chapter": 5,
+   "retired": "13 Dec 2026, sweeps (rulebook T4)"
+  },
+  {
+   "name": "fresh print laid down on the old",
+   "first_chapter": 5,
+   "retired": "13 Dec 2026, sweeps (rulebook T4)"
+  },
+  {
+   "name": "sheet lifted off the desk",
+   "first_chapter": 5,
+   "retired": "13 Dec 2026, sweeps (rulebook T4)"
+  },
+  {
+   "name": "lamp light drifting over a page",
+   "first_chapter": 5,
+   "retired": "13 Dec 2026, not in ch5 v4"
+  }
+ ]
+}

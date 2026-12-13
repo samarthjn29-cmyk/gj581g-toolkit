@@ -1,5 +1,7 @@
 # Energy rules (Sam, 25 Nov 2026)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam: "the video is not as appealing as I would like it to be ... somewhere some kind of stimulation is missing";
 "Build the stimulated version"; on the test of act 5 shots I-K: "Yes, this direction" (make it the house style and
 rebuild act 5 this way); ground: "A · Studio Cream" (LOK-033) in place of the dark graphite.

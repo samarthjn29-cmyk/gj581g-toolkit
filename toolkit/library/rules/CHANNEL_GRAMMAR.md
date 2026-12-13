@@ -1,5 +1,7 @@
 # Channel grammar: how the six channels build a frame, measured (3 Dec 2026)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam, 3 Dec 2026: "It's better to write the rules which imitates the channel structure which we are trying to achieve. Check your rules again and make them full proof." The six channels (Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards, Howtown) are "the guiding light which you shall follow always".
 
 This page is the reference for every look decision. It says **what the channels do**, with numbers, so a shot is planned by copying their structure and checked against their shares. It is not a list of things to avoid. Every example below is a channel frame (channel, video, time). Nothing of theirs goes into our videos; we copy the structure, never the pictures.

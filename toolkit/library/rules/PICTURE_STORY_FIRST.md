@@ -1,5 +1,7 @@
 # Picture rules: story first, no corners cut (Sam, 11 Dec 2026)
 
+> **Read first: `CHANNEL_RULEBOOK.md`, then the film's style sheet in `films/` (13 Dec 2026).** They are the only rules: this file keeps detail and history, a line here that is not in them is not a rule, and where it differs, they win (section Z of the rulebook lists what is superseded).
+
 Why these exist: chapter 4 (Signals) v1 and v2 were built shot by shot to pass the gate. They ended up with 24 shots in 117 s, placeholders, a picture from the wrong year (Holmgren 1877 under an 1855 book), repeated shots (signed letter page, second eye), and a crash split into four weak pieces. Pictures were brightened only to beat the FLAT detector. Frames went to Sam that I had not looked at properly: blank paper on shot 8, labels on top of captions, a caption hidden in the final cut. Sam said the frames were weak, some were unnecessary, the chapter lacked impact, and corners were being cut. These rules apply to every chapter from now on and come before every other picture rule.
 
 ## A. Design before building

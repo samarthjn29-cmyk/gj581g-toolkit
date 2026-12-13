@@ -1,5 +1,7 @@
 # Rules audit, 3 Dec 2026 (channel grammar)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam, 3 Dec 2026: "It's better to write the rules which imitates the channel structure which we are trying to achieve. Check your rules again and make them full proof."
 
 Every rule file and the look scripts were read against `CHANNEL_GRAMMAR.md` (the six channels, measured on 688 frames). Line numbers are those of the files **before** this audit (git HEAD of 3 Dec 2026). Kinds: **ok** checked, no problem; **gap** something the rules did not cover; **C** contradiction (two rules, or a rule and the channels, disagree), **L** loophole (a cheap build passes the rule while missing its point), **S** stale (refers to an old theme, number or practice).

@@ -1,5 +1,7 @@
 # Beat routing (GJ 581g library build, calm version)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Every beat on an episode's Beat_Sheet names its intent, one starter component, and every registry ID it uses.
 Only Active assets render (Master_Asset_Registry); the Registry_Check column must read VALID.
 
