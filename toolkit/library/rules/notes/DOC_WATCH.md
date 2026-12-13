@@ -21,6 +21,8 @@ Civilization. Also scanned, not picked: 5 to 3, Veritasium, PBS Eons, The Great 
 
 ### Pick 1. Band by band: one real picture taken apart into its records, then put back
 
+**Verdict: Picked (Sam, 13 Dec 2026, card: "Both").** Goes into the ch7b beat sheet; stills first (A5).
+
 - **What the viewer sees and feels:** one real photograph shown as separate grey records, side by side, each square to
   the frame; then two of them are laid back together and colour appears that neither record held. The viewer feels the
   trick happen in their own eye, not on the page.
@@ -54,6 +56,8 @@ Civilization. Also scanned, not picked: 5 to 3, Veritasium, PBS Eons, The Great 
   "where a beat fits"). W5 narrows nothing. L1, L2 fit (free photo, registry row). No clash.
 
 ### Pick 2. Say the scale out loud: the real frozen image first, then the slowed reconstruction, misses included
+
+**Verdict: Picked (Sam, 13 Dec 2026, card: "Both").** Goes into the ch8 beat sheet; stills first (A5).
 
 - **What the viewer sees and feels:** a real microscope image that is frozen and silent, then the same place rebuilt so
   the event can be followed, with a plain tag that states how much it has been slowed or enlarged; the film then shows
