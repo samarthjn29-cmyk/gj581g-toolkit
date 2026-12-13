@@ -128,8 +128,9 @@ creative sweep and the monthly film measure feed ideas in, through protocol 0. *
 P1. **Real material first, about 70-80% of screen time:** real paintings, prints, photos, documents, objects, maps and
 free footage. Order for any shot: real archive > free footage > our own built reconstruction > AI image (last resort,
 reason written in `ai/CREDITS.md`, always labelled and printed in the film's own look). A diagram drawn over a real plate counts by its META `real_share`.
-*(8 Dec 2026, Sam: "AI images will always be the last resort"; check: D30, floor from the style sheet's `real_min`,
-default 70%)*
+Science chapters (META `"science": true`), where mechanisms need diagrams, have a 50% floor. *(8 Dec 2026, Sam: "AI
+images will always be the last resort"; 13 Dec 2026, Sam picked "Science chapters 50%"; check: D30, floors from the
+style sheet's `real_min` / `real_min_science`, defaults 70% / 50%)*
 
 P2. **Every shot is one shot type** from the style sheet's list (WCL: place, document, portrait/painting, object,
 reconstruction, diagram, quote card, chapter card). *(8 Dec; check: D1)*
@@ -400,7 +401,8 @@ the WCL ch5 v3 draft passed its stills and failed in motion.
 ## Change log
 
 - **v4-2026-12-13** (Sam: "Fill the gaps"): four new machine checks, D30 real material share (P1), D31 dated pictures (P3),
-  D32 registry (L2), D33 shot plan in META (A2, A3, P5), in `rules-check.py`. A chapter whose beat sheet was approved
+  D32 registry (L2), D33 shot plan in META (A2, A3, P5), in `rules-check.py`. P1: science chapters have a 50% real floor
+  (Sam picked "Science chapters 50%"). A chapter whose beat sheet was approved
   before this version may set META `legacy_plan: true` (D33 warns only). No rule's meaning changed.
 - v1-2026-12-13: first edition. Merged PICTURE_STORY_FIRST (11 Dec), WCL_FILM_HARMONY (8-10 Dec), VARIETY (13 Dec, V5
   corrected), SCRIPT (9 Dec), board standing decisions, preferences and project memory; split into channel rules and

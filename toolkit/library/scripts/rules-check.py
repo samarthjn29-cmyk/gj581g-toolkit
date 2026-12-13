@@ -14,7 +14,7 @@ D33 shot plan (A2, A3, P5)     every shot carries "job" (its story job), "change
                                These come from the approved beat sheet; the builder copies them into META.
 
 usage: rules-check.py META.json [--words W.json] [--builder doc_chN.py[,header.py,...]] [--registry registry.json]
-                      [--real-types a,b,c] [--real-min 0.70] [--real-min-science 0.70]
+                      [--real-types a,b,c] [--real-min 0.70] [--real-min-science 0.50]
 A chapter whose beat sheet was approved before 13 Dec 2026 may set META "legacy_plan": true: D33 then only warns.
 Exit 1 on any FAIL.
 """
@@ -28,7 +28,7 @@ ap.add_argument("--builder")
 ap.add_argument("--registry", default=os.path.join(HERE, "..", "src", "registry", "registry.json"))
 ap.add_argument("--real-types", default="place,document,portrait,painting,object,footage,collage")
 ap.add_argument("--real-min", type=float, default=0.70)
-ap.add_argument("--real-min-science", type=float)
+ap.add_argument("--real-min-science", type=float, default=0.50)  # Sam, 13 Dec 2026: "Science chapters 50%"
 a = ap.parse_args()
 
 m = json.load(open(a.meta))
