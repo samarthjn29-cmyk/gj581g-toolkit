@@ -8,7 +8,7 @@
 | Rule | Override | Sam's words / date |
 |---|---|---|
 
-Machine overrides read by `doc-gate.sh` (one `key: value` a line; keys: `pause_max`, `trans_max`):
+Machine overrides read by `doc-gate.sh` (one `key: value` a line; keys: `pause_max`, `trans_max`, `marking_rgb` as r,g,b, `real_types` (comma list of real shot types), `real_min`, `real_min_science`):
 
 ```gate
 ```

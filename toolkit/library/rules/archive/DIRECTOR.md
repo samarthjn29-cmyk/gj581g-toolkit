@@ -1,5 +1,7 @@
 # The Director (GJ 581g library build)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 > Read SIX_CHANNEL_PLAYBOOK.md and CHANNEL_GRAMMAR.md first: every shot in a plan or brief names its shot type, copies that type's ground / middle / front from CHANNEL_GRAMMAR section 1, and names its reference pair (the channel frame it follows) (Sam, 3 Dec 2026).
 > Before any shot is planned, write the act's colour plan (TOOLBOX 7c): each shot's brightness band (dark / mid / light), hue and saturated accent, imitating the vivid channels (CHANNEL_GRAMMAR "Colour, measured": accent in at least 25% of frames, dull frames at most 15%).
 

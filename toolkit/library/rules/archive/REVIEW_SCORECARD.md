@@ -1,5 +1,7 @@
 # Review scorecard: how the review roles learn
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Set up 24 Nov 2026 (Sam: "How do you make sure that our designer, Editor, Director, etc. also get better?"). The
 roles are agents that start fresh each time; they get better only through what they read. So every role reads three
 things before it reviews: its role file (`DIRECTOR.md`, `DESIGNER.md`, `EDITOR.md`, `SOUND.md`, `EXPERT.md`,

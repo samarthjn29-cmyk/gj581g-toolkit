@@ -13,9 +13,10 @@ chapter 4 v8.
 |---|---|---|
 | T4 | One signature sweep is allowed: the Dalton-vision line (a cream line wipes once over ~1.1 s, the deuteranope simulation behind it), about one every 30-40 s, on real pictures and footage only, never on our reconstructions or where it contradicts what Dalton said he saw | 9 Dec 2026: "Let's do 1,3,4,5,6,7,8, and 10" (v6 devices) |
 
-Machine overrides read by `doc-gate.sh` (none beyond the rulebook defaults yet):
+Machine overrides read by `doc-gate.sh` (marking colour for the underline check):
 
 ```gate
+marking_rgb: 38,70,160
 ```
 
 ## The look

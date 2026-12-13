@@ -1,5 +1,7 @@
 # Director's notes (taste log, newest first)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam's notes are binding. Director decisions are kept so the same choice is made the same way in later acts.
 Format: `- YYYY-MM-DD | shot | note | decision`
 

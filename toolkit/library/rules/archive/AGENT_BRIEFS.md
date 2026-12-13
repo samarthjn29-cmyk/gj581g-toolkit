@@ -1,5 +1,7 @@
 # Standard agent briefs (use these; don't write agent prompts from memory)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Every brief starts with this block, word for word:
 
 > Read first, in this order: library/rules/SIX_CHANNEL_PLAYBOOK.md, library/rules/CHANNEL_GRAMMAR.md, library/rules/TOOLBOX.md, library/rules/WORKFLOW_GUARDS.md, then your role file (DIRECTOR.md / DESIGNER.md / EDITOR.md) and DIRECTOR_NOTES.md. Hard rules in TOOLBOX are not optional. Every shot copies the ground / middle / front of its shot type from CHANNEL_GRAMMAR section 1 and names its reference pair (the channel example it follows). You are done only when `scripts/preflight.sh <act.json> <qa dir>` prints PREFLIGHT PASS (stills stages) and you have looked at the look sheet yourself at its real size. Do not ask Sam anything; report decisions for him.

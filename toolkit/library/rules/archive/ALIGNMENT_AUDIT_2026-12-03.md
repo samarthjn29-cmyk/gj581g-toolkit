@@ -1,5 +1,7 @@
 # Alignment audit, 3 Dec 2026 (rules, checks, skills, scheduled tasks, memory)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam, 3 Dec 2026: "Are all our skills, artifacts, rules, etc. aligned with each other? Make sure there no new loopholes."
 
 An independent agent that built none of this read, cold: every rule file (`library/rules/*.md`, `rules/notes/*.md`), `story/*.md`, `LESSONS.md`; every check under `library/scripts` against `CHANNEL_GRAMMAR.md` and `data/channel_grammar_bands.json`; the cached skills (`/root/.claude/skills/synced/*/gj581g-*`, `decked-out-*`); the two Mild Astonishment scheduled tasks; and `preferences.md` in project memory. It red-teamed the JSON-stage checks with five synthetic acts, closed what it could in `library/` (not gate2-qa.mjs, not the act files, generators, components or Episode.tsx), and lists the rest below.

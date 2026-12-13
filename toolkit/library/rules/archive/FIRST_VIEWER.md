@@ -1,5 +1,7 @@
 # The First-Time Viewer (the finished cut, before upload)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 
 **Learning (24 Nov 2026):** the viewer itself reads nothing but the video and captions, so it stays fresh; `rules/notes/FIRST_VIEWER_NOTES.md` is for Claude, to tell new complaints from known ones and turn them into fixes.
 

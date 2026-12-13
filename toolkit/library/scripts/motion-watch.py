@@ -6,7 +6,7 @@ film plays. This script watches the cut in motion before any reviewer or Sam see
 human watch that follows.
 
 usage: motion-watch.py CUT.mp4 --out DIR [--meta ch5_meta.json] [--words words.json] [--allow 12.0-14.5,...]
-                       [--start 0] [--end END] [--pause-max 0.65]
+                       [--start 0] [--end END] [--pause-max 0.65] [--marking 38,70,160]
        motion-watch.py --signoff DIR/WATCH.md        (D28: fails until every shot row has a verdict and none says FIX)
 
 Measures (FAIL blocks the cut; WARN must be answered in the hand-off):
@@ -21,6 +21,9 @@ Measures (FAIL blocks the cut; WARN must be answered in the hand-off):
   W7 cuts       transitions found in the picture: how many, how long, which kind (sweep / dissolve / other)            report
 Writes DIR/sheets/sheet_NN.jpg (a frame every 0.5 s, labelled), DIR/cuts/cut_NN.jpg (every cut at full frame rate,
 -3 to +12 frames) and DIR/WATCH.md (findings plus one sign-off row per shot for the person or agent who watches it).
+Meta fields it reads: shot "breath": true (a planned long pause); shot "w2_exempt": "why" (real footage of dots, e.g.
+a magnified screen, judged at the watch instead); text item "voice": the words as spoken when the page wording differs;
+text item "w5_exempt": "why" (checked by eye). Shots with a camera move turn a W5 mismatch into a WARN.
 Needs only numpy, Pillow and ffmpeg.
 """
 import argparse, json, os, re, subprocess, sys
@@ -207,9 +210,10 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cut", nargs="?"); ap.add_argument("--out")
     ap.add_argument("--meta"); ap.add_argument("--words"); ap.add_argument("--allow", default="")
     ap.add_argument("--start", type=float, default=0.0); ap.add_argument("--end", type=float, default=None)
-    ap.add_argument("--signoff"); ap.add_argument("--pause-max", type=float, default=PAUSE_MAX)
+    ap.add_argument("--signoff"); ap.add_argument("--pause-max", type=float, default=PAUSE_MAX); ap.add_argument("--marking", default="38,70,160")
     a = ap.parse_args()
 
+    mark = np.array([float(v) for v in a.marking.split(",")], np.float32)   # the film's marking colour (style sheet marking_rgb)
     if a.signoff:   # D28
         lines = open(a.signoff, encoding="utf-8").read().splitlines()
         try: h = lines.index("| Shot | Time | Verdict |")
@@ -300,7 +304,10 @@ def main():
         if n_ >= 18: n_ = specks(pg[k - 1], pg[k], compensate=True)
         if n_ >= 18:
             sid = next((sp[0] for sp in spans if sp[1] <= tt < sp[2]), "?"); sp_hits.setdefault(sid, []).append((tt, n_))
+    exempt = {s["id"]: s["w2_exempt"] for s in (shots or []) if s.get("w2_exempt")}
     for sid, hits in sp_hits.items():
+        if sid in exempt:
+            notes.append(f"W2 {sid}: {len(hits)} speck frames, exempt in the meta ({exempt[sid]}); confirm at the watch"); continue
         if len(hits) >= 15 and max(h[1] for h in hits) >= 50:   # calibrated: ch5 v3 dust 44 frames / 67 specks; ch4 v8 drifting collage <= 17 / 37
             fails.append(f"W2 particles in {sid}: {len(hits)} frames at 10 fps with {max(h[1] for h in hits)} moving specks "
                          f"({hits[0][0]:.1f}-{hits[-1][0]:.1f}s)")
@@ -336,8 +343,11 @@ def main():
                 synced = tx.get("kind") == "underline" or tx.get("anim") == "words"
                 if not synced: continue
                 st0 = s["t0"] + tx.get("t_in", 0); st1 = s["t0"] + tx.get("t_out", s["dur"])
-                said = [norm(w) for w in (tx.get("spoken") if isinstance(tx.get("spoken"), str) else tx.get("text", "")).split()]
-                said = [w for w in said if w]
+                if tx.get("w5_exempt"):
+                    notes.append(f"W5 {s['id']}: checked by eye ({tx['w5_exempt']})"); continue
+                raw = tx.get("voice") or (tx.get("spoken") if isinstance(tx.get("spoken"), str) else tx.get("text", ""))
+                raw = re.sub(r"-\s+", "", raw)          # a word split across lines (para- lysis) is one spoken word
+                said = [w for w in (norm(x) for x in raw.split()) if w]
                 cand = [w for w in words if st0 - 1.0 <= w[1] <= st1 + 0.5]
                 # locate the quoted words in the voice
                 seq = [norm(w[0]) for w in cand]; best = None
@@ -347,7 +357,8 @@ def main():
                         if i + j < len(seq) and seq[i + j] == w: m += 1
                     if said and (best is None or m > best[0]): best = (m, i)
                 if not best or best[0] < max(2, 0.6 * len(said)):
-                    warns.append(f"W5 {s['id']}: could not find the underlined words in the voice ({' '.join(said[:6])}...)"); continue
+                    warns.append(f"W5 {s['id']}: could not find the underlined words in the voice ({' '.join(said[:6])}...); "
+                                 "if the page words differ from the voice, add \"voice\": the words as spoken"); continue
                 vw = cand[best[1]:best[1] + len(said)]
                 box = tx.get("box", [0, 0, 1920, 1080]); bx = [int(v * 480 / 1920) for v in box]
                 k0 = max(0, int((st0 - t0) * pf)); k1 = min(len(pg) - 1, int((st1 - t0) * pf))
@@ -355,8 +366,8 @@ def main():
                 area = []
                 for f in rgb:
                     reg = f[bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)
-                    mark = np.array(tx.get("colour", COBALT), np.float32)   # the film's marking colour (style sheet), cobalt for WCL
-                    if tx.get("kind") == "underline": area.append(float((np.linalg.norm(reg - mark, axis=-1) < 45).mean()))
+                    mk = np.array(tx["colour"], np.float32) if "colour" in tx else mark   # a colour in the builder's meta wins over --marking
+                    if tx.get("kind") == "underline": area.append(float((np.linalg.norm(reg - mk, axis=-1) < 45).mean()))
                     else: area.append(float(np.abs(reg - rgb[0][bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)).mean()))
                 area = np.array(area)
                 if area.max() - area.min() < 1e-4: warns.append(f"W5 {s['id']}: no ink growth measured in the box"); continue
@@ -368,14 +379,18 @@ def main():
                 gap = float(np.abs(A - S).max())
                 msg = (f"W5 {s['id']}: ink starts {lag_start:+.2f}s from the first word, ends {lag_end:+.2f}s from the last "
                        f"(max mismatch {gap*100:.0f}% of the line)")
-                (fails if (abs(lag_start) > 0.35 or abs(lag_end) > 0.5 or gap > 0.30) else notes).append(msg)
+                cam = s.get("move") not in (None, "", "locked", "none", "lock")
+                (fails if (abs(lag_start) > 0.35 or abs(lag_end) > 0.5 or gap > 0.30) and not tx.get("moves") and not cam
+                 else (warns if abs(lag_start) > 0.35 or abs(lag_end) > 0.5 or gap > 0.30 else notes)).append(
+                    msg + ("" if not cam else " (the shot has a camera move, so area is approximate: confirm by eye)"))
     elif shots is None:
         warns.append("W5 underline timing skipped: no --meta (pass the builder's chNN_meta.json)")
 
     # ---- named colours
     if words:
-        for w in words:
+        for wi, w in enumerate(words):
             k = norm(w[0]).rstrip("s")
+            if any(norm(x[0]) in ("not", "no", "never", "isn't", "nor", "without") for x in words[max(0, wi - 4):wi]): continue
             if k in COLOUR_WORDS and t0 <= w[1] <= t1:
                 i = int((min(w[2] + 0.3, t1 - 0.01) - t0) * sf)
                 if 0 <= i < len(big) and hue_share(big[i], COLOUR_WORDS[k]) < 0.008:

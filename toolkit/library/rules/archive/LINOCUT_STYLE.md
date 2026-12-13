@@ -1,5 +1,7 @@
 # Linocut + real evidence: the channel's one style (Sam, 7 Dec 2026)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam, 7 Dec 2026: "What I am trying to create is one signature style of storytelling for our videos ... which only our
 channel do ... scalable from one video to another"; "I like the linocut"; "as the retina is red shouldn't we be using red";
 "Start the linocut from here itself and start building the necessary resources to push it for future videos."
