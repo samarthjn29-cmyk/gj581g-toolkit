@@ -2,7 +2,7 @@
 # Film documentary gate (first built for WCL-FILM) (Sam, 10 Dec 2026: "How will you make sure that this doesn't get repeated?").
 # Enforces library/rules/CHANNEL_RULEBOOK.md plus the film's style sheet library/rules/films/<film>_STYLE.md (13 Dec 2026). Every chapter cut passes this before any reviewer or Sam
 # sees it; the hand-off pastes its output.
-# usage: CUT=chapter_cut.mp4 WORDS=voice_words.json BUILDER=doc_chN.py [ALLOW=12.0-14.5,...] \
+# usage: CUT=chapter_cut.mp4 WORDS=voice_words.json BUILDER=doc_chN.py REGISTRY_DUMP=registry_dump.json [ALLOW=12.0-14.5,...] \
 #        doc-gate.sh RENDER_DIR FILM_SO_FAR.mp4 [chapter metas...]   (defaults: RENDER_DIR/ch*_meta.json)
 # CUT is the chapter's own mixed cut (or the voice-only picture draft, with DRAFT=1); the motion watch (D27) and its signed watch
 # sheet (D28, CUT's folder/watch/WATCH.md) are part of the gate: without them the gate cannot pass.
@@ -36,6 +36,12 @@ for m in "${METAS[@]}"; do
   echo "== D25 (variety: lookalikes, grounds, stillness, hard cuts by default, new moves): $(basename "$m")"
   python3 "$HERE/variety-check.py" "$m" "$R/f" ${chn:+--chapter $chn} ${TRANS_MAX:+--trans-max $TRANS_MAX} || rc=1
 done
+echo "== D32 registry refresh (from a fresh Master_Asset_Registry dump, so the check never runs on a stale copy)"
+if [ -z "${REGISTRY_DUMP:-}" ]; then
+  echo "FAIL D32 set REGISTRY_DUMP=<today's get_values dump of Master_Asset_Registry!A1:Y (Sheets connector)>"; rc=1
+elif [ -n "$(find "$REGISTRY_DUMP" -mmin +720 2>/dev/null)" ]; then
+  echo "FAIL D32 $REGISTRY_DUMP is more than 12 hours old: dump the registry again"; rc=1
+else (cd "$HERE/.." && node scripts/registry-build.mjs "$REGISTRY_DUMP" | head -1) || rc=1; fi
 REAL_TYPES=$(gate_opt real_types | tr -d " "); REAL_MIN=$(gate_opt real_min); REAL_MIN_SCI=$(gate_opt real_min_science)
 for m in "${METAS[@]}"; do
   echo "== D30-D33 (real material share, dated pictures, registry, shot plan: job / what changes / layers): $(basename "$m")"
