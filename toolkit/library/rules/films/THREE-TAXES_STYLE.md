@@ -1,6 +1,6 @@
 # Style sheet: The three taxes (THREE-TAXES)
 
-**Style sheet version:** v1.1-2026-12-13 (look chosen by Sam; frozen when the first chapter is approved) · **Film id (meta "film"):** THREE-TAXES ·
+**Style sheet version:** v1.2-2026-12-13 (look chosen by Sam; frozen when the first chapter is approved) · **Film id (meta "film"):** THREE-TAXES ·
 **Channel rulebook:** read `../CHANNEL_RULEBOOK.md` first.
 
 The film: why so many of us stop making things, and whether it is our fault. Four chapters (Time, Headroom, Permission,
@@ -148,9 +148,17 @@ Ray's and Woolf's real works appear as credited archive. We never copy Ray's let
 - **The style must hold** when new moves come in (Sam, 13 Dec). New moves are made in these inks, on this paper and in this type.
 - **Real things first** (Sam, 13 Dec 2026): "we will use real world pictures, objects, items, clips, wherever available and they are relevant for the script." Every shot starts with a search for a real photo, object, archive item or clip that matches the line; built pictures fill only the gaps.
 - **Objects on the page, not in a built set** (Sam, 13 Dec 2026, on the room frame): the cut-out objects (guitar, lamp) appeal; the cut-paper wall, kraft floor and table behind them do not. Real objects stand on the plain cream page with their own contact shadow and the lamp's light on the paper. No constructed paper rooms.
+- **Ideas from the six-channel art study, adopted** (Sam, 13 Dec 2026: "Apply what you think fits well"):
+  1. **Real period art does the illustrating.** Ray's real jackets and posters, Woolf's real Hogarth Press editions, real revenue stamps set beside our engraved tax stamps. Shown as credited archive, never redrawn.
+  2. **Oil plates = the imagined.** Real places and things are print; "what might have been made" (the unmade film, the unwritten book) is the oil plate. The one-hero-place-per-chapter job stays, but an oil plate never stands in for evidence.
+  3. **Real data is the colour peak.** The Irish trial's own charts (IGEES report), redrawn exactly from the published numbers in our inks, are the most colourful frame of their chapter. Source line on screen.
+  4. **A paper diorama for headroom** (chapter 2). Real cut-out objects (bills, a clock, a phone, a kettle) fill a room on the page until there is no space; built from real photos, not drawn.
+  Rule kept from the study: archive evidence (Ray's, Woolf's, the trial's photos) is never recoloured or duotoned; one-colour treatments go on present-day photos only.
+  Not adopted: faint period ornament; magnifier circle (only if a line needs it).
 - **Silhouettes come from full-size real photos** (Sam asked for a better silhouette, 13 Dec). Test v2 uses a 1280 px archive photo (woman at a window, Duluth Normal School, via DPLA/Commons; licence to confirm) and is labelled as an archive photograph.
 
 ## Change log
 - v0-2026-12-13: skeleton created with the channel rulebook split (Sam, 13 Dec).
+- v1.2-2026-12-13: four ideas from the six-channel art study adopted (Sam: "Apply what you think fits well"). Protocol 0: no clash; "never recolour archive evidence" is the study's rule 25, adopted here for this film only (the rulebook has no rule on it).
 - v1.1-2026-12-13: Sam's notes on round 3 added: real things first, objects on the plain page (no paper rooms), silhouettes from full-size real photos. Round 4 test files in /mnt/project-files/three_taxes/style_test/round4/. No rulebook clash (P1 already says real material first).
 - v1-2026-12-13: look chosen. Seven print-family looks with jobs, the shared ink palette, the type pair, the marking colour, the chapter card, the through-lines and the signature moves (Sam's cards, 13 Dec, after three test rounds). No rulebook overrides, so protocol 0 found no clash.
