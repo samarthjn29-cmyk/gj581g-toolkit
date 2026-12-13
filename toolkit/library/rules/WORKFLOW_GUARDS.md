@@ -1,5 +1,7 @@
 # Workflow guards (Sam, 3 Dec 2026: "We need to seriously look at our workflow and make sure these mistakes go away.")
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 > **Guiding light (Sam, 6 Dec 2026: "We need to be clear on our objective of getting ourselves closer to the 6 channels at all times. That's our guiding light and we must follow it and strive to become better.")** Every choice (a source, a ground, a caption, a fix for a failed check, a process change) is decided by one question: does it bring our frames closer to the six channels as measured (CHANNEL_GRAMMAR, reference pairs, the blind panel)? A check is a tool for that, never the goal: a fix that passes a check but moves us away from the channels is wrong (6 Dec 2026: cracks kept on the made wall "so the plain-ground check passes" were themselves a tell). When a check and the channels disagree, measure the channels and correct the check.
 
 ## Why mistakes kept coming back

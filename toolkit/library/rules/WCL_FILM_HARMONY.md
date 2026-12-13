@@ -1,6 +1,6 @@
 # WCL-FILM harmony rules (the one colour film)
 
-> **Read first: `CHANNEL_RULEBOOK.md`, then the film's style sheet in `films/` (13 Dec 2026).** They merge every rule and Sam decision; this file keeps detail and history. Where this file differs from them, they win, and section Z of the rulebook lists what is superseded.
+> **Read first: `CHANNEL_RULEBOOK.md`, then the film's style sheet in `films/` (13 Dec 2026).** They are the only rules: this file keeps detail and history, a line here that is not in them is not a rule, and where it differs, they win (section Z of the rulebook lists what is superseded).
 
 **Read first (11 Dec 2026):** `PICTURE_STORY_FIRST.md` (project `styles/PICTURE_RULES_STORY_FIRST.md`) comes before every rule in this file: beat sheet approved by Sam before any build, every shot has a stated job, one key image plus a payoff per chapter, pictures match the line's date, no placeholders, never tweak a picture only to pass a check, review every frame before sending, no new style rendered before Sam approves its stills. Where a rule below would add a shot only to meet a pace or idle target, that file wins.
 

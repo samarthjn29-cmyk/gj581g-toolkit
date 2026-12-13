@@ -1,5 +1,7 @@
 # Hard rules and the toolbox (Sam, 3 Dec 2026)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam: "Why are we making these rules? Are we restricting ourselves by making rules?" Settled: hard rules stay few; everything else from the channel studies is a toolbox. The Director picks per act what serves that act's story, so the look keeps changing. No toolbox item is required in every act; each is used a few times per episode at most. **What the frame looks like is set by `CHANNEL_GRAMMAR.md`** (the six channels measured, 3 Dec 2026); the toolbox lists devices for filling that grammar.
 
 ## Hard rules (never bend)

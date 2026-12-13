@@ -6,7 +6,7 @@ film plays. This script watches the cut in motion before any reviewer or Sam see
 human watch that follows.
 
 usage: motion-watch.py CUT.mp4 --out DIR [--meta ch5_meta.json] [--words words.json] [--allow 12.0-14.5,...]
-                       [--start 0] [--end END] [--pause-max 0.65]
+                       [--start 0] [--end END] [--pause-max 0.65] [--marking 38,70,160]
        motion-watch.py --signoff DIR/WATCH.md        (D28: fails until every shot row has a verdict and none says FIX)
 
 Measures (FAIL blocks the cut; WARN must be answered in the hand-off):
@@ -210,9 +210,10 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("cut", nargs="?"); ap.add_argument("--out")
     ap.add_argument("--meta"); ap.add_argument("--words"); ap.add_argument("--allow", default="")
     ap.add_argument("--start", type=float, default=0.0); ap.add_argument("--end", type=float, default=None)
-    ap.add_argument("--signoff"); ap.add_argument("--pause-max", type=float, default=PAUSE_MAX)
+    ap.add_argument("--signoff"); ap.add_argument("--pause-max", type=float, default=PAUSE_MAX); ap.add_argument("--marking", default="38,70,160")
     a = ap.parse_args()
 
+    mark = np.array([float(v) for v in a.marking.split(",")], np.float32)   # the film's marking colour (style sheet marking_rgb)
     if a.signoff:   # D28
         lines = open(a.signoff, encoding="utf-8").read().splitlines()
         try: h = lines.index("| Shot | Time | Verdict |")
@@ -365,7 +366,7 @@ def main():
                 area = []
                 for f in rgb:
                     reg = f[bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)
-                    if tx.get("kind") == "underline": area.append(float((np.linalg.norm(reg - COBALT, axis=-1) < 45).mean()))
+                    if tx.get("kind") == "underline": area.append(float((np.linalg.norm(reg - mark, axis=-1) < 45).mean()))
                     else: area.append(float(np.abs(reg - rgb[0][bx[1]:bx[3], bx[0]:bx[2]].astype(np.float32)).mean()))
                 area = np.array(area)
                 if area.max() - area.min() < 1e-4: warns.append(f"W5 {s['id']}: no ink growth measured in the box"); continue

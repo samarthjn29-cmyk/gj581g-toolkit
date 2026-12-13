@@ -1,5 +1,7 @@
 # Six-channel playbook (read FIRST, before planning any shot)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 Sam, 3 Dec 2026: "I feel like I have been repeating the same thing regarding us following the 6 channels but it seems like this instruction keep on getting missed." And: "It's better to write the rules which imitates the channel structure which we are trying to achieve. Check your rules again and make them full proof."
 
 Our frames are built the way Vox, Johnny Harris, PolyMatter, Search Party, Phil Edwards and Howtown build theirs. **The reference is `CHANNEL_GRAMMAR.md`**: for every shot type it gives what the channels put in the ground, the middle and the front, with measured shares and their own examples (channel, video, time), and the act-level mix our act must match within a band. This page is only the entry point. (Rewritten 3 Dec 2026; the earlier nine-point list is replaced by the grammar, see RULES_AUDIT_2026-12-03.md.)

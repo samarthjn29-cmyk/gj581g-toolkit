@@ -4,7 +4,7 @@
 # sees it; the hand-off pastes its output.
 # usage: CUT=chapter_cut.mp4 WORDS=voice_words.json [ALLOW=12.0-14.5,...] \
 #        doc-gate.sh RENDER_DIR FILM_SO_FAR.mp4 [chapter metas...]   (defaults: RENDER_DIR/ch*_meta.json)
-# CUT is the chapter's own mixed cut (or the voice-only picture draft); the motion watch (D27) and its signed watch
+# CUT is the chapter's own mixed cut (or the voice-only picture draft, with DRAFT=1); the motion watch (D27) and its signed watch
 # sheet (D28, CUT's folder/watch/WATCH.md) are part of the gate: without them the gate cannot pass.
 set -u
 R="$1"; FILM="$2"; shift 2
@@ -17,7 +17,7 @@ FILMID=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('fi
 SS="$RULES/films/${FILMID}_STYLE.md"; SSV=$( [ -f "$SS" ] && ver "$SS" )
 # machine overrides from the style sheet's ```gate block (rulebook: only where the sheet says so)
 gate_opt() { [ -f "$SS" ] && awk '/^```gate/{f=1;next} /^```/{f=0} f' "$SS" | sed -n "s/^$1: *//p" | head -1; }
-PAUSE_MAX=$(gate_opt pause_max); TRANS_MAX=$(gate_opt trans_max)
+PAUSE_MAX=$(gate_opt pause_max); TRANS_MAX=$(gate_opt trans_max); MARKING=$(gate_opt marking_rgb | tr -d " ")
 echo "== D0 (two layers read: rulebook $RBV + ${FILMID} style sheet ${SSV:-MISSING}${PAUSE_MAX:+, pause_max $PAUSE_MAX}${TRANS_MAX:+, trans_max $TRANS_MAX})"
 [ -f "$SS" ] || { echo "FAIL D0 no style sheet $SS: start one from films/_TEMPLATE_STYLE.md"; rc=1; }
 for m in "${METAS[@]}"; do
@@ -49,9 +49,18 @@ if [ -z "${CUT:-}" ]; then
 else
   W="$(dirname "$CUT")/watch"
   echo "== D27 (motion watch: sweeps, particles, tilt, pauses, silence, underline sync, named colours) -> $W"
-  python3 "$HERE/motion-watch.py" "$CUT" --out "$W" ${WORDS:+--words "$WORDS"} --meta "${METAS[0]}" ${ALLOW:+--allow "$ALLOW"} ${PAUSE_MAX:+--pause-max $PAUSE_MAX} || rc=1
+  python3 "$HERE/motion-watch.py" "$CUT" --out "$W" ${WORDS:+--words "$WORDS"} --meta "${METAS[0]}" ${ALLOW:+--allow "$ALLOW"} ${PAUSE_MAX:+--pause-max $PAUSE_MAX} ${MARKING:+--marking $MARKING} || rc=1
   echo "== D28 (every shot watched in motion and signed: $W/WATCH.md)"
   python3 "$HERE/motion-watch.py" --signoff "$W/WATCH.md" || rc=1
+  if [ -n "${DRAFT:-}" ]; then echo "== D29 loudness skipped (DRAFT=1: picture draft, no sound)"
+  else
+    echo "== D29 (loudness -16 LUFS +-1, true peak <= -1.5 dB)"
+    ffmpeg -nostats -hide_banner -i "$CUT" -af ebur128=peak=true -f null - 2>&1 | python3 -c "
+import re, sys; t = sys.stdin.read(); s = t[t.rfind('Summary:'):]
+I = float(re.search(r'I:\s+(-?[\d.]+) LUFS', s).group(1)); P = float(re.search(r'Peak:\s+(-?[\d.]+) dBFS', s).group(1))
+bad = abs(I + 16) > 1 or P > -1.5
+print(f'  integrated {I:.1f} LUFS, true peak {P:.1f} dBFS' + ('  FAIL D29 (N5: -16 LUFS, TP -1.5)' if bad else '  ok')); sys.exit(1 if bad else 0)" || rc=1
+  fi
 fi
 [ $rc -eq 0 ] && echo "GATE PASS" || echo "GATE FAIL: fix before any reviewer or Sam sees it"
 exit $rc

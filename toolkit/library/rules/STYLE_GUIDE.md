@@ -1,5 +1,7 @@
 # Style guide: Where Colour Lives (LOK-009 Warm Graphite)
 
+> **Not a rulebook (13 Dec 2026).** The only rules are `CHANNEL_RULEBOOK.md` and the film's style sheet in `films/`. This file is how-to, measurements or history: a line here that is not in those two is not a rule, and where it differs from them, they win.
+
 > **Order of authority (3 Dec 2026):** `CHANNEL_GRAMMAR.md` (the six channels, measured) comes first; where a line below disagrees with it, the grammar wins and the line is marked SUPERSEDED with its reason. History is kept, not deleted.
 >
 > **Superseded (Sam, 3 Dec 2026, motion study: "Follow the channels"):** any line here asking for a designed or sounded transition at every scene change, or for scenes to lead into each other instead of hard cuts. Joins follow CHANNEL_GRAMMAR.md "Joins and motion": hard cuts by default, slow dissolves to change worlds, designed transitions only at act turns.

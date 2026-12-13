@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v2-2026-12-13
+**Rulebook version:** v3-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -22,9 +22,13 @@ with dust, sideways wipes, tilted cards, late underlines and long pauses. Two la
 a watch in motion (section G) are the fix.
 
 **Order of authority.** (1) What Sam says in the current thread. (2) The film's style sheet, only where its Overrides
-table says so. (3) This rulebook. (4) The film's style sheet for everything this file leaves to it. (5) Everything else:
-skills, `WCL_FILM_HARMONY.md`, `PICTURE_STORY_FIRST.md`, `VARIETY.md`, `SCRIPT.md`, studies, the board and memory. Those
-keep the detail and the how-to; where they differ from the two layers, the two layers win.
+table says so. (3) This rulebook. (4) The film's style sheet for everything this file leaves to it.
+
+**If a rule is not in this rulebook or the film's style sheet, it is not a rule** (Sam, 13 Dec 2026: "Yes."). Skills,
+older rule files (`WCL_FILM_HARMONY.md`, `PICTURE_STORY_FIRST.md`, `VARIETY.md`, `SCRIPT.md`, `CHANNEL_GRAMMAR.md`,
+`STYLE_GUIDE.md`, `TOOLBOX.md`, `ENERGY.md`, `LINOCUT_STYLE.md`, the role briefs), studies, the board's standing
+decisions and memory are how-to, measurements and history. Use them for how to do something; never follow a line from
+them that these two files don't carry. If one looks like a rule worth keeping, bring it in through protocol 0.
 
 **Recorded in every build.** A builder's chapter meta carries `"film": "<FILM>"`, `"rulebook": "<this version>"` and
 `"style_sheet": "<the style sheet's version>"`. `doc-gate.sh` D0 fails a chapter built against older versions.
@@ -238,7 +242,7 @@ X1. **Reading time:** text visible at least max(3 s, words/3 + 1 s); lower third
 0.4 s after the cut, end 0.3 s before it; inside the 5% safe area; never two of lower third / quote card / chapter card /
 pull quote / big number at once; text only fades or is printed in, no slides, bounces or typewriters. *(8 Dec D4-D8)*
 
-X2. **Quotes are underlined word by word as the voice reads them,** in the film's marking colour, along each line's own
+X2. **Quotes are underlined word by word as the voice reads them,** in the film's marking colour (style sheet `marking_rgb`), along each line's own
 baseline, in reading order: start within 0.35 s of the first word, end within 0.5 s of the last. Card words arrive one by
 one as said. Each synced item is recorded in the meta (`"kind": "underline"` or `"anim": "words"`, `"box"`, `"spoken"`).
 *(9 Dec; 13 Dec, Sam on WCL ch5 v3; check: D27 W5)*
@@ -285,7 +289,7 @@ a minute); lighter bass; a brief silence at each main turn; music alone for abou
 N4. **Music beds about 20 dB under the voice,** entering on turn lines, lifted under lines written for the ear; the beds
 themselves are in the style sheet. *(9-11 Dec)*
 
-N5. **Loudness -16 LUFS, true peak -1.5 dB.**
+N5. **Loudness -16 LUFS, true peak -1.5 dB.** *(check: D29)*
 
 ---
 
@@ -349,6 +353,7 @@ WARN is answered.
 | D26 | colour families and loudness vs the film (S1, S4) | harmony-check.py (report) |
 | **D27** | **motion watch:** sweeps (T4), particles (M4), tilted prints (P7), pauses and digital silence (R1, N2), underline sync (X2), named colours (P10); writes a frame every 0.5 s and every cut at full frame rate | motion-watch.py |
 | **D28** | **every shot watched in motion and signed** in `watch/WATCH.md` (OK, or FIX + what) | motion-watch.py --signoff |
+| D29 | loudness -16 LUFS (±1) and true peak at or under -1.5 dB on a mixed cut (N5); skipped for a picture draft (`DRAFT=1`) | doc-gate.sh |
 
 **The watch (D28), by whoever builds the chapter, before the reviewer:** play the whole cut at full speed with sound; then
 step through `watch/sheets/` (every 0.5 s) and `watch/cuts/` (every cut, -3 to +12 frames); check each underline against
@@ -376,6 +381,8 @@ the WCL ch5 v3 draft passed its stills and failed in motion.
 | Gag passes; stills/vector formats | (dropped) | 19 and 24 Nov |
 | Several labels per shot | S5 | 11 Dec, WCL ch4 v8 (approved) |
 | One rulebook per film | This file + a style sheet per film | 13 Dec, Sam: "Yes." |
+| "Keep hard rules few; everything else is a toolbox the Director picks from" (TOOLBOX, 3 Dec) | The two layers: rules here; free choices live in each film's style sheet | 13 Dec, Sam: "Yes." |
+| Older rule files and board decisions as binding rules (CHANNEL_GRAMMAR "is the rulebook", STYLE_GUIDE themes, ENERGY 2-3 bursts an act, LINOCUT_STYLE, WORKFLOW_GUARDS) | This file + style sheets; they are how-to only | 13 Dec, Sam: "Yes." |
 
 ## Open questions for Sam
 
@@ -388,3 +395,4 @@ the WCL ch5 v3 draft passed its stills and failed in motion.
   film style sheets (Sam, 13 Dec). Added protocol 0, D0, D27-D28.
 - v1-2026-12-13 (same day, no rule change): Q1 closed by Sam's card, "Hard cuts, few better carries".
 - v2-2026-12-13: 0.8 now sets when a film's style sheet is made: skeleton at final script, style test before the first beat sheet, frozen at the first approved chapter (Sam, "Yes.").
+- v3-2026-12-13: a rule not in the two layers is not a rule (Sam, "Yes."); TOOLBOX and older rule files listed as superseded as rules; D29 loudness; marking colour read from the style sheet.
