@@ -216,7 +216,7 @@ T2. **A non-cut join must be motivated:** a match cut or metamorphosis where a s
 a new place or a big turn, or a dissolve only for time passing. Print-family moves (iris, halftone, ink) only as such a
 carry. *(8 Dec; 13 Dec, Sam: "We need better transitions"; check: D25 V5)*
 
-T3. **At most 1 in 4 cuts is a transition, and never the same kind twice in a row.** *(13 Dec 2026; check: D25 V5)*
+T3. **At most 1 in 4 cuts is a transition, and never the same kind twice in a row.** *(13 Dec 2026, Sam chose "Hard cuts, few better carries"; check: D25 V5)*
 
 T4. **Nothing sweeps.** No wipe, slide, push, tear, whip, lift or laid-print move across the frame, at a cut or inside a
 shot. A style sheet may name one signature exception (WCL: the Dalton-vision line). *(13 Dec 2026, Sam: "We are using only
@@ -371,13 +371,13 @@ the WCL ch5 v3 draft passed its stills and failed in motion.
 | Several labels per shot | S5 | 11 Dec, WCL ch4 v8 (approved) |
 | One rulebook per film | This file + a style sheet per film | 13 Dec, Sam: "Yes." |
 
-## Open questions for Sam (rules hold as written until he answers)
+## Open questions for Sam
 
-- Q1 (13 Dec): Sam's "We need better transitions" is read as **hard cuts by default plus a few genuinely better,
-  motivated carries** (T1-T4), because that matches his 8 Dec rule. The other reading is "more transitions, as long as
-  they are varied and not sideways". Asked on a decision card in the rulebook thread.
+- None. Q1 (what "better transitions" means) was answered 13 Dec 2026: Sam chose "Hard cuts, few better carries", so
+  T1-T4 stand as written.
 
 ## Change log
 - v1-2026-12-13: first edition. Merged PICTURE_STORY_FIRST (11 Dec), WCL_FILM_HARMONY (8-10 Dec), VARIETY (13 Dec, V5
   corrected), SCRIPT (9 Dec), board standing decisions, preferences and project memory; split into channel rules and
   film style sheets (Sam, 13 Dec). Added protocol 0, D0, D27-D28.
+- v1-2026-12-13 (same day, no rule change): Q1 closed by Sam's card, "Hard cuts, few better carries".
