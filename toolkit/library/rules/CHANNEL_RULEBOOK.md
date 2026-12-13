@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v6-2026-12-13
+**Rulebook version:** v7-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -77,6 +77,18 @@ Sam reopens it. *(11 Dec 2026, Sam on WCL ch4 v8: "It's approved.")*
      sheet (version v1). No beat sheet before this.
   3. **When the first chapter is approved:** the sheet is frozen. Any later change goes through this protocol (0.3-0.5),
      so it reaches Sam as a choice and can't drift.
+
+0.9 **Who keeps the rules** (Sam, 13 Dec 2026: "Yes."). The thread that hears Sam's decision writes it in, through this
+protocol, in the same session. Every Monday the **rulebook keeper** step of the Creative Director sweep checks that
+nothing slipped:
+  1. Sam's decisions from the past week (board standing decisions, activity log, toolkit commits) are each in the rulebook
+     or a style sheet; a missing one is listed with the words and date.
+  2. The project copies in `knowledge/styles/` match the toolkit's main branch; a stale copy is re-copied from main (the
+     only change the keeper makes itself).
+  3. Rule pull requests left unmerged, and chapter METAs built on an older rulebook or style-sheet version, are listed.
+  4. Two rules that now contradict each other are listed as a clash.
+The keeper never writes or changes a rule. Its findings go to Sam in the sweep's summary; each fix he picks goes through
+0.3-0.6.
 
 ---
 
@@ -426,6 +438,9 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
   T1-T4 stand as written.
 
 ## Change log
+
+- **v7-2026-12-13** (Sam: "Yes."): 0.9 names who keeps the rules: the deciding thread writes them in; a weekly rulebook
+  keeper (Monday sweep) checks for missed decisions, stale copies, unmerged rule PRs and clashes, and reports to Sam.
 
 - **v6-2026-12-13** (Sam: "All of it" to the Drive audit): L2 spells out who adds a registry row, when, the `<ID>_<slug>`
   name and the never-reuse rule; D32 also reads the mix script (`MIX=`) and registry-build fails on a file that carries
