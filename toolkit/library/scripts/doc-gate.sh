@@ -2,7 +2,7 @@
 # Film documentary gate (first built for WCL-FILM) (Sam, 10 Dec 2026: "How will you make sure that this doesn't get repeated?").
 # Enforces library/rules/CHANNEL_RULEBOOK.md plus the film's style sheet library/rules/films/<film>_STYLE.md (13 Dec 2026). Every chapter cut passes this before any reviewer or Sam
 # sees it; the hand-off pastes its output.
-# usage: CUT=chapter_cut.mp4 WORDS=voice_words.json BUILDER=doc_chN.py REGISTRY_DUMP=registry_dump.json [ALLOW=12.0-14.5,...] \
+# usage: CUT=chapter_cut.mp4 WORDS=voice_words.json BUILDER=doc_chN.py MIX=mix_chN.py REGISTRY_DUMP=registry_dump.json [ALLOW=12.0-14.5,...] \
 #        doc-gate.sh RENDER_DIR FILM_SO_FAR.mp4 [chapter metas...]   (defaults: RENDER_DIR/ch*_meta.json)
 # CUT is the chapter's own mixed cut (or the voice-only picture draft, with DRAFT=1); the motion watch (D27) and its signed watch
 # sheet (D28, CUT's folder/watch/WATCH.md) are part of the gate: without them the gate cannot pass.
@@ -45,7 +45,7 @@ else (cd "$HERE/.." && node scripts/registry-build.mjs "$REGISTRY_DUMP" | head -
 REAL_TYPES=$(gate_opt real_types | tr -d " "); REAL_MIN=$(gate_opt real_min); REAL_MIN_SCI=$(gate_opt real_min_science)
 for m in "${METAS[@]}"; do
   echo "== D30-D33 (real material share, dated pictures, registry, shot plan: job / what changes / layers): $(basename "$m")"
-  python3 "$HERE/rules-check.py" "$m" ${WORDS:+--words "$WORDS"} ${BUILDER:+--builder "$BUILDER"} ${REAL_TYPES:+--real-types $REAL_TYPES} \
+  python3 "$HERE/rules-check.py" "$m" ${WORDS:+--words "$WORDS"} ${BUILDER:+--builder "$BUILDER"} ${MIX:+--mix "$MIX"} ${REAL_TYPES:+--real-types $REAL_TYPES} \
     ${REAL_MIN:+--real-min $REAL_MIN} ${REAL_MIN_SCI:+--real-min-science $REAL_MIN_SCI} || rc=1
 done
 echo "== D26 (colour harmony vs the film: families <= 3, loud <= 25%; report): $(basename "$FILM")"

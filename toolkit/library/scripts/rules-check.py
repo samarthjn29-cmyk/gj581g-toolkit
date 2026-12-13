@@ -6,7 +6,7 @@ D30 real material share (P1)   time share of real shot types (style sheet `real_
 D31 picture dated (P3, S5)     every real picture shot (grouped by shot id) carries a source label with a year or TODAY;
                                a label year more than 10 years after a year spoken over the shot, with no LATER / TODAY /
                                RECONSTRUCTION marker, is a WARN to check by eye.
-D32 registry (L2)              every media file the chapter builder opens is in the asset registry
+D32 registry (L2)              every media file the chapter builder and mix script open is in the asset registry
                                (library/src/registry/registry.json, rebuilt from the Master_Asset_Registry).
 D33 shot plan (A2, A3, P5)     every shot carries "job" (its story job), "changes" (what changes in it) and "layers"
                                (the planes it is built from, at least 2 for a picture shot); two shots in a row with the
@@ -28,6 +28,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("meta")
 ap.add_argument("--words")
 ap.add_argument("--builder")
+ap.add_argument("--mix", help="the chapter's mix script(s), comma-separated: music and sound pass D32 too (rulebook v6, L2)")
 ap.add_argument("--plan", action="store_true", help="the file is the beat sheet's plan.json, checked before Sam approves it")
 ap.add_argument("--registry", default=os.path.join(HERE, "..", "src", "registry", "registry.json"))
 ap.add_argument("--real-types", default="place,document,portrait,painting,object,footage,collage")
@@ -86,29 +87,45 @@ if not any(f.startswith("D31") for f in fails):
 # ---- D32 registry
 if a.plan or a.builder:
     reg = json.load(open(a.registry))["assets"]
-    names = {os.path.basename(p.rstrip("/")).lower() for x in reg.values() for p in x.get("paths", [])}
+    def stem(n): return re.sub(r"\.[^.]+$", "", os.path.basename(n.rstrip("/"))).lower()
+    names = {os.path.basename(p.rstrip("/")).lower() for x in reg.values() for p in x.get("paths", []) + [x.get("drive", "")] if p}
+    stems = {k: [stem(p) for p in x.get("paths", []) + [x.get("drive", "")] if p] + [x.get("name", "").lower()] for k, x in reg.items()}
+    def id_named(f):
+        # "<ID>_<rest>.ext" (rulebook v6, L2: library files are named by their ID) passes when the ID has a row and
+        # <rest> matches one of that row's file names; so a file can't borrow another asset's ID (SFX-031 room tone vs train, 13 Dec)
+        m = re.match(r"^([A-Z]{2,4}-\d{3})_(.+)$", f, re.I)
+        if not m or m.group(1).upper() not in reg: return False
+        rest = stem(m.group(2)).replace("-", "_")
+        return any(rest and (rest in t.replace("-", "_") or t.replace("-", "_") in rest) for t in stems[m.group(1).upper()] if len(t) > 3)
     if a.plan:  # the plan lists each shot's files
         src = "\n".join(f'"{x}"' for sh in shots for x in sh.get("files", []))
     else:
-        src = "\n".join(open(b).read() for b in a.builder.split(","))  # builder plus any header it execs
+        src = "\n".join(open(b).read() for b in (a.builder + ("," + a.mix if a.mix else "")).split(","))  # builder (+ header it execs) + mix
     # string literals (f-strings too) that end in a media file name; {...} parts become wildcards
     lits = set(re.findall(r"[\"'/}]([\w\-.{}]+\.(?:jpe?g|png|tiff?|webp|mp4|mov|webm|flac|wav|mp3|m4a))\b", src, re.I))
     # Sam's narration takes (NAR rows live on Drive only) and render outputs are not library assets
-    files = sorted(f for f in lits if not re.match(r"^\d\d_\w*\.(wav|mp3)$", f, re.I) and f.lower() not in {"act.mp4", "act_audio.wav"})
+    outputs = {"act.mp4", "act_audio.wav", "mix.wav", "mix_raw.wav"}
+    files = sorted(f for f in lits if not re.match(r"^\d\d_\w*\.(wav|mp3)$", f, re.I) and f.lower() not in outputs
+                   and not f.startswith("_") and not re.match(r"^[{}\w]*\}\.\w+$", f) or re.match(r"^[A-Z]{2,4}-\d{3}_", f))
     missing = []
     for f in files:
+        if id_named(f):
+            continue
         if "{" in f or "}" in f:
             rx = re.compile("^" + ".*".join(re.escape(x) for x in re.split(r"\{[^}]*\}|[{}]", f.lower())) + "$")
             if not any(rx.match(n) for n in names):
                 missing.append(f)
         elif f.lower() not in names:
             missing.append(f)
+    what = "the plan" if a.plan else " + ".join(b.split("/")[-1] for b in (a.builder + ("," + a.mix if a.mix else "")).split(",")[:2])
     if missing:
-        fails.append(f"D32 {len(missing)} of {len(files)} media files in {"the plan" if a.plan else a.builder.split(",")[0].split("/")[-1]} have no registry row "
+        fails.append(f"D32 {len(missing)} of {len(files)} media files in {what} have no registry row "
                      f"(L2): {', '.join(missing[:12])}{' ...' if len(missing) > 12 else ''}. Add them to the "
                      "Master_Asset_Registry, then rebuild registry.json (registry-build.mjs)")
     else:
-        print(f"  ok D32 all {len(files)} media files the builder opens are registered")
+        print(f"  ok D32 all {len(files)} media files in {what} are registered")
+    if a.builder and not a.mix:
+        fails.append("D32 MIX= not set: pass the chapter's mix script so its music and sound are checked too (rulebook v6, L2)")
 else:
     fails.append("D32 not run: pass BUILDER=<the chapter builder .py> so every file it opens is checked against the registry")
 

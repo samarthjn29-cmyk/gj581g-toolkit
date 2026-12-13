@@ -1,6 +1,6 @@
 # Channel rulebook: the rules every film shares
 
-**Rulebook version:** v5-2026-12-13
+**Rulebook version:** v6-2026-12-13
 
 **Read this first, every thread, every film, every chapter. Then read the film's style sheet** in `rules/films/`
 (`WCL-FILM_STYLE.md`, `THREE-TAXES_STYLE.md`, ...). Together they are the only rules. Each rule here carries its date,
@@ -323,8 +323,18 @@ L1. **Free sources only, in order:** Pexels, Pixabay, Coverr, Mixkit (Free Licen
 Videvo/Videezy last; period material from Internet Archive, Wikimedia Commons, US archives, Europeana, Wellcome. Never
 paid or non-commercial archives. *(3 Dec, 8 Dec)*
 
-L2. **Every asset has a registry row** before use; credits go in the description. The gate rebuilds `registry.json` from a
-Master_Asset_Registry dump under 12 hours old (`REGISTRY_DUMP=`), so D32 never runs on a stale copy. *(preferences; check: D32, every media file the builder opens)*
+L2. **Every asset has a registry row** before use; credits go in the description. *(preferences; v6 13 Dec 2026, Sam: "All of it"
+to the Drive audit; check: D32, every media file the builder and the mix script open)*
+  1. **Who and when:** the thread that brings an asset in adds its row in the same step it saves the file: ID, source and
+     licence, path, Drive_Copy link, date. The file is named `<ID>_<slug>.<ext>` and saved in its type folder in
+     `Video Reference Library` (11_Sources, 6_Sounds, 7_Music, ...). IDs are never reused or shared: the next free number
+     comes from the dump, and a file named with one ID never sits on another ID's row (registry-build fails on it).
+  2. **Beat sheet:** each shot's files are listed in `plan.json`, and `rules-check.py --plan` (D32) passes before Sam sees it.
+  3. **Gate:** at gate start the thread dumps `Master_Asset_Registry!A1:Y` with the Sheets connector to a file
+     (`REGISTRY_DUMP=`); the gate refuses a dump over 12 hours old, rebuilds `registry.json` from it, and checks the
+     builder (`BUILDER=`) and the mix script (`MIX=`) against it.
+  4. **After approval:** the thread appends the chapter's assets to `Episode_Usage_Log` (one row per shot, or one row
+     for the chapter), and D2 applies.
 
 L3. **Footage is never passed off as another time or place;** no modern legible text in it; a stand-in is labelled as one.
 *(8-9 Dec)*
@@ -340,7 +350,19 @@ L5. **Sam can't shoot or record assets:** never ask him to; make or gather them.
 D1. **Renders run in the cloud, in parts;** long builds resume (`SKIP_UNTIL`, `ONLY`). *(2-3 Dec, Sam)*
 
 D2. **Every cut and the build files it depends on go to Drive** (the film's folder), the builder to project
-`claude/tools/` and the toolkit; say up front if the device bridge is down. *(10 Dec, Sam; 11 Dec D13)*
+`claude/tools/` and the toolkit; say up front if the device bridge is down. *(10 Dec, Sam; 11 Dec D13)* From v6 (13 Dec
+2026): cuts go to `projects/<FILM>/cuts/`, the build files (builder, mix, timeline, plan.json, meta, WATCH.md) to
+`projects/<FILM>/chNN/`. A file over about 7 MB can't go through the Drive connector: hand it to Sam as a project file
+with the folder to drop it in, or copy it from a session on his laptop.
+
+D3. **Where data lives.** Drive: media (Video Reference Library, the only place library files live), Sam's narration,
+cuts, study captures, the registry sheet. Toolkit: code, rules, scripts, beat sheets, `registry.json`. Project files:
+board, activity log, hand-offs, working drafts. Nothing else is mirrored: the Drive copies of the board and log stopped
+in v6. Other channels' clips live only in `Decked out Data/studies/refs_private/` (L4). *(13 Dec 2026, Sam: "All of it")*
+
+D4. **Weekly Drive check.** The Monday Creative Director sweep reports, and does not move: library files without an ID,
+Active rows with a blank Drive_Copy, IDs or file names used twice, cuts missing from `cuts/`, approved chapters missing
+from `Episode_Usage_Log`, and anything from another channel outside `refs_private`. *(13 Dec 2026, Sam: "All of it")*
 
 ---
 
@@ -364,7 +386,7 @@ WARN is answered.
 | D29 | loudness -16 LUFS (±1) and true peak at or under -1.5 dB on a mixed cut (N5); skipped for a picture draft (`DRAFT=1`) | doc-gate.sh |
 | D30 | real material share of picture time at or over the floor (P1) | rules-check.py |
 | D31 | every real picture has a dated label; a label far later than the spoken year is flagged (P3) | rules-check.py |
-| D32 | every media file the chapter builder opens has a registry row (L2); needs `BUILDER=` and a fresh `REGISTRY_DUMP=` | rules-check.py |
+| D32 | every media file the chapter builder and mix script open has a registry row (L2); needs `BUILDER=`, `MIX=` and a fresh `REGISTRY_DUMP=`; an ID-named file must match its row | rules-check.py, registry-build.mjs |
 | D33 | every shot carries its beat-sheet job, what changes and 2+ layers; no two shots in a row with one job (A2, A3, P5) | rules-check.py |
 
 **The watch (D28), by whoever builds the chapter, before the reviewer:** play the whole cut at full speed with sound; then
@@ -405,6 +427,10 @@ The old rule files named below now live in `rules/archive/` (13 Dec 2026, Sam: "
 
 ## Change log
 
+- **v6-2026-12-13** (Sam: "All of it" to the Drive audit): L2 spells out who adds a registry row, when, the `<ID>_<slug>`
+  name and the never-reuse rule; D32 also reads the mix script (`MIX=`) and registry-build fails on a file that carries
+  another asset's ID (the SFX-031 room tone / train clash); D2 names the `cuts/` and `chNN/` folders; new D3 (where data
+  lives, no board/log mirror on Drive) and D4 (weekly Drive check in the Monday sweep). No earlier rule's meaning changed.
 - **v5-2026-12-13** (Sam: "Yes." to three workflow improvements): the beat sheet is saved as `plan.json` and checked
   (D30-D33, `--plan`) before Sam approves it; `plan-merge.py` fills META from it. The gate rebuilds the registry from a
   dump under 12 hours old (`REGISTRY_DUMP=`). 19 old rule files moved to `rules/archive/` (CREATIVE_DIRECTOR.md stays
