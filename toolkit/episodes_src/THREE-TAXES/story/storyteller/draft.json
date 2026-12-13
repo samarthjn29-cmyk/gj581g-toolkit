@@ -1,0 +1,2564 @@
+{
+ "title": "The three taxes (working)",
+ "handles": [
+  "the three taxes",
+  "the wanting",
+  "headroom",
+  "permission"
+ ],
+ "lines": [
+  {
+   "id": "o01",
+   "scene": 0,
+   "text": "In September 2022, Ireland did something almost no government does.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Dateline card: Ireland, September 2022"
+  },
+  {
+   "id": "o02",
+   "scene": 0,
+   "text": "It put 8,206 eligible artists and arts workers into a draw, and pulled out 2,000 names.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "8,206 dots; 2,000 lift out"
+  },
+  {
+   "id": "o03",
+   "scene": 0,
+   "text": "Each of those 2,000 would get €325 a week for three years, with almost nothing asked in return.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "€325 / week x 3 years"
+  },
+  {
+   "id": "o04",
+   "scene": 0,
+   "text": "Another 1,000 people were followed as a comparison group, and they don't get the weekly money.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "1,000 dots set aside, greyed"
+  },
+  {
+   "id": "o05",
+   "scene": 0,
+   "text": "Think about what that actually is. A government picked artists out of a hat, paid them to live, and then measured what happened.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Hat, names, a clipboard"
+  },
+  {
+   "id": "o06",
+   "scene": 0,
+   "text": "So, before I tell you, have a guess.",
+   "tag": "[knowing]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "turn"
+   ],
+   "tags": [
+    "turn"
+   ],
+   "picture": "Draw footage held"
+  },
+  {
+   "id": "o07",
+   "scene": 0,
+   "text": "What did they do with it? Did they quit and sleep in, did they make more art, or did nothing much change?",
+   "tag": "[thoughtful]",
+   "src": [
+    "C01"
+   ],
+   "notes": [
+    "turn"
+   ],
+   "tags": [
+    "turn"
+   ],
+   "picture": "Three options drawn, spoken only (no on-screen quiz)"
+  },
+  {
+   "id": "o08",
+   "scene": 0,
+   "text": "Pick one in your head, and hold that thought, because we're coming back to it.",
+   "tag": "[short pause]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "turn"
+   ],
+   "tags": [
+    "turn"
+   ],
+   "picture": "Beat on the draw; plant 1"
+  },
+  {
+   "id": "o09",
+   "scene": 0,
+   "text": "Now, I want to talk about you for a minute, and about the thing you used to make.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Desk, a drawer"
+  },
+  {
+   "id": "o10",
+   "scene": 0,
+   "text": "Most of us had one. A sketchbook, a guitar, a story we started and never quite finished.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Sketchbook, guitar, notebook"
+  },
+  {
+   "id": "o12",
+   "scene": 0,
+   "text": "And at some point, without ever really deciding to, you stopped.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Drawer closes"
+  },
+  {
+   "id": "o14",
+   "scene": 0,
+   "text": "And because nobody made you stop, it's easy to decide the problem was you.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Viewer's chair, empty"
+  },
+  {
+   "id": "o14b",
+   "scene": 0,
+   "text": "I don't think it was, and over the next twenty-odd minutes I want to show you why.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The drawer, half open"
+  },
+  {
+   "id": "o15",
+   "scene": 0,
+   "text": "So that's the question for this film. Why do so many of us stop making things, and is it our fault?",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Title question card"
+  },
+  {
+   "id": "o16",
+   "scene": 0,
+   "text": "I think survival charges us three taxes: time, headroom and permission.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Three tax stamps"
+  },
+  {
+   "id": "o17",
+   "scene": 0,
+   "text": "The first takes your hours, the second takes the quiet in your head, and the third takes your sense that you're allowed.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Each stamp lights in turn"
+  },
+  {
+   "id": "o18",
+   "scene": 0,
+   "text": "And then there's a fourth thing, which is the one that worried me most. I'll call it the wanting.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A fourth shape, faint"
+  },
+  {
+   "id": "o19",
+   "scene": 0,
+   "text": "I'm going to tell all of this next to the story of a man in Calcutta.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Map pin: Calcutta"
+  },
+  {
+   "id": "o20",
+   "scene": 0,
+   "text": "He made a film that critics still rank among the greatest ever made. And he made it on his Sundays off.",
+   "tag": "[warm]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A calendar with Sundays circled"
+  },
+  {
+   "id": "o20b",
+   "scene": 0,
+   "text": "His story and Ireland's are decades apart, but they turn out to be about the same three taxes.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Calcutta pin and Ireland pin, a line between"
+  },
+  {
+   "id": "c1-01",
+   "scene": 1,
+   "text": "So let's start with the obvious one.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 1: TIME"
+  },
+  {
+   "id": "c1-02",
+   "scene": 1,
+   "text": "The man in Calcutta, now Kolkata, is called Satyajit Ray.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Name card: Satyajit Ray; Calcutta, now Kolkata"
+  },
+  {
+   "id": "c1-03",
+   "scene": 1,
+   "text": "He has a day job as a junior visualiser at an advertising agency, designing ads.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Agency desk, layout pads"
+  },
+  {
+   "id": "c1-04",
+   "scene": 1,
+   "text": "And he's making a film called Pather Panchali, which he shoots on Sundays.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Title card: Pather Panchali"
+  },
+  {
+   "id": "c1-05",
+   "scene": 1,
+   "text": "The agency gets his week, and the film gets his Sundays off.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Week strip: six grey days, one lit"
+  },
+  {
+   "id": "c1-06",
+   "scene": 1,
+   "text": "To pay for it, he borrows against his insurance, and his wife's jewellery is pawned.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Insurance paper; jewellery on a pawn counter"
+  },
+  {
+   "id": "c1-06b",
+   "scene": 1,
+   "text": "Those are the things a family keeps back for a bad day, and they went into the film.",
+   "tag": "[quietly]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The pawn ticket, close"
+  },
+  {
+   "id": "c1-07",
+   "scene": 1,
+   "text": "Then the money runs out, and the shooting stops for almost a year.",
+   "tag": "[quietly]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Camera under a cloth"
+  },
+  {
+   "id": "c1-08",
+   "scene": 1,
+   "text": "Think how long almost a year is, with a film sitting there unfinished.",
+   "tag": "[quietly]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Calendar pages flip over the covered camera"
+  },
+  {
+   "id": "c1-09",
+   "scene": 1,
+   "text": "Hold that thought, because we'll come back to that stopped film.",
+   "tag": "[knowing]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "turn"
+   ],
+   "tags": [
+    "turn"
+   ],
+   "picture": "Plant 2"
+  },
+  {
+   "id": "c1-10",
+   "scene": 1,
+   "text": "Ray ran short of hours, and of the money that buys hours.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Hourglass beside the camera"
+  },
+  {
+   "id": "c1-10b",
+   "scene": 1,
+   "text": "And that's worth saying plainly, because it's the tax we notice least. Most of the time, we just call it being busy.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A diary page, every slot filled"
+  },
+  {
+   "id": "c1-11",
+   "scene": 1,
+   "text": "That's the first tax: time.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 1 lands"
+  },
+  {
+   "id": "c1-12",
+   "scene": 1,
+   "text": "Art needs hours, and survival takes them first.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Clock face, slices taken"
+  },
+  {
+   "id": "c1-12b",
+   "scene": 1,
+   "text": "Tax is a good word for it, because you never choose to pay it. It comes off the top, before you get to decide what to do with the rest.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A payslip with deductions, drawn"
+  },
+  {
+   "id": "c1-13",
+   "scene": 1,
+   "text": "Rent, food, the commute, the shift, the washing up. They all get paid before the thing you'd love to make.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Slices labelled; a thin sliver left"
+  },
+  {
+   "id": "c1-13b",
+   "scene": 1,
+   "text": "And making things rarely fits into scraps. A song or a story needs you to stay with it long enough to get somewhere.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A half page, a timer going off"
+  },
+  {
+   "id": "c1-14",
+   "scene": 1,
+   "text": "And this is where Ireland's draw becomes useful, because it lets us measure the tax.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Back to the two groups of dots"
+  },
+  {
+   "id": "c1-15",
+   "scene": 1,
+   "text": "Compare the artists who got the weekly money with the ones who didn't.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C02"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Two columns"
+  },
+  {
+   "id": "c1-16",
+   "scene": 1,
+   "text": "By their own account, the ones with the money spent about 11 more hours a week on their art.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C02"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Big number: about 11 hours a week [n]"
+  },
+  {
+   "id": "c1-17",
+   "scene": 1,
+   "text": "On average, that's more than a full working day's worth of hours, every week.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C02"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A day-block slides across"
+  },
+  {
+   "id": "c1-18",
+   "scene": 1,
+   "text": "And they worked fewer hours outside the arts. It looks as though the money bought time, and a lot of that time went into the art.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C04"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Outside-work bar shrinks, art bar grows"
+  },
+  {
+   "id": "c1-19",
+   "scene": 1,
+   "text": "But the time tax isn't paid equally, and some people pay a lot more of it.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C09"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Scales"
+  },
+  {
+   "id": "c1-20",
+   "scene": 1,
+   "text": "In India, women spend on average 236 minutes a day on unpaid housework, against 24 for men.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C09"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Two bars: 236 vs 24 minutes [n]"
+  },
+  {
+   "id": "c1-21",
+   "scene": 1,
+   "text": "That's averaged over everyone aged six and up.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C09"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Footnote on the chart"
+  },
+  {
+   "id": "c1-21b",
+   "scene": 1,
+   "text": "That's cooking, cleaning and the rest of the work that keeps a home running, done every day and never paid.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C09"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Kitchen, broom, laundry, drawn"
+  },
+  {
+   "id": "c1-22",
+   "scene": 1,
+   "text": "Nearly four hours a day, against less than half an hour. Think about whose evenings that is.",
+   "tag": "[quietly]",
+   "src": [
+    "C09"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Two evening clocks"
+  },
+  {
+   "id": "c1-22b",
+   "scene": 1,
+   "text": "If most of your spare hours go to running a household, the first tax has taken its cut before your own evening even starts.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C09"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Evening clock already mostly shaded"
+  },
+  {
+   "id": "c1-23",
+   "scene": 1,
+   "text": "The writer Toni Morrison wrote before dawn, fitting her writing around a day job.",
+   "tag": "[warm]",
+   "src": [
+    "C10"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Name card: Toni Morrison; dark window"
+  },
+  {
+   "id": "c1-24",
+   "scene": 1,
+   "text": "She wrote in those dark early hours, in her words, \"before they said, 'Mama'.\"",
+   "tag": "[quietly]",
+   "src": [
+    "C10"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Quote card, read straight [n]"
+  },
+  {
+   "id": "c1-24b",
+   "scene": 1,
+   "text": "Look at what that one line holds: a job, children, and a few hours taken from the dark before either of them needed her.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C10"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Quote card held; a lamp in a dark window"
+  },
+  {
+   "id": "c1-25",
+   "scene": 1,
+   "text": "That's how it goes for a lot of people who make things. The work gets the hours nobody else wants.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Pre-dawn kitchen table"
+  },
+  {
+   "id": "c1-25b",
+   "scene": 1,
+   "text": "Writing before dawn is one way to pay the tax. But it's still paying it, just at a harder hour, out of your sleep instead of your day.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C10"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Alarm clock in the dark"
+  },
+  {
+   "id": "c1-26",
+   "scene": 1,
+   "text": "Time isn't what you spend on the work. It's what the work is made of.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "ear"
+   ],
+   "tags": [
+    "ear"
+   ],
+   "picture": "Music opens; hands, paper, a lamp"
+  },
+  {
+   "id": "c1-27",
+   "scene": 1,
+   "text": "There's an old Greek word, skholē, that meant spare time, or leisure. It's the root of our word school.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C30"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Word card: skholē → school; plant 3"
+  },
+  {
+   "id": "c1-28",
+   "scene": 1,
+   "text": "Keep that word in your pocket, because it comes back at the very end.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C30"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Word card folds away"
+  },
+  {
+   "id": "c1-29",
+   "scene": 1,
+   "text": "Now think about your own evening, after work, after the chores, after the messages and the dinner.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Viewer's evening: keys in a bowl"
+  },
+  {
+   "id": "c1-30",
+   "scene": 1,
+   "text": "How much of it is actually left, and how much of what's left do you have the energy for?",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Clock with a thin wedge"
+  },
+  {
+   "id": "c1-30b",
+   "scene": 1,
+   "text": "Maybe you know the moment. The dishes are done, the guitar is right there in the corner, and you still don't pick it up.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A guitar in a corner, lamp on"
+  },
+  {
+   "id": "c1-31",
+   "scene": 1,
+   "text": "If the honest answer is not much, that isn't laziness. That's the first tax, doing what it does.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 1 again"
+  },
+  {
+   "id": "c1-32",
+   "scene": 1,
+   "text": "So far, then: survival takes the hours first.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 1 sits on the board"
+  },
+  {
+   "id": "c1-33",
+   "scene": 1,
+   "text": "But plenty of people with free hours still make nothing at all, so something else is being taken too.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "An empty afternoon, a blank page"
+  },
+  {
+   "id": "c2-01",
+   "scene": 2,
+   "text": "But here's the odd part.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 2: HEADROOM"
+  },
+  {
+   "id": "c2-02",
+   "scene": 2,
+   "text": "In India, researchers gave sugarcane farmers the same kind of thinking test twice.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C12"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Sugarcane field; test sheet"
+  },
+  {
+   "id": "c2-03",
+   "scene": 2,
+   "text": "Once before harvest, when money was tight, and once after, when the money came in.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C12"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Two calendar marks: before / after harvest"
+  },
+  {
+   "id": "c2-03b",
+   "scene": 2,
+   "text": "It's a neat way to look at it, because the people stay the same. What changes is how much money is in the house.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C12"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The same farmer, two seasons"
+  },
+  {
+   "id": "c2-04",
+   "scene": 2,
+   "text": "Before harvest, they solved about a fifth fewer reasoning puzzles than after.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C12"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Puzzle grid; a fifth greys out [n]"
+  },
+  {
+   "id": "c2-06",
+   "scene": 2,
+   "text": "That's the second tax: headroom, the spare room in your head that thinking needs.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 2 lands; a head with a room inside"
+  },
+  {
+   "id": "c2-06b",
+   "scene": 2,
+   "text": "Think of it like the free space on a phone. Fill it up with worries, and everything else starts to run a bit slower.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Phone storage bar filling up (drawn simply)"
+  },
+  {
+   "id": "c2-07",
+   "scene": 2,
+   "text": "Now, there were lab versions of this idea too, where a quick reminder about money was meant to make people think worse.",
+   "tag": "[wry]",
+   "src": [
+    "C14"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Lab desk; a money prompt on a screen"
+  },
+  {
+   "id": "c2-08",
+   "scene": 2,
+   "text": "It made a great story, but there was one problem.",
+   "tag": "[wry]",
+   "src": [
+    "C14"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Headlines stack up"
+  },
+  {
+   "id": "c2-08b",
+   "scene": 2,
+   "text": "That's how science is meant to work, by the way. Somebody has a good idea, and then other people check it.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C14"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Two lab benches, same setup"
+  },
+  {
+   "id": "c2-09",
+   "scene": 2,
+   "text": "In one big replication effort, only 4 of 20 of these studies found the effect again.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C14"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "20 boxes, 4 ticked [n]"
+  },
+  {
+   "id": "c2-09b",
+   "scene": 2,
+   "text": "That doesn't mean the original idea was silly. It means the quick, clever lab version of it didn't hold up when it was tested again.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C14"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The 16 unticked boxes fade"
+  },
+  {
+   "id": "c2-10",
+   "scene": 2,
+   "text": "Then, in 2025, a study of 4,280 people in Hungary looked at it again.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C15"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Map pin: Hungary; 4,280"
+  },
+  {
+   "id": "c2-11",
+   "scene": 2,
+   "text": "It found strong evidence that money-worry cues don't hurt poorer people's attention any more than richer people's.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C15"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Two lines that stay level [n]"
+  },
+  {
+   "id": "c2-12",
+   "scene": 2,
+   "text": "So a quick money reminder does little. Where it seems to matter is the long haul.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C14",
+    "C15",
+    "C17"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Short arrow fades; long arrow stays"
+  },
+  {
+   "id": "c2-13",
+   "scene": 2,
+   "text": "Long-term hardship goes with somewhat lower scores on thinking tests.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C17"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Small gap between two bars [n]"
+  },
+  {
+   "id": "c2-14",
+   "scene": 2,
+   "text": "Though much of that gap shrinks once you account for schooling.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C17"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Gap narrows"
+  },
+  {
+   "id": "c2-14b",
+   "scene": 2,
+   "text": "So the honest version is smaller and slower than the famous one. It isn't one bad moment, it's years of them.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C17"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "One storm cloud vs a long grey sky"
+  },
+  {
+   "id": "c2-15",
+   "scene": 2,
+   "text": "You might hear all this and think it means being poor makes you less clever.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The wrong idea written, then struck"
+  },
+  {
+   "id": "c2-16",
+   "scene": 2,
+   "text": "No, and that's not what any of this says.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Strike-through lands"
+  },
+  {
+   "id": "c2-17",
+   "scene": 2,
+   "text": "Long money trouble seems to crowd the room you think with.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam?"
+   ],
+   "tags": [
+    "sam?"
+   ],
+   "picture": "The head's room fills with boxes"
+  },
+  {
+   "id": "c2-18",
+   "scene": 2,
+   "text": "It isn't you. It's the load.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam?"
+   ],
+   "tags": [
+    "sam?"
+   ],
+   "picture": "Hold on the crowded room"
+  },
+  {
+   "id": "c2-19",
+   "scene": 2,
+   "text": "Ireland shows the same load from the other side.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C03"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Back to the two groups"
+  },
+  {
+   "id": "c2-20",
+   "scene": 2,
+   "text": "In the survey, 54% of the artists with the weekly money said they'd felt depressed or downhearted.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C03"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "54% [n]"
+  },
+  {
+   "id": "c2-21",
+   "scene": 2,
+   "text": "In the comparison group, it was 75%.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C03"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "75% beside it"
+  },
+  {
+   "id": "c2-22b",
+   "scene": 2,
+   "text": "Nobody's saying money cures feeling low. A steady floor does seem to take some of the weight off.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C03"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A floor drawn under the figures"
+  },
+  {
+   "id": "c2-23",
+   "scene": 2,
+   "text": "One Irish recipient talked about \"a permanent level of anxiety in my life.\"",
+   "tag": "[quietly]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Quote card, read straight [n]"
+  },
+  {
+   "id": "c2-24",
+   "scene": 2,
+   "text": "Not a bad week, but a level, sitting there all the time. Think about trying to write a song inside that.",
+   "tag": "[quietly]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A steady hum line under a notebook"
+  },
+  {
+   "id": "c2-25",
+   "scene": 2,
+   "text": "And pressure doesn't only make you feel worse. It seems to change what you can make.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C18"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Pressure gauge"
+  },
+  {
+   "id": "c2-26",
+   "scene": 2,
+   "text": "A researcher named Amabile collected 12,000 diaries from people about their days.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C18"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Name card: Amabile; a wall of diaries"
+  },
+  {
+   "id": "c2-27",
+   "scene": 2,
+   "text": "On high-pressure days, their creative thinking dropped.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C18",
+    "C31"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Line dips on red days"
+  },
+  {
+   "id": "c2-28",
+   "scene": 2,
+   "text": "The strange bit is that on those same days, they felt more creative.",
+   "tag": "[wry]",
+   "src": [
+    "C18"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A second line rises as the first falls"
+  },
+  {
+   "id": "c2-28b",
+   "scene": 2,
+   "text": "That's the cruel part: pressure doesn't just take the ideas away, it also hides the fact that it's taking them.",
+   "tag": "[quietly]",
+   "src": [
+    "C18"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The two lines cross"
+  },
+  {
+   "id": "c2-29",
+   "scene": 2,
+   "text": "There's a hopeful version of this too, and it's also from India.",
+   "tag": "[hopeful]",
+   "src": [
+    "C13"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Factory floor"
+  },
+  {
+   "id": "c2-30",
+   "scene": 2,
+   "text": "Low-income factory workers who got part of their pay early produced about 7% more, and made fewer mistakes.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C13"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Pay envelope arrives early; +7% [n]"
+  },
+  {
+   "id": "c2-31",
+   "scene": 2,
+   "text": "The work stayed the same. The money just arrived sooner, and a bit of weight came off.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C13"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A weight lifted off a shoulder"
+  },
+  {
+   "id": "c2-32",
+   "scene": 2,
+   "text": "You probably know this one from the inside. It's the bill you keep doing sums about in your head.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A bill on the fridge"
+  },
+  {
+   "id": "c2-33",
+   "scene": 2,
+   "text": "On the bus, in the shower, when you're meant to be asleep, the sum keeps running.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Numbers floating over a dark bedroom"
+  },
+  {
+   "id": "c2-33b",
+   "scene": 2,
+   "text": "And it isn't only bills. It's the rent going up, the job that might not last, the message you're dreading, and each one rents a corner of the room.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Corners of the head's room fill up"
+  },
+  {
+   "id": "c2-34",
+   "scene": 2,
+   "text": "That sum takes up room, and it's the same room you'd need to make something.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The sum crowds out a sketch"
+  },
+  {
+   "id": "c2-35",
+   "scene": 2,
+   "text": "I don't think most people lose their talent. I think they lose the quiet.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam?"
+   ],
+   "tags": [
+    "sam?"
+   ],
+   "picture": "Quiet room, lamp on"
+  },
+  {
+   "id": "c2-36",
+   "scene": 2,
+   "text": "So far: survival takes your hours, and then it takes your headroom.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamps 1 and 2 on the board"
+  },
+  {
+   "id": "c2-37",
+   "scene": 2,
+   "text": "But even with some hours and some calm, a lot of people never start, so there has to be a third tax.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Blank third space on the board"
+  },
+  {
+   "id": "c3-01",
+   "scene": 3,
+   "text": "Which brings us to a lecture in Cambridge.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 3: PERMISSION"
+  },
+  {
+   "id": "c3-02",
+   "scene": 3,
+   "text": "It's 1928, and Virginia Woolf is talking to students in Cambridge.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C20"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Dateline: Cambridge, 1928; name card: Virginia Woolf"
+  },
+  {
+   "id": "c3-03",
+   "scene": 3,
+   "text": "Her point is simple: a woman must have money and a room of her own to write fiction.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C20"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A room, a door, a key"
+  },
+  {
+   "id": "c3-04",
+   "scene": 3,
+   "text": "Her narrator says an aunt left her a legacy, five hundred pounds a year for ever.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C20"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Legacy letter: £500 a year (narrator) [n]"
+  },
+  {
+   "id": "c3-05",
+   "scene": 3,
+   "text": "In the book, that money frees the narrator from odd jobs, like addressing envelopes.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C20"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A pile of envelopes"
+  },
+  {
+   "id": "c3-05a",
+   "scene": 3,
+   "text": "Addressing envelopes is the kind of work that fills a whole day and leaves nothing of yours behind at the end of it.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C20"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Envelopes, a clock, an empty page"
+  },
+  {
+   "id": "c3-05b",
+   "scene": 3,
+   "text": "Five hundred pounds a year for ever. It's money with no end date, and nobody to explain yourself to.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C20"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "500 pounds a year, 'for ever' underlined"
+  },
+  {
+   "id": "c3-06",
+   "scene": 3,
+   "text": "The money doesn't only buy the narrator hours, it tells her she's allowed to spend them like this.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C20"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The door swings open"
+  },
+  {
+   "id": "c3-07",
+   "scene": 3,
+   "text": "That's the third tax: permission.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamp 3 lands"
+  },
+  {
+   "id": "c3-08",
+   "scene": 3,
+   "text": "It's about who believes they're allowed to spend their life on this.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A hand hovering over a brush"
+  },
+  {
+   "id": "c3-09",
+   "scene": 3,
+   "text": "There's a comforting idea that real talent always finds a way.",
+   "tag": "[wry]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A path through a wall, drawn"
+  },
+  {
+   "id": "c3-10",
+   "scene": 3,
+   "text": "But even Vincent van Gogh had his brother Theo paying for him to keep painting.",
+   "tag": "[knowing]",
+   "src": [
+    "C21"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Name cards: Vincent and Theo van Gogh"
+  },
+  {
+   "id": "c3-10b",
+   "scene": 3,
+   "text": "Which is a funny thing to remember, because he's exactly who people mean when they say talent finds a way.",
+   "tag": "[wry]",
+   "src": [
+    "C21"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A painting, a stack of letters"
+  },
+  {
+   "id": "c3-11",
+   "scene": 3,
+   "text": "And the numbers say the same thing at a much bigger scale.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C22"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Zoom out to a crowd"
+  },
+  {
+   "id": "c3-12",
+   "scene": 3,
+   "text": "In the US, take children from the richest 1% of families.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C22"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A small group lit at the top"
+  },
+  {
+   "id": "c3-13",
+   "scene": 3,
+   "text": "They're about ten times as likely to grow up to hold a patent as children from the poorer half of families.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C22"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Ten patent icons vs one [n]"
+  },
+  {
+   "id": "c3-14",
+   "scene": 3,
+   "text": "Ten times is a very big gap to put down to talent alone.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C22"
+   ],
+   "notes": [
+    "sam?"
+   ],
+   "tags": [
+    "sam?"
+   ],
+   "picture": "Hold on the ten icons"
+  },
+  {
+   "id": "c3-14b",
+   "scene": 3,
+   "text": "A patent is an odd way to measure creativity, but it's a useful one, because it's written down and counted.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C22"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A patent page, stamped"
+  },
+  {
+   "id": "c3-15",
+   "scene": 3,
+   "text": "And it isn't only inventions.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C23"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Patent icons become instruments and cameras"
+  },
+  {
+   "id": "c3-16",
+   "scene": 3,
+   "text": "In a year, 37% of US adults without a high-school diploma created or performed art of any kind.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C23"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "37% [n]"
+  },
+  {
+   "id": "c3-17",
+   "scene": 3,
+   "text": "That's anything from singing to photography. For people with a master's degree or more, it was 64%.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C23"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "64% beside it"
+  },
+  {
+   "id": "c3-18",
+   "scene": 3,
+   "text": "In India, there's a man named Gulzar, painting crash-damaged cars in a Bombay garage.",
+   "tag": "[warm]",
+   "src": [
+    "C24"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Name card: Gulzar; Bombay garage, a dented car"
+  },
+  {
+   "id": "c3-19",
+   "scene": 3,
+   "text": "Then the director Bimal Roy tells him he's wasting his time and talent there.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C24"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Name card: Bimal Roy"
+  },
+  {
+   "id": "c3-19b",
+   "scene": 3,
+   "text": "He went on to write songs for films, starting with Bandini in 1963.",
+   "tag": "[warm]",
+   "src": [
+    "C24"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Film poster era card: Bandini, 1963 [n]"
+  },
+  {
+   "id": "c3-20",
+   "scene": 3,
+   "text": "Somebody whose word counted said it out loud, as if to say: you're allowed to do more than this.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C24"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The garage door rolls up"
+  },
+  {
+   "id": "c3-21",
+   "scene": 3,
+   "text": "Now, remember Ray's film, stopped for almost a year?",
+   "tag": "[knowing]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The covered camera from Ch1"
+  },
+  {
+   "id": "c3-22",
+   "scene": 3,
+   "text": "The government stepped in and paid to finish it.",
+   "tag": "[warm]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Cloth comes off the camera"
+  },
+  {
+   "id": "c3-23",
+   "scene": 3,
+   "text": "That's a government paying to let an artist keep going, nearly seventy years before Ireland's draw.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C11",
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Timeline: Ray's film ... Ireland 2022"
+  },
+  {
+   "id": "c3-23b",
+   "scene": 3,
+   "text": "Think about how close that came. A film that had already stopped for almost a year could easily have stayed stopped.",
+   "tag": "[quietly]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The cloth half off, held"
+  },
+  {
+   "id": "c3-24",
+   "scene": 3,
+   "text": "And critics still rank that film among the greatest ever made. In the Sight and Sound poll of 2022, it came 35th.",
+   "tag": "[warm]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Poll list, 35th highlighted [n]"
+  },
+  {
+   "id": "c3-25",
+   "scene": 3,
+   "text": "Ray had his Sundays, and in the end someone paid. Which makes me think about all the ones that didn't get that.",
+   "tag": "[quietly]",
+   "src": [
+    "C11"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Sundays on a calendar, then many blank calendars"
+  },
+  {
+   "id": "c3-26",
+   "scene": 3,
+   "text": "How many films never got their Sunday?",
+   "tag": "[short pause]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "ear",
+    "turn"
+   ],
+   "tags": [
+    "ear",
+    "turn"
+   ],
+   "picture": "Music lifts; slow pull back over empty calendars"
+  },
+  {
+   "id": "c3-27",
+   "scene": 3,
+   "text": "Every one of them is a song, or a book, or a painting that nobody will ever get to see.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Empty frames on a wall"
+  },
+  {
+   "id": "c3-27b",
+   "scene": 3,
+   "text": "We'll never know how many there are. That's the thing about the missing ones: they don't leave anything behind for anyone to count.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "An empty gallery wall, held"
+  },
+  {
+   "id": "c3-28",
+   "scene": 3,
+   "text": "One Irish composer said the weekly money was \"giving me permission to go and do this now.\"",
+   "tag": "[warm]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Quote card, read straight [n]"
+  },
+  {
+   "id": "c3-29",
+   "scene": 3,
+   "text": "Notice the word that composer reached for. They didn't say money, they said permission.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The word PERMISSION lifts out of the quote"
+  },
+  {
+   "id": "c3-29b",
+   "scene": 3,
+   "text": "The money and the permission arrived together, in the same envelope, and it's the permission they named.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "An envelope opening"
+  },
+  {
+   "id": "c3-30",
+   "scene": 3,
+   "text": "Talent is spread evenly. Permission isn't.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam?"
+   ],
+   "tags": [
+    "sam?"
+   ],
+   "picture": "Even dots; then a few lit"
+  },
+  {
+   "id": "c3-31",
+   "scene": 3,
+   "text": "Think about whoever told you, kindly or not, to do something sensible instead. Maybe it was a parent, or a teacher, or just the feeling in the house about what counts as a proper job.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A kitchen-table conversation, drawn"
+  },
+  {
+   "id": "c3-32",
+   "scene": 3,
+   "text": "Maybe they meant well, and they often do, but a sensible voice, heard early enough, can work like a locked door.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A door clicks shut"
+  },
+  {
+   "id": "c3-33",
+   "scene": 3,
+   "text": "So far: survival takes your hours, crowds your headroom, and quietly decides who's allowed.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamps 1, 2, 3 on the board"
+  },
+  {
+   "id": "c3-34",
+   "scene": 3,
+   "text": "But if money and permission were all of it, cash would fix it. Which takes us back to Ireland, and the guess you made.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Back to the draw"
+  },
+  {
+   "id": "c4-01",
+   "scene": 4,
+   "text": "Now, remember your guess?",
+   "tag": "[knowing]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "turn"
+   ],
+   "tags": [
+    "turn"
+   ],
+   "picture": "The three options from the opening"
+  },
+  {
+   "id": "c4-02",
+   "scene": 4,
+   "text": "If you guessed they made more art, you were right.",
+   "tag": "[warm]",
+   "src": [
+    "C05"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Option 2 lights"
+  },
+  {
+   "id": "c4-03",
+   "scene": 4,
+   "text": "80% of the artists with the weekly money finished new work, against 65% of the comparison group.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C05"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "80% vs 65% [n]"
+  },
+  {
+   "id": "c4-03b",
+   "scene": 4,
+   "text": "That's the happy version of the story, and as far as it goes, it holds up.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C05"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The 80% bar, held"
+  },
+  {
+   "id": "c4-04",
+   "scene": 4,
+   "text": "So the lesson seems obvious: give people money, and they'll make things.",
+   "tag": "[wry]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Money in, paintings out, drawn too neatly"
+  },
+  {
+   "id": "c4-05",
+   "scene": 4,
+   "text": "Except that's not quite what happens.",
+   "tag": "[deadpan]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The neat drawing jams"
+  },
+  {
+   "id": "c4-06",
+   "scene": 4,
+   "text": "In the US, 1,000 low-income adults got $1,000 a month for three years.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C26"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "$1,000 a month x 3 years [n]"
+  },
+  {
+   "id": "c4-06b",
+   "scene": 4,
+   "text": "On paper, that sounds a lot like Ireland: steady money, every month, for years.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C26",
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Ireland and US cards side by side"
+  },
+  {
+   "id": "c4-07",
+   "scene": 4,
+   "text": "They worked an hour or two less a week, and most of the time they gained went to leisure.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C26"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Clock: freed time goes to a sofa, a walk"
+  },
+  {
+   "id": "c4-08",
+   "scene": 4,
+   "text": "And US lottery winners earn about 50 cents less for every dollar they win.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C27"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A dollar, half fading [n]"
+  },
+  {
+   "id": "c4-08b",
+   "scene": 4,
+   "text": "Put another way, for every free dollar that turns up, people let about half a dollar's worth of paid work go.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C27"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Half a dollar slips off a stack"
+  },
+  {
+   "id": "c4-09b",
+   "scene": 4,
+   "text": "Two US studies suggest that for people who weren't already trying to make something, money on its own mostly buys rest.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C26",
+    "C27"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Freed time flows to a hammock"
+  },
+  {
+   "id": "c4-10",
+   "scene": 4,
+   "text": "And honestly, rest is fine. If you've spent years tired, a slow afternoon is a perfectly good use of freedom.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Someone asleep in the sun"
+  },
+  {
+   "id": "c4-11",
+   "scene": 4,
+   "text": "So why did the Irish artists make more art, when the others mostly rested?",
+   "tag": "[thoughtful]",
+   "src": [
+    "C05",
+    "C26"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Ireland vs US side by side"
+  },
+  {
+   "id": "c4-12",
+   "scene": 4,
+   "text": "The Irish artists had applied to the scheme, so they were already trying to make things.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The 8,206 dots, each holding a brush"
+  },
+  {
+   "id": "c4-13",
+   "scene": 4,
+   "text": "Economists have argued that hardship can shrink what people let themselves hope for.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C29"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A horizon line lowering"
+  },
+  {
+   "id": "c4-14",
+   "scene": 4,
+   "text": "That's the fourth thing, the one I said worried me most: the wanting.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The faint fourth shape fills in"
+  },
+  {
+   "id": "c4-14b",
+   "scene": 4,
+   "text": "It's the part of you that would pick the guitar back up, if you had the hours, the quiet and the permission.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The guitar in the corner from Ch1"
+  },
+  {
+   "id": "c4-15",
+   "scene": 4,
+   "text": "Over years, survival can wear it down, so slowly that you might not notice it going.",
+   "tag": "[quietly]",
+   "src": [
+    "C29"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The shape slowly fading"
+  },
+  {
+   "id": "c4-15b",
+   "scene": 4,
+   "text": "And because it goes so quietly, it's easy to mistake its absence for who you are. You stop saying I haven't had time, and start saying I'm just not creative.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The drawer from the opening, closed"
+  },
+  {
+   "id": "c4-16",
+   "scene": 4,
+   "text": "The wanting isn't a luxury. It's the first thing survival eats, and the last thing it gives back.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam?",
+    "ear"
+   ],
+   "tags": [
+    "sam?",
+    "ear"
+   ],
+   "picture": "Music opens"
+  },
+  {
+   "id": "c4-29",
+   "scene": 4,
+   "text": "And Ireland's story didn't end with the draw.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C07"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Back to Ireland"
+  },
+  {
+   "id": "c4-30",
+   "scene": 4,
+   "text": "In 2026, the government approved a permanent successor scheme: 2,000 artists, €325 a week.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C07"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "2,000 / €325 a week, 'permanent' [n]"
+  },
+  {
+   "id": "c4-31",
+   "scene": 4,
+   "text": "Payments are due to start before the end of 2026.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C07"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Calendar: end of 2026"
+  },
+  {
+   "id": "c4-31b",
+   "scene": 4,
+   "text": "Whatever else you take from that, Ireland decided this was worth keeping.",
+   "tag": "[warm]",
+   "src": [
+    "C07"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "'permanent' stamped on the scheme card"
+  },
+  {
+   "id": "c4-32",
+   "scene": 4,
+   "text": "Now, before we finish, I should be honest about the limits of all this.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C06"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limits card"
+  },
+  {
+   "id": "c4-33",
+   "scene": 4,
+   "text": "The best numbers in this film are about artists who already wanted to make things.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C06"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limit 1"
+  },
+  {
+   "id": "c4-34",
+   "scene": 4,
+   "text": "A lot of them are self-reported, so people are telling us how they think they've done.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C06"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limit 2"
+  },
+  {
+   "id": "c4-35",
+   "scene": 4,
+   "text": "And the quick lab money reminders mostly failed when other researchers repeated them.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C14"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limit 3: 4 of 20"
+  },
+  {
+   "id": "c4-36",
+   "scene": 4,
+   "text": "If you want to check the Irish numbers yourself, the report is public.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C01"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Report cover; link in description"
+  },
+  {
+   "id": "c4-36b",
+   "scene": 4,
+   "text": "None of that makes the findings worthless. It means they're a clue, not the final word, and I'd rather you knew that.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C06"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Limits card folds away"
+  },
+  {
+   "id": "c4-17",
+   "scene": 4,
+   "text": "But there's a hint that the wanting can come back.",
+   "tag": "[hopeful]",
+   "src": [
+    "C28"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Light on the horizon"
+  },
+  {
+   "id": "c4-18",
+   "scene": 4,
+   "text": "In Ethiopia, researchers showed families short films about people from villages like theirs who'd got out of poverty.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C28"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Map pin: Ethiopia; a screen in a village"
+  },
+  {
+   "id": "c4-19",
+   "scene": 4,
+   "text": "Five years later, those families were putting more into their farms and their children's schooling.",
+   "tag": "[matter-of-fact]",
+   "src": [
+    "C28"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Field, school bag [n]"
+  },
+  {
+   "id": "c4-20",
+   "scene": 4,
+   "text": "It measures hope and investment, not making things, so call it a hint and nothing more.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C28"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The word 'hint' on screen"
+  },
+  {
+   "id": "c4-21",
+   "scene": 4,
+   "text": "Look at what those families were given: a story about people like them who'd done it.",
+   "tag": "[hopeful]",
+   "src": [
+    "C28"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Faces on the screen"
+  },
+  {
+   "id": "c4-22",
+   "scene": 4,
+   "text": "I'll tell you why this part matters to me.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam-story"
+   ],
+   "tags": [
+    "sam-story"
+   ],
+   "picture": "Sam's own picture (to come)"
+  },
+  {
+   "id": "c4-23",
+   "scene": 4,
+   "text": "There was a time when I felt unfulfilled in my job.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam-story"
+   ],
+   "tags": [
+    "sam-story"
+   ],
+   "picture": "Sam's own picture (to come)"
+  },
+  {
+   "id": "c4-24",
+   "scene": 4,
+   "text": "And I realised I didn't have a creative skill of my own.",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam-story"
+   ],
+   "tags": [
+    "sam-story"
+   ],
+   "picture": "Sam's own picture (to come)"
+  },
+  {
+   "id": "c4-25",
+   "scene": 4,
+   "text": "Wanting to create something of my own is what pushed me to start doing more things.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam-story"
+   ],
+   "tags": [
+    "sam-story"
+   ],
+   "picture": "Sam's own picture (to come)"
+  },
+  {
+   "id": "c4-26",
+   "scene": 4,
+   "text": "This film is part of what I made.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam-story"
+   ],
+   "tags": [
+    "sam-story"
+   ],
+   "picture": "This film's own first frame"
+  },
+  {
+   "id": "c4-27",
+   "scene": 4,
+   "text": "Natasha Waugh, one of the artists in Ireland's scheme, said it \"gave me permission to keep going.\"",
+   "tag": "[warm]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Name card: Natasha Waugh; quote card, read straight [n]"
+  },
+  {
+   "id": "c4-28",
+   "scene": 4,
+   "text": "Keep going is a sentence about the wanting, not about the money.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "'keep going' held"
+  },
+  {
+   "id": "c4-28b",
+   "scene": 4,
+   "text": "She didn't say it let her start. She said it let her keep going, and for a lot of people, keeping going is the hard part.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C25"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "A long road, drawn"
+  },
+  {
+   "id": "c4-37",
+   "scene": 4,
+   "text": "If you're tired, rest isn't failure. But if the wanting's gone, that's the one I'd go looking for.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [
+    "sam?"
+   ],
+   "tags": [
+    "sam?"
+   ],
+   "picture": "Sofa, then the drawer from the opening"
+  },
+  {
+   "id": "e01",
+   "scene": 5,
+   "text": "Before we go, there's that word I asked you to keep in your pocket. It's skholē, the Greek word at the root of school.",
+   "tag": "[thoughtful]",
+   "src": [
+    "C30"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Word card: skholē"
+  },
+  {
+   "id": "e02",
+   "scene": 5,
+   "text": "It meant spare time, or leisure, so learning and having room were once the same word.",
+   "tag": "[warm]",
+   "src": [
+    "C30"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "skholē → school, with a chair by a window"
+  },
+  {
+   "id": "e03",
+   "scene": 5,
+   "text": "So here's the whole thing in one breath: time, headroom, permission, and the wanting.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The four on the board, one by one"
+  },
+  {
+   "id": "e04",
+   "scene": 5,
+   "text": "Ray had his Sundays, Morrison had the hours before dawn, and two thousand Irish artists had a weekly payment.",
+   "tag": "[earnest]",
+   "src": [
+    "C11",
+    "C10",
+    "C01"
+   ],
+   "notes": [
+    "ear"
+   ],
+   "tags": [
+    "ear"
+   ],
+   "picture": "Three images side by side"
+  },
+  {
+   "id": "e05",
+   "scene": 5,
+   "text": "In every one of those stories, the room came before the work.",
+   "tag": "[thoughtful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Rooms, then work inside them"
+  },
+  {
+   "id": "e06",
+   "scene": 5,
+   "text": "Nobody runs out of creativity. They run out of room, and sometimes of reasons.",
+   "tag": "[earnest]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Hold; music low"
+  },
+  {
+   "id": "e07",
+   "scene": 5,
+   "text": "So, is it your fault?",
+   "tag": "[quietly]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The drawer from the opening"
+  },
+  {
+   "id": "e08",
+   "scene": 5,
+   "text": "Mostly, no. If you stopped, it was probably a tax, not a verdict on you.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The drawer opens"
+  },
+  {
+   "id": "e08b",
+   "scene": 5,
+   "text": "So if the sketchbook is still in that drawer somewhere, it isn't evidence against you. It's been waiting for some room.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The sketchbook in the drawer, lit"
+  },
+  {
+   "id": "e09",
+   "scene": 5,
+   "text": "And taxes, unlike talent, are something you can actually look at and name.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The four stamps again"
+  },
+  {
+   "id": "e09b",
+   "scene": 5,
+   "text": "And each one of them asks for something different.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Stamps 1-3 lit one by one"
+  },
+  {
+   "id": "e10",
+   "scene": 5,
+   "text": "So work out which tax you're paying.",
+   "tag": "[warm]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "The sketchbook comes out"
+  },
+  {
+   "id": "e11",
+   "scene": 5,
+   "text": "And if it's the wanting, go and find someone like you who did it anyway.",
+   "tag": "[hopeful]",
+   "src": [
+    "reflection"
+   ],
+   "notes": [],
+   "tags": [],
+   "picture": "Music-only out"
+  }
+ ]
+}
