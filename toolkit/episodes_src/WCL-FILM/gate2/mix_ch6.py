@@ -10,11 +10,11 @@ from scipy.io import wavfile
 SR = 48000; CARD = 5.0
 VA, VB, OUT, KIT, MUS, META = sys.argv[1:7]; KIT = KIT.rstrip("/") + "/"; MUS = MUS.rstrip("/") + "/"
 HERE = os.path.dirname(os.path.abspath(__file__))
-TL = json.load(open(os.path.join(HERE, "timeline_ch6.json")))
+TL = json.load(open(os.path.join(HERE, os.environ.get("TIMELINE", "timeline_ch6_v2.json"))))   # v2 (14 Dec): spliced voice, edits {}
 SH = {}
 for s in json.load(open(META))["shots"]: SH.setdefault(s["id"], s["t0"])
 def T0(i): return SH["D%02d" % i]
-END = 307.93; N = int((END + 0.5) * SR)
+END = float(os.environ.get("END", "331.4")); N = int((END + 0.5) * SR)
 
 def load(p):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-ac", "2", "-ar", str(SR), "/tmp/_m6.wav"], check=True)
@@ -37,7 +37,7 @@ def edited(path, es):
         out.append(np.zeros((int(n * SR), 2), np.float32)); pos = j
         tail = a[pos:pos + f]; a[pos:pos + f] = tail * np.linspace(0, 1, len(tail))[:, None]
     out.append(a[pos:]); return np.concatenate(out)
-va = edited(VA, TL["edits"]["06a_speck"]); vb = edited(VB, TL["edits"]["06b_fold"])
+va = edited(VA, TL["edits"].get("06a_speck", [])); vb = edited(VB, TL["edits"].get("06b_fold", []))   # v2: no cuts (D38)
 # trim each take's head silence to where its first word starts in the timeline (word 0 at 0.0)
 def head(a):
     lv = np.abs(a).mean(1); k = np.argmax(lv > 0.01); return a[max(0, k - int(0.02 * SR)):]
@@ -72,10 +72,10 @@ for i in (12, 13, 15):                                                        # 
     segs = [s for s in json.load(open(META))["shots"] if s["id"] == "D%02d" % i]
     pen(segs[-1]["t0"] + 0.4, 2 if i != 13 else 3, -22)
 pen(W("two", T0(13)), 3)
-real(P + "paper_sheet_v1.wav", W("add", T0(14)) - 0.1, -22, 0.6); pen(W("vanish", T0(14)), 1)
+real(P + "paper_sheet_v1.wav", W("add", T0(14)) - 0.1, -22, 0.6); pen(W("delete", T0(14)), 1)
 real(P + "page_turn_book_v2.wav", T0(16) + 0.1, -16, 1.5)                    # the real leaf turns
 for b in ("l", "then"): pen(W(b, T0(17)), 2, -24)
-pen(W("rises", T0(18)), 3, -24)
+pen(W("shows", T0(18)), 3, -24)
 for k in range(7): pen(W("ran", T0(20)) + 0.16 * k, 1 + k % 3, -26)        # ticks down the L page
 real(P + "quill_stroke_v1.wav", W("not", T0(22)), -20, 0.6)                  # the strike-out at the peak (no music)
 pen(W("very", T0(23)), 2, -22)
@@ -84,8 +84,6 @@ pen(T0(26) + 0.6, 3, -23)
 for k in range(3): real(P + "quill_stroke_v2.wav", T0(28) + 1.0 + 1.1 * k, -27, 0.4)
 if os.path.exists(KIT + "shutter_vintage.wav"): real("shutter_vintage.wav", T0(30) + 0.8, -22, 1.0)
 real(P + "quill_stroke_v3.wav", W("least", T0(31)) + 0.3, -21, 0.8)         # the grease pencil
-real(P + "paper_handle_v2.wav", T0(32) + 0.1, -21, 0.9)                     # the paper cut-out
-real(P + "glass_clink.wav", T0(34) + 0.4, -26, 0.6)
 pen(T0(35) + 2.0, 2, -22)
 pen(W("filtering", T0(36)), 1); pen(W("never", T0(36)) + 0.1, 3, -24)
 for k in range(5): real(P + f"paper_sheet_v{1 + k % 2}.wav", T0(37) + 0.6 + 0.6 * k, -26, 0.5)

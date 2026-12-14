@@ -763,7 +763,7 @@ def build6():
         return it
     # ---- 10 the sceptic: a printed sheet, THE SCEPTIC'S CHECKS; a big pink '?' presses in on "question"
     tq = W_("question", 10)
-    run(10, "reconstruction", lit(lambda t, d: chk_wash(boxes(sheet(checks(t, 0, tq), t)), 0, ease((t - tq + 0.1) / 0.25)), push=0.04, drift=(12, 0)), move=PUSH(1.04), src="ILLUSTRATION", scale="wide", extra={"real_share": 0.0, "keep_tab": True, "ai": "Adobe Firefly"})
+    run(10, "reconstruction", lit(lambda t, d: chk_wash(boxes(sheet(checks(t, 0, tq), t)), 0, ease((t - tq + 0.1) / 0.25)), push=0.015, drift=(70, 16)), move=MOVE_V["drift"], src="ILLUSTRATION", scale="wide", extra={"real_share": 0.0, "keep_tab": True, "ai": "Adobe Firefly"})
 
     # ---- 11 Galton's fingerprint drifts in toward the speck and stops short
     GP = galton_print(420)
@@ -802,7 +802,7 @@ def build6():
             sc_.add(GP14, (1600, 920 - 20 * (1 - u)), z=0.98, lift=0.03 + 0.1 * (1 - u), alpha=min(1, u * 1.5))
             im = sc_.render(cam=(960, 540, 1.0), lamp=(700, 250, 950, 0.0), t=t, focus=0.98, dof=0.0, dust=0.0)
         return im
-    run(14, "diagram", lit(f14, push=0.03, drift=(8, 0)), move=PUSH(1.03), src=None, scale="medium",
+    run(14, "diagram", lit(f14, push=0.015, drift=(70, 16)), move=MOVE_V["drift"], src=None, scale="medium",
         extra={"real_share": 0.15, "new_move": "a key line printed in letterpress on lino-cut riso blocks, word by word as said",
                "returns": "the checks", "adds": "check 3 as a printed key line"})
 
@@ -981,7 +981,7 @@ def build6():
         im = press_paper(covs)
         if n == 0 and t > tent: im = pencil_path(im, [(780, 560), (1140, 330)], ease((t - tent) / 0.35), width=14)
         return im
-    run(24, "card", lit(f24, push=0.03, drift=(10, 0)), move=PUSH(1.03), src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
+    run(24, "card", lit(f24, push=0.015, drift=(70, 16)), move=MOVE_V["drift"], src=None, scale="wide", extra={"real_share": 0.0, "keep_tab": True})
 
     # ---- 25 (v5) L M S pressed into cream paper; the cobalt pencil ring sits on L, and on "wrong" moves to M
     twr = W_("wrong", 25)
@@ -1412,7 +1412,7 @@ def build6():
         e_ = gaussian_filter(sh, 3); emb = np.clip(np.gradient(e_, axis=0) + np.gradient(e_, axis=1), -0.3, 0.3)
         g *= (1 + emb[..., None] * 0.9)
         return Image.fromarray(g.clip(0, 255).astype(np.uint8))
-    run(51, "reconstruction", lit(f51, push=0.02, drift=(8, 0)), move=PUSH(1.02), src="RECONSTRUCTION", scale="wide", extra={"real_share": 0.3, "keep_tab": True, "new_move": "a print fades ink by ink to its last ink"})
+    run(51, "reconstruction", lit(f51, push=0.015, drift=(70, 16)), move=MOVE_V["drift"], src="RECONSTRUCTION", scale="wide", extra={"real_share": 0.3, "keep_tab": True, "new_move": "a print fades ink by ink to its last ink"})
 
     # ---- 52 a geranium in a window: the Dalton-vision line stops halfway
     if os.path.exists(WINBOX):
