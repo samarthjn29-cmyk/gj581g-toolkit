@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T18:00:28.769Z",
+ "generated": "2026-12-14T05:07:56.981Z",
  "source": "Library - Clip Tracker / Master_Asset_Registry (1r_YXrgUdbRgWtdKjFXHQwkrSV0NoqQOiBwWN-XkKBR0)",
  "assets": {
   "VIS-001": {
@@ -6671,6 +6671,58 @@
    ],
    "status": "Active",
    "use": "Best use: a train passing in a period railway scene, under the voice. Limit: one pass per scene; never over a stressed word. Not for: modern trains.",
+   "drive": "",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-196": {
+   "id": "SRC-196",
+   "folder": "11_Sources",
+   "name": "CandleMatch_AdobeStock573497951",
+   "paths": [
+    "SRC-196_candle_match_adobestock573497951.mp4"
+   ],
+   "status": "Active",
+   "use": "Best use: the candle-light beat. Limit: 1 shot per chapter.",
+   "drive": "",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-197": {
+   "id": "SRC-197",
+   "folder": "11_Sources",
+   "name": "Lens_Linocut_AdobeFirefly",
+   "paths": [
+    "ch6_lens_v3.png"
+   ],
+   "status": "Active",
+   "use": "Best use: the sceptic's checks in ch6. Limit: rulebook v10 P1/W4, max 3 Firefly pictures per 2 minutes, always tabbed ILLUSTRATION.",
+   "drive": "",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-198": {
+   "id": "SRC-198",
+   "folder": "11_Sources",
+   "name": "Balance_Linocut_AdobeFirefly",
+   "paths": [
+    "ch6_balance_v3.png"
+   ],
+   "status": "Active",
+   "use": "Best use: a weighing/both-fit beat. Limit: rulebook v10 P1/W4, tabbed ILLUSTRATION.",
+   "drive": "",
+   "maxBeats": null,
+   "maxShare": null
+  },
+  "SRC-199": {
+   "id": "SRC-199",
+   "folder": "11_Sources",
+   "name": "MagicLantern_Linocut_AdobeFirefly",
+   "paths": [
+    "ch6_lantern_v2.png"
+   ],
+   "status": "Active",
+   "use": "Best use: an open question / projection beat. Limit: rulebook v10 P1/W4, tabbed ILLUSTRATION.",
    "drive": "",
    "maxBeats": null,
    "maxShare": null
