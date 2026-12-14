@@ -847,7 +847,7 @@ def build6():
             if t > tt:
                 x, y = vmap(bx, by, 960, 520 + 20 * ease(t / d), s_); im = margin_bar(im, x, y, 560 * s_ * ease((t - tt) / 0.7), dr, wpx=40, seed=sd)
         return im
-    run(17, "document", f17, move=PUSH(1.12), src="JOHNSON · A DICTIONARY OF THE ENGLISH LANGUAGE · 1755", scale="wide", extra={"real_share": 0.7, "returns": "the long book's L|M spread", "adds": "the L and M bars ink up the margins"})
+    run(17, "document", f17, move=PUSH(1.12), src="JOHNSON · A DICTIONARY OF THE ENGLISH LANGUAGE · 1755", scale="wide", extra={"real_share": 0.7, "continues": True, "returns": "the long book's L|M spread", "adds": "the L and M bars ink up the margins"})
 
     # ---- 18 Dalton's page: the running head reads DALTON; the L bar shows up (the camera settles on the L page)
     tr18 = W_("l", 18)                                                                # v2 line D: "Dalton's sample. L shows up."
@@ -1326,20 +1326,20 @@ def build6():
     run(43, "object", lambda t, d: zoom_to(GP, t, d, 1.0, 1.06, 960, 540), move=PUSH(1.06), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 1.0})
     tcmp = W_("computed", 44)
     def f44(t, d):
-        im = zoom_to(GP, t, d, 1.02, 1.16, 960, 540); dvz = zoom_to(GPD, t, d, 1.02, 1.16, 960, 540)       # v6: a fuller push (gate D22)
+        im = zoom_to(GP, t, d, 1.06, 1.16, 960, 540); dvz = zoom_to(GPD, t, d, 1.06, 1.16, 960, 540)       # v6: a fuller push (gate D22)
         if t > tcmp: im = T.dv_wipe(im, ease((t - tcmp) / 1.2), dv=dvz)
         dd = ImageDraw.Draw(im); f_ = ffont("mono", 30)
         if t < tcmp + 0.3: dd.rounded_rectangle((60, 940, 260, 990), 5, fill=T.CREAM); dd.text((80, 948), "TYPICAL", font=f_, fill=INK)
         if t > tcmp + 0.6:
             tx_ = "SIMULATED · NO M"; tw = dd.textlength(tx_, font=f_); dd.rounded_rectangle((W - tw - 100, 940, W - 60, 990), 5, fill=T.CREAM); dd.text((W - tw - 80, 948), tx_, font=f_, fill=INK)
         return im
-    run(44, "object", f44, move=PUSH(1.14), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 1.0})
+    run(44, "object", f44, move=PUSH(1.14), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 1.0, "continues": True})
     tlc = W_("light", 45)
-    run(45, "object", lambda t, d: flame_glow(warm_left(zoom_to(GPD, t, d, 1.1, 1.14, 960, 540), zoom_to(GPCD, t, d, 1.1, 1.14, 960, 540), ease((t - tlc) / 2.0)), t, ease((t - tlc) / 0.6)),
-        move=PUSH(1.14), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 0.9})
+    run(45, "object", lambda t, d: flame_glow(warm_left(zoom_to(GPD, t, d, 1.16, 1.21, 960, 540), zoom_to(GPCD, t, d, 1.16, 1.21, 960, 540), ease((t - tlc) / 2.0)), t, ease((t - tlc) / 0.6)),
+        move=PUSH(1.14), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="medium", extra={"real_share": 0.9, "continues": True})
     FLC = (int(GP.width * 0.55), int(GP.height * 0.45))
-    run(46, "object", lambda t, d: flame_glow(zoom_to(GPCD, t, d, 2.0, 2.08, FLC[0], FLC[1]), t, 0.8),
-        move=PUSH(1.04), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="close", extra={"real_share": 0.9, "breath": True})
+    run(46, "object", lambda t, d: flame_glow(zoom_to(GPCD, t, d, 1.21, 1.40, 960, 540), t, 0.8),
+        move=PUSH(1.16), src="SIMULATION · BRETTEL, VIENOT & MOLLON 1997 · MACHADO 2009", scale="close", extra={"real_share": 0.9, "breath": True, "continues": True})
 
     # ---- 47 the witness: three real pelargoniums from a period plate; the citation prints in; push to the pink one
     pl = page(PELARG); PLf = fit(pl, h=1040); PP = T._ground().copy(); pox = 300; PP.paste(PLf, (pox, 20))
