@@ -218,8 +218,8 @@ def run_seg(i, t0, t1, kind, render, texts=(), move=None, src=None, scale="mediu
         else: TAB_SEEN.add(ch_)
     sl = src_label(src) if src and not tab_once else None
     riso = kind in ("reconstruction", "diagram") and not (extra or {}).get("keep_tab") and not (src or "").startswith("AI"); last_fr = None
-    arrive = (kind in PHOTO_KINDS and kind != "footage" and abs(t0 - CUT[i]) < 1e-6 and not (extra or {}).get("detail_of")
-              and (move or {}).get("kind") != "reveal")                             # v7: a still arrives (rise, settle, de-blur)
+    arrive = (kind in PHOTO_KINDS and kind != "footage" and abs(t0 - CUT[i]) < 1e-6 and not (extra or {}).get("detail_of") and not (extra or {}).get("continues")
+              and (move or {}).get("kind") != "reveal")   # v14 Dec: the same picture continuing never re-arrives (Sam: "starting over")                             # v7: a still arrives (rise, settle, de-blur)
     meta_t = [{"kind": "source_label", "text": src, "t_in": 0, "t_out": dur, "box": [1100, 58, 1824, 110], "anim": "none"}] if src and not tab_once else []
     for (L, a, b, kk, txt, box) in texts: meta_t.append({"kind": kk, "text": txt, "t_in": a, "t_out": b, "box": box, "anim": "fade"})
     sid = f"D{i:02d}" + ("b" if (extra or {}).get("detail_of") else ""); CUR[0] = sid

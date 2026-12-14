@@ -1026,7 +1026,7 @@ def dv_wipe(im, u, dv=None, keep=True):
     if u <= 0: return im
     dv = dv or dalton_vision(im); x = int(round(-6 + (W + 12) * u))
     a, b = np.asarray(im, float), np.asarray(dv, float); m = (np.arange(W)[None, :, None] < x)
-    out = np.where(m, b, a); out[:, max(0, x - 2):min(W, x + 2)] = (242, 234, 216)
+    out = np.where(m, b, a); out[:, max(0, x - 2):max(0, min(W, x + 2))] = (242, 234, 216)   # 14 Dec: x<-2 sliced to [:-3] and painted the whole frame cream (4:23 flash)
     o = Image.fromarray(out.astype(np.uint8))
     if 0 < x < W:                                                                    # the tab rides on the line
         d = ImageDraw.Draw(o); f = F("mono", 26); t = "DALTON VISION · A SIMULATION"; tw = d.textlength(t, font=f)

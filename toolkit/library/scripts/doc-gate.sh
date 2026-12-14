@@ -48,8 +48,8 @@ for m in "${METAS[@]}"; do
   python3 "$HERE/rules-check.py" "$m" ${WORDS:+--words "$WORDS"} ${BUILDER:+--builder "$BUILDER"} ${MIX:+--mix "$MIX"} ${REAL_TYPES:+--real-types $REAL_TYPES} \
     ${REAL_MIN:+--real-min $REAL_MIN} ${REAL_MIN_SCI:+--real-min-science $REAL_MIN_SCI} || rc=1
 done
-echo "== D26 (colour harmony vs the film: families <= 3, loud <= 25%; report): $(basename "$FILM")"
-python3 "$HERE/harmony-check.py" "$FILM" --every 2 | tail -1
+echo "== D26 (colour harmony vs the film: families <= 3, loud <= 25%; report): $(basename "${CUT:-$FILM}") (14 Dec: was measuring the earlier film, not this chapter)"
+python3 "$HERE/harmony-check.py" "${CUT:-$FILM}" --every 2 | grep "over\|Summary"
 echo "== D24 (no light sweeps)"
 python3 -c "
 import sys, numpy as np; sys.path.insert(0, '$HERE/../../episodes_src/WCL-FILM/gate2')
@@ -64,6 +64,9 @@ else
   python3 "$HERE/motion-watch.py" "$CUT" --out "$W" ${WORDS:+--words "$WORDS"} --meta "${METAS[0]}" ${ALLOW:+--allow "$ALLOW"} ${PAUSE_MAX:+--pause-max $PAUSE_MAX} ${MARKING:+--marking $MARKING} || rc=1
   echo "== D28 (every shot watched in motion and signed: $W/WATCH.md)"
   python3 "$HERE/motion-watch.py" --signoff "$W/WATCH.md" || rc=1
+  echo "== D38 (voice cuts remove only measured silence; Sam, 13 Dec 2026: words cut short)"
+  if [ -n "${TIMELINE:-}" ] && [ -n "${TAKES:-}" ]; then python3 "$HERE/voice-cut-check.py" "$TIMELINE" $TAKES || rc=1
+  else echo "FAIL D38 not run: set TIMELINE=<timeline.json> TAKES='key=take.wav ...'"; rc=1; fi
   if [ -n "${DRAFT:-}" ]; then echo "== D29 loudness skipped (DRAFT=1: picture draft, no sound)"
   else
     echo "== D29 (loudness -16 LUFS +-1, true peak <= -1.5 dB)"

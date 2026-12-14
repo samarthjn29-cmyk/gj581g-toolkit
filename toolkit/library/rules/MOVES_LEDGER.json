@@ -87,6 +87,52 @@
    "kind": "look",
    "first_chapter": 5,
    "signature": true
+  },
+  {
+   "first_chapter": 6,
+   "kind": "look",
+   "name": "traced footage (rotoscope): real clip redrawn in ink on cream, on twos"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "look",
+   "name": "cobalt pencil mark-up on a real document (handwriting, rings, ticks)"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "look",
+   "name": "contact print: photo with film edges and a red grease-pencil box"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "look",
+   "name": "a timeline printed as an old chart"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "look",
+   "name": "an Isotype chart printed in ink, one figure pulled in cobalt"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "move",
+   "name": "a real leaf of the through-object turns (one object carried through the chapter)"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "move",
+   "name": "a row of real swatches folds like a paper fan"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "transition",
+   "name": "a print fades ink by ink to its plate-mark"
+  },
+  {
+   "first_chapter": 6,
+   "kind": "look",
+   "name": "the blank M page in Johnson's 1755 Dictionary (key image, through-object)",
+   "signature": true
   }
  ],
  "retired": [
