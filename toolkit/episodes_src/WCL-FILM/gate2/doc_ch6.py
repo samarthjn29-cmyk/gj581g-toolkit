@@ -433,6 +433,35 @@ def cite_card(im, box, u, lines, under=None, drum="pink", seed=2):
     if under: im = drum_over(im, [(box_cov(*under[0]) * 0.85 * min(1.0, under[1]), drum)], seed=seed)
     return im
 
+
+# ---- v3c (14 Dec, Sam picked "Yes, prints on dark"): the film's look (ch1-4) is prints laid on the dark grainy ground. Photos,
+#      footage and cream sheets now sit as straight prints with a margin on that ground; full-frame cream stays only for the
+#      ch5 counters (S36) and the fold diagram (S39, S40, S50). Measured: ch1-4 dark 25-49%, ch6 v2 20%.
+ON_DARK = {2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14, 15, 22, 23, 24, 25, 27, 29, 30, 33, 34, 38, 41, 42, 43, 44, 45, 46, 51, 52, 55}
+PHOTO_ON_DARK = {2, 5, 6, 7, 8, 12, 13, 33, 41, 43, 44, 45, 46, 52}          # real photographs/footage get a thin print border
+_GROUND = [None]
+def on_dark(im, border, s=0.80):
+    if _GROUND[0] is None:
+        _GROUND[0] = np.asarray(T._ground(), np.float32)
+        yy, xx = np.mgrid[:H, :W]; v = 1 - 0.28 * (((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)   # a soft lamp falloff, as in ch4
+        _GROUND[0] = _GROUND[0] * np.clip(v, 0.6, 1)[..., None]
+    w, h = int(W * s), int(H * s); x0, y0 = (W - w) // 2, (H - h) // 2 - 6
+    g = _GROUND[0].copy()
+    sh = np.zeros((H, W), np.float32); sh[y0 + 14:y0 + h + 22, x0 + 8:x0 + w + 16] = 1; sh = gaussian_filter(sh, 16)
+    g *= (1 - 0.55 * sh)[..., None]
+    pic = np.asarray(im.resize((w, h), Image.LANCZOS), np.float32)
+    if border:
+        b = 12; pap = np.array(PAPER, np.float32) * (0.95 + 0.05 * T.PAPER_TEX[y0 - b:y0 + h + b, x0 - b:x0 + w + b, None])
+        g[y0 - b:y0 + h + b, x0 - b:x0 + w + b] = pap
+    g[y0:y0 + h, x0:x0 + w] = pic
+    return Image.fromarray(g.clip(0, 255).astype(np.uint8))
+_run_seg0 = run_seg
+def run_seg(i, t0, t1, kind, render, *a, **k):
+    if i in ON_DARK:
+        r0 = render; bd = i in PHOTO_ON_DARK
+        render = lambda t, d, r0=r0, bd=bd: on_dark(r0(t, d), bd)
+    return _run_seg0(i, t0, t1, kind, render, *a, **k)
+
 # ================================================================ shot times (beat sheet v1: S00 card + S01-S55)
 FIRST = ["f6a-01", "f6a-02", "f6a-03", "f6a-04", "f6a-05", "f6a-06", "f6a-07", "f6a-08", "f6a-09", "f6a-10", "f6a-11", "f6a-12",
          "f6a-14", "f6a-16", "f6a-17", "f6a-18", "f6a-19", "f6a-20", "f6a-21", "f6a-22", "f6a-23", "f6a-24", "f6a-24b", "f6a-25",
