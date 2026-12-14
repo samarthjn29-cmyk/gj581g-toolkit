@@ -445,11 +445,12 @@ def on_dark(im, border, s=0.80):
         _GROUND[0] = np.asarray(T._ground(), np.float32)
         yy, xx = np.mgrid[:H, :W]; v = 1 - 0.28 * (((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2)   # a soft lamp falloff, as in ch4
         _GROUND[0] = _GROUND[0] * np.clip(v, 0.6, 1)[..., None]
+        w, h = int(W * s), int(H * s); x0, y0 = (W - w) // 2, (H - h) // 2 - 6
+        sh = np.zeros((H, W), np.float32); sh[y0 + 14:y0 + h + 22, x0 + 8:x0 + w + 16] = 1; sh = gaussian_filter(sh, 16)
+        _GROUND[0] = _GROUND[0] * (1 - 0.55 * sh)[..., None]                 # the print's shadow, made once (speed)
     w, h = int(W * s), int(H * s); x0, y0 = (W - w) // 2, (H - h) // 2 - 6
     g = _GROUND[0].copy()
-    sh = np.zeros((H, W), np.float32); sh[y0 + 14:y0 + h + 22, x0 + 8:x0 + w + 16] = 1; sh = gaussian_filter(sh, 16)
-    g *= (1 - 0.55 * sh)[..., None]
-    pic = np.asarray(im.resize((w, h), Image.LANCZOS), np.float32)
+    pic = np.asarray(im.resize((w, h), Image.BILINEAR), np.float32)
     if border:
         b = 12; pap = np.array(PAPER, np.float32) * (0.95 + 0.05 * T.PAPER_TEX[y0 - b:y0 + h + b, x0 - b:x0 + w + b, None])
         g[y0 - b:y0 + h + b, x0 - b:x0 + w + b] = pap
