@@ -411,6 +411,28 @@ def lens_layers():
     if LENS is None: LENS = ff_place("ch6_lens_v3.png", 0.6, (1420, 540), (1635, 470))
     return LENS
 
+
+# ---- v3b (14 Dec, Sam picked "Grade + riso accents"): modern stock clips and photos take ONE print-paper grade, so they sit in
+#      the film's palette (blacks = the riso key ink, whites = the paper, the clip's own colour kept at half strength). A grade, not an effect.
+def paper_grade(im, chroma=0.5):
+    a = np.asarray(im, np.float32); g = a.mean(2, keepdims=True); gn = np.clip((g - 6) / 240, 0, 1) ** 0.95
+    ink = np.array(INK, np.float32); pap = np.array(PAPER, np.float32)
+    return Image.fromarray((ink + (pap - ink) * gn + chroma * (a - g)).clip(0, 255).astype(np.uint8))
+_footage0 = footage
+def footage(clip, start, dur, *a, **k):
+    f_ = _footage0(clip, start, dur, *a, **k); return lambda t, d: paper_grade(f_(t, d))
+def cite_card(im, box, u, lines, under=None, drum="pink", seed=2):
+    """a citation printed on a cream card laid over the footage (ink type), with a riso drum bar under the name"""
+    if u <= 0: return im
+    x0, y0, x1, y1 = box; a = np.asarray(im, np.float32).copy()
+    card = np.array(PAPER, np.float32) * (0.95 + 0.06 * T.PAPER_TEX[y0:y1, x0:x1, None])
+    a[y0:y1, x0:x1] = a[y0:y1, x0:x1] * (1 - u) + card * u
+    im = Image.fromarray(a.clip(0, 255).astype(np.uint8)); dd = ImageDraw.Draw(im)
+    col = tuple(int(c * u + 238 * (1 - u)) for c in INK)
+    for txt, (x, y), fnt in lines: dd.text((x, y), txt, font=fnt, fill=col)
+    if under: im = drum_over(im, [(box_cov(*under[0]) * 0.85 * min(1.0, under[1]), drum)], seed=seed)
+    return im
+
 # ================================================================ shot times (beat sheet v1: S00 card + S01-S55)
 FIRST = ["f6a-01", "f6a-02", "f6a-03", "f6a-04", "f6a-05", "f6a-06", "f6a-07", "f6a-08", "f6a-09", "f6a-10", "f6a-11", "f6a-12",
          "f6a-14", "f6a-16", "f6a-17", "f6a-18", "f6a-19", "f6a-20", "f6a-21", "f6a-22", "f6a-23", "f6a-24", "f6a-24b", "f6a-25",
@@ -635,11 +657,9 @@ def build6():
     def f2(t, d):
         im = f2v(t, d)
         if t > tn:
-            u = ease((t - tn) / 0.35); a = np.asarray(im, np.float32); a[700:1000, 100:1300] *= 1 - 0.55 * u; im = Image.fromarray(a.astype(np.uint8))
-            dd = ImageDraw.Draw(im); col = tuple(int(v) for v in np.array(T.CREAM) * u + np.array((0, 0, 0)) * (1 - u))
-            dd.text((150, 790), "Nathans, Thomas & Hogness", font=ffont("serif", 58), fill=col)
-            dd.text((150, 880), "SCIENCE · 11 APRIL 1986", font=ffont("mono", 34), fill=col)
-            if t > tcp: cobalt_under = min(1.0, (t - tcp) / 0.6); dd.line((150, 940, 150 + 640 * cobalt_under, 940), fill=(120, 150, 230), width=5)
+            u = ease((t - tn) / 0.35); fs_, fm_ = ffont("serif", 58), ffont("mono", 34)
+            und = ((150, 940, 150 + 640 * min(1.0, (t - tcp) / 0.6), 958), 1.0) if t > tcp else None
+            im = cite_card(im, (100, 740, 1000, 990), u, [("Nathans, Thomas & Hogness", (150, 770), fs_), ("SCIENCE · 11 APRIL 1986", (150, 865), fm_)], und, "pink", 21)
         return im
     run(2, "footage", f2, move=LOCKM, src="LOADING A GEL · TODAY · PEXELS", scale="close", extra={"real_share": 0.9})
 
@@ -686,24 +706,22 @@ def build6():
     def f5(t, d):
         im = f5v(t, d)
         if t > tl_:
-            u = ease((t - tl_) / 0.4); a = np.asarray(im, np.float32); a[:, 1250:] = a[:, 1250:] * (1 - 0.6 * u); im = Image.fromarray(a.astype(np.uint8))
+            u = ease((t - tl_) / 0.4); a = np.asarray(im, np.float32); a[:, 1250:] = a[:, 1250:] * (1 - u) + np.array(PAPER, np.float32) * (0.95 + 0.06 * T.PAPER_TEX[:, 1250:, None]) * u; im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
             dd = ImageDraw.Draw(im)
             for (y, nm, tw) in ((330, "LONDON", tl_), (410, "CAMBRIDGE", W_("cambridge", 5))):
                 if t > tw:
                     f_ = ffont("mono", 40); w_ = dd.textlength(nm, font=f_); e_ = ease((t - tw) / 0.25)
                     dd.rounded_rectangle((1500, y, 1500 + w_ + 40, y + 60), 6, fill=tuple(int(v * e_ + 20 * (1 - e_)) for v in T.CREAM)); dd.text((1520, y + 9), nm, font=f_, fill=INK)
         if t > th:
-            u = ease((t - th) / 0.35); a = np.asarray(im, np.float32); a[760:1010, 80:1150] *= 1 - 0.55 * u; im = Image.fromarray(a.astype(np.uint8)); dd = ImageDraw.Draw(im)
-            col = tuple(int(v * u) for v in T.CREAM)
-            dd.text((130, 800), "Hunt, Dulai, Bowmaker & Mollon", font=ffont("serif", 56), fill=col); dd.text((130, 890), "SCIENCE · 17 FEBRUARY 1995", font=ffont("mono", 34), fill=col)
-            tdh = W_("david", 5)
-            if t > tdh: dd.line((130, 870, 130 + 120 * min(1, (t - tdh) / 0.4), 870), fill=(120, 150, 230), width=5)
+            u = ease((t - th) / 0.35); tdh = W_("david", 5)
+            und = ((130, 870, 130 + 120 * min(1.0, (t - tdh) / 0.4), 886), 1.0) if t > tdh else None
+            im = cite_card(im, (80, 760, 1150, 1000), u, [("Hunt, Dulai, Bowmaker & Mollon", (130, 790), ffont("serif", 56)), ("SCIENCE · 17 FEBRUARY 1995", (130, 900), ffont("mono", 34))], und, "aqua", 51)
         return im
     run(5, "footage", f5, move=LOCKM, src="A PIPETTE IN A CLEAN CABINET · TODAY · PEXELS", scale="medium", extra={"real_share": 0.85})
 
     # ---- 6 the speck beside a grain of rice; a 1 mm bar inks across on "a millimetre"
     rice = T.grade(Image.open(RICE).convert("RGB")); rice = rice.resize((2600, int(rice.height * 2600 / rice.width)), Image.LANCZOS)
-    RP = rice.crop((300, 250, 300 + W, 250 + H))
+    RP = paper_grade(rice.crop((300, 250, 300 + W, 250 + H)), 0.6)
     tsp, tmm = W_("speck", 6), W_("millimetre", 6)
     MMPX = 40                                                                           # 1 mm in plate px (a grain here is ~7 mm, ~240 px)
     def f6(t, d):
@@ -721,7 +739,7 @@ def build6():
     run(6, "object", f6, move=PUSH(2.3), src="RICE, CLOSE UP · TODAY · UNSPLASH", scale="close", extra={"real_share": 0.9})
 
     # ---- 7 tweezers: slow push to the tip, focus pulls from the dish to the tip
-    tw_ = T.grade(Image.open(TWEEZ).convert("RGB")); tw_ = fit(tw_, w=W + 200); TP = tw_.crop((100, (tw_.height - H) // 2, 100 + W, (tw_.height - H) // 2 + H))
+    tw_ = T.grade(Image.open(TWEEZ).convert("RGB")); tw_ = fit(tw_, w=W + 200); TP = paper_grade(tw_.crop((100, (tw_.height - H) // 2, 100 + W, (tw_.height - H) // 2 + H)))
     def f7(t, d):
         im = zoom_to(TP, t, d, 1.0, 1.25, 1160, 300); a = np.asarray(im, np.float32)
         u = ease(t / d); bl = cv2.GaussianBlur(a, (0, 0), 6); r = np.hypot(XX_ - 1160, YY_ - 300) / 500
@@ -735,10 +753,12 @@ def build6():
     def f8(t, d):
         im = f8v(t, d)
         if t > tcc:
-            k = min(len(NUMS) - 1, int((t - tcc) / 0.28)); a = np.asarray(im, np.float32); a[:, :760] *= 0.42; im = Image.fromarray(a.astype(np.uint8))
+            k = min(len(NUMS) - 1, int((t - tcc) / 0.28)); a = np.asarray(im, np.float32); u8 = ease((t - tcc) / 0.3)
+            a[:, :760] = a[:, :760] * (1 - u8) + np.array(PAPER, np.float32) * (0.95 + 0.06 * T.PAPER_TEX[:, :760, None]) * u8; im = Image.fromarray(a.clip(0, 255).astype(np.uint8))
+            if t > tmi: im = drum_over(im, [(lino_block(80, 450, 680, 630, seed=8) * 0.85 * ease((t - tmi) / 0.3), "pink")], seed=8)
             dd = ImageDraw.Draw(im); y = 540
-            txt = "MILLIONS" if t > tmi else NUMS[k]; sz = 150 if t > tmi else 220
-            dd.text((380, y), txt, font=woodfont(sz), fill=(238, 230, 212), anchor="mm")
+            txt = "MILLIONS" if t > tmi else NUMS[k]; sz = 130 if t > tmi else 220
+            dd.text((380, y), txt, font=woodfont(sz), fill=INK, anchor="mm")
         return im
     run(8, "footage", f8, move=LOCKM, src="A PIPETTING MACHINE · TODAY · PEXELS", scale="medium", extra={"real_share": 0.8})
 
